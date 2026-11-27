@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project status
 
-Phase 0 (scaffold) and phase 1 (quiz engine) are done. They cover the tooling, the Pages deploy, the blueprint, the service catalog, the item schema, and the content tests and scripts. They also cover practice, the question bank browser, the mock exam with partial-credit scoring, the progress store and page, and 7 seed items (one per kind). The SQL runtime, lessons, the full bank and the Explore pillar don't exist yet. **`PLAN.md` is the build plan and sets the order of work.** It records the decisions made, the blueprint → content map, the item kinds, the SQL runtime, the Explore pillar and the phases. As parts get built, describe them here (commands, file layout, gotchas), and mark phases done in `PLAN.md` §8 with the date.
+Phases 0 (scaffold), 1 (quiz engine) and 2 (SQL runtime) are done. They cover the tooling, the Pages deploy, the blueprint, the service catalog, the item schema, and the content tests and scripts. They also cover practice, the question bank browser, the mock exam with partial-credit scoring, the progress store and page, and 7 seed items (one per kind). They also cover the PGlite runtime, with the Brightspoke seed database, verified SQL and the SQL playground. Lessons, the full bank and the rest of Explore don't exist yet. **`PLAN.md` is the build plan and sets the order of work.** It records the decisions made, the blueprint → content map, the item kinds, the SQL runtime, the Explore pillar and the phases. As parts get built, describe them here (commands, file layout, gotchas), and mark phases done in `PLAN.md` §8 with the date.
 
 ## Purpose
 
@@ -32,9 +32,9 @@ When a convention here is unclear, follow what those apps do.
 
 ## Architecture
 
-- **Stack**: Vite 8, React 19, TypeScript 7, Tailwind v4, React Router 8 (imported from `react-router`), Zod 4, MDX (`@mdx-js/rollup` with `remark-gfm`; wired up but not used yet), Vitest 5 with RTL, and oxlint. PGlite joins in phase 2. The app is a static SPA.
+- **Stack**: Vite 8, React 19, TypeScript 7, Tailwind v4, React Router 8 (imported from `react-router`), Zod 4, MDX (`@mdx-js/rollup` with `remark-gfm`; wired up but not used yet), Vitest 5 with RTL, oxlint, and PGlite (`@electric-sql/pglite`, pinned exactly at 0.5.16). The app is a static SPA.
 - **Deploy**: `.github/workflows/deploy.yml` lints, tests, builds with `BASE_PATH=/DP-900_prep/`, copies `index.html` to `404.html` for deep links, and publishes to GitHub Pages on every push to `main`.
-- **Pages** are lazy-loaded in `src/app/routes.tsx`. Keep content imports out of `routes.tsx`, `Layout.tsx` and `main.tsx`. The main nav is `NAV_GROUPS` in `Layout.tsx`: dropdowns (only Quiz so far: practice, questions, mock) plus a standalone Progress link, and phones get a Menu button. Add the Learn and Explore groups when their pages exist. Every page needs an `h1`.
+- **Pages** are lazy-loaded in `src/app/routes.tsx`. Keep content imports out of `routes.tsx`, `Layout.tsx` and `main.tsx`. The main nav is `NAV_GROUPS` in `Layout.tsx`: dropdowns (Quiz: practice, questions, mock; Explore: SQL playground) plus a standalone Progress link, and phones get a Menu button. Add the Learn group, and the other Explore pages, when they exist. Every page needs an `h1`.
 - **UI wording**: an objective group is called an "Objective" in the UI, which is Microsoft's term for the outline's second level. The query parameter is `?objective=2.1`. In code it stays `groupId`, and `objectives` are the bullets.
 - **Theme**: colour tokens (`brand` teal, `brand-dark`, `accent` yellow, `chalk`, `page`, `header`, `code`) are set in `src/index.css` via `@theme`. Dark mode follows the OS by remapping the tokens and the slate scale once, so components don't use `dark:` variants. Don't use Microsoft's colours or logos.
 - **`src/content/blueprint.ts`**:
@@ -55,7 +55,7 @@ When a convention here is unclear, follow what those apps do.
   | `order` | `steps` in the correct order, optional `distractors` | 1 |
   | `case` | `scenario` tabs (`heading`, `body`) and 3–5 `parts` of the first four kinds | sum of the parts |
 
-  - Ids are `<groupId>-NNN`, and the field is `groupId`. Every question part has `objectives[]` (bullet ids). Items may have `services[]` and `sourceLinks[]`. A `sql` field for executed items arrives with the runtime.
+  - Ids are `<groupId>-NNN`, and the field is `groupId`. Every question part has `objectives[]` (bullet ids). Items may have `services[]`, `sourceLinks[]` and a `sql` check (see SQL runtime). A dropdown with `code: true` is executed with its answers filled in (`completedTemplate()`), unless it sets `tsql: true`.
   - Helpers: `EXTENDED_KINDS`/`isExtended` (`match`, `order` and `case` sit behind the toggles), `itemObjectives()`, `scoredCount()` (mock questions: one per case part) and `maxPoints()`.
 - **Questions**: `src/content/questions/<groupId>.json`, one array per group, loaded through `import.meta.glob` in `bank.ts`. `bank.test.ts` checks that each file holds only its own group, ids are unique, bullets belong to the item's group, services exist and the quality checks pass.
 - **`src/content/quality.ts`**: the anti-giveaway checks, including on case parts:
@@ -83,9 +83,23 @@ When a convention here is unclear, follow what those apps do.
   - `/questions`: filtered by `?objective=`/`?domain=`, `?kind=` and `?mastery=`. `/questions/:itemId` shows one item.
   - `/mock`, and `/progress` (readiness, toggles, export/import).
   - `components/ExtendedKindsToggle.tsx` holds the two toggles. `itemSummary()` in the schema gives list text; yes/no and dropdown stems are boilerplate, so their content is used instead.
+- **SQL runtime** (`src/sql/`):
+  - `seed/schema.sql` and `seed/data.sql` hold the Brightspoke database:
+    - Normalized OLTP tables: `stations`, `bikes`, `riders`, `plans`, `memberships`, `rides`, `payments`, `repairs`.
+    - The `active_members` view and two indexes.
+    - A star schema (`fact_ride`, `dim_date`, `dim_station`, `dim_rider`) loaded from the OLTP tables with `INSERT … SELECT`.
+    - Rides (60, 1–18 Sep 2026) and payments are generated deterministically. Rider 5 has no rides.
+    - Changing the seed changes results, and the tests then show what to update.
+  - `engine.ts`: `freshDatabase()` loads PGlite lazily, seeds it once, and returns a `clone()` (about 0.1 s). Close each clone when done. Import the engine only from lazy pages and tests, because PGlite is about 15 MB of WASM and data, emitted as self-hosted assets. `vite.config.ts` excludes PGlite from `optimizeDeps`.
+  - `run.ts`: `runSql()` executes one or more statements and returns every result. Values are in Postgres text form (`TEXT_PARSERS`), so `'19.90'`, `'2026-09-01 07:00:00'`, booleans as `'t'`, and `null`. Changes report `affected`, and an error undoes the whole batch. It also has `lastResultSet()` and `sameResult()` (ordered or not).
+  - Item `sql` checks: `query` (defaulting to a code dropdown's completed template), optional `columns`, `rows` (strings or null, as the database prints them), `ordered`, or `error` (a substring). Without `rows` or `error`, the query only has to run.
+  - `verify.ts` (`itemArtefacts()`, `checkArtefact()`) is shared by `sql.test.ts` and `npm run content:sql`. It runs in plain Node, so its imports carry `.ts` extensions. Get real results from `content:sql`, which prints the columns and rows; never type a result by hand.
+  - `SqlViews.tsx` has `SqlEditor` (a textarea where Ctrl/Cmd+Enter runs) and `SqlResults`. `SqlCell` is for lessons: editable, and every run uses a fresh copy.
+  - `/explore/sql` (`SqlPlaygroundPage`) keeps one database copy for the session, so CREATE then SELECT works, with Reset database. It has example buttons from `src/content/sql/examples.json` (each one runs in tests; give ORDER BY a tie-breaker) and a schema browser read from `information_schema`.
+  - Use standard SQL that runs in Postgres; dialect differences (TOP vs. LIMIT) are taught as concepts.
 - **Progress** (`src/progress/store.ts`, key `dp900:progress`, version 1): item stats with a `streak`, mock results in points (`earned`/`possible`, `scaled`, domain rows), `lessonsRead` and the two toggles. Components read it with `useProgress()`. `readiness.ts` has group readiness (coverage × accuracy, weighted by `groupWeights()`), the weak-spot drill and `masteryOf()`.
 - **Tests**:
-  - Tests run in Node. Component tests start with `// @vitest-environment jsdom`.
+  - Tests run in Node. Component tests start with `// @vitest-environment jsdom`. PGlite runs in both (about 1 s per file), and the test timeout is 20 s.
   - Vitest runs without globals, so `src/test/setup.ts` registers `cleanup` itself.
   - `src/test/fixtures.ts` has one valid Brightspoke item per kind.
   - `src/pages/pages.test.tsx` renders the real routes with `createMemoryRouter` and waits for the lazy page's `h1`. It answers the seed items by their ids (`1.1-001`, `1.4-001`, `2.1-001`, `3.2-001`, `4.1-001`, `4.2-001`), so keep those items, or update the tests when you edit them.
@@ -115,6 +129,7 @@ npx vitest run -t "allocates"               # single test by name
 npm run content:status    # items per group vs. target, bullets below 8 items, kind mix
 npm run content:quality   # anti-giveaway checks
 npm run content:links     # fetch every cited URL (needs network; not part of npm test)
+npm run content:sql [-- 2.1-004 ...]  # run SQL artefacts against the seed DB and print real results to paste
 ```
 
-`content:sql` (every SQL artefact against PGlite) arrives in phase 2. The scripts run TypeScript directly with Node, so imports in `scripts/` use `.ts` extensions. Vitest caches `import.meta.glob` results: if a new question file doesn't show up in tests, run `npx vitest --clearCache`.
+The scripts run TypeScript directly with Node, so imports in `scripts/` use `.ts` extensions. Vitest caches `import.meta.glob` results: if a new question file doesn't show up in tests, run `npx vitest --clearCache`.

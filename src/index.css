@@ -2,7 +2,7 @@
 @plugin '@tailwindcss/typography';
 
 @theme {
-  --color-brand: #0d9488;
+  --color-brand: #0f766e;
   --color-brand-dark: #0f5f58;
   --color-accent: #f5b700;
   --color-chalk: #f7f8fa;
@@ -24,7 +24,7 @@
     --color-page: #0c1716;
     --color-header: #102624;
     --color-white: #151e2b;
-    --color-brand: #2fb8a8;
+    --color-brand: #19786e;
     --color-brand-dark: #7fdcd0;
     --color-code: #0a0f1a;
     --color-slate-50: #182231;

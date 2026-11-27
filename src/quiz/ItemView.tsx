@@ -197,9 +197,10 @@ function YesNo({ question, name, response, onChange, revealed }: QuestionProps<P
                 {revealed && <Verdict right={right} />}
                 <Inline text={s.text} />
               </span>
-              <span className="flex shrink-0 gap-4">
+              <span className="flex shrink-0 gap-2">
                 {[true, false].map((value) => (
-                  <label key={String(value)} className="flex cursor-pointer items-center gap-1 text-sm">
+                  // Padded and bordered: these are small targets on a phone.
+                  <label key={String(value)} className="flex cursor-pointer items-center gap-2 rounded border border-slate-300 px-3 py-2 text-sm">
                     <input
                       type="radio"
                       name={`${name}-s${n}`}

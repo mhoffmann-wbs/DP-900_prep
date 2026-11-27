@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 // UI tests run against the real routes and the real question bank, so keep them
 // independent of item order and pool size.
-import { render, screen, within } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { RouterProvider, createMemoryRouter } from 'react-router'
 import { beforeEach, describe, expect, it } from 'vitest'
@@ -122,6 +122,17 @@ describe('pages', () => {
     expect(screen.getByText(/Estimated scaled score/)).toBeInTheDocument()
     expect(getProgress().mockResults).toHaveLength(1)
     expect(getProgress().mockResults[0]).toMatchObject({ earned: 0, scaled: 1, passed: false })
+  })
+
+  it('runs SQL against the seed database in the playground', async () => {
+    const user = userEvent.setup()
+    expect(await renderAt('/explore/sql')).toHaveTextContent('SQL playground')
+    const run = screen.getByRole('button', { name: 'Run' })
+    await waitFor(() => expect(run).toBeEnabled(), { timeout: 15_000 })
+    await user.click(run)
+    expect(await screen.findByRole('cell', { name: 'Harbour Square' })).toBeInTheDocument()
+    expect(screen.getByText('8 rows')).toBeInTheDocument()
+    expect(within(screen.getByRole('complementary', { name: 'Tables' })).getByText('fact_ride')).toBeInTheDocument()
   })
 
   it('shows readiness by domain and the extended-kinds toggles on the progress page', async () => {

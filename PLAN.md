@@ -183,7 +183,13 @@ The same as AIF-C01 (see its `CLAUDE.md`), plus:
    - the progress store (`dp900:progress` v1) and page
    - 7 seed items, one per kind, each checked against the module report: 1.1, 1.3, 1.4, 2.1, 3.2, 4.1 (case) and 4.2 (a build list with a distractor)
    - Build lists with distractors use an Actions list and an Answer area with Add and Remove buttons, so they work with the keyboard and on phones.
-2. **SQL runtime**: the PGlite loader and the Node test helper, the Brightspoke seed database, `SqlCell`, the playground page and `content:sql`.
+2. **SQL runtime** (done 2026-11-27): PGlite 0.5.16, pinned exactly; the 0.6 line was under two weeks old.
+   - **Seed database:** 8 OLTP tables, a view, two indexes, and a star schema loaded from the OLTP tables. Rides and payments are generated deterministically.
+   - **Runner and checks:** the runner keeps Postgres text values. Item `sql` checks and executed code dropdowns are verified in `npm test`, and `content:sql` prints real results to paste into content.
+   - **UI:** `SqlCell` for lessons, and the playground at `/explore/sql`, with examples, a schema browser and Reset.
+   - **Browser check:** headless Chrome ran a query against the production build. The database was ready in about 2 s, with no console errors and no horizontal scroll at 360 px.
+   - **Fixes from screenshots:** the teal `brand` was darkened in both modes to pass WCAG AA contrast for white button text, and Yes/No answers got larger tap targets.
+   - *Deferred:* saved playground snippets in progress (§7) wait until a learner-facing need shows up in phase 6.
 3. **Lessons**: 11 MDX lessons with `## Big idea`, `## Key concepts` (one `###` per bullet), `## At Brightspoke`, `## Azure services` and `## Exam traps`. SQL cells are verified, and each lesson cites the Learn modules and docs behind its facts.
 4. **Question bank**: 650 items, every bullet at 8 or more. Written per group by agents from a shared brief, then reviewed. SQL items are verified.
 5. **Explore I**: drills and sorters, then flashcards.

@@ -56,10 +56,31 @@ const dropdownBody = z.object({
   kind: z.literal('dropdown'),
   /** A sentence or SQL snippet with placeholders {{1}}, {{2}}… */
   template: nonEmpty,
-  /** Render the template as code (SQL) rather than prose. */
+  /** Render the template as code (SQL) rather than prose. Code templates are run with the answers filled in (§5). */
   code: z.boolean().optional(),
+  /** T-SQL-only syntax that Postgres can't run: the completed template isn't executed. */
+  tsql: z.literal(true).optional(),
   blanks: z.array(z.object({ options: z.array(nonEmpty).min(3).max(4), answer: nonEmpty })).min(1).max(3),
 })
+
+/**
+ * A check run against the Brightspoke seed database in tests. `query` defaults
+ * to a code dropdown's completed template. Without `rows` or `error`, the query
+ * only has to run.
+ */
+const sqlCheck = z
+  .object({
+    query: nonEmpty.optional(),
+    /** Column names of the last result set, if they matter. */
+    columns: z.array(z.string()).optional(),
+    /** The last result set, every value as Postgres prints it. */
+    rows: z.array(z.array(z.string().nullable())).optional(),
+    /** Compare rows in order (when the query has ORDER BY). */
+    ordered: z.boolean().optional(),
+    /** Text the expected error message contains. */
+    error: nonEmpty.optional(),
+  })
+  .refine((c) => !(c.rows && c.error), 'a check expects rows or an error, not both')
 
 const base = {
   /** `${groupId}-NNN`, e.g. "2.1-014". */
@@ -69,6 +90,7 @@ const base = {
   services: z.array(z.string()).optional(),
   /** Microsoft pages backing facts such as limits, tiers, prices or product status. */
   sourceLinks: z.array(z.url()).optional(),
+  sql: sqlCheck.optional(),
 }
 
 const single = singleBody.extend(base)
@@ -148,6 +170,9 @@ export const itemSchema = z
   .discriminatedUnion('kind', [single, multi, yesno, dropdown, match, order, caseStudy])
   .superRefine((item, ctx) => {
     if (!item.id.startsWith(`${item.groupId}-`)) issue(ctx, ['id'], `id must start with "${item.groupId}-"`)
+    if (item.sql && !item.sql.query && !(item.kind === 'dropdown' && item.code))
+      issue(ctx, ['sql', 'query'], 'needs a query (only code dropdowns default to their template)')
+    if (item.kind === 'dropdown' && item.tsql && !item.code) issue(ctx, ['tsql'], 'only code templates can be T-SQL')
     switch (item.kind) {
       case 'case':
         item.parts.forEach((part, i) => checkQuestion(part, ctx, ['parts', i]))
@@ -181,6 +206,10 @@ export const isExtended = (item: Item) => EXTENDED_KINDS.includes(item.kind)
 /** Objective ids an item tests (case items: the union of their parts'). */
 export const itemObjectives = (item: Item): string[] =>
   item.kind === 'case' ? [...new Set(item.parts.flatMap((p) => p.objectives))] : item.objectives
+
+/** A dropdown template with every blank filled by its answer. */
+export const completedTemplate = (q: Extract<CasePart, { kind: 'dropdown' }>) =>
+  q.template.replace(BLANK, (_, n: string) => q.blanks[Number(n) - 1]!.answer)
 
 /** One line for lists: yes/no and dropdown stems are boilerplate, so their content stands in. */
 export function itemSummary(item: Item): string {
