@@ -5,7 +5,7 @@ import { z } from 'zod'
 // migration in `load()` and `importProgress()` whenever the shape changes, and
 // keep ProgressSchema in step; never read localStorage elsewhere.
 const STORAGE_KEY = 'dp900:progress'
-const VERSION = 1
+const VERSION = 2
 
 export interface ItemStat {
   attempts: number
@@ -36,6 +36,53 @@ export interface MockResult {
   domains: ScoreRowRecord[]
 }
 
+/** Spaced-review state of one flashcard (built-in or the learner's own). */
+export interface CardStat {
+  /** Leitner box 0–5: the higher the box, the longer until the card comes back. */
+  box: number
+  /** When the card is next due (ms since epoch). */
+  due: number
+  reviews: number
+  /** Times the card was rated Again after it had been learned once. */
+  lapses: number
+  lastAt: number
+}
+
+/** A deck of the learner's own flashcards. */
+export interface UserDeck {
+  id: string
+  name: string
+  createdAt: number
+}
+
+export interface UserCard {
+  id: string
+  deckId: string
+  front: string
+  back: string
+  createdAt: number
+  updatedAt: number
+}
+
+/** A learner's record on one drill deck. */
+export interface DrillStat {
+  rounds: number
+  /** Best round score in percent. */
+  best: number
+  /** Longest run of correct answers within one round. */
+  bestStreak: number
+  lastAt: number
+}
+
+export interface DrillRound {
+  correct: number
+  total: number
+  streak: number
+  /** Card ids answered wrongly and rightly in the round. */
+  missed: string[]
+  hit: string[]
+}
+
 export interface Progress {
   version: typeof VERSION
   /** Include matching, build-list and case-study items in practice and the question bank. */
@@ -46,10 +93,18 @@ export interface Progress {
   mockResults: MockResult[]
   /** Group ids whose lesson the learner marked as read. */
   lessonsRead: string[]
+  /** Per drill deck id. */
+  drills: Record<string, DrillStat>
+  /** Drill card ids last answered wrongly; a right answer removes one. */
+  drillMisses: string[]
+  /** Review state per flashcard id, for built-in, service and own cards. */
+  cards: Record<string, CardStat>
+  decks: UserDeck[]
+  myCards: UserCard[]
 }
 
 function empty(): Progress {
-  return { version: VERSION, extendedInPractice: true, extendedInMock: true, items: {}, mockResults: [], lessonsRead: [] }
+  return { version: VERSION, extendedInPractice: true, extendedInMock: true, items: {}, mockResults: [], lessonsRead: [], drills: {}, drillMisses: [], cards: {}, decks: [], myCards: [] }
 }
 
 function load(): Progress {
@@ -57,8 +112,9 @@ function load(): Progress {
     const raw = localStorage.getItem(STORAGE_KEY)
     if (!raw) return empty()
     const parsed = JSON.parse(raw) as { version?: number }
-    if (parsed.version !== VERSION) return empty()
-    return { ...empty(), ...parsed } as Progress
+    // Version 1 had no drills or flashcards; the defaults from empty() fill them in.
+    if (typeof parsed.version !== 'number' || parsed.version < 1 || parsed.version > VERSION) return empty()
+    return { ...empty(), ...parsed, version: VERSION } as Progress
   } catch {
     return empty()
   }
@@ -120,6 +176,73 @@ export function setLessonRead(groupId: string, read: boolean) {
   commit({ ...state, lessonsRead: read ? [...others, groupId] : others })
 }
 
+export function recordDrillRound(deckId: string, round: DrillRound, at: number = Date.now()) {
+  const prev = state.drills[deckId] ?? { rounds: 0, best: 0, bestStreak: 0, lastAt: 0 }
+  const percent = round.total ? Math.round((round.correct / round.total) * 100) : 0
+  const hit = new Set(round.hit)
+  const kept = state.drillMisses.filter((id) => !hit.has(id) && !round.missed.includes(id))
+  commit({
+    ...state,
+    drills: {
+      ...state.drills,
+      [deckId]: {
+        rounds: prev.rounds + 1,
+        best: Math.max(prev.best, percent),
+        bestStreak: Math.max(prev.bestStreak, round.streak),
+        lastAt: at,
+      },
+    },
+    drillMisses: [...kept, ...round.missed],
+  })
+}
+
+export function recordCardReview(cardId: string, stat: CardStat) {
+  commit({ ...state, cards: { ...state.cards, [cardId]: stat } })
+}
+
+const newId = (prefix: string) => `${prefix}-${crypto.randomUUID().slice(0, 8)}`
+
+/** Creates an empty deck of own cards and returns its id. */
+export function createDeck(name: string, at: number = Date.now()): string {
+  const id = newId('d')
+  commit({ ...state, decks: [...state.decks, { id, name, createdAt: at }] })
+  return id
+}
+
+export function renameDeck(deckId: string, name: string) {
+  commit({ ...state, decks: state.decks.map((d) => (d.id === deckId ? { ...d, name } : d)) })
+}
+
+/** Deletes a deck with its cards and their review state. */
+export function deleteDeck(deckId: string) {
+  const gone = new Set(state.myCards.filter((c) => c.deckId === deckId).map((c) => c.id))
+  commit({
+    ...state,
+    decks: state.decks.filter((d) => d.id !== deckId),
+    myCards: state.myCards.filter((c) => !gone.has(c.id)),
+    cards: Object.fromEntries(Object.entries(state.cards).filter(([id]) => !gone.has(id))),
+  })
+}
+
+export type CardDraft = Pick<UserCard, 'deckId' | 'front' | 'back'>
+
+/** Adds own cards (e.g. one typed in, or a whole uploaded deck) and returns their ids. */
+export function addCards(drafts: CardDraft[], at: number = Date.now()): string[] {
+  const added = drafts.map((d): UserCard => ({ ...d, id: newId('u'), createdAt: at, updatedAt: at }))
+  commit({ ...state, myCards: [...state.myCards, ...added] })
+  return added.map((c) => c.id)
+}
+
+/** Changes an own card's text. Its review state is kept. */
+export function updateCard(cardId: string, change: Pick<UserCard, 'front' | 'back'>, at: number = Date.now()) {
+  commit({ ...state, myCards: state.myCards.map((c) => (c.id === cardId ? { ...c, ...change, updatedAt: at } : c)) })
+}
+
+export function deleteCard(cardId: string) {
+  const { [cardId]: _, ...cards } = state.cards
+  commit({ ...state, myCards: state.myCards.filter((c) => c.id !== cardId), cards })
+}
+
 // Imports come from files people pick, so they are validated in full before replacing anything.
 const count = z.number().int().nonnegative()
 const row = z.object({ id: z.string(), earned: count, possible: count })
@@ -144,6 +267,13 @@ const ProgressSchema = z.object({
     }),
   ),
   lessonsRead: z.array(z.string()),
+  drills: z.record(z.string(), z.object({ rounds: count, best: z.number().min(0).max(100), bestStreak: count, lastAt: z.number() })),
+  drillMisses: z.array(z.string()),
+  cards: z.record(z.string(), z.object({ box: z.number().int().min(0).max(5), due: z.number(), reviews: count, lapses: count, lastAt: z.number() })),
+  decks: z.array(z.object({ id: z.string(), name: z.string(), createdAt: z.number() })),
+  myCards: z.array(
+    z.object({ id: z.string(), deckId: z.string(), front: z.string(), back: z.string(), createdAt: z.number(), updatedAt: z.number() }),
+  ),
 })
 
 const EXPORT_APP = 'dp-900-prep'
@@ -165,13 +295,15 @@ export function importProgress(json: string) {
     throw new Error("This file isn't valid JSON.")
   }
   if (doc?.app !== EXPORT_APP || typeof doc.progress !== 'object' || doc.progress === null) {
-    throw new Error("This file isn't an DP-900 Prep progress export.")
+    throw new Error("This file isn't a DP-900 Prep progress export.")
   }
   const { version } = doc.progress
   if (typeof version === 'number' && version > VERSION) {
     throw new Error('This export comes from a newer version of the app. Reload the app, then import it again.')
   }
-  const result = ProgressSchema.safeParse({ ...empty(), ...doc.progress })
+  // Older versions lack newer fields; the defaults from empty() fill them in.
+  const older = typeof version === 'number' && version >= 1 && version < VERSION
+  const result = ProgressSchema.safeParse({ ...empty(), ...doc.progress, ...(older ? { version: VERSION } : {}) })
   if (!result.success) throw new Error('This export is damaged or incomplete, so nothing was imported.')
   commit(result.data)
 }

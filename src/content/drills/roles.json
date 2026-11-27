@@ -1,0 +1,133 @@
+{
+  "id": "roles",
+  "kind": "sort",
+  "title": "Which data role?",
+  "description": "Sort each task by the data role that owns it at Brightspoke.",
+  "groups": [
+    "1.4"
+  ],
+  "buckets": [
+    {
+      "id": "dba",
+      "label": "Database administrator"
+    },
+    {
+      "id": "engineer",
+      "label": "Data engineer"
+    },
+    {
+      "id": "analyst",
+      "label": "Data analyst"
+    }
+  ],
+  "items": [
+    {
+      "id": "roles-01",
+      "text": "Restore the booking database after a failure.",
+      "bucket": "dba",
+      "why": "Backup and recovery belong to the database administrator."
+    },
+    {
+      "id": "roles-02",
+      "text": "Build a pipeline that cleans ride data and loads the Fabric lakehouse.",
+      "bucket": "engineer",
+      "why": "Ingestion pipelines and cleansing are data engineering."
+    },
+    {
+      "id": "roles-03",
+      "text": "Design a report that shows how rides changed over the month.",
+      "bucket": "analyst",
+      "why": "Reports and visualizations that show trends are the analyst's work."
+    },
+    {
+      "id": "roles-04",
+      "text": "Grant the mobile app's account permission to SELECT and INSERT rides, but never DROP anything.",
+      "bucket": "dba",
+      "why": "Granting and denying access to the data is the DBA's job."
+    },
+    {
+      "id": "roles-05",
+      "text": "Monitor the nightly pipelines so the morning load finishes on time.",
+      "bucket": "engineer",
+      "why": "Managing and monitoring data pipelines is a data engineer duty."
+    },
+    {
+      "id": "roles-06",
+      "text": "Explore the ride data to find which districts are busiest.",
+      "bucket": "analyst",
+      "why": "Exploring data for trends and relationships is what analysts do."
+    },
+    {
+      "id": "roles-07",
+      "text": "Set the backup schedule and recovery plan for the booking database.",
+      "bucket": "dba",
+      "why": "The DBA works out backup and recovery policies with stakeholders."
+    },
+    {
+      "id": "roles-08",
+      "text": "Copy telemetry and Cosmos DB profiles into the data lake.",
+      "bucket": "engineer",
+      "why": "Bringing data from many sources into analytical stores is the engineer's job."
+    },
+    {
+      "id": "roles-09",
+      "text": "Build the Power BI operations dashboard for managers.",
+      "bucket": "analyst",
+      "why": "Building dashboards for business users is the analyst's output."
+    },
+    {
+      "id": "roles-10",
+      "text": "Tune a slow query so the rider app stays fast.",
+      "bucket": "dba",
+      "why": "Availability and performance of databases belong to the DBA."
+    },
+    {
+      "id": "roles-11",
+      "text": "Identify data governance rules and make sure privacy is kept across on-premises and cloud stores.",
+      "bucket": "engineer",
+      "why": "Governance and privacy across stores are listed among the engineer's duties."
+    },
+    {
+      "id": "roles-12",
+      "text": "Design and build an analytical model, such as a semantic model, for the city council report.",
+      "bucket": "analyst",
+      "why": "Building analytical models for reporting is an analyst duty."
+    },
+    {
+      "id": "roles-13",
+      "text": "Provision and manage the Azure SQL Database behind the rider app.",
+      "bucket": "dba",
+      "why": "The DBA provisions and manages the transactional database systems."
+    },
+    {
+      "id": "roles-14",
+      "text": "Design the data store for analytical workloads, such as a warehouse for the star schema.",
+      "bucket": "engineer",
+      "why": "Data engineers design and implement stores for analytical workloads."
+    },
+    {
+      "id": "roles-15",
+      "text": "Explore the data to find relationships between ride distance and ride duration.",
+      "bucket": "analyst",
+      "why": "Looking for relationships in data is analyst work."
+    },
+    {
+      "id": "roles-16",
+      "text": "Keep the transactional database up and running with consistent performance.",
+      "bucket": "dba",
+      "why": "Keeping databases available and performing well is the DBA's core duty."
+    },
+    {
+      "id": "roles-17",
+      "text": "Define and schedule the pipelines that move data from the operational databases into analytics.",
+      "bucket": "engineer",
+      "why": "Defining and scheduling pipelines is the data engineer's work."
+    },
+    {
+      "id": "roles-18",
+      "text": "Turn raw ride data into insights that match the council's business questions.",
+      "bucket": "analyst",
+      "why": "The analyst turns data into insights based on business requirements."
+    }
+  ]
+}

@@ -3,6 +3,8 @@ import { Link, useParams } from 'react-router'
 import { Inline } from '../components/Inline'
 import { DOMAINS, DOMAIN_BY_ID, GROUPS, GROUP_BY_ID, MODULE_BY_ID, groupsOf } from '../content/blueprint'
 import { ITEMS } from '../content/bank'
+import { DRILL_DECKS } from '../content/drills'
+import { CARDS } from '../content/flashcards'
 import { LESSONS } from '../content/lessons'
 import { lessonComponents } from '../lessons/components'
 import { setLessonRead, useProgress } from '../progress/store'
@@ -75,6 +77,8 @@ function LessonView({ groupId }: { groupId: string }) {
   const domain = DOMAIN_BY_ID.get(group.domainId)!
   const read = lessonsRead.includes(groupId)
   const practiceCount = ITEMS.filter((i) => i.groupId === groupId).length
+  const cardCount = CARDS.filter((c) => c.id.startsWith(`${groupId}-`)).length
+  const drills = DRILL_DECKS.filter((d) => d.groups.includes(groupId))
 
   return (
     <article className="space-y-6">
@@ -159,6 +163,16 @@ function LessonView({ groupId }: { groupId: string }) {
             Browse its questions
           </Link>
         )}
+        {cardCount > 0 && (
+          <Link to={`/flashcards/review?objective=${groupId}`} className="rounded border px-4 py-2">
+            Flashcards for this objective ({cardCount})
+          </Link>
+        )}
+        {drills.map((d) => (
+          <Link key={d.id} to={`/explore/drills/${d.id}`} className="rounded border px-4 py-2">
+            Drill: {d.title}
+          </Link>
+        ))}
       </footer>
 
       <LessonNav groupId={groupId} />

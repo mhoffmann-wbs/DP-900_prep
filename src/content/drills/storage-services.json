@@ -1,0 +1,150 @@
+{
+  "id": "storage-services",
+  "kind": "which",
+  "title": "Which storage service?",
+  "description": "Pick the Azure storage service that fits each Brightspoke file or data need, from Blob and the data lake to file shares, tables and OneLake.",
+  "groups": [
+    "3.1",
+    "1.2"
+  ],
+  "sourceLinks": [
+    "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage",
+    "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/3-azure-data-lake-gen2",
+    "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/3a-one-lake",
+    "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/5-azure-tables"
+  ],
+  "cards": [
+    {
+      "id": "storage-services-01",
+      "prompt": "Keep millions of maintenance photos that the app uploads and reads through an API. Nobody needs to open them like files on a drive.",
+      "answer": "azure-blob-storage",
+      "distractors": [
+        "azure-files",
+        "azure-table-storage",
+        "azure-cosmos-db"
+      ],
+      "why": "Blob storage holds unstructured files such as photos, and applications reach them through the blob API."
+    },
+    {
+      "id": "storage-services-02",
+      "prompt": "Depot laptops on Windows, Linux and macOS must open the shared operations documents like a normal network drive.",
+      "answer": "azure-files",
+      "distractors": [
+        "azure-blob-storage",
+        "azure-data-lake-storage",
+        "azure-table-storage"
+      ],
+      "why": "Azure Files is a cloud file share that clients mount over SMB, so it behaves like a normal drive."
+    },
+    {
+      "id": "storage-services-03",
+      "prompt": "A depot server should keep locally cached copies of the cloud file share's files in step with the share.",
+      "answer": "azure-file-sync",
+      "distractors": [
+        "azure-blob-storage",
+        "azure-data-lake-storage",
+        "onelake"
+      ],
+      "why": "Azure File Sync keeps locally cached copies of shared files in step with the Azure Files share."
+    },
+    {
+      "id": "storage-services-04",
+      "prompt": "Store monthly CSV and Parquet exports in real folders organized by year and month, with permissions set on each folder.",
+      "answer": "azure-data-lake-storage",
+      "distractors": [
+        "azure-blob-storage",
+        "azure-files",
+        "azure-table-storage"
+      ],
+      "why": "With the hierarchical namespace on, blob storage becomes Data Lake Storage Gen2, which has real folders and access control lists. Plain blob folders are only part of the name."
+    },
+    {
+      "id": "storage-services-05",
+      "prompt": "Store dock status as simple key-value rows. The station is the partition key, the dock number is the row key, and no joins are needed.",
+      "answer": "azure-table-storage",
+      "distractors": [
+        "azure-blob-storage",
+        "azure-files",
+        "azure-data-lake-storage"
+      ],
+      "why": "Table storage keeps key-value rows addressed by a partition key plus a row key."
+    },
+    {
+      "id": "storage-services-06",
+      "prompt": "Store each rider's app profile as a flexible JSON document that the app reads with low latency from riders in many cities.",
+      "answer": "azure-cosmos-db",
+      "distractors": [
+        "azure-table-storage",
+        "azure-blob-storage",
+        "azure-files"
+      ],
+      "why": "Cosmos DB is the globally distributed, schema-agnostic NoSQL database for profiles. Table storage holds simple key-value rows, not JSON documents."
+    },
+    {
+      "id": "storage-services-07",
+      "prompt": "Keep old nightly database backups for years at the lowest storage cost. It is fine if reading one takes hours.",
+      "answer": "azure-blob-storage",
+      "distractors": [
+        "azure-files",
+        "azure-table-storage",
+        "azure-cosmos-db"
+      ],
+      "why": "The archive tier of Blob storage has the lowest storage cost, and a blob needs rehydrating before you can read it, which can take up to 15 hours."
+    },
+    {
+      "id": "storage-services-08",
+      "prompt": "Give the whole company one single logical data lake for analytics data. It is created automatically with each Microsoft Fabric tenant.",
+      "answer": "onelake",
+      "distractors": [
+        "azure-data-lake-storage",
+        "azure-blob-storage",
+        "azure-files"
+      ],
+      "why": "OneLake comes automatically with every Fabric tenant. It is built on Data Lake Storage Gen2, but you don't create it inside a storage account."
+    },
+    {
+      "id": "storage-services-09",
+      "prompt": "Brightspoke already has a flat blob storage account but now wants real folders and file-level permissions. Which service results from turning on its hierarchical namespace setting?",
+      "answer": "azure-data-lake-storage",
+      "distractors": [
+        "onelake",
+        "azure-files",
+        "azure-table-storage"
+      ],
+      "why": "Turning on the hierarchical namespace turns blob storage into Data Lake Storage Gen2. The upgrade is one-way."
+    },
+    {
+      "id": "storage-services-10",
+      "prompt": "Azure Databricks must read and process years of Parquet ride history at large scale from a store with a hierarchical file system.",
+      "answer": "azure-data-lake-storage",
+      "distractors": [
+        "azure-files",
+        "azure-table-storage",
+        "azure-cosmos-db"
+      ],
+      "why": "Data Lake Storage Gen2 combines blob scale and cost control with a hierarchical file system that analytics systems such as Databricks connect to."
+    },
+    {
+      "id": "storage-services-11",
+      "prompt": "Bikes report their location and battery every few seconds into a database that an app reads and writes with low latency.",
+      "answer": "azure-cosmos-db",
+      "distractors": [
+        "azure-blob-storage",
+        "azure-files",
+        "azure-file-sync"
+      ],
+      "why": "The Cosmos DB module lists IoT and telemetry as a typical fit, because it ingests high-frequency device data quickly."
+    },
+    {
+      "id": "storage-services-12",
+      "prompt": "Short-term database backups are rarely touched but must still come back within milliseconds when needed, at a lower storage price than the cool tier.",
+      "answer": "azure-blob-storage",
+      "distractors": [
+        "azure-files",
+        "azure-table-storage",
+        "azure-file-sync"
+      ],
+      "why": "The cold access tier of Blob storage is for rarely accessed data that still needs fast retrieval, and it is cheaper to store than cool."
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "id": "real-time-services",
+  "kind": "which",
+  "title": "Which real-time service?",
+  "description": "Match a Brightspoke streaming task to the Fabric Real-Time Intelligence part or Azure service that handles it.",
+  "groups": [
+    "4.2"
+  ],
+  "sourceLinks": [
+    "https://learn.microsoft.com/en-us/training/modules/explore-fundamentals-stream-processing/3-explore-common-elements",
+    "https://learn.microsoft.com/en-us/training/modules/explore-fundamentals-stream-processing/4-fabric-real-time-intelligence"
+  ],
+  "cards": [
+    {
+      "id": "real-time-services-01",
+      "prompt": "Ingest, filter and route the bike and dock telemetry inside Microsoft Fabric, then send it on to a lakehouse or an Eventhouse.",
+      "answer": "fabric-eventstream",
+      "distractors": [
+        "fabric-eventhouse",
+        "fabric-activator",
+        "fabric-real-time-dashboards"
+      ],
+      "why": "An Eventstream moves data: it ingests, routes and transforms streaming events."
+    },
+    {
+      "id": "real-time-services-02",
+      "prompt": "Store recent telemetry in a database built for time-series and event data, queried with KQL.",
+      "answer": "fabric-eventhouse",
+      "distractors": [
+        "fabric-eventstream",
+        "fabric-activator",
+        "fabric-real-time-dashboards"
+      ],
+      "why": "An Eventhouse stores event data and is queried with Kusto Query Language."
+    },
+    {
+      "id": "real-time-services-03",
+      "prompt": "Send an alert automatically when a dock reports that it is full.",
+      "answer": "fabric-activator",
+      "distractors": [
+        "fabric-eventhouse",
+        "fabric-real-time-dashboards",
+        "fabric-real-time-hub"
+      ],
+      "why": "Activator triggers automated actions when streaming data meets conditions you define."
+    },
+    {
+      "id": "real-time-services-04",
+      "prompt": "Show operations a live map of empty docks and low batteries.",
+      "answer": "fabric-real-time-dashboards",
+      "distractors": [
+        "fabric-activator",
+        "fabric-eventhouse",
+        "fabric-eventstream"
+      ],
+      "why": "Real-Time Dashboards are the live visualization part of Real-Time Intelligence."
+    },
+    {
+      "id": "real-time-services-05",
+      "prompt": "Give other teams one central catalog where they can find, explore and share the organization's streaming data sources.",
+      "answer": "fabric-real-time-hub",
+      "distractors": [
+        "fabric-eventstream",
+        "fabric-eventhouse",
+        "fabric-activator"
+      ],
+      "why": "The Real-Time hub is the central catalog of streaming data sources."
+    },
+    {
+      "id": "real-time-services-06",
+      "prompt": "Run a streaming job outside Fabric with a streaming source, a perpetual query and an output. It is a PaaS service.",
+      "answer": "azure-stream-analytics",
+      "distractors": [
+        "azure-event-hubs",
+        "azure-iot-hub",
+        "fabric-eventhouse"
+      ],
+      "why": "Azure Stream Analytics is the PaaS service for streaming jobs of input, query and output, usable outside Fabric."
+    },
+    {
+      "id": "real-time-services-07",
+      "prompt": "Take in a high volume of ride-app events from Brightspoke's own backend, not from devices, delivering events in order within a partition.",
+      "answer": "azure-event-hubs",
+      "distractors": [
+        "azure-iot-hub",
+        "azure-stream-analytics",
+        "fabric-eventhouse"
+      ],
+      "why": "Event Hubs ingests high volumes of event data. IoT Hub is the one optimized for IoT devices."
+    },
+    {
+      "id": "real-time-services-08",
+      "prompt": "Take in events from Brightspoke's bike and dock sensors with a source that is optimized for Internet-of-things devices.",
+      "answer": "azure-iot-hub",
+      "distractors": [
+        "azure-event-hubs",
+        "azure-stream-analytics",
+        "fabric-real-time-dashboards"
+      ],
+      "why": "IoT Hub is similar to Event Hubs but optimized for event data from IoT devices. It is a source, not a processing engine."
+    },
+    {
+      "id": "real-time-services-09",
+      "prompt": "Tomás Herrera's team already writes Apache Spark code and wants to treat the telemetry as a table that keeps growing, using Structured Streaming.",
+      "answer": "azure-databricks",
+      "distractors": [
+        "azure-stream-analytics",
+        "fabric-activator",
+        "azure-iot-hub"
+      ],
+      "why": "Spark Structured Streaming runs on Spark-based services such as Azure Databricks, and suits teams that already use Spark."
+    },
+    {
+      "id": "real-time-services-10",
+      "prompt": "Cover the whole pipeline from data arriving to live visualization and automated action in one Fabric workspace.",
+      "answer": "fabric-real-time-intelligence",
+      "distractors": [
+        "azure-stream-analytics",
+        "azure-event-hubs",
+        "azure-databricks"
+      ],
+      "why": "Real-Time Intelligence is the integrated Fabric toolset from ingestion to visualization and action."
+    },
+    {
+      "id": "real-time-services-11",
+      "prompt": "Tomás Herrera wants to query the last hour of telemetry quickly using Kusto Query Language.",
+      "answer": "fabric-eventhouse",
+      "distractors": [
+        "fabric-eventstream",
+        "fabric-real-time-hub",
+        "azure-event-hubs"
+      ],
+      "why": "KQL queries run on an Eventhouse, the database for time-series and event data."
+    },
+    {
+      "id": "real-time-services-12",
+      "prompt": "When a bike's battery drops below a set level, automatically notify the repair team without anyone watching a screen.",
+      "answer": "fabric-activator",
+      "distractors": [
+        "fabric-real-time-dashboards",
+        "fabric-eventstream",
+        "fabric-real-time-hub"
+      ],
+      "why": "Activator acts on streaming data when your condition is met. Dashboards only display data, and Eventstream only routes it."
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "id": "sql-service-models",
+  "kind": "sort",
+  "title": "IaaS or PaaS?",
+  "description": "Sort each Azure SQL option or responsibility by whether it is infrastructure as a service or platform as a service.",
+  "groups": [
+    "2.2"
+  ],
+  "buckets": [
+    {
+      "id": "iaas",
+      "label": "IaaS"
+    },
+    {
+      "id": "paas",
+      "label": "PaaS"
+    }
+  ],
+  "items": [
+    {
+      "id": "sql-service-models-01",
+      "text": "SQL Server on Azure Virtual Machines.",
+      "bucket": "iaas",
+      "why": "It is the only Azure SQL family member that is IaaS."
+    },
+    {
+      "id": "sql-service-models-02",
+      "text": "Azure SQL Database.",
+      "bucket": "paas",
+      "why": "A fully managed PaaS database."
+    },
+    {
+      "id": "sql-service-models-03",
+      "text": "Brightspoke's team installs the operating system updates and SQL Server updates.",
+      "bucket": "iaas",
+      "why": "With a virtual machine you manage the operating system and SQL Server."
+    },
+    {
+      "id": "sql-service-models-04",
+      "text": "Microsoft applies patches and automated backups so Priya Nair just uses the database.",
+      "bucket": "paas",
+      "why": "In PaaS Microsoft runs the machines, the operating system and the database software."
+    },
+    {
+      "id": "sql-service-models-05",
+      "text": "Azure SQL Managed Instance.",
+      "bucket": "paas",
+      "why": "A whole SQL Server instance in the cloud, with Microsoft automating maintenance."
+    },
+    {
+      "id": "sql-service-models-06",
+      "text": "Full control of the operating system and database settings.",
+      "bucket": "iaas",
+      "why": "Control down to the operating system comes with running your own virtual machine."
+    },
+    {
+      "id": "sql-service-models-07",
+      "text": "Azure Database for PostgreSQL.",
+      "bucket": "paas",
+      "why": "A managed service run by Microsoft."
+    },
+    {
+      "id": "sql-service-models-08",
+      "text": "Priya Nair plans and runs the backups and recovery.",
+      "bucket": "iaas",
+      "why": "On a SQL Server virtual machine, backups and recovery are your job."
+    },
+    {
+      "id": "sql-service-models-09",
+      "text": "Azure Database for MySQL.",
+      "bucket": "paas",
+      "why": "A managed MySQL service with built-in high availability and automatic backups."
+    },
+    {
+      "id": "sql-service-models-10",
+      "text": "An elastic pool where several databases share one pool of resources.",
+      "bucket": "paas",
+      "why": "Elastic pools are an Azure SQL Database option."
+    },
+    {
+      "id": "sql-service-models-11",
+      "text": "Resize the virtual machine's memory, CPU and disk without reinstalling SQL Server.",
+      "bucket": "iaas",
+      "why": "Resizing a virtual machine is something you do yourself in IaaS."
+    },
+    {
+      "id": "sql-service-models-12",
+      "text": "A serverless compute tier that adjusts automatically and can pause when idle.",
+      "bucket": "paas",
+      "why": "Serverless is a compute option of Azure SQL Database."
+    },
+    {
+      "id": "sql-service-models-13",
+      "text": "A hybrid setup with part of the system on-premises and part in a SQL Server virtual machine in Azure.",
+      "bucket": "iaas",
+      "why": "Hybrid setups are listed as a reason to choose SQL Server on a virtual machine."
+    },
+    {
+      "id": "sql-service-models-14",
+      "text": "A fully managed database with automatic updates, point-in-time restore and encryption built in.",
+      "bucket": "paas",
+      "why": "These are chores that Microsoft handles in a PaaS service."
+    },
+    {
+      "id": "sql-service-models-15",
+      "text": "An application that needs operating-system features PaaS does not support.",
+      "bucket": "iaas",
+      "why": "Needing the operating system points to a virtual machine."
+    },
+    {
+      "id": "sql-service-models-16",
+      "text": "The availability guarantee covers the virtual machines, not the SQL Server software on them.",
+      "bucket": "iaas",
+      "why": "With IaaS, the software on the machine is your responsibility."
+    },
+    {
+      "id": "sql-service-models-17",
+      "text": "Automated patching and monitoring on an instance with near-100% SQL Server compatibility.",
+      "bucket": "paas",
+      "why": "Managed Instance is PaaS with automated chores."
+    }
+  ]
+}

@@ -205,7 +205,11 @@ The same as AIF-C01 (see its `CLAUDE.md`), plus:
    - **SQL:** 43 artefacts (`sql` result and error checks plus code dropdowns) match the seed database.
    - **How it was built:** six agents wrote it from a shared brief, using each group's lesson as the fact base. Four review agents then read every item as a picky candidate and changed about 70 of them. They fixed arguable distractors (for example, a defensible single-region distractor, a sink/queue overlap, a swappable primary/composite key pair, and a build list whose order wasn't fixed), giveaways (a stem naming its answer, articles before blanks), out-of-scope distractors (lambda, kappa, medallion in 4.3), padded options, thin explanations, and missing `sourceLinks` on items that state limits, dates or product status.
    - *Known minor weaknesses:* a few weak distractors remain (for example 1.1-020 and 4.3-040). TCL and DQL appear only as wrong options in 2.1.
-5. **Explore I**: drills and sorters, then flashcards.
+5. **Explore I** (done 2026-11-27): drills and flashcards, ported from AIF-C01. The progress store is now version 2, and version 1 data upgrades.
+   - **Drills:** 13 decks written from the lessons: 5 "which service?" decks (61 cards) and 8 sorters (136 items). There's no scope sorter, because Microsoft publishes no service list.
+   - **Flashcards:** 138 built-in cards with 4–5 per bullet, plus 43 generated service cards whose backs carry the catalog's status notes.
+   - **Lesson pages** link to the objective's flashcards and drills.
+   - **Checks:** every page was checked in Chrome at 360 px.
 6. **Explore II**: SQL exercises and the concept simulators.
 7. **Walkthroughs and guides**: Azure and Fabric walkthroughs, the cheat sheet, the exam-day guide (format, partial credit, breaks, closed book, OnVUE rules, +30 min language rule, renewal), and a mobile and accessibility pass.
 

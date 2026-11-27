@@ -1,0 +1,117 @@
+{
+  "id": "batch-or-stream",
+  "kind": "sort",
+  "title": "Batch or streaming?",
+  "description": "Sort each Brightspoke job by whether it processes data in groups or event by event.",
+  "groups": [
+    "4.2"
+  ],
+  "buckets": [
+    {
+      "id": "batch",
+      "label": "Batch"
+    },
+    {
+      "id": "stream",
+      "label": "Streaming"
+    }
+  ],
+  "items": [
+    {
+      "id": "batch-or-stream-01",
+      "text": "A nightly job that summarizes yesterday's rides.",
+      "bucket": "batch",
+      "why": "The data is collected first and processed together on a schedule."
+    },
+    {
+      "id": "batch-or-stream-02",
+      "text": "A live count of empty docks at each station.",
+      "bucket": "stream",
+      "why": "A simple aggregate over the latest data is a streaming task."
+    },
+    {
+      "id": "batch-or-stream-03",
+      "text": "Revenue per plan for September compared with August.",
+      "bucket": "batch",
+      "why": "It needs the whole dataset, is complex and can wait."
+    },
+    {
+      "id": "batch-or-stream-04",
+      "text": "An alert the moment a dock reports it is full.",
+      "bucket": "stream",
+      "why": "Time-critical, per-event reactions are streaming."
+    },
+    {
+      "id": "batch-or-stream-05",
+      "text": "Average rides per station over the whole month.",
+      "bucket": "batch",
+      "why": "It reads the whole dataset, which is batch."
+    },
+    {
+      "id": "batch-or-stream-06",
+      "text": "The average battery level of bikes over the last five minutes.",
+      "bucket": "stream",
+      "why": "A rolling window over recent data is a stream calculation."
+    },
+    {
+      "id": "batch-or-stream-07",
+      "text": "One monthly bill per rider covering all of that month's rides.",
+      "bucket": "batch",
+      "why": "It is like a monthly credit card bill: many purchases processed together."
+    },
+    {
+      "id": "batch-or-stream-08",
+      "text": "Notify the repair team within seconds when a bike's battery drops below a threshold.",
+      "bucket": "stream",
+      "why": "Each event is handled as it arrives, with seconds of latency."
+    },
+    {
+      "id": "batch-or-stream-09",
+      "text": "A complex multi-year analysis that is fine to finish a few hours later.",
+      "bucket": "batch",
+      "why": "Batch handles large datasets and complex analytics, typically with latency of hours."
+    },
+    {
+      "id": "batch-or-stream-10",
+      "text": "The number of lock events in the last 30 seconds.",
+      "bucket": "stream",
+      "why": "A rolling 30-second window is a streaming calculation."
+    },
+    {
+      "id": "batch-or-stream-11",
+      "text": "A scheduled load that fills the warehouse's star schema from the booking database.",
+      "bucket": "batch",
+      "why": "A scheduled load processes data already collected."
+    },
+    {
+      "id": "batch-or-stream-12",
+      "text": "Telemetry that arrives every few seconds from every bike, processed as each message comes in.",
+      "bucket": "stream",
+      "why": "A continual flow of small events handled on arrival is stream processing."
+    },
+    {
+      "id": "batch-or-stream-13",
+      "text": "Rebuilding last quarter's reporting tables from the raw files in one run.",
+      "bucket": "batch",
+      "why": "Processing a stored group of data in one operation is batch."
+    },
+    {
+      "id": "batch-or-stream-14",
+      "text": "A live map that updates the moment a dock changes status.",
+      "bucket": "stream",
+      "why": "Live updates need data processed almost immediately."
+    },
+    {
+      "id": "batch-or-stream-15",
+      "text": "Checking every ride from the past year for duplicates before loading them into the lakehouse.",
+      "bucket": "batch",
+      "why": "Working over a large stored dataset is batch."
+    },
+    {
+      "id": "batch-or-stream-16",
+      "text": "A running average of dock availability that refreshes every few seconds.",
+      "bucket": "stream",
+      "why": "A continuously updated aggregate is typical streaming."
+    }
+  ]
+}
