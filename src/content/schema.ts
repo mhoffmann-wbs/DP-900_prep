@@ -1,0 +1,209 @@
+// Zod schema for question-bank items. Items live as JSON arrays in
+// src/content/questions/<groupId>.json and are rendered generically.
+// Cross-checks against the blueprint and the service catalog (group, objective
+// and service ids) live in the content tests, so this file stays independent
+// of that data.
+import { z } from 'zod'
+
+const nonEmpty = z.string().trim().min(1)
+
+const GROUP_ID = /^[1-4]\.[1-4]$/
+
+const option = z.object({
+  text: nonEmpty,
+  correct: z.boolean(),
+  /** Why this option is right, or why it misses the stated requirement. */
+  rationale: nonEmpty,
+})
+
+export const COUNT_WORDS = ['', 'ONE', 'TWO', 'THREE', 'FOUR'] as const
+
+/** Fields every question has, including case-study parts. */
+const questionBase = {
+  /** Bullet ids this question tests, e.g. ["2.1.2"]. */
+  objectives: z.array(z.string().regex(/^[1-4]\.[1-4]\.\d+$/)).min(1),
+  stem: nonEmpty,
+  explanation: nonEmpty,
+}
+
+const singleBody = z.object({
+  ...questionBase,
+  kind: z.literal('single'),
+  options: z.array(option).length(4),
+})
+
+const multiBody = z.object({
+  ...questionBase,
+  kind: z.literal('multi'),
+  /** How many options to pick; the stem must say "(Select TWO.)" etc. */
+  select: z.number().int().min(2).max(3),
+  options: z.array(option).min(5).max(6),
+})
+
+/** Hot area, statement form: each statement is answered Yes or No. */
+const yesnoBody = z.object({
+  ...questionBase,
+  kind: z.literal('yesno'),
+  statements: z.array(z.object({ text: nonEmpty, answer: z.boolean(), rationale: nonEmpty })).length(3),
+})
+
+/** The `{{n}}` placeholders in a dropdown template, in order of appearance. */
+export const BLANK = /\{\{(\d)\}\}/g
+
+/** Hot area, sentence-completion form: each `{{n}}` in `template` is a dropdown. */
+const dropdownBody = z.object({
+  ...questionBase,
+  kind: z.literal('dropdown'),
+  /** A sentence or SQL snippet with placeholders {{1}}, {{2}}… */
+  template: nonEmpty,
+  /** Render the template as code (SQL) rather than prose. */
+  code: z.boolean().optional(),
+  blanks: z.array(z.object({ options: z.array(nonEmpty).min(3).max(4), answer: nonEmpty })).min(1).max(3),
+})
+
+const base = {
+  /** `${groupId}-NNN`, e.g. "2.1-014". */
+  id: z.string().regex(/^[1-4]\.[1-4]-\d{3}$/),
+  groupId: z.string().regex(GROUP_ID),
+  /** Catalog ids of the Azure and Microsoft services the item is about (services.ts). */
+  services: z.array(z.string()).optional(),
+  /** Microsoft pages backing facts such as limits, tiers, prices or product status. */
+  sourceLinks: z.array(z.url()).optional(),
+}
+
+const single = singleBody.extend(base)
+const multi = multiBody.extend(base)
+const yesno = yesnoBody.extend(base)
+const dropdown = dropdownBody.extend(base)
+
+/** Drag and drop: each target gets one value. */
+const match = z.object({
+  ...base,
+  ...questionBase,
+  kind: z.literal('match'),
+  pairs: z.array(z.object({ target: nonEmpty, value: nonEmpty })).min(3).max(5),
+  /** Extra values that fit no target. */
+  distractors: z.array(nonEmpty).max(3).optional(),
+  /** Values may be used more than once (the stem must say so). */
+  reuseValues: z.boolean().optional(),
+})
+
+/** Build list: arrange steps, optionally picked from a longer list. */
+const order = z.object({
+  ...base,
+  ...questionBase,
+  kind: z.literal('order'),
+  /** The steps in the correct order; the learner starts from a scrambled order. */
+  steps: z.array(nonEmpty).min(3).max(6),
+  /** Steps that belong in no position. */
+  distractors: z.array(nonEmpty).max(3).optional(),
+})
+
+const casePart = z.discriminatedUnion('kind', [singleBody, multiBody, yesnoBody, dropdownBody])
+
+const caseStudy = z.object({
+  ...base,
+  kind: z.literal('case'),
+  /** Tabs shown above every part, e.g. Overview, Existing environment, Requirements. */
+  scenario: z.array(z.object({ heading: nonEmpty, body: nonEmpty })).min(1).max(4),
+  parts: z.array(casePart).min(3).max(5),
+})
+
+type Question = z.infer<typeof casePart>
+type Path = (string | number)[]
+
+const issue = (ctx: z.RefinementCtx, path: Path, message: string) => ctx.addIssue({ code: 'custom', path, message })
+
+const hasDuplicates = (xs: string[]) => new Set(xs.map((x) => x.trim().toLowerCase())).size !== xs.length
+
+function checkQuestion(q: Question, ctx: z.RefinementCtx, path: Path) {
+  switch (q.kind) {
+    case 'single':
+    case 'multi': {
+      const correct = q.options.filter((o) => o.correct).length
+      const want = q.kind === 'single' ? 1 : q.select
+      if (correct !== want) issue(ctx, path, `has ${correct} correct options, expected ${want}`)
+      if (q.kind === 'multi' && !q.stem.includes(`(Select ${COUNT_WORDS[want]}.)`))
+        issue(ctx, path, `stem must say "(Select ${COUNT_WORDS[want]}.)"`)
+      if (hasDuplicates(q.options.map((o) => o.text))) issue(ctx, path, 'has duplicate options')
+      break
+    }
+    case 'yesno':
+      if (hasDuplicates(q.statements.map((s) => s.text))) issue(ctx, path, 'has duplicate statements')
+      break
+    case 'dropdown': {
+      const numbers = [...q.template.matchAll(BLANK)].map((m) => Number(m[1]))
+      const want = q.blanks.map((_, i) => i + 1)
+      if (numbers.join() !== want.join()) issue(ctx, path, `template must contain ${want.map((n) => `{{${n}}}`).join(', ')} once each, in order`)
+      q.blanks.forEach((b, i) => {
+        if (!b.options.includes(b.answer)) issue(ctx, [...path, 'blanks', i], 'answer must be one of the options')
+        if (hasDuplicates(b.options)) issue(ctx, [...path, 'blanks', i], 'has duplicate options')
+      })
+      break
+    }
+  }
+}
+
+export const itemSchema = z
+  .discriminatedUnion('kind', [single, multi, yesno, dropdown, match, order, caseStudy])
+  .superRefine((item, ctx) => {
+    if (!item.id.startsWith(`${item.groupId}-`)) issue(ctx, ['id'], `id must start with "${item.groupId}-"`)
+    switch (item.kind) {
+      case 'case':
+        item.parts.forEach((part, i) => checkQuestion(part, ctx, ['parts', i]))
+        break
+      case 'order':
+        if (hasDuplicates([...item.steps, ...(item.distractors ?? [])])) issue(ctx, ['steps'], 'has duplicate steps')
+        break
+      case 'match': {
+        const values = item.pairs.map((p) => p.value)
+        if (hasDuplicates(item.pairs.map((p) => p.target))) issue(ctx, ['pairs'], 'has duplicate targets')
+        if (!item.reuseValues && hasDuplicates(values)) issue(ctx, ['pairs'], 'reuses a value without reuseValues')
+        if ((item.distractors ?? []).some((d) => values.some((v) => v.trim().toLowerCase() === d.trim().toLowerCase())))
+          issue(ctx, ['distractors'], 'a distractor is also a correct value')
+        break
+      }
+      default:
+        checkQuestion(item, ctx, [])
+    }
+  })
+
+export const itemFileSchema = z.array(itemSchema)
+
+export type Item = z.infer<typeof itemSchema>
+export type ItemKind = Item['kind']
+export type CasePart = Question
+
+/** The core kinds are always shown; these sit behind the extended-kinds toggle. */
+export const EXTENDED_KINDS: readonly ItemKind[] = ['match', 'order', 'case']
+export const isExtended = (item: Item) => EXTENDED_KINDS.includes(item.kind)
+
+/** Objective ids an item tests (case items: the union of their parts'). */
+export const itemObjectives = (item: Item): string[] =>
+  item.kind === 'case' ? [...new Set(item.parts.flatMap((p) => p.objectives))] : item.objectives
+
+/** Exam questions an item counts as in the mock: one per case part, otherwise one. */
+export const scoredCount = (item: Item) => (item.kind === 'case' ? item.parts.length : 1)
+
+/**
+ * Points an item is worth. Microsoft gives "one point for each correctly answered
+ * component" on most multi-part questions; build lists are all-or-nothing here
+ * because Microsoft doesn't say how they are scored (PLAN.md §2).
+ */
+export function maxPoints(item: Item | Question): number {
+  switch (item.kind) {
+    case 'single':
+    case 'order':
+      return 1
+    case 'multi':
+      return item.select
+    case 'yesno':
+      return item.statements.length
+    case 'dropdown':
+      return item.blanks.length
+    case 'match':
+      return item.pairs.length
+    case 'case':
+      return item.parts.reduce((n, p) => n + maxPoints(p), 0)
+  }
+}

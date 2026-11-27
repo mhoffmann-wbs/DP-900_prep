@@ -1,0 +1,99 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project status
+
+Phase 0 (scaffold) is done. It covers the tooling, the Pages deploy, the blueprint, the service catalog, the item schema, the content tests and scripts, and a home page showing the skills measured. The quiz engine, SQL runtime, lessons, question bank, progress store and Explore pillar don't exist yet. **`PLAN.md` is the build plan and sets the order of work.** It records the decisions made, the blueprint → content map, the item kinds, the SQL runtime, the Explore pillar and the phases. As parts get built, describe them here (commands, file layout, gotchas), and mark phases done in `PLAN.md` §8 with the date.
+
+## Purpose
+
+**DP-900_prep** is a self-study web app for the **Microsoft Certified: Azure Data Fundamentals (DP-900)** exam, written in English for non-technical learners. It has three pillars:
+- **Learn**: one lesson per objective group (11).
+- **Check**: practice, the question bank, a mock exam of 50 items in 45 minutes (all scored, with partial credit), and flashcards.
+- **Explore**: an in-browser PostgreSQL playground (PGlite) with auto-graded SQL exercises, concept simulators, service drills and optional Azure/Fabric walkthroughs.
+
+Every scenario uses one invented company, **Brightspoke**, a city e-bike sharing service.
+
+## Sister apps: port, don't rewrite
+
+This is the fourth app in a family that shares one structure, stack and set of conventions:
+- `../AIF-C01` (repo and Pages path `AIF-C01_prep`) is **the template**: a non-coding cloud exam for non-technical learners. Copy its tooling, `.github/workflows/deploy.yml`, `Layout.tsx` nav groups, quiz engine (`src/quiz/`), progress store, drills, flashcards, sims registry, walkthroughs, guides and content scripts, then adapt them. Its `CLAUDE.md` describes each piece.
+- `../PCEP_prep` is the model for an in-browser runtime that also runs in Node for tests (Pyodide there, PGlite here) and for verifying every stated output against the real engine.
+- `../LE-010_prep` has the same conventions plus a terminal emulator.
+
+When a convention here is unclear, follow what those apps do.
+
+## Authoritative sources
+
+- The study guide, "Skills measured as of July 21, 2026", is the single source of truth for domains, weights (ranges), objective groups and bullets. `src/content/blueprint.ts` holds them verbatim. When the change log shows a new revision, update the blueprint first; the content tests then show what has to follow. The URLs for the guide, the certification page, course DP-900T00, exam duration, scoring and online exams are listed at the top of `PLAN.md`.
+- Microsoft publishes no service list, so `services.ts` is built from the bullets and the DP-900T00 modules, and each entry cites its docs page.
+- The footer and README say "Not affiliated with or endorsed by Microsoft."
+
+## Architecture
+
+- **Stack**: Vite 8, React 19, TypeScript 7, Tailwind v4, React Router 8 (imported from `react-router`), Zod 4, MDX (`@mdx-js/rollup` with `remark-gfm`; wired up but not used yet), Vitest 5 with RTL, and oxlint. PGlite joins in phase 2. The app is a static SPA.
+- **Deploy**: `.github/workflows/deploy.yml` lints, tests, builds with `BASE_PATH=/DP-900_prep/`, copies `index.html` to `404.html` for deep links, and publishes to GitHub Pages on every push to `main`.
+- **Pages** are lazy-loaded in `src/app/routes.tsx`. Keep content imports out of `routes.tsx`, `Layout.tsx` and `main.tsx`. Add a pillar's nav entry to `NAV` in `Layout.tsx` when its pages exist (AIF-C01's later `NAV_GROUPS` dropdowns are the target shape).
+- **Theme**: colour tokens (`brand` teal, `brand-dark`, `accent` yellow, `chalk`, `page`, `header`, `code`) are set in `src/index.css` via `@theme`. Dark mode follows the OS by remapping the tokens and the slate scale once, so components don't use `dark:` variants. Don't use Microsoft's colours or logos.
+- **`src/content/blueprint.ts`**:
+  - `SOURCES` holds the URLs. `DOMAINS` carry weight ranges (`weight.min`/`max`; domain 4 also has `glanceTitle`). `GROUPS` are the 11 objective groups, with ids `<domain>.<n>`, the DP-900T00 `modules` that teach them, and their bullets (`objectives`, ids `<groupId>.<n>`). Every text is verbatim and the numbering is the app's own.
+  - `LEARN_MODULES` lists the 9 course modules, with URLs and exercise requirements. `AUDIENCE` holds the study guide's audience profile.
+  - `EXAM_FORMAT`: 40–60 items, 45 min (65 min seat time), 1–1,000, pass at 700. `MOCK` is 50 items in 45 min.
+  - All allocations use `weightMid()`: `allocateItems()` (mock: 15 · 12 · 9 · 14) and `questionTarget()` (650 by domain, then by bullet count). `estimateScaledScore()` is linear on 1–1,000; always label it an estimate.
+- **`src/content/services.ts`**: 36 products from the bullets and the modules, grouped by `category`. Each has a `oneLiner` (following the module wording), a Learn overview `url`, the `modules` that name it, an optional `featureOf` (APIs and components, e.g. Cosmos DB APIs, Fabric items) and an optional `status` (`retiring`, `successor` or `note`, from the overview page). An entry with no modules must explain why in `status`; Synapse is the only one. Questions tag services by `id`.
+- **`src/content/schema.ts`**: a Zod union of seven item kinds:
+
+  | Kind | Shape | Points |
+  |---|---|---|
+  | `single` | 4 options | 1 |
+  | `multi` | 5–6 options; the stem must contain "(Select TWO.)" etc. | `select` |
+  | `yesno` | 3 `statements`, each with `answer` and `rationale` | 3 |
+  | `dropdown` | `template` with `{{1}}`…`{{3}}` in order; `blanks` of 3–4 `options` and an `answer`; `code: true` renders SQL | per blank |
+  | `match` | `pairs` of `target` → `value`, optional `distractors`; `reuseValues` allows repeated values | per pair |
+  | `order` | `steps` in the correct order, optional `distractors` | 1 |
+  | `case` | `scenario` tabs (`heading`, `body`) and 3–5 `parts` of the first four kinds | sum of the parts |
+
+  - Ids are `<groupId>-NNN`, and the field is `groupId`. Every question part has `objectives[]` (bullet ids). Items may have `services[]` and `sourceLinks[]`. A `sql` field for executed items arrives with the runtime.
+  - Helpers: `EXTENDED_KINDS`/`isExtended` (`match`, `order` and `case` sit behind the toggles), `itemObjectives()`, `scoredCount()` (mock questions: one per case part) and `maxPoints()`.
+- **Questions**: `src/content/questions/<groupId>.json`, one array per group, loaded through `import.meta.glob` in `bank.ts`. `bank.test.ts` checks that each file holds only its own group, ids are unique, bullets belong to the item's group, services exist and the quality checks pass.
+- **`src/content/quality.ts`**: the anti-giveaway checks, including on case parts:
+  - no key letter in more than 40% of single-select questions
+  - the key is the longest option in 15–40% of them
+  - at most 25% of yes/no sets are all Yes or all No
+  - no duplicates, compared on content (statements, template, targets, steps or scenario), because yes/no and dropdown stems are boilerplate
+  - no option letters in explanations or rationales
+- **Tests**:
+  - Tests run in Node. Component tests start with `// @vitest-environment jsdom`.
+  - Vitest runs without globals, so `src/test/setup.ts` registers `cleanup` itself.
+  - `src/test/fixtures.ts` has one valid Brightspoke item per kind.
+  - `src/pages/pages.test.tsx` renders the real routes with `createMemoryRouter` and waits for the lazy page's `h1`, so every page needs one.
+
+## Rules that span the codebase
+
+- **Content is data.** Lessons, questions, flashcards, drills, SQL exercises and walkthroughs are files under `src/content/`, validated with Zod and rendered generically. Simulators are the one exception: their interaction is a component in `src/sims/<simId>/`, while their copy stays data.
+- **Azure facts are never written from memory.** Products get renamed and retired (Synapse vs. Fabric, MariaDB, Cosmos DB for PostgreSQL), and free tiers, limits and prices change. Check them against Microsoft Learn or docs pages, cite them in `sourceLinks` or the lesson's `links`, and run `npm run content:links`.
+- **Never trust a hand-written SQL result.** Every lesson cell, exercise solution and `sql` item runs against the Brightspoke seed database in PGlite during tests. Use standard SQL that runs in Postgres. T-SQL-only syntax appears only in items about dialects, and those items aren't executed.
+- Partial credit: `multi`, `yesno`, `dropdown`, `match` and `case` score a point per component, and `order` is all-or-nothing. Practice counts an item as correct only with all its points.
+- Write every question for this app. Never reproduce live exam content (candidates are under NDA), the official practice assessment or question dumps. Explanations say why the key fits the requirement and why each distractor misses it, without option letters.
+- Ids are stored in progress (items `<groupId>-NNN`, flashcards, drill cards, exercises and walkthrough steps), so append and never renumber.
+- The app is static: no backend, no Azure calls, no credentials. Walkthroughs run in the learner's own account, are optional, state their cost and end with teardown.
+- `src/progress/store.ts` will be the only module that touches `localStorage` (key `dp900:progress`). It is versioned: on a shape change, bump `VERSION`, add a migration and keep the Zod schema in step.
+- Use router `Link`s, never root-relative `<a href="/…">`: Pages serves the app under `/DP-900_prep/`.
+
+## Commands
+
+```bash
+npm run dev               # Vite dev server
+npm run build             # tsc -b + production build (BASE_PATH=/DP-900_prep/ for Pages)
+npm run lint              # oxlint
+npm run typecheck         # tsc -b
+npm test                  # Vitest, run once
+npx vitest run src/content/schema.test.ts   # single file
+npx vitest run -t "allocates"               # single test by name
+npm run content:status    # items per group vs. target, bullets below 8 items, kind mix
+npm run content:quality   # anti-giveaway checks
+npm run content:links     # fetch every cited URL (needs network; not part of npm test)
+```
+
+`content:sql` (every SQL artefact against PGlite) arrives in phase 2. The scripts run TypeScript directly with Node, so imports in `scripts/` use `.ts` extensions. Vitest caches `import.meta.glob` results: if a new question file doesn't show up in tests, run `npx vitest --clearCache`.
