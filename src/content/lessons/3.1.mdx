@@ -1,0 +1,153 @@
+export const meta = {
+  groupId: '3.1',
+  updated: '2026-11-27',
+  tldr: 'Azure Storage holds nonrelational data in a storage account. Blob storage keeps unstructured files in containers, with block, page and append blobs and hot, cool, cold and archive tiers; turning on a hierarchical namespace makes it Data Lake Storage Gen2. Azure Files offers cloud file shares over SMB or NFS, and Table storage keeps key-value rows identified by a partition key and a row key.',
+  objectivesCovered: ['3.1.1', '3.1.2', '3.1.3'],
+  links: [
+    { title: 'Learn: Explore Azure Storage for nonrelational data, introduction', url: 'https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/1-introduction' },
+    { title: 'Learn: Explore Azure blob storage', url: 'https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage' },
+    { title: 'Learn: Explore Azure Data Lake Storage Gen2', url: 'https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/3-azure-data-lake-gen2' },
+    { title: 'Learn: Explore Microsoft OneLake in Fabric', url: 'https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/3a-one-lake' },
+    { title: 'Learn: Explore Azure Files', url: 'https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/4-azure-files' },
+    { title: 'Learn: Explore Azure Tables', url: 'https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/5-azure-tables' },
+    { title: 'Learn: Module summary', url: 'https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/8-summary' },
+  ],
+}
+
+## Big idea
+
+Not everything a business keeps fits neatly into rows and columns. Brightspoke also has photos of damaged bikes, PDF invoices, nightly backup files, spreadsheets of depot stock and a quick list of which docks are empty. Microsoft's course notes that many applications "don't need the rigid structure of a relational database" and use **nonrelational** (often called **NoSQL**) storage instead.
+
+**Azure Storage** is the family of services for this. You create a **storage account**, a top-level container for your data in Azure, and inside it you can use three kinds of storage:
+
+| Service | What it stores | Think of it as |
+|---|---|---|
+| **Blob storage** | Unstructured files of any size (images, documents, backups, exports) | A giant filing cabinet for files |
+| **Azure Files** | Files in folders, shared with many computers | A network drive in the cloud |
+| **Table storage** | Key-value rows with a flexible shape | A very simple lookup table |
+
+This lesson covers those three, plus **Data Lake Storage Gen2** (blob storage with real folders) and the module's short unit on **OneLake**.
+
+## Key concepts
+
+### Azure Blob storage
+
+**Blob** stands for **binary large object**: a file of any type, treated as a block of bytes. Blob storage is Azure's service for storing massive amounts of **unstructured** data (data with no fixed shape, see objective 1.1). Applications read and write blobs through the Azure blob storage API.
+
+**Containers.** In a storage account, blobs live in **containers**, which group related blobs. Brightspoke might have one container for maintenance photos and another for invoices. You control who may read and write at the container level. The module says **Microsoft Entra ID** sign-in is the recommended method, with permissions assigned through **Azure role-based access control (RBAC)**, a system for deciding who can perform which actions on Azure resources.
+
+**Virtual folders.** You can name a blob `2026/09/bike-17.jpg` and tools will show folders `2026` and `09`. By default, though, those folders are only a "/" character in the blob's name. They are purely virtual, so you cannot set access or run bulk operations on a folder. (Hold that thought for the data lake section.)
+
+**Three blob types.**
+
+| Type | How it works | Used for |
+|---|---|---|
+| **Block blob** | Handled as a set of blocks; the block is the smallest unit read or written | Discrete, large binary objects that change infrequently: photos, invoices, exports |
+| **Page blob** | A collection of fixed-size 512-byte pages, optimized for random reads and writes of single pages | Azure uses page blobs for virtual machine disks |
+| **Append blob** | A block blob optimized for adding blocks to the end only; existing blocks cannot be updated or deleted | Log files that only grow |
+
+**Access tiers.** Not all data is used equally. A tier balances **storage cost** against **access cost and delay** (latency). There are four:
+
+| Tier | Best for | Minimum stay before early-deletion penalty | Read delay |
+|---|---|---|---|
+| **Hot** (the default) | Data used frequently, kept on high-performance media | None stated | A few milliseconds |
+| **Cool** | Data accessed infrequently; lower storage cost, higher access cost than hot | 30 days | A few milliseconds |
+| **Cold** | Data rarely accessed or modified but still needing fast retrieval, such as short-term backups; cheaper to store and costlier to access than cool | 90 days | A few milliseconds |
+| **Archive** | Historical data that must be kept but is rarely needed; lowest storage cost | 180 days | Up to 15 hours |
+
+Archive blobs are effectively **offline**. To read one, you first change its tier to hot, cool or cold, a process called **rehydration**, and you can read the blob only when rehydration finishes. You can also move a blob from cool back to hot.
+
+A **lifecycle management policy** automates this: based on the number of days since a blob was modified, it can move blobs from hot to cool to cold to archive and can delete outdated ones.
+
+**Redundancy.** Azure keeps copies of your data. The module lists locally redundant storage (**LRS**: three copies in one datacenter), zone-redundant storage (**ZRS**: copies across three availability zones in one region), and geo-redundant options (**GRS** and **GZRS**) that copy asynchronously to a second region hundreds of miles away, with read-access variants (RA-GRS, RA-GZRS).
+
+### Data Lake Storage Gen2 and OneLake
+
+A **data lake** is a store that holds large volumes of raw data in many formats for later analysis (objective 4.1 returns to this). **Azure Data Lake Storage Gen2** is a data lake built into Azure Storage. It combines blob storage's scale and cost control, including tiers and lifecycle management, with a **hierarchical file system** compatible with major analytics systems. Azure Databricks, for example, can connect to it and process huge volumes of data.
+
+You get it by turning on the **hierarchical namespace** setting of a storage account, when you create it or by upgrading an existing account. Upgrading is **one-way**: you cannot go back to a flat namespace. With the setting on, folders become real objects, and you can also set **access control lists (ACLs)**, which are fine-grained read, write and execute permissions on individual files and folders, separate from RBAC.
+
+(Newer Microsoft docs drop the "Gen2" and just say Azure Data Lake Storage; the exam module still uses "Gen2".)
+
+**OneLake** is the module's next unit. It is a single, unified, **logical** data lake for a whole organization. Every **Microsoft Fabric** tenant gets one automatically, and it is built on Azure Data Lake Storage Gen2. Its pitch: all analytics data in one place, usable by several analytical engines without moving or copying it. Different parts of the organization manage their own data in **workspaces**. It stores tables in open formats (Delta Parquet or Iceberg) and supports the existing Data Lake Storage Gen2 APIs and SDKs. You can browse it from Windows with the OneLake file explorer. You'll meet Fabric properly in objective 4.1.
+
+### Azure Files
+
+On-premises offices often use **file shares**: a folder on one computer that other people and programs can open over the network. That stops scaling well as users multiply or sites spread out. **Azure Files** is cloud-based network shares, so the organization avoids hardware costs and maintenance and gets highly available, scalable storage for files.
+
+You create file shares inside a storage account. You can upload files through the Azure portal or tools such as **AzCopy** (a command-line copy utility), and the **Azure File Sync** service can keep locally cached copies of shared files in step with the cloud.
+
+Azure Files supports two **protocols** (agreed rules for how computers talk to each other):
+
+| Protocol | Used by | Notes |
+|---|---|---|
+| **SMB** (Server Message Block) | Windows, Linux and macOS | The common choice across operating systems |
+| **NFS** (Network File System) | Linux clients; not supported on Windows | Needs the SSD tier and access through a private endpoint or service endpoint in a virtual network |
+
+There are two **media tiers**: **HDD** (hard disks) and **SSD** (solid-state disks, with more throughput at a higher price). The module also states size limits for shares and files; check the linked Learn unit for the current figures rather than memorizing them.
+
+The key difference from Blob storage: Azure Files behaves like a normal drive with real folders that people can open from their computers, while Blob storage is accessed by applications through an API.
+
+### Azure Table storage
+
+**Azure Table storage** is a NoSQL service with tables of **key/value** items. Each item is a row, with columns for its data. The module warns: don't think of it as a relational table. It stores **semi-structured** data: every row needs a unique key and gets a **timestamp** recording its last modification, but otherwise the columns can **vary from row to row**. There are no foreign keys, relationships, views or stored procedures.
+
+Data is usually **denormalized**: one row holds everything about a logical entity (a customer with several phone numbers, for instance), instead of being split over several tables as in objective 2.1.
+
+**The key has two parts:**
+
+- The **partition key** chooses the **partition**, a group of related rows that are stored together. Partitions are independent, and a table can have any number of them. Including the partition key in a search narrows what the system must examine, which speeds queries up.
+- The **row key** is unique within its partition. Rows in a partition are stored in row key order.
+
+This lets applications run fast **point queries** (find one row) and **range queries** (fetch a contiguous block of rows in a partition).
+
+| Partition key | Row key | Status | Free docks |
+|---|---|---|---|
+| Harbourside | Dock-01 | ok | 4 |
+| Harbourside | Dock-02 | broken | |
+| Millbrook | Dock-01 | ok | 7 |
+
+(Invented example. Note that the second row simply has no free-docks value; rows don't have to match.)
+
+**Status note.** The module says the same concepts apply to **Azure Cosmos DB for Table**, a newer service that stores data in the same key/value format with higher performance and availability, global distribution and automatic secondary indexes. Table storage itself remains available, and you meet Cosmos DB in objective 3.2.
+
+## At Brightspoke
+
+- **Blob storage**: Tomás Herrera lands maintenance photos and invoice PDFs in block blobs, one container per kind, using a **hot** tier for the current month. A lifecycle policy moves them to **cool**, then **cold**, and nightly database backups past the retention window go to **archive**. If Priya Nair ever needs a very old backup, it must be rehydrated first, which can take hours.
+- **Data lake**: monthly CSV and Parquet exports for Mei Lin's analysis live in a storage account with the hierarchical namespace enabled (Data Lake Storage Gen2), organized as real folders by year and month with permissions per folder.
+- **Azure Files**: shared operations documents and the depot spreadsheets sit in a file share that depot laptops open like a normal drive over SMB.
+- **Table storage**: a simple "dock status by station" lookup uses the station as partition key and the dock number as row key. No joins are needed, only fast lookups. (Rider profiles, which need richer queries and global reach, are in Cosmos DB, lesson 3.2.)
+
+## Azure services
+
+<Services ids={['azure-storage', 'azure-blob-storage', 'azure-data-lake-storage', 'onelake', 'azure-files', 'azure-table-storage', 'azure-file-sync']} />
+
+## Exam traps
+
+<Callout title="Blob vs. Files vs. Table">
+Unstructured files accessed through an API (images, backups): Blob. A shared drive that computers mount over SMB or NFS: Azure Files. Key-value rows addressed by partition key and row key: Table storage.
+</Callout>
+
+<Callout title="Cool vs. cold vs. archive">
+Hot, cool and cold are read within milliseconds. Archive is offline: you must rehydrate the blob to another tier first, which can take up to 15 hours. Minimum stays before early-deletion penalties are 30 days (cool), 90 days (cold) and 180 days (archive).
+</Callout>
+
+<Callout title="Blob folders are virtual until you enable the hierarchical namespace">
+Without it, a "/" in the blob name only looks like a folder. Enabling the hierarchical namespace creates Data Lake Storage Gen2, with real folders and ACLs. Upgrading an account is one-way.
+</Callout>
+
+<Callout title="Block, page and append blobs">
+Block: large files that rarely change. Page: random read/write, such as virtual machine disks. Append: add to the end only, such as logs.
+</Callout>
+
+<Callout title="SMB vs. NFS">
+SMB works across Windows, Linux and macOS. NFS is for Linux clients and is not supported on Windows.
+</Callout>
+
+<Callout title="A table in Table storage is not a relational table">
+It has no foreign keys, joins, views or stored procedures, and rows can have different columns. The key is partition key plus row key. Azure Cosmos DB for Table is the newer service with the same concepts.
+</Callout>
+
+<Callout title="OneLake belongs to Fabric">
+OneLake is created automatically with each Microsoft Fabric tenant and is built on Azure Data Lake Storage Gen2. It isn't something you create inside a storage account.
+</Callout>

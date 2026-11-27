@@ -1,0 +1,186 @@
+export const meta = {
+  groupId: '4.1',
+  updated: '2026-11-27',
+  tldr: 'Large-scale analytics copies data from many sources into an analytical store (a data warehouse, a data lake or a lakehouse), usually through ETL or ELT pipelines, then models it for reports. Warehouses use fact and dimension tables in a star schema; lakes keep files and apply a schema on read; lakehouses combine both with Delta Lake. On Azure the two main platforms are Microsoft Fabric (SaaS, built on OneLake) and Azure Databricks (Apache Spark).',
+  objectivesCovered: ['4.1.1', '4.1.2', '4.1.3'],
+  links: [
+    { title: 'Learn: Explore fundamentals of large-scale analytics (introduction)', url: 'https://learn.microsoft.com/en-us/training/modules/examine-components-of-modern-data-warehouse/1-introduction' },
+    { title: 'Learn: Describe data warehousing architecture', url: 'https://learn.microsoft.com/en-us/training/modules/examine-components-of-modern-data-warehouse/2-describe-warehousing' },
+    { title: 'Learn: Explore data ingestion pipelines', url: 'https://learn.microsoft.com/en-us/training/modules/examine-components-of-modern-data-warehouse/3-data-ingestion-pipelines' },
+    { title: 'Learn: Explore analytical data stores', url: 'https://learn.microsoft.com/en-us/training/modules/examine-components-of-modern-data-warehouse/4-analytical-data-stores' },
+    { title: 'Learn: Summary (large-scale analytics module)', url: 'https://learn.microsoft.com/en-us/training/modules/examine-components-of-modern-data-warehouse/7-summary' },
+  ],
+}
+
+## Big idea
+
+Brightspoke's booking database is built to record rides quickly and correctly. It is not built to answer "How did evening rides in each district change over the year, by plan?" Those questions scan huge amounts of history, and they shouldn't slow down the app that riders are using at the same moment.
+
+So organizations build a separate **large-scale analytics** solution. The Learn module describes it as a blend of two older ideas:
+
+- **Conventional data warehousing**: copy data from transactional systems into a relational database whose schema is designed for querying, to support business intelligence (BI).
+- **Big data analytics**: take large volumes of data in many formats, loaded in batches or captured as real-time streams, store it in a **data lake**, and process it with distributed engines such as **Apache Spark**.
+
+Blending a flexible lake with warehouse-style SQL gave rise to the **data lakehouse**. This objective covers how data gets in (ingestion and processing), where it lives (analytical stores) and which Azure services do the work (Microsoft Fabric and Azure Databricks).
+
+## Key concepts
+
+### The elements of a large-scale analytics solution
+
+The module names these layers. The first two are the exam bullets, and the rest give context.
+
+| Layer | What it does |
+|---|---|
+| **Data ingestion and processing** | Loads data from transactional stores, files, streams and other sources into a lake or warehouse, and cleans and reshapes it |
+| **Analytical data store** | Holds the data in a form built for analysis |
+| **Analytical data model** | Makes the data easier to report on |
+| **Data visualization** | Reports, dashboards and charts (lesson 4.3) |
+| **AI-assisted analytics** | Natural-language helpers such as Copilot in Fabric and Power BI, and Genie in Azure Databricks |
+
+On the model layer, the module notes that analysts historically built **cubes**, which pre-added up numbers along dimensions such as product and region. Today's preferred approach is a **semantic model**, the tabular model behind Power BI and Fabric. It defines tables, relationships and calculations written in **DAX** (Data Analysis Expressions, a formula language), and the totals are computed when the report is run rather than stored in advance. In Fabric, a semantic model can use **Direct Lake** mode to read Delta tables in OneLake directly, without importing another copy.
+
+### Data ingestion and processing
+
+**Ingestion** is getting data from where it is created into the analytical store. Two kinds exist: **batch** processing of data that has already been collected, and **real-time** processing of streams as events arrive (lesson 4.2). Because volumes are high, the processing is often done by distributed systems, meaning clusters of many machines working in parallel.
+
+During loading, data is cleaned, filtered and restructured. The order of the steps gives two patterns:
+
+| Pattern | Order | Meaning |
+|---|---|---|
+| **ETL** | Extract, **transform**, load | Data is reshaped *before* it lands in the analytical store |
+| **ELT** | Extract, load, **transform** | Data is copied into the store first and reshaped *there* |
+
+Either way, the result is a structure optimized for analytical queries. A **pipeline** is the automated workflow that does this. It is made of **activities** (steps that act on data), which run in sequence or in parallel and reach sources and destinations through connections.
+
+The module presents several ways into Microsoft Fabric's storage layer, **OneLake**:
+
+| Option | What it does | When it fits |
+|---|---|---|
+| **Fabric Data Factory** | The recommended starting point for pipeline-based ingestion. **Pipelines** orchestrate multi-step movement and transformation. **Dataflows Gen2** is a low-code, visual way to build transformation logic with Power Query. | Scheduled loads from many sources |
+| **OneLake shortcuts** | A live *reference* to external storage (ADLS Gen2, Amazon S3, Google Cloud Storage or another OneLake location). No copying. | Data must stay where it is, but should be queryable from Fabric |
+| **Mirroring** | Continuously replicates an external database (such as Azure SQL Database, Snowflake or Azure Cosmos DB) into OneLake in near-real-time, with no pipeline to write. Fabric creates a SQL analytics endpoint for the copy. | Keeping an operational database's data available for analytics |
+| **Eventstream** | Connects to event sources such as Azure Event Hubs, routes and filters streaming events, and lands them in a lakehouse or an Eventhouse | Real-time data (lesson 4.2) |
+| **Fabric notebooks** | Code (PySpark, Python, Scala, R or SQL) running on Apache Spark | No built-in connector exists, or custom logic is needed |
+
+Outside Fabric, **Azure Data Factory** is the standalone Azure service for data integration pipelines. The module points to it when the destination is Azure SQL Database or an external service, or when you connect to on-premises sources in a hybrid setup. It uses the same pipeline model as Fabric Data Factory, with linked services in place of Fabric connections, so skills carry over. Azure Databricks has its own ingestion tools: **Lakeflow pipelines** (declarative pipelines on Delta Lake, where you define the output tables and Databricks handles ordering and incremental processing) and **notebooks**.
+
+Brightspoke's own database shows a tiny ETL step. The star-schema tables you'll meet next were **loaded from the booking tables with INSERT ... SELECT**: each ride was combined with its payment, and the start and end timestamps were turned into a duration in minutes. Run this to see the same transformation reading the source tables directly:
+
+<SqlCell sql={`SELECT
+  r.ride_id,
+  to_char(r.started_at, 'YYYYMMDD')::integer AS date_key,
+  (extract(epoch FROM r.ended_at - r.started_at) / 60)::integer AS duration_min,
+  r.distance_km,
+  p.amount
+FROM rides AS r
+JOIN payments AS p ON p.ride_id = r.ride_id
+ORDER BY r.ride_id
+LIMIT 5;`} />
+
+### Options for analytical data stores
+
+The module describes two classic types and a hybrid.
+
+**Data warehouse.** A relational database whose schema is optimized for analysis rather than for recording transactions. Numeric values sit in central **fact tables**, linked to **dimension tables** that describe the things you want to group by. A fact table of sales orders, for example, can be summed by customer, product, store and time. This layout is a **star schema**, because the fact table sits in the middle with dimensions around it. A **snowflake schema** extends it by adding tables related to the dimensions to show hierarchies (a product linked to a product category). A warehouse fits when your data can be organized into structured tables and you want to query it with SQL.
+
+Brightspoke's star has one fact table, `fact_ride`, with one row per ride and its measurable numbers (duration, distance, amount), plus three dimensions: `dim_date`, `dim_station` and `dim_rider`.
+
+<SqlCell sql={`SELECT d.day_name, d.full_date, count(*) AS rides, sum(f.amount) AS revenue
+FROM fact_ride AS f
+JOIN dim_date AS d ON d.date_key = f.date_key
+WHERE d.full_date BETWEEN '2026-09-01' AND '2026-09-03'
+GROUP BY d.day_name, d.full_date
+ORDER BY d.full_date;`} />
+
+Slicing by another dimension needs only another join, not a redesign:
+
+<SqlCell sql={`SELECT s.district, r.plan, count(*) AS rides, round(avg(f.duration_min), 1) AS avg_minutes
+FROM fact_ride AS f
+JOIN dim_station AS s ON s.station_key = f.start_station_key
+JOIN dim_rider AS r ON r.rider_key = f.rider_key
+GROUP BY s.district, r.plan
+ORDER BY s.district, r.plan;`} />
+
+Compare this with the normalized design in lesson 2.1. The star schema is shaped for reading: every question joins the fact table to a few dimensions. The booking tables are shaped for writing: each fact is stored once.
+
+**Data lake.** A file store, usually on a distributed file system for fast access. Distributed engines like Apache Spark run queries over the files. Lakes often use **schema-on-read**: a tabular structure is defined when the data is read for analysis, not enforced when it is stored. That lets a lake hold structured, semi-structured and even unstructured data without checking it on the way in. Brightspoke's partner station-usage files arrive as CSV and Parquet, and can sit in a lake as they are.
+
+| | Data warehouse | Data lake |
+|---|---|---|
+| Stored as | Relational tables | Files |
+| Schema | Enforced when written | Applied when read |
+| Typical data | Structured | Structured, semi-structured, unstructured |
+| Queried with | SQL | Engines such as Apache Spark |
+
+**Data lakehouse (hybrid).** Raw data stays as files in a lake, and a **SQL analytics endpoint** exposes those files as tables you can query with SQL. This is made possible by **Delta Lake**, the open-source format used by both Fabric and Azure Databricks. Delta Lake adds relational capabilities on top of **Parquet** files (a compact, column-oriented file format): tables can enforce schemas and keep transactional consistency, handle both batch and streaming sources, and offer a SQL API. The module's introduction also mentions transactions, schema enforcement and versioning. Hybrids are sometimes called **lake databases**.
+
+The module doesn't cover a layered "medallion" design, so it isn't on the exam path here.
+
+### Microsoft cloud services for large-scale analytics
+
+The module names two main platforms.
+
+**Microsoft Fabric** is Microsoft's unified **software-as-a-service (SaaS)** analytics platform. Data engineering, warehousing, real-time analytics, data science and Power BI share one browser-based workspace and one storage layer, **OneLake**, a single tenant-wide data lake. You create workspaces and items, and Microsoft runs the infrastructure. Every Fabric service reads and writes OneLake directly, using Delta Lake as the standard format. The components that map to the layers above:
+
+| Fabric item | Role | Best when |
+|---|---|---|
+| **Lakehouse** | Delta tables in OneLake, plus Spark notebooks and an automatic SQL analytics endpoint | Mixed or semi-structured data, or machine learning |
+| **Warehouse** | Fully managed relational warehouse queried with T-SQL, also stored in OneLake | Structured data, a SQL-writing team, strong schema enforcement, many simultaneous users |
+| **Data Factory** | Pipelines and Dataflows Gen2 for ingestion | Moving and shaping data |
+| **Power BI** | Reports, dashboards, semantic models | Consuming the results |
+| **Real-Time Intelligence** | Log and telemetry analytics | Streaming data (lesson 4.2) |
+
+**Azure Databricks** is a cloud analytics platform built on **Apache Spark**, optimized for large-scale data engineering, data science and SQL analytics. It runs as a managed service in your Azure subscription and uses Delta Lake as its native format. Its components include a lakehouse layer, **Databricks SQL** warehouses for BI queries, collaborative notebooks (Python, SQL, Scala, R), **Unity Catalog** for governance (access control, lineage, discovery) and **Genie**, a conversational interface that turns plain-English questions into SQL. The module calls it a common choice when you need code-first Spark workflows, multicloud portability or existing team expertise.
+
+The two can be combined: an ELT process might copy data into the lake, a Databricks notebook might process a large volume, and the results might be loaded into a Fabric Warehouse.
+
+## At Brightspoke
+
+Brightspoke's analytics flow looks like this:
+
+1. **Sources**: rides and payments in the relational database, rider profiles in Cosmos DB, partner CSV and Parquet files, and bike telemetry (lesson 4.2).
+2. **Ingestion**: Tomás Herrera builds Fabric Data Factory pipelines for the scheduled loads, mirrors the Azure SQL database and the Cosmos DB account into OneLake, and uses a shortcut for a partner's files that must stay in the partner's storage.
+3. **Store**: a Fabric lakehouse holds the raw and cleaned files as Delta tables. A Fabric warehouse holds the tidy star schema with `fact_ride` and its dimensions.
+4. **Model and report**: Mei Lin builds a semantic model and Power BI reports on top (lesson 4.3).
+
+Priya Nair's booking database stays untouched by the heavy questions, because analysis runs on copies in OneLake. The [SQL playground](/explore/sql) has the same star tables, so you can open `fact_ride` and try your own queries.
+
+## Azure services
+
+<Services ids={['microsoft-fabric', 'onelake', 'fabric-lakehouse', 'fabric-warehouse', 'fabric-data-factory', 'azure-data-factory', 'azure-databricks', 'azure-data-lake-storage', 'power-bi', 'fabric-mirroring', 'onelake-shortcuts']} />
+
+Fabric Mirroring, OneLake shortcuts, Dataflows Gen2 and Fabric notebooks are features of Fabric. They have no card of their own here.
+
+## Exam traps
+
+<Callout title="ETL vs. ELT: where does the transform happen?">
+ETL transforms the data before loading it into the analytical store. ELT loads first and transforms inside the store. The letters are in the order of the steps.
+</Callout>
+
+<Callout title="Lakehouse vs. warehouse">
+A warehouse is relational tables with a schema enforced on write, queried with SQL. A lakehouse keeps files in a lake (as Delta tables) and exposes them to SQL through an endpoint. In Fabric, choose the lakehouse for mixed or semi-structured data and machine learning, and the warehouse for structured data and T-SQL teams.
+</Callout>
+
+<Callout title="Fact vs. dimension">
+The fact table holds the numbers you add up (duration, amount). Dimension tables describe what you group by (date, station, rider). Snowflake is a star with extra tables hanging off the dimensions.
+</Callout>
+
+<Callout title="Schema-on-write vs. schema-on-read">
+Warehouses enforce structure when data is written. Lakes apply a structure when data is read.
+</Callout>
+
+<Callout title="Databricks vs. Fabric">
+Fabric is a unified SaaS platform on OneLake, where you work in a browser workspace and Microsoft runs the infrastructure. Azure Databricks is an Apache Spark platform, a common pick for code-first Spark work and multicloud portability. Both use Delta Lake, and both can be used together.
+</Callout>
+
+<Callout title="Shortcut vs. mirroring vs. pipeline">
+A shortcut is a live reference with no copying. Mirroring continuously replicates a database into OneLake with no pipeline to build. A pipeline (Fabric Data Factory) is the one you author, to move and transform data on a schedule.
+</Callout>
+
+<Callout title="Data Factory in Fabric vs. Azure Data Factory">
+Both build pipelines with the same model. Fabric Data Factory is the recommended starting point inside Fabric. Azure Data Factory is the standalone service, mentioned for destinations like Azure SQL Database and for hybrid, on-premises sources.
+</Callout>
+
+<Callout title="Cubes are the old way">
+Pre-aggregated cubes (SSAS Multidimensional) are historical. Today's approach is the semantic model behind Power BI and Fabric, with totals computed at query time.
+</Callout>

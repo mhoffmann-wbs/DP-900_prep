@@ -61,3 +61,7 @@ it('finds the SQL in lesson cells', () => {
     { sql: 'SELEC 2', error: 'syntax' },
   ])
 })
+
+it('every objective group has a lesson', () => {
+  expect([...GROUP_BY_ID.keys()].filter((id) => !LESSONS.has(id))).toEqual([])
+})

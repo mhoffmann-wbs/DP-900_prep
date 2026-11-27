@@ -1,0 +1,174 @@
+export const meta = {
+  groupId: '4.3',
+  updated: '2026-11-27',
+  tldr: 'Power BI is a suite of tools and services for building interactive visualizations: you model data and build reports in Power BI Desktop, publish them to the Power BI service, and read them in a browser or the phone app. A semantic model defines the tables, relationships, measures and hierarchies behind the reports, usually as a star schema. Choose the chart by the question: tables for exact values, bars to compare, lines for trends, pies for parts of a whole, scatter plots for relationships, maps for places.',
+  objectivesCovered: ['4.3.1', '4.3.2', '4.3.3'],
+  links: [
+    { title: 'Learn: Describe Power BI tools and workflow', url: 'https://learn.microsoft.com/en-us/training/modules/explore-fundamentals-data-visualization/2-power-bi' },
+    { title: 'Learn: Describe core concepts of data modeling', url: 'https://learn.microsoft.com/en-us/training/modules/explore-fundamentals-data-visualization/3-data-modeling' },
+    { title: 'Learn: Describe considerations for data visualization', url: 'https://learn.microsoft.com/en-us/training/modules/explore-fundamentals-data-visualization/4-data-visualizations' },
+    { title: 'Learn: Introduction (data visualization module)', url: 'https://learn.microsoft.com/en-us/training/modules/explore-fundamentals-data-visualization/1-introduction' },
+    { title: 'Learn: Summary (data visualization module)', url: 'https://learn.microsoft.com/en-us/training/modules/explore-fundamentals-data-visualization/7-summary' },
+  ],
+}
+
+## Big idea
+
+Raw rows of data don't help a city council member decide anything. A picture of the data does. **Data visualization** turns numbers into charts, maps and tables that support reporting and decisions. It is the final step of a business intelligence (BI) solution: the data has been collected, cleaned and stored, and now people need to see it.
+
+At Brightspoke, Mei Lin is the data analyst who builds the reports that managers and the city council read: rides per station, revenue per plan, trends over the month. Mei Lin does it with **Power BI**, which Microsoft's course describes as a suite of tools and services that is a core workload of Microsoft Fabric, used by analysts to build interactive visualizations for business users.
+
+This objective covers:
+
+1. **What Power BI can do**: its tools, workflow and AI help.
+2. **Data models**: how tables are organized so a report can summarize them.
+3. **Choosing visualizations**: which chart fits which question.
+
+## Key concepts
+
+### Capabilities of Power BI
+
+Power BI is several pieces that work in a typical order:
+
+| Step | Tool | What happens |
+|---|---|---|
+| 1. Build | **Power BI Desktop** | A Windows application where you import data from many sources, combine and organize it into a data model, and create reports with interactive visuals |
+| 2. Publish and share | **Power BI service** | A cloud service where reports are published and business users interact with them. It can schedule refreshes of the underlying data, share reports, and bundle related reports into dashboards and apps |
+| 3. Consume | Browser or **Power BI phone app** | Users open reports, dashboards and apps in the service through a web browser, or on a mobile device using the phone app |
+
+You can do some basic modeling and report editing directly in the service in a browser, but the course says this is limited compared with Desktop. The heavy lifting stays in Desktop.
+
+**Power BI in Microsoft Fabric.** Power BI is part of Fabric, Microsoft's unified analytics platform. Per the course, within Fabric:
+
+- Power BI content lives in shared **workspaces** next to data engineering and analytics items, all backed by **OneLake** storage. A workspace is a shared place where a team works together on reports and semantic models in a browser.
+- A **semantic model** (explained below) can be shared across several reports.
+- **Direct Lake** mode loads data straight from Delta tables in OneLake into memory (see the next section).
+- **Web-based report editing** lets analysts create and update reports in the browser, with no need to install Desktop.
+
+**AI help in Power BI.** The course lists these:
+
+- **Copilot in Power BI** can summarize a report in plain language, create report pages (choosing suitable chart types from your data and prompt), and write DAX (the formula language for measures) from a natural-language description. It is available in both Desktop and the service. As the course states the requirement, Copilot needs a workspace on a paid Fabric capacity (F2 or higher) or Power BI Premium capacity (P1 or higher), or a Fabric Copilot capacity.
+- **Smart narrative** (the Narrative visual) generates a text summary of what the data shows and updates as the data changes. The course says the custom smart narrative is available without a Copilot license, while the Copilot mode of the Narrative visual requires one.
+- **Key influencers** shows which factors most strongly drive a chosen metric.
+- **Decomposition tree** lets you drill down across several dimensions to see what contributes to a value.
+
+The Q&A visual, which let users type questions, is being retired in February 2027, and the course names Copilot as the recommended replacement.
+
+### Features of data models in Power BI
+
+A **semantic model** (also called an analytical model) structures data so it can be analyzed. It is built from related tables and defines two kinds of things:
+
+- **Measures**: the numeric values you want to analyze, such as revenue or quantity.
+- **Dimensions**: the entities you group or filter those numbers by, such as product, customer or time.
+
+A model like this lets you total a measure across dimensions: revenue by customer, or items sold per product per month.
+
+**Dimension tables and fact tables.**
+
+| Table type | Holds | Brightspoke example |
+|---|---|---|
+| **Dimension** | Entities to group or filter by. Each row has a unique key; other columns are attributes (names, categories, cities) | `dim_station` (name, district), `dim_rider` (name, plan), `dim_date` |
+| **Fact** | The numbers to analyze. Each row is a recorded event | `fact_ride`: one row per ride, with duration, distance and amount |
+
+Most models include a **Time** dimension so you can aggregate across periods. Fact tables **relate** to dimensions through keys. A **relationship** is the link between two tables (the key in the fact table matches the key in the dimension), and you create them in Power BI Desktop's **Model view**.
+
+When a fact table relates to one or more dimension tables, the design is a **star schema**: the fact table in the middle, dimensions around it. If the dimension tables relate further to extra detail tables (for instance a Category table linked to a Product table), it is a **snowflake schema**. Brightspoke's seed database has a star schema. Each row of `fact_ride` points at a date, a station and a rider.
+
+Here is a measure (total revenue) aggregated by a dimension attribute, which is exactly what a bar chart of "revenue per plan" would show:
+
+<SqlCell sql={`SELECT dr.plan, sum(fr.amount) AS total_revenue
+FROM fact_ride AS fr
+JOIN dim_rider AS dr ON dr.rider_key = fr.rider_key
+GROUP BY dr.plan
+ORDER BY total_revenue DESC, dr.plan;`} />
+
+The query joins the fact table to one dimension, groups by an attribute and adds up a measure. Power BI does that grouping for you when you drop a field on a chart, using the relationships in the model. Swap in `dim_station` and `district` and you get revenue per district instead:
+
+<SqlCell sql={`SELECT ds.district, count(*) AS rides
+FROM fact_ride AS fr
+JOIN dim_station AS ds ON ds.station_key = fr.start_station_key
+GROUP BY ds.district
+ORDER BY rides DESC, ds.district;`} />
+
+**Hierarchies.** A hierarchy is a set of levels in a dimension that lets you drill up or down through the aggregated numbers. Examples from the course: products grouped under categories, customers grouped by city, and in the Time dimension days grouped into months and months into years. At Brightspoke, a council member can look at revenue by month and then drill down to see each day. In `dim_date` you can see the raw ingredients for that: a date, its day name, its month and its year. The model works out the totals for each level when the report is queried.
+
+**Data types and formats.** In Model view you also set each column's **data type** (whole number, decimal, text, date and so on) and its **display format** (for example currency or a date style), along with other properties that shape the model for analysis.
+
+**Storage modes.** How the model gets its data:
+
+| Mode | How the course presents it |
+|---|---|
+| **Import** | Data is imported into the semantic model and held in an efficient in-memory columnar store (the VertiPaq engine). Totals are worked out at query time, which gives fast analysis |
+| **Direct Lake** | For data in OneLake, loads Delta tables from the lake directly into the model's memory: in-memory performance without copying the data into the model. A lightweight refresh called **framing** points the model at the latest data |
+
+Brightspoke keeps its data in a Fabric lakehouse and warehouse backed by OneLake, which is the situation Direct Lake is made for.
+
+### Appropriate visualizations for data
+
+Power BI comes with a large set of built-in visuals and can be extended with custom and third-party ones. The course covers these common ones and says the list isn't complete.
+
+| Visual | Best for | Brightspoke example |
+|---|---|---|
+| **Table** | Many related values, shown exactly | Rides and revenue for every station |
+| **Card** (text) | One important figure | Total revenue this month |
+| **Bar or column chart** | Comparing numbers across separate categories | Rides per station |
+| **Line chart** | Trends, often over time (can also compare categories) | Rides per day across the month |
+| **Pie chart** | Categories as proportions of a total | Share of revenue by plan |
+| **Scatter plot** | Two numeric measures against each other, to spot a relationship | Ride distance against ride duration |
+| **Map** | Values for places or geographic areas | Rides by district or station location |
+
+The data behind a line chart of the month's trend is a simple series of dates and numbers (the first query in [lesson 4.2](/learn/4.2) shows one). A column chart of rides per station needs one row per category, as in the district query above.
+
+**Interactive reports.** In Power BI, the visuals in a report are linked automatically. Click one category in one chart (say one district) and the other visuals filter or highlight to match. That is why a single report page can serve a council member's casual exploration.
+
+**AI-driven visuals.** Smart narratives, key influencers, the decomposition tree and Copilot (covered above) help explain why a number moved, not just show it.
+
+A practical rule: choose the visual from the question. Exact numbers, then table or card. Compare categories, then bars. Change over time, then a line. Share of a total, then a pie. Two measures, then scatter. Place, then map.
+
+## At Brightspoke
+
+This is the reporting path end to end:
+
+1. **Data**: Tomás Herrera's nightly batch loads summarized rides into the star schema in the Fabric warehouse (backed by OneLake).
+2. **Model**: Mei Lin connects Power BI to the data, relates `fact_ride` to the three dimension tables, sets data types and formats, and defines measures such as total revenue and ride count. A date hierarchy lets viewers drill from month to day.
+3. **Report**: Mei Lin builds the visuals in Desktop: a card for total revenue, a column chart of rides per station, a line chart for the month's trend, a pie chart of revenue by plan, and a map of districts.
+4. **Publish**: the report goes to the Power BI service, with scheduled refreshes. The council reads it in a browser; managers check it on the phone app.
+5. **Live view**: the live map of empty docks and low batteries is a Real-Time Dashboard instead, covered in [lesson 4.2](/learn/4.2). Power BI also appears there as a possible sink for real-time visuals.
+
+For the data platform around this, see [lesson 4.1](/learn/4.1). To try the aggregations yourself, open the [SQL playground](/explore/sql).
+
+## Azure services
+
+<Services ids={['power-bi', 'power-bi-desktop', 'microsoft-fabric', 'onelake', 'fabric-lakehouse', 'fabric-warehouse', 'power-bi-service']} />
+
+The Power BI service, the phone app and Copilot in Power BI are covered by the Power BI card and have no separate cards.
+
+## Exam traps
+
+<Callout title="Desktop vs. service">
+Desktop is the Windows application where you build: import data, model it, design reports. The service is the cloud where you publish, schedule refreshes, share, and view reports in a browser. Basic editing in the service exists, but it is limited compared with Desktop. The phone app is for consuming.
+</Callout>
+
+<Callout title="Measure vs. dimension">
+A measure is a number you add up or average (revenue, rides). A dimension is what you slice it by (station, plan, date). "Total revenue by plan": revenue is the measure, plan is the dimension.
+</Callout>
+
+<Callout title="Fact table vs. dimension table">
+Fact tables hold the events with their numbers, one row per event. Dimension tables hold descriptive attributes with a unique key per row. Fact table plus dimensions is a star schema. Dimensions linked to further detail tables make a snowflake schema.
+</Callout>
+
+<Callout title="Import vs. Direct Lake">
+Import copies the data into the model's in-memory store. Direct Lake loads Delta tables from OneLake into memory without copying them into the model, and framing updates the model to point at the latest data.
+</Callout>
+
+<Callout title="Which chart for which question">
+Trend over time: line. Compare categories: bar or column. Parts of a total: pie. Relationship between two numbers: scatter. Geography: map. Exact values: table. One key figure: card.
+</Callout>
+
+<Callout title="Copilot has prerequisites; Q&A is being retired">
+As the course states it, Copilot in Power BI needs a workspace on paid Fabric capacity (F2 or higher) or Power BI Premium capacity (P1 or higher), or a Fabric Copilot capacity. Smart narrative (custom) works without a Copilot license. The Q&A visual is being retired in February 2027, with Copilot as the recommended replacement.
+</Callout>
+
+<Callout title="Hierarchies enable drilling">
+A hierarchy (day, month, year; product, category) is what lets viewers drill up and down. It isn't a chart type.
+</Callout>

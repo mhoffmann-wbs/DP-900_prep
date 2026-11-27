@@ -1,0 +1,186 @@
+export const meta = {
+  groupId: '1.2',
+  updated: '2026-11-27',
+  tldr: 'Data lives in files or in databases. File formats range from readable text (CSV, JSON, XML) and raw BLOBs to optimized formats (Parquet, Avro, Delta Lake). Databases are relational or nonrelational (key-value, document, column family, graph), and analytical stores add the data lake, warehouse and lakehouse. Azure has a service for each use case.',
+  objectivesCovered: ['1.2.1', '1.2.2', '1.2.3'],
+  links: [
+    { title: 'Learn: Identify data formats', url: 'https://learn.microsoft.com/en-us/training/modules/explore-core-data-concepts/2-data-formats' },
+    { title: 'Learn: Explore file storage', url: 'https://learn.microsoft.com/en-us/training/modules/explore-core-data-concepts/3-file-storage' },
+    { title: 'Learn: Explore databases', url: 'https://learn.microsoft.com/en-us/training/modules/explore-core-data-concepts/4-databases' },
+    { title: 'Learn: Explore analytical data processing', url: 'https://learn.microsoft.com/en-us/training/modules/explore-core-data-concepts/6-analytical-processing' },
+    { title: 'Learn: Summary (Explore core data concepts)', url: 'https://learn.microsoft.com/en-us/training/modules/explore-core-data-concepts/8-summary' },
+    { title: 'Learn: Identify data services', url: 'https://learn.microsoft.com/en-us/training/modules/explore-roles-responsibilities-world-of-data/3-data-services' },
+  ],
+}
+
+## Big idea
+
+Once you know what kind of data you have (lesson 1.1), you have to decide **where to keep it**. Microsoft's course describes two broad categories of data store: **file stores** and **databases**. Analytical work adds a few more store types on top: the data lake, the data warehouse and the data lakehouse.
+
+This lesson walks through three layers:
+
+1. **File formats**: how the data is written inside a file (CSV, JSON, XML, BLOB, Parquet, Avro, Delta Lake).
+2. **Data stores**: file stores, relational databases, the four kinds of nonrelational database, and the lake, warehouse and lakehouse.
+3. **Azure datastores**: which Azure service fits which use case.
+
+The same Brightspoke data can end up in several of these at once. A ride starts as a row in a relational database, is exported as a Parquet file to a data lake, and finally feeds a table in an analytics lakehouse. Knowing why each step uses a different store is the heart of this objective.
+
+## Key concepts
+
+### Common formats for data files
+
+A **file format** is the agreed way of arranging data inside a file so that programs can read it again. The course says the best choice depends on three things: the kind of data (structured, semi-structured or unstructured), which applications and services must read and write it, and whether people need to read it directly or the priority is efficient storage and processing.
+
+| Format | Readable by people? | Best for | Brightspoke example |
+|---|---|---|---|
+| **Delimited text** (CSV, TSV) | Yes | Structured data shared with many tools | A daily export of ride records |
+| **JSON** | Yes | Structured and semi-structured data | Rider app profile |
+| **XML** | Yes | Older systems that still use it | A legacy supplier's parts catalog |
+| **BLOB** | No (raw bytes) | Unstructured data | Maintenance photos |
+| **Parquet** | No | Large analytical data sets | Years of ride history in the data lake |
+| **Avro** | No | Compact, row-by-row data | Messages moving between systems |
+| **Delta Lake** | No | Reliable, updatable tables in a data lake | Gold-quality ride tables |
+
+**Delimited text files.** The data is plain text. **Delimiters** (special separator characters) split fields, and **row terminators** (usually a new line) end each row. The best-known version is **comma-separated values (CSV)**: commas between fields, one row per line, and optionally the field names on the first line. Variants include **tab-separated values (TSV)**, space-delimited files, and **fixed-width** files in which every field gets a set number of characters. Delimited text is a good choice for structured data that many applications must open and that humans can read. A Brightspoke ride export might start like this:
+
+```
+ride_id,rider_id,start_station,minutes
+1,14,University Gate,17
+3,27,Old Mill Lane,39
+```
+
+**JSON (JavaScript Object Notation).** JSON writes data as **objects** that have named attributes. The course explains that objects sit in braces, collections of objects in square brackets, and attributes are `name:value` pairs separated by commas. An attribute's value can itself be an object or a collection, so JSON can nest. That makes it flexible and a good fit for both structured and semi-structured data. You saw a rider profile in lesson 1.1.
+
+**XML (Extensible Markup Language).** XML is also human-readable. It marks up data with **tags** in angle brackets that define **elements** and **attributes**. The course notes that it was popular in the 1990s and 2000s and has largely been superseded by the shorter JSON, but some systems still use it. So if you see XML on the exam, think "older, wordier alternative to JSON".
+
+**BLOB (Binary Large Object).** In the end, every file is stored as bytes. In the formats above, the bytes map to printable characters. In other formats, especially for unstructured data, the bytes are raw binary that an application must interpret and display. Images, video, audio and application-specific documents are typical. Data professionals call these files **BLOBs**. A Brightspoke damage photo is a BLOB.
+
+**Optimized file formats.** Human-readable formats are convenient but usually aren't optimized for storage space or processing speed. Specialized formats add things like compression and indexing for efficiency. The course highlights three:
+
+- **Parquet** is a **columnar** format, meaning it stores all the values of one column together. It is an Apache project and is widely used in data lakes and lakehouses. A Parquet file is divided into row groups, and metadata describes the rows in each chunk, so an application can jump straight to the chunks and columns it needs. It handles nested data well and compresses efficiently. This suits analytics, where a report may need only two columns out of fifty. Mei Lin's question "average ride minutes per district" reads just those two columns.
+- **Avro** is a **row-based** format, also an Apache project. Each file has a header, written in JSON, that describes the structure of the data. The data follows as binary blocks of records, and an application uses the header to decode them. Avro is good at compressing data and keeping storage and network needs small.
+- **Delta Lake** is an open-source storage format built on Parquet. It adds a **transaction log**, which brings **ACID transactions** (reliable, all-or-nothing changes, covered in lesson 1.3), data versioning and dependable updates to files in a data lake. The course also mentions that Azure Databricks uses it as its default storage format.
+
+A handy way to remember the difference: **Parquet is columns, Avro is rows, Delta Lake is Parquet plus a transaction log.**
+
+### Features of common data stores
+
+#### File stores
+
+A **file store** keeps data as files in a shared location. Most organizations store important files centrally, and more and more that location is in the cloud, which the course describes as cost-effective, secure and reliable for large volumes. A file store doesn't understand what is inside a file; it stores, finds and returns files. You pick the format from the previous section. Good for: documents, images, exports and raw data that will be processed later.
+
+#### Relational databases
+
+A **database** is a dedicated system for managing data records, rather than just files. A **relational database** stores structured data in **tables** that represent entities. Each row has a **primary key**, a value that uniquely identifies it, and other tables refer to it by that key. This allows **normalization**, which in part means each fact is stored once: a rider's details appear in one row, not on every ride. You query it with **SQL (Structured Query Language)**, which is based on an ANSI standard and is therefore similar across systems. Objective 2.1 covers this in depth. Good for: transactions such as rides, payments and memberships.
+
+#### Nonrelational (NoSQL) databases
+
+**Nonrelational** databases don't apply a relational schema to the data. They are often called **NoSQL** databases, although some support a variant of SQL. The course names four common types:
+
+| Type | Each record is... | Brightspoke use |
+|---|---|---|
+| **Key-value** | A unique key plus a value, which can be in any format | Looking up a bike's latest lock status by its bike ID |
+| **Document** | A key-value store in which the value is a JSON document the system is optimized to parse and query | Rider app profiles |
+| **Column family** | Tabular rows and columns, with the columns grouped into **column families** of logically related columns | Wide records read in related groups of columns |
+| **Graph** | Entities stored as **nodes**, with links that define the relationships between them | "Which riders share the same favorite stations?", a network of riders, stations and routes |
+
+Notice the family tree: a **document database is a specific kind of key-value database**. Both look things up by a key, but a document database understands the JSON inside the value.
+
+Nonrelational databases suit data where a fixed table layout is a bad fit, such as flexible profiles or highly connected data. Because they don't enforce one table schema across all records, each record can differ.
+
+#### Data lakes, data warehouses and data lakehouses
+
+These three stores are used for **analytical processing**, which means reading large amounts of historical data to answer business questions. The course says analytical systems are typically **read-only** or **read-mostly** and hold vast volumes of historical data or business metrics. A common flow:
+
+1. Operational data is extracted, transformed and loaded (**ETL**) into a data lake. Or it is extracted and loaded first, with the transformations applied afterward, which is called **ELT** and is common in modern lakehouses.
+2. The data is loaded into a schema of tables, either in a lakehouse or in a warehouse.
+3. The data may be aggregated into an **OLAP** model, today more commonly called a **semantic model**, from which reports and dashboards are produced. A Power BI semantic model is a common example.
+
+The three stores compare like this:
+
+| Store | What it is | Key feature |
+|---|---|---|
+| **Data lake** | Storage for large volumes of file-based data | Common in large-scale analytics where lots of file-based data must be collected and analyzed |
+| **Data warehouse** | An established way to store data in a relational schema | Optimized for reads, mainly queries for reporting and visualization; has a fully relational SQL engine |
+| **Data lakehouse** | A more recent idea that combines the two | Flexible, scalable storage of a lake plus the relational querying of a warehouse, through tabular abstractions over files in the lake |
+
+The course adds that a lakehouse table design may **denormalize** data from the operational (OLTP) source, which means it introduces some duplication so queries run faster. This is the opposite trade to normalization.
+
+Teams also organize lakehouse data in layers called the **medallion architecture**: **bronze** (raw data exactly as it arrived), **silver** (cleansed, with duplicates removed and types standardized) and **gold** (aggregated and ready for specific reports). You can always rebuild later layers from bronze.
+
+Different people work at different stages: data scientists may explore files in the lake, analysts may query tables in the warehouse, and business users consume the preaggregated model through reports and dashboards.
+
+### Azure datastores for common use cases
+
+Microsoft's data services unit stresses that these are only some of the commonly used services, and that beginners need awareness of the types of tools rather than a memorized list. Read the table as "I have this need, so I look at this service".
+
+| Use case | Azure service | What to remember |
+|---|---|---|
+| Transactional relational data, built on SQL Server | **Azure SQL family** | **Azure SQL Database** is a fully managed PaaS database. **Azure SQL Managed Instance** is a hosted SQL Server instance with automated maintenance and more flexible configuration, but more administration for the owner. **SQL Server on an Azure virtual machine** gives maximum configurability with full management responsibility. |
+| Transactional relational data, open-source engines | **Azure Database for PostgreSQL** and **Azure Database for MySQL** | Managed services for these systems. PostgreSQL is a hybrid relational-object database that can also hold custom data types with their own nonrelational properties. MySQL is commonly used in LAMP-stack apps. |
+| Nonrelational data at global scale | **Azure Cosmos DB** | A global-scale NoSQL database with several APIs, so data can be JSON documents, key-value pairs, column families or graphs. |
+| Binary files, file shares, simple key-value tables | **Azure Storage** | Holds **blob containers** (scalable, cost-effective storage for binary files), **file shares** (network file shares like those in corporate networks) and **tables** (key-value storage for apps that need to read and write values quickly). |
+| A data lake | **Azure Storage** (blob storage with a hierarchical namespace) | Files are organized into folders in a distributed file system. The module's wording is Azure Data Lake Storage Gen2; current Microsoft docs call it Azure Data Lake Storage. |
+| Moving and transforming data between stores | **Azure Data Factory** or **Fabric Data Factory** | Pipelines for ETL. Fabric Data Factory is called the next generation of Azure Data Factory. |
+| All-in-one analytics: lakehouse, warehouse, reports | **Microsoft Fabric** | A unified SaaS platform on one shared storage layer called **OneLake**. It includes **Fabric Lakehouse** and **Fabric Warehouse**. |
+| Large-scale data engineering and data science in code | **Azure Databricks** | A cloud analytics platform built on Apache Spark that works over open lakehouse formats, primarily Delta Lake. |
+| Log and telemetry data with timestamps | **Azure Data Explorer** | A fully managed big data analytics platform for high-performance querying of log and IoT telemetry data. |
+| Live streams of data | **Azure Stream Analytics** | A real-time stream processing engine: input, query, output. |
+| Reports and dashboards | **Power BI** | Microsoft's business intelligence and visualization platform. |
+
+Two details cause trouble on the exam. First, **Azure Table storage** is the key-value store inside Azure Storage. **Azure Cosmos DB for Table** is the newer service with the same concepts, and Microsoft keeps Table storage available. Second, **PaaS** (platform as a service) means Microsoft manages the servers, patching and backups so you focus on your data. **SaaS** (software as a service) means the entire product arrives ready to use with nothing to install. Azure SQL Database is PaaS; Microsoft Fabric is SaaS.
+
+## At Brightspoke
+
+Here is how Brightspoke maps its data to stores. Priya Nair, Tomás Herrera and Mei Lin each touch a different layer.
+
+| Brightspoke data | Store type | Azure service |
+|---|---|---|
+| Rides, payments and memberships (strict rules, many small changes) | Relational database | An Azure SQL or Azure Database for PostgreSQL service. The playground's seed database mimics this layer. |
+| Rider app profiles and preferences (JSON, vary by rider) | Document database | Azure Cosmos DB |
+| Maintenance photos, supplier invoices | File store of BLOBs | Azure Blob Storage |
+| Shared ops documents everyone opens from a network drive | File share | Azure Files |
+| CSV and Parquet ride exports, history for analysts | Data lake | Azure Data Lake Storage |
+| Bike and dock telemetry streaming in | Stream, then lake or analytics store | Azure Stream Analytics, Azure Data Explorer or Fabric Real-Time Intelligence |
+| Ride analytics for planning | Lakehouse and warehouse | Microsoft Fabric |
+| Operations and city council reports | Reports on a semantic model | Power BI |
+
+Tomás's nightly pipeline follows the medallion pattern. Bronze holds the raw CSV exports exactly as received. Silver removes duplicate ride records and standardizes the date types. Gold holds a tidy daily-rides table that Mei Lin's Power BI report reads. If the city council asks for a new measure next year, Tomás can rebuild silver and gold from bronze.
+
+## Azure services
+
+<Services ids={['azure-sql-database', 'azure-sql-managed-instance', 'sql-server-on-azure-vms', 'azure-database-for-postgresql', 'azure-database-for-mysql', 'azure-cosmos-db', 'azure-storage', 'azure-blob-storage', 'azure-files', 'azure-table-storage', 'azure-data-lake-storage', 'microsoft-fabric', 'fabric-lakehouse', 'fabric-warehouse', 'azure-databricks']} />
+
+## Exam traps
+
+<Callout title="Parquet is columnar, Avro is row-based">
+Both are optimized formats and both are Apache projects. Parquet stores each column together and is widely used in data lakes and lakehouses. Avro stores records row by row, with a JSON header describing the structure, and is good for compact storage and transfer.
+</Callout>
+
+<Callout title="Delta Lake is Parquet plus a transaction log">
+The transaction log adds ACID transactions, versioning and reliable updates to files in a data lake. Plain Parquet doesn't have that on its own.
+</Callout>
+
+<Callout title="CSV, JSON and XML are readable text; a BLOB is raw binary">
+Human-readable formats map bytes to printable characters. BLOBs (images, video, audio, application documents) must be interpreted by an application. XML is the older, wordier cousin of JSON.
+</Callout>
+
+<Callout title="A document database is a kind of key-value database">
+Both retrieve a record by its key. In a document database the value is a JSON document that the system can parse and query. In a plain key-value database the value can be in any format.
+</Callout>
+
+<Callout title="Column family is not the same as columnar">
+A column family database groups related columns inside tabular rows. Columnar describes how a file such as Parquet stores values: column by column. The words are similar, but they describe different things.
+</Callout>
+
+<Callout title="Lake, warehouse and lakehouse">
+A lake holds large volumes of file-based data. A warehouse is a relational schema with a SQL engine, optimized for reading and reporting. A lakehouse combines the flexible, scalable storage of a lake with the relational querying of a warehouse.
+</Callout>
+
+<Callout title="Azure Table storage versus Azure Cosmos DB for Table">
+Both are key-value stores with the same concepts. Table storage lives inside Azure Storage and remains available. Cosmos DB for Table is the newer service.
+</Callout>
+
+<Callout title="Normalization versus denormalization">
+Relational operational databases normalize to avoid duplication. Lakehouse and warehouse tables for analytics may denormalize, adding some duplication so queries run faster.
+</Callout>

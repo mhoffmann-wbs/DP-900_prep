@@ -190,7 +190,15 @@ The same as AIF-C01 (see its `CLAUDE.md`), plus:
    - **Browser check:** headless Chrome ran a query against the production build. The database was ready in about 2 s, with no console errors and no horizontal scroll at 360 px.
    - **Fixes from screenshots:** the teal `brand` was darkened in both modes to pass WCAG AA contrast for white button text, and Yes/No answers got larger tap targets.
    - *Deferred:* saved playground snippets in progress (§7) wait until a learner-facing need shows up in phase 6.
-3. **Lessons**: 11 MDX lessons with `## Big idea`, `## Key concepts` (one `###` per bullet), `## At Brightspoke`, `## Azure services` and `## Exam traps`. SQL cells are verified, and each lesson cites the Learn modules and docs behind its facts.
+3. **Lessons** (done 2026-11-27): 11 MDX lessons, about 24,900 words, each with `## Big idea`, `## Key concepts` (one `###` per bullet), `## At Brightspoke`, `## Azure services` and `## Exam traps`.
+   - **How they were written:** I wrote lesson 2.1 as the reference, from module 3's units. Five agents wrote the other ten, two lessons each, from a shared brief.
+   - **Sources:** every agent read every Learn unit of its modules (38 units in all). Each lesson cites its units in `links`.
+   - **Volatile figures** appear only where the module states them, and were checked against the module report: tier minimum days, rehydration time, the Hyperscale size, free-tier figures, Cosmos DB partition and shared-throughput limits.
+   - **SQL cells:** 21, all run in tests, including two failure demos (a foreign key, and an atomic transaction).
+   - **Catalog:** grew to 43 entries: Database Migration Service, File Sync, Fabric mirroring, OneLake shortcuts, Real-Time Dashboards, IoT Hub and the Power BI service, each URL checked.
+   - **Browser check:** every lesson renders at 360 px in light and dark mode with no overflow or console errors.
+   - **Not in the lessons:** medallion layers appear in lesson 1.3 (module 1 covers them) but not in 4.1 (module 7 doesn't).
+   - **Length:** lessons 1.1, 1.4 and 2.2 are shorter (1,700–2,000 words), because the agents kept to what the units state.
 4. **Question bank**: 650 items, every bullet at 8 or more. Written per group by agents from a shared brief, then reviewed. SQL items are verified.
 5. **Explore I**: drills and sorters, then flashcards.
 6. **Explore II**: SQL exercises and the concept simulators.

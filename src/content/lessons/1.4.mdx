@@ -1,0 +1,147 @@
+export const meta = {
+  groupId: '1.4',
+  updated: '2026-11-27',
+  tldr: 'Database administrators run and protect databases: availability, performance, backups and permissions. Data engineers build the pipelines and stores that move and clean data for analysis. Data analysts explore that data and turn it into reports and visualizations. One person can fill more than one role, and each role favors certain Azure services.',
+  objectivesCovered: ['1.4.1', '1.4.2', '1.4.3'],
+  links: [
+    { title: 'Learn: Introduction (Explore data roles and services)', url: 'https://learn.microsoft.com/en-us/training/modules/explore-roles-responsibilities-world-of-data/1-introduction' },
+    { title: 'Learn: Explore job roles in the world of data', url: 'https://learn.microsoft.com/en-us/training/modules/explore-roles-responsibilities-world-of-data/2-explore-job-roles' },
+    { title: 'Learn: Identify data services', url: 'https://learn.microsoft.com/en-us/training/modules/explore-roles-responsibilities-world-of-data/3-data-services' },
+    { title: 'Learn: Summary (Explore data roles and services)', url: 'https://learn.microsoft.com/en-us/training/modules/explore-roles-responsibilities-world-of-data/5-summary' },
+  ],
+}
+
+## Big idea
+
+Data work is a team effort. Over the last decade the amount of data that systems and devices generate has grown enormously, and organizations now split the work among several **roles**. A role is a set of tasks and responsibilities, not necessarily a job title: your organization may name them differently, and in a small company one person may wear several hats.
+
+Three roles matter for this exam:
+
+| Role | One-line summary |
+|---|---|
+| **Database administrator (DBA)** | Keeps databases available, fast, backed up and secure |
+| **Data engineer** | Builds the pipelines and stores that bring data together for analysis |
+| **Data analyst** | Explores data and turns it into reports and visualizations that support decisions |
+
+The module also names an **AI engineer** role, who builds AI-powered features using language models, machine learning pipelines and data sources, with Microsoft Foundry as the platform. It is not one of this objective's bullets, so just know it exists. The module also notes that other roles exist, such as data scientists and data architects.
+
+A simple way to remember how they fit together: the **DBA** looks after the databases where data is *recorded*, the **data engineer** *moves and prepares* it, and the **data analyst** *explains* it.
+
+## Key concepts
+
+### Responsibilities of database administrators
+
+A **database administrator** is responsible for the design, implementation, maintenance and day-to-day operation of database systems, whether they run on-premises (in the company's own buildings) or in the cloud. The main duties:
+
+- **Availability and performance.** Keep databases up and running, with consistent performance, and tune them so they stay fast.
+- **Backup and recovery.** Work with stakeholders (the people who rely on the data) to set up policies, tools and processes for backups and recovery plans, so that the data can be restored after a natural disaster or a human mistake.
+- **Security and access.** Manage the security of the data, granting privileges over it and granting or denying users access as appropriate. (These are the permission statements `GRANT`, `DENY` and `REVOKE` from objective 2.1.)
+
+The module adds that AI tools increasingly help DBAs troubleshoot performance problems and draft queries from plain-language requests, but the role still depends on their judgment and expertise.
+
+**Services.** According to the module, DBAs typically provision and manage **Azure SQL** database systems (Azure SQL Database, Azure SQL Managed Instance and SQL Server on a virtual machine) to support line of business applications that store transactional data. They also manage open-source relational databases, **Azure Database for MySQL** and **Azure Database for PostgreSQL**, for transactional applications. In some organizations a DBA also manages **Azure Cosmos DB**, though software developers often handle NoSQL storage as part of the application.
+
+### Responsibilities of data engineers
+
+A **data engineer** works with stakeholders to design and implement data-related workloads: **data ingestion pipelines** (automated flows that bring data in), **cleansing and transformation** activities (fixing and reshaping data) and **data stores for analytical workloads**. They use many technologies, including relational and non-relational databases, file stores and data streams.
+
+Their other duties:
+
+- **Integration across the organization**, including identifying data governance rules (the rules about who may use data and how it is kept trustworthy).
+- **Privacy.** Make sure data privacy is maintained in the cloud and across stores that span on-premises and the cloud.
+- **Operating pipelines.** Own the management and monitoring of the pipelines so data loads perform as expected.
+
+The module notes that AI tools can help engineers generate transformation code and suggest configurations, while architectural decisions and data-quality judgment stay with the engineer.
+
+**Services.** The module links data engineers to these services:
+
+| Service | How data engineers use it |
+|---|---|
+| **Azure Data Factory** | Define and schedule pipelines that transfer and transform data, for example ETL solutions that fill analytical stores from transactional systems. The same capability is built into Fabric as **Fabric Data Factory**, which the module calls the next generation of Azure Data Factory. |
+| **Azure Storage** | Host **data lakes**: blob storage with a hierarchical namespace, so files can be organized in folders. |
+| **Microsoft Fabric** | Build a unified analytics solution with ingestion pipelines, warehouses, real-time analytics and BI, all stored in **OneLake**. |
+| **Azure Databricks** | Reuse Spark skills to create analytical data stores. |
+| **Azure Stream Analytics** | Capture streaming data for an analytical store or live visualization. |
+| **Microsoft Purview** | Enforce data governance across the organization and protect the integrity of data used for analytics. |
+
+Data engineers also treat transactional databases (Azure SQL, open-source databases, Cosmos DB) as **sources** for their pipelines.
+
+### Responsibilities of data analysts
+
+A **data analyst** helps a business get the most value from its data. They explore data to find **trends and relationships**, design and build **analytical models**, and deliver insights through **reports and visualizations**. In the module's words, they turn raw data into relevant insights based on business requirements. The module adds that AI tools can help summarize reports and suggest visuals, while business understanding and communication remain the analyst's job.
+
+**Services.** The module links data analysts to:
+
+| Service | How data analysts use it |
+|---|---|
+| **Power BI** | Connect to data sources, build interactive reports and dashboards, and share insights. It works through **semantic models** and is also built into Fabric. |
+| **Azure Databricks** | Use its native notebook support to query and visualize data in a web interface. |
+| **Azure Data Explorer** | Query data with a timestamp, such as logs and IoT telemetry. |
+| **Azure SQL and other relational databases** | Query them directly for reports, though in large organizations the data is usually combined with other sources in an analytical store first. |
+
+### How the roles work together
+
+The roles form a chain. The same data passes through all three:
+
+1. The **DBA** provisions and protects the transactional database that records the business.
+2. The **data engineer** extracts data from it (and from other sources) and builds the pipeline that loads an analytical store.
+3. The **data analyst** builds the models, reports and dashboards on that store.
+
+The module stresses that roles describe tasks, not people. One person might provision a transactional database as a DBA, then, acting as a data engineer, build a pipeline from it into a warehouse.
+
+A quick matching guide:
+
+| If the task is... | The role is |
+|---|---|
+| Restore the database after a failure | Database administrator |
+| Grant or deny a user access to the data | Database administrator |
+| Build a pipeline that cleans data and loads a warehouse | Data engineer |
+| Keep data pipelines running as expected | Data engineer |
+| Design a report that shows trends | Data analyst |
+| Explore data for relationships | Data analyst |
+
+## At Brightspoke
+
+Three people share the work:
+
+- **Priya Nair, database administrator.** Priya looks after the relational database behind the rider app. They set the backup schedule, tune slow queries and decide which application accounts may `SELECT` or `INSERT` rides (and that none may `DROP` anything). If the database fails, restoring it is Priya's job.
+- **Tomás Herrera, data engineer.** Tomás builds the pipelines that copy rides and payments from the operational database, the IoT telemetry and the Cosmos DB profiles into the data lake. They clean the data and load the Fabric lakehouse and warehouse, and they monitor the pipelines so the morning load finishes on time.
+- **Mei Lin, data analyst.** Mei explores the ride data for patterns, such as which districts are busiest, then builds the Power BI operations dashboard and the report for the city council.
+
+Mei's question "which districts earn the most?" is answered on the warehouse tables Tomás prepared, which in turn were fed by the database Priya runs. Try a taste of Mei's work, a query over the star schema:
+
+<SqlCell sql={`SELECT s.district, COUNT(*) AS rides, SUM(f.amount) AS revenue
+FROM fact_ride AS f
+JOIN dim_station AS s ON s.station_key = f.start_station_key
+GROUP BY s.district
+ORDER BY revenue DESC, s.district;`} />
+
+For small teams, nothing stops Priya from also building a pipeline. When that happens, Priya is acting in the data engineer role. See [data workloads](/learn/1.3) for why the two kinds of systems exist.
+
+## Azure services
+
+The services named for these roles in the Microsoft module are below. Fabric IQ, which the module lists, is in preview and is not covered here.
+
+<Services ids={['azure-sql-database', 'azure-sql-managed-instance', 'sql-server-on-azure-vms', 'azure-database-for-mysql', 'azure-database-for-postgresql', 'azure-cosmos-db', 'azure-storage', 'azure-data-factory', 'fabric-data-factory', 'microsoft-fabric', 'power-bi', 'azure-databricks', 'azure-stream-analytics', 'azure-data-explorer', 'microsoft-purview']} />
+
+## Exam traps
+
+<Callout title="Backups and permissions are the DBA's job">
+If the scenario is restoring data after a failure or granting and denying access to a database, the answer is the database administrator, not the data engineer.
+</Callout>
+
+<Callout title="Pipelines belong to data engineers">
+Building and monitoring pipelines that transfer, clean and transform data points to the data engineer. Analysts consume the result; they don't normally build the pipelines.
+</Callout>
+
+<Callout title="Analysts make the reports">
+Exploring data for trends and building reports, dashboards and visualizations, typically in Power BI, is the data analyst. Don't pick a DBA just because a database is mentioned.
+</Callout>
+
+<Callout title="Roles are not people">
+One person can fill several roles. Questions describe the *task*, so choose the role that matches the task, whoever does it.
+</Callout>
+
+<Callout title="Azure Data Factory vs. Fabric Data Factory">
+Both build data pipelines for data engineers. Fabric Data Factory is the version built into Microsoft Fabric, described by Microsoft as the next generation of Azure Data Factory. Don't treat them as unrelated tools.
+</Callout>

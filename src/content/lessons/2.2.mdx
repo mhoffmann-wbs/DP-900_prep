@@ -1,0 +1,133 @@
+export const meta = {
+  groupId: '2.2',
+  updated: '2026-11-27',
+  tldr: 'Azure SQL is a family of three SQL Server based services: Azure SQL Database (a new cloud database, PaaS), Azure SQL Managed Instance (a near-complete SQL Server in the cloud, PaaS) and SQL Server on Azure Virtual Machines (your own server, IaaS). Azure also offers managed PostgreSQL and MySQL for teams that already use those open-source databases.',
+  objectivesCovered: ['2.2.1', '2.2.2'],
+  links: [
+    { title: 'Learn: Explore relational database services in Azure, introduction', url: 'https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-relational-database-offerings-azure/1-introduction' },
+    { title: 'Learn: Describe Azure SQL services and capabilities', url: 'https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql' },
+    { title: 'Learn: Describe Azure services for open-source databases', url: 'https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-relational-database-offerings-azure/3-azure-database-open-source' },
+    { title: 'Learn: Module summary', url: 'https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-relational-database-offerings-azure/6-summary' },
+  ],
+}
+
+## Big idea
+
+You rarely need to build a database server from scratch. Azure sells relational databases in different **levels of service**, and the real question is always the same: how much of the work do you want to do yourself, and how much should Microsoft do for you?
+
+Two terms describe that choice:
+
+- **IaaS** (infrastructure as a service): Microsoft rents you the basic building blocks, such as a virtual computer, storage and networking. You install and look after the software on top. Think of renting an empty workshop: the building is provided, but you bring and maintain every machine.
+- **PaaS** (platform as a service): Microsoft runs the machines, the operating system and the database software, and handles updates and backups. You just use the database. Think of a shared workshop where the machines are already installed and serviced.
+
+Microsoft's course says "most Azure database services are fully managed", meaning PaaS. This objective covers two families:
+
+1. **The Azure SQL family**: three services built on Microsoft's SQL Server database.
+2. **Azure services for open-source databases**: managed versions of PostgreSQL and MySQL.
+
+Everything you learned in objective 2.1 (tables, keys, SQL) works in all of them. What differs is who does the housekeeping, and how closely the service matches a database you already run.
+
+## Key concepts
+
+### The Azure SQL family
+
+**Azure SQL** is the collective name for three services based on **SQL Server**, Microsoft's long-established relational database. They all speak **Transact-SQL (T-SQL)**, the SQL dialect from objective 2.1. They differ in who manages what and how much of SQL Server they include.
+
+| | SQL Server on Azure Virtual Machines | Azure SQL Managed Instance | Azure SQL Database |
+|---|---|---|---|
+| Type of service | IaaS | PaaS | PaaS |
+| Compatibility with on-premises SQL Server | Fully compatible | Near-100% compatible | Most core database-level features; some features an old application relies on may be missing |
+| Who manages updates, backups and recovery | You (operating system and SQL Server) | Microsoft (automated) | Microsoft (automated) |
+| Typical use | Move or extend an existing SQL Server with full control | Move most existing databases with minimal changes | Build a new cloud application |
+
+**On-premises** means running in your own building, on your own servers, as opposed to in the cloud. Moving an existing system to the cloud without redesigning it is called **lift and shift**. The more compatible the target, the easier the lift.
+
+### Azure SQL Database
+
+**Azure SQL Database** is a fully managed, highly scalable PaaS database designed for the cloud, and the usual choice for a **new** application. You create a **logical server**, which is just a central administrative point (logins, firewall rules, auditing and similar settings), and then put your databases on it. You never see or patch a machine.
+
+It comes in two shapes:
+
+- **Single database**: one database with its own resources. By default the resources are set aside in advance and billed per hour. You can instead pick a **serverless** compute tier. There, the database adjusts its compute automatically within a range you set, you are billed for the compute it actually uses, and in the General Purpose service tier it can pause itself when nobody is using it.
+- **Elastic pool**: several databases share one pool of memory, storage and processing power. This suits databases whose busy periods differ. Microsoft's example is a payroll database that is very busy at month end and a reporting database that is busy mid-month: they can take turns using the same resources, which cuts cost.
+
+The module also names a **Hyperscale** service tier for very large databases (up to 128 TB) that can scale quickly and back up fast whatever the size. A **service tier** is simply a package of performance and features that you pay for.
+
+What you get without lifting a finger: automatic updates and patches, scaling, an availability guarantee (an **SLA**, a service level agreement) that improves when you enable **zone redundancy** (copies in separate buildings within a region), point-in-time restore (recover the database to how it looked at an earlier moment), replication to other regions, encryption at rest and in motion, auditing, and Microsoft Defender for SQL, which looks for vulnerabilities and suspicious activity. The module also notes a **free tier** (monthly limits of 100,000 vCore seconds of serverless compute and 32 GB of storage per database; see the module for the current wording). A Copilot assistant in the Azure portal for SQL Database is described as **preview**, so don't expect it on the exam.
+
+The trade-off is compatibility: some SQL Server features an existing application depends on may not exist in Azure SQL Database.
+
+### Azure SQL Managed Instance
+
+**Azure SQL Managed Instance** runs a whole SQL Server **instance** (the server software that can host many databases) in the cloud as PaaS. You can create several databases on it and have instance-level control much like an on-premises server, while Microsoft automates patching, backups, monitoring and similar chores. You still control security and resource allocation for your databases.
+
+Its selling point is compatibility: "near-100%" with on-premises SQL Server (the module says with Enterprise Edition). If an existing solution uses advanced SQL Server features, Managed Instance is the better cloud landing spot than SQL Database, and you avoid the work of running a virtual machine. It supports both classic SQL logins (username and password) and **Microsoft Entra ID** sign-in, which allows single sign-on. Before moving, you can run an assessment (the module mentions Azure Migrate and SQL Server enabled by Azure Arc) that reports how ready your databases are, and the Azure Database Migration Service helps move most databases with few code changes.
+
+### SQL Server on Azure Virtual Machines
+
+Here you rent a **virtual machine** (VM, a software-simulated computer running in Microsoft's datacenter) and install full SQL Server on it. That makes it IaaS. It behaves exactly like SQL Server on your own hardware, so moving there is "no different than moving the databases from one on-premises server to another".
+
+Choose it when you need **full control** of the operating system and database settings, when an application needs operating-system features that PaaS doesn't support, for **hybrid** setups (part of the system on-premises, part in the cloud), or for quick development and test environments. You can resize the VM (more memory, CPU, disk) without reinstalling anything.
+
+The price of control is work. You must manage operating system and SQL Server updates, configuration, backups and other maintenance. The availability guarantee covers the virtual machines, not the SQL Server software running on them.
+
+### Choosing between the three
+
+| If the scenario says... | Choose |
+|---|---|
+| A brand-new cloud application, minimal administration, variable load | Azure SQL Database |
+| Many small databases with different busy times, share cost | Azure SQL Database, elastic pool |
+| Move an existing SQL Server with advanced features, minimal changes, still PaaS | Azure SQL Managed Instance |
+| Need operating-system access or complete control, or an app that cannot change at all | SQL Server on Azure Virtual Machines |
+
+The pattern: more control means more compatibility and more work for you; less control means more automation.
+
+### Azure database services for open-source systems
+
+Some organizations already run an **open-source** database (software whose code is freely available). The main reason Azure offers managed versions is so these organizations can move to Azure quickly, "without making significant changes to their applications".
+
+**MySQL** began as a simple, easy-to-use open-source database and is popular for web applications. It comes in Community (free), Standard and Enterprise editions. **PostgreSQL** is an **object-relational** database: besides ordinary tables it can store custom data types and geometric data such as lines, circles and polygons, and you can extend it with code modules. Its procedural language is **PL/pgSQL**, as you saw in objective 2.1. The [SQL playground](/explore/sql) in this app runs PostgreSQL, the same kind of database Azure Database for PostgreSQL runs.
+
+| | Azure Database for MySQL | Azure Database for PostgreSQL |
+|---|---|---|
+| Type | PaaS, based on MySQL Community Edition | PaaS implementation of PostgreSQL |
+| Shared benefits | Built-in high availability with automatic failover, scaling, pay for what you use, encryption at rest and in motion, automatic backups | Same availability, performance, scaling, security and administrative benefits as the MySQL service |
+| Backups | Point-in-time restore for up to 35 days (seven by default) | Not stated in the module |
+| Deployment option | Flexible server | Flexible server |
+
+**Flexible server** is the deployment option the module describes for both: a fully managed service that gives you more control over server configuration, plus cost-optimization controls. With an Azure free account you can use it free for 12 months (check the Learn unit for current terms).
+
+Because Microsoft runs the server, a few things on-premises users did themselves are not available: certain security and administration functions in MySQL, some extensions in PostgreSQL (Azure supports a published list), and server-level backup and restore through the familiar pgAdmin tool.
+
+## At Brightspoke
+
+- **Rides, payments and memberships** are in a relational database, a good fit for **Azure SQL Database**: it is a new cloud system, Priya Nair wants as little patching as possible, and Brightspoke's load is higher on summer weekends. Serverless compute could suit a quiet staging copy used only during working hours.
+- **The depot management app** is a legacy program built for SQL Server over many years. Tomás Herrera finds it uses advanced SQL Server features, so Azure SQL Managed Instance is the PaaS landing spot with minimal code changes. A small old depot tool that requires direct access to the server's operating system would instead need SQL Server on a virtual machine, at the cost of Priya patching it.
+- **The route planner** is built on PostgreSQL by the developers. Azure Database for PostgreSQL (flexible server) lets them keep their code and tools while Microsoft handles backups and failover.
+- **Regional pilots**: if Brightspoke ran several small city databases with busy periods at different times, an elastic pool would let them share resources.
+
+## Azure services
+
+<Services ids={['azure-sql-database', 'azure-sql-managed-instance', 'sql-server-on-azure-vms', 'azure-database-for-postgresql', 'azure-database-for-mysql', 'azure-database-migration-service']} />
+
+## Exam traps
+
+<Callout title="Managed Instance vs. SQL Database vs. VM">
+New cloud app, least administration: SQL Database. Existing SQL Server, near-100% compatibility, still managed: Managed Instance. Full control of the operating system and SQL Server, and you do the maintenance: SQL Server on a virtual machine.
+</Callout>
+
+<Callout title="Only the VM option is IaaS">
+SQL Database and Managed Instance are PaaS. SQL Server on Azure Virtual Machines is the only member of the Azure SQL family that is IaaS, so you patch and back it up yourself.
+</Callout>
+
+<Callout title="Single database vs. elastic pool">
+A single database has its own resources. An elastic pool shares resources between several databases whose busy times differ, to reduce cost.
+</Callout>
+
+<Callout title="Azure SQL means SQL Server based">
+Azure SQL services use SQL Server and T-SQL. PostgreSQL and MySQL are separate products, with their own Azure services.
+</Callout>
+
+<Callout title="Lift and shift is not the same as redesign">
+When the scenario says "minimal changes" for an existing SQL Server, think Managed Instance (or a VM for full compatibility), not SQL Database, which may lack features the application uses.
+</Callout>

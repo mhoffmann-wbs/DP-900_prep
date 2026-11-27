@@ -1,0 +1,162 @@
+export const meta = {
+  groupId: '1.1',
+  updated: '2026-11-27',
+  tldr: 'Data is classified by how much fixed shape it has. Structured data follows one fixed schema, usually rows and columns in tables. Semi-structured data has some structure but lets each item vary, as JSON documents do. Unstructured data, such as photos, audio, video and documents, has no set structure.',
+  objectivesCovered: ['1.1.1', '1.1.2', '1.1.3'],
+  links: [
+    { title: 'Learn: Introduction (Explore core data concepts)', url: 'https://learn.microsoft.com/en-us/training/modules/explore-core-data-concepts/1-introduction' },
+    { title: 'Learn: Identify data formats', url: 'https://learn.microsoft.com/en-us/training/modules/explore-core-data-concepts/2-data-formats' },
+    { title: 'Learn: Explore file storage', url: 'https://learn.microsoft.com/en-us/training/modules/explore-core-data-concepts/3-file-storage' },
+    { title: 'Learn: Explore databases', url: 'https://learn.microsoft.com/en-us/training/modules/explore-core-data-concepts/4-databases' },
+    { title: 'Learn: Summary (Explore core data concepts)', url: 'https://learn.microsoft.com/en-us/training/modules/explore-core-data-concepts/8-summary' },
+  ],
+}
+
+## Big idea
+
+Data is simply a collection of facts: numbers, descriptions and observations that record something. A business usually organizes its facts around **entities**, the things it cares about, such as customers, products or sales. Each entity has **attributes**, the characteristics you record about it. A Brightspoke bike is an entity; its model, its frame number and the date it joined the fleet are attributes.
+
+The first question to ask about any data is: **how much fixed shape does it have?** The answer sorts data into three kinds:
+
+| Kind | How much shape? | Typical Brightspoke example |
+|---|---|---|
+| **Structured** | Every item follows the same fixed layout | Rides, payments and memberships in the booking database |
+| **Semi-structured** | A loose layout; items may differ from each other | A rider's app profile and preferences, stored as a JSON document |
+| **Unstructured** | No predefined layout | Photos of damaged bikes, scanned invoices, voice notes from the repair team |
+
+Why does this matter? Because the kind of data decides what you can store it in, how easily you can query it, and which Azure service fits. The next lesson (1.2) covers the file formats and data stores. This lesson is about telling the three kinds apart, which the exam tests directly.
+
+A fourth idea sits beside the three kinds: **vector data**, also called **embeddings**. It is a numerical representation of content such as text or images. AI applications use it to find content with a similar meaning. Microsoft's course mentions it in passing next to unstructured data, and you don't need more than that definition.
+
+## Key concepts
+
+### Structured data
+
+**Structured data** follows a fixed **schema**. A schema is the agreed layout of the data: which fields exist and what type each one holds. In structured data, every item has the same fields.
+
+The most common structured layout is **tabular**: a table where each **row** is one instance of an entity and each **column** is one attribute. Think of a spreadsheet where every row has the same column headings and nobody is allowed to add a column for just one row.
+
+Here is how Brightspoke's stations might look:
+
+| station_id | name | district | capacity |
+|---|---|---|---|
+| 1 | University Gate | Northfield | 20 |
+| 2 | Market Hall | City Centre | 16 |
+| 3 | Old Mill Lane | Millbrook | 12 |
+
+Every station has exactly these four fields. If a station has no capacity recorded, the cell stays empty; the column itself doesn't vanish.
+
+Structured data is often kept in a **relational database**, where several tables refer to each other through **key** values. A ride row stores the number of its station instead of repeating the station's name. You'll study this in depth in objective 2.1, and the SQL playground shows it live.
+
+Strengths of structured data:
+
+- **Predictable.** Software knows exactly what to expect in each column.
+- **Easy to check.** The database can reject a capacity of "lots".
+- **Easy to count and combine.** Totals, averages and filters are simple.
+
+The limit is rigidity. If half of your records need an extra attribute, a fixed schema is awkward.
+
+### Semi-structured data
+
+**Semi-structured data** has *some* structure, but it allows variation from one item to the next. Each item describes itself, so the items don't have to share one identical layout.
+
+The standard example is **JSON** (JavaScript Object Notation), a text format that writes an item as named fields. Think of a form where some fields are optional and some people add extra notes. Microsoft's course uses customers where one has several email addresses and another has none. Brightspoke has the same situation with rider app profiles. Here are two of them:
+
+```json
+{
+  "riderId": 14,
+  "displayName": "Gabriel",
+  "language": "pt",
+  "favoriteStations": ["University Gate", "Market Hall"],
+  "notifications": { "rideReceipts": true, "promotions": false }
+}
+```
+
+```json
+{
+  "riderId": 27,
+  "displayName": "Ben",
+  "language": "en",
+  "helmetSize": "L",
+  "notifications": { "rideReceipts": true },
+  "savedRoutes": [
+    { "name": "Commute", "from": "Old Mill Lane", "to": "Market Hall" }
+  ]
+}
+```
+
+Both are valid. Both have a `riderId` and a `displayName`, but only the first lists favorite stations, and only the second has a helmet size and saved routes. Fields can also **nest**: `notifications` is an object inside the profile, and `savedRoutes` is a list of objects. No table needs to be redesigned when the app team adds a new preference.
+
+This flexibility is why semi-structured data suits things like profiles, product catalogs where each product has different properties, and information that changes shape over time. A database that stores such documents is a **document database**; Brightspoke uses Azure Cosmos DB for its profiles. Lesson 1.2 explains that store type.
+
+Keep two points in mind:
+
+- **JSON is just one way** to represent semi-structured data. Microsoft's course stresses that the point is the flexible nature, not the syntax. XML, which you'll meet in lesson 1.2, is another way.
+- **Structure is there, but it is looser.** You can still find the `language` field inside a profile. That is what separates semi-structured from unstructured.
+
+### Unstructured data
+
+**Unstructured data** has no specific, predefined structure. The course lists documents, images, audio and video, and **binary files** (files that store raw bytes that an application has to interpret and display, rather than readable text).
+
+At Brightspoke, the maintenance crew photographs every damaged bike, the finance team receives supplier invoices as PDFs, and the support team records phone calls. A computer can store and move these files, but it can't answer "what is the capacity?" by looking at a column, because there are no columns. To get facts out of unstructured data you need extra tools, for example AI that recognizes damage in a photo or turns speech into text.
+
+A good way to remember it: unstructured data is **stored as a whole file** (often called an *object* or a **BLOB**, a Binary Large Object, which lesson 1.2 covers), while structured and semi-structured data can be **looked into** field by field.
+
+### Telling the three apart
+
+When an exam question describes some data, run through three quick tests:
+
+1. **Same fixed fields in every item, arranged in rows and columns?** Structured.
+2. **Self-describing items that can differ, such as JSON with optional fields?** Semi-structured.
+3. **Photos, video, audio, scanned or free-form documents, binary files?** Unstructured.
+
+A few tricky spots:
+
+- **A CSV file** holds structured data, because every row has the same columns, even though it is a plain text file. The *format* (text) isn't the same as the *kind* of data (structured).
+- **JSON** is a *format*, and what it holds is usually semi-structured. But a JSON file in which every document has identical fields is effectively structured data in a flexible wrapper. The exam tends to use JSON as its semi-structured example.
+- **An email** has a few structured parts (sender, date) and a free-form body, which makes it a mixed case. The exam won't push you on edge cases like this; look for the clearest signal in the question.
+
+## At Brightspoke
+
+Brightspoke's data estate contains all three kinds, and each kind sits in a store that suits it:
+
+| Data | Kind | Where it lives |
+|---|---|---|
+| Rides, payments, memberships, stations, bikes | Structured | Relational database (the seed database used in the [SQL playground](/explore/sql)) |
+| Daily ride exports for analysts | Structured | CSV and Parquet files in Blob storage and the data lake |
+| Rider app profiles and preferences | Semi-structured (JSON) | Documents in Azure Cosmos DB |
+| Bike and dock sensor messages (battery level, lock state, timestamp) | Semi-structured or structured, depending on the message design | Streamed in, then stored for analysis |
+| Maintenance photos, supplier invoices, call recordings | Unstructured | Azure Blob Storage |
+| Shared operations documents (checklists, rota spreadsheets) | Mostly unstructured files | Azure Files |
+
+Priya Nair, the database administrator, looks after the structured data and is happy with its rigid rules. Tomás Herrera, the data engineer, builds the pipelines that move all three kinds into the analytics platform. Mei Lin, the data analyst, mostly works with structured tables, but sometimes asks Tomás to pull fields out of the JSON profiles so they can be analyzed too.
+
+When the app team decides riders may choose a favorite bike color, nobody asks Priya to change a table. The new field simply appears in some JSON profiles. That's the day-to-day benefit of semi-structured data.
+
+## Azure services
+
+You don't need to master any service for this objective, but you should connect each kind of data with where Azure typically keeps it. Objective 1.2 and the later domains go deeper.
+
+<Services ids={['azure-sql-database', 'azure-cosmos-db', 'cosmos-db-nosql', 'azure-blob-storage', 'azure-files']} />
+
+## Exam traps
+
+<Callout title="Structured means a fixed schema, not just a database">
+Data is structured when every item shares the same fields, usually as rows and columns. A CSV file is structured data even though it is a plain text file. Judge the shape of the data, not the file it sits in.
+</Callout>
+
+<Callout title="JSON is the classic semi-structured example">
+If a question describes documents with the same core fields but optional or extra fields that vary between items, it is describing semi-structured data. JSON is the usual example, but it is only one of several formats.
+</Callout>
+
+<Callout title="Images, audio, video and binary files are unstructured">
+Questions often list photos, video or audio and ask for the kind of data. The answer is unstructured. The word "documents" can mislead, so look for whether the document has a defined layout.
+</Callout>
+
+<Callout title="Semi-structured is not the same as unstructured">
+Semi-structured data still has recognizable fields you can look into and query. Unstructured data is stored as a whole file with no such fields.
+</Callout>
+
+<Callout title="Data kind versus store type">
+This objective is about the kind of data. Where you keep it (a relational database, a document database or a file store) is the topic of 1.2. A question may ask you to connect the two, for example JSON documents with a document database.
+</Callout>

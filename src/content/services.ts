@@ -65,6 +65,13 @@ export const SERVICES: Service[] = [
       url: `${LEARN}/azure/mysql/flexible-server/overview`,
       modules: [2, 3, 4],
     },
+    {
+      id: 'azure-database-migration-service',
+      name: 'Azure Database Migration Service',
+      oneLiner: 'Moves existing databases to Azure, for example from SQL Server to Azure SQL Managed Instance.',
+      url: `${LEARN}/azure/dms/dms-overview`,
+      modules: [4],
+    },
   ]),
   ...category('Storage', [
     {
@@ -107,6 +114,13 @@ export const SERVICES: Service[] = [
       modules: [2, 5, 6],
       featureOf: 'azure-storage',
       status: { kind: 'note', text: 'Microsoft calls Azure Cosmos DB for Table the newer service with the same concepts; Table storage remains available.' },
+    },
+    {
+      id: 'azure-file-sync',
+      name: 'Azure File Sync',
+      oneLiner: 'Keeps cached copies of Azure Files shares on local servers in sync with the cloud.',
+      url: `${LEARN}/azure/storage/file-sync/file-sync-introduction`,
+      modules: [5],
     },
   ]),
   ...category('Azure Cosmos DB', [
@@ -249,6 +263,22 @@ export const SERVICES: Service[] = [
       modules: [2, 7],
       featureOf: 'microsoft-fabric',
     },
+    {
+      id: 'fabric-mirroring',
+      name: 'Mirroring in Microsoft Fabric',
+      oneLiner: 'Keeps an up-to-date copy of an operational database, such as Azure SQL Database or Azure Cosmos DB, in OneLake.',
+      url: `${LEARN}/fabric/mirroring/overview`,
+      modules: [6, 7],
+      featureOf: 'microsoft-fabric',
+    },
+    {
+      id: 'onelake-shortcuts',
+      name: 'OneLake shortcuts',
+      oneLiner: 'Live references to data stored elsewhere, such as Azure Data Lake Storage Gen2 or Amazon S3, without copying it.',
+      url: `${LEARN}/fabric/onelake/onelake-shortcuts`,
+      modules: [7],
+      featureOf: 'onelake',
+    },
   ]),
   ...category('Real-time analytics', [
     {
@@ -292,6 +322,14 @@ export const SERVICES: Service[] = [
       featureOf: 'fabric-real-time-intelligence',
     },
     {
+      id: 'fabric-real-time-dashboards',
+      name: 'Real-Time Dashboards',
+      oneLiner: 'Dashboards in Fabric that show streaming data as it arrives.',
+      url: `${LEARN}/fabric/real-time-intelligence/dashboard-real-time-create`,
+      modules: [8],
+      featureOf: 'fabric-real-time-intelligence',
+    },
+    {
       id: 'azure-stream-analytics',
       name: 'Azure Stream Analytics',
       oneLiner: 'A PaaS service that runs stream-processing jobs over data as it arrives.',
@@ -303,6 +341,13 @@ export const SERVICES: Service[] = [
       name: 'Azure Event Hubs',
       oneLiner: 'Takes in large streams of events, such as telemetry, for real-time processing.',
       url: `${LEARN}/azure/event-hubs/event-hubs-about`,
+      modules: [7, 8],
+    },
+    {
+      id: 'azure-iot-hub',
+      name: 'Azure IoT Hub',
+      oneLiner: 'Receives messages from connected devices, such as sensors, and is a common source for streaming pipelines.',
+      url: `${LEARN}/azure/iot-hub/iot-concepts-and-iot-hub`,
       modules: [7, 8],
     },
   ]),
@@ -319,6 +364,14 @@ export const SERVICES: Service[] = [
       name: 'Power BI Desktop',
       oneLiner: 'A free Windows application to connect to data, model it and build reports.',
       url: `${LEARN}/power-bi/fundamentals/desktop-getting-started`,
+      modules: [9],
+      featureOf: 'power-bi',
+    },
+    {
+      id: 'power-bi-service',
+      name: 'Power BI service',
+      oneLiner: 'The cloud service for publishing, sharing and refreshing Power BI reports and dashboards.',
+      url: `${LEARN}/training/modules/explore-fundamentals-data-visualization/2-power-bi`,
       modules: [9],
       featureOf: 'power-bi',
     },

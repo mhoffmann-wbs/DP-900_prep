@@ -1,0 +1,172 @@
+export const meta = {
+  groupId: '1.3',
+  updated: '2026-11-27',
+  tldr: 'Transactional (OLTP) systems record small business events, such as one ride and its payment, quickly and safely. Their changes follow ACID rules so that data stays correct. Analytical systems copy that history into a lake, lakehouse or warehouse, often shape it into a semantic model, and answer big questions with reports and dashboards.',
+  objectivesCovered: ['1.3.1', '1.3.2'],
+  links: [
+    { title: 'Learn: Explore transactional data processing', url: 'https://learn.microsoft.com/en-us/training/modules/explore-core-data-concepts/5-transactional-data-processing' },
+    { title: 'Learn: Explore analytical data processing', url: 'https://learn.microsoft.com/en-us/training/modules/explore-core-data-concepts/6-analytical-processing' },
+    { title: 'Learn: Summary (Explore core data concepts)', url: 'https://learn.microsoft.com/en-us/training/modules/explore-core-data-concepts/8-summary' },
+  ],
+}
+
+## Big idea
+
+Businesses use their data in two very different ways, and the exam expects you to tell them apart.
+
+1. **Running the business.** A rider unlocks a bike, finishes a ride and pays. The system must record that single event right now, correctly, even while thousands of other riders do the same. This is a **transactional workload**.
+2. **Understanding the business.** The operations manager asks which districts earn the most, or the city council asks how ride numbers changed over the summer. These questions read a huge amount of history and add it up. This is an **analytical workload**.
+
+The two goals pull in opposite directions. Recording events wants many tiny, fast, safe changes. Answering big questions wants fast reading over lots of history. So organizations usually keep **two kinds of systems**: operational databases for the first job, and a separate analytics platform that receives a copy of the data for the second.
+
+| | Transactional (OLTP) | Analytical (OLAP) |
+|---|---|---|
+| Main job | Record events as they happen | Study history to find patterns |
+| Typical work | Many small reads and writes | Fewer, larger read-only queries |
+| Data | Current, detailed records | Historical, often summarized |
+| Design | Normalized, so each fact is stored once | Often denormalized, so reports need fewer joins |
+| Brightspoke example | Save ride 61 and its payment | Total revenue per district per day |
+
+## Key concepts
+
+### Features of transactional workloads
+
+A **transaction** is one small, complete unit of work that records a specific event the organization cares about. In a bank, it is a transfer of money. In a shop, it is a payment for goods. At Brightspoke, it is a finished ride together with its payment.
+
+Transactional systems are often **high-volume**: some handle millions of transactions in a single day, and the data has to be available quickly. This kind of work is called **Online Transactional Processing (OLTP)**. OLTP systems commonly power live **line of business (LOB) applications**, meaning the apps a company uses to run its daily operations, such as the Brightspoke rider app and the payment screen.
+
+An OLTP database is optimized for both reading and writing. Records are created, retrieved, updated and deleted, the four operations often abbreviated as **CRUD**:
+
+| CRUD | Meaning | SQL statement | Brightspoke example |
+|---|---|---|---|
+| **C**reate | Add a new record | `INSERT` | A new ride starts |
+| **R**ead | Retrieve records | `SELECT` | The app shows a rider's last rides |
+| **U**pdate | Change a record | `UPDATE` | A bike's status becomes "in repair" |
+| **D**elete | Remove a record | `DELETE` | A canceled booking is removed |
+
+(You met these SQL statements in objective 2.1.) The important phrase is that the operations are applied *transactionally*, in a way that protects the integrity of the stored data. The rules that guarantee this are summarized as **ACID**:
+
+- **Atomicity.** A transaction is treated as one unit: it succeeds completely or fails completely. If Brightspoke saves a ride but the payment can't be saved, the ride must not stay behind half finished. Both happen, or neither does.
+- **Consistency.** A transaction can only move the data from one valid state to another valid state. After a completed payment, the data must reflect that payment, and rules such as "a payment needs an existing ride" still hold.
+- **Isolation.** Transactions that run at the same time can't interfere with each other. If a finance report reads the totals while a payment is being saved, it must not see a mixed picture, such as the ride counted but its payment missing.
+- **Durability.** Once a transaction is committed, it stays committed. Even if the server is switched off a second later, the payment is still there when it starts again.
+
+A handy memory trick: **A**ll or nothing, **C**orrect state, **I**ndependent of others, **D**oesn't get lost.
+
+Here is a transaction on Brightspoke's operational tables. It records ride 61 and its payment together. `BEGIN` starts the transaction and `COMMIT` makes it permanent. Press **Run**:
+
+<SqlCell sql={`BEGIN;
+
+INSERT INTO rides (ride_id, rider_id, bike_id, start_station_id, end_station_id, started_at, ended_at, distance_km)
+VALUES (61, 2, 4, 1, 3, '2026-09-20 08:00', '2026-09-20 08:20', 4.2);
+
+INSERT INTO payments (payment_id, ride_id, amount, method, paid_at)
+VALUES (61, 61, 3.50, 'card', '2026-09-20 08:21');
+
+COMMIT;
+
+SELECT r.ride_id, r.distance_km, p.amount
+FROM rides AS r
+JOIN payments AS p ON p.ride_id = r.ride_id
+WHERE r.ride_id = 61;`} />
+
+Now the same idea when something goes wrong. The payment below has no amount, which the database refuses. Because the two inserts belong together, the whole batch is undone, and the ride is not saved either:
+
+<SqlCell error="null value" sql={`INSERT INTO rides (ride_id, rider_id, bike_id, start_station_id, end_station_id, started_at, ended_at, distance_km)
+VALUES (62, 2, 4, 1, 3, '2026-09-20 09:00', '2026-09-20 09:10', 2.0);
+
+INSERT INTO payments (payment_id, ride_id, amount, method, paid_at)
+VALUES (62, 62, NULL, 'card', '2026-09-20 09:11');`} />
+
+That is atomicity at work: the failed payment cancels the ride too.
+
+### Features of analytical workloads
+
+**Analytical data processing** typically uses **read-only** (or read-*mostly*) systems that hold large volumes of **historical data** or business metrics. The analysis may run on a snapshot of the data at one point in time, or on a series of snapshots. Nobody edits a payment from last June while analyzing it; the point is to read lots of rows and summarize them.
+
+The details differ between solutions, but a common architecture for large-scale analytics works in four steps:
+
+1. **Ingest.** Operational data is copied out of the source systems into a **data lake**. This is done with **ETL** (extract, transform, load: pull the data out, clean and reshape it, then load it) or with **ELT** (extract and load first, and transform afterward), a pattern common in modern lakehouses.
+2. **Store as tables.** The data is organized into a schema of tables, either in a **data lakehouse** or in a **data warehouse**.
+3. **Model.** The data may be summarized into an **OLAP model**, today more commonly called a **semantic model**.
+4. **Consume.** The data in the lake, warehouse and model is queried to produce **reports, visualizations and dashboards**.
+
+Three storage terms matter here:
+
+| Term | What it is | Brightspoke example |
+|---|---|---|
+| **Data lake** | Storage for large volumes of file-based data, collected for analysis | CSV and Parquet exports of rides and telemetry |
+| **Data warehouse** | An established way to store data in a **relational schema optimized for read operations**, mainly queries for reporting and visualization, with a fully relational SQL engine | The ride-analytics warehouse with `fact_ride` and its dimension tables |
+| **Data lakehouse** | A newer approach combining the flexible, scalable storage of a lake with the relational querying of a warehouse: tables on top of lake files | Ride tables that Mei Lin queries with SQL while the files stay in the lake |
+
+A lakehouse table may need some **denormalization** of the OLTP data, which means deliberately introducing some duplication so queries run faster. That is the opposite of the normalization you learned in objective 2.1, and it is a good trade here because analytical data is read, not edited.
+
+Brightspoke's warehouse uses a **star schema**: a central **fact table** of measurable events (`fact_ride`) surrounded by **dimension tables** that describe them (`dim_date`, `dim_station`, `dim_rider`). The numbers you add up, such as the minutes or revenue of a ride, are **measures**. The descriptions you slice them by, such as day or district, are **dimensions**. This query adds up rides by district and day name, and uses the dimensions to do it:
+
+<SqlCell sql={`SELECT s.district, d.day_name,
+       COUNT(*)            AS rides,
+       SUM(f.amount)       AS revenue,
+       AVG(f.duration_min) AS avg_minutes
+FROM fact_ride AS f
+JOIN dim_date    AS d ON d.date_key    = f.date_key
+JOIN dim_station AS s ON s.station_key = f.start_station_key
+GROUP BY s.district, d.day_name
+ORDER BY s.district, d.day_name;`} />
+
+Compare it with the transaction above. The transaction touched two rows and had to be perfectly safe. This query reads every ride and changes nothing. Notice `GROUP BY`: it gathers rows into groups and `SUM`, `COUNT` and `AVG` summarize each group. That is the essence of analytics.
+
+**Semantic models (OLAP).** An OLAP model, or semantic model (historically called a **cube**), is an aggregated type of storage optimized for analysis. Aggregated numeric values (**measures**) from fact tables are calculated for intersections of **dimensions** from the dimension tables. For example, revenue can be totaled by date, station and rider plan. Because the aggregation happens at several levels, a person can **drill up and down**, for instance from the total for a district to a single station. And because the data is **pre-aggregated**, queries that return the summaries come back quickly. Power BI semantic models are a common example.
+
+**Who works where.** Different people use different stages of the pipeline. Data scientists may work directly with files in the lake to explore and model data. Data analysts may query warehouse tables to build complex reports. Business users consume pre-aggregated data in the form of reports and dashboards.
+
+**The medallion pattern.** Lakehouse teams often organize data in three layers, called the **medallion architecture**:
+
+| Layer | Contents |
+|---|---|
+| **Bronze** | Raw data exactly as it arrived, with no changes, so it can be reprocessed later |
+| **Silver** | Cleaned and standardized data: duplicates removed, data types made consistent |
+| **Gold** | Aggregated, business-ready data shaped for specific reports |
+
+Each layer is a clear quality boundary, and if requirements change you can always rebuild from Bronze.
+
+## At Brightspoke
+
+Brightspoke runs both kinds of workloads, deliberately separated.
+
+**Transactional side.** The rides, payments and memberships tables from objective 2.1 live in a relational database behind the rider app. When a ride ends, the app writes the ride and its payment in one ACID transaction. It is high-volume, small and always on. Rider profiles in Cosmos DB also serve the live app, so they belong to the operational side too.
+
+**Analytical side.** Each night, Tomás Herrera's pipelines copy rides and payments, along with the IoT telemetry, into a data lake, where the raw files are kept as the Bronze layer. They are cleaned and reshaped into tables in a **Microsoft Fabric lakehouse** and **warehouse**, with the `fact_ride` star schema you queried above. **Power BI** reports sit on top of a semantic model: Mei Lin builds the operations dashboard and the city council report from it.
+
+Why not just run those reports on the operational database? A heavy report scanning every ride could slow down the app while riders are trying to pay. Separating the two keeps both fast. You can explore the live tables and the star schema yourself in the [SQL playground](/explore/sql). The related lessons are [relational concepts](/learn/2.1) and, later, analytics on Azure.
+
+## Azure services
+
+Lesson 1.4 shows which roles use these services. The catalog entries below are the ones this lesson's ideas map to: a relational database for OLTP, Cosmos DB for operational documents, and Fabric, a lake and Power BI for analytics.
+
+<Services ids={['azure-sql-database', 'azure-database-for-postgresql', 'azure-cosmos-db', 'azure-data-lake-storage', 'azure-data-factory', 'fabric-data-factory', 'microsoft-fabric', 'fabric-lakehouse', 'fabric-warehouse', 'power-bi', 'azure-databricks']} />
+
+## Exam traps
+
+<Callout title="OLTP is not just 'a database'">
+OLTP describes the *workload*: many small, fast, safe read and write operations. Analytics can also run on a relational database, such as a warehouse. Decide by what the work does, not by the technology.
+</Callout>
+
+<Callout title="ACID belongs to transactions">
+Atomicity, Consistency, Isolation and Durability describe how OLTP transactions behave. Atomicity is "all or nothing", durability is "stays committed". Don't mix them: isolation is about concurrent transactions not interfering, not about hiding data from users.
+</Callout>
+
+<Callout title="ETL vs. ELT">
+ETL transforms the data *before* loading it. ELT loads it first and transforms it afterward, which is common in modern lakehouses. The letters show the order.
+</Callout>
+
+<Callout title="Warehouse, lake and lakehouse">
+A lake stores file-based data in bulk. A warehouse stores data in a relational schema built for read-heavy reporting. A lakehouse combines the flexible lake storage with relational querying. A lakehouse is not a lake that has been renamed.
+</Callout>
+
+<Callout title="OLAP model = semantic model = (historically) cube">
+These words point to the same thing: pre-aggregated data organized by measures and dimensions. Don't confuse OLAP (analysis) with OLTP (transactions); they differ by one letter.
+</Callout>
+
+<Callout title="Normalized for OLTP, denormalized for analytics">
+OLTP databases avoid duplication so each fact is stored once. Analytical tables may deliberately duplicate some data so queries run faster.
+</Callout>

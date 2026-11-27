@@ -1,0 +1,178 @@
+export const meta = {
+  groupId: '3.2',
+  updated: '2026-11-27',
+  tldr: 'Azure Cosmos DB is a fully managed NoSQL database for flexible, globally distributed, low-latency apps such as profiles, catalogs and telemetry. You pick one of five APIs (NoSQL, MongoDB, Table, Apache Cassandra or Apache Gremlin) when you create the account. It is not the tool for complex multi-table joins (use Azure SQL Database) or large-scale analytics (use Microsoft Fabric).',
+  objectivesCovered: ['3.2.1', '3.2.2'],
+  links: [
+    { title: 'Learn: Explore fundamentals of Azure Cosmos DB (introduction)', url: 'https://learn.microsoft.com/en-us/training/modules/explore-non-relational-data-stores-azure/1-introduction' },
+    { title: 'Learn: Describe Azure Cosmos DB', url: 'https://learn.microsoft.com/en-us/training/modules/explore-non-relational-data-stores-azure/2-describe-azure-cosmos-db' },
+    { title: 'Learn: Identify Azure Cosmos DB APIs', url: 'https://learn.microsoft.com/en-us/training/modules/explore-non-relational-data-stores-azure/3-cosmos-db-apis' },
+    { title: 'Learn: Summary (Cosmos DB module)', url: 'https://learn.microsoft.com/en-us/training/modules/explore-non-relational-data-stores-azure/6-summary' },
+  ],
+}
+
+## Big idea
+
+Relational databases (lesson 2.1) are wonderful when your data fits neatly into tables. Sometimes it doesn't. The structure can feel too rigid, and getting good performance can take a lot of tuning. Databases that store data in other shapes are collectively called **NoSQL** databases. The shapes include **documents**, **graphs**, **key-value** pairs and **column families**. (NoSQL means "not only relational", not "no SQL ever".)
+
+**Azure Cosmos DB** is Microsoft's highly scalable cloud database service for NoSQL data. This objective has two parts:
+
+1. **Use cases**: when Cosmos DB is a good choice, and when it isn't.
+2. **APIs**: the five ways to talk to a Cosmos DB account, plus the handful of model ideas that make it tick (containers, partition keys, consistency levels and request units).
+
+The exam stays at the "what is it for" level. You won't be asked to write queries, but you should recognize which API suits which situation.
+
+## Key concepts
+
+### Use cases for Azure Cosmos DB
+
+Cosmos DB is a **fully managed** NoSQL database. That is a **platform-as-a-service (PaaS)** offering: Microsoft runs the servers, patches them, applies updates and takes backups. Your team focuses on the application.
+
+Three features explain most of its use cases.
+
+**1. It is schema-agnostic.** In a relational table every row has the same columns. In Cosmos DB, items stored together don't have to share a structure: one item can have five properties and its neighbor fifteen different ones. That suits data whose shape changes over time or differs from record to record. By default Cosmos DB also indexes every property automatically, so you don't define a schema up front or manage indexes by hand.
+
+**2. It is built for global distribution.** You can add Azure regions to an account at any time, and the service copies your data to each one. Users read from the nearest copy. With multi-region writes turned on they write to the nearest region too, which keeps response times low wherever people are. The Learn module states a 99.999% availability SLA for accounts with multi-region writes, and reads and writes completing in under 10 milliseconds at the 99th percentile.
+
+**3. It lets you tune consistency and capacity.** Both are covered below.
+
+Microsoft's module lists these typical fits:
+
+| Workload | Why Cosmos DB fits | Brightspoke example |
+|---|---|---|
+| **IoT and telemetry** | Fast ingestion of high-frequency device data | Bikes reporting their location and battery |
+| **Gaming** | Low-latency profiles, leaderboards, stats | (Not a Brightspoke need) |
+| **Retail and e-commerce** | Catalogs, carts and order flows at any scale | A shop selling helmets and locks |
+| **Web and mobile apps** | Personalized experiences, social features, integrations | The rider app: profiles, preferences, saved routes |
+
+Here is how Brightspoke uses it. A rider's app profile is one **JSON document** (JSON is a text format of named properties, and it is the format Cosmos DB for NoSQL stores):
+
+```json
+{
+  "id": "rider-0007",
+  "displayName": "Amara",
+  "homeStation": "University Gate",
+  "preferences": { "unit": "km", "notifications": true },
+  "savedRoutes": [
+    { "name": "To work", "from": "University Gate", "to": "Market Hall" }
+  ]
+}
+```
+
+Another rider's document might also hold a `helmetSize` property, or no saved routes at all. Nobody has to alter a table definition to allow that. The app reads one document by its id and gets everything about the rider in one go, which is exactly what a phone app wants.
+
+**When Cosmos DB is not the best choice.** The module is explicit about two cases:
+
+| If your workload needs... | Better choice |
+|---|---|
+| Complex joins across many tables | **Azure SQL Database** (relational) |
+| Large-scale analytical work (reports over huge history) | **Microsoft Fabric** (lesson 4.1) |
+
+Brightspoke's rides, payments and memberships stay in a relational database for the first reason: they are tightly linked tables, and Priya Nair needs joins and transactions across them. Mei Lin's ride analytics live in Fabric for the second.
+
+### How Cosmos DB organizes data
+
+The module gives a four-level hierarchy. Learn these names.
+
+| Level | What it is |
+|---|---|
+| **Account** | The top-level Azure resource. One account can manage an unlimited amount of data and provisioned throughput. |
+| **Database** | A logical namespace that groups related containers. |
+| **Container** | The main unit of storage and scaling. The partition key, throughput, indexing policy and an optional time-to-live (TTL, an automatic expiry) are set here. |
+| **Items** | The individual pieces of data in a container. Depending on the API they are called documents, rows, nodes or edges. |
+
+Think of a Brightspoke account named for the rider app, containing a database, containing a container called `riders`, containing one item per rider.
+
+**Partition key.** To spread data across the machines that hold it, you choose a property called the **partition key**. Items with the same key value form a **logical partition**, and each logical partition can hold up to 20 GB. A good key has many distinct values and spreads data evenly, so no single partition gets overloaded as the database grows. For the rider profiles, the rider id is a natural candidate: each rider is a separate value and the load spreads evenly.
+
+**Consistency levels.** Because your data is copied to several regions, you must decide how up to date every copy needs to be at the moment someone reads. Cosmos DB offers five levels:
+
+| Level | What it means |
+|---|---|
+| **Strong** | Every read reflects the most recent write. |
+| **Bounded staleness** | Reads may lag behind writes, but only by a limit you configure (time or number of versions). |
+| **Session** | Consistent within a single client session. The most widely used level. |
+| **Consistent prefix** | Reads never see writes out of order, but may be stale. |
+| **Eventual** | Copies catch up over time. The weakest guarantee, the highest availability. |
+
+A useful mental picture is a slider from "always exactly current" (strong) to "fast and always available, but sometimes briefly behind" (eventual). A rider who changes a preference and immediately sees it in the app is well served by session consistency, because the guarantee covers their own session.
+
+**Request units (RUs).** Cosmos DB measures capacity in **request units per second (RU/s)**. One RU is roughly the cost of reading a 1-KB item by its id and partition key. Every operation (reads, writes, queries, deletes) costs some number of RUs, so a single number covers both performance and price. You can set throughput in these ways:
+
+| Option | How it works |
+|---|---|
+| **Dedicated** | Provisioned throughput reserved for one container. |
+| **Shared** | Provisioned at the database level and shared by up to 25 containers. |
+| **Serverless** | Nothing provisioned in advance; you pay for the RUs your requests use. Best for intermittent, unpredictable traffic. Limited to one Azure region. |
+| **Autoscale** | You set a maximum RU/s and Cosmos DB adjusts within that range as demand moves. |
+
+### Cosmos DB APIs
+
+When you create a Cosmos DB account you choose an **API**. The choice decides what data format your application sends, which query language it uses and which client libraries work with it. Inside, Cosmos DB keeps data in its own format and the API is a layer on top.
+
+The big benefit is **portability**. A team that already has an app built for MongoDB or Apache Cassandra can point it at Cosmos DB with minimal code changes, and gain global distribution, managed throughput and an availability SLA. There are five APIs:
+
+| API | Data model | Query language or style | Pick it when... |
+|---|---|---|---|
+| **Cosmos DB for NoSQL** | JSON documents | SQL-like syntax | You are building a new app, or want the native API. Microsoft recommends it for high-scale scenarios needing a 99.999% availability SLA, instant autoscale and automatic multi-region failover. |
+| **Cosmos DB for MongoDB** | Documents stored as BSON (Binary JSON) | MongoDB Query Language (MQL) | Your team has MongoDB skills or an existing MongoDB app. |
+| **Cosmos DB for Table** | Key-value pairs, rows identified by PartitionKey plus RowKey | REST-style access, as in Azure Table Storage | You have an Azure Table storage app that needs more scale, global distribution or automatic indexing. |
+| **Cosmos DB for Apache Cassandra** | Column-family tables (rows needn't share the same columns) | Cassandra Query Language (CQL), similar to SQL | You are moving an Apache Cassandra workload to a managed cloud database. |
+| **Cosmos DB for Apache Gremlin** | Graph: vertices (nodes) joined by edges | Gremlin, a language for traversing the graph | The connections between items matter as much as the items. |
+
+A few details worth knowing:
+
+- **NoSQL** was previously called the **SQL API**. If an older article says "SQL API", it is the same service. A NoSQL query reads much like a relational one (`SELECT * FROM riders r WHERE r.id = "rider-0007"`) but returns JSON documents.
+- **MongoDB.** For migrating an existing MongoDB application, or needing the full set of MongoDB query features, the module points to **Azure DocumentDB**, a separate service with MongoDB wire protocol compatibility.
+- **Table.** Azure Table storage stays available. The Cosmos DB version offers higher performance and availability, global distribution and automatic secondary indexes.
+- **Gremlin.** Graphs suit social networks, recommendations, fraud detection and organizational hierarchies. For Brightspoke, a "who rides with whom" or "which stations connect" question is a graph: stations or riders are vertices, and rides between them are edges.
+- **Fabric mirroring.** The module notes that Cosmos DB for NoSQL supports Fabric mirroring, which replicates operational data into Microsoft Fabric with no pipeline to build and without using request units. Lesson 4.1 explains mirroring.
+
+Azure Cosmos DB for PostgreSQL is **not** one of the five APIs. The module describes it as a separate offering on a retirement path, not recommended for new projects. For PostgreSQL on Azure see lesson 2.2.
+
+## At Brightspoke
+
+| Brightspoke need | Home | Why |
+|---|---|---|
+| Rides, payments, memberships | Relational database (Azure SQL Database in production) | Linked tables, joins, transactions |
+| Rider app profiles, preferences, saved routes | **Cosmos DB for NoSQL** | Flexible JSON, quick lookups by rider id, low latency from any city |
+| "Who rides with whom", station connections | Could suit **Cosmos DB for Apache Gremlin** | Relationships are the point |
+| Ride history analytics and reports | Microsoft Fabric | Large-scale analytics (lesson 4.1) |
+
+Tomás Herrera, the data engineer, can turn on Fabric mirroring so the profile data also lands in OneLake for Mei Lin's analysis, without writing a pipeline and without spending the app's request units.
+
+You can't run Cosmos DB in the SQL playground, because it isn't a SQL-relational engine. The contrast is the point: in the playground a ride is spread over linked tables, while in Cosmos DB a rider's whole profile is one self-contained document.
+
+## Azure services
+
+<Services ids={['azure-cosmos-db', 'cosmos-db-nosql', 'cosmos-db-mongodb', 'cosmos-db-table', 'cosmos-db-cassandra', 'cosmos-db-gremlin', 'cosmos-db-postgresql', 'azure-table-storage', 'azure-sql-database', 'microsoft-fabric']} />
+
+## Exam traps
+
+<Callout title="Which API for which existing app?">
+Existing MongoDB app: Cosmos DB for MongoDB. Existing Apache Cassandra workload: Cosmos DB for Apache Cassandra. Existing Azure Table storage app: Cosmos DB for Table. Graph of vertices and edges: Gremlin. New app with JSON documents, or the native API: Cosmos DB for NoSQL.
+</Callout>
+
+<Callout title="Cosmos DB for Table is not Azure Table storage">
+They share a programming model, so an existing Table storage app can move with minimal code changes. Cosmos DB for Table adds higher performance and availability, global distribution and automatic secondary indexes. Table storage remains available as its own service.
+</Callout>
+
+<Callout title="NoSQL API = the old SQL API, but it is not relational">
+Cosmos DB for NoSQL uses a SQL-like query syntax over JSON documents. It is not a relational database, and it is not the choice for complex multi-table joins.
+</Callout>
+
+<Callout title="Cosmos DB for analytics? No: Fabric">
+Cosmos DB serves operational apps. For large-scale analytical workloads the module points to Microsoft Fabric. Mirroring copies Cosmos DB data into Fabric for that.
+</Callout>
+
+<Callout title="Consistency: strong is exact, eventual is fastest and loosest">
+Five levels in order: strong, bounded staleness, session, consistent prefix, eventual. Session is the most widely used.
+</Callout>
+
+<Callout title="Partition key, request unit and container are not the same thing">
+The container is the unit of storage and scaling. The partition key spreads items over logical partitions. A request unit is the cost measure for an operation.
+</Callout>
+
+<Callout title="PostgreSQL is not a Cosmos DB API">
+The five APIs are NoSQL, MongoDB, Table, Apache Cassandra and Apache Gremlin. Cosmos DB for PostgreSQL is a separate offering on a retirement path.
+</Callout>
