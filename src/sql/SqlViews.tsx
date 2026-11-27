@@ -1,7 +1,10 @@
 import { useId } from 'react'
 import type { SqlOutcome, StatementResult } from './run'
 
-/** A plain SQL text area: Ctrl+Enter or Cmd+Enter runs. Tab keeps its normal job of moving focus. */
+/**
+ * A plain SQL text area: Ctrl+Enter or Cmd+Enter runs. Tab keeps its normal job of moving focus.
+ * It grows with its content (lines wrap on phones); `rows` is the fallback where field-sizing isn't supported.
+ */
 export function SqlEditor({ value, onChange, onRun, rows = 6, label = 'SQL' }: { value: string; onChange: (sql: string) => void; onRun: () => void; rows?: number; label?: string }) {
   const hint = useId()
   return (
@@ -21,7 +24,7 @@ export function SqlEditor({ value, onChange, onRun, rows = 6, label = 'SQL' }: {
             onRun()
           }
         }}
-        className="block w-full resize-y rounded-lg bg-code p-3 font-mono text-sm leading-relaxed text-chalk"
+        className="block max-h-[70vh] w-full resize-y rounded-lg bg-code p-3 font-mono text-sm leading-relaxed text-chalk [field-sizing:content]"
       />
       <p id={hint} className="mt-1 hidden text-xs text-slate-500 sm:block">
         <kbd className="rounded border border-slate-300 px-1 font-mono">Ctrl</kbd>+<kbd className="rounded border border-slate-300 px-1 font-mono">Enter</kbd> runs the SQL.

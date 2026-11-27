@@ -250,3 +250,20 @@ export function maxPoints(item: Item | Question): number {
       return item.parts.reduce((n, p) => n + maxPoints(p), 0)
   }
 }
+
+/** Sites lessons may cite: Microsoft Learn and Azure, plus PostgreSQL's manual for the playground's dialect. */
+const LESSON_LINK = /^https:\/\/(learn\.microsoft\.com|azure\.microsoft\.com|www\.postgresql\.org)\//
+
+export const lessonMetaSchema = z.object({
+  groupId: z.string().regex(GROUP_ID),
+  /** Date the lesson's Microsoft facts were last checked against Learn. */
+  updated: z.iso.date(),
+  /** One or two sentences: what the learner must take away. */
+  tldr: nonEmpty,
+  /** Bullet ids the lesson teaches; a content test requires all of the group's. */
+  objectivesCovered: z.array(z.string()).min(1),
+  /** Sources for the lesson's facts: the Learn units and docs pages it relies on. */
+  links: z.array(z.object({ title: nonEmpty, url: z.url().regex(LESSON_LINK) })).min(1),
+})
+
+export type LessonMeta = z.infer<typeof lessonMetaSchema>

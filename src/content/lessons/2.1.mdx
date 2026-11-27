@@ -1,0 +1,257 @@
+export const meta = {
+  groupId: '2.1',
+  updated: '2026-11-27',
+  tldr: 'A relational database stores each kind of thing in its own table of rows and columns, linked by keys. Normalization splits data that way so each fact is stored once. You talk to the database in SQL: DDL defines objects, DCL controls who may use them, and DML reads and changes the rows. Besides tables, databases hold views, stored procedures and indexes.',
+  objectivesCovered: ['2.1.1', '2.1.2', '2.1.3', '2.1.4'],
+  links: [
+    { title: 'Learn: Understand relational data', url: 'https://learn.microsoft.com/en-us/training/modules/explore-relational-data-offerings/2-understand-relational-data' },
+    { title: 'Learn: Understand normalization', url: 'https://learn.microsoft.com/en-us/training/modules/explore-relational-data-offerings/3-normalization' },
+    { title: 'Learn: Explore SQL', url: 'https://learn.microsoft.com/en-us/training/modules/explore-relational-data-offerings/4-query-with-sql' },
+    { title: 'Learn: Describe database objects', url: 'https://learn.microsoft.com/en-us/training/modules/explore-relational-data-offerings/5-database-objects' },
+    { title: 'PostgreSQL manual: CREATE PROCEDURE', url: 'https://www.postgresql.org/docs/current/sql-createprocedure.html' },
+  ],
+}
+
+## Big idea
+
+Most business systems keep their data in a **relational database**. The idea is old and simple: every kind of thing the business cares about gets its own **table**, a table is a grid of **rows** and **columns**, and tables point at each other through **keys**. Brightspoke's booking system has a table of stations, a table of bikes, a table of riders and a table of rides. A ride row doesn't repeat the station's name; it just stores the station's number.
+
+This objective covers four things:
+
+1. **What makes data relational**: tables, rows, columns, data types and empty values.
+2. **Normalization**: the design rules that split data into tables so each fact is stored once.
+3. **SQL**: the language for defining, securing, reading and changing that data.
+4. **Database objects** besides tables: views, stored procedures and indexes.
+
+Everything here is about concepts, not one product. The same ideas apply in Azure SQL Database, Azure Database for PostgreSQL or MySQL, and in this app's playground, which runs a real PostgreSQL database in your browser. You can run and edit every grey box of SQL on this page.
+
+## Key concepts
+
+### Features of relational data
+
+A relational database models the real world as **tables**. Each table holds one kind of **entity**: something you want to record information about, such as a station, a rider or a ride. Microsoft's course puts it as modelling "collections of entities from the real world as tables".
+
+- A **row** is one instance of the entity: one station, one rider, one ride.
+- A **column** is one attribute: the station's name, its district, its capacity. **Every row in a table has the same columns.**
+- Each column has a **data type**: whole numbers (`integer`), decimal numbers (`numeric` or `decimal`), text (`varchar`, text of variable length), dates and times. The database refuses values of the wrong type, so a capacity can never be "lots".
+- A column may be allowed to be **empty**. An empty value is called **NULL**. NULL means "no value" or "unknown". It isn't zero and it isn't an empty piece of text.
+
+Here are Brightspoke's stations. Press **Run**:
+
+<SqlCell sql={`SELECT station_id, name, district, capacity
+FROM stations;`} />
+
+Because every row has the same columns with fixed types, relational data is **structured data** (see objective 1.1). That rigid shape is what lets a database check, join and sum the data reliably.
+
+Brightspoke's repairs table shows NULL in action: a repair whose cost isn't known yet has no value in the `cost` column.
+
+<SqlCell sql={`SELECT repair_id, fault, cost
+FROM repairs
+WHERE cost IS NULL;`} />
+
+Note `IS NULL`: you can't test for "no value" with `= NULL`, because NULL is not equal to anything, not even another NULL.
+
+### Normalization and why it is used
+
+Imagine Brightspoke had started with a single spreadsheet of rides:
+
+| Ride | Rider | Rider email | Start station | Station district | Minutes |
+|---|---|---|---|---|---|
+| 1 | Gabriel Costa | gabriel.costa@example.com | University Gate | Northfield | 17 |
+| 3 | Ben Lindqvist | ben.lindqvist@example.com | Old Mill Lane | Millbrook | 39 |
+| 15 | Gabriel Costa | gabriel.costa@example.com | Market Hall | City Centre | 31 |
+
+It works until things change. Gabriel's email appears on every ride Gabriel takes, so a new email means updating every one of those rows; miss one and the data contradicts itself. A new station can't be recorded until somebody rides from it. Delete a rider's only ride and you lose the fact that the rider exists.
+
+**Normalization** is the design process that fixes this. Microsoft describes it as a process "that minimizes data duplication and enforces data integrity". Database professionals describe several levels, called **normal forms**, but for DP-900 the practical rules are enough:
+
+1. **Put each entity in its own table**: riders, stations and rides become three tables.
+2. **Put each separate attribute in its own column**: a first name and a last name, not "Amara Okafor" in one cell; a street and a city, not a whole address.
+3. **Identify every row with a primary key**: a column (or combination of columns) whose value is unique for each row, such as `rider_id`.
+4. **Link related tables with foreign keys**: the rides table stores `rider_id` and `start_station_id`, which point at the primary keys of the riders and stations tables.
+
+Now Gabriel's email lives in exactly one row of `riders`. Change it once and every ride "sees" the new value, because rides only store the rider's number. The join below puts the spreadsheet back together on demand:
+
+<SqlCell sql={`SELECT r.ride_id, ri.first_name, ri.last_name, s.name AS start_station
+FROM rides AS r
+JOIN riders AS ri ON ri.rider_id = r.rider_id
+JOIN stations AS s ON s.station_id = r.start_station_id
+WHERE r.ride_id IN (1, 3, 15)
+ORDER BY r.ride_id;`} />
+
+Three more terms the exam uses:
+
+- **Composite key**: a key made of several columns whose *combination* is unique. In an order system, a line item might be identified by order number plus line number.
+- **Referential integrity**: the database makes sure every foreign key value matches an existing primary key. Brightspoke can't record a ride for rider 999, because there is no rider 999:
+
+<SqlCell error="violates foreign key constraint" sql={`INSERT INTO rides (ride_id, rider_id, bike_id, start_station_id, end_station_id, started_at, ended_at, distance_km)
+VALUES (61, 999, 1, 1, 2, '2026-09-20 08:00', '2026-09-20 08:15', 3.5);`} />
+
+- **Relational database management system (RDBMS)**: the software that stores the tables and enforces these rules, such as SQL Server, PostgreSQL or MySQL.
+
+Why normalize? Less duplication means **fewer contradictions**, **one place to change** each fact, and **correct data types** per column, which also makes filtering easy (all riders in one district, all bikes of one model). The price is that answering a question often means **joining** several tables. That's a good trade for systems that record lots of small changes (transactional workloads, objective 1.3). Analytical stores often make the opposite trade and keep some duplication so reports need fewer joins; you'll meet that as the *star schema* in objective 4.1.
+
+### Common SQL statements
+
+**SQL** (Structured Query Language) is the standard language for relational databases. The American National Standards Institute (ANSI) standardized it in 1986 and the International Organization for Standardization (ISO) in 1987. Vendors have since added their own extensions, so there are several **dialects**:
+
+| Dialect | Used by |
+|---|---|
+| **Transact-SQL (T-SQL)** | Microsoft SQL Server, Azure SQL Database, Azure SQL Managed Instance, SQL Server on Azure Virtual Machines |
+| **PL/pgSQL** | PostgreSQL's procedural language |
+| **PL/SQL** | Oracle (Procedural Language/SQL) |
+
+The core statements look the same everywhere; differences show up in details. For example, T-SQL writes `SELECT TOP 5 …` where PostgreSQL writes `… LIMIT 5`.
+
+SQL statements fall into three groups. This table is worth memorizing:
+
+| Group | Purpose | Statements |
+|---|---|---|
+| **DDL**, Data Definition Language | Create, change and remove *objects*: tables, views, stored procedures… | `CREATE`, `ALTER`, `DROP`, `RENAME` |
+| **DCL**, Data Control Language | Manage *permissions* on objects | `GRANT`, `DENY`, `REVOKE` |
+| **DML**, Data Manipulation Language | Read and change the *rows* in tables | `SELECT`, `INSERT`, `UPDATE`, `DELETE` |
+
+**DML: reading rows.** `SELECT` names the columns, `FROM` the table, `WHERE` filters the rows and `ORDER BY` sorts them:
+
+<SqlCell sql={`SELECT name, capacity
+FROM stations
+WHERE district = 'Harbourside'
+ORDER BY capacity DESC;`} />
+
+A **join** combines tables, typically matching a foreign key in one table with the primary key in the other. You saw one above; `AS` gives a table a short **alias**, so `r.ride_id` means "the ride_id column of rides".
+
+**DML: changing rows.** `INSERT` adds rows, `UPDATE` changes them and `DELETE` removes them. The run below inserts a station, renames it, and shows the result:
+
+<SqlCell sql={`INSERT INTO stations (station_id, name, district, capacity)
+VALUES (9, 'Tram Depot', 'Millbrook', 10);
+
+UPDATE stations
+SET name = 'Tram Depot East'
+WHERE station_id = 9;
+
+SELECT * FROM stations WHERE station_id = 9;`} />
+
+**Always think about `WHERE`.** Without it, `UPDATE` changes *every* row and `DELETE` removes *every* row, and SQL never asks "are you sure?". (Each run here uses a fresh copy of the data, so experiment freely.)
+
+**DDL: defining objects.** `CREATE TABLE` defines a table: each column's name and data type, whether it must have a value (`NOT NULL`) and which column is the primary key. `ALTER` changes an object's structure, such as adding a column, and `DROP` removes the object completely, rows and all.
+
+<SqlCell sql={`CREATE TABLE helmets (
+  helmet_id integer PRIMARY KEY,
+  size      varchar(2) NOT NULL,
+  station_id integer REFERENCES stations (station_id)
+);
+
+ALTER TABLE helmets ADD COLUMN colour varchar(20);
+
+INSERT INTO helmets VALUES (1, 'M', 3, 'yellow');
+SELECT * FROM helmets;`} />
+
+Mind the difference: `DELETE FROM helmets` empties the table but keeps it (DML); `DROP TABLE helmets` removes the table itself (DDL). Without a backup, a dropped table is gone.
+
+**DCL: permissions.** Database administrators use `GRANT` to give a user permission to do something, `REVOKE` to take a granted permission away, and in T-SQL `DENY` to forbid it explicitly. For example, in T-SQL:
+
+```sql
+GRANT SELECT, INSERT, UPDATE ON stations TO ops_app;
+REVOKE INSERT ON stations FROM ops_app;
+```
+
+(The playground has a single user, so it doesn't run DCL examples. PostgreSQL has `GRANT` and `REVOKE` but no `DENY`.)
+
+### Common database objects
+
+A database holds more than tables. Three other **objects** come up on the exam:
+
+**Views.** A view is a **virtual table** defined by a `SELECT` query: think of it as a saved window onto rows of one or more tables. It stores the query, not a copy of the data, and you query it just like a table. Brightspoke has a view of riders with a current membership:
+
+<SqlCell sql={`SELECT first_name, last_name, plan
+FROM active_members
+WHERE plan = 'Unlimited';`} />
+
+Views hide complexity (the join is written once, inside the view) and can limit what users see (only some columns or rows). You create one with `CREATE VIEW`:
+
+<SqlCell sql={`CREATE VIEW long_rides AS
+  SELECT ride_id, rider_id, distance_km
+  FROM rides
+  WHERE distance_km >= 9;
+
+SELECT count(*) AS long_rides FROM long_rides;`} />
+
+**Stored procedures.** A stored procedure is a named set of SQL statements kept *in* the database and run on command, usually with **parameters**. Applications call it instead of sending the statements themselves, which keeps the logic in one place. In T-SQL it looks like this, and you run it with `EXEC`:
+
+```sql
+CREATE PROCEDURE RetireBike @BikeID INT
+AS
+UPDATE bikes SET status = 'retired' WHERE bike_id = @BikeID;
+
+EXEC RetireBike 3;
+```
+
+PostgreSQL writes the same idea differently and runs it with `CALL`, which you can try here:
+
+<SqlCell sql={`CREATE PROCEDURE retire_bike(id integer)
+LANGUAGE sql
+AS $$
+  UPDATE bikes SET status = 'retired' WHERE bike_id = id;
+$$;
+
+CALL retire_bike(3);
+SELECT bike_id, status FROM bikes WHERE bike_id = 3;`} />
+
+Dialects also let you store **triggers**, code that runs automatically when rows change. DP-900 only expects you to know they exist as "application code stored in the database".
+
+**Indexes.** An index helps the database find rows fast, like the index at the back of a book: a sorted copy of one or more columns with pointers to the matching rows, so the database doesn't have to read the whole table. You create one on a column you often filter by:
+
+<SqlCell sql={`CREATE INDEX idx_rides_bike ON rides (bike_id);
+
+SELECT ride_id, started_at
+FROM rides
+WHERE bike_id = 3;`} />
+
+Indexes aren't free. Each one **takes storage**, and every `INSERT`, `UPDATE` and `DELETE` must also **update the indexes**, which slows writes. On a tiny table the database may ignore the index and simply read every row. Good design balances faster reads against slower writes.
+
+## At Brightspoke
+
+Brightspoke's booking system is a textbook normalized database. Open the **Tables** list in the [SQL playground](/explore/sql) to see it:
+
+- **Entities in their own tables**: `stations`, `bikes`, `riders`, `plans`, `memberships`, `rides`, `payments` and `repairs`.
+- **Primary keys** on every table (`station_id`, `rider_id`…), and **foreign keys** linking them: a ride points at its rider, its bike and two stations; a payment points at its ride.
+- **Constraints** that keep the data honest: station names are unique, every rider needs an email, and a payment can't exist without its ride.
+- **A view**, `active_members`, that joins riders, memberships and plans so the support team doesn't have to.
+- **Indexes** on `rides.rider_id` and `rides.started_at`, because the app constantly looks up a rider's recent rides.
+- **DCL** in production: the mobile app's account may `SELECT` and `INSERT` rides but never `DROP` anything; only the database administrator holds that permission.
+
+## Azure services
+
+Every relational database service on Azure speaks SQL and supports these concepts. Objective 2.2 compares them.
+
+<Services ids={['azure-sql-database', 'azure-sql-managed-instance', 'sql-server-on-azure-vms', 'azure-database-for-postgresql', 'azure-database-for-mysql']} />
+
+## Exam traps
+
+<Callout title="DDL, DML or DCL? Ask what the statement acts on">
+Objects (tables, views) → DDL: `CREATE`, `ALTER`, `DROP`, `RENAME`. Rows → DML: `SELECT`, `INSERT`, `UPDATE`, `DELETE`. Permissions → DCL: `GRANT`, `DENY`, `REVOKE`. `SELECT` only reads, but it's still DML.
+</Callout>
+
+<Callout title="DELETE removes rows; DROP removes the table">
+`DELETE` is DML and leaves an empty table behind. `DROP` is DDL and removes the object, its rows and its definition.
+</Callout>
+
+<Callout title="No WHERE means every row">
+An `UPDATE` or `DELETE` without a `WHERE` clause affects the whole table.
+</Callout>
+
+<Callout title="Normalization is about duplication and integrity, not speed">
+Normalizing reduces duplicated data and contradictions. It usually means more joins, so it doesn't make reporting queries faster; analytical models often denormalize on purpose.
+</Callout>
+
+<Callout title="A view stores a query, not data">
+A view is a virtual table. Querying it runs its `SELECT` against the underlying tables.
+</Callout>
+
+<Callout title="Indexes: faster reads, slower writes">
+An index speeds up queries that filter on its columns, but costs storage and slows down inserts, updates and deletes.
+</Callout>
+
+<Callout title="Primary key vs. foreign key">
+A primary key uniquely identifies a row in its own table. A foreign key stores another table's primary key to link the two. A key made of several columns is a composite key.
+</Callout>

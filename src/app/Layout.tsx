@@ -3,8 +3,13 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router'
 
 type NavEntry = { to: string; label: string; end?: boolean }
 
-/** The main nav groups pages by what the learner does; Progress stands on its own. Add Learn as its pages exist. */
+/** The main nav groups pages by what the learner does; Progress stands on its own. Add pages to a group as they exist. */
 const NAV_GROUPS: { id: string; label: string; links: NavEntry[] }[] = [
+  {
+    id: 'learn',
+    label: 'Learn',
+    links: [{ to: '/learn', label: 'Lessons' }],
+  },
   {
     id: 'quiz',
     label: 'Quiz',

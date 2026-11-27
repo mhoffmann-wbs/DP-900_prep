@@ -1,0 +1,44 @@
+import type { MDXComponents } from 'mdx/types'
+import type { ComponentProps, ReactNode } from 'react'
+import { Link } from 'react-router'
+import { SERVICE_BY_ID } from '../content/services'
+import { SqlCell } from '../sql/SqlCell'
+
+/** Catalog cards for the products a lesson covers: name, one-liner, status note and link. */
+export function Services({ ids }: { ids: string[] }) {
+  return (
+    <ul className="not-prose my-4 grid gap-3 sm:grid-cols-2">
+      {ids.map((id) => {
+        const s = SERVICE_BY_ID.get(id)
+        if (!s) throw new Error(`Unknown service id "${id}"`)
+        return (
+          <li key={id} className="rounded-lg border border-slate-200 bg-white p-3">
+            <a href={s.url} target="_blank" rel="noreferrer" className="font-semibold text-brand-dark hover:underline">
+              {s.name}
+            </a>
+            <p className="mt-1 text-sm text-slate-600">{s.oneLiner}</p>
+            {s.status && <p className="mt-1 text-xs text-slate-500">{s.status.text}</p>}
+          </li>
+        )
+      })}
+    </ul>
+  )
+}
+
+/** A highlighted box for an exam trap or a key takeaway. */
+export function Callout({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <aside className="not-prose my-4 rounded-lg border-l-4 border-accent bg-white p-4">
+      <p className="font-semibold">{title}</p>
+      <div className="mt-1 space-y-2 text-slate-700">{children}</div>
+    </aside>
+  )
+}
+
+/** Links starting with / go through the router (so the Pages base path applies); others open in a new tab. */
+function A({ href = '', ...props }: ComponentProps<'a'>) {
+  if (href.startsWith('/')) return <Link to={href} {...props} />
+  return <a href={href} target="_blank" rel="noreferrer" {...props} />
+}
+
+export const lessonComponents: MDXComponents = { Services, Callout, SqlCell, a: A }

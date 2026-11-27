@@ -124,6 +124,18 @@ describe('pages', () => {
     expect(getProgress().mockResults[0]).toMatchObject({ earned: 0, scaled: 1, passed: false })
   })
 
+  it('lists lessons by domain and shows a lesson with its sources and modules', async () => {
+    const user = userEvent.setup()
+    expect(await renderAt('/learn')).toHaveTextContent('Learn')
+    expect(screen.getAllByRole('heading', { level: 2, name: /^Domain \d:/ })).toHaveLength(4)
+    await user.click(screen.getByRole('link', { name: /2\.1 Describe relational concepts/ }))
+    expect(await screen.findByRole('heading', { level: 1, name: /2\.1 Describe relational concepts/ })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: 'Key concepts' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Explore fundamental relational data concepts' })).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Mark as read' }))
+    expect(getProgress().lessonsRead).toEqual(['2.1'])
+  })
+
   it('runs SQL against the seed database in the playground', async () => {
     const user = userEvent.setup()
     expect(await renderAt('/explore/sql')).toHaveTextContent('SQL playground')
