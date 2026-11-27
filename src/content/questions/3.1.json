@@ -1,0 +1,2787 @@
+[
+  {
+    "id": "3.1-001",
+    "groupId": "3.1",
+    "kind": "single",
+    "objectives": [
+      "3.1.1"
+    ],
+    "stem": "Brightspoke wants to keep thousands of maintenance photos of damaged bikes, each uploaded by an app, at low cost and with no fixed structure. Which Azure Storage service fits best?",
+    "options": [
+      {
+        "text": "Azure Table storage",
+        "correct": false,
+        "rationale": "It holds key-value rows, not image files."
+      },
+      {
+        "text": "Azure Files",
+        "correct": false,
+        "rationale": "It provides shared folders that computers mount; the photos are written by an application through an API."
+      },
+      {
+        "text": "Azure Blob storage",
+        "correct": true,
+        "rationale": "It is built for massive amounts of unstructured data such as images, which applications read and write through the blob API."
+      },
+      {
+        "text": "Azure SQL Database",
+        "correct": false,
+        "rationale": "It is a relational database for rows and columns, not for storing image files cheaply."
+      }
+    ],
+    "explanation": "Photos are unstructured binary data, which is what Blob storage is for.",
+    "services": [
+      "azure-blob-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage"
+    ]
+  },
+  {
+    "id": "3.1-002",
+    "groupId": "3.1",
+    "kind": "single",
+    "objectives": [
+      "3.1.1"
+    ],
+    "stem": "Tomás Herrera uploads monthly invoice PDFs that are written once and rarely changed. Which blob type is the right choice?",
+    "options": [
+      {
+        "text": "Block blob",
+        "correct": true,
+        "rationale": "It suits discrete, large binary objects that change infrequently, and the block is the smallest unit read or written."
+      },
+      {
+        "text": "Page blob",
+        "correct": false,
+        "rationale": "It is optimized for random reads and writes of 512-byte pages, as virtual machine disks need."
+      },
+      {
+        "text": "Append blob",
+        "correct": false,
+        "rationale": "It only allows adding blocks at the end, meant for files that keep growing such as logs."
+      },
+      {
+        "text": "Table blob",
+        "correct": false,
+        "rationale": "No such blob type exists in Azure Storage."
+      }
+    ],
+    "explanation": "Invoices are fixed documents, so the block blob is the standard type.",
+    "services": [
+      "azure-blob-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage"
+    ]
+  },
+  {
+    "id": "3.1-003",
+    "groupId": "3.1",
+    "kind": "single",
+    "objectives": [
+      "3.1.1"
+    ],
+    "stem": "Azure itself uses a particular blob type to hold the disks of virtual machines. Which one, and why does it fit?",
+    "options": [
+      {
+        "text": "Append blob, because it lets any block in the middle of the blob be updated or deleted whenever the virtual machine writes to its disk",
+        "correct": false,
+        "rationale": "Append blobs cannot update or delete existing blocks."
+      },
+      {
+        "text": "Page blob, because it is a collection of fixed-size 512-byte pages optimized for random reads and writes",
+        "correct": true,
+        "rationale": "Random access to individual pages is exactly what a disk needs."
+      },
+      {
+        "text": "Block blob, because blocks are the smallest unit that can be read or written",
+        "correct": false,
+        "rationale": "Block blobs are for large files that change infrequently, but the reasoning given here is wrong and does not describe disks."
+      },
+      {
+        "text": "Archive blob, because it has the lowest storage cost of all the tiers for old data",
+        "correct": false,
+        "rationale": "Archive is an access tier, not a blob type, and it is offline."
+      }
+    ],
+    "explanation": "Page blobs are for random access, which is the pattern of a disk.",
+    "services": [
+      "azure-blob-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage"
+    ]
+  },
+  {
+    "id": "3.1-004",
+    "groupId": "3.1",
+    "kind": "single",
+    "objectives": [
+      "3.1.1"
+    ],
+    "stem": "A bike telemetry export job writes a log file that only ever grows, and existing lines must never change. Which blob type is optimized for this?",
+    "options": [
+      {
+        "text": "Page blob",
+        "correct": false,
+        "rationale": "It is for random reads and writes, which would allow changing earlier data."
+      },
+      {
+        "text": "Block blob",
+        "correct": false,
+        "rationale": "It suits whole files that change infrequently rather than constant appends."
+      },
+      {
+        "text": "Cold blob",
+        "correct": false,
+        "rationale": "Cold is an access tier, not a blob type."
+      },
+      {
+        "text": "Append blob",
+        "correct": true,
+        "rationale": "It is optimized for adding blocks to the end; existing blocks cannot be updated or deleted."
+      }
+    ],
+    "explanation": "Log files that only grow match the append blob type.",
+    "services": [
+      "azure-blob-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage"
+    ]
+  },
+  {
+    "id": "3.1-005",
+    "groupId": "3.1",
+    "kind": "single",
+    "objectives": [
+      "3.1.1"
+    ],
+    "stem": "Brightspoke's current-month maintenance photos are viewed several times a day by the operations team. Which access tier should hold them?",
+    "options": [
+      {
+        "text": "Cool",
+        "correct": false,
+        "rationale": "It is for infrequently accessed data and has higher access costs."
+      },
+      {
+        "text": "Cold",
+        "correct": false,
+        "rationale": "It is for rarely accessed data and costs even more per access."
+      },
+      {
+        "text": "Archive",
+        "correct": false,
+        "rationale": "It is offline, so data could not be viewed immediately."
+      },
+      {
+        "text": "Hot",
+        "correct": true,
+        "rationale": "It is meant for frequently used data kept on high-performance media, and it is the default tier."
+      }
+    ],
+    "explanation": "Frequent access points to the hot tier.",
+    "services": [
+      "azure-blob-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage"
+    ]
+  },
+  {
+    "id": "3.1-006",
+    "groupId": "3.1",
+    "kind": "single",
+    "objectives": [
+      "3.1.1"
+    ],
+    "stem": "Brightspoke has invoices from last quarter that are accessed only occasionally, but when needed they must open within milliseconds. Storage should be cheaper than hot. Which tier fits and what minimum stay before an early-deletion penalty applies?",
+    "options": [
+      {
+        "text": "Hot, 90 days",
+        "correct": false,
+        "rationale": "Hot is the high-cost tier for frequent use, and no 90-day minimum is stated for it."
+      },
+      {
+        "text": "Cold, 30 days",
+        "correct": false,
+        "rationale": "Cold's minimum is 90 days, not 30."
+      },
+      {
+        "text": "Cool, 30 days",
+        "correct": true,
+        "rationale": "Cool has lower storage cost than hot, reads in milliseconds, and has a 30-day minimum."
+      },
+      {
+        "text": "Archive, 180 days",
+        "correct": false,
+        "rationale": "Archive has that minimum but data is offline and not readable in milliseconds."
+      }
+    ],
+    "explanation": "Cool: infrequent access, millisecond reads, 30 days.",
+    "services": [
+      "azure-blob-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage"
+    ]
+  },
+  {
+    "id": "3.1-007",
+    "groupId": "3.1",
+    "kind": "single",
+    "objectives": [
+      "3.1.1"
+    ],
+    "stem": "Short-term backups at Brightspoke are rarely accessed or modified, but when someone needs one it must still be fast to retrieve. Which access tier is meant for that?",
+    "options": [
+      {
+        "text": "Hot",
+        "correct": false,
+        "rationale": "It is for data used frequently and costs more to store."
+      },
+      {
+        "text": "Cold",
+        "correct": true,
+        "rationale": "It is for data rarely accessed or modified that still needs fast retrieval, such as short-term backups."
+      },
+      {
+        "text": "Cool",
+        "correct": false,
+        "rationale": "It fits infrequent access, but cold is described as cheaper to store for data that is rarely accessed."
+      },
+      {
+        "text": "Archive",
+        "correct": false,
+        "rationale": "Data there is offline and can take hours to become readable."
+      }
+    ],
+    "explanation": "Cold sits between cool and archive: cheaper than cool, but still readable in milliseconds.",
+    "services": [
+      "azure-blob-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage"
+    ]
+  },
+  {
+    "id": "3.1-008",
+    "groupId": "3.1",
+    "kind": "single",
+    "objectives": [
+      "3.1.1"
+    ],
+    "stem": "Priya Nair must keep seven-year-old database backups for legal reasons. They will almost never be read, and the lowest possible storage cost matters most. Which tier should hold them?",
+    "options": [
+      {
+        "text": "Archive",
+        "correct": true,
+        "rationale": "It has the lowest storage cost for historical data that must be kept but is rarely needed."
+      },
+      {
+        "text": "Hot",
+        "correct": false,
+        "rationale": "It has the highest storage cost, wasteful for data nobody reads."
+      },
+      {
+        "text": "Cool",
+        "correct": false,
+        "rationale": "It costs more to store than cold or archive."
+      },
+      {
+        "text": "Cold",
+        "correct": false,
+        "rationale": "It is cheaper than cool, but still costs more to store than archive."
+      }
+    ],
+    "explanation": "Archive trades read delay for the lowest storage cost.",
+    "services": [
+      "azure-blob-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage"
+    ]
+  },
+  {
+    "id": "3.1-009",
+    "groupId": "3.1",
+    "kind": "single",
+    "objectives": [
+      "3.1.1"
+    ],
+    "stem": "A Brightspoke blob sits in the Archive tier and Priya needs to read it. What must happen first?",
+    "options": [
+      {
+        "text": "The blob must be rehydrated by changing its tier to hot, cool or cold",
+        "correct": true,
+        "rationale": "Archive blobs are offline; the blob can be read only when rehydration finishes, which can take up to 15 hours."
+      },
+      {
+        "text": "Nothing; archive blobs can be read within a few milliseconds",
+        "correct": false,
+        "rationale": "That is true for hot, cool and cold, not archive."
+      },
+      {
+        "text": "The storage account must be upgraded to a hierarchical namespace",
+        "correct": false,
+        "rationale": "That setting is about folders and ACLs, not about reading archived data."
+      },
+      {
+        "text": "The blob must be converted into a page blob",
+        "correct": false,
+        "rationale": "Blob types are unrelated to access tiers."
+      }
+    ],
+    "explanation": "Rehydration is the required step before reading an archived blob.",
+    "services": [
+      "azure-blob-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage"
+    ]
+  },
+  {
+    "id": "3.1-010",
+    "groupId": "3.1",
+    "kind": "single",
+    "objectives": [
+      "3.1.1"
+    ],
+    "stem": "Tomás wants blobs to move automatically from hot to cool to cold to archive, and to be deleted when outdated, based on the number of days since each was modified. What should be configured?",
+    "options": [
+      {
+        "text": "A hierarchical namespace",
+        "correct": false,
+        "rationale": "It enables real folders and ACLs; it does not move blobs between tiers."
+      },
+      {
+        "text": "An append blob",
+        "correct": false,
+        "rationale": "This is a blob type; it has no scheduling abilities."
+      },
+      {
+        "text": "A lifecycle management policy",
+        "correct": true,
+        "rationale": "It automates tier changes and deletion based on days since last modification."
+      },
+      {
+        "text": "Azure File Sync",
+        "correct": false,
+        "rationale": "It keeps file shares in step with local servers; it does not manage blob tiers."
+      }
+    ],
+    "explanation": "Lifecycle policies do the tiering for you.",
+    "services": [
+      "azure-blob-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage"
+    ]
+  },
+  {
+    "id": "3.1-011",
+    "groupId": "3.1",
+    "kind": "single",
+    "objectives": [
+      "3.1.1"
+    ],
+    "stem": "In a Blob storage account, where do blobs live, and what do you use to control who can read and write at that level?",
+    "options": [
+      {
+        "text": "In tables, which are split into partitions by a partition key and a row key",
+        "correct": false,
+        "rationale": "Tables belong to Table storage, not Blob storage."
+      },
+      {
+        "text": "In containers, which group related blobs and are the level for controlling access",
+        "correct": true,
+        "rationale": "Brightspoke might use separate containers for photos and invoices."
+      },
+      {
+        "text": "In file shares, which computers mount over SMB and open as a drive",
+        "correct": false,
+        "rationale": "File shares belong to Azure Files, not to Blob storage, where blobs are held in containers."
+      },
+      {
+        "text": "In logical servers, which hold logins and firewall rules for databases",
+        "correct": false,
+        "rationale": "Logical servers belong to Azure SQL Database."
+      }
+    ],
+    "explanation": "Containers are the grouping of blobs inside a storage account.",
+    "services": [
+      "azure-blob-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage"
+    ]
+  },
+  {
+    "id": "3.1-012",
+    "groupId": "3.1",
+    "kind": "single",
+    "objectives": [
+      "3.1.1"
+    ],
+    "stem": "A storage account without a hierarchical namespace has a blob named 2026/09/bike-17.jpg. Tomás wants to set access permissions on the folder 2026/09. What is true?",
+    "options": [
+      {
+        "text": "The folder is a real object in this account, so permissions can be set on the folder itself",
+        "correct": false,
+        "rationale": "Real folders require the hierarchical namespace."
+      },
+      {
+        "text": "The \"/\" character in the name turns the blob into a page blob for the whole folder",
+        "correct": false,
+        "rationale": "Names have no effect on the blob type."
+      },
+      {
+        "text": "The folder can only be used if every blob in it is kept in the hot access tier",
+        "correct": false,
+        "rationale": "Access tiers have nothing to do with folders."
+      },
+      {
+        "text": "The folders are only a \"/\" character in the blob name, so access cannot be set on a folder",
+        "correct": true,
+        "rationale": "Without a hierarchical namespace folders are purely virtual."
+      }
+    ],
+    "explanation": "Virtual folders are cosmetic in flat blob storage.",
+    "services": [
+      "azure-blob-storage",
+      "azure-data-lake-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/3-azure-data-lake-gen2"
+    ]
+  },
+  {
+    "id": "3.1-013",
+    "groupId": "3.1",
+    "kind": "single",
+    "objectives": [
+      "3.1.1"
+    ],
+    "stem": "Which storage account setting turns Azure Blob storage into Azure Data Lake Storage Gen2?",
+    "options": [
+      {
+        "text": "Switching the default access tier to hot",
+        "correct": false,
+        "rationale": "Tiers change cost and speed, not the type of namespace."
+      },
+      {
+        "text": "Enabling NFS 3.0 on a file share",
+        "correct": false,
+        "rationale": "File share protocols belong to Azure Files."
+      },
+      {
+        "text": "Using only append blobs",
+        "correct": false,
+        "rationale": "Blob types do not create a data lake."
+      },
+      {
+        "text": "Enabling the hierarchical namespace",
+        "correct": true,
+        "rationale": "It makes folders real objects and gives the hierarchical file system that analytics systems need."
+      }
+    ],
+    "explanation": "The hierarchical namespace is the setting behind Data Lake Storage Gen2.",
+    "services": [
+      "azure-data-lake-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/3-azure-data-lake-gen2"
+    ]
+  },
+  {
+    "id": "3.1-014",
+    "groupId": "3.1",
+    "kind": "single",
+    "objectives": [
+      "3.1.1"
+    ],
+    "stem": "Priya upgraded an existing Brightspoke storage account to use the hierarchical namespace, and later wants to undo it. What is true?",
+    "options": [
+      {
+        "text": "It can be switched off again at any time in the portal",
+        "correct": false,
+        "rationale": "The module states the upgrade is one-way, so there is no switch to turn it off again."
+      },
+      {
+        "text": "It can be undone but only for accounts in the archive tier",
+        "correct": false,
+        "rationale": "Nothing in the module ties reverting to the archive tier; the upgrade is simply one-way."
+      },
+      {
+        "text": "The upgrade is one-way, so the account cannot go back to a flat namespace",
+        "correct": true,
+        "rationale": "The module says you cannot go back."
+      },
+      {
+        "text": "It can be undone after rehydrating all blobs",
+        "correct": false,
+        "rationale": "Rehydration moves blobs between tiers; it does not touch the namespace."
+      }
+    ],
+    "explanation": "Plan the upgrade carefully, since it is permanent.",
+    "services": [
+      "azure-data-lake-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/3-azure-data-lake-gen2"
+    ]
+  },
+  {
+    "id": "3.1-015",
+    "groupId": "3.1",
+    "kind": "single",
+    "objectives": [
+      "3.1.1"
+    ],
+    "stem": "Mei Lin's team needs read, write and execute permissions on individual files and folders in the Brightspoke data lake, separate from role-based access control. What provides this?",
+    "options": [
+      {
+        "text": "Access control lists (ACLs) in Data Lake Storage Gen2",
+        "correct": true,
+        "rationale": "ACLs are fine-grained permissions on files and folders, available when the hierarchical namespace is on."
+      },
+      {
+        "text": "Access tiers set on each blob to balance storage cost against access cost",
+        "correct": false,
+        "rationale": "Tiers set cost and retrieval speed, not permissions."
+      },
+      {
+        "text": "Partition keys that group related rows in a table together",
+        "correct": false,
+        "rationale": "Partition keys group rows in Table storage and carry no permissions for files and folders."
+      },
+      {
+        "text": "Lifecycle management policies that move or delete blobs by their age",
+        "correct": false,
+        "rationale": "A lifecycle policy changes tiers or deletes blobs by age; it sets no per-folder permissions."
+      }
+    ],
+    "explanation": "ACLs plus real folders are a data lake feature.",
+    "services": [
+      "azure-data-lake-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/3-azure-data-lake-gen2"
+    ]
+  },
+  {
+    "id": "3.1-016",
+    "groupId": "3.1",
+    "kind": "single",
+    "objectives": [
+      "3.1.1"
+    ],
+    "stem": "Which method does the module recommend for authorizing access to blobs, with permissions assigned through Azure role-based access control?",
+    "options": [
+      {
+        "text": "Sharing the storage account key with every developer",
+        "correct": false,
+        "rationale": "Not the recommended approach and not what the module describes."
+      },
+      {
+        "text": "Microsoft Entra ID sign-in",
+        "correct": true,
+        "rationale": "It is described as the recommended method."
+      },
+      {
+        "text": "Making every container open to anonymous readers",
+        "correct": false,
+        "rationale": "Anonymous access would let anyone read the data, the opposite of the recommended sign-in with roles."
+      },
+      {
+        "text": "A partition key per user",
+        "correct": false,
+        "rationale": "Partition keys belong to Table storage."
+      }
+    ],
+    "explanation": "Entra ID with RBAC is the recommended way.",
+    "services": [
+      "azure-blob-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage"
+    ]
+  },
+  {
+    "id": "3.1-017",
+    "groupId": "3.1",
+    "kind": "single",
+    "objectives": [
+      "3.1.1"
+    ],
+    "stem": "Which redundancy option keeps three copies of the data within one datacenter?",
+    "options": [
+      {
+        "text": "Zone-redundant storage (ZRS)",
+        "correct": false,
+        "rationale": "It copies across three availability zones in one region."
+      },
+      {
+        "text": "Geo-redundant storage (GRS)",
+        "correct": false,
+        "rationale": "It copies asynchronously to a second region."
+      },
+      {
+        "text": "Geo-zone-redundant storage (GZRS)",
+        "correct": false,
+        "rationale": "It combines zones with a second region."
+      },
+      {
+        "text": "Locally redundant storage (LRS)",
+        "correct": true,
+        "rationale": "It stores three copies in a single datacenter."
+      }
+    ],
+    "explanation": "LRS is the single-datacenter option.",
+    "services": [
+      "azure-blob-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage"
+    ]
+  },
+  {
+    "id": "3.1-018",
+    "groupId": "3.1",
+    "kind": "single",
+    "objectives": [
+      "3.1.1"
+    ],
+    "stem": "Which statement describes OneLake?",
+    "options": [
+      {
+        "text": "A single, unified, logical data lake created automatically for every Microsoft Fabric tenant and built on Azure Data Lake Storage Gen2",
+        "correct": true,
+        "rationale": "It keeps analytics data in one place for several engines."
+      },
+      {
+        "text": "A file share service that Windows, Linux and macOS computers mount over SMB and open like a normal network drive, with real folders shared by every depot",
+        "correct": false,
+        "rationale": "This describes Azure Files, which has nothing to do with a Fabric data lake."
+      },
+      {
+        "text": "A NoSQL key-value store in which every row is identified by a partition key and a row key",
+        "correct": false,
+        "rationale": "This describes Table storage, a different service from a unified data lake."
+      },
+      {
+        "text": "A storage account setting that you switch on to give a blob container real folders and ACLs",
+        "correct": false,
+        "rationale": "OneLake is created automatically with a Fabric tenant rather than enabled on a container."
+      }
+    ],
+    "explanation": "OneLake belongs to Fabric rather than to a storage account.",
+    "services": [
+      "onelake",
+      "azure-data-lake-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/3a-one-lake"
+    ]
+  },
+  {
+    "id": "3.1-019",
+    "groupId": "3.1",
+    "kind": "single",
+    "objectives": [
+      "3.1.2"
+    ],
+    "stem": "Brightspoke's depot laptops need to open shared operations documents and spreadsheets as a normal network drive, with real folders. Which Azure Storage service should be used?",
+    "options": [
+      {
+        "text": "Azure Blob storage",
+        "correct": false,
+        "rationale": "Blobs are accessed by applications through an API and are not a drive for people."
+      },
+      {
+        "text": "Azure Files",
+        "correct": true,
+        "rationale": "It provides cloud-based network shares that computers open like a normal drive."
+      },
+      {
+        "text": "Azure Table storage",
+        "correct": false,
+        "rationale": "Table storage holds key-value rows, not shared folders that people open like a drive."
+      },
+      {
+        "text": "Azure Cosmos DB for NoSQL",
+        "correct": false,
+        "rationale": "It stores JSON documents for applications."
+      }
+    ],
+    "explanation": "A shared drive for people is the Azure Files use case.",
+    "services": [
+      "azure-files"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/4-azure-files"
+    ]
+  },
+  {
+    "id": "3.1-020",
+    "groupId": "3.1",
+    "kind": "single",
+    "objectives": [
+      "3.1.2"
+    ],
+    "stem": "Depot computers run Windows, Linux and macOS and all need to open the same Azure file share. Which protocol is supported across all three?",
+    "options": [
+      {
+        "text": "NFS",
+        "correct": false,
+        "rationale": "It is for Linux clients and not supported on Windows."
+      },
+      {
+        "text": "CQL",
+        "correct": false,
+        "rationale": "It is a Cassandra query language, not a file protocol."
+      },
+      {
+        "text": "SMB",
+        "correct": true,
+        "rationale": "Server Message Block works with Windows, Linux and macOS."
+      },
+      {
+        "text": "Gremlin",
+        "correct": false,
+        "rationale": "A graph query language, not a file protocol."
+      }
+    ],
+    "explanation": "SMB is the cross-platform choice.",
+    "services": [
+      "azure-files"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/4-azure-files"
+    ]
+  },
+  {
+    "id": "3.1-021",
+    "groupId": "3.1",
+    "kind": "single",
+    "objectives": [
+      "3.1.2"
+    ],
+    "stem": "A Brightspoke analytics server runs Linux and needs to mount a share using the Network File System protocol. A Windows laptop will also need the same share. What is the situation?",
+    "options": [
+      {
+        "text": "NFS works for the Linux server, but Windows clients cannot use NFS with Azure Files",
+        "correct": true,
+        "rationale": "NFS is for Linux clients and not supported on Windows."
+      },
+      {
+        "text": "NFS works for both Linux and Windows clients as long as the share is created in the SSD tier and reached through a private endpoint",
+        "correct": false,
+        "rationale": "NFS is for Linux clients and is not supported on Windows, so the Windows laptop would need SMB."
+      },
+      {
+        "text": "NFS shares are only possible in Azure Blob storage, never in Azure Files",
+        "correct": false,
+        "rationale": "NFS is a protocol of Azure Files shares, not of Blob storage."
+      },
+      {
+        "text": "NFS shares are only readable by clients and can never be written to",
+        "correct": false,
+        "rationale": "The module sets no read-only limit on NFS shares."
+      }
+    ],
+    "explanation": "Use SMB if Windows needs access too.",
+    "services": [
+      "azure-files"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/4-azure-files"
+    ]
+  },
+  {
+    "id": "3.1-022",
+    "groupId": "3.1",
+    "kind": "single",
+    "objectives": [
+      "3.1.2"
+    ],
+    "stem": "Tomás is creating an Azure file share that will use NFS. Which requirement applies?",
+    "options": [
+      {
+        "text": "It needs the HDD media tier and open access from the public internet only",
+        "correct": false,
+        "rationale": "HDD and public access are not what NFS requires."
+      },
+      {
+        "text": "It needs the archive access tier so that the share stays offline when idle",
+        "correct": false,
+        "rationale": "Access tiers such as archive apply to blobs and play no part in the requirements of an NFS share."
+      },
+      {
+        "text": "It needs a hierarchical namespace enabled on the storage account that holds it, plus the cold access tier for every file in the share",
+        "correct": false,
+        "rationale": "That setting belongs to Blob storage and Data Lake Storage Gen2."
+      },
+      {
+        "text": "It needs the SSD media tier and access through a private endpoint or service endpoint in a virtual network",
+        "correct": true,
+        "rationale": "These are stated prerequisites for NFS."
+      }
+    ],
+    "explanation": "NFS shares have networking and media prerequisites.",
+    "services": [
+      "azure-files"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/4-azure-files"
+    ]
+  },
+  {
+    "id": "3.1-023",
+    "groupId": "3.1",
+    "kind": "single",
+    "objectives": [
+      "3.1.2"
+    ],
+    "stem": "Brightspoke's depots want local servers to keep cached copies of the shared files in step with the cloud share. Which service helps?",
+    "options": [
+      {
+        "text": "AzCopy",
+        "correct": false,
+        "rationale": "It is a command-line copy tool and does not continuously sync."
+      },
+      {
+        "text": "Azure File Sync",
+        "correct": true,
+        "rationale": "It keeps locally cached copies of shared files in step with the cloud."
+      },
+      {
+        "text": "Azure Database Migration Service",
+        "correct": false,
+        "rationale": "It moves databases to Azure and does not keep file shares in step."
+      },
+      {
+        "text": "Azure Stream Analytics",
+        "correct": false,
+        "rationale": "It processes real-time event streams."
+      }
+    ],
+    "explanation": "File Sync is the caching and synchronizing service.",
+    "services": [
+      "azure-file-sync",
+      "azure-files"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/4-azure-files"
+    ]
+  },
+  {
+    "id": "3.1-024",
+    "groupId": "3.1",
+    "kind": "single",
+    "objectives": [
+      "3.1.2"
+    ],
+    "stem": "Tomás has a folder of spreadsheets on a depot server and wants to upload it to an Azure file share using a command-line utility. Which tool is named in the module?",
+    "options": [
+      {
+        "text": "PL/pgSQL",
+        "correct": false,
+        "rationale": "This is a PostgreSQL procedural language."
+      },
+      {
+        "text": "T-SQL",
+        "correct": false,
+        "rationale": "T-SQL is a query language for SQL Server, not a tool for uploading files."
+      },
+      {
+        "text": "AzCopy",
+        "correct": true,
+        "rationale": "It is a command-line copy utility for uploading files."
+      },
+      {
+        "text": "Azure Data Explorer",
+        "correct": false,
+        "rationale": "It analyzes telemetry; it is not an upload utility."
+      }
+    ],
+    "explanation": "AzCopy can copy files to Azure Storage.",
+    "services": [
+      "azure-files"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/4-azure-files"
+    ]
+  },
+  {
+    "id": "3.1-025",
+    "groupId": "3.1",
+    "kind": "single",
+    "objectives": [
+      "3.1.2"
+    ],
+    "stem": "What is the key difference between Azure Files and Blob storage?",
+    "options": [
+      {
+        "text": "Azure Files stores key-value rows with partition keys, while blobs store files in containers",
+        "correct": false,
+        "rationale": "Key-value rows belong to Table storage."
+      },
+      {
+        "text": "Azure Files is a relational service with tables and keys, while blobs are not relational",
+        "correct": false,
+        "rationale": "Neither service is relational, so this does not separate them."
+      },
+      {
+        "text": "Azure Files can only hold Parquet files for analytics, while blobs can hold files of any type but only inside containers that have real folders",
+        "correct": false,
+        "rationale": "A share can hold files of any type; there is no Parquet-only rule."
+      },
+      {
+        "text": "Azure Files behaves like a normal drive with real folders, while blobs are accessed by applications through an API",
+        "correct": true,
+        "rationale": "This is the main difference described in the lesson."
+      }
+    ],
+    "explanation": "Files for people and drives; blobs for applications and objects.",
+    "services": [
+      "azure-files",
+      "azure-blob-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/4-azure-files"
+    ]
+  },
+  {
+    "id": "3.1-026",
+    "groupId": "3.1",
+    "kind": "single",
+    "objectives": [
+      "3.1.2"
+    ],
+    "stem": "Which Azure Files media tier offers more throughput at a higher price?",
+    "options": [
+      {
+        "text": "HDD",
+        "correct": false,
+        "rationale": "Hard disks are the lower-price option with less throughput."
+      },
+      {
+        "text": "Archive",
+        "correct": false,
+        "rationale": "It is a blob access tier, not an Azure Files media tier."
+      },
+      {
+        "text": "SSD",
+        "correct": true,
+        "rationale": "Solid-state disks give more throughput at higher cost."
+      },
+      {
+        "text": "Hot",
+        "correct": false,
+        "rationale": "Hot is an access tier name for blobs, not a media tier of Azure Files."
+      }
+    ],
+    "explanation": "SSD is the higher-performance media tier.",
+    "services": [
+      "azure-files"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/4-azure-files"
+    ]
+  },
+  {
+    "id": "3.1-027",
+    "groupId": "3.1",
+    "kind": "single",
+    "objectives": [
+      "3.1.3"
+    ],
+    "stem": "Brightspoke needs a simple \"dock status by station\" lookup with no joins or relationships, only fast lookups by key. Which Azure Storage service fits?",
+    "options": [
+      {
+        "text": "Azure Table storage",
+        "correct": true,
+        "rationale": "It is a NoSQL key-value store that supports fast point and range queries by key."
+      },
+      {
+        "text": "Azure Blob storage",
+        "correct": false,
+        "rationale": "Blob storage stores files, not key-value rows with partition and row keys."
+      },
+      {
+        "text": "Azure Files",
+        "correct": false,
+        "rationale": "Azure Files offers shared folders for computers, not a key-value lookup table."
+      },
+      {
+        "text": "SQL Server on Azure Virtual Machines",
+        "correct": false,
+        "rationale": "A relational server is more than a simple lookup needs."
+      }
+    ],
+    "explanation": "Key-value lookups are the Table storage use case.",
+    "services": [
+      "azure-table-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/5-azure-tables"
+    ]
+  },
+  {
+    "id": "3.1-028",
+    "groupId": "3.1",
+    "kind": "single",
+    "objectives": [
+      "3.1.3"
+    ],
+    "stem": "In Azure Table storage, what does the partition key do?",
+    "options": [
+      {
+        "text": "It guarantees every row has the same columns, so that the table behaves like a relational table with a fixed schema",
+        "correct": false,
+        "rationale": "Columns can vary from row to row, so nothing forces them to match."
+      },
+      {
+        "text": "It chooses the partition, a group of related rows stored together",
+        "correct": true,
+        "rationale": "Including it in a search narrows what the system must examine."
+      },
+      {
+        "text": "It links a row to a row in another table",
+        "correct": false,
+        "rationale": "There are no foreign keys or relationships, so a key cannot link rows across tables."
+      },
+      {
+        "text": "It encrypts the row",
+        "correct": false,
+        "rationale": "Keys are for addressing and grouping."
+      }
+    ],
+    "explanation": "Partitions group related rows.",
+    "services": [
+      "azure-table-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/5-azure-tables"
+    ]
+  },
+  {
+    "id": "3.1-029",
+    "groupId": "3.1",
+    "kind": "single",
+    "objectives": [
+      "3.1.3"
+    ],
+    "stem": "Which statement about the row key in Azure Table storage is correct?",
+    "options": [
+      {
+        "text": "It must be unique across the whole table, whatever partition the row is in, so two partitions can never reuse a row key",
+        "correct": false,
+        "rationale": "It only has to be unique within the partition."
+      },
+      {
+        "text": "It is unique within its partition, and rows in a partition are stored in row key order",
+        "correct": true,
+        "rationale": "Together with the partition key it identifies a row."
+      },
+      {
+        "text": "It is a foreign key that points to a row in another table of the account",
+        "correct": false,
+        "rationale": "Table storage has no foreign keys, and the row key is only an identifier within a partition."
+      },
+      {
+        "text": "It is optional, because the partition key alone identifies a row",
+        "correct": false,
+        "rationale": "Every row needs a unique key made of both parts, so the key is not optional."
+      }
+    ],
+    "explanation": "The pair partition key + row key identifies a row.",
+    "services": [
+      "azure-table-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/5-azure-tables"
+    ]
+  },
+  {
+    "id": "3.1-030",
+    "groupId": "3.1",
+    "kind": "single",
+    "objectives": [
+      "3.1.3"
+    ],
+    "stem": "Which feature is NOT available in Azure Table storage?",
+    "options": [
+      {
+        "text": "Rows with different columns from one another inside the same partition of a single table",
+        "correct": false,
+        "rationale": "Rows can have different columns, so this is available."
+      },
+      {
+        "text": "A timestamp on every row",
+        "correct": false,
+        "rationale": "Every row gets a timestamp recording its last modification, so this is available."
+      },
+      {
+        "text": "Foreign keys and relationships between tables",
+        "correct": true,
+        "rationale": "The module says there are none, along with views and stored procedures."
+      },
+      {
+        "text": "Point queries on a key",
+        "correct": false,
+        "rationale": "Point queries for a single row are a core strength, so this is available."
+      }
+    ],
+    "explanation": "It is not a relational table.",
+    "services": [
+      "azure-table-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/5-azure-tables"
+    ]
+  },
+  {
+    "id": "3.1-031",
+    "groupId": "3.1",
+    "kind": "single",
+    "objectives": [
+      "3.1.3"
+    ],
+    "stem": "A Table storage item for a rider holds all of that rider's phone numbers in one row instead of spreading them over several tables. What is this design approach called?",
+    "options": [
+      {
+        "text": "Denormalization",
+        "correct": true,
+        "rationale": "One row holds everything about a logical entity."
+      },
+      {
+        "text": "Normalization",
+        "correct": false,
+        "rationale": "That would split data across tables, the opposite."
+      },
+      {
+        "text": "Rehydration",
+        "correct": false,
+        "rationale": "Rehydration is the move of an archived blob to a faster tier; it is not a data design approach."
+      },
+      {
+        "text": "Virtual folders",
+        "correct": false,
+        "rationale": "This is a Blob storage naming idea."
+      }
+    ],
+    "explanation": "Table storage data is usually denormalized.",
+    "services": [
+      "azure-table-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/5-azure-tables"
+    ]
+  },
+  {
+    "id": "3.1-032",
+    "groupId": "3.1",
+    "kind": "single",
+    "objectives": [
+      "3.1.3"
+    ],
+    "stem": "Brightspoke's Table storage rows for docks do not all have the same columns: one lacks a \"free docks\" value. Which data classification does this show?",
+    "options": [
+      {
+        "text": "Structured data with a fixed schema",
+        "correct": false,
+        "rationale": "Rows would all share the same columns."
+      },
+      {
+        "text": "Unstructured data such as photos",
+        "correct": false,
+        "rationale": "Photos are unstructured; these rows are organized with keys, though their columns vary."
+      },
+      {
+        "text": "Relational data with foreign keys",
+        "correct": false,
+        "rationale": "Table storage has no foreign keys or other relationships."
+      },
+      {
+        "text": "Semi-structured data",
+        "correct": true,
+        "rationale": "Each row has a key but columns can vary."
+      }
+    ],
+    "explanation": "Flexible columns point to semi-structured data.",
+    "services": [
+      "azure-table-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/5-azure-tables"
+    ]
+  },
+  {
+    "id": "3.1-033",
+    "groupId": "3.1",
+    "kind": "single",
+    "objectives": [
+      "3.1.3"
+    ],
+    "stem": "Which Azure service is described as the newer service that uses the same key/value format as Table storage, with global distribution and automatic secondary indexes?",
+    "options": [
+      {
+        "text": "Azure Cosmos DB for Apache Gremlin",
+        "correct": false,
+        "rationale": "The Gremlin API models graphs, not key-value data in the Table format."
+      },
+      {
+        "text": "Azure Cosmos DB for Table",
+        "correct": true,
+        "rationale": "It is the newer service with higher performance and availability."
+      },
+      {
+        "text": "Azure SQL Database",
+        "correct": false,
+        "rationale": "Azure SQL Database is relational with a fixed schema, not the Table key-value format."
+      },
+      {
+        "text": "Azure Files",
+        "correct": false,
+        "rationale": "Azure Files provides file shares, not key-value tables."
+      }
+    ],
+    "explanation": "Same concepts, newer service.",
+    "services": [
+      "cosmos-db-table",
+      "azure-table-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/5-azure-tables"
+    ]
+  },
+  {
+    "id": "3.1-034",
+    "groupId": "3.1",
+    "kind": "single",
+    "objectives": [
+      "3.1.3"
+    ],
+    "stem": "What extra value does Azure Table storage record for each row automatically?",
+    "options": [
+      {
+        "text": "A foreign key to the parent row, so that riders and docks can be joined across tables",
+        "correct": false,
+        "rationale": "Table storage has no foreign keys or other relationships."
+      },
+      {
+        "text": "A SQL view definition",
+        "correct": false,
+        "rationale": "Table storage supports no views, so no view definition is recorded."
+      },
+      {
+        "text": "An access tier",
+        "correct": false,
+        "rationale": "Access tiers apply to blobs, not to Table storage rows."
+      },
+      {
+        "text": "A timestamp of when the row was last modified",
+        "correct": true,
+        "rationale": "Every row gets one besides its key."
+      }
+    ],
+    "explanation": "Rows have a key plus a timestamp.",
+    "services": [
+      "azure-table-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/5-azure-tables"
+    ]
+  },
+  {
+    "id": "3.1-035",
+    "groupId": "3.1",
+    "kind": "single",
+    "objectives": [
+      "3.1.3"
+    ],
+    "stem": "An app needs all dock rows for the Harbourside station quickly. In Azure Table storage, why is a query including the partition key efficient?",
+    "options": [
+      {
+        "text": "It joins the table to a second table",
+        "correct": false,
+        "rationale": "Table storage has no joins, so the query cannot join tables."
+      },
+      {
+        "text": "It moves the rows into the hot tier",
+        "correct": false,
+        "rationale": "Access tiers apply to blobs, not to Table storage rows."
+      },
+      {
+        "text": "It narrows what the system must examine to one partition",
+        "correct": true,
+        "rationale": "Rows in a partition are stored together."
+      },
+      {
+        "text": "It converts the rows to JSON documents",
+        "correct": false,
+        "rationale": "Rows are not converted; a query only reads them."
+      }
+    ],
+    "explanation": "Partitions are the unit that speeds queries up.",
+    "services": [
+      "azure-table-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/5-azure-tables"
+    ]
+  },
+  {
+    "id": "3.1-036",
+    "groupId": "3.1",
+    "kind": "single",
+    "objectives": [
+      "3.1.3"
+    ],
+    "stem": "Which two query styles do the partition key and row key allow Azure Table storage to run quickly?",
+    "options": [
+      {
+        "text": "Point queries for one row and range queries for a contiguous block of rows in a partition",
+        "correct": true,
+        "rationale": "Rows are ordered by row key within a partition."
+      },
+      {
+        "text": "Joins and subqueries that combine rows from several different tables",
+        "correct": false,
+        "rationale": "Table storage does not support this; it has no stored procedures or joins."
+      },
+      {
+        "text": "Stored procedure calls that run logic inside the storage service itself",
+        "correct": false,
+        "rationale": "Table storage does not support this; it has no stored procedures or joins."
+      },
+      {
+        "text": "Full-text search of the content of uploaded maintenance photos",
+        "correct": false,
+        "rationale": "Table storage does not search the content of photos; photos belong in Blob storage."
+      }
+    ],
+    "explanation": "Point and range queries are its sweet spot.",
+    "services": [
+      "azure-table-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/5-azure-tables"
+    ]
+  },
+  {
+    "id": "3.1-037",
+    "groupId": "3.1",
+    "kind": "multi",
+    "objectives": [
+      "3.1.1"
+    ],
+    "stem": "Tomás Herrera is configuring a lifecycle management policy for Brightspoke's blobs. Which actions can the policy perform based on the days since a blob was last modified? Each correct answer presents part of the solution. (Select THREE.)",
+    "select": 3,
+    "options": [
+      {
+        "text": "Convert block blobs into append blobs",
+        "correct": false,
+        "rationale": "Blob types are chosen when a blob is created; a tier policy does not change them."
+      },
+      {
+        "text": "Move blobs from the hot tier to the cool tier",
+        "correct": true,
+        "rationale": "Moving blobs down the tiers by age is the policy's main job."
+      },
+      {
+        "text": "Upgrade the storage account to a hierarchical namespace",
+        "correct": false,
+        "rationale": "That is a manual, one-way account change, not something a policy does."
+      },
+      {
+        "text": "Move blobs to the archive tier",
+        "correct": true,
+        "rationale": "It can continue through cold to archive as blobs age."
+      },
+      {
+        "text": "Delete blobs that are outdated",
+        "correct": true,
+        "rationale": "Deleting outdated blobs is one of the actions it can take."
+      },
+      {
+        "text": "Copy the blobs into Table storage rows",
+        "correct": false,
+        "rationale": "Policies work inside Blob storage and do not move data into other services."
+      }
+    ],
+    "explanation": "A lifecycle policy changes tiers or deletes blobs by age, and it does nothing else.",
+    "services": [
+      "azure-blob-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage"
+    ]
+  },
+  {
+    "id": "3.1-038",
+    "groupId": "3.1",
+    "kind": "multi",
+    "objectives": [
+      "3.1.1"
+    ],
+    "stem": "Which Brightspoke workloads are a good fit for block blobs? Each correct answer presents a complete solution. (Select TWO.)",
+    "select": 2,
+    "options": [
+      {
+        "text": "A lookup of dock status by station",
+        "correct": false,
+        "rationale": "This is a key-value need that Table storage serves."
+      },
+      {
+        "text": "The disk of a virtual machine",
+        "correct": false,
+        "rationale": "Azure uses page blobs for virtual machine disks."
+      },
+      {
+        "text": "A log file that only ever grows",
+        "correct": false,
+        "rationale": "An append blob is optimized for adding to the end."
+      },
+      {
+        "text": "Invoice PDFs that are rarely edited",
+        "correct": true,
+        "rationale": "Same pattern: whole files written once."
+      },
+      {
+        "text": "Maintenance photos uploaded once and viewed later",
+        "correct": true,
+        "rationale": "They are discrete, large binary objects that change infrequently."
+      }
+    ],
+    "explanation": "Block blobs hold large objects that change infrequently, while disks, growing logs and key lookups each have a better-matched service or blob type.",
+    "services": [
+      "azure-blob-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage"
+    ]
+  },
+  {
+    "id": "3.1-039",
+    "groupId": "3.1",
+    "kind": "multi",
+    "objectives": [
+      "3.1.1"
+    ],
+    "stem": "Priya enables the hierarchical namespace on a Brightspoke storage account. Which results does this provide? Each correct answer presents part of the solution. (Select TWO.)",
+    "select": 2,
+    "options": [
+      {
+        "text": "The account can later be returned to a flat namespace",
+        "correct": false,
+        "rationale": "The upgrade is one-way."
+      },
+      {
+        "text": "Folders become real objects that can be targeted directly",
+        "correct": true,
+        "rationale": "Without the setting they are only part of a blob name."
+      },
+      {
+        "text": "Blobs are converted into rows in a table",
+        "correct": false,
+        "rationale": "The setting changes the namespace, not the data model."
+      },
+      {
+        "text": "Access control lists can be set on individual files and folders",
+        "correct": true,
+        "rationale": "ACLs give read, write and execute permissions below the container level."
+      },
+      {
+        "text": "Computers can mount the account as an SMB share",
+        "correct": false,
+        "rationale": "Mounting shares is the job of Azure Files."
+      }
+    ],
+    "explanation": "Real folders and ACLs are what the hierarchical namespace adds, giving Data Lake Storage Gen2.",
+    "services": [
+      "azure-data-lake-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/3-azure-data-lake-gen2"
+    ]
+  },
+  {
+    "id": "3.1-040",
+    "groupId": "3.1",
+    "kind": "multi",
+    "objectives": [
+      "3.1.2"
+    ],
+    "stem": "Tomás is setting up an NFS file share in Azure Files. Which statements are true? Each correct answer presents part of the solution. (Select THREE.)",
+    "select": 3,
+    "options": [
+      {
+        "text": "The share can only be reached from the public internet",
+        "correct": false,
+        "rationale": "Access is through a private or service endpoint."
+      },
+      {
+        "text": "The share needs the SSD tier",
+        "correct": true,
+        "rationale": "The module lists the SSD tier as a requirement."
+      },
+      {
+        "text": "The share is meant for Linux clients",
+        "correct": true,
+        "rationale": "NFS is supported for Linux and not for Windows."
+      },
+      {
+        "text": "Windows clients can mount the share over NFS",
+        "correct": false,
+        "rationale": "Windows is not supported for NFS."
+      },
+      {
+        "text": "The share can use the HDD tier",
+        "correct": false,
+        "rationale": "NFS needs SSD."
+      },
+      {
+        "text": "Access must go through a private endpoint or service endpoint in a virtual network",
+        "correct": true,
+        "rationale": "This is also a stated requirement."
+      }
+    ],
+    "explanation": "NFS in Azure Files is limited to Linux, SSD and virtual network access.",
+    "services": [
+      "azure-files"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/4-azure-files"
+    ]
+  },
+  {
+    "id": "3.1-041",
+    "groupId": "3.1",
+    "kind": "multi",
+    "objectives": [
+      "3.1.2"
+    ],
+    "stem": "Which tools or services can Brightspoke use to put files into, or keep files in step with, Azure Files? Each correct answer presents part of the solution. (Select TWO.)",
+    "select": 2,
+    "options": [
+      {
+        "text": "Azure Stream Analytics",
+        "correct": false,
+        "rationale": "It processes real-time event streams."
+      },
+      {
+        "text": "Azure File Sync",
+        "correct": true,
+        "rationale": "It keeps locally cached copies in step with the cloud share."
+      },
+      {
+        "text": "AzCopy",
+        "correct": true,
+        "rationale": "This command-line utility can upload files to a share."
+      },
+      {
+        "text": "Azure Database Migration Service",
+        "correct": false,
+        "rationale": "It moves databases, not files."
+      },
+      {
+        "text": "Power BI Desktop",
+        "correct": false,
+        "rationale": "It builds reports from data and does not copy files to shares."
+      }
+    ],
+    "explanation": "AzCopy uploads and File Sync keeps copies in step.",
+    "services": [
+      "azure-files",
+      "azure-file-sync"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/4-azure-files"
+    ]
+  },
+  {
+    "id": "3.1-042",
+    "groupId": "3.1",
+    "kind": "multi",
+    "objectives": [
+      "3.1.3"
+    ],
+    "stem": "Which statements about rows in Azure Table storage are true? Each correct answer presents part of the solution. (Select THREE.)",
+    "select": 3,
+    "options": [
+      {
+        "text": "Rows can be processed with stored procedures",
+        "correct": false,
+        "rationale": "Stored procedures are not supported."
+      },
+      {
+        "text": "Rows must be joined to produce a result",
+        "correct": false,
+        "rationale": "There are no joins; data is denormalized into one row."
+      },
+      {
+        "text": "Each row records when it was last modified",
+        "correct": true,
+        "rationale": "A timestamp is kept for every row."
+      },
+      {
+        "text": "Columns can vary from row to row",
+        "correct": true,
+        "rationale": "This is why the data is semi-structured."
+      },
+      {
+        "text": "Rows can point to rows in other tables with foreign keys",
+        "correct": false,
+        "rationale": "Table storage has no foreign keys or relationships."
+      },
+      {
+        "text": "Every row has a unique key",
+        "correct": true,
+        "rationale": "The key is a partition key together with a row key."
+      }
+    ],
+    "explanation": "Rows are keyed, flexible and timestamped, and they have no relational features.",
+    "services": [
+      "azure-table-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/5-azure-tables"
+    ]
+  },
+  {
+    "id": "3.1-043",
+    "groupId": "3.1",
+    "kind": "multi",
+    "objectives": [
+      "3.1.3"
+    ],
+    "stem": "Which Brightspoke needs are a good fit for Azure Table storage? Each correct answer presents a complete solution. (Select TWO.)",
+    "select": 2,
+    "options": [
+      {
+        "text": "A lookup of dock status where station is the partition key and dock number is the row key",
+        "correct": true,
+        "rationale": "Fast key-based lookups are its strength."
+      },
+      {
+        "text": "Joining rides to payments with SQL",
+        "correct": false,
+        "rationale": "This needs a relational database such as Azure SQL Database."
+      },
+      {
+        "text": "Storing raw maintenance photos",
+        "correct": false,
+        "rationale": "Photos are unstructured files for Blob storage."
+      },
+      {
+        "text": "A drive shared by depot laptops",
+        "correct": false,
+        "rationale": "Shared drives are the job of Azure Files."
+      },
+      {
+        "text": "A simple key-value list that needs no joins",
+        "correct": true,
+        "rationale": "Table storage handles this without relational features."
+      }
+    ],
+    "explanation": "Table storage suits key-value data; relational joins, photos and shared drives belong to other services.",
+    "services": [
+      "azure-table-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/5-azure-tables"
+    ]
+  },
+  {
+    "id": "3.1-044",
+    "groupId": "3.1",
+    "kind": "multi",
+    "objectives": [
+      "3.1.3"
+    ],
+    "stem": "Which statements about the keys in Azure Table storage are correct? Each correct answer presents part of the solution. (Select TWO.)",
+    "select": 2,
+    "options": [
+      {
+        "text": "The row key is unique within its partition",
+        "correct": true,
+        "rationale": "Rows in a partition are stored in row key order."
+      },
+      {
+        "text": "Every row must have a different partition key",
+        "correct": false,
+        "rationale": "Many rows share a partition, which is the point of partitioning."
+      },
+      {
+        "text": "A table can do without any key",
+        "correct": false,
+        "rationale": "Every row needs a unique key."
+      },
+      {
+        "text": "The partition key groups related rows into a partition",
+        "correct": true,
+        "rationale": "Related rows are stored together and partitions are independent."
+      },
+      {
+        "text": "The row key must be unique across every partition in the table",
+        "correct": false,
+        "rationale": "Uniqueness is only needed within a partition."
+      }
+    ],
+    "explanation": "The pair partition key and row key addresses a row.",
+    "services": [
+      "azure-table-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/5-azure-tables"
+    ]
+  },
+  {
+    "id": "3.1-045",
+    "groupId": "3.1",
+    "kind": "multi",
+    "objectives": [
+      "3.1.1"
+    ],
+    "stem": "Priya is reading about the Archive access tier. Which statements are true? Each correct answer presents part of the solution. (Select TWO.)",
+    "select": 2,
+    "options": [
+      {
+        "text": "Rehydration can take up to 15 hours",
+        "correct": true,
+        "rationale": "The module gives this as the read delay for archive."
+      },
+      {
+        "text": "An archived blob can be read within a few milliseconds",
+        "correct": false,
+        "rationale": "That is true of hot, cool and cold only."
+      },
+      {
+        "text": "Archive is a blob type like page or append",
+        "correct": false,
+        "rationale": "It is an access tier, not a blob type."
+      },
+      {
+        "text": "An archived blob is effectively offline until it is rehydrated",
+        "correct": true,
+        "rationale": "You change its tier to hot, cool or cold before it can be read."
+      },
+      {
+        "text": "The early-deletion minimum is 30 days",
+        "correct": false,
+        "rationale": "That is the cool tier; archive is 180 days."
+      }
+    ],
+    "explanation": "Archive is offline storage with a long retrieval delay.",
+    "services": [
+      "azure-blob-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage"
+    ]
+  },
+  {
+    "id": "3.1-046",
+    "groupId": "3.1",
+    "kind": "multi",
+    "objectives": [
+      "3.1.1"
+    ],
+    "stem": "Which statements about OneLake are true? Each correct answer presents part of the solution. (Select TWO.)",
+    "select": 2,
+    "options": [
+      {
+        "text": "It is built on Azure Data Lake Storage Gen2",
+        "correct": true,
+        "rationale": "It supports the existing Data Lake Storage Gen2 APIs and SDKs."
+      },
+      {
+        "text": "It stores tables only as CSV files",
+        "correct": false,
+        "rationale": "It uses open formats such as Delta Parquet or Iceberg."
+      },
+      {
+        "text": "Each analytical engine needs its own copy of the data",
+        "correct": false,
+        "rationale": "Several engines use the same data without moving or copying it."
+      },
+      {
+        "text": "It is created automatically with each Microsoft Fabric tenant",
+        "correct": true,
+        "rationale": "You do not create it yourself."
+      },
+      {
+        "text": "It is created by enabling a setting on a storage account",
+        "correct": false,
+        "rationale": "That is how Data Lake Storage Gen2 is made, not OneLake."
+      }
+    ],
+    "explanation": "OneLake is the unified data lake that comes with Fabric.",
+    "services": [
+      "onelake",
+      "azure-data-lake-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/3a-one-lake"
+    ]
+  },
+  {
+    "id": "3.1-047",
+    "groupId": "3.1",
+    "kind": "multi",
+    "objectives": [
+      "3.1.1"
+    ],
+    "stem": "Which of the following are Azure Storage services for nonrelational data? Each correct answer presents part of the solution. (Select THREE.)",
+    "select": 3,
+    "options": [
+      {
+        "text": "Azure Blob storage",
+        "correct": true,
+        "rationale": "It stores unstructured files in containers."
+      },
+      {
+        "text": "Azure Database for PostgreSQL",
+        "correct": false,
+        "rationale": "It is a relational open-source service."
+      },
+      {
+        "text": "Azure Files",
+        "correct": true,
+        "rationale": "It provides cloud file shares."
+      },
+      {
+        "text": "Azure SQL Database",
+        "correct": false,
+        "rationale": "It is a relational service, not part of the storage account family."
+      },
+      {
+        "text": "Azure Table storage",
+        "correct": true,
+        "rationale": "It stores key-value rows."
+      }
+    ],
+    "explanation": "A storage account offers blobs, files and tables for nonrelational data.",
+    "services": [
+      "azure-storage",
+      "azure-blob-storage",
+      "azure-files",
+      "azure-table-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/1-introduction"
+    ]
+  },
+  {
+    "id": "3.1-048",
+    "groupId": "3.1",
+    "kind": "yesno",
+    "objectives": [
+      "3.1.1"
+    ],
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "statements": [
+      {
+        "text": "A blob in the Cool tier can be read within a few milliseconds.",
+        "answer": true,
+        "rationale": "Hot, cool and cold all read in milliseconds."
+      },
+      {
+        "text": "The minimum stay in the Archive tier before an early-deletion penalty is 180 days.",
+        "answer": true,
+        "rationale": "The module gives 180 days for archive."
+      },
+      {
+        "text": "The minimum stay in the Cold tier before an early-deletion penalty is 30 days.",
+        "answer": false,
+        "rationale": "Cold is 90 days; 30 days is the cool tier."
+      }
+    ],
+    "explanation": "Know the tier minimums: 30, 90 and 180 days for cool, cold and archive.",
+    "services": [
+      "azure-blob-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage"
+    ]
+  },
+  {
+    "id": "3.1-049",
+    "groupId": "3.1",
+    "kind": "yesno",
+    "objectives": [
+      "3.1.2"
+    ],
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "statements": [
+      {
+        "text": "Azure Files shares can be accessed over SMB from Windows, Linux and macOS.",
+        "answer": true,
+        "rationale": "SMB is the cross-platform protocol."
+      },
+      {
+        "text": "An Azure Files share can be mounted over NFS from a Windows client.",
+        "answer": false,
+        "rationale": "NFS is not supported on Windows."
+      },
+      {
+        "text": "An Azure file share behaves like a normal drive with real folders.",
+        "answer": true,
+        "rationale": "This is the key difference from Blob storage."
+      }
+    ],
+    "explanation": "SMB is cross-platform, NFS is Linux only.",
+    "services": [
+      "azure-files"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/4-azure-files"
+    ]
+  },
+  {
+    "id": "3.1-050",
+    "groupId": "3.1",
+    "kind": "yesno",
+    "objectives": [
+      "3.1.3"
+    ],
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "statements": [
+      {
+        "text": "Every row in an Azure Table storage table must have the same columns.",
+        "answer": false,
+        "rationale": "Columns can vary from row to row."
+      },
+      {
+        "text": "A row key is unique within its partition.",
+        "answer": true,
+        "rationale": "The partition key and row key together identify a row."
+      },
+      {
+        "text": "Table storage enforces foreign keys between tables.",
+        "answer": false,
+        "rationale": "There are no foreign keys or relationships."
+      }
+    ],
+    "explanation": "Table storage is semi-structured.",
+    "services": [
+      "azure-table-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/5-azure-tables"
+    ]
+  },
+  {
+    "id": "3.1-051",
+    "groupId": "3.1",
+    "kind": "yesno",
+    "objectives": [
+      "3.1.1"
+    ],
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "statements": [
+      {
+        "text": "An existing storage account can be upgraded to use the hierarchical namespace.",
+        "answer": true,
+        "rationale": "The upgrade is possible, either at creation or on an existing account."
+      },
+      {
+        "text": "The hierarchical namespace can be turned off again later.",
+        "answer": false,
+        "rationale": "The upgrade is one-way."
+      },
+      {
+        "text": "With the hierarchical namespace, folders are real objects rather than part of a blob name.",
+        "answer": true,
+        "rationale": "This is the difference from flat blob storage."
+      }
+    ],
+    "explanation": "HNS gives real folders, and it is permanent.",
+    "services": [
+      "azure-data-lake-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/3-azure-data-lake-gen2"
+    ]
+  },
+  {
+    "id": "3.1-052",
+    "groupId": "3.1",
+    "kind": "yesno",
+    "objectives": [
+      "3.1.1"
+    ],
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "statements": [
+      {
+        "text": "A page blob is a collection of fixed-size 512-byte pages.",
+        "answer": true,
+        "rationale": "This design suits random reads and writes."
+      },
+      {
+        "text": "An append blob lets you update existing blocks in the middle.",
+        "answer": false,
+        "rationale": "Only adding blocks at the end is allowed."
+      },
+      {
+        "text": "A block blob is the type for photos and invoices that rarely change.",
+        "answer": true,
+        "rationale": "Block blobs suit large, infrequently changed objects."
+      }
+    ],
+    "explanation": "Block, page and append blobs each have a role.",
+    "services": [
+      "azure-blob-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage"
+    ]
+  },
+  {
+    "id": "3.1-053",
+    "groupId": "3.1",
+    "kind": "yesno",
+    "objectives": [
+      "3.1.1"
+    ],
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "statements": [
+      {
+        "text": "A lifecycle management policy can act on the number of days since a blob was modified.",
+        "answer": true,
+        "rationale": "That is its trigger."
+      },
+      {
+        "text": "A lifecycle management policy can delete outdated blobs.",
+        "answer": true,
+        "rationale": "Deletion is one of its actions."
+      },
+      {
+        "text": "The hot tier is the default access tier.",
+        "answer": true,
+        "rationale": "New blobs start in hot unless set otherwise."
+      }
+    ],
+    "explanation": "Policies automate tiering.",
+    "services": [
+      "azure-blob-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage"
+    ]
+  },
+  {
+    "id": "3.1-054",
+    "groupId": "3.1",
+    "kind": "yesno",
+    "objectives": [
+      "3.1.1"
+    ],
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "statements": [
+      {
+        "text": "OneLake is created automatically with every Microsoft Fabric tenant.",
+        "answer": true,
+        "rationale": "No manual creation is needed."
+      },
+      {
+        "text": "OneLake can be used by only one analytical engine.",
+        "answer": false,
+        "rationale": "Several engines can use the same data without copying."
+      },
+      {
+        "text": "OneLake is built on Azure Data Lake Storage Gen2.",
+        "answer": true,
+        "rationale": "It also supports the Gen2 APIs."
+      }
+    ],
+    "explanation": "OneLake is the Fabric data lake.",
+    "services": [
+      "onelake",
+      "azure-data-lake-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/3a-one-lake"
+    ]
+  },
+  {
+    "id": "3.1-055",
+    "groupId": "3.1",
+    "kind": "yesno",
+    "objectives": [
+      "3.1.2"
+    ],
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "statements": [
+      {
+        "text": "Azure File Sync can keep locally cached copies of shared files in step with the cloud.",
+        "answer": true,
+        "rationale": "This is what it is for."
+      },
+      {
+        "text": "An NFS share in Azure Files works on the HDD tier.",
+        "answer": false,
+        "rationale": "NFS needs the SSD tier."
+      },
+      {
+        "text": "SSD is a media tier of Azure Files.",
+        "answer": true,
+        "rationale": "HDD and SSD are the two media tiers."
+      }
+    ],
+    "explanation": "Files has media tiers and a sync service.",
+    "services": [
+      "azure-files",
+      "azure-file-sync"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/4-azure-files"
+    ]
+  },
+  {
+    "id": "3.1-056",
+    "groupId": "3.1",
+    "kind": "yesno",
+    "objectives": [
+      "3.1.3"
+    ],
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "statements": [
+      {
+        "text": "Azure Cosmos DB for Table is a newer service that uses the same key/value format as Table storage.",
+        "answer": true,
+        "rationale": "It adds global distribution and automatic secondary indexes."
+      },
+      {
+        "text": "Azure Table storage is no longer available.",
+        "answer": false,
+        "rationale": "It remains available."
+      },
+      {
+        "text": "Table storage rows can be queried by point queries and range queries.",
+        "answer": true,
+        "rationale": "Keys make both fast."
+      }
+    ],
+    "explanation": "Table storage still exists alongside the newer service.",
+    "services": [
+      "azure-table-storage",
+      "cosmos-db-table"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/5-azure-tables"
+    ]
+  },
+  {
+    "id": "3.1-057",
+    "groupId": "3.1",
+    "kind": "dropdown",
+    "objectives": [
+      "3.1.1"
+    ],
+    "stem": "Complete the sentence.",
+    "template": "Short-term backups that are rarely accessed but must still be fast to retrieve fit the {{1}} tier, which has a minimum stay of {{2}} days before an early-deletion penalty.",
+    "blanks": [
+      {
+        "options": [
+          "archive",
+          "hot",
+          "cold"
+        ],
+        "answer": "cold"
+      },
+      {
+        "options": [
+          "90",
+          "180",
+          "30"
+        ],
+        "answer": "90"
+      }
+    ],
+    "explanation": "Cold is for rarely accessed data with fast retrieval, and its minimum is 90 days.",
+    "services": [
+      "azure-blob-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage"
+    ]
+  },
+  {
+    "id": "3.1-058",
+    "groupId": "3.1",
+    "kind": "dropdown",
+    "objectives": [
+      "3.1.1"
+    ],
+    "stem": "Complete the sentence.",
+    "template": "Before an archived blob can be read it must be {{1}}, which can take up to {{2}}.",
+    "blanks": [
+      {
+        "options": [
+          "converted to a page blob",
+          "rehydrated to hot, cool or cold",
+          "copied into a table"
+        ],
+        "answer": "rehydrated to hot, cool or cold"
+      },
+      {
+        "options": [
+          "15 hours",
+          "30 seconds",
+          "a few milliseconds"
+        ],
+        "answer": "15 hours"
+      }
+    ],
+    "explanation": "Archive is offline; rehydration can take up to 15 hours.",
+    "services": [
+      "azure-blob-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage"
+    ]
+  },
+  {
+    "id": "3.1-059",
+    "groupId": "3.1",
+    "kind": "dropdown",
+    "objectives": [
+      "3.1.2"
+    ],
+    "stem": "Complete the sentence.",
+    "template": "Azure Files shares can be opened over {{1}} from Windows, Linux and macOS, while {{2}} is supported for Linux clients only.",
+    "blanks": [
+      {
+        "options": [
+          "Gremlin",
+          "CQL",
+          "SMB"
+        ],
+        "answer": "SMB"
+      },
+      {
+        "options": [
+          "NFS",
+          "SMB",
+          "AzCopy"
+        ],
+        "answer": "NFS"
+      }
+    ],
+    "explanation": "SMB is cross-platform and NFS is Linux only.",
+    "services": [
+      "azure-files"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/4-azure-files"
+    ]
+  },
+  {
+    "id": "3.1-060",
+    "groupId": "3.1",
+    "kind": "dropdown",
+    "objectives": [
+      "3.1.3"
+    ],
+    "stem": "Complete the sentence.",
+    "template": "Each row in Azure Table storage is identified by a {{1}} and a {{2}}, and the row key is unique within its {{3}}.",
+    "blanks": [
+      {
+        "options": [
+          "primary index",
+          "foreign key",
+          "partition key"
+        ],
+        "answer": "partition key"
+      },
+      {
+        "options": [
+          "container name",
+          "row key",
+          "timestamp"
+        ],
+        "answer": "row key"
+      },
+      {
+        "options": [
+          "partition",
+          "container",
+          "logical server"
+        ],
+        "answer": "partition"
+      }
+    ],
+    "explanation": "Rows are addressed by partition key plus row key, and the row key only has to be unique inside its partition.",
+    "services": [
+      "azure-table-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/5-azure-tables"
+    ]
+  },
+  {
+    "id": "3.1-061",
+    "groupId": "3.1",
+    "kind": "dropdown",
+    "objectives": [
+      "3.1.1"
+    ],
+    "stem": "Complete the sentence.",
+    "template": "Enabling the {{1}} on a storage account creates {{2}}, where you can set {{3}} on individual files and folders.",
+    "blanks": [
+      {
+        "options": [
+          "lifecycle policy",
+          "archive tier",
+          "hierarchical namespace"
+        ],
+        "answer": "hierarchical namespace"
+      },
+      {
+        "options": [
+          "Azure Files",
+          "Azure Data Lake Storage Gen2",
+          "Azure Table storage"
+        ],
+        "answer": "Azure Data Lake Storage Gen2"
+      },
+      {
+        "options": [
+          "access tiers",
+          "partition keys",
+          "access control lists"
+        ],
+        "answer": "access control lists"
+      }
+    ],
+    "explanation": "The setting gives Data Lake Storage Gen2 with ACLs.",
+    "services": [
+      "azure-data-lake-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/3-azure-data-lake-gen2"
+    ]
+  },
+  {
+    "id": "3.1-062",
+    "groupId": "3.1",
+    "kind": "dropdown",
+    "objectives": [
+      "3.1.1"
+    ],
+    "stem": "Complete the sentence.",
+    "template": "Azure uses {{1}} blobs for virtual machine disks, {{2}} blobs for log files that only grow, and {{3}} blobs for photos and invoices.",
+    "blanks": [
+      {
+        "options": [
+          "page",
+          "append",
+          "block"
+        ],
+        "answer": "page"
+      },
+      {
+        "options": [
+          "append",
+          "block",
+          "page"
+        ],
+        "answer": "append"
+      },
+      {
+        "options": [
+          "page",
+          "append",
+          "block"
+        ],
+        "answer": "block"
+      }
+    ],
+    "explanation": "Page, append and block blobs.",
+    "services": [
+      "azure-blob-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage"
+    ]
+  },
+  {
+    "id": "3.1-063",
+    "groupId": "3.1",
+    "kind": "match",
+    "objectives": [
+      "3.1.1"
+    ],
+    "stem": "Match each Brightspoke need to the blob type that fits it.",
+    "pairs": [
+      {
+        "target": "The disk of a virtual machine",
+        "value": "Page blob"
+      },
+      {
+        "target": "A log file that only grows",
+        "value": "Append blob"
+      },
+      {
+        "target": "Maintenance photos and invoice PDFs",
+        "value": "Block blob"
+      }
+    ],
+    "explanation": "Each blob type targets a different access pattern.",
+    "services": [
+      "azure-blob-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage"
+    ]
+  },
+  {
+    "id": "3.1-064",
+    "groupId": "3.1",
+    "kind": "match",
+    "objectives": [
+      "3.1.1"
+    ],
+    "stem": "Match each access tier to the Brightspoke data that belongs in it.",
+    "pairs": [
+      {
+        "target": "Hot",
+        "value": "Current-month photos viewed several times a day"
+      },
+      {
+        "target": "Cool",
+        "value": "Last quarter's invoices opened occasionally"
+      },
+      {
+        "target": "Cold",
+        "value": "Short-term backups rarely touched but needed quickly"
+      },
+      {
+        "target": "Archive",
+        "value": "Seven-year-old backups kept for legal reasons"
+      }
+    ],
+    "explanation": "Colder tiers cost less to store and more to read.",
+    "services": [
+      "azure-blob-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage"
+    ]
+  },
+  {
+    "id": "3.1-065",
+    "groupId": "3.1",
+    "kind": "match",
+    "objectives": [
+      "3.1.1"
+    ],
+    "stem": "Match each term to its meaning.",
+    "pairs": [
+      {
+        "target": "Container",
+        "value": "A group of related blobs inside a storage account"
+      },
+      {
+        "target": "Rehydration",
+        "value": "Changing an archived blob to hot, cool or cold so it can be read"
+      },
+      {
+        "target": "Lifecycle management policy",
+        "value": "A rule that moves or deletes blobs based on days since modification"
+      },
+      {
+        "target": "Access control list",
+        "value": "Read, write and execute permissions on a file or folder"
+      }
+    ],
+    "distractors": [
+      "A group of related rows stored together"
+    ],
+    "explanation": "Four terms from Blob storage and Data Lake Storage Gen2.",
+    "services": [
+      "azure-blob-storage",
+      "azure-data-lake-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage"
+    ]
+  },
+  {
+    "id": "3.1-066",
+    "groupId": "3.1",
+    "kind": "match",
+    "objectives": [
+      "3.1.1"
+    ],
+    "stem": "Match each Brightspoke workload to the Azure Storage option it should use.",
+    "pairs": [
+      {
+        "target": "Monthly Parquet exports organized as real folders with permissions per folder",
+        "value": "Blob storage with a hierarchical namespace"
+      },
+      {
+        "target": "Shared depot documents opened like a normal drive",
+        "value": "Azure Files"
+      },
+      {
+        "target": "A dock status lookup with station and dock number as the key",
+        "value": "Azure Table storage"
+      }
+    ],
+    "distractors": [
+      "Azure SQL Database"
+    ],
+    "explanation": "Folders with ACLs mean a data lake, drives mean Files, keys mean Tables.",
+    "services": [
+      "azure-blob-storage",
+      "azure-data-lake-storage",
+      "azure-files",
+      "azure-table-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage"
+    ]
+  },
+  {
+    "id": "3.1-067",
+    "groupId": "3.1",
+    "kind": "match",
+    "objectives": [
+      "3.1.1"
+    ],
+    "stem": "Match each redundancy option to its description.",
+    "pairs": [
+      {
+        "target": "LRS",
+        "value": "Three copies in one datacenter"
+      },
+      {
+        "target": "ZRS",
+        "value": "Copies across three availability zones in one region"
+      },
+      {
+        "target": "GRS",
+        "value": "Asynchronous copy to a second region"
+      },
+      {
+        "target": "RA-GRS",
+        "value": "Geo-redundant with read access to the second region"
+      }
+    ],
+    "explanation": "Redundancy options differ in where copies are kept.",
+    "services": [
+      "azure-blob-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage"
+    ]
+  },
+  {
+    "id": "3.1-068",
+    "groupId": "3.1",
+    "kind": "order",
+    "objectives": [
+      "3.1.1"
+    ],
+    "stem": "Put the Azure Blob storage access tiers in order from the highest storage cost to the lowest.",
+    "steps": [
+      "Hot",
+      "Cool",
+      "Cold",
+      "Archive"
+    ],
+    "explanation": "Hot costs the most to store, and each colder tier costs less to store but more to access.",
+    "services": [
+      "azure-blob-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage"
+    ]
+  },
+  {
+    "id": "3.1-069",
+    "groupId": "3.1",
+    "kind": "order",
+    "objectives": [
+      "3.1.1"
+    ],
+    "stem": "Put the access tiers that have an early-deletion minimum stay in order from the shortest minimum to the longest.",
+    "steps": [
+      "Cool",
+      "Cold",
+      "Archive"
+    ],
+    "explanation": "The minimums are 30, 90 and 180 days.",
+    "services": [
+      "azure-blob-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage"
+    ]
+  },
+  {
+    "id": "3.1-070",
+    "groupId": "3.1",
+    "kind": "order",
+    "objectives": [
+      "3.1.1"
+    ],
+    "stem": "Priya needs to read a blob in the Archive tier. Put the steps in order.",
+    "steps": [
+      "Change the blob's tier to hot, cool or cold",
+      "Wait for rehydration to finish, which can take hours",
+      "Read the blob"
+    ],
+    "distractors": [
+      "Read the blob directly from the archive tier"
+    ],
+    "explanation": "The tier change starts rehydration and reading comes last. Reading directly from archive is not possible.",
+    "services": [
+      "azure-blob-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage"
+    ]
+  },
+  {
+    "id": "3.1-071",
+    "groupId": "3.1",
+    "kind": "order",
+    "objectives": [
+      "3.1.1"
+    ],
+    "stem": "Put the parts of a Data Lake Storage Gen2 account in order from the top level down.",
+    "steps": [
+      "Storage account with the hierarchical namespace enabled",
+      "Container",
+      "Folder",
+      "File"
+    ],
+    "explanation": "A storage account holds containers, which hold folders, which hold files.",
+    "services": [
+      "azure-data-lake-storage"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/3-azure-data-lake-gen2"
+    ]
+  },
+  {
+    "id": "3.1-072",
+    "groupId": "3.1",
+    "kind": "case",
+    "scenario": [
+      {
+        "heading": "Overview",
+        "body": "Brightspoke is consolidating its unstructured and semi-structured files in Azure Storage. Tomás Herrera and Mei Lin own the design."
+      },
+      {
+        "heading": "Data",
+        "body": "Maintenance photos and invoice PDFs arrive daily and are rarely changed. Monthly CSV and Parquet exports are analyzed by Mei Lin, and permissions are needed per folder. Depot staff share operations spreadsheets on laptops running Windows and macOS. A simple dock status lookup uses station and dock number."
+      },
+      {
+        "heading": "Requirements",
+        "body": "Lowest storage cost for files kept for years and almost never read. Folder-level permissions for the exports. A shared drive for the depots. Fast key lookups for dock status."
+      }
+    ],
+    "parts": [
+      {
+        "kind": "single",
+        "objectives": [
+          "3.1.1"
+        ],
+        "stem": "Which blob type and access tier should hold invoice PDFs from seven years ago that must be kept but almost never read?",
+        "options": [
+          {
+            "text": "Block blobs in the Archive tier",
+            "correct": true,
+            "rationale": "Invoices are whole files that rarely change, so block blobs fit, and archive has the lowest storage cost for data kept but rarely needed."
+          },
+          {
+            "text": "Append blobs in the Hot tier",
+            "correct": false,
+            "rationale": "Invoices are not appended, and hot is the most expensive tier to store."
+          },
+          {
+            "text": "Page blobs in the Cool tier",
+            "correct": false,
+            "rationale": "Page blobs are for random access like disks, and cool still costs more than archive."
+          },
+          {
+            "text": "Block blobs in the Hot tier",
+            "correct": false,
+            "rationale": "The type is right, but hot stores at the highest cost for data nobody reads."
+          }
+        ],
+        "explanation": "Choose the blob type by access pattern and the tier by how often data is read."
+      },
+      {
+        "kind": "single",
+        "objectives": [
+          "3.1.1"
+        ],
+        "stem": "How should the monthly CSV and Parquet exports be stored to allow permissions per folder?",
+        "options": [
+          {
+            "text": "In an Azure Table storage table with partition keys",
+            "correct": false,
+            "rationale": "Table storage holds key-value rows, not files and folders."
+          },
+          {
+            "text": "In a flat blob container using only virtual folders",
+            "correct": false,
+            "rationale": "Virtual folders are part of a blob name, so permissions cannot be set per folder."
+          },
+          {
+            "text": "In an append blob per export",
+            "correct": false,
+            "rationale": "The blob type does not provide folders or ACLs."
+          },
+          {
+            "text": "In Blob storage with the hierarchical namespace enabled (Data Lake Storage Gen2)",
+            "correct": true,
+            "rationale": "Folders become real objects and ACLs can be set on them."
+          }
+        ],
+        "explanation": "Real folders with ACLs mean the hierarchical namespace."
+      },
+      {
+        "kind": "yesno",
+        "objectives": [
+          "3.1.2",
+          "3.1.3"
+        ],
+        "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+        "statements": [
+          {
+            "text": "The depot laptops could open the shared spreadsheets over SMB from an Azure file share.",
+            "answer": true,
+            "rationale": "SMB works with Windows and macOS."
+          },
+          {
+            "text": "The depot laptops could use NFS because they run Windows and macOS.",
+            "answer": false,
+            "rationale": "NFS is for Linux clients only."
+          },
+          {
+            "text": "Azure Table storage is a good fit for the dock status lookup keyed by station and dock number.",
+            "answer": true,
+            "rationale": "The station could be the partition key and the dock number the row key."
+          }
+        ],
+        "explanation": "SMB for mixed laptops, Table storage for key lookups."
+      }
+    ],
+    "services": [
+      "azure-blob-storage",
+      "azure-data-lake-storage",
+      "azure-files",
+      "azure-table-storage"
+    ]
+  }
+]

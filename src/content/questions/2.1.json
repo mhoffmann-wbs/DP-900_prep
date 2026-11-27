@@ -3,14 +3,3671 @@
     "id": "2.1-001",
     "groupId": "2.1",
     "kind": "dropdown",
-    "objectives": ["2.1.3"],
+    "objectives": [
+      "2.1.3"
+    ],
     "stem": "Brightspoke needs a list of rides with the name of the station where each ride started, sorted by ride number. Complete the query.",
     "template": "SELECT r.ride_id, s.name\nFROM rides AS r\n{{1}} stations AS s ON r.start_station_id = s.station_id\n{{2}} r.ride_id;",
     "code": true,
     "blanks": [
-      { "options": ["JOIN", "UNION", "INSERT INTO"], "answer": "JOIN" },
-      { "options": ["ORDER BY", "WHERE", "SORT"], "answer": "ORDER BY" }
+      {
+        "options": [
+          "JOIN",
+          "UNION",
+          "INSERT INTO"
+        ],
+        "answer": "JOIN"
+      },
+      {
+        "options": [
+          "ORDER BY",
+          "WHERE",
+          "SORT"
+        ],
+        "answer": "ORDER BY"
+      }
     ],
     "explanation": "JOIN combines rows from two tables on a matching column, here the station id. ORDER BY sorts the result. WHERE filters rows rather than sorting them, and SORT isn't a SQL clause."
+  },
+  {
+    "id": "2.1-002",
+    "groupId": "2.1",
+    "kind": "single",
+    "objectives": [
+      "2.1.1"
+    ],
+    "stem": "In Brightspoke's riders table, what does a single row represent?",
+    "options": [
+      {
+        "text": "One attribute, such as email, listed for every rider",
+        "correct": false,
+        "rationale": "That describes a column, which holds one attribute for all rows."
+      },
+      {
+        "text": "The rule that stops two riders from sharing an email address",
+        "correct": false,
+        "rationale": "That is a constraint on a column, not a row."
+      },
+      {
+        "text": "A pointer from the riders table to the rides table",
+        "correct": false,
+        "rationale": "Links between tables are made with keys, not by a row."
+      },
+      {
+        "text": "One rider, with a value for each of the table's columns",
+        "correct": true,
+        "rationale": "A row is one instance of the entity the table describes, here one rider."
+      }
+    ],
+    "explanation": "A table holds one kind of entity. Each row is one instance of it (one rider) and each column is one attribute, such as name, email or join date."
+  },
+  {
+    "id": "2.1-003",
+    "groupId": "2.1",
+    "kind": "single",
+    "objectives": [
+      "2.1.1"
+    ],
+    "stem": "Priya wants the stations table to record how many bikes each station can hold. In relational terms, what is the capacity?",
+    "options": [
+      {
+        "text": "A column, which is one attribute of the station entity",
+        "correct": true,
+        "rationale": "Every row has the same columns, and capacity is one attribute of a station."
+      },
+      {
+        "text": "A row, which is one instance of a station",
+        "correct": false,
+        "rationale": "A row is a whole station, not a single fact about it."
+      },
+      {
+        "text": "A foreign key, which links stations to riders",
+        "correct": false,
+        "rationale": "A foreign key stores another table's key; capacity is a plain attribute."
+      },
+      {
+        "text": "A table, which holds all the capacities of the city",
+        "correct": false,
+        "rationale": "A table holds an entire kind of entity, not one attribute."
+      }
+    ],
+    "explanation": "Rows are instances of an entity and columns are its attributes. Capacity is an attribute, so it is a column."
+  },
+  {
+    "id": "2.1-004",
+    "groupId": "2.1",
+    "kind": "single",
+    "objectives": [
+      "2.1.1"
+    ],
+    "stem": "A bike has just been reported with a battery fault, and Tomás doesn't yet know the repair cost. The cost column allows empty values. What should be stored in cost until the amount is known?",
+    "options": [
+      {
+        "text": "0, because a free repair is the safest default",
+        "correct": false,
+        "rationale": "Zero is a real amount and would claim the repair costs nothing."
+      },
+      {
+        "text": "The word 'unknown' as text",
+        "correct": false,
+        "rationale": "A numeric column rejects text, and the word would still not be a number."
+      },
+      {
+        "text": "NULL, which means there is no value yet",
+        "correct": true,
+        "rationale": "NULL marks a missing or unknown value without pretending it is a real amount."
+      },
+      {
+        "text": "An empty piece of text",
+        "correct": false,
+        "rationale": "Empty text is a value of a text type; it can't go into a numeric column and isn't the same as no value."
+      }
+    ],
+    "explanation": "NULL means no value or unknown. It isn't zero and it isn't empty text, so it can't be confused with a real cost."
+  },
+  {
+    "id": "2.1-005",
+    "groupId": "2.1",
+    "kind": "single",
+    "objectives": [
+      "2.1.1"
+    ],
+    "stem": "Two Brightspoke repairs have no recorded cost. Mei Lin runs `SELECT count(*) FROM repairs WHERE cost = NULL;`. What does the query return?",
+    "options": [
+      {
+        "text": "2, the two repairs that have no cost",
+        "correct": false,
+        "rationale": "That is the answer the query would give with IS NULL, but = NULL never matches."
+      },
+      {
+        "text": "0, because NULL is never equal to anything, so no row matches",
+        "correct": true,
+        "rationale": "A comparison with NULL is never true, so the filter keeps no rows. The test needs IS NULL."
+      },
+      {
+        "text": "6, because the filter is ignored when it contains NULL",
+        "correct": false,
+        "rationale": "The filter is applied and matches nothing; it isn't ignored."
+      },
+      {
+        "text": "An error, because = can't be used with NULL",
+        "correct": false,
+        "rationale": "The statement runs fine; it just matches no rows."
+      }
+    ],
+    "explanation": "NULL is not equal to anything, not even another NULL, so `= NULL` finds nothing. Use `IS NULL` to find missing values.",
+    "sql": {
+      "query": "SELECT count(*) FROM repairs WHERE cost = NULL;",
+      "rows": [
+        [
+          "0"
+        ]
+      ],
+      "ordered": false
+    }
+  },
+  {
+    "id": "2.1-006",
+    "groupId": "2.1",
+    "kind": "single",
+    "objectives": [
+      "2.1.1"
+    ],
+    "stem": "Which data type is the best fit for a membership plan's monthly fee, such as 19.90?",
+    "options": [
+      {
+        "text": "integer, because fees are always counted in whole units",
+        "correct": false,
+        "rationale": "An integer can't hold the cents in 19.90."
+      },
+      {
+        "text": "date, because a fee is charged on a particular calendar day",
+        "correct": false,
+        "rationale": "A date column holds calendar dates, not amounts."
+      },
+      {
+        "text": "boolean, because a plan either charges a fee or not",
+        "correct": false,
+        "rationale": "A boolean holds only true or false, not the amount."
+      },
+      {
+        "text": "numeric (decimal), because it holds exact decimal values",
+        "correct": true,
+        "rationale": "A numeric type stores amounts with decimals and lets the database add them up."
+      }
+    ],
+    "explanation": "Each column has a data type that matches its values. A fee with cents needs a decimal number type such as numeric."
+  },
+  {
+    "id": "2.1-007",
+    "groupId": "2.1",
+    "kind": "single",
+    "objectives": [
+      "2.1.1"
+    ],
+    "stem": "Which statement about the columns of a relational table is true?",
+    "options": [
+      {
+        "text": "Each row may define its own extra columns at the moment it is inserted",
+        "correct": false,
+        "rationale": "That is typical of semi-structured documents; a table's columns are fixed for all rows."
+      },
+      {
+        "text": "Every row has the same columns, and each column has a data type",
+        "correct": true,
+        "rationale": "A fixed set of typed columns is what makes relational data structured."
+      },
+      {
+        "text": "A column may hold numbers in one row and dates in another",
+        "correct": false,
+        "rationale": "A column has one data type, and the database rejects values of the wrong type."
+      },
+      {
+        "text": "Column names are stored inside each row, so rows can differ",
+        "correct": false,
+        "rationale": "Column names belong to the table definition, not to each row."
+      }
+    ],
+    "explanation": "A relational table has a fixed set of columns, every row uses them, and every column has a data type. That rigid shape is what makes it structured data."
+  },
+  {
+    "id": "2.1-008",
+    "groupId": "2.1",
+    "kind": "single",
+    "objectives": [
+      "2.1.1"
+    ],
+    "stem": "Priya runs `INSERT INTO stations (station_id, name, district, capacity) VALUES (9, 'Tram Depot', 'Millbrook', 'lots');` against the capacity column, which is an integer. Does the statement succeed, and why or why not?",
+    "options": [
+      {
+        "text": "The statement fails because 'lots' isn't a valid whole number",
+        "correct": true,
+        "rationale": "The database refuses values of the wrong data type."
+      },
+      {
+        "text": "The statement succeeds and stores 'lots' as text",
+        "correct": false,
+        "rationale": "A column keeps one data type, so text can't be stored in an integer column."
+      },
+      {
+        "text": "The statement succeeds and stores NULL instead",
+        "correct": false,
+        "rationale": "The database doesn't silently replace a bad value with NULL."
+      },
+      {
+        "text": "The statement fails because station 9 already exists",
+        "correct": false,
+        "rationale": "Station 9 doesn't exist yet; the problem is the value for capacity."
+      }
+    ],
+    "explanation": "Data types are enforced. The insert is rejected because the text isn't a valid integer.",
+    "sql": {
+      "query": "INSERT INTO stations (station_id, name, district, capacity) VALUES (9, 'Tram Depot', 'Millbrook', 'lots');",
+      "error": "invalid input syntax for type integer"
+    }
+  },
+  {
+    "id": "2.1-009",
+    "groupId": "2.1",
+    "kind": "single",
+    "objectives": [
+      "2.1.1"
+    ],
+    "stem": "Priya runs `INSERT INTO stations (station_id, name, district, capacity) VALUES (9, NULL, 'Millbrook', 10);`. The name column is defined as NOT NULL. Does the statement succeed, and why or why not?",
+    "options": [
+      {
+        "text": "The statement succeeds and stores a station with no name",
+        "correct": false,
+        "rationale": "That would be allowed only if the column accepted NULL."
+      },
+      {
+        "text": "The statement fails because INSERT never accepts NULL",
+        "correct": false,
+        "rationale": "INSERT accepts NULL for columns that allow it; this column doesn't."
+      },
+      {
+        "text": "The statement fails because name must have a value",
+        "correct": true,
+        "rationale": "NOT NULL means the column can't be left empty."
+      },
+      {
+        "text": "The statement succeeds and stores empty text in name",
+        "correct": false,
+        "rationale": "The database doesn't swap NULL for empty text."
+      }
+    ],
+    "explanation": "A column marked NOT NULL must always have a value, so the insert is rejected.",
+    "sql": {
+      "query": "INSERT INTO stations (station_id, name, district, capacity) VALUES (9, NULL, 'Millbrook', 10);",
+      "error": "not-null constraint"
+    }
+  },
+  {
+    "id": "2.1-010",
+    "groupId": "2.1",
+    "kind": "single",
+    "objectives": [
+      "2.1.1"
+    ],
+    "stem": "The email column of riders is defined as UNIQUE, and Amara Okafor already has amara.okafor@example.com. A new rider tries to sign up with that exact address. Does the INSERT succeed, and why or why not?",
+    "options": [
+      {
+        "text": "It fails because the email already exists in another row",
+        "correct": true,
+        "rationale": "A UNIQUE column refuses a second row with the same value."
+      },
+      {
+        "text": "It succeeds, so two riders now share the email",
+        "correct": false,
+        "rationale": "That is exactly what a UNIQUE rule prevents."
+      },
+      {
+        "text": "It succeeds and Amara's email is set to NULL",
+        "correct": false,
+        "rationale": "The database never edits another row to make room."
+      },
+      {
+        "text": "It fails because rider numbers must match the email",
+        "correct": false,
+        "rationale": "No rule ties the rider number to the email text."
+      }
+    ],
+    "explanation": "A UNIQUE constraint keeps values in a column from repeating, so the duplicate email is rejected.",
+    "sql": {
+      "query": "INSERT INTO riders (rider_id, first_name, last_name, email, joined_on) VALUES (16, 'Pia', 'Voss', 'amara.okafor@example.com', '2026-09-20');",
+      "error": "riders_email_key"
+    }
+  },
+  {
+    "id": "2.1-011",
+    "groupId": "2.1",
+    "kind": "single",
+    "objectives": [
+      "2.1.2"
+    ],
+    "stem": "Why would Brightspoke normalize its booking database?",
+    "options": [
+      {
+        "text": "To make large reporting queries need fewer joins",
+        "correct": false,
+        "rationale": "Normalizing usually adds joins; analytics models often denormalize to avoid them."
+      },
+      {
+        "text": "To store each rider's data as a flexible JSON document",
+        "correct": false,
+        "rationale": "JSON documents are a different, non-relational model."
+      },
+      {
+        "text": "To remove the need for primary keys",
+        "correct": false,
+        "rationale": "Normalized designs rely on primary keys to identify rows."
+      },
+      {
+        "text": "To reduce duplicated data and keep the data consistent",
+        "correct": true,
+        "rationale": "Normalization minimizes duplication and enforces data integrity."
+      }
+    ],
+    "explanation": "Normalization splits data into tables so each fact is stored once. That means fewer contradictions, and a fact has one place to change."
+  },
+  {
+    "id": "2.1-012",
+    "groupId": "2.1",
+    "kind": "single",
+    "objectives": [
+      "2.1.2"
+    ],
+    "stem": "Brightspoke's first spreadsheet of rides repeats each rider's email on every ride row. What problem does this create?",
+    "options": [
+      {
+        "text": "Rides can no longer be sorted by their start time",
+        "correct": false,
+        "rationale": "Sorting works fine however much data is repeated."
+      },
+      {
+        "text": "Emails can't be stored because text columns are too small",
+        "correct": false,
+        "rationale": "Size isn't the issue; the repetition is."
+      },
+      {
+        "text": "A rider can take only one ride, since one row holds one email",
+        "correct": false,
+        "rationale": "A rider can appear on many rows; that's exactly the duplication."
+      },
+      {
+        "text": "Changing an email means editing many rows, and a missed row leaves contradicting data",
+        "correct": true,
+        "rationale": "Duplicated facts must be updated everywhere to stay consistent."
+      }
+    ],
+    "explanation": "Storing the same fact in many rows makes updates error-prone. Normalization keeps the email in one row of the riders table."
+  },
+  {
+    "id": "2.1-013",
+    "groupId": "2.1",
+    "kind": "single",
+    "objectives": [
+      "2.1.2"
+    ],
+    "stem": "In Brightspoke's first design, a new station could not be recorded until someone rode from it, because station details lived in the rides table. How does normalization fix this?",
+    "options": [
+      {
+        "text": "More empty station columns are added to the rides table",
+        "correct": false,
+        "rationale": "That keeps stations dependent on rides."
+      },
+      {
+        "text": "Station details move into their own stations table, linked from rides by a key",
+        "correct": true,
+        "rationale": "Each entity gets its own table, so a station exists without needing a ride."
+      },
+      {
+        "text": "An index is created on the start station column",
+        "correct": false,
+        "rationale": "An index speeds lookups but doesn't let a station exist on its own."
+      },
+      {
+        "text": "The station name is copied into a view of the rides table",
+        "correct": false,
+        "rationale": "A view only presents existing data; it doesn't create a place to store stations."
+      }
+    ],
+    "explanation": "Giving every entity its own table lets each fact exist independently. Rides then refer to stations through a foreign key."
+  },
+  {
+    "id": "2.1-014",
+    "groupId": "2.1",
+    "kind": "single",
+    "objectives": [
+      "2.1.2"
+    ],
+    "stem": "Which design follows the normalization rule of one attribute per column?",
+    "options": [
+      {
+        "text": "One full_name column holding 'Amara Okafor'",
+        "correct": false,
+        "rationale": "Two attributes are packed into one cell."
+      },
+      {
+        "text": "One address column holding street, city and postal code together",
+        "correct": false,
+        "rationale": "Several attributes are packed into one cell."
+      },
+      {
+        "text": "Separate first_name and last_name columns in the riders table",
+        "correct": true,
+        "rationale": "Each attribute, first name and last name, has its own column."
+      },
+      {
+        "text": "One contact column holding both an email and a phone number",
+        "correct": false,
+        "rationale": "Two different attributes are packed into one cell."
+      }
+    ],
+    "explanation": "Normalization puts each separate attribute in its own column, which also makes filtering and sorting on it easy."
+  },
+  {
+    "id": "2.1-015",
+    "groupId": "2.1",
+    "kind": "single",
+    "objectives": [
+      "2.1.2"
+    ],
+    "stem": "Which column of the riders table should be its primary key?",
+    "options": [
+      {
+        "text": "rider_id, a number that is different for every rider",
+        "correct": true,
+        "rationale": "A primary key must be unique for each row, and a rider number is."
+      },
+      {
+        "text": "last_name, because it is easy to read",
+        "correct": false,
+        "rationale": "Two riders can share a last name, so it can't identify a row."
+      },
+      {
+        "text": "joined_on, because riders join at different times",
+        "correct": false,
+        "rationale": "Several riders can join on the same day."
+      },
+      {
+        "text": "first_name, because it is always filled in",
+        "correct": false,
+        "rationale": "First names repeat; a primary key must be unique."
+      }
+    ],
+    "explanation": "A primary key uniquely identifies each row in its own table. Names and dates can repeat, a rider number does not."
+  },
+  {
+    "id": "2.1-016",
+    "groupId": "2.1",
+    "kind": "single",
+    "objectives": [
+      "2.1.2"
+    ],
+    "stem": "Which column of the rides table is a foreign key to the riders table?",
+    "options": [
+      {
+        "text": "ride_id, which numbers each ride",
+        "correct": false,
+        "rationale": "That is the rides table's own primary key."
+      },
+      {
+        "text": "distance_km, which measures the trip",
+        "correct": false,
+        "rationale": "It is a plain attribute, not a link to another table."
+      },
+      {
+        "text": "started_at, which records the departure time",
+        "correct": false,
+        "rationale": "It is a plain attribute, not a link to another table."
+      },
+      {
+        "text": "rider_id, which stores a value from riders",
+        "correct": true,
+        "rationale": "A foreign key stores another table's primary key value; rider_id does that."
+      }
+    ],
+    "explanation": "A foreign key links a row to a row in another table by storing that table's primary key value. Here, rider_id points at riders."
+  },
+  {
+    "id": "2.1-017",
+    "groupId": "2.1",
+    "kind": "single",
+    "objectives": [
+      "2.1.2"
+    ],
+    "stem": "Brightspoke's parts catalogue identifies each line of a purchase order by the order number plus the line number together. Which term describes this kind of key?",
+    "options": [
+      {
+        "text": "A foreign key",
+        "correct": false,
+        "rationale": "A foreign key links to another table; it isn't a combination that identifies a row."
+      },
+      {
+        "text": "A view",
+        "correct": false,
+        "rationale": "A view is a saved query, not a key."
+      },
+      {
+        "text": "A composite key",
+        "correct": true,
+        "rationale": "A composite key is made of several columns whose combination is unique."
+      },
+      {
+        "text": "A single-column index",
+        "correct": false,
+        "rationale": "An index speeds up lookups; it doesn't define uniqueness across columns by itself."
+      }
+    ],
+    "explanation": "A key made of several columns that are unique only in combination is a composite key."
+  },
+  {
+    "id": "2.1-018",
+    "groupId": "2.1",
+    "kind": "single",
+    "objectives": [
+      "2.1.2"
+    ],
+    "stem": "Which feature stops Brightspoke from recording a ride for a rider number that doesn't exist?",
+    "options": [
+      {
+        "text": "An index on the rider_id column",
+        "correct": false,
+        "rationale": "An index speeds up lookups but doesn't reject missing riders."
+      },
+      {
+        "text": "Referential integrity, enforced by a foreign key",
+        "correct": true,
+        "rationale": "The database checks that every foreign key value matches an existing primary key."
+      },
+      {
+        "text": "A view over the rides table",
+        "correct": false,
+        "rationale": "A view only presents data; it doesn't validate inserts."
+      },
+      {
+        "text": "A composite key on ride and bike",
+        "correct": false,
+        "rationale": "Keys that combine columns identify rows; they don't check for riders."
+      }
+    ],
+    "explanation": "Referential integrity means foreign key values must match an existing primary key, so rides can't point at missing riders."
+  },
+  {
+    "id": "2.1-019",
+    "groupId": "2.1",
+    "kind": "single",
+    "objectives": [
+      "2.1.2"
+    ],
+    "stem": "Tomás runs `INSERT INTO rides (ride_id, rider_id, bike_id, start_station_id, end_station_id, started_at, ended_at, distance_km) VALUES (61, 999, 1, 1, 2, '2026-09-20 08:00', '2026-09-20 08:15', 3.5);`. There is no rider 999. Does the statement succeed, and why or why not?",
+    "options": [
+      {
+        "text": "It fails because rider_id 999 doesn't exist in riders",
+        "correct": true,
+        "rationale": "The foreign key on rider_id rejects a value with no matching rider."
+      },
+      {
+        "text": "It succeeds and creates rider 999 automatically",
+        "correct": false,
+        "rationale": "The database never creates the missing parent row on its own."
+      },
+      {
+        "text": "It succeeds and stores NULL in rider_id",
+        "correct": false,
+        "rationale": "The statement isn't changed; the value is refused."
+      },
+      {
+        "text": "It fails because ride 61 is more than the 60 rides allowed",
+        "correct": false,
+        "rationale": "There is no limit on the number of rides."
+      }
+    ],
+    "explanation": "The foreign key enforces referential integrity: every rider_id in rides must exist in riders.",
+    "sql": {
+      "query": "INSERT INTO rides (ride_id, rider_id, bike_id, start_station_id, end_station_id, started_at, ended_at, distance_km) VALUES (61, 999, 1, 1, 2, '2026-09-20 08:00', '2026-09-20 08:15', 3.5);",
+      "error": "violates foreign key constraint"
+    }
+  },
+  {
+    "id": "2.1-020",
+    "groupId": "2.1",
+    "kind": "single",
+    "objectives": [
+      "2.1.2"
+    ],
+    "stem": "Priya runs `DELETE FROM riders WHERE rider_id = 1;`. Rider 1 still has rows in the memberships table. Does the statement succeed, and why or why not?",
+    "options": [
+      {
+        "text": "It fails because memberships still point at that rider's key",
+        "correct": true,
+        "rationale": "A foreign key blocks removing a row that other rows still depend on."
+      },
+      {
+        "text": "It succeeds and the rider's memberships are left pointing at nothing",
+        "correct": false,
+        "rationale": "That would break referential integrity, which the database prevents."
+      },
+      {
+        "text": "It succeeds and removes the rider's rows from every table",
+        "correct": false,
+        "rationale": "DELETE affects only the named table."
+      },
+      {
+        "text": "It fails because DELETE can't be used on riders",
+        "correct": false,
+        "rationale": "DELETE is allowed on any table you have permission for; the block comes from the foreign key."
+      }
+    ],
+    "explanation": "Referential integrity works in both directions: you can't add a child row without a parent, or remove a parent that still has children.",
+    "sql": {
+      "query": "DELETE FROM riders WHERE rider_id = 1;",
+      "error": "violates foreign key constraint"
+    }
+  },
+  {
+    "id": "2.1-021",
+    "groupId": "2.1",
+    "kind": "single",
+    "objectives": [
+      "2.1.2"
+    ],
+    "stem": "Priya creates a helmets table whose helmet_id is the primary key, inserts helmet 1 with size 'M', then runs `INSERT INTO helmets (helmet_id, size) VALUES (1, 'L');`. Does the second insert succeed, and why or why not?",
+    "options": [
+      {
+        "text": "It succeeds and replaces helmet 1's size with 'L'",
+        "correct": false,
+        "rationale": "INSERT adds rows; it doesn't overwrite existing ones."
+      },
+      {
+        "text": "It fails because helmet_id 1 is already used",
+        "correct": true,
+        "rationale": "A primary key value must be unique within its table."
+      },
+      {
+        "text": "It succeeds and the table now holds two helmets numbered 1",
+        "correct": false,
+        "rationale": "That would break the uniqueness of a primary key."
+      },
+      {
+        "text": "It fails because size 'L' hasn't been defined as a value",
+        "correct": false,
+        "rationale": "No list of allowed sizes exists; the problem is the repeated key."
+      }
+    ],
+    "explanation": "A primary key uniquely identifies each row, so a second row with the same key is rejected.",
+    "sql": {
+      "query": "CREATE TABLE helmets (helmet_id integer PRIMARY KEY, size varchar(2) NOT NULL);\nINSERT INTO helmets (helmet_id, size) VALUES (1, 'M');\nINSERT INTO helmets (helmet_id, size) VALUES (1, 'L');",
+      "error": "duplicate key value"
+    }
+  },
+  {
+    "id": "2.1-022",
+    "groupId": "2.1",
+    "kind": "single",
+    "objectives": [
+      "2.1.2"
+    ],
+    "stem": "What is the main trade-off of a normalized database design?",
+    "options": [
+      {
+        "text": "A fact must now be changed in several tables instead of just one place",
+        "correct": false,
+        "rationale": "Normalization achieves the opposite: one place per fact."
+      },
+      {
+        "text": "Columns lose their data types",
+        "correct": false,
+        "rationale": "Data types are kept for every column."
+      },
+      {
+        "text": "Tables can no longer be linked to each other",
+        "correct": false,
+        "rationale": "Foreign keys link normalized tables."
+      },
+      {
+        "text": "Answering a question often requires joining several tables",
+        "correct": true,
+        "rationale": "Splitting data into entities means related facts must be joined back together."
+      }
+    ],
+    "explanation": "Normalization avoids duplication but spreads data over several tables, so queries use joins. That suits systems with many small changes."
+  },
+  {
+    "id": "2.1-023",
+    "groupId": "2.1",
+    "kind": "single",
+    "objectives": [
+      "2.1.2"
+    ],
+    "stem": "A rider changes their email address. In Brightspoke's normalized database, how many rows must be updated to store the new address?",
+    "options": [
+      {
+        "text": "One row for every ride the rider has taken",
+        "correct": false,
+        "rationale": "Rides store only the rider number, not the email."
+      },
+      {
+        "text": "One row in riders plus one for every membership",
+        "correct": false,
+        "rationale": "Memberships store the rider number, not the email."
+      },
+      {
+        "text": "Every row of every table that mentions the rider",
+        "correct": false,
+        "rationale": "Other tables store only the key, which doesn't change."
+      },
+      {
+        "text": "One row in the riders table",
+        "correct": true,
+        "rationale": "The email is stored once, so one update changes it everywhere it is seen."
+      }
+    ],
+    "explanation": "Because each fact is stored once, the change is made in one row. Other tables refer to the rider by number."
+  },
+  {
+    "id": "2.1-024",
+    "groupId": "2.1",
+    "kind": "single",
+    "objectives": [
+      "2.1.2",
+      "2.1.3"
+    ],
+    "stem": "A learner runs a query that joins rides to riders and stations for ride 1: `SELECT ri.first_name, s.name FROM rides AS r JOIN riders AS ri ON ri.rider_id = r.rider_id JOIN stations AS s ON s.station_id = r.start_station_id WHERE r.ride_id = 1;`. What does it return?",
+    "options": [
+      {
+        "text": "One row: Amara and Harbour Square",
+        "correct": false,
+        "rationale": "Those values belong to different rows than the ones ride 1 points to."
+      },
+      {
+        "text": "Two rows, one for the rider and one for the station",
+        "correct": false,
+        "rationale": "A join combines the data into a single row per ride."
+      },
+      {
+        "text": "One row: Gabriel and University Gate",
+        "correct": true,
+        "rationale": "The joins follow the foreign keys from ride 1 to its rider and start station."
+      },
+      {
+        "text": "No rows, because the ride has no matching station",
+        "correct": false,
+        "rationale": "The ride's start station exists, so the join finds it."
+      }
+    ],
+    "explanation": "A join puts the normalized tables back together on demand, following the keys stored in the ride row.",
+    "sql": {
+      "query": "SELECT ri.first_name, s.name FROM rides AS r JOIN riders AS ri ON ri.rider_id = r.rider_id JOIN stations AS s ON s.station_id = r.start_station_id WHERE r.ride_id = 1;",
+      "rows": [
+        [
+          "Gabriel",
+          "University Gate"
+        ]
+      ],
+      "ordered": false
+    }
+  },
+  {
+    "id": "2.1-025",
+    "groupId": "2.1",
+    "kind": "single",
+    "objectives": [
+      "2.1.3"
+    ],
+    "stem": "Priya runs `CREATE TABLE helmets (helmet_id integer PRIMARY KEY, size varchar(2) NOT NULL);`. Which category of SQL statement is this?",
+    "options": [
+      {
+        "text": "Data manipulation language (DML)",
+        "correct": false,
+        "rationale": "DML reads and changes rows; this statement creates a table."
+      },
+      {
+        "text": "Data definition language (DDL)",
+        "correct": true,
+        "rationale": "CREATE defines an object, here a table."
+      },
+      {
+        "text": "Data control language (DCL)",
+        "correct": false,
+        "rationale": "DCL manages permissions, which this statement doesn't touch."
+      },
+      {
+        "text": "Transaction control language (TCL)",
+        "correct": false,
+        "rationale": "TCL groups statements into transactions; CREATE TABLE does not."
+      }
+    ],
+    "explanation": "Statements that create, change or remove objects such as tables are DDL."
+  },
+  {
+    "id": "2.1-026",
+    "groupId": "2.1",
+    "kind": "single",
+    "objectives": [
+      "2.1.3"
+    ],
+    "stem": "Priya gives the Brightspoke mobile app's account permission to insert rides, using GRANT. Which category of SQL statement is GRANT?",
+    "options": [
+      {
+        "text": "Data control language (DCL)",
+        "correct": true,
+        "rationale": "GRANT, DENY and REVOKE manage permissions."
+      },
+      {
+        "text": "Data definition language (DDL)",
+        "correct": false,
+        "rationale": "DDL creates, changes and removes objects."
+      },
+      {
+        "text": "Data manipulation language (DML)",
+        "correct": false,
+        "rationale": "DML works with the rows in tables."
+      },
+      {
+        "text": "Data query language (DQL)",
+        "correct": false,
+        "rationale": "SQL's statements are grouped as DDL, DCL and DML; a read-only SELECT is DML."
+      }
+    ],
+    "explanation": "DCL statements control who can do what with the database's objects."
+  },
+  {
+    "id": "2.1-027",
+    "groupId": "2.1",
+    "kind": "single",
+    "objectives": [
+      "2.1.3"
+    ],
+    "stem": "Mei Lin runs a `SELECT` statement that only reads rows and changes nothing. Which category is SELECT?",
+    "options": [
+      {
+        "text": "Data definition language (DDL)",
+        "correct": false,
+        "rationale": "SELECT defines no objects."
+      },
+      {
+        "text": "Data control language (DCL)",
+        "correct": false,
+        "rationale": "SELECT doesn't grant or remove permissions."
+      },
+      {
+        "text": "None of the groups, because it doesn't change data",
+        "correct": false,
+        "rationale": "SELECT still belongs to DML; the group covers reading as well as changing rows."
+      },
+      {
+        "text": "Data manipulation language (DML)",
+        "correct": true,
+        "rationale": "SELECT, INSERT, UPDATE and DELETE are all DML, even though SELECT changes nothing."
+      }
+    ],
+    "explanation": "DML covers working with the rows in tables, which includes reading them."
+  },
+  {
+    "id": "2.1-028",
+    "groupId": "2.1",
+    "kind": "single",
+    "objectives": [
+      "2.1.3"
+    ],
+    "stem": "Which statement removes the helmets table, including its rows and its definition, from the database?",
+    "options": [
+      {
+        "text": "DELETE FROM helmets;",
+        "correct": false,
+        "rationale": "DELETE removes the rows but keeps the empty table."
+      },
+      {
+        "text": "REVOKE SELECT ON helmets FROM ops_app;",
+        "correct": false,
+        "rationale": "REVOKE takes a permission away; the table stays."
+      },
+      {
+        "text": "DROP TABLE helmets;",
+        "correct": true,
+        "rationale": "DROP is DDL and removes the object itself."
+      },
+      {
+        "text": "ALTER TABLE helmets ADD COLUMN colour varchar(20);",
+        "correct": false,
+        "rationale": "ALTER changes a table's structure; it doesn't remove the table."
+      }
+    ],
+    "explanation": "DROP removes a whole object. DELETE only removes rows, leaving the table in place."
+  },
+  {
+    "id": "2.1-029",
+    "groupId": "2.1",
+    "kind": "single",
+    "objectives": [
+      "2.1.3"
+    ],
+    "stem": "Tomás wants to empty the helmets table of all rows but keep the table so new helmets can be added later. Which statement does that?",
+    "options": [
+      {
+        "text": "DROP TABLE helmets;",
+        "correct": false,
+        "rationale": "DROP removes the table itself, so new rows can't be added."
+      },
+      {
+        "text": "DELETE FROM helmets;",
+        "correct": true,
+        "rationale": "Without a WHERE clause, DELETE removes every row and leaves the table."
+      },
+      {
+        "text": "UPDATE helmets SET size = NULL;",
+        "correct": false,
+        "rationale": "UPDATE changes values in rows; it doesn't remove them."
+      },
+      {
+        "text": "GRANT DELETE ON helmets TO tomas;",
+        "correct": false,
+        "rationale": "GRANT only gives permission; it doesn't remove rows."
+      }
+    ],
+    "explanation": "DELETE is DML and removes rows only. DROP is DDL and removes the table with them."
+  },
+  {
+    "id": "2.1-030",
+    "groupId": "2.1",
+    "kind": "single",
+    "objectives": [
+      "2.1.3"
+    ],
+    "stem": "An engineer runs `UPDATE bikes SET status = 'in service';` and forgets the WHERE clause. Afterwards the engineer runs `SELECT count(*) FROM bikes WHERE status = 'in repair';`. What does the count return?",
+    "options": [
+      {
+        "text": "0, because the update changed every bike's status",
+        "correct": true,
+        "rationale": "Without WHERE, UPDATE changes every row, so none remain 'in repair'."
+      },
+      {
+        "text": "2, the bikes that were in repair before",
+        "correct": false,
+        "rationale": "Those rows were overwritten as well."
+      },
+      {
+        "text": "10, the bikes that were already in service",
+        "correct": false,
+        "rationale": "The count is of 'in repair' rows, not 'in service'."
+      },
+      {
+        "text": "12, because an UPDATE without a WHERE clause does nothing at all",
+        "correct": false,
+        "rationale": "It changes all twelve bikes."
+      }
+    ],
+    "explanation": "An UPDATE or DELETE with no WHERE clause affects every row, and SQL doesn't ask for confirmation.",
+    "sql": {
+      "query": "UPDATE bikes SET status = 'in service';\nSELECT count(*) FROM bikes WHERE status = 'in repair';",
+      "rows": [
+        [
+          "0"
+        ]
+      ],
+      "ordered": false
+    }
+  },
+  {
+    "id": "2.1-031",
+    "groupId": "2.1",
+    "kind": "single",
+    "objectives": [
+      "2.1.3"
+    ],
+    "stem": "Tomás runs `DELETE FROM repairs WHERE cost IS NULL;` and then `SELECT count(*) FROM repairs;`. The repairs table started with six rows, two of them with no cost. What does the count return?",
+    "options": [
+      {
+        "text": "0",
+        "correct": false,
+        "rationale": "Only rows matching the WHERE clause are removed."
+      },
+      {
+        "text": "4",
+        "correct": true,
+        "rationale": "The two rows with no cost are removed, leaving four."
+      },
+      {
+        "text": "2",
+        "correct": false,
+        "rationale": "Two is the number of rows that were removed, not the number left."
+      },
+      {
+        "text": "6",
+        "correct": false,
+        "rationale": "The delete matched rows, so the table now has fewer than six."
+      }
+    ],
+    "explanation": "DELETE with a WHERE clause removes only the matching rows.",
+    "sql": {
+      "query": "DELETE FROM repairs WHERE cost IS NULL;\nSELECT count(*) FROM repairs;",
+      "rows": [
+        [
+          "4"
+        ]
+      ],
+      "ordered": false
+    }
+  },
+  {
+    "id": "2.1-032",
+    "groupId": "2.1",
+    "kind": "single",
+    "objectives": [
+      "2.1.3"
+    ],
+    "stem": "Mei Lin runs `SELECT name, capacity FROM stations WHERE district = 'City Centre' ORDER BY capacity DESC;`. What does the query return?",
+    "options": [
+      {
+        "text": "Central Station (30), then Market Hall (22)",
+        "correct": true,
+        "rationale": "Two City Centre stations, sorted from the largest capacity down."
+      },
+      {
+        "text": "Market Hall (22), then Central Station (30)",
+        "correct": false,
+        "rationale": "DESC sorts from largest to smallest, so this order is reversed."
+      },
+      {
+        "text": "Central Station (30) only, the largest station",
+        "correct": false,
+        "rationale": "ORDER BY sorts rows; it doesn't limit how many are returned."
+      },
+      {
+        "text": "Central Station (30), Harbour Square (24), then Market Hall (22)",
+        "correct": false,
+        "rationale": "Harbour Square is in Harbourside, so the WHERE clause removes it."
+      }
+    ],
+    "explanation": "WHERE keeps the rows for one district and ORDER BY ... DESC sorts them from the highest capacity to the lowest.",
+    "sql": {
+      "query": "SELECT name, capacity FROM stations WHERE district = 'City Centre' ORDER BY capacity DESC;",
+      "rows": [
+        [
+          "Central Station",
+          "30"
+        ],
+        [
+          "Market Hall",
+          "22"
+        ]
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "2.1-033",
+    "groupId": "2.1",
+    "kind": "single",
+    "objectives": [
+      "2.1.3"
+    ],
+    "stem": "Mei Lin runs `SELECT name FROM stations WHERE district = 'Harbourside' AND capacity > 15 ORDER BY name;`. Which stations are returned?",
+    "options": [
+      {
+        "text": "Ferry Pier, Harbour Square and Riverside Park",
+        "correct": false,
+        "rationale": "Ferry Pier is in Harbourside but holds only 14, so AND removes it."
+      },
+      {
+        "text": "Riverside Park only",
+        "correct": false,
+        "rationale": "Harbour Square also meets both conditions."
+      },
+      {
+        "text": "Harbour Square and Riverside Park",
+        "correct": true,
+        "rationale": "Both are in Harbourside with capacity above 15."
+      },
+      {
+        "text": "Central Station, Harbour Square and Market Hall",
+        "correct": false,
+        "rationale": "Those are the stations with a capacity above 20, regardless of district."
+      }
+    ],
+    "explanation": "AND keeps only rows that meet both conditions.",
+    "sql": {
+      "query": "SELECT name FROM stations WHERE district = 'Harbourside' AND capacity > 15 ORDER BY name;",
+      "rows": [
+        [
+          "Harbour Square"
+        ],
+        [
+          "Riverside Park"
+        ]
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "2.1-034",
+    "groupId": "2.1",
+    "kind": "single",
+    "objectives": [
+      "2.1.3"
+    ],
+    "stem": "Mei Lin runs `SELECT name FROM stations WHERE district = 'Northfield' OR capacity >= 30 ORDER BY name;`. Which stations are returned?",
+    "options": [
+      {
+        "text": "Hilltop Library and University Gate",
+        "correct": false,
+        "rationale": "That leaves out the station with capacity 30, which satisfies the second condition."
+      },
+      {
+        "text": "Central Station only",
+        "correct": false,
+        "rationale": "That leaves out the Northfield stations, which satisfy the first condition."
+      },
+      {
+        "text": "Central Station, Harbour Square, Hilltop Library and University Gate",
+        "correct": false,
+        "rationale": "Harbour Square has capacity 24 and is in Harbourside, so neither condition matches."
+      },
+      {
+        "text": "Central Station, Hilltop Library and University Gate",
+        "correct": true,
+        "rationale": "OR keeps a row that meets either condition: the two Northfield stations and the capacity-30 station."
+      }
+    ],
+    "explanation": "OR returns rows that meet at least one of the conditions.",
+    "sql": {
+      "query": "SELECT name FROM stations WHERE district = 'Northfield' OR capacity >= 30 ORDER BY name;",
+      "rows": [
+        [
+          "Central Station"
+        ],
+        [
+          "Hilltop Library"
+        ],
+        [
+          "University Gate"
+        ]
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "2.1-035",
+    "groupId": "2.1",
+    "kind": "single",
+    "objectives": [
+      "2.1.3"
+    ],
+    "stem": "Mei Lin runs `SELECT r.first_name FROM riders AS r LEFT JOIN rides AS x ON x.rider_id = r.rider_id WHERE x.ride_id IS NULL;`. A LEFT JOIN keeps every rider, even those with no matching ride. What does the query return?",
+    "options": [
+      {
+        "text": "Emil, the one rider with no rides",
+        "correct": true,
+        "rationale": "The ride columns are NULL only for a rider with no matching ride."
+      },
+      {
+        "text": "All fifteen riders",
+        "correct": false,
+        "rationale": "Riders who do have rides are removed by the IS NULL filter."
+      },
+      {
+        "text": "No rows, because every rider has taken a ride",
+        "correct": false,
+        "rationale": "One rider, Emil, has never taken a ride."
+      },
+      {
+        "text": "Amara, the first rider in the table",
+        "correct": false,
+        "rationale": "Amara has taken rides, so the ride columns aren't NULL."
+      }
+    ],
+    "explanation": "A LEFT JOIN keeps unmatched rows from the left table and fills the right side with NULL. Filtering on that NULL finds riders without rides.",
+    "sql": {
+      "query": "SELECT r.first_name FROM riders AS r LEFT JOIN rides AS x ON x.rider_id = r.rider_id WHERE x.ride_id IS NULL;",
+      "rows": [
+        [
+          "Emil"
+        ]
+      ],
+      "ordered": false
+    }
+  },
+  {
+    "id": "2.1-036",
+    "groupId": "2.1",
+    "kind": "single",
+    "objectives": [
+      "2.1.3"
+    ],
+    "stem": "Priya runs `ALTER TABLE bikes ADD COLUMN colour varchar(20);` and then `SELECT colour FROM bikes WHERE bike_id = 1;`. What does the query return?",
+    "options": [
+      {
+        "text": "One row holding the text 'none'",
+        "correct": false,
+        "rationale": "The database doesn't invent a text value."
+      },
+      {
+        "text": "An error, because bike 1 existed before the column",
+        "correct": false,
+        "rationale": "ALTER TABLE ADD COLUMN works on tables that already hold rows."
+      },
+      {
+        "text": "One row holding NULL, because no colour has been set",
+        "correct": true,
+        "rationale": "Existing rows get no value in a new column that has no default."
+      },
+      {
+        "text": "No rows, because adding a column deleted the old data",
+        "correct": false,
+        "rationale": "ALTER changes the structure; the existing rows stay."
+      }
+    ],
+    "explanation": "ALTER is DDL. A new column leaves existing rows empty (NULL) until values are filled in.",
+    "sql": {
+      "query": "ALTER TABLE bikes ADD COLUMN colour varchar(20);\nSELECT colour FROM bikes WHERE bike_id = 1;",
+      "rows": [
+        [
+          null
+        ]
+      ],
+      "ordered": false
+    }
+  },
+  {
+    "id": "2.1-037",
+    "groupId": "2.1",
+    "kind": "single",
+    "objectives": [
+      "2.1.3"
+    ],
+    "stem": "Tomás runs `SELECT p.ride_id, p.amount FROM rides AS r JOIN payments AS p ON p.ride_id = r.ride_id WHERE r.ride_id <= 3 ORDER BY r.ride_id;`. What does the query return?",
+    "options": [
+      {
+        "text": "Three rows in the reverse order: ride 3, ride 2, ride 1",
+        "correct": false,
+        "rationale": "ORDER BY without DESC sorts from the lowest number up."
+      },
+      {
+        "text": "Two rows: ride 1 with 3.55 and ride 2 with 5.20",
+        "correct": false,
+        "rationale": "WHERE keeps rides 1, 2 and 3, and each has a payment."
+      },
+      {
+        "text": "One row: ride 1 with 3.55",
+        "correct": false,
+        "rationale": "The filter keeps every ride up to number 3, not only the first."
+      },
+      {
+        "text": "Three rows: ride 1 with 3.55, ride 2 with 5.20 and ride 3 with 6.85",
+        "correct": true,
+        "rationale": "Each of the first three rides is joined to its one payment, sorted by ride number."
+      }
+    ],
+    "explanation": "JOIN matches each ride to its payment by ride number, WHERE keeps rides 1 to 3 and ORDER BY puts them in ascending order.",
+    "sql": {
+      "query": "SELECT p.ride_id, p.amount FROM rides AS r JOIN payments AS p ON p.ride_id = r.ride_id WHERE r.ride_id <= 3 ORDER BY r.ride_id;",
+      "rows": [
+        [
+          "1",
+          "3.55"
+        ],
+        [
+          "2",
+          "5.20"
+        ],
+        [
+          "3",
+          "6.85"
+        ]
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "2.1-038",
+    "groupId": "2.1",
+    "kind": "single",
+    "objectives": [
+      "2.1.3"
+    ],
+    "stem": "Which SQL dialect do Azure SQL Database and SQL Server use?",
+    "options": [
+      {
+        "text": "PL/pgSQL",
+        "correct": false,
+        "rationale": "That is PostgreSQL's procedural language."
+      },
+      {
+        "text": "Transact-SQL (T-SQL)",
+        "correct": true,
+        "rationale": "T-SQL is Microsoft's extension of SQL, used by SQL Server and the Azure SQL services."
+      },
+      {
+        "text": "PL/SQL",
+        "correct": false,
+        "rationale": "That is Oracle's Procedural Language/SQL."
+      },
+      {
+        "text": "Kusto Query Language (KQL)",
+        "correct": false,
+        "rationale": "KQL is used for Azure Data Explorer and similar log and telemetry stores, not for SQL Server."
+      }
+    ],
+    "explanation": "SQL is standardized, but vendors add extensions. Microsoft's is Transact-SQL.",
+    "services": [
+      "azure-sql-database"
+    ]
+  },
+  {
+    "id": "2.1-039",
+    "groupId": "2.1",
+    "kind": "single",
+    "objectives": [
+      "2.1.3"
+    ],
+    "stem": "Tomás has a T-SQL query `SELECT TOP 5 ride_id FROM rides ORDER BY distance_km DESC;` and needs the same result in PostgreSQL, which doesn't support TOP. Which change limits the rows in PostgreSQL?",
+    "options": [
+      {
+        "text": "Replace TOP 5 with FIRST 5 after the table name",
+        "correct": false,
+        "rationale": "FIRST isn't a PostgreSQL row-limiting keyword."
+      },
+      {
+        "text": "Remove TOP 5 and end the query with LIMIT 5",
+        "correct": true,
+        "rationale": "PostgreSQL limits the number of rows with LIMIT at the end of the query."
+      },
+      {
+        "text": "Replace TOP 5 with MAX 5 after SELECT",
+        "correct": false,
+        "rationale": "MAX is an aggregate function, not a way to limit rows."
+      },
+      {
+        "text": "Add WHERE ROWS = 5 to the query",
+        "correct": false,
+        "rationale": "There is no ROWS column; WHERE filters on column values."
+      }
+    ],
+    "explanation": "The core statements are the same across dialects, but details differ. T-SQL uses TOP; PostgreSQL uses LIMIT."
+  },
+  {
+    "id": "2.1-040",
+    "groupId": "2.1",
+    "kind": "single",
+    "objectives": [
+      "2.1.3"
+    ],
+    "stem": "Priya needs to let Mei Lin read, but not change, the stations table. Which T-SQL statement grants that?",
+    "options": [
+      {
+        "text": "GRANT SELECT ON stations TO mei;",
+        "correct": true,
+        "rationale": "GRANT gives a permission, and SELECT is the read permission."
+      },
+      {
+        "text": "DENY SELECT ON stations TO mei;",
+        "correct": false,
+        "rationale": "DENY forbids reading, the opposite of what is needed."
+      },
+      {
+        "text": "REVOKE INSERT ON stations FROM mei;",
+        "correct": false,
+        "rationale": "REVOKE removes a granted permission; it doesn't give read access."
+      },
+      {
+        "text": "ALTER TABLE stations ADD mei;",
+        "correct": false,
+        "rationale": "ALTER changes a table's structure; it doesn't give permissions."
+      }
+    ],
+    "explanation": "GRANT, DENY and REVOKE are the DCL statements. GRANT adds a permission such as SELECT."
+  },
+  {
+    "id": "2.1-041",
+    "groupId": "2.1",
+    "kind": "single",
+    "objectives": [
+      "2.1.3"
+    ],
+    "stem": "Priya wants to explicitly forbid one user from deleting rows in the rides table in T-SQL. Which statement does that?",
+    "options": [
+      {
+        "text": "REVOKE DELETE ON rides FROM temp_user;",
+        "correct": false,
+        "rationale": "REVOKE takes away a granted permission, but doesn't state an explicit prohibition."
+      },
+      {
+        "text": "GRANT DELETE ON rides TO temp_user;",
+        "correct": false,
+        "rationale": "GRANT gives the permission rather than forbidding it."
+      },
+      {
+        "text": "DROP TABLE rides;",
+        "correct": false,
+        "rationale": "DROP removes the table for everyone."
+      },
+      {
+        "text": "DENY DELETE ON rides TO temp_user;",
+        "correct": true,
+        "rationale": "DENY explicitly forbids a permission."
+      }
+    ],
+    "explanation": "DENY is the T-SQL way to forbid a permission explicitly. PostgreSQL has GRANT and REVOKE but no DENY."
+  },
+  {
+    "id": "2.1-042",
+    "groupId": "2.1",
+    "kind": "single",
+    "objectives": [
+      "2.1.4"
+    ],
+    "stem": "What is a view in a relational database?",
+    "options": [
+      {
+        "text": "A physical copy of a table that is refreshed every night",
+        "correct": false,
+        "rationale": "A view doesn't hold a copy of the data."
+      },
+      {
+        "text": "A named set of statements that accepts parameters",
+        "correct": false,
+        "rationale": "That describes a stored procedure."
+      },
+      {
+        "text": "A sorted structure that speeds up lookups",
+        "correct": false,
+        "rationale": "That describes an index."
+      },
+      {
+        "text": "A virtual table defined by a SELECT query",
+        "correct": true,
+        "rationale": "A view stores a query and shows its result like a table."
+      }
+    ],
+    "explanation": "A view is a saved window onto one or more tables. Querying it runs its SELECT against the underlying tables."
+  },
+  {
+    "id": "2.1-043",
+    "groupId": "2.1",
+    "kind": "single",
+    "objectives": [
+      "2.1.4"
+    ],
+    "stem": "Brightspoke's support team needs to see each rider's name and plan, but must not see email addresses, and Priya doesn't want to copy any data. Which database object fits?",
+    "options": [
+      {
+        "text": "An index on the plan column",
+        "correct": false,
+        "rationale": "An index speeds up lookups but still exposes the same columns."
+      },
+      {
+        "text": "A view that selects only the first name, last name and plan columns",
+        "correct": true,
+        "rationale": "A view can limit the columns users see without storing a copy of the data."
+      },
+      {
+        "text": "A composite key on first name and last name",
+        "correct": false,
+        "rationale": "Keys identify rows; they don't hide columns."
+      },
+      {
+        "text": "A foreign key from riders to plans",
+        "correct": false,
+        "rationale": "A foreign key links tables; it doesn't limit visible columns."
+      }
+    ],
+    "explanation": "Views hide complexity and limit what users see by exposing only some columns or rows."
+  },
+  {
+    "id": "2.1-044",
+    "groupId": "2.1",
+    "kind": "single",
+    "objectives": [
+      "2.1.4"
+    ],
+    "stem": "Mei Lin runs `SELECT count(*) FROM active_members;`. The view joins riders with their current memberships (ended_on is empty). The database has 15 riders and 16 memberships; two memberships have ended. How many rows does the view return?",
+    "options": [
+      {
+        "text": "14",
+        "correct": true,
+        "rationale": "Sixteen memberships minus the two that have ended leaves fourteen current ones."
+      },
+      {
+        "text": "15",
+        "correct": false,
+        "rationale": "That is the number of riders; one rider has had two memberships and another has none now."
+      },
+      {
+        "text": "16",
+        "correct": false,
+        "rationale": "That counts every membership including the two that ended."
+      },
+      {
+        "text": "2",
+        "correct": false,
+        "rationale": "That is the number of ended memberships, the rows the view leaves out."
+      }
+    ],
+    "explanation": "A view runs its query against the tables each time it is read. Here that is the join filtered to memberships with no end date.",
+    "sql": {
+      "query": "SELECT count(*) FROM active_members;",
+      "rows": [
+        [
+          "14"
+        ]
+      ],
+      "ordered": false
+    }
+  },
+  {
+    "id": "2.1-045",
+    "groupId": "2.1",
+    "kind": "single",
+    "objectives": [
+      "2.1.4"
+    ],
+    "stem": "Priya creates a view `CREATE VIEW in_repair AS SELECT bike_id FROM bikes WHERE status = 'in repair';`. Bikes 3 and 10 are in repair. Priya then runs `UPDATE bikes SET status = 'in service' WHERE bike_id = 3;` and `SELECT bike_id FROM in_repair ORDER BY bike_id;`. What does the SELECT return?",
+    "options": [
+      {
+        "text": "Bikes 3 and 10, because the view stored the rows when it was created",
+        "correct": false,
+        "rationale": "A view stores a query, not a snapshot of rows."
+      },
+      {
+        "text": "No rows, because the update dropped the view",
+        "correct": false,
+        "rationale": "Updating rows in the table doesn't remove the view."
+      },
+      {
+        "text": "Only bike 10",
+        "correct": true,
+        "rationale": "The view runs its query on the current table data, and bike 3 no longer matches."
+      },
+      {
+        "text": "Only bike 3, because it was the last one changed",
+        "correct": false,
+        "rationale": "Bike 3 no longer matches the view's filter."
+      }
+    ],
+    "explanation": "A view stores the query, not the data, so it always reflects the current rows.",
+    "sql": {
+      "query": "CREATE VIEW in_repair AS SELECT bike_id FROM bikes WHERE status = 'in repair';\nUPDATE bikes SET status = 'in service' WHERE bike_id = 3;\nSELECT bike_id FROM in_repair ORDER BY bike_id;",
+      "rows": [
+        [
+          "10"
+        ]
+      ],
+      "ordered": true
+    }
+  },
+  {
+    "id": "2.1-046",
+    "groupId": "2.1",
+    "kind": "single",
+    "objectives": [
+      "2.1.4"
+    ],
+    "stem": "Priya runs `CREATE VIEW all_bikes AS SELECT bike_id FROM bikes;`, then `DROP VIEW all_bikes;`, then `SELECT count(*) FROM bikes;`. What does the last statement return?",
+    "options": [
+      {
+        "text": "12, because dropping a view leaves the table's rows alone",
+        "correct": true,
+        "rationale": "A view holds no data of its own, so removing it removes only the saved query."
+      },
+      {
+        "text": "0, because dropping a view deletes the rows it showed",
+        "correct": false,
+        "rationale": "The rows live in the bikes table, not in the view."
+      },
+      {
+        "text": "An error, because the bikes table was dropped with the view",
+        "correct": false,
+        "rationale": "DROP VIEW removes only the view."
+      },
+      {
+        "text": "6, because half of the rows were stored in the view",
+        "correct": false,
+        "rationale": "A view stores no rows."
+      }
+    ],
+    "explanation": "A view stores a query, not data, so dropping it never touches the underlying tables.",
+    "sql": {
+      "query": "CREATE VIEW all_bikes AS SELECT bike_id FROM bikes;\nDROP VIEW all_bikes;\nSELECT count(*) FROM bikes;",
+      "rows": [
+        [
+          "12"
+        ]
+      ],
+      "ordered": false
+    }
+  },
+  {
+    "id": "2.1-047",
+    "groupId": "2.1",
+    "kind": "single",
+    "objectives": [
+      "2.1.4"
+    ],
+    "stem": "Priya creates `CREATE VIEW bike_ids AS SELECT bike_id FROM bikes;` and Mei Lin runs `SELECT status FROM bike_ids;`. Does the statement succeed, and why or why not?",
+    "options": [
+      {
+        "text": "It returns each bike's status, because the table has that column",
+        "correct": false,
+        "rationale": "The view hides columns that its query doesn't select."
+      },
+      {
+        "text": "It returns NULL for every bike",
+        "correct": false,
+        "rationale": "Selecting a column that isn't in the view is an error, not NULLs."
+      },
+      {
+        "text": "The statement fails because the view doesn't expose a status column",
+        "correct": true,
+        "rationale": "A view shows only the columns its SELECT lists, even if the table has more."
+      },
+      {
+        "text": "It returns the bike_id values, because only that one column is visible there",
+        "correct": false,
+        "rationale": "The statement asks for status, which doesn't exist in the view."
+      }
+    ],
+    "explanation": "A view limits what users can see to the columns and rows in its query.",
+    "sql": {
+      "query": "CREATE VIEW bike_ids AS SELECT bike_id FROM bikes;\nSELECT status FROM bike_ids;",
+      "error": "column \"status\" does not exist"
+    }
+  },
+  {
+    "id": "2.1-048",
+    "groupId": "2.1",
+    "kind": "single",
+    "objectives": [
+      "2.1.4"
+    ],
+    "stem": "Which statement describes a stored procedure?",
+    "options": [
+      {
+        "text": "A virtual table that is defined by a SELECT query",
+        "correct": false,
+        "rationale": "That describes a view."
+      },
+      {
+        "text": "A named set of SQL statements kept in the database and run on command, often with parameters",
+        "correct": true,
+        "rationale": "Applications call the procedure instead of sending the statements themselves."
+      },
+      {
+        "text": "A sorted copy of columns used to find rows quickly",
+        "correct": false,
+        "rationale": "That describes an index."
+      },
+      {
+        "text": "A rule that makes sure a foreign key matches a primary key",
+        "correct": false,
+        "rationale": "That describes referential integrity."
+      }
+    ],
+    "explanation": "A stored procedure packages SQL logic inside the database so it can be reused and run with parameters."
+  },
+  {
+    "id": "2.1-049",
+    "groupId": "2.1",
+    "kind": "single",
+    "objectives": [
+      "2.1.4"
+    ],
+    "stem": "Priya has created a T-SQL stored procedure named RetireBike that takes a bike number. How is it run?",
+    "options": [
+      {
+        "text": "CALL RetireBike(3);",
+        "correct": false,
+        "rationale": "CALL is how PostgreSQL runs a procedure."
+      },
+      {
+        "text": "SELECT RetireBike 3;",
+        "correct": false,
+        "rationale": "SELECT reads rows; it doesn't run a procedure this way."
+      },
+      {
+        "text": "GRANT RetireBike 3;",
+        "correct": false,
+        "rationale": "GRANT gives permissions and doesn't run code."
+      },
+      {
+        "text": "EXEC RetireBike 3;",
+        "correct": true,
+        "rationale": "EXEC runs a stored procedure in T-SQL."
+      }
+    ],
+    "explanation": "T-SQL runs a stored procedure with EXEC. PostgreSQL uses CALL for the same idea.",
+    "services": [
+      "azure-sql-database"
+    ]
+  },
+  {
+    "id": "2.1-050",
+    "groupId": "2.1",
+    "kind": "single",
+    "objectives": [
+      "2.1.4"
+    ],
+    "stem": "In the PostgreSQL playground, Priya runs `CREATE PROCEDURE retire_bike(id integer) LANGUAGE sql AS $$ UPDATE bikes SET status = 'retired' WHERE bike_id = id; $$;` then `CALL retire_bike(3);` and `SELECT bike_id, status FROM bikes WHERE status = 'retired';`. What does the SELECT return?",
+    "options": [
+      {
+        "text": "One row: 3 and retired",
+        "correct": true,
+        "rationale": "The procedure updated bike 3 when it was called."
+      },
+      {
+        "text": "No rows, because creating the procedure doesn't change any data",
+        "correct": false,
+        "rationale": "The CALL ran the procedure, which updated bike 3."
+      },
+      {
+        "text": "All twelve bikes with the status retired",
+        "correct": false,
+        "rationale": "The procedure's WHERE clause limits the update to the bike number passed in."
+      },
+      {
+        "text": "An error, because CALL isn't a valid statement",
+        "correct": false,
+        "rationale": "CALL runs procedures in PostgreSQL."
+      }
+    ],
+    "explanation": "A stored procedure holds SQL that runs when it is called, with the bike number as a parameter.",
+    "sql": {
+      "query": "CREATE PROCEDURE retire_bike(id integer)\nLANGUAGE sql\nAS $$\n  UPDATE bikes SET status = 'retired' WHERE bike_id = id;\n$$;\nCALL retire_bike(3);\nSELECT bike_id, status FROM bikes WHERE status = 'retired';",
+      "rows": [
+        [
+          "3",
+          "retired"
+        ]
+      ],
+      "ordered": false
+    }
+  },
+  {
+    "id": "2.1-051",
+    "groupId": "2.1",
+    "kind": "single",
+    "objectives": [
+      "2.1.4"
+    ],
+    "stem": "The Brightspoke app often looks up rides by bike number, and the rides table is large. Which database object should Priya add to speed these lookups?",
+    "options": [
+      {
+        "text": "A view that selects every column of rides",
+        "correct": false,
+        "rationale": "A view stores no data and doesn't speed up the underlying table."
+      },
+      {
+        "text": "An index on the bike_id column of rides",
+        "correct": true,
+        "rationale": "An index lets the database find matching rows without reading the whole table."
+      },
+      {
+        "text": "A stored procedure that selects from rides",
+        "correct": false,
+        "rationale": "A procedure packages statements, but the database still has to find the rows."
+      },
+      {
+        "text": "A second copy of the rides table named rides_backup",
+        "correct": false,
+        "rationale": "A copy doesn't help the original table's lookups and doubles the data to maintain."
+      }
+    ],
+    "explanation": "An index works like the index at the back of a book. The database can jump to the matching rows."
+  },
+  {
+    "id": "2.1-052",
+    "groupId": "2.1",
+    "kind": "single",
+    "objectives": [
+      "2.1.4"
+    ],
+    "stem": "What is the main drawback of adding many indexes to the busy rides table?",
+    "options": [
+      {
+        "text": "Queries that filter on indexed columns can return wrong rows",
+        "correct": false,
+        "rationale": "Indexes change speed, never results."
+      },
+      {
+        "text": "The table can no longer have a primary key",
+        "correct": false,
+        "rationale": "Indexes and primary keys can coexist."
+      },
+      {
+        "text": "Every insert, update and delete must also update the indexes, which slows writes",
+        "correct": true,
+        "rationale": "Indexes take storage and must be kept in step with the table."
+      },
+      {
+        "text": "Views based on the table stop working",
+        "correct": false,
+        "rationale": "Indexes don't affect views."
+      }
+    ],
+    "explanation": "Indexes trade slower writes and extra storage for faster reads, so a design balances the two."
+  },
+  {
+    "id": "2.1-053",
+    "groupId": "2.1",
+    "kind": "single",
+    "objectives": [
+      "2.1.4"
+    ],
+    "stem": "Which database object runs code automatically when rows in a table change?",
+    "options": [
+      {
+        "text": "A view",
+        "correct": false,
+        "rationale": "A view runs only when it is queried."
+      },
+      {
+        "text": "An index",
+        "correct": false,
+        "rationale": "An index supports lookups; it doesn't run code."
+      },
+      {
+        "text": "A composite key",
+        "correct": false,
+        "rationale": "A key identifies rows and doesn't run code."
+      },
+      {
+        "text": "A trigger",
+        "correct": true,
+        "rationale": "Triggers are stored application code that runs when rows are inserted, updated or deleted."
+      }
+    ],
+    "explanation": "Dialects let you store triggers, code that runs automatically when rows change. DP-900 expects you to know they exist."
+  },
+  {
+    "id": "2.1-054",
+    "groupId": "2.1",
+    "kind": "single",
+    "objectives": [
+      "2.1.4"
+    ],
+    "stem": "Brightspoke's mobile app calls a stored procedure to retire a bike instead of sending its own UPDATE. What is the benefit?",
+    "options": [
+      {
+        "text": "The procedure keeps a second copy of the bikes table for the app",
+        "correct": false,
+        "rationale": "Procedures contain statements, not copies of data."
+      },
+      {
+        "text": "Permissions no longer need to be managed for the app",
+        "correct": false,
+        "rationale": "Users still need permission to run the procedure."
+      },
+      {
+        "text": "Every query on the bikes table becomes faster",
+        "correct": false,
+        "rationale": "Speeding lookups is the job of an index."
+      },
+      {
+        "text": "The logic is kept in one place in the database and reused",
+        "correct": true,
+        "rationale": "Applications call the procedure instead of repeating the statements."
+      }
+    ],
+    "explanation": "A stored procedure is a named, reusable set of statements run with parameters, so the logic lives in one place."
+  },
+  {
+    "id": "2.1-055",
+    "groupId": "2.1",
+    "kind": "multi",
+    "objectives": [
+      "2.1.3"
+    ],
+    "stem": "Which SQL statements are data definition language (DDL) statements? Each correct answer presents part of the solution. (Select TWO.)",
+    "select": 2,
+    "options": [
+      {
+        "text": "ALTER TABLE",
+        "correct": true,
+        "rationale": "ALTER changes the structure of an existing object."
+      },
+      {
+        "text": "CREATE TABLE",
+        "correct": true,
+        "rationale": "CREATE defines a new object."
+      },
+      {
+        "text": "GRANT",
+        "correct": false,
+        "rationale": "GRANT manages permissions, which is DCL."
+      },
+      {
+        "text": "INSERT",
+        "correct": false,
+        "rationale": "INSERT adds rows, which is DML."
+      },
+      {
+        "text": "SELECT",
+        "correct": false,
+        "rationale": "SELECT reads rows, which is DML."
+      }
+    ],
+    "explanation": "DDL creates, changes and removes objects: CREATE, ALTER, DROP and RENAME."
+  },
+  {
+    "id": "2.1-056",
+    "groupId": "2.1",
+    "kind": "multi",
+    "objectives": [
+      "2.1.3"
+    ],
+    "stem": "Which SQL statements are data control language (DCL) statements? Each correct answer presents part of the solution. (Select THREE.)",
+    "select": 3,
+    "options": [
+      {
+        "text": "UPDATE",
+        "correct": false,
+        "rationale": "That changes rows, which is DML."
+      },
+      {
+        "text": "GRANT",
+        "correct": true,
+        "rationale": "GRANT gives a permission."
+      },
+      {
+        "text": "CREATE VIEW",
+        "correct": false,
+        "rationale": "That defines an object, which is DDL."
+      },
+      {
+        "text": "REVOKE",
+        "correct": true,
+        "rationale": "REVOKE removes a granted permission."
+      },
+      {
+        "text": "DROP TABLE",
+        "correct": false,
+        "rationale": "That removes an object, which is DDL."
+      },
+      {
+        "text": "DENY",
+        "correct": true,
+        "rationale": "DENY explicitly forbids a permission in T-SQL."
+      }
+    ],
+    "explanation": "DCL manages permissions with GRANT, DENY and REVOKE."
+  },
+  {
+    "id": "2.1-057",
+    "groupId": "2.1",
+    "kind": "multi",
+    "objectives": [
+      "2.1.1"
+    ],
+    "stem": "Which statements describe relational data? Each correct answer presents part of the solution. (Select TWO.)",
+    "select": 2,
+    "options": [
+      {
+        "text": "A column can be empty only if it holds zero",
+        "correct": false,
+        "rationale": "An empty value is NULL, not zero."
+      },
+      {
+        "text": "Each row can add its own extra fields",
+        "correct": false,
+        "rationale": "That is a feature of semi-structured documents."
+      },
+      {
+        "text": "Each column has a data type",
+        "correct": true,
+        "rationale": "The database refuses values of the wrong type."
+      },
+      {
+        "text": "Tables can't be linked to each other",
+        "correct": false,
+        "rationale": "Keys link tables in a relational database."
+      },
+      {
+        "text": "Every row in a table has the same columns",
+        "correct": true,
+        "rationale": "A table's columns are fixed for all of its rows."
+      }
+    ],
+    "explanation": "Relational data is structured: tables of rows and typed columns, linked by keys."
+  },
+  {
+    "id": "2.1-058",
+    "groupId": "2.1",
+    "kind": "multi",
+    "objectives": [
+      "2.1.2"
+    ],
+    "stem": "Which are benefits of normalizing a database? Each correct answer presents part of the solution. (Select TWO.)",
+    "select": 2,
+    "options": [
+      {
+        "text": "Reports that need no joins",
+        "correct": false,
+        "rationale": "Normalization usually adds joins."
+      },
+      {
+        "text": "Fewer contradictions between rows",
+        "correct": true,
+        "rationale": "One place per fact means no conflicting copies."
+      },
+      {
+        "text": "No need for primary keys",
+        "correct": false,
+        "rationale": "Normalized designs depend on keys."
+      },
+      {
+        "text": "Faster writes to indexes",
+        "correct": false,
+        "rationale": "Normalization says nothing about indexes."
+      },
+      {
+        "text": "Less duplicated data",
+        "correct": true,
+        "rationale": "Each fact is stored once."
+      }
+    ],
+    "explanation": "Normalization minimizes duplication and enforces integrity, at the cost of more joins."
+  },
+  {
+    "id": "2.1-059",
+    "groupId": "2.1",
+    "kind": "multi",
+    "objectives": [
+      "2.1.4"
+    ],
+    "stem": "Which are valid uses of a view? Each correct answer presents part of the solution. (Select TWO.)",
+    "select": 2,
+    "options": [
+      {
+        "text": "Speeding up inserts into the rides table",
+        "correct": false,
+        "rationale": "Views don't change write speed."
+      },
+      {
+        "text": "Hiding a complicated join behind a simple name",
+        "correct": true,
+        "rationale": "The join is written once, inside the view."
+      },
+      {
+        "text": "Limiting users to certain columns or rows",
+        "correct": true,
+        "rationale": "A view shows only what its query selects."
+      },
+      {
+        "text": "Running code automatically when rows change",
+        "correct": false,
+        "rationale": "That is a trigger's job."
+      },
+      {
+        "text": "Storing a separate copy of the rides data for backup",
+        "correct": false,
+        "rationale": "A view holds no data."
+      }
+    ],
+    "explanation": "A view is a saved SELECT. It hides complexity and limits what users see."
+  },
+  {
+    "id": "2.1-060",
+    "groupId": "2.1",
+    "kind": "multi",
+    "objectives": [
+      "2.1.4"
+    ],
+    "stem": "Priya is deciding whether to add an index to the busy rides table. Which TWO statements about indexes are true? Each correct answer presents part of the solution. (Select TWO.)",
+    "select": 2,
+    "options": [
+      {
+        "text": "They speed up queries that filter on the indexed columns",
+        "correct": true,
+        "rationale": "The database can jump to matching rows."
+      },
+      {
+        "text": "They replace the need for a primary key",
+        "correct": false,
+        "rationale": "An index is not a key; both are used."
+      },
+      {
+        "text": "They store no extra data",
+        "correct": false,
+        "rationale": "An index is a sorted copy of columns with pointers, so it takes storage."
+      },
+      {
+        "text": "They change the rows a query returns",
+        "correct": false,
+        "rationale": "Indexes change speed, not results."
+      },
+      {
+        "text": "They slow down inserts, updates and deletes",
+        "correct": true,
+        "rationale": "Each change must also update the indexes."
+      }
+    ],
+    "explanation": "Indexes trade faster reads for extra storage and slower writes."
+  },
+  {
+    "id": "2.1-061",
+    "groupId": "2.1",
+    "kind": "multi",
+    "objectives": [
+      "2.1.4"
+    ],
+    "stem": "Which of the following are database objects, besides tables? Each correct answer presents part of the solution. (Select THREE.)",
+    "select": 3,
+    "options": [
+      {
+        "text": "Normal form",
+        "correct": false,
+        "rationale": "A normal form is a design level, not an object."
+      },
+      {
+        "text": "Data type",
+        "correct": false,
+        "rationale": "A data type describes the values of a column."
+      },
+      {
+        "text": "Dialect",
+        "correct": false,
+        "rationale": "A dialect is a variant of SQL, not an object."
+      },
+      {
+        "text": "Index",
+        "correct": true,
+        "rationale": "An index speeds up lookups."
+      },
+      {
+        "text": "View",
+        "correct": true,
+        "rationale": "A view is a virtual table."
+      },
+      {
+        "text": "Stored procedure",
+        "correct": true,
+        "rationale": "A stored procedure is a named set of SQL statements."
+      }
+    ],
+    "explanation": "Views, stored procedures and indexes are database objects stored alongside tables."
+  },
+  {
+    "id": "2.1-062",
+    "groupId": "2.1",
+    "kind": "multi",
+    "objectives": [
+      "2.1.3"
+    ],
+    "stem": "Which Azure services use T-SQL as their SQL dialect? Each correct answer presents part of the solution. (Select THREE.)",
+    "select": 3,
+    "options": [
+      {
+        "text": "SQL Server on Azure Virtual Machines",
+        "correct": true,
+        "rationale": "It runs SQL Server itself, which uses T-SQL."
+      },
+      {
+        "text": "Azure Table storage",
+        "correct": false,
+        "rationale": "It is a NoSQL key-value store and has no SQL dialect."
+      },
+      {
+        "text": "Azure SQL Database",
+        "correct": true,
+        "rationale": "It runs the SQL Server engine, so it uses T-SQL."
+      },
+      {
+        "text": "Azure Database for PostgreSQL",
+        "correct": false,
+        "rationale": "PostgreSQL uses its own dialect, with PL/pgSQL as its procedural language."
+      },
+      {
+        "text": "Azure Cosmos DB for Apache Cassandra",
+        "correct": false,
+        "rationale": "It uses a non-relational query model."
+      },
+      {
+        "text": "Azure SQL Managed Instance",
+        "correct": true,
+        "rationale": "It is also built on SQL Server and uses T-SQL."
+      }
+    ],
+    "explanation": "T-SQL is Microsoft's SQL dialect and is shared by SQL Server, Azure SQL Database, Managed Instance and SQL Server on VMs.",
+    "services": [
+      "azure-sql-database",
+      "azure-sql-managed-instance",
+      "sql-server-on-azure-vms",
+      "azure-database-for-postgresql"
+    ]
+  },
+  {
+    "id": "2.1-063",
+    "groupId": "2.1",
+    "kind": "multi",
+    "objectives": [
+      "2.1.2"
+    ],
+    "stem": "Brightspoke is normalizing its first rides spreadsheet. Which TWO rules apply? Each correct answer presents part of the solution. (Select TWO.)",
+    "select": 2,
+    "options": [
+      {
+        "text": "Avoid linking tables so they stay independent",
+        "correct": false,
+        "rationale": "Foreign keys link related tables."
+      },
+      {
+        "text": "Put each entity, such as riders and stations, in its own table",
+        "correct": true,
+        "rationale": "Each kind of thing gets its own table."
+      },
+      {
+        "text": "Store a rider's full name in a single column",
+        "correct": false,
+        "rationale": "Each attribute should have its own column."
+      },
+      {
+        "text": "Repeat the station name on every ride row",
+        "correct": false,
+        "rationale": "That duplicates a fact."
+      },
+      {
+        "text": "Identify each row with a primary key",
+        "correct": true,
+        "rationale": "A unique key lets other tables point at the row."
+      }
+    ],
+    "explanation": "Normalization separates entities into tables, gives each attribute a column, identifies rows with primary keys and links tables with foreign keys."
+  },
+  {
+    "id": "2.1-064",
+    "groupId": "2.1",
+    "kind": "multi",
+    "objectives": [
+      "2.1.3"
+    ],
+    "stem": "Which TWO statements change data that is already stored in tables? Each correct answer presents part of the solution. (Select TWO.)",
+    "select": 2,
+    "options": [
+      {
+        "text": "SELECT",
+        "correct": false,
+        "rationale": "SELECT only reads rows."
+      },
+      {
+        "text": "UPDATE",
+        "correct": true,
+        "rationale": "UPDATE changes values in existing rows."
+      },
+      {
+        "text": "DELETE",
+        "correct": true,
+        "rationale": "DELETE removes existing rows."
+      },
+      {
+        "text": "GRANT",
+        "correct": false,
+        "rationale": "GRANT changes permissions, not the rows."
+      },
+      {
+        "text": "CREATE VIEW",
+        "correct": false,
+        "rationale": "That defines an object but doesn't change stored rows."
+      }
+    ],
+    "explanation": "UPDATE and DELETE are DML statements that change rows; SELECT reads them."
+  },
+  {
+    "id": "2.1-065",
+    "groupId": "2.1",
+    "kind": "multi",
+    "objectives": [
+      "2.1.2"
+    ],
+    "stem": "Which TWO statements about keys are true? Each correct answer presents part of the solution. (Select TWO.)",
+    "select": 2,
+    "options": [
+      {
+        "text": "A primary key uniquely identifies each row in its own table",
+        "correct": true,
+        "rationale": "Its values can't repeat."
+      },
+      {
+        "text": "A foreign key value must be unique in its own table",
+        "correct": false,
+        "rationale": "A rider_id can appear on many rides."
+      },
+      {
+        "text": "A foreign key stores another table's primary key value",
+        "correct": true,
+        "rationale": "That is how rows in two tables are linked."
+      },
+      {
+        "text": "Foreign keys let a table point at rows that don't exist",
+        "correct": false,
+        "rationale": "Referential integrity forbids that."
+      },
+      {
+        "text": "A primary key must be made of exactly one column",
+        "correct": false,
+        "rationale": "A composite key combines several columns."
+      }
+    ],
+    "explanation": "A primary key identifies rows, a foreign key links them, and several columns can together form a composite key."
+  },
+  {
+    "id": "2.1-066",
+    "groupId": "2.1",
+    "kind": "multi",
+    "objectives": [
+      "2.1.2"
+    ],
+    "stem": "Which TWO changes would referential integrity block in Brightspoke's database? Each correct answer presents part of the solution. (Select TWO.)",
+    "select": 2,
+    "options": [
+      {
+        "text": "Adding a ride that names a rider number with no row in riders",
+        "correct": true,
+        "rationale": "A foreign key value must match an existing primary key."
+      },
+      {
+        "text": "Deleting a rider whose key is still stored in memberships",
+        "correct": true,
+        "rationale": "The memberships would be left pointing at nothing."
+      },
+      {
+        "text": "Changing the capacity of an existing station",
+        "correct": false,
+        "rationale": "That doesn't involve a foreign key."
+      },
+      {
+        "text": "Adding a rider with an email nobody else uses",
+        "correct": false,
+        "rationale": "That isn't a foreign key matter."
+      },
+      {
+        "text": "Reading every row of the rides table",
+        "correct": false,
+        "rationale": "Reading rows breaks no rule."
+      }
+    ],
+    "explanation": "Referential integrity makes sure every foreign key value matches an existing primary key, both when adding children and when removing parents."
+  },
+  {
+    "id": "2.1-067",
+    "groupId": "2.1",
+    "kind": "multi",
+    "objectives": [
+      "2.1.3"
+    ],
+    "stem": "Which TWO statements about DELETE and DROP are true? Each correct answer presents part of the solution. (Select TWO.)",
+    "select": 2,
+    "options": [
+      {
+        "text": "DELETE removes the table's definition",
+        "correct": false,
+        "rationale": "DELETE removes rows only."
+      },
+      {
+        "text": "DELETE always asks for confirmation first",
+        "correct": false,
+        "rationale": "SQL doesn't ask for confirmation."
+      },
+      {
+        "text": "DELETE without a WHERE clause removes every row but keeps the table",
+        "correct": true,
+        "rationale": "The empty table stays, ready for new rows."
+      },
+      {
+        "text": "DROP TABLE removes the table's definition as well as its rows",
+        "correct": true,
+        "rationale": "DROP is a DDL statement that removes the whole object."
+      },
+      {
+        "text": "DROP is a DML statement",
+        "correct": false,
+        "rationale": "DROP is DDL."
+      }
+    ],
+    "explanation": "DELETE is DML and removes rows. DROP is DDL and removes the object."
+  },
+  {
+    "id": "2.1-068",
+    "groupId": "2.1",
+    "kind": "multi",
+    "objectives": [
+      "2.1.4"
+    ],
+    "stem": "Which TWO statements about stored procedures are true? Each correct answer presents part of the solution. (Select TWO.)",
+    "select": 2,
+    "options": [
+      {
+        "text": "They run automatically on every row change",
+        "correct": false,
+        "rationale": "That describes a trigger."
+      },
+      {
+        "text": "They store a copy of the table data",
+        "correct": false,
+        "rationale": "A procedure holds statements, not data."
+      },
+      {
+        "text": "They are named sets of SQL statements kept in the database",
+        "correct": true,
+        "rationale": "Applications call the procedure by name."
+      },
+      {
+        "text": "They can accept parameters",
+        "correct": true,
+        "rationale": "For example, the bike number to retire."
+      },
+      {
+        "text": "They can only be created by a SELECT statement",
+        "correct": false,
+        "rationale": "They are created with CREATE PROCEDURE."
+      }
+    ],
+    "explanation": "A stored procedure keeps logic in the database and runs on command, with parameters."
+  },
+  {
+    "id": "2.1-069",
+    "groupId": "2.1",
+    "kind": "multi",
+    "objectives": [
+      "2.1.3"
+    ],
+    "stem": "Which TWO pairings of SQL dialect and product are correct? Each correct answer presents part of the solution. (Select TWO.)",
+    "select": 2,
+    "options": [
+      {
+        "text": "PL/pgSQL and Microsoft SQL Server",
+        "correct": false,
+        "rationale": "PL/pgSQL belongs to PostgreSQL."
+      },
+      {
+        "text": "Transact-SQL and Microsoft SQL Server",
+        "correct": true,
+        "rationale": "T-SQL is Microsoft's dialect."
+      },
+      {
+        "text": "Transact-SQL and PostgreSQL",
+        "correct": false,
+        "rationale": "T-SQL isn't PostgreSQL's dialect."
+      },
+      {
+        "text": "PL/SQL and Azure SQL Database",
+        "correct": false,
+        "rationale": "Azure SQL Database uses T-SQL."
+      },
+      {
+        "text": "PL/SQL and Oracle",
+        "correct": true,
+        "rationale": "PL/SQL is Oracle's procedural language."
+      }
+    ],
+    "explanation": "Each major product has its own dialect: T-SQL for SQL Server, PL/pgSQL for PostgreSQL and PL/SQL for Oracle."
+  },
+  {
+    "id": "2.1-070",
+    "groupId": "2.1",
+    "kind": "yesno",
+    "objectives": [
+      "2.1.1"
+    ],
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "statements": [
+      {
+        "text": "NULL means the same as the number zero.",
+        "answer": false,
+        "rationale": "NULL means no value or unknown; zero is a real number."
+      },
+      {
+        "text": "`WHERE cost = NULL` finds the repairs that have no cost.",
+        "answer": false,
+        "rationale": "NULL isn't equal to anything, so that filter matches nothing."
+      },
+      {
+        "text": "`WHERE cost IS NULL` finds the repairs that have no cost.",
+        "answer": true,
+        "rationale": "IS NULL is the way to test for a missing value."
+      }
+    ],
+    "explanation": "NULL marks a missing value and is tested with IS NULL."
+  },
+  {
+    "id": "2.1-071",
+    "groupId": "2.1",
+    "kind": "yesno",
+    "objectives": [
+      "2.1.4"
+    ],
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "statements": [
+      {
+        "text": "A view stores a copy of the rows it displays.",
+        "answer": false,
+        "rationale": "A view stores only its query."
+      },
+      {
+        "text": "A view can be queried like a table.",
+        "answer": true,
+        "rationale": "You select from a view by name just as you would from a table."
+      },
+      {
+        "text": "A view is defined by a SELECT query.",
+        "answer": true,
+        "rationale": "CREATE VIEW ... AS SELECT defines it."
+      }
+    ],
+    "explanation": "A view is a virtual table made from a saved query."
+  },
+  {
+    "id": "2.1-072",
+    "groupId": "2.1",
+    "kind": "yesno",
+    "objectives": [
+      "2.1.3"
+    ],
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "statements": [
+      {
+        "text": "SELECT belongs to data manipulation language (DML).",
+        "answer": true,
+        "rationale": "SELECT, INSERT, UPDATE and DELETE are DML."
+      },
+      {
+        "text": "GRANT belongs to data definition language (DDL).",
+        "answer": false,
+        "rationale": "GRANT is DCL because it manages permissions."
+      },
+      {
+        "text": "ALTER belongs to data definition language (DDL).",
+        "answer": true,
+        "rationale": "ALTER changes the structure of an object."
+      }
+    ],
+    "explanation": "DDL works on objects, DML on rows and DCL on permissions."
+  },
+  {
+    "id": "2.1-073",
+    "groupId": "2.1",
+    "kind": "yesno",
+    "objectives": [
+      "2.1.2"
+    ],
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "statements": [
+      {
+        "text": "Normalization reduces duplicated data.",
+        "answer": true,
+        "rationale": "Each fact is stored in one place."
+      },
+      {
+        "text": "Normalization always makes reporting queries faster.",
+        "answer": false,
+        "rationale": "It usually adds joins; analytical models often denormalize."
+      },
+      {
+        "text": "Normalization splits entities into separate tables linked by keys.",
+        "answer": true,
+        "rationale": "Foreign keys point at primary keys in other tables."
+      }
+    ],
+    "explanation": "Normalization trades more joins for less duplication and better integrity."
+  },
+  {
+    "id": "2.1-074",
+    "groupId": "2.1",
+    "kind": "yesno",
+    "objectives": [
+      "2.1.2"
+    ],
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "statements": [
+      {
+        "text": "A primary key value may appear in two rows of the same table.",
+        "answer": false,
+        "rationale": "Primary key values are unique within their table."
+      },
+      {
+        "text": "A foreign key links a row to a row in another table.",
+        "answer": true,
+        "rationale": "It stores that table's primary key value."
+      },
+      {
+        "text": "A composite key is made of more than one column.",
+        "answer": true,
+        "rationale": "The combination of columns is unique."
+      }
+    ],
+    "explanation": "Primary keys identify rows, foreign keys link tables, and composite keys combine columns."
+  },
+  {
+    "id": "2.1-075",
+    "groupId": "2.1",
+    "kind": "yesno",
+    "objectives": [
+      "2.1.4"
+    ],
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "statements": [
+      {
+        "text": "An index can make queries that filter on its columns faster.",
+        "answer": true,
+        "rationale": "The database can find rows without reading the whole table."
+      },
+      {
+        "text": "An index has no effect on how fast inserts run.",
+        "answer": false,
+        "rationale": "Every insert must also update the indexes, which slows writes."
+      },
+      {
+        "text": "An index is stored in the table's rows instead of using extra storage.",
+        "answer": false,
+        "rationale": "An index is a separate structure that takes storage."
+      }
+    ],
+    "explanation": "Indexes speed reads but cost storage and write speed."
+  },
+  {
+    "id": "2.1-076",
+    "groupId": "2.1",
+    "kind": "yesno",
+    "objectives": [
+      "2.1.3"
+    ],
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "statements": [
+      {
+        "text": "Azure SQL Database uses the T-SQL dialect.",
+        "answer": true,
+        "rationale": "T-SQL is the dialect of the SQL Server family."
+      },
+      {
+        "text": "PL/SQL is the procedural language of PostgreSQL.",
+        "answer": false,
+        "rationale": "PL/SQL is Oracle's; PostgreSQL's is PL/pgSQL."
+      },
+      {
+        "text": "PostgreSQL limits the rows returned with LIMIT, where T-SQL uses TOP.",
+        "answer": true,
+        "rationale": "Core SQL is shared, but details such as this differ."
+      }
+    ],
+    "explanation": "SQL has one standard core, but each vendor adds its own dialect.",
+    "services": [
+      "azure-sql-database",
+      "azure-database-for-postgresql"
+    ]
+  },
+  {
+    "id": "2.1-077",
+    "groupId": "2.1",
+    "kind": "yesno",
+    "objectives": [
+      "2.1.3"
+    ],
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "statements": [
+      {
+        "text": "`DELETE FROM repairs;` removes every row of the repairs table.",
+        "answer": true,
+        "rationale": "Without WHERE, DELETE affects all rows."
+      },
+      {
+        "text": "`DELETE FROM repairs;` removes the repairs table itself.",
+        "answer": false,
+        "rationale": "The empty table remains; DROP removes it."
+      },
+      {
+        "text": "`DELETE FROM repairs;` is a DML statement.",
+        "answer": true,
+        "rationale": "It changes rows."
+      }
+    ],
+    "explanation": "DELETE removes rows (DML); DROP removes the object (DDL)."
+  },
+  {
+    "id": "2.1-078",
+    "groupId": "2.1",
+    "kind": "yesno",
+    "objectives": [
+      "2.1.4"
+    ],
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "statements": [
+      {
+        "text": "In T-SQL, a stored procedure is run with EXEC.",
+        "answer": true,
+        "rationale": "EXEC is the T-SQL statement for running procedures."
+      },
+      {
+        "text": "In PostgreSQL, a stored procedure is run with CALL.",
+        "answer": true,
+        "rationale": "CALL runs procedures there."
+      },
+      {
+        "text": "A trigger must be called by name before it runs.",
+        "answer": false,
+        "rationale": "A trigger runs automatically when rows change."
+      }
+    ],
+    "explanation": "Procedures run on command; triggers run on their own."
+  },
+  {
+    "id": "2.1-079",
+    "groupId": "2.1",
+    "kind": "yesno",
+    "objectives": [
+      "2.1.1"
+    ],
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "statements": [
+      {
+        "text": "Every row of the stations table has the same set of columns.",
+        "answer": true,
+        "rationale": "A table's columns are fixed."
+      },
+      {
+        "text": "A rider's row can hold an extra field that other rider rows don't have.",
+        "answer": false,
+        "rationale": "Relational rows can't invent extra fields."
+      },
+      {
+        "text": "A relational table holds semi-structured data.",
+        "answer": false,
+        "rationale": "Its fixed, typed columns make the data structured."
+      }
+    ],
+    "explanation": "Relational tables are structured: same columns, typed, in every row."
+  },
+  {
+    "id": "2.1-080",
+    "groupId": "2.1",
+    "kind": "yesno",
+    "objectives": [
+      "2.1.3"
+    ],
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "statements": [
+      {
+        "text": "DENY is available in T-SQL.",
+        "answer": true,
+        "rationale": "T-SQL has DENY to forbid a permission explicitly."
+      },
+      {
+        "text": "PostgreSQL has a DENY statement.",
+        "answer": false,
+        "rationale": "PostgreSQL has GRANT and REVOKE but no DENY."
+      },
+      {
+        "text": "REVOKE takes away a permission that was granted.",
+        "answer": true,
+        "rationale": "REVOKE removes a granted permission."
+      }
+    ],
+    "explanation": "DCL covers GRANT, REVOKE and, in T-SQL, DENY.",
+    "services": [
+      "azure-sql-database"
+    ]
+  },
+  {
+    "id": "2.1-081",
+    "groupId": "2.1",
+    "kind": "yesno",
+    "objectives": [
+      "2.1.2"
+    ],
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "statements": [
+      {
+        "text": "A foreign key lets a ride be saved for a rider that doesn't exist.",
+        "answer": false,
+        "rationale": "Referential integrity rejects that."
+      },
+      {
+        "text": "A foreign key can stop a parent row from being deleted while child rows use it.",
+        "answer": true,
+        "rationale": "The database blocks the delete."
+      },
+      {
+        "text": "Referential integrity is enforced by the database system.",
+        "answer": true,
+        "rationale": "An RDBMS enforces it automatically."
+      }
+    ],
+    "explanation": "Referential integrity keeps foreign key values matched to existing primary keys."
+  },
+  {
+    "id": "2.1-082",
+    "groupId": "2.1",
+    "kind": "dropdown",
+    "objectives": [
+      "2.1.3"
+    ],
+    "stem": "Complete the query.",
+    "template": "SELECT name, capacity\nFROM stations\n{{1}} district = 'Harbourside'\n{{2}} capacity DESC;",
+    "code": true,
+    "blanks": [
+      {
+        "options": [
+          "WHERE",
+          "FROM",
+          "JOIN"
+        ],
+        "answer": "WHERE"
+      },
+      {
+        "options": [
+          "ORDER BY",
+          "GROUP",
+          "SET"
+        ],
+        "answer": "ORDER BY"
+      }
+    ],
+    "explanation": "WHERE filters the rows to one district and ORDER BY sorts them. FROM names a table, JOIN combines tables and SET is part of UPDATE."
+  },
+  {
+    "id": "2.1-083",
+    "groupId": "2.1",
+    "kind": "dropdown",
+    "objectives": [
+      "2.1.3"
+    ],
+    "stem": "Complete the query.",
+    "template": "UPDATE bikes\n{{1}} status = 'in service'\n{{2}} bike_id = 3;",
+    "code": true,
+    "blanks": [
+      {
+        "options": [
+          "SET",
+          "VALUES",
+          "INTO"
+        ],
+        "answer": "SET"
+      },
+      {
+        "options": [
+          "WHERE",
+          "ORDER BY",
+          "JOIN"
+        ],
+        "answer": "WHERE"
+      }
+    ],
+    "explanation": "UPDATE uses SET to name the new value and WHERE to limit the rows changed. Without WHERE every bike would change."
+  },
+  {
+    "id": "2.1-084",
+    "groupId": "2.1",
+    "kind": "dropdown",
+    "objectives": [
+      "2.1.3",
+      "2.1.4"
+    ],
+    "stem": "Complete the query.",
+    "template": "{{1}} VIEW long_rides {{2}}\n  SELECT ride_id, distance_km\n  FROM rides\n  {{3}} distance_km >= 9;",
+    "code": true,
+    "blanks": [
+      {
+        "options": [
+          "CREATE",
+          "DROP",
+          "GRANT"
+        ],
+        "answer": "CREATE"
+      },
+      {
+        "options": [
+          "AS",
+          "ON",
+          "TO"
+        ],
+        "answer": "AS"
+      },
+      {
+        "options": [
+          "WHERE",
+          "SET",
+          "VALUES"
+        ],
+        "answer": "WHERE"
+      }
+    ],
+    "explanation": "CREATE VIEW name AS SELECT defines a view, and WHERE limits the rows it shows. DROP would remove a view, GRANT would give permissions."
+  },
+  {
+    "id": "2.1-085",
+    "groupId": "2.1",
+    "kind": "dropdown",
+    "objectives": [
+      "2.1.4"
+    ],
+    "stem": "Complete the query.",
+    "template": "CREATE INDEX idx_rides_bike {{1}} rides ({{2}});",
+    "code": true,
+    "blanks": [
+      {
+        "options": [
+          "ON",
+          "AS",
+          "FROM"
+        ],
+        "answer": "ON"
+      },
+      {
+        "options": [
+          "bike_id",
+          "idx_rides_bike",
+          "rides"
+        ],
+        "answer": "bike_id"
+      }
+    ],
+    "explanation": "CREATE INDEX name ON table (column) builds an index on one column. The index is named first; the column in brackets is the one used to find rows."
+  },
+  {
+    "id": "2.1-086",
+    "groupId": "2.1",
+    "kind": "dropdown",
+    "objectives": [
+      "2.1.4"
+    ],
+    "stem": "Complete the sentence.",
+    "template": "A {{1}} is a virtual table defined by a query. A {{2}} is a named set of SQL statements run with parameters. The {{3}} speeds up lookups at the cost of slower writes.",
+    "blanks": [
+      {
+        "options": [
+          "view",
+          "trigger",
+          "primary key"
+        ],
+        "answer": "view"
+      },
+      {
+        "options": [
+          "stored procedure",
+          "composite key",
+          "view"
+        ],
+        "answer": "stored procedure"
+      },
+      {
+        "options": [
+          "index",
+          "foreign key",
+          "trigger"
+        ],
+        "answer": "index"
+      }
+    ],
+    "explanation": "Views, stored procedures and indexes are separate database objects. A trigger runs automatically on row changes, and keys identify or link rows."
+  },
+  {
+    "id": "2.1-087",
+    "groupId": "2.1",
+    "kind": "dropdown",
+    "objectives": [
+      "2.1.2"
+    ],
+    "stem": "Complete the sentence.",
+    "template": "Normalization stores each fact in {{1}} place, links tables with {{2}} keys, and usually means queries need more {{3}}.",
+    "blanks": [
+      {
+        "options": [
+          "one",
+          "every",
+          "no"
+        ],
+        "answer": "one"
+      },
+      {
+        "options": [
+          "foreign",
+          "composite",
+          "NULL"
+        ],
+        "answer": "foreign"
+      },
+      {
+        "options": [
+          "joins",
+          "indexes",
+          "views"
+        ],
+        "answer": "joins"
+      }
+    ],
+    "explanation": "A normalized design keeps one copy of each fact, links tables through foreign keys, and joins them back together when a question needs several tables."
+  },
+  {
+    "id": "2.1-088",
+    "groupId": "2.1",
+    "kind": "dropdown",
+    "objectives": [
+      "2.1.3"
+    ],
+    "stem": "Complete the query.",
+    "template": "SELECT {{1}} 5 ride_id\nFROM rides\n{{2}} distance_km DESC;",
+    "code": true,
+    "tsql": true,
+    "blanks": [
+      {
+        "options": [
+          "TOP",
+          "LIMIT",
+          "FIRST"
+        ],
+        "answer": "TOP"
+      },
+      {
+        "options": [
+          "ORDER BY",
+          "WHERE",
+          "SET"
+        ],
+        "answer": "ORDER BY"
+      }
+    ],
+    "explanation": "T-SQL returns the first rows with SELECT TOP and uses ORDER BY to say which rows come first. LIMIT is the PostgreSQL form, written at the end."
+  },
+  {
+    "id": "2.1-089",
+    "groupId": "2.1",
+    "kind": "match",
+    "objectives": [
+      "2.1.3"
+    ],
+    "stem": "Match each Brightspoke statement to its SQL category. Each category can be used more than once.",
+    "pairs": [
+      {
+        "target": "CREATE TABLE helmets (...)",
+        "value": "DDL"
+      },
+      {
+        "target": "UPDATE bikes SET status = 'in service' WHERE bike_id = 3",
+        "value": "DML"
+      },
+      {
+        "target": "GRANT SELECT ON stations TO mei",
+        "value": "DCL"
+      },
+      {
+        "target": "DROP VIEW long_rides",
+        "value": "DDL"
+      },
+      {
+        "target": "DELETE FROM repairs WHERE cost IS NULL",
+        "value": "DML"
+      }
+    ],
+    "explanation": "DDL creates, changes and removes objects, DML reads and changes rows, and DCL manages permissions.",
+    "reuseValues": true
+  },
+  {
+    "id": "2.1-090",
+    "groupId": "2.1",
+    "kind": "match",
+    "objectives": [
+      "2.1.4"
+    ],
+    "stem": "Match each database object to its purpose.",
+    "pairs": [
+      {
+        "target": "View",
+        "value": "A saved query that is used like a table"
+      },
+      {
+        "target": "Stored procedure",
+        "value": "A named set of statements run with parameters"
+      },
+      {
+        "target": "Index",
+        "value": "A sorted structure that helps the database find rows quickly"
+      },
+      {
+        "target": "Trigger",
+        "value": "Code that runs automatically when rows change"
+      }
+    ],
+    "distractors": [
+      "A rule that every foreign key must match a primary key"
+    ],
+    "explanation": "Each object solves a different problem; keys and integrity rules are part of the table design, not separate objects here."
+  },
+  {
+    "id": "2.1-091",
+    "groupId": "2.1",
+    "kind": "match",
+    "objectives": [
+      "2.1.3"
+    ],
+    "stem": "Match each Brightspoke task to the SQL statement that does it.",
+    "pairs": [
+      {
+        "target": "Record a newly joined rider",
+        "value": "INSERT"
+      },
+      {
+        "target": "Change a station's capacity",
+        "value": "UPDATE"
+      },
+      {
+        "target": "Remove a station that has closed",
+        "value": "DELETE"
+      },
+      {
+        "target": "List every station in a district",
+        "value": "SELECT"
+      }
+    ],
+    "distractors": [
+      "GRANT"
+    ],
+    "explanation": "INSERT adds rows, UPDATE changes them, DELETE removes them and SELECT reads them."
+  },
+  {
+    "id": "2.1-092",
+    "groupId": "2.1",
+    "kind": "match",
+    "objectives": [
+      "2.1.2"
+    ],
+    "stem": "Match each term to its definition.",
+    "pairs": [
+      {
+        "target": "Primary key",
+        "value": "A key that identifies each row in its own table, so its values never repeat"
+      },
+      {
+        "target": "Foreign key",
+        "value": "A column that stores another table's primary key value"
+      },
+      {
+        "target": "Composite key",
+        "value": "A key made of several columns whose combination is unique"
+      },
+      {
+        "target": "Referential integrity",
+        "value": "The rule that foreign key values must match existing primary keys"
+      }
+    ],
+    "distractors": [
+      "A sorted structure that speeds up lookups"
+    ],
+    "explanation": "These four terms describe how normalized tables are identified and linked."
+  },
+  {
+    "id": "2.1-093",
+    "groupId": "2.1",
+    "kind": "match",
+    "objectives": [
+      "2.1.3"
+    ],
+    "stem": "Match each SQL dialect to the product it belongs to.",
+    "pairs": [
+      {
+        "target": "Transact-SQL (T-SQL)",
+        "value": "Microsoft SQL Server"
+      },
+      {
+        "target": "PL/pgSQL",
+        "value": "PostgreSQL"
+      },
+      {
+        "target": "PL/SQL",
+        "value": "Oracle"
+      }
+    ],
+    "distractors": [
+      "Azure Table storage"
+    ],
+    "explanation": "Each vendor adds extensions to standard SQL; the names identify the product.",
+    "services": [
+      "azure-sql-database",
+      "azure-database-for-postgresql"
+    ]
+  },
+  {
+    "id": "2.1-094",
+    "groupId": "2.1",
+    "kind": "match",
+    "objectives": [
+      "2.1.2"
+    ],
+    "stem": "Brightspoke's first rides spreadsheet has several problems. Match each problem to the normalization rule that fixes it.",
+    "pairs": [
+      {
+        "target": "Every ride row repeats the rider's email address",
+        "value": "Put each entity in its own table"
+      },
+      {
+        "target": "A cell holds 'Amara Okafor' as one piece of text",
+        "value": "Give each attribute its own column"
+      },
+      {
+        "target": "Two riders with the same name can't be told apart",
+        "value": "Identify each row with a primary key"
+      },
+      {
+        "target": "Rides must point at a rider that exists",
+        "value": "Link tables with foreign keys"
+      }
+    ],
+    "explanation": "Each rule of normalization answers one of the design problems."
+  },
+  {
+    "id": "2.1-095",
+    "groupId": "2.1",
+    "kind": "match",
+    "objectives": [
+      "2.1.3"
+    ],
+    "stem": "Match each part of a SELECT statement to what it does.",
+    "pairs": [
+      {
+        "target": "WHERE",
+        "value": "Keeps only the rows that meet a condition"
+      },
+      {
+        "target": "ORDER BY",
+        "value": "Sorts the result rows"
+      },
+      {
+        "target": "JOIN",
+        "value": "Combines rows from two tables by matching columns"
+      },
+      {
+        "target": "FROM",
+        "value": "Names the table the rows come from"
+      }
+    ],
+    "explanation": "A SELECT names the columns, the source with FROM, an optional filter with WHERE, joins and a sort."
+  },
+  {
+    "id": "2.1-096",
+    "groupId": "2.1",
+    "kind": "order",
+    "objectives": [
+      "2.1.3"
+    ],
+    "stem": "Put these Brightspoke statements in the order that lets them all succeed.",
+    "steps": [
+      "CREATE TABLE helmets (helmet_id integer PRIMARY KEY, size varchar(2));",
+      "INSERT INTO helmets VALUES (1, 'M');",
+      "UPDATE helmets SET size = 'L' WHERE helmet_id = 1;",
+      "SELECT * FROM helmets;"
+    ],
+    "explanation": "A table must exist before rows go in, rows must exist before they can be updated, and the SELECT shows the final result."
+  },
+  {
+    "id": "2.1-097",
+    "groupId": "2.1",
+    "kind": "order",
+    "objectives": [
+      "2.1.2"
+    ],
+    "stem": "The plans and memberships tables already exist, and memberships has a foreign key to plans. Brightspoke adds a Student plan, signs a rider up to it, then removes both again. Put the statements in the order that lets every one succeed.",
+    "steps": [
+      "INSERT INTO plans VALUES (4, 'Student', 9.90)",
+      "INSERT INTO memberships VALUES (17, 3, 4, '2026-09-20', NULL)",
+      "DELETE FROM memberships WHERE membership_id = 17",
+      "DELETE FROM plans WHERE plan_id = 4"
+    ],
+    "explanation": "The plan must exist before a membership can point at it. On the way out it is the other way round: the membership has to go first, because the foreign key stops the plan from being deleted while a membership still uses it.",
+    "sql": {
+      "query": "INSERT INTO plans VALUES (4, 'Student', 9.90);\nINSERT INTO memberships VALUES (17, 3, 4, '2026-09-20', NULL);\nDELETE FROM memberships WHERE membership_id = 17;\nDELETE FROM plans WHERE plan_id = 4;\nSELECT count(*) FROM plans;",
+      "rows": [
+        [
+          "3"
+        ]
+      ],
+      "ordered": false
+    }
+  },
+  {
+    "id": "2.1-098",
+    "groupId": "2.1",
+    "kind": "order",
+    "objectives": [
+      "2.1.3"
+    ],
+    "stem": "Arrange the parts of a SELECT statement in the order they are written.",
+    "steps": [
+      "SELECT name, capacity",
+      "FROM stations",
+      "WHERE district = 'Harbourside'",
+      "ORDER BY capacity DESC"
+    ],
+    "explanation": "SQL syntax puts the columns first, then the table, the filter and finally the sort."
+  },
+  {
+    "id": "2.1-099",
+    "groupId": "2.1",
+    "kind": "order",
+    "objectives": [
+      "2.1.3"
+    ],
+    "stem": "Priya adds a colour to the bikes table and fills it in. Put the statements in order.",
+    "steps": [
+      "ALTER TABLE bikes ADD COLUMN colour varchar(20);",
+      "UPDATE bikes SET colour = 'green' WHERE model = 'Spoke Two';",
+      "SELECT bike_id, colour FROM bikes WHERE model = 'Spoke Two';"
+    ],
+    "explanation": "The column must exist before values can be set, and values must be set before they can be read."
+  },
+  {
+    "id": "2.1-100",
+    "groupId": "2.1",
+    "kind": "order",
+    "objectives": [
+      "2.1.2"
+    ],
+    "stem": "Brightspoke needs to remove a bike that has no repairs, along with its rides. Arrange the statements in an order that doesn't break foreign keys.",
+    "steps": [
+      "Delete the payments for the bike's rides",
+      "Delete the bike's rides",
+      "Delete the bike's row"
+    ],
+    "distractors": [
+      "Drop the payments table"
+    ],
+    "explanation": "Payments point at rides and rides point at bikes, so the rows that depend on others go first."
+  },
+  {
+    "id": "2.1-101",
+    "groupId": "2.1",
+    "kind": "order",
+    "objectives": [
+      "2.1.4"
+    ],
+    "stem": "Priya adds a stored procedure to the PostgreSQL playground and uses it. Arrange the steps.",
+    "steps": [
+      "CREATE PROCEDURE retire_bike(id integer) ...",
+      "CALL retire_bike(3);",
+      "SELECT bike_id, status FROM bikes WHERE bike_id = 3;"
+    ],
+    "distractors": [
+      "CALL retire_bike(3); before the procedure exists"
+    ],
+    "explanation": "A procedure must be created before it can be called, and the SELECT checks the effect."
+  },
+  {
+    "id": "2.1-102",
+    "groupId": "2.1",
+    "kind": "case",
+    "scenario": [
+      {
+        "heading": "Overview",
+        "body": "Mei Lin has inherited a spreadsheet that Brightspoke used for its first year of rides. The company now wants to move it into a relational database in Azure SQL Database and keep it tidy as it grows."
+      },
+      {
+        "heading": "Existing environment",
+        "body": "The spreadsheet has one row per ride with these columns: ride number, rider full name, rider email, start station name, station district, minutes and fare. The same rider name and email appear on every ride the rider has taken, and the same station name and district appear on every ride from that station."
+      },
+      {
+        "heading": "Requirements",
+        "body": "Changing a rider's email must not risk contradicting data. A new station must be recordable before anyone rides from it. Support staff must see rider names and plans but not emails. The app often looks up rides by rider and must do so quickly."
+      }
+    ],
+    "parts": [
+      {
+        "kind": "single",
+        "objectives": [
+          "2.1.2"
+        ],
+        "stem": "What should Brightspoke do to meet the first two requirements?",
+        "options": [
+          {
+            "text": "Move riders and stations into their own tables and link rides to them with foreign keys",
+            "correct": true,
+            "rationale": "Each fact is stored once, and stations can exist without any ride."
+          },
+          {
+            "text": "Add a new column to the rides table for every rider and station",
+            "correct": false,
+            "rationale": "That would add more duplication."
+          },
+          {
+            "text": "Keep one table and add an index on the rider name column",
+            "correct": false,
+            "rationale": "An index speeds up lookups but leaves the duplicated data and the gaps."
+          },
+          {
+            "text": "Create a view that selects the ride, rider and station columns",
+            "correct": false,
+            "rationale": "A view only presents the same duplicated table."
+          }
+        ],
+        "explanation": "Normalization puts each entity in its own table and links the tables with keys."
+      },
+      {
+        "kind": "yesno",
+        "objectives": [
+          "2.1.1"
+        ],
+        "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+        "statements": [
+          {
+            "text": "Each rider should be identified by a primary key such as a rider number.",
+            "answer": true,
+            "rationale": "A key value that is unique for each row identifies the rider."
+          },
+          {
+            "text": "The rides table should store each rider's email address in a foreign key column.",
+            "answer": false,
+            "rationale": "A foreign key stores another table's key, not data such as an email."
+          },
+          {
+            "text": "A rider with no rides can still be recorded in a riders table.",
+            "answer": true,
+            "rationale": "A separate table lets an entity exist without related rows."
+          }
+        ],
+        "explanation": "Primary keys identify rows, foreign keys link tables, and separate tables let each entity exist on its own."
+      },
+      {
+        "kind": "single",
+        "objectives": [
+          "2.1.4"
+        ],
+        "stem": "Which database object should Brightspoke give the support staff to meet the third requirement?",
+        "options": [
+          {
+            "text": "A stored procedure that deletes riders",
+            "correct": false,
+            "rationale": "A procedure that deletes rows doesn't limit what staff see."
+          },
+          {
+            "text": "A view that returns first name, last name and plan from the riders and memberships tables",
+            "correct": true,
+            "rationale": "A view can expose chosen columns without storing a copy."
+          },
+          {
+            "text": "A trigger on the riders table",
+            "correct": false,
+            "rationale": "A trigger runs code on changes; it doesn't limit columns."
+          },
+          {
+            "text": "A composite key on the riders table",
+            "correct": false,
+            "rationale": "Keys identify rows and don't hide columns."
+          }
+        ],
+        "explanation": "A view limits what users see to the columns and rows its query selects."
+      },
+      {
+        "kind": "dropdown",
+        "objectives": [
+          "2.1.4"
+        ],
+        "stem": "Complete the sentence.",
+        "template": "To meet the last requirement, Priya should create one of these objects on the rider column of the rides table: {{1}}. This makes lookups {{2}} but makes inserts {{3}}.",
+        "blanks": [
+          {
+            "options": [
+              "index",
+              "view",
+              "trigger"
+            ],
+            "answer": "index"
+          },
+          {
+            "options": [
+              "faster",
+              "slower",
+              "impossible"
+            ],
+            "answer": "faster"
+          },
+          {
+            "options": [
+              "slower",
+              "faster",
+              "impossible"
+            ],
+            "answer": "slower"
+          }
+        ],
+        "explanation": "An index speeds up reads on the indexed column, but every insert, update and delete must also update it."
+      }
+    ]
+  },
+  {
+    "id": "2.1-103",
+    "groupId": "2.1",
+    "kind": "case",
+    "scenario": [
+      {
+        "heading": "Overview",
+        "body": "Priya Nair, the database administrator, is preparing the Brightspoke booking database in Azure SQL Database for a new analyst and for the mobile app."
+      },
+      {
+        "heading": "Existing environment",
+        "body": "The database uses T-SQL and holds the tables stations, bikes, riders, plans, memberships, rides, payments and repairs. The mobile app connects with its own account named ops_app."
+      },
+      {
+        "heading": "Requirements",
+        "body": "Mei Lin must be able to read the stations table but not change it. The app account may read and add rides but must not be able to change or delete them. Bike retirement logic must live in the database and be called by the app with a bike number."
+      }
+    ],
+    "parts": [
+      {
+        "kind": "single",
+        "objectives": [
+          "2.1.3"
+        ],
+        "stem": "Which T-SQL statement gives Mei Lin read-only access to the stations table?",
+        "options": [
+          {
+            "text": "GRANT UPDATE ON stations TO mei;",
+            "correct": false,
+            "rationale": "UPDATE lets the user change rows, which isn't wanted."
+          },
+          {
+            "text": "REVOKE SELECT ON stations FROM mei;",
+            "correct": false,
+            "rationale": "REVOKE removes a read permission."
+          },
+          {
+            "text": "GRANT SELECT ON stations TO mei;",
+            "correct": true,
+            "rationale": "GRANT gives the SELECT permission, which is read-only."
+          },
+          {
+            "text": "CREATE TABLE stations_readonly;",
+            "correct": false,
+            "rationale": "CREATE TABLE defines an object and grants nothing."
+          }
+        ],
+        "explanation": "GRANT is a DCL statement that gives a permission. SELECT is the read permission."
+      },
+      {
+        "kind": "multi",
+        "objectives": [
+          "2.1.3"
+        ],
+        "stem": "Which TWO statements help meet the requirement that the app may read and add rides but not change or delete them? Each correct answer presents part of the solution. (Select TWO.)",
+        "select": 2,
+        "options": [
+          {
+            "text": "GRANT SELECT, INSERT ON rides TO ops_app;",
+            "correct": true,
+            "rationale": "GRANT gives the permissions the app needs."
+          },
+          {
+            "text": "UPDATE rides SET rider_id = NULL;",
+            "correct": false,
+            "rationale": "That is DML that would change rows."
+          },
+          {
+            "text": "CREATE VIEW rides_app AS SELECT * FROM rides;",
+            "correct": false,
+            "rationale": "That is DDL and doesn't set permissions."
+          },
+          {
+            "text": "DENY UPDATE, DELETE ON rides TO ops_app;",
+            "correct": true,
+            "rationale": "DENY explicitly forbids changing or removing rides."
+          },
+          {
+            "text": "DELETE FROM rides;",
+            "correct": false,
+            "rationale": "That is DML that would remove every ride."
+          }
+        ],
+        "explanation": "GRANT and DENY are DCL statements that control permissions."
+      },
+      {
+        "kind": "dropdown",
+        "objectives": [
+          "2.1.4"
+        ],
+        "stem": "Complete the T-SQL statements.",
+        "template": "CREATE {{1}} RetireBike @BikeID INT\nAS\nUPDATE bikes SET status = 'retired' WHERE bike_id = @BikeID;\n\n{{2}} RetireBike 3;",
+        "code": true,
+        "tsql": true,
+        "blanks": [
+          {
+            "options": [
+              "PROCEDURE",
+              "VIEW",
+              "INDEX"
+            ],
+            "answer": "PROCEDURE"
+          },
+          {
+            "options": [
+              "EXEC",
+              "CALL",
+              "SELECT"
+            ],
+            "answer": "EXEC"
+          }
+        ],
+        "explanation": "CREATE PROCEDURE stores the statements in the database and EXEC runs it in T-SQL with a bike number as the parameter."
+      },
+      {
+        "kind": "yesno",
+        "objectives": [
+          "2.1.3"
+        ],
+        "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+        "statements": [
+          {
+            "text": "GRANT, DENY and REVOKE are DCL statements.",
+            "answer": true,
+            "rationale": "They manage permissions."
+          },
+          {
+            "text": "CREATE PROCEDURE is a DML statement.",
+            "answer": false,
+            "rationale": "It defines an object, so it is DDL."
+          },
+          {
+            "text": "`UPDATE bikes SET status = 'retired';` without WHERE changes every bike.",
+            "answer": true,
+            "rationale": "Without WHERE, UPDATE affects every row."
+          }
+        ],
+        "explanation": "DCL controls permissions, DDL defines objects, and DML changes rows."
+      }
+    ]
   }
 ]

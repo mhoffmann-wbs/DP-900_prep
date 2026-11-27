@@ -77,7 +77,7 @@ The blueprint also holds:
 
 **Targets.** 650 items, split as shown in §3. Every bullet needs **at least 8** items. `questionTarget()` computes the targets, and `npm run content:status` shows progress against them; tests don't enforce them.
 
-**Kind mix** (bank-wide): about 80% core kinds (roughly 45% `single`, 15% `multi`, 12% `yesno` and 8% `dropdown`) and about 20% extended kinds (around 45 `match`, 35 `order`, and 12 `case` sets of 3–5 parts).
+**Kind mix** (bank-wide): about 85% core kinds (roughly 50% `single`, 15% `multi`, 12% `yesno` and 8% `dropdown`) and about 15% extended kinds (around 45 `match`, 35 `order`, and 12 `case` sets of 3–5 parts). The case parts make the extended share of scored questions a little higher.
 
 **Item kinds.** A Zod discriminated union on `kind`. Every item shares `id` (`<groupId>-NNN`), `groupId`, `objectives[]` (bullet ids), optional `services[]`, `sourceLinks[]` and `sql` (§5), `stem` and `explanation`.
 
@@ -199,7 +199,12 @@ The same as AIF-C01 (see its `CLAUDE.md`), plus:
    - **Browser check:** every lesson renders at 360 px in light and dark mode with no overflow or console errors.
    - **Not in the lessons:** medallion layers appear in lesson 1.3 (module 1 covers them) but not in 4.1 (module 7 doesn't).
    - **Length:** lessons 1.1, 1.4 and 2.2 are shorter (1,700–2,000 words), because the agents kept to what the units state.
-4. **Question bank**: 650 items, every bullet at 8 or more. Written per group by agents from a shared brief, then reviewed. SQL items are verified.
+4. **Question bank** (done 2026-11-27): 650 items, every group at its target and every bullet at 8 or more.
+   - **Kinds:** 323 single, 99 multi, 79 yesno, 53 dropdown, 48 match, 36 order and 12 case sets.
+   - **Single-select keys:** A 89, B 87, C 83, D 89. The key is the longest option in 15–40% of single items per check, and was brought down to about 25% in 2.1 and 4.3 during review.
+   - **SQL:** 43 artefacts (`sql` result and error checks plus code dropdowns) match the seed database.
+   - **How it was built:** six agents wrote it from a shared brief, using each group's lesson as the fact base. Four review agents then read every item as a picky candidate and changed about 70 of them. They fixed arguable distractors (for example, a defensible single-region distractor, a sink/queue overlap, a swappable primary/composite key pair, and a build list whose order wasn't fixed), giveaways (a stem naming its answer, articles before blanks), out-of-scope distractors (lambda, kappa, medallion in 4.3), padded options, thin explanations, and missing `sourceLinks` on items that state limits, dates or product status.
+   - *Known minor weaknesses:* a few weak distractors remain (for example 1.1-020 and 4.3-040). TCL and DQL appear only as wrong options in 2.1.
 5. **Explore I**: drills and sorters, then flashcards.
 6. **Explore II**: SQL exercises and the concept simulators.
 7. **Walkthroughs and guides**: Azure and Fabric walkthroughs, the cheat sheet, the exam-day guide (format, partial credit, breaks, closed book, OnVUE rules, +30 min language rule, renewal), and a mobile and accessibility pass.

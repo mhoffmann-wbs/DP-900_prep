@@ -1,0 +1,2578 @@
+[
+  {
+    "id": "4.3-001",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.3"
+    ],
+    "services": [
+      "power-bi"
+    ],
+    "stem": "Mei Lin needs a visual that shows how the number of Brightspoke rides per day changed across September. Which visual should Mei Lin use?",
+    "options": [
+      {
+        "text": "Pie chart, which shows categories as proportions of a total",
+        "correct": false,
+        "rationale": "A pie shows shares of one total at a point, not how a value moves from day to day."
+      },
+      {
+        "text": "Line chart, which shows a trend over time",
+        "correct": true,
+        "rationale": "A line chart plots values across dates, so rises and falls over the month are easy to follow."
+      },
+      {
+        "text": "Card, which shows one important figure",
+        "correct": false,
+        "rationale": "A card shows a single number, so it hides the daily pattern."
+      },
+      {
+        "text": "Map, which shows values for places or geographic areas",
+        "correct": false,
+        "rationale": "The question is about change over time, not about where rides happened."
+      }
+    ],
+    "explanation": "A trend over time is a line chart."
+  },
+  {
+    "id": "4.3-002",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.3"
+    ],
+    "services": [
+      "power-bi"
+    ],
+    "stem": "The city council wants to compare the number of rides started at each of 12 stations, side by side. Which visual best fits this requirement?",
+    "options": [
+      {
+        "text": "Card, a single headline figure",
+        "correct": false,
+        "rationale": "A card shows a single figure, not twelve values to compare."
+      },
+      {
+        "text": "Scatter plot, two measures plotted against each other",
+        "correct": false,
+        "rationale": "A scatter plot puts two numeric measures against each other, but the stated need is one count per station."
+      },
+      {
+        "text": "Map, values placed on geographic locations",
+        "correct": false,
+        "rationale": "A map is for geography; the stated requirement is comparing counts across stations, not showing where they are."
+      },
+      {
+        "text": "Bar or column chart, one bar per station",
+        "correct": true,
+        "rationale": "Bars place one value per separate category next to each other, which makes the stations easy to compare."
+      }
+    ],
+    "explanation": "Comparing numbers across separate categories is what bar and column charts are for."
+  },
+  {
+    "id": "4.3-003",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.3"
+    ],
+    "services": [
+      "power-bi"
+    ],
+    "stem": "Brightspoke wants to show what share of total revenue comes from each membership plan, as proportions of one whole. Which visual should be used?",
+    "options": [
+      {
+        "text": "Pie chart, with one slice per plan",
+        "correct": true,
+        "rationale": "A pie shows each category as a proportion of the total."
+      },
+      {
+        "text": "Scatter plot, relating two numeric measures",
+        "correct": false,
+        "rationale": "A scatter plot looks for a relationship between two measures; it doesn't show each plan's share of one total."
+      },
+      {
+        "text": "Card, one headline number",
+        "correct": false,
+        "rationale": "A card shows one headline number, not a split across plans."
+      },
+      {
+        "text": "Table, a listing of exact values",
+        "correct": false,
+        "rationale": "A table lists exact values but doesn't show each plan's proportion of the whole at a glance."
+      }
+    ],
+    "explanation": "Parts of a whole are a pie chart."
+  },
+  {
+    "id": "4.3-004",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.3"
+    ],
+    "services": [
+      "power-bi"
+    ],
+    "stem": "Mei Lin wants to find out whether longer rides tend to cover greater distances by plotting ride duration against ride distance. Which visual shows the relationship between two numeric measures?",
+    "options": [
+      {
+        "text": "Pie chart, dividing one total into shares",
+        "correct": false,
+        "rationale": "A pie divides one total into shares; it can't plot two measures against each other."
+      },
+      {
+        "text": "Card, a single figure",
+        "correct": false,
+        "rationale": "A card holds one figure only."
+      },
+      {
+        "text": "Scatter plot, with one dot per ride",
+        "correct": true,
+        "rationale": "It places two numeric measures against each other so a pattern between them becomes visible."
+      },
+      {
+        "text": "Column chart of rides per station",
+        "correct": false,
+        "rationale": "This compares one number across categories, and doesn't relate duration to distance."
+      }
+    ],
+    "explanation": "Two measures against each other, to spot a relationship, calls for a scatter plot."
+  },
+  {
+    "id": "4.3-005",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.3"
+    ],
+    "services": [
+      "power-bi"
+    ],
+    "stem": "The council wants to see where in the city rides start, by district. Which visual is designed to show values for places or geographic areas?",
+    "options": [
+      {
+        "text": "Pie chart, showing shares of a total",
+        "correct": false,
+        "rationale": "A pie shows shares of a total, not positions on a city."
+      },
+      {
+        "text": "Scatter plot, relating two measures",
+        "correct": false,
+        "rationale": "A scatter plot relates two measures, not places."
+      },
+      {
+        "text": "Card, showing one figure",
+        "correct": false,
+        "rationale": "A card holds one figure and shows no geography."
+      },
+      {
+        "text": "Map, plotting values on locations",
+        "correct": true,
+        "rationale": "A map plots values on geographic locations such as districts or stations."
+      }
+    ],
+    "explanation": "Place or area means a map."
+  },
+  {
+    "id": "4.3-006",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.3"
+    ],
+    "services": [
+      "power-bi"
+    ],
+    "stem": "A manager wants the total revenue for this month as one big number at the top of the report. Which visual fits?",
+    "options": [
+      {
+        "text": "Card, which shows one figure",
+        "correct": true,
+        "rationale": "A card displays one important figure, such as total revenue."
+      },
+      {
+        "text": "Line chart, which shows a trend",
+        "correct": false,
+        "rationale": "A line chart shows a trend across many points, not one headline number."
+      },
+      {
+        "text": "Scatter plot, which relates two measures",
+        "correct": false,
+        "rationale": "A scatter plot shows relationships between two measures, not a single total."
+      },
+      {
+        "text": "Pie chart, which splits a total into shares",
+        "correct": false,
+        "rationale": "A pie divides a total into categories rather than presenting the total itself."
+      }
+    ],
+    "explanation": "One important figure is a card."
+  },
+  {
+    "id": "4.3-007",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.3"
+    ],
+    "services": [
+      "power-bi"
+    ],
+    "stem": "Operations wants to see the exact number of rides and exact revenue for every station in one listing. Which visual shows many related values exactly?",
+    "options": [
+      {
+        "text": "Pie chart, showing proportions of a total",
+        "correct": false,
+        "rationale": "A pie shows proportions of a total, so exact per-station figures would be hard to read."
+      },
+      {
+        "text": "Scatter plot, relating two measures",
+        "correct": false,
+        "rationale": "A scatter plot spots relationships between two measures; it doesn't list exact values per station."
+      },
+      {
+        "text": "Table, listing many values exactly",
+        "correct": true,
+        "rationale": "A table lists many related values and shows them exactly."
+      },
+      {
+        "text": "Map, showing places geographically",
+        "correct": false,
+        "rationale": "A map is for geographic display, not a listing of exact figures for every station."
+      }
+    ],
+    "explanation": "Exact values for many items are best shown in a table."
+  },
+  {
+    "id": "4.3-008",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.3"
+    ],
+    "services": [
+      "power-bi"
+    ],
+    "stem": "Which Brightspoke question is best answered with a scatter plot?",
+    "options": [
+      {
+        "text": "How did the number of rides change each day of September?",
+        "correct": false,
+        "rationale": "That is a trend over time, which suits a line chart."
+      },
+      {
+        "text": "Do rides with a greater distance also tend to last longer?",
+        "correct": true,
+        "rationale": "Two measures, distance and duration, are compared to spot a relationship."
+      },
+      {
+        "text": "What share of revenue comes from each membership plan?",
+        "correct": false,
+        "rationale": "That is parts of a whole, which suits a pie chart."
+      },
+      {
+        "text": "What is the total revenue for this month across all plans?",
+        "correct": false,
+        "rationale": "That is a single figure, which suits a card."
+      }
+    ],
+    "explanation": "A scatter plot compares two numeric measures to spot a relationship."
+  },
+  {
+    "id": "4.3-009",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.3"
+    ],
+    "services": [
+      "power-bi"
+    ],
+    "stem": "Which Brightspoke question is best answered with a line chart?",
+    "options": [
+      {
+        "text": "Which district holds the biggest share of this month's revenue?",
+        "correct": false,
+        "rationale": "This is parts of a whole, which suits a pie chart."
+      },
+      {
+        "text": "How did daily revenue rise and fall across the quarter?",
+        "correct": true,
+        "rationale": "Values across a sequence of dates form a trend, the line chart's strength."
+      },
+      {
+        "text": "Where in the city are the most rides started?",
+        "correct": false,
+        "rationale": "That is a place question, which suits a map."
+      },
+      {
+        "text": "What is the exact revenue at every single station?",
+        "correct": false,
+        "rationale": "That calls for a table of exact values."
+      }
+    ],
+    "explanation": "Change over time is a line chart."
+  },
+  {
+    "id": "4.3-010",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.3"
+    ],
+    "services": [
+      "power-bi"
+    ],
+    "stem": "A council member clicks the bar for one district in a Power BI report, and the other visuals on the page filter to match. Why does this happen?",
+    "options": [
+      {
+        "text": "Each visual keeps its own copy of the data and must be refreshed separately by the report author",
+        "correct": false,
+        "rationale": "The visuals draw on the same model and respond together; they aren't isolated copies."
+      },
+      {
+        "text": "Only the Power BI phone app links visuals, and a browser view never links them at all",
+        "correct": false,
+        "rationale": "The linking is part of reports in general, not a phone app feature."
+      },
+      {
+        "text": "The report must be exported to a table before any filtering can happen",
+        "correct": false,
+        "rationale": "No export is needed; the filtering occurs live inside the report."
+      },
+      {
+        "text": "Visuals in a Power BI report are linked automatically, so selecting a value in one filters or highlights the others",
+        "correct": true,
+        "rationale": "Interactivity between visuals on a page is built in; no extra design work is needed."
+      }
+    ],
+    "explanation": "Interactive reports automatically link their visuals."
+  },
+  {
+    "id": "4.3-011",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.3"
+    ],
+    "services": [
+      "power-bi"
+    ],
+    "stem": "Mei Lin wants a visual that shows which factors most strongly drive the number of rides per day, such as weather or day of the week. Which Power BI AI visual helps with this?",
+    "options": [
+      {
+        "text": "Key influencers",
+        "correct": true,
+        "rationale": "It shows which factors most strongly drive a chosen metric."
+      },
+      {
+        "text": "Card, which displays a single figure",
+        "correct": false,
+        "rationale": "A card shows a figure; it doesn't analyze what drives it."
+      },
+      {
+        "text": "Map, which plots geographic locations",
+        "correct": false,
+        "rationale": "A map shows places, not which factors influence a metric."
+      },
+      {
+        "text": "Table, which lists values",
+        "correct": false,
+        "rationale": "A table lists values but doesn't rank what influences a metric."
+      }
+    ],
+    "explanation": "Key influencers explains what drives a metric."
+  },
+  {
+    "id": "4.3-012",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.3"
+    ],
+    "services": [
+      "power-bi"
+    ],
+    "stem": "Brightspoke wants to drill down across several dimensions, such as district, station and plan, to see what contributes to a revenue figure. Which Power BI AI visual supports this?",
+    "options": [
+      {
+        "text": "Scatter plot of two measures",
+        "correct": false,
+        "rationale": "It shows the relationship between two measures rather than breaking one value into contributors."
+      },
+      {
+        "text": "Pie chart showing one split of a total",
+        "correct": false,
+        "rationale": "A pie shows one split of a total, not a drill-down across several dimensions."
+      },
+      {
+        "text": "Decomposition tree",
+        "correct": true,
+        "rationale": "It lets you drill down across several dimensions to see what contributes to a value."
+      },
+      {
+        "text": "Card showing one figure",
+        "correct": false,
+        "rationale": "A card shows one figure and has no drill-down."
+      }
+    ],
+    "explanation": "A decomposition tree breaks a value into the dimensions that contribute to it."
+  },
+  {
+    "id": "4.3-013",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.1"
+    ],
+    "services": [
+      "power-bi-desktop"
+    ],
+    "stem": "Mei Lin needs to import data from several sources, combine it into a data model and design interactive report visuals on a Windows computer. Which Power BI tool is the Windows application for this work?",
+    "options": [
+      {
+        "text": "Power BI phone app",
+        "correct": false,
+        "rationale": "The phone app is for consuming reports on a mobile device, not for building them."
+      },
+      {
+        "text": "A web browser viewing the Power BI service",
+        "correct": false,
+        "rationale": "The service lets users consume reports and do limited editing, but model building is done in Desktop."
+      },
+      {
+        "text": "Fabric Activator",
+        "correct": false,
+        "rationale": "Activator triggers alerts on streaming data and isn't a report authoring tool."
+      },
+      {
+        "text": "Power BI Desktop",
+        "correct": true,
+        "rationale": "It is the Windows application for importing data, building the data model and creating reports."
+      }
+    ],
+    "explanation": "Power BI Desktop is the authoring tool."
+  },
+  {
+    "id": "4.3-014",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.1"
+    ],
+    "services": [
+      "power-bi-service"
+    ],
+    "stem": "After building a report, Mei Lin wants it in the cloud so business users can open it and so its data can be refreshed on a schedule. Where should the report be published?",
+    "options": [
+      {
+        "text": "The Power BI service",
+        "correct": true,
+        "rationale": "It's the cloud service where reports are published, shared and refreshed on a schedule."
+      },
+      {
+        "text": "Power BI Desktop",
+        "correct": false,
+        "rationale": "Desktop is where reports are built; it isn't the cloud location where users consume them."
+      },
+      {
+        "text": "The Power BI phone app",
+        "correct": false,
+        "rationale": "The phone app is for viewing reports, not for publishing them."
+      },
+      {
+        "text": "A Fabric eventstream",
+        "correct": false,
+        "rationale": "An eventstream routes streaming data and doesn't host reports."
+      }
+    ],
+    "explanation": "Publish to the Power BI service."
+  },
+  {
+    "id": "4.3-015",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.1"
+    ],
+    "services": [
+      "power-bi"
+    ],
+    "stem": "Brightspoke managers want to read reports and dashboards on their mobile devices while they are in the field. Which Power BI component is meant for this?",
+    "options": [
+      {
+        "text": "Power BI Desktop",
+        "correct": false,
+        "rationale": "Desktop is the Windows authoring application, so it isn't the mobile consumption tool."
+      },
+      {
+        "text": "Azure Event Hubs",
+        "correct": false,
+        "rationale": "Event Hubs ingests event data and doesn't display reports."
+      },
+      {
+        "text": "The Power BI phone app",
+        "correct": true,
+        "rationale": "It lets users open reports, dashboards and apps on a mobile device."
+      },
+      {
+        "text": "Azure Data Lake Storage Gen2",
+        "correct": false,
+        "rationale": "This is storage for data; it doesn't present reports to managers."
+      }
+    ],
+    "explanation": "Consume on a phone with the Power BI phone app."
+  },
+  {
+    "id": "4.3-016",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.1"
+    ],
+    "services": [
+      "power-bi-desktop"
+    ],
+    "stem": "Which statement about Power BI Desktop is correct?",
+    "options": [
+      {
+        "text": "It is a web page that runs only inside the Power BI service",
+        "correct": false,
+        "rationale": "Desktop is an installed application, not a web page in the service."
+      },
+      {
+        "text": "It is a Windows application used to build data models and reports",
+        "correct": true,
+        "rationale": "That's how the course describes Desktop."
+      },
+      {
+        "text": "It is a mobile app for reading dashboards on a phone",
+        "correct": false,
+        "rationale": "Reading on a phone is the job of the Power BI phone app."
+      },
+      {
+        "text": "It is a Fabric item that stores time-series event data",
+        "correct": false,
+        "rationale": "That describes an eventhouse, not Power BI Desktop."
+      }
+    ],
+    "explanation": "Desktop is the Windows authoring application."
+  },
+  {
+    "id": "4.3-017",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.1"
+    ],
+    "services": [
+      "power-bi-service"
+    ],
+    "stem": "A Brightspoke analyst edits a report directly in a web browser in the Power BI service. According to the course, how does this editing compare with working in Power BI Desktop?",
+    "options": [
+      {
+        "text": "It is identical to Desktop, so installing Desktop is never needed for any modeling task",
+        "correct": false,
+        "rationale": "The course describes service editing as limited compared with Desktop."
+      },
+      {
+        "text": "Basic modeling and report editing is possible in the service, but it is limited compared with Desktop",
+        "correct": true,
+        "rationale": "The course says the heavy lifting stays in Desktop."
+      },
+      {
+        "text": "It is impossible, because the service can only display reports",
+        "correct": false,
+        "rationale": "Basic editing is supported in the service."
+      },
+      {
+        "text": "It is possible only on the phone app, not in a browser",
+        "correct": false,
+        "rationale": "Browser editing exists; the phone app is for consuming."
+      }
+    ],
+    "explanation": "Basic modeling and editing in the service is limited compared with Desktop."
+  },
+  {
+    "id": "4.3-018",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.1"
+    ],
+    "services": [
+      "power-bi-service"
+    ],
+    "stem": "Which Power BI component can bundle related reports into dashboards and apps and share them with business users?",
+    "options": [
+      {
+        "text": "Power BI Desktop",
+        "correct": false,
+        "rationale": "Desktop is the authoring application; it isn't the cloud place where bundles are shared."
+      },
+      {
+        "text": "Azure IoT Hub",
+        "correct": false,
+        "rationale": "IoT Hub ingests device events and has nothing to do with sharing reports."
+      },
+      {
+        "text": "Azure Files",
+        "correct": false,
+        "rationale": "Azure Files shares files over network protocols, not Power BI dashboards or apps."
+      },
+      {
+        "text": "The Power BI service",
+        "correct": true,
+        "rationale": "It publishes reports and can group them into dashboards and apps and share them."
+      }
+    ],
+    "explanation": "Sharing and bundling happen in the Power BI service."
+  },
+  {
+    "id": "4.3-019",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.1"
+    ],
+    "services": [
+      "power-bi"
+    ],
+    "stem": "Mei Lin wants help writing a DAX measure by describing it in plain language. Which Power BI capability can write DAX from a natural-language description?",
+    "options": [
+      {
+        "text": "Copilot in Power BI",
+        "correct": true,
+        "rationale": "It can write DAX from a natural-language description."
+      },
+      {
+        "text": "The key influencers visual",
+        "correct": false,
+        "rationale": "This visual shows which factors drive a metric; it doesn't write formulas."
+      },
+      {
+        "text": "The decomposition tree visual",
+        "correct": false,
+        "rationale": "This visual drills down into contributors; it doesn't create measures."
+      },
+      {
+        "text": "The card visual",
+        "correct": false,
+        "rationale": "A card displays one figure and doesn't write formulas."
+      }
+    ],
+    "explanation": "Copilot in Power BI can write DAX, summarize reports and create report pages."
+  },
+  {
+    "id": "4.3-020",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.1"
+    ],
+    "services": [
+      "power-bi"
+    ],
+    "stem": "Brightspoke wants a text summary of what a chart shows that updates automatically as the underlying data changes. Which Power BI feature generates this?",
+    "options": [
+      {
+        "text": "The key influencers visual",
+        "correct": false,
+        "rationale": "This identifies drivers of a metric rather than writing a running text summary."
+      },
+      {
+        "text": "A table visual",
+        "correct": false,
+        "rationale": "A table shows rows of values and doesn't write a summary."
+      },
+      {
+        "text": "Smart narrative",
+        "correct": true,
+        "rationale": "It creates a text summary of what the data shows and updates as the data changes."
+      },
+      {
+        "text": "A scatter plot visual",
+        "correct": false,
+        "rationale": "A scatter plot shows relationships between two measures and doesn't generate text."
+      }
+    ],
+    "explanation": "Smart narrative (the Narrative visual) writes a summary that tracks the data."
+  },
+  {
+    "id": "4.3-021",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.1"
+    ],
+    "services": [
+      "power-bi"
+    ],
+    "stem": "Which Power BI visual, the one that lets users type questions in plain language, is being retired in February 2027?",
+    "options": [
+      {
+        "text": "The Key influencers visual",
+        "correct": false,
+        "rationale": "This visual isn't named as being retired."
+      },
+      {
+        "text": "The Decomposition tree",
+        "correct": false,
+        "rationale": "This visual isn't named as being retired."
+      },
+      {
+        "text": "The Card visual",
+        "correct": false,
+        "rationale": "The card is one of the basic visuals and isn't being retired."
+      },
+      {
+        "text": "The Q&A visual",
+        "correct": true,
+        "rationale": "The course says Q&A is being retired in February 2027, with Copilot named as the recommended replacement."
+      }
+    ],
+    "explanation": "Q&A is being retired in February 2027.",
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-fundamentals-data-visualization/2-power-bi"
+    ]
+  },
+  {
+    "id": "4.3-022",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.1"
+    ],
+    "services": [
+      "power-bi"
+    ],
+    "stem": "As the course states it, what does Copilot in Power BI need in order to be used?",
+    "options": [
+      {
+        "text": "A workspace on a paid Fabric capacity (F2 or higher) or Power BI Premium capacity (P1 or higher), or a Fabric Copilot capacity",
+        "correct": true,
+        "rationale": "These are the capacity requirements the course lists."
+      },
+      {
+        "text": "Nothing: it works in any workspace with no capacity requirement, because Copilot is built into every license",
+        "correct": false,
+        "rationale": "The course states capacity prerequisites, so this is wrong."
+      },
+      {
+        "text": "Only an installed copy of Power BI Desktop on a Windows laptop",
+        "correct": false,
+        "rationale": "Copilot is available in both Desktop and the service, and the stated requirement is about capacity, not an install."
+      },
+      {
+        "text": "Only the Power BI phone app signed in with a work account",
+        "correct": false,
+        "rationale": "The phone app alone isn't the stated prerequisite; capacity is."
+      }
+    ],
+    "explanation": "The course ties Copilot in Power BI to a paid Fabric or Premium capacity, or a Fabric Copilot capacity.",
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-fundamentals-data-visualization/2-power-bi"
+    ]
+  },
+  {
+    "id": "4.3-023",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.1"
+    ],
+    "services": [
+      "onelake",
+      "microsoft-fabric"
+    ],
+    "stem": "Within Microsoft Fabric, a team shares Power BI reports and semantic models in a workspace next to data engineering items. Which storage backs the items in these workspaces?",
+    "options": [
+      {
+        "text": "Azure Files",
+        "correct": false,
+        "rationale": "Azure Files is a separate file share service and isn't the Fabric storage layer."
+      },
+      {
+        "text": "Azure Table storage",
+        "correct": false,
+        "rationale": "This is a NoSQL key-value store, not the storage behind Fabric workspaces."
+      },
+      {
+        "text": "OneLake",
+        "correct": true,
+        "rationale": "The course says Power BI content in Fabric lives in shared workspaces backed by OneLake."
+      },
+      {
+        "text": "A local disk on each analyst's computer",
+        "correct": false,
+        "rationale": "Fabric workspaces are shared and cloud-based, not stored on individual computers."
+      }
+    ],
+    "explanation": "OneLake backs Fabric workspace items, including Power BI content."
+  },
+  {
+    "id": "4.3-024",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.1"
+    ],
+    "services": [
+      "microsoft-fabric",
+      "power-bi-service"
+    ],
+    "stem": "An analyst without Power BI Desktop installed needs to create and update a report inside Microsoft Fabric. Which Fabric capability allows this?",
+    "options": [
+      {
+        "text": "Direct Lake mode for the model",
+        "correct": false,
+        "rationale": "Direct Lake is a storage mode for loading Delta tables, not a report editing tool."
+      },
+      {
+        "text": "Web-based report editing in the browser",
+        "correct": true,
+        "rationale": "Analysts can create and update reports in the browser without installing Desktop."
+      },
+      {
+        "text": "An Eventstream in Real-Time Intelligence",
+        "correct": false,
+        "rationale": "An eventstream ingests and routes streaming data."
+      },
+      {
+        "text": "The Real-time hub catalog in Fabric",
+        "correct": false,
+        "rationale": "The hub catalogs streaming sources and doesn't edit reports."
+      }
+    ],
+    "explanation": "Fabric offers web-based report editing, so Desktop isn't required for that task."
+  },
+  {
+    "id": "4.3-025",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.2"
+    ],
+    "services": [
+      "power-bi"
+    ],
+    "stem": "In the report 'total revenue by membership plan', which element is the measure?",
+    "options": [
+      {
+        "text": "Membership plan",
+        "correct": false,
+        "rationale": "The plan is what you group the numbers by, so it's a dimension."
+      },
+      {
+        "text": "Revenue",
+        "correct": true,
+        "rationale": "A measure is a numeric value you add up or average, and revenue is that number."
+      },
+      {
+        "text": "Rider",
+        "correct": false,
+        "rationale": "A rider is an entity you could group or filter by, so it is a dimension."
+      },
+      {
+        "text": "Date",
+        "correct": false,
+        "rationale": "A date is part of the Time dimension used for grouping, not a measure."
+      }
+    ],
+    "explanation": "Measures are the numbers analyzed; dimensions are the entities used to group or filter them."
+  },
+  {
+    "id": "4.3-026",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.2"
+    ],
+    "services": [
+      "power-bi"
+    ],
+    "stem": "In a Brightspoke data model, which item is a dimension?",
+    "options": [
+      {
+        "text": "Ride amount, which is added up for revenue",
+        "correct": false,
+        "rationale": "This is a numeric value that is analyzed, so it is a measure."
+      },
+      {
+        "text": "Ride duration, averaged across rides",
+        "correct": false,
+        "rationale": "This numeric value is analyzed, so it is a measure."
+      },
+      {
+        "text": "Ride count, calculated per day",
+        "correct": false,
+        "rationale": "This is a calculated number, so it is a measure."
+      },
+      {
+        "text": "Station district, used to group rides",
+        "correct": true,
+        "rationale": "A dimension is an entity or attribute you group or filter by."
+      }
+    ],
+    "explanation": "District is something you slice by; the others are numbers you analyze."
+  },
+  {
+    "id": "4.3-027",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.2"
+    ],
+    "services": [
+      "power-bi"
+    ],
+    "stem": "Which type of table in a data model holds the numbers to analyze, with each row recording one event such as a single ride?",
+    "options": [
+      {
+        "text": "Fact table",
+        "correct": true,
+        "rationale": "A fact table holds the events and their numeric values, one row per recorded event."
+      },
+      {
+        "text": "Dimension table",
+        "correct": false,
+        "rationale": "A dimension table holds descriptive attributes with a unique key per row."
+      },
+      {
+        "text": "Time dimension",
+        "correct": false,
+        "rationale": "The time dimension holds dates and periods used for grouping, not the recorded events."
+      },
+      {
+        "text": "Snowflake table",
+        "correct": false,
+        "rationale": "This isn't a table type; a snowflake is a schema shape where dimensions link to further detail tables."
+      }
+    ],
+    "explanation": "Fact tables hold the events and numbers; dimension tables hold what you group by."
+  },
+  {
+    "id": "4.3-028",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.2"
+    ],
+    "services": [
+      "power-bi"
+    ],
+    "stem": "Which statement describes a dimension table in a Power BI data model?",
+    "options": [
+      {
+        "text": "It holds one row per recorded event together with the numeric values to analyze",
+        "correct": false,
+        "rationale": "That describes a fact table."
+      },
+      {
+        "text": "It stores the in-memory copy of the model's data in a columnar format, using VertiPaq",
+        "correct": false,
+        "rationale": "That describes Import mode's storage engine, not a table type."
+      },
+      {
+        "text": "It holds entities to group or filter by, with a unique key per row and other columns as attributes",
+        "correct": true,
+        "rationale": "That is the role of tables such as stations or riders."
+      },
+      {
+        "text": "It points the model at the latest data in OneLake without copying",
+        "correct": false,
+        "rationale": "That describes framing in Direct Lake mode."
+      }
+    ],
+    "explanation": "Dimension tables describe entities with a unique key per row."
+  },
+  {
+    "id": "4.3-029",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.2"
+    ],
+    "services": [
+      "power-bi"
+    ],
+    "stem": "A fact table sits in the middle of a model and relates directly to several dimension tables, such as date, station and rider. What is this design called?",
+    "options": [
+      {
+        "text": "Snowflake schema",
+        "correct": false,
+        "rationale": "A snowflake adds further detail tables linked to the dimensions, which isn't described here."
+      },
+      {
+        "text": "Normalized transactional schema",
+        "correct": false,
+        "rationale": "A normalized transactional design splits data into many linked tables to record changes efficiently, with no central fact table."
+      },
+      {
+        "text": "Flat table layout",
+        "correct": false,
+        "rationale": "A flat layout keeps everything in one table, with no separate dimension tables around a fact table."
+      },
+      {
+        "text": "Star schema",
+        "correct": true,
+        "rationale": "A fact table with dimension tables around it is a star schema."
+      }
+    ],
+    "explanation": "Fact table plus dimensions is a star schema."
+  },
+  {
+    "id": "4.3-030",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.2"
+    ],
+    "services": [
+      "power-bi"
+    ],
+    "stem": "In a data model, a Product dimension table links to a Category table that holds extra detail. What kind of schema is this?",
+    "options": [
+      {
+        "text": "Snowflake schema",
+        "correct": true,
+        "rationale": "Dimension tables that relate further to extra detail tables make a snowflake schema."
+      },
+      {
+        "text": "Star schema",
+        "correct": false,
+        "rationale": "A star has a fact table with dimensions directly around it, without further detail tables off the dimensions."
+      },
+      {
+        "text": "Key-value layout",
+        "correct": false,
+        "rationale": "A key-value layout stores items by key and has no linked detail tables."
+      },
+      {
+        "text": "Delta schema",
+        "correct": false,
+        "rationale": "This isn't a schema design the course describes."
+      }
+    ],
+    "explanation": "A dimension linked to extra detail tables is a snowflake schema."
+  },
+  {
+    "id": "4.3-031",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.2"
+    ],
+    "services": [
+      "power-bi-desktop"
+    ],
+    "stem": "Mei Lin wants to link the ride fact table to the station dimension table so that Power BI can total rides by district. Where in Power BI Desktop are these relationships created?",
+    "options": [
+      {
+        "text": "In an Eventstream",
+        "correct": false,
+        "rationale": "An eventstream handles streaming data in Fabric and isn't where table relationships are defined."
+      },
+      {
+        "text": "In the Power BI phone app",
+        "correct": false,
+        "rationale": "The phone app is for consuming reports, not building models."
+      },
+      {
+        "text": "In Model view",
+        "correct": true,
+        "rationale": "The course says relationships between tables are created in Model view."
+      },
+      {
+        "text": "In a KQL queryset",
+        "correct": false,
+        "rationale": "KQL is the language for eventhouses and doesn't define Power BI relationships."
+      }
+    ],
+    "explanation": "Relationships between fact and dimension tables are defined in Power BI Desktop's Model view."
+  },
+  {
+    "id": "4.3-032",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.2"
+    ],
+    "services": [
+      "power-bi"
+    ],
+    "stem": "A council member wants to look at revenue by month and then drill down to see each day. Which data modeling feature enables this?",
+    "options": [
+      {
+        "text": "A scatter plot",
+        "correct": false,
+        "rationale": "A scatter plot is a chart type, not a model feature, and it relates two measures."
+      },
+      {
+        "text": "A hierarchy in the date dimension",
+        "correct": true,
+        "rationale": "A hierarchy is a set of levels, such as year, month and day, that lets users drill up or down."
+      },
+      {
+        "text": "A fact table",
+        "correct": false,
+        "rationale": "A fact table holds events and numbers; it doesn't provide drill levels."
+      },
+      {
+        "text": "A card visual",
+        "correct": false,
+        "rationale": "A card shows one figure and has no levels to drill through."
+      }
+    ],
+    "explanation": "Hierarchies provide the levels you drill through."
+  },
+  {
+    "id": "4.3-033",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.2"
+    ],
+    "services": [
+      "power-bi"
+    ],
+    "stem": "Why do most data models include a Time dimension?",
+    "options": [
+      {
+        "text": "So the model can store streaming events in order of arrival",
+        "correct": false,
+        "rationale": "Storing streams is not the role of a Time dimension."
+      },
+      {
+        "text": "So numbers can be aggregated across periods such as days, months and years",
+        "correct": true,
+        "rationale": "The time dimension lets you total measures across periods."
+      },
+      {
+        "text": "So the model can run on a phone instead of Windows",
+        "correct": false,
+        "rationale": "A Time dimension has nothing to do with device support."
+      },
+      {
+        "text": "So the report is refreshed automatically each night",
+        "correct": false,
+        "rationale": "Scheduled refresh is a Power BI service feature, not the purpose of a Time dimension."
+      }
+    ],
+    "explanation": "A Time dimension supports aggregation across periods."
+  },
+  {
+    "id": "4.3-034",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.2"
+    ],
+    "services": [
+      "power-bi-desktop"
+    ],
+    "stem": "In Model view, Mei Lin wants the revenue column to be shown as currency instead of a plain number. Which property should be changed?",
+    "options": [
+      {
+        "text": "The storage mode of the model",
+        "correct": false,
+        "rationale": "Storage mode decides how the model gets data, not how a value is displayed."
+      },
+      {
+        "text": "The hierarchy of the Time dimension",
+        "correct": false,
+        "rationale": "A hierarchy defines drill levels, not number formatting."
+      },
+      {
+        "text": "The relationship between fact and dimension",
+        "correct": false,
+        "rationale": "A relationship links tables; it doesn't format a column's values."
+      },
+      {
+        "text": "The display format of the column",
+        "correct": true,
+        "rationale": "Display format controls how values are shown, such as currency or a date style."
+      }
+    ],
+    "explanation": "Data type and display format are properties set in Model view."
+  },
+  {
+    "id": "4.3-035",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.2"
+    ],
+    "services": [
+      "onelake",
+      "power-bi"
+    ],
+    "stem": "Brightspoke keeps its data as Delta tables in OneLake. Which storage mode loads those tables directly into the model's memory, giving in-memory performance without copying the data into the model?",
+    "options": [
+      {
+        "text": "Direct Lake storage mode",
+        "correct": true,
+        "rationale": "It loads Delta tables from OneLake straight into memory without copying the data into the model."
+      },
+      {
+        "text": "Import storage mode",
+        "correct": false,
+        "rationale": "Import copies the data into the semantic model's in-memory store."
+      },
+      {
+        "text": "Framing",
+        "correct": false,
+        "rationale": "Framing is the lightweight refresh used by Direct Lake, not a storage mode itself."
+      },
+      {
+        "text": "Snowflake",
+        "correct": false,
+        "rationale": "This is a schema design, not a storage mode."
+      }
+    ],
+    "explanation": "Direct Lake is made for data that already sits in OneLake."
+  },
+  {
+    "id": "4.3-036",
+    "groupId": "4.3",
+    "kind": "multi",
+    "objectives": [
+      "4.3.2"
+    ],
+    "stem": "Which two items in a Brightspoke model are measures? Each correct answer presents part of the solution. (Select TWO.)",
+    "select": 2,
+    "options": [
+      {
+        "text": "Ride count",
+        "correct": true,
+        "rationale": "A numeric value that is counted and analyzed."
+      },
+      {
+        "text": "Total revenue",
+        "correct": true,
+        "rationale": "A numeric value that is added up."
+      },
+      {
+        "text": "Station district",
+        "correct": false,
+        "rationale": "It's an attribute you group by, so it's a dimension."
+      },
+      {
+        "text": "Membership plan",
+        "correct": false,
+        "rationale": "It's an attribute used to group riders, so it's a dimension."
+      },
+      {
+        "text": "Month name",
+        "correct": false,
+        "rationale": "It belongs to the Time dimension, used for grouping."
+      }
+    ],
+    "explanation": "Measures are numbers analyzed; dimensions are what you group or filter by."
+  },
+  {
+    "id": "4.3-037",
+    "groupId": "4.3",
+    "kind": "multi",
+    "objectives": [
+      "4.3.2"
+    ],
+    "stem": "Which two items in a Brightspoke model are dimensions? Each correct answer presents part of the solution. (Select TWO.)",
+    "select": 2,
+    "options": [
+      {
+        "text": "Revenue per ride",
+        "correct": false,
+        "rationale": "A numeric value you analyze, so it's a measure."
+      },
+      {
+        "text": "Station",
+        "correct": true,
+        "rationale": "An entity you group or filter the numbers by."
+      },
+      {
+        "text": "Ride duration in minutes",
+        "correct": false,
+        "rationale": "A numeric value you analyze, so it's a measure."
+      },
+      {
+        "text": "Date",
+        "correct": true,
+        "rationale": "The Time dimension groups numbers by period."
+      },
+      {
+        "text": "Number of rides per day",
+        "correct": false,
+        "rationale": "A calculated number to analyze, so it's a measure."
+      }
+    ],
+    "explanation": "Dimensions are the entities you slice the numbers by."
+  },
+  {
+    "id": "4.3-038",
+    "groupId": "4.3",
+    "kind": "multi",
+    "objectives": [
+      "4.3.1"
+    ],
+    "stem": "Which two tasks are done in Power BI Desktop? Each correct answer presents part of the solution. (Select TWO.)",
+    "select": 2,
+    "options": [
+      {
+        "text": "Ingest streaming IoT events for KQL queries",
+        "correct": false,
+        "rationale": "That's an eventstream and an eventhouse in Fabric Real-Time Intelligence."
+      },
+      {
+        "text": "Import data from many sources and organize it into a data model",
+        "correct": true,
+        "rationale": "Desktop is where data is imported and modeled."
+      },
+      {
+        "text": "Create reports with interactive visuals",
+        "correct": true,
+        "rationale": "Desktop is the report authoring tool."
+      },
+      {
+        "text": "Read dashboards on a mobile device in the field",
+        "correct": false,
+        "rationale": "That's the Power BI phone app."
+      },
+      {
+        "text": "Schedule refreshes of published data in the cloud",
+        "correct": false,
+        "rationale": "Scheduled refresh is a Power BI service feature."
+      }
+    ],
+    "explanation": "Build in Desktop; publish, schedule and share in the service; consume in a browser or on the phone app.",
+    "services": [
+      "power-bi-desktop"
+    ]
+  },
+  {
+    "id": "4.3-039",
+    "groupId": "4.3",
+    "kind": "multi",
+    "objectives": [
+      "4.3.1"
+    ],
+    "stem": "Which two tasks are done in the Power BI service? Each correct answer presents part of the solution. (Select TWO.)",
+    "select": 2,
+    "options": [
+      {
+        "text": "Ingest device telemetry from bikes",
+        "correct": false,
+        "rationale": "That is an Event Hubs, IoT Hub or eventstream job."
+      },
+      {
+        "text": "Read reports offline in a Windows-only application on a laptop",
+        "correct": false,
+        "rationale": "Desktop is a build tool, and the stated tasks are cloud features."
+      },
+      {
+        "text": "Create the first version of the model by importing data from many sources in a Windows application",
+        "correct": false,
+        "rationale": "That's Desktop."
+      },
+      {
+        "text": "Schedule refreshes of the underlying data",
+        "correct": true,
+        "rationale": "The service can refresh data on a schedule."
+      },
+      {
+        "text": "Share reports and bundle them into dashboards and apps",
+        "correct": true,
+        "rationale": "Sharing and bundling are service features."
+      }
+    ],
+    "explanation": "The Power BI service publishes, refreshes and shares.",
+    "services": [
+      "power-bi-service"
+    ]
+  },
+  {
+    "id": "4.3-040",
+    "groupId": "4.3",
+    "kind": "multi",
+    "objectives": [
+      "4.3.1"
+    ],
+    "stem": "Which two capabilities does Copilot in Power BI provide? Each correct answer presents part of the solution. (Select TWO.)",
+    "select": 2,
+    "options": [
+      {
+        "text": "Summarize a report in plain language",
+        "correct": true,
+        "rationale": "This is a capability listed in the course."
+      },
+      {
+        "text": "Ingest streaming events into an eventhouse",
+        "correct": false,
+        "rationale": "Ingestion is an eventstream task in Fabric."
+      },
+      {
+        "text": "Replace the Windows requirement of Power BI Desktop",
+        "correct": false,
+        "rationale": "Copilot doesn't change what Desktop is."
+      },
+      {
+        "text": "Load Delta tables into memory through framing",
+        "correct": false,
+        "rationale": "That belongs to Direct Lake mode."
+      },
+      {
+        "text": "Write DAX from a natural-language description",
+        "correct": true,
+        "rationale": "This is also a listed capability."
+      }
+    ],
+    "explanation": "Copilot can summarize reports, create report pages and write DAX.",
+    "services": [
+      "power-bi"
+    ]
+  },
+  {
+    "id": "4.3-041",
+    "groupId": "4.3",
+    "kind": "multi",
+    "objectives": [
+      "4.3.3"
+    ],
+    "stem": "Which two pairings of question and visual are appropriate? Each correct answer presents part of the solution. (Select TWO.)",
+    "select": 2,
+    "options": [
+      {
+        "text": "Ride distance against duration, shown with a pie chart",
+        "correct": false,
+        "rationale": "A relationship between two measures suits a scatter plot."
+      },
+      {
+        "text": "Rides per day across a month, shown with a line chart",
+        "correct": true,
+        "rationale": "A trend over time suits a line chart."
+      },
+      {
+        "text": "Total revenue this month, shown with a scatter plot",
+        "correct": false,
+        "rationale": "One headline figure suits a card."
+      },
+      {
+        "text": "Rides by district, shown with a card",
+        "correct": false,
+        "rationale": "Values for places suit a map, and a card shows one figure."
+      },
+      {
+        "text": "Share of revenue by plan, shown with a pie chart",
+        "correct": true,
+        "rationale": "Parts of a total suit a pie chart."
+      }
+    ],
+    "explanation": "Match the question to the visual: trend is a line, share is a pie, relationship is a scatter, place is a map, single figure is a card.",
+    "services": [
+      "power-bi"
+    ]
+  },
+  {
+    "id": "4.3-042",
+    "groupId": "4.3",
+    "kind": "multi",
+    "objectives": [
+      "4.3.1"
+    ],
+    "stem": "Which two Power BI features are AI-driven? Each correct answer presents part of the solution. (Select TWO.)",
+    "select": 2,
+    "options": [
+      {
+        "text": "Key influencers",
+        "correct": true,
+        "rationale": "It shows which factors most strongly drive a metric."
+      },
+      {
+        "text": "Card",
+        "correct": false,
+        "rationale": "A card shows one figure and isn't AI-driven."
+      },
+      {
+        "text": "Map",
+        "correct": false,
+        "rationale": "A map shows geography and isn't AI-driven."
+      },
+      {
+        "text": "Decomposition tree",
+        "correct": true,
+        "rationale": "It lets you drill down to see what contributes to a value."
+      },
+      {
+        "text": "Table",
+        "correct": false,
+        "rationale": "A table lists values and isn't AI-driven."
+      }
+    ],
+    "explanation": "Smart narrative, key influencers, the decomposition tree and Copilot are the AI help the course lists.",
+    "services": [
+      "power-bi"
+    ]
+  },
+  {
+    "id": "4.3-043",
+    "groupId": "4.3",
+    "kind": "multi",
+    "objectives": [
+      "4.3.2"
+    ],
+    "stem": "Which two statements about hierarchies in a data model are true? Each correct answer presents part of the solution. (Select TWO.)",
+    "select": 2,
+    "options": [
+      {
+        "text": "Days grouped into months and months into years form a hierarchy in the Time dimension",
+        "correct": true,
+        "rationale": "This is the course's date example."
+      },
+      {
+        "text": "A hierarchy is a type of chart that plots two measures",
+        "correct": false,
+        "rationale": "A scatter plot does that; a hierarchy isn't a chart."
+      },
+      {
+        "text": "A hierarchy is a set of levels in a dimension that lets users drill up or down",
+        "correct": true,
+        "rationale": "That is the definition."
+      },
+      {
+        "text": "A hierarchy is a numeric value that is added up or averaged",
+        "correct": false,
+        "rationale": "That describes a measure."
+      },
+      {
+        "text": "A hierarchy is the link between a fact table and a dimension table",
+        "correct": false,
+        "rationale": "That is a relationship."
+      }
+    ],
+    "explanation": "A hierarchy gives drill levels, such as year, month and day."
+  },
+  {
+    "id": "4.3-044",
+    "groupId": "4.3",
+    "kind": "multi",
+    "objectives": [
+      "4.3.2"
+    ],
+    "stem": "Which three statements about Direct Lake mode are true? Each correct answer presents part of the solution. (Select THREE.)",
+    "select": 3,
+    "options": [
+      {
+        "text": "It gives in-memory performance without copying the data into the model",
+        "correct": true,
+        "rationale": "The data isn't copied into the model."
+      },
+      {
+        "text": "It loads Delta tables from OneLake directly into memory",
+        "correct": true,
+        "rationale": "That is how the course describes it."
+      },
+      {
+        "text": "It can be used only in the Power BI phone app",
+        "correct": false,
+        "rationale": "Direct Lake is a storage mode for models, not a phone app feature."
+      },
+      {
+        "text": "It works only for data held in Azure Files shares",
+        "correct": false,
+        "rationale": "It's for data in OneLake Delta tables."
+      },
+      {
+        "text": "It copies all the data into an in-memory columnar store called VertiPaq",
+        "correct": false,
+        "rationale": "That describes Import mode."
+      },
+      {
+        "text": "A lightweight refresh called framing points the model at the latest data",
+        "correct": true,
+        "rationale": "Framing is how it picks up new data."
+      }
+    ],
+    "explanation": "Direct Lake reads Delta tables in OneLake straight into memory; Import copies data into VertiPaq.",
+    "services": [
+      "onelake",
+      "power-bi"
+    ]
+  },
+  {
+    "id": "4.3-045",
+    "groupId": "4.3",
+    "kind": "multi",
+    "objectives": [
+      "4.3.1"
+    ],
+    "stem": "Which three components are the typical Power BI workflow stages: build, publish and share, and consume? Each correct answer presents part of the solution. (Select THREE.)",
+    "select": 3,
+    "options": [
+      {
+        "text": "Fabric Activator",
+        "correct": false,
+        "rationale": "It triggers actions on streaming data and isn't a Power BI stage."
+      },
+      {
+        "text": "A Fabric eventstream",
+        "correct": false,
+        "rationale": "It ingests streaming data and isn't a Power BI stage."
+      },
+      {
+        "text": "Azure Event Hubs",
+        "correct": false,
+        "rationale": "It ingests events and isn't a Power BI stage."
+      },
+      {
+        "text": "Power BI Desktop",
+        "correct": true,
+        "rationale": "Used to build the model and reports."
+      },
+      {
+        "text": "The Power BI phone app",
+        "correct": true,
+        "rationale": "Used to consume reports on a mobile device."
+      },
+      {
+        "text": "The Power BI service",
+        "correct": true,
+        "rationale": "Used to publish, refresh, share and view."
+      }
+    ],
+    "explanation": "Build in Desktop, publish and share in the service, consume in a browser or on the phone app.",
+    "services": [
+      "power-bi"
+    ]
+  },
+  {
+    "id": "4.3-046",
+    "groupId": "4.3",
+    "kind": "multi",
+    "objectives": [
+      "4.3.2"
+    ],
+    "stem": "Which two statements about a Power BI semantic model are true? Each correct answer presents part of the solution. (Select TWO.)",
+    "select": 2,
+    "options": [
+      {
+        "text": "It has to be rebuilt from scratch for every report page",
+        "correct": false,
+        "rationale": "Models can be shared across reports, not rebuilt per page."
+      },
+      {
+        "text": "It can contain only one table",
+        "correct": false,
+        "rationale": "A model is built from related tables."
+      },
+      {
+        "text": "It can be shared across several reports in Microsoft Fabric",
+        "correct": true,
+        "rationale": "The course says a semantic model can be shared across reports."
+      },
+      {
+        "text": "It structures related tables so the data can be analyzed, and defines measures and hierarchies",
+        "correct": true,
+        "rationale": "That's what the model defines."
+      },
+      {
+        "text": "It is the same thing as a Real-Time Dashboard",
+        "correct": false,
+        "rationale": "A dashboard displays data; a semantic model structures it."
+      }
+    ],
+    "explanation": "A semantic model is a set of related tables plus the measures and hierarchies for analysis.",
+    "services": [
+      "power-bi"
+    ]
+  },
+  {
+    "id": "4.3-047",
+    "groupId": "4.3",
+    "kind": "yesno",
+    "objectives": [
+      "4.3.1"
+    ],
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "statements": [
+      {
+        "text": "Power BI Desktop is a Windows application.",
+        "answer": true,
+        "rationale": "That's how the course describes it."
+      },
+      {
+        "text": "Power BI Desktop is a cloud service where reports are scheduled for refresh.",
+        "answer": false,
+        "rationale": "Scheduled refresh belongs to the Power BI service."
+      },
+      {
+        "text": "The Power BI phone app is used to consume reports and dashboards.",
+        "answer": true,
+        "rationale": "The phone app is for viewing."
+      }
+    ],
+    "explanation": "Desktop builds; the service publishes and refreshes; the phone app consumes.",
+    "services": [
+      "power-bi-desktop"
+    ]
+  },
+  {
+    "id": "4.3-048",
+    "groupId": "4.3",
+    "kind": "yesno",
+    "objectives": [
+      "4.3.1"
+    ],
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "statements": [
+      {
+        "text": "The Power BI service can schedule refreshes of the data behind published reports.",
+        "answer": true,
+        "rationale": "A service feature."
+      },
+      {
+        "text": "The Power BI service can bundle related reports into dashboards and apps.",
+        "answer": true,
+        "rationale": "A service feature."
+      },
+      {
+        "text": "Editing a report in the service offers everything Power BI Desktop offers.",
+        "answer": false,
+        "rationale": "Editing in the service is limited compared with Desktop."
+      }
+    ],
+    "explanation": "The service shares and refreshes; it can do basic edits, but Desktop is the full authoring tool.",
+    "services": [
+      "power-bi-service"
+    ]
+  },
+  {
+    "id": "4.3-049",
+    "groupId": "4.3",
+    "kind": "yesno",
+    "objectives": [
+      "4.3.2"
+    ],
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "statements": [
+      {
+        "text": "A measure is a numeric value you want to analyze, such as revenue.",
+        "answer": true,
+        "rationale": "That's the definition."
+      },
+      {
+        "text": "A dimension is something you group or filter measures by, such as station.",
+        "answer": true,
+        "rationale": "That's the definition."
+      },
+      {
+        "text": "A fact table holds descriptive attributes with a unique key on each row.",
+        "answer": false,
+        "rationale": "That's a dimension table; a fact table records events and their numbers."
+      }
+    ],
+    "explanation": "Measures are analyzed, dimensions slice them, fact tables hold events."
+  },
+  {
+    "id": "4.3-050",
+    "groupId": "4.3",
+    "kind": "yesno",
+    "objectives": [
+      "4.3.2"
+    ],
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "statements": [
+      {
+        "text": "A fact table related to dimension tables forms a star schema.",
+        "answer": true,
+        "rationale": "Fact in the middle, dimensions around it."
+      },
+      {
+        "text": "A Product dimension linked to a further Category table makes a snowflake schema.",
+        "answer": true,
+        "rationale": "Dimensions that relate to extra detail tables make a snowflake."
+      },
+      {
+        "text": "A star schema contains dimension tables but no fact table.",
+        "answer": false,
+        "rationale": "Every star schema has a fact table in the middle."
+      }
+    ],
+    "explanation": "Star and snowflake are table layouts for models."
+  },
+  {
+    "id": "4.3-051",
+    "groupId": "4.3",
+    "kind": "yesno",
+    "objectives": [
+      "4.3.2"
+    ],
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "statements": [
+      {
+        "text": "Day, month and year in the Time dimension can form a hierarchy.",
+        "answer": true,
+        "rationale": "This is a course example."
+      },
+      {
+        "text": "A hierarchy is a type of visual.",
+        "answer": false,
+        "rationale": "It's a set of levels in a dimension."
+      },
+      {
+        "text": "Relationships between tables are created in Model view in Power BI Desktop.",
+        "answer": true,
+        "rationale": "This is where fact and dimension tables are linked."
+      }
+    ],
+    "explanation": "Hierarchies and relationships are modeling features, not charts."
+  },
+  {
+    "id": "4.3-052",
+    "groupId": "4.3",
+    "kind": "yesno",
+    "objectives": [
+      "4.3.3"
+    ],
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "statements": [
+      {
+        "text": "A scatter plot shows the relationship between two numeric measures.",
+        "answer": true,
+        "rationale": "That's what it is best for."
+      },
+      {
+        "text": "A pie chart is the best choice for showing a trend over time.",
+        "answer": false,
+        "rationale": "A line chart is for trends; a pie shows proportions of a total."
+      },
+      {
+        "text": "A map shows values for places or geographic areas.",
+        "answer": true,
+        "rationale": "That's its purpose."
+      }
+    ],
+    "explanation": "Match the chart to the question."
+  },
+  {
+    "id": "4.3-053",
+    "groupId": "4.3",
+    "kind": "yesno",
+    "objectives": [
+      "4.3.2"
+    ],
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "statements": [
+      {
+        "text": "Import mode holds data in an in-memory columnar store called VertiPaq.",
+        "answer": true,
+        "rationale": "Import copies data into the model's store."
+      },
+      {
+        "text": "Direct Lake mode copies all the data into the semantic model.",
+        "answer": false,
+        "rationale": "It loads Delta tables from OneLake into memory without copying the data into the model."
+      },
+      {
+        "text": "Framing is a lightweight refresh that points a Direct Lake model at the latest data.",
+        "answer": true,
+        "rationale": "That's how a Direct Lake model sees new data."
+      }
+    ],
+    "explanation": "Import copies; Direct Lake loads from OneLake.",
+    "services": [
+      "onelake",
+      "power-bi"
+    ]
+  },
+  {
+    "id": "4.3-054",
+    "groupId": "4.3",
+    "kind": "yesno",
+    "objectives": [
+      "4.3.1"
+    ],
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "statements": [
+      {
+        "text": "The Q&A visual is being retired in February 2027.",
+        "answer": true,
+        "rationale": "The course says so."
+      },
+      {
+        "text": "Copilot is the recommended replacement for the Q&A visual.",
+        "answer": true,
+        "rationale": "The course names Copilot as the replacement."
+      },
+      {
+        "text": "The custom smart narrative requires a Copilot license.",
+        "answer": false,
+        "rationale": "The course says the custom smart narrative is available without one."
+      }
+    ],
+    "explanation": "Q&A is being retired; custom smart narrative needs no Copilot license, but the Copilot mode of the Narrative visual does.",
+    "services": [
+      "power-bi"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-fundamentals-data-visualization/2-power-bi"
+    ]
+  },
+  {
+    "id": "4.3-055",
+    "groupId": "4.3",
+    "kind": "dropdown",
+    "objectives": [
+      "4.3.1"
+    ],
+    "stem": "Complete the sentence.",
+    "template": "Mei Lin builds reports in {{1}}, which is a Windows application. The reports are published to the {{2}}, where users can view them in a browser, and managers read them on the go in the {{3}}.",
+    "blanks": [
+      {
+        "options": [
+          "Power BI Desktop",
+          "Power BI phone app",
+          "Azure Event Hubs"
+        ],
+        "answer": "Power BI Desktop"
+      },
+      {
+        "options": [
+          "Power BI service",
+          "Power BI Desktop",
+          "Fabric eventhouse"
+        ],
+        "answer": "Power BI service"
+      },
+      {
+        "options": [
+          "Power BI phone app",
+          "Power BI Desktop",
+          "Fabric eventstream"
+        ],
+        "answer": "Power BI phone app"
+      }
+    ],
+    "explanation": "Build in Desktop, publish to the service, consume in a browser or on the phone app."
+  },
+  {
+    "id": "4.3-056",
+    "groupId": "4.3",
+    "kind": "dropdown",
+    "objectives": [
+      "4.3.2"
+    ],
+    "stem": "Complete the sentence.",
+    "template": "In 'total revenue by membership plan', revenue is a {{1}} and plan is a {{2}}. A table that records each ride with its numbers is a {{3}}.",
+    "blanks": [
+      {
+        "options": [
+          "measure",
+          "dimension",
+          "hierarchy"
+        ],
+        "answer": "measure"
+      },
+      {
+        "options": [
+          "dimension",
+          "measure",
+          "relationship"
+        ],
+        "answer": "dimension"
+      },
+      {
+        "options": [
+          "fact table",
+          "dimension table",
+          "Time dimension"
+        ],
+        "answer": "fact table"
+      }
+    ],
+    "explanation": "Revenue is analyzed (measure); plan groups it (dimension); rides with numbers are a fact table."
+  },
+  {
+    "id": "4.3-057",
+    "groupId": "4.3",
+    "kind": "dropdown",
+    "objectives": [
+      "4.3.2"
+    ],
+    "stem": "Complete the sentence.",
+    "template": "A fact table related to dimension tables forms a {{1}} schema. If the dimensions link to further detail tables, it is a {{2}} schema. Days grouped into months and years form a {{3}}.",
+    "blanks": [
+      {
+        "options": [
+          "star",
+          "snowflake",
+          "flat table"
+        ],
+        "answer": "star"
+      },
+      {
+        "options": [
+          "snowflake",
+          "star",
+          "normalized"
+        ],
+        "answer": "snowflake"
+      },
+      {
+        "options": [
+          "hierarchy",
+          "measure",
+          "card"
+        ],
+        "answer": "hierarchy"
+      }
+    ],
+    "explanation": "Star: fact plus dimensions. Snowflake: dimensions linked to extra detail tables. Hierarchy: drillable levels."
+  },
+  {
+    "id": "4.3-058",
+    "groupId": "4.3",
+    "kind": "dropdown",
+    "objectives": [
+      "4.3.3"
+    ],
+    "stem": "Complete the sentence.",
+    "template": "To spot a relationship between ride distance and ride duration, Mei Lin uses a {{1}}. To show rides by district on a city plan, a {{2}}. To show one total revenue figure, a {{3}}.",
+    "blanks": [
+      {
+        "options": [
+          "scatter plot",
+          "pie chart",
+          "line chart"
+        ],
+        "answer": "scatter plot"
+      },
+      {
+        "options": [
+          "map",
+          "table",
+          "card"
+        ],
+        "answer": "map"
+      },
+      {
+        "options": [
+          "card",
+          "map",
+          "scatter plot"
+        ],
+        "answer": "card"
+      }
+    ],
+    "explanation": "Two measures: scatter. Place: map. One key figure: card."
+  },
+  {
+    "id": "4.3-059",
+    "groupId": "4.3",
+    "kind": "dropdown",
+    "objectives": [
+      "4.3.2"
+    ],
+    "stem": "Complete the sentence.",
+    "template": "{{1}} mode copies data into an in-memory columnar store. {{2}} mode loads Delta tables from OneLake into memory without copying them into the model. The lightweight refresh that points it at the latest data is called {{3}}.",
+    "blanks": [
+      {
+        "options": [
+          "Import",
+          "Direct Lake",
+          "Snowflake"
+        ],
+        "answer": "Import"
+      },
+      {
+        "options": [
+          "Direct Lake",
+          "Import",
+          "Star"
+        ],
+        "answer": "Direct Lake"
+      },
+      {
+        "options": [
+          "framing",
+          "drilling",
+          "decomposition"
+        ],
+        "answer": "framing"
+      }
+    ],
+    "explanation": "Import copies; Direct Lake reads from OneLake; framing refreshes the pointer.",
+    "services": [
+      "onelake"
+    ]
+  },
+  {
+    "id": "4.3-060",
+    "groupId": "4.3",
+    "kind": "dropdown",
+    "objectives": [
+      "4.3.1"
+    ],
+    "stem": "Complete the sentence.",
+    "template": "The {{1}} visual shows which factors most strongly drive a metric, the {{2}} lets you drill down across several dimensions, and {{3}} can summarize a report in plain language.",
+    "blanks": [
+      {
+        "options": [
+          "key influencers",
+          "card",
+          "map"
+        ],
+        "answer": "key influencers"
+      },
+      {
+        "options": [
+          "decomposition tree",
+          "scatter plot",
+          "table"
+        ],
+        "answer": "decomposition tree"
+      },
+      {
+        "options": [
+          "Copilot in Power BI",
+          "Azure Event Hubs",
+          "Activator"
+        ],
+        "answer": "Copilot in Power BI"
+      }
+    ],
+    "explanation": "These are the AI features the course lists for Power BI.",
+    "services": [
+      "power-bi"
+    ]
+  },
+  {
+    "id": "4.3-061",
+    "groupId": "4.3",
+    "kind": "match",
+    "objectives": [
+      "4.3.3"
+    ],
+    "services": [
+      "power-bi"
+    ],
+    "stem": "Match each Brightspoke question to the Power BI visual that fits it best.",
+    "pairs": [
+      {
+        "target": "How did rides per day change over September?",
+        "value": "Line chart"
+      },
+      {
+        "target": "How do rides compare across stations?",
+        "value": "Bar or column chart"
+      },
+      {
+        "target": "What share of revenue does each plan bring in?",
+        "value": "Pie chart"
+      },
+      {
+        "target": "Do longer distances go with longer durations?",
+        "value": "Scatter plot"
+      },
+      {
+        "target": "Where are the most rides started?",
+        "value": "Map"
+      }
+    ],
+    "distractors": [
+      "Card"
+    ],
+    "explanation": "Each question matches the visual built for it: trend, comparison, share, relationship and place. A card is for one figure, which none of these asks for."
+  },
+  {
+    "id": "4.3-062",
+    "groupId": "4.3",
+    "kind": "match",
+    "objectives": [
+      "4.3.1"
+    ],
+    "services": [
+      "power-bi"
+    ],
+    "stem": "Match each Power BI tool to the task it is used for.",
+    "pairs": [
+      {
+        "target": "Import data and build the model and report",
+        "value": "Power BI Desktop"
+      },
+      {
+        "target": "Publish reports and schedule data refreshes",
+        "value": "Power BI service"
+      },
+      {
+        "target": "Read dashboards on a mobile device",
+        "value": "Power BI phone app"
+      }
+    ],
+    "distractors": [
+      "Fabric Activator"
+    ],
+    "explanation": "Build in Desktop, publish and refresh in the service, consume on the phone app. Activator is a Real-Time Intelligence item."
+  },
+  {
+    "id": "4.3-063",
+    "groupId": "4.3",
+    "kind": "match",
+    "objectives": [
+      "4.3.2"
+    ],
+    "services": [
+      "power-bi"
+    ],
+    "stem": "Match each term to its description.",
+    "pairs": [
+      {
+        "target": "Measure",
+        "value": "A numeric value you analyze, such as revenue"
+      },
+      {
+        "target": "Dimension",
+        "value": "An entity you group or filter the numbers by, such as station"
+      },
+      {
+        "target": "Fact table",
+        "value": "One row per recorded event, such as a ride, with its numbers"
+      },
+      {
+        "target": "Hierarchy",
+        "value": "Levels that let you drill from year to month to day"
+      },
+      {
+        "target": "Relationship",
+        "value": "A link between two tables created through matching keys"
+      }
+    ],
+    "distractors": [
+      "A chart that plots two measures against each other"
+    ],
+    "explanation": "The five terms are the building blocks of a data model. The scatter plot description is a visual, not a modeling term."
+  },
+  {
+    "id": "4.3-064",
+    "groupId": "4.3",
+    "kind": "match",
+    "objectives": [
+      "4.3.1"
+    ],
+    "services": [
+      "power-bi"
+    ],
+    "stem": "Match each Power BI AI feature to what it does.",
+    "pairs": [
+      {
+        "target": "Key influencers",
+        "value": "Shows which factors most strongly drive a chosen metric"
+      },
+      {
+        "target": "Decomposition tree",
+        "value": "Drills down across several dimensions to see what contributes to a value"
+      },
+      {
+        "target": "Smart narrative",
+        "value": "Generates a text summary that updates as the data changes"
+      },
+      {
+        "target": "Copilot in Power BI",
+        "value": "Writes DAX from a natural-language description"
+      }
+    ],
+    "distractors": [
+      "Lets users type a question and get a visual, and is being retired in February 2027"
+    ],
+    "explanation": "Each feature has a distinct job. The last description is the Q&A visual, which is being retired and fits none of the four.",
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-fundamentals-data-visualization/2-power-bi"
+    ]
+  },
+  {
+    "id": "4.3-065",
+    "groupId": "4.3",
+    "kind": "match",
+    "objectives": [
+      "4.3.2"
+    ],
+    "services": [
+      "power-bi"
+    ],
+    "stem": "Match each part of the Brightspoke model to its role.",
+    "pairs": [
+      {
+        "target": "The ride amount column",
+        "value": "Measure"
+      },
+      {
+        "target": "The station district column",
+        "value": "Dimension attribute"
+      },
+      {
+        "target": "Year, month and day levels in the date table",
+        "value": "Hierarchy"
+      },
+      {
+        "target": "A key in the ride table matching a key in the station table",
+        "value": "Relationship"
+      }
+    ],
+    "distractors": [
+      "Storage mode"
+    ],
+    "explanation": "Amount is analyzed, district groups, the date levels allow drilling, and matching keys link the tables. Storage mode is how the model gets its data."
+  },
+  {
+    "id": "4.3-066",
+    "groupId": "4.3",
+    "kind": "order",
+    "objectives": [
+      "4.3.1"
+    ],
+    "services": [
+      "power-bi"
+    ],
+    "stem": "Put the typical Power BI workflow in order.",
+    "steps": [
+      "Import data and build the data model in Power BI Desktop",
+      "Create the report's interactive visuals in Desktop",
+      "Publish the report to the Power BI service",
+      "Users open the report in a browser or on the phone app"
+    ],
+    "distractors": [
+      "Install Power BI Desktop on the phone"
+    ],
+    "explanation": "Build, publish and share, then consume. Desktop is a Windows application and isn't installed on the phone app."
+  },
+  {
+    "id": "4.3-067",
+    "groupId": "4.3",
+    "kind": "order",
+    "objectives": [
+      "4.3.1"
+    ],
+    "services": [
+      "power-bi"
+    ],
+    "stem": "Brightspoke's reporting path starts with data in the warehouse. Put these steps in order.",
+    "steps": [
+      "Tomás Herrera's nightly batch loads summarized rides into the star schema",
+      "Mei Lin relates the tables and defines measures in the model",
+      "Mei Lin builds the visuals in Power BI Desktop",
+      "The report is published to the Power BI service"
+    ],
+    "explanation": "Data first, then the model, the visuals and finally publishing."
+  },
+  {
+    "id": "4.3-068",
+    "groupId": "4.3",
+    "kind": "order",
+    "objectives": [
+      "4.3.2"
+    ],
+    "services": [
+      "power-bi"
+    ],
+    "stem": "Put the levels of a date hierarchy in order from the highest level to the lowest.",
+    "steps": [
+      "Year",
+      "Month",
+      "Day"
+    ],
+    "explanation": "A hierarchy lets viewers drill down from years to months to days."
+  },
+  {
+    "id": "4.3-069",
+    "groupId": "4.3",
+    "kind": "order",
+    "objectives": [
+      "4.3.1"
+    ],
+    "services": [
+      "power-bi"
+    ],
+    "stem": "Visualization is the final step of a business intelligence solution. Put these stages in order.",
+    "steps": [
+      "Data is collected",
+      "Data is cleaned",
+      "Data is stored",
+      "Data is visualized in Power BI"
+    ],
+    "explanation": "The course describes visualization as the step that follows collecting, cleaning and storing the data."
+  },
+  {
+    "id": "4.3-070",
+    "groupId": "4.3",
+    "kind": "case",
+    "services": [
+      "power-bi"
+    ],
+    "scenario": [
+      {
+        "heading": "Overview",
+        "body": "Brightspoke reports to the city council each month. Mei Lin, the data analyst, builds the reports with Power BI."
+      },
+      {
+        "heading": "Existing environment",
+        "body": "Ride data is in a star schema in a Fabric warehouse backed by OneLake. The ride table has one row per ride with the amount, duration and distance. Related tables describe the station, rider and date."
+      },
+      {
+        "heading": "Requirements",
+        "body": "The council wants to see how revenue changed during the month, rides by district on a map, and to drill from month to day. Mei Lin works on a Windows laptop. Managers want to read the report on their phones."
+      }
+    ],
+    "parts": [
+      {
+        "kind": "single",
+        "objectives": [
+          "4.3.3"
+        ],
+        "stem": "Which visual should the report use to show how revenue changed each day of the month?",
+        "options": [
+          {
+            "text": "Pie chart, showing each category's share of a total",
+            "correct": false,
+            "rationale": "A pie shows shares of a total, not change across days."
+          },
+          {
+            "text": "Card, showing one figure",
+            "correct": false,
+            "rationale": "A card shows one figure only."
+          },
+          {
+            "text": "Line chart, showing a trend over time",
+            "correct": true,
+            "rationale": "A line chart shows a trend over time."
+          },
+          {
+            "text": "Map, showing places",
+            "correct": false,
+            "rationale": "The need is about time, not geography."
+          }
+        ],
+        "explanation": "Change over time is a line chart."
+      },
+      {
+        "kind": "single",
+        "objectives": [
+          "4.3.3"
+        ],
+        "stem": "Which visual should show the number of rides started in each district on a city plan?",
+        "options": [
+          {
+            "text": "Line chart, plotting change over time",
+            "correct": false,
+            "rationale": "A line chart is for trends over time."
+          },
+          {
+            "text": "Scatter plot, relating two measures",
+            "correct": false,
+            "rationale": "A scatter plot relates two measures; it doesn't show districts on a plan of the city."
+          },
+          {
+            "text": "Card, showing one figure",
+            "correct": false,
+            "rationale": "A card shows one figure."
+          },
+          {
+            "text": "Map, plotting values on locations",
+            "correct": true,
+            "rationale": "A map shows values for places or geographic areas."
+          }
+        ],
+        "explanation": "Places call for a map."
+      },
+      {
+        "kind": "single",
+        "objectives": [
+          "4.3.1"
+        ],
+        "stem": "Where should Mei Lin build the model and the report?",
+        "options": [
+          {
+            "text": "Power BI Desktop",
+            "correct": true,
+            "rationale": "It's the Windows application for importing data, modeling and creating reports."
+          },
+          {
+            "text": "The Power BI phone app",
+            "correct": false,
+            "rationale": "The phone app is for consuming reports."
+          },
+          {
+            "text": "A Fabric eventstream",
+            "correct": false,
+            "rationale": "An eventstream ingests streaming data and doesn't build reports."
+          },
+          {
+            "text": "Fabric Activator",
+            "correct": false,
+            "rationale": "Activator triggers alerts and doesn't build reports."
+          }
+        ],
+        "explanation": "Desktop is where reports are built."
+      },
+      {
+        "kind": "yesno",
+        "objectives": [
+          "4.3.2"
+        ],
+        "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+        "statements": [
+          {
+            "text": "Revenue is a measure and plan is a dimension in the report 'revenue by plan'.",
+            "answer": true,
+            "rationale": "Revenue is the number analyzed; plan is what it is grouped by."
+          },
+          {
+            "text": "The ride table, with one row per ride and its numbers, is a dimension table.",
+            "answer": false,
+            "rationale": "It's a fact table."
+          },
+          {
+            "text": "The ride table related directly to date, station and rider tables forms a star schema.",
+            "answer": true,
+            "rationale": "A fact table with dimensions around it is a star schema."
+          }
+        ],
+        "explanation": "The ride table is the fact table, and station, rider and date are dimensions."
+      },
+      {
+        "kind": "dropdown",
+        "objectives": [
+          "4.3.2"
+        ],
+        "stem": "Complete the sentence.",
+        "template": "The council wants to start at revenue by month and drill to each day, which needs a {{1}} in the date table. Data in OneLake can be read with {{2}} mode, which avoids copying the data and uses {{3}} to point to the latest data.",
+        "blanks": [
+          {
+            "options": [
+              "hierarchy",
+              "measure",
+              "scatter plot"
+            ],
+            "answer": "hierarchy"
+          },
+          {
+            "options": [
+              "Direct Lake",
+              "Import",
+              "snowflake"
+            ],
+            "answer": "Direct Lake"
+          },
+          {
+            "options": [
+              "framing",
+              "VertiPaq",
+              "drilling"
+            ],
+            "answer": "framing"
+          }
+        ],
+        "explanation": "A hierarchy enables drilling; Direct Lake uses framing to see the latest data."
+      }
+    ]
+  }
+]

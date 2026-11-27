@@ -35,4 +35,4 @@ for (const d of DOMAINS) {
 }
 const extended = EXTENDED_KINDS.reduce((n, k) => n + (kinds[k] ?? 0), 0)
 console.log(`\nQuestions: ${have} / ${BANK_TARGET} (${Math.round((have / BANK_TARGET) * 100)}%)`)
-console.log(`Kinds: ${JSON.stringify(kinds)}; extended ${items.length ? Math.round((extended / items.length) * 100) : 0}% (target ~20%)`)
+console.log(`Kinds: ${JSON.stringify(kinds)}; extended ${items.length ? Math.round((extended / items.length) * 100) : 0}% (target ~15%: about 45 match, 35 order, 12 case)`)
