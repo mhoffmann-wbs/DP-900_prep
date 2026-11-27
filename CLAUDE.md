@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project status
 
-Phase 0 (scaffold) is done. It covers the tooling, the Pages deploy, the blueprint, the service catalog, the item schema, the content tests and scripts, and a home page showing the skills measured. The quiz engine, SQL runtime, lessons, question bank, progress store and Explore pillar don't exist yet. **`PLAN.md` is the build plan and sets the order of work.** It records the decisions made, the blueprint → content map, the item kinds, the SQL runtime, the Explore pillar and the phases. As parts get built, describe them here (commands, file layout, gotchas), and mark phases done in `PLAN.md` §8 with the date.
+Phase 0 (scaffold) and phase 1 (quiz engine) are done. They cover the tooling, the Pages deploy, the blueprint, the service catalog, the item schema, and the content tests and scripts. They also cover practice, the question bank browser, the mock exam with partial-credit scoring, the progress store and page, and 7 seed items (one per kind). The SQL runtime, lessons, the full bank and the Explore pillar don't exist yet. **`PLAN.md` is the build plan and sets the order of work.** It records the decisions made, the blueprint → content map, the item kinds, the SQL runtime, the Explore pillar and the phases. As parts get built, describe them here (commands, file layout, gotchas), and mark phases done in `PLAN.md` §8 with the date.
 
 ## Purpose
 
@@ -34,7 +34,8 @@ When a convention here is unclear, follow what those apps do.
 
 - **Stack**: Vite 8, React 19, TypeScript 7, Tailwind v4, React Router 8 (imported from `react-router`), Zod 4, MDX (`@mdx-js/rollup` with `remark-gfm`; wired up but not used yet), Vitest 5 with RTL, and oxlint. PGlite joins in phase 2. The app is a static SPA.
 - **Deploy**: `.github/workflows/deploy.yml` lints, tests, builds with `BASE_PATH=/DP-900_prep/`, copies `index.html` to `404.html` for deep links, and publishes to GitHub Pages on every push to `main`.
-- **Pages** are lazy-loaded in `src/app/routes.tsx`. Keep content imports out of `routes.tsx`, `Layout.tsx` and `main.tsx`. Add a pillar's nav entry to `NAV` in `Layout.tsx` when its pages exist (AIF-C01's later `NAV_GROUPS` dropdowns are the target shape).
+- **Pages** are lazy-loaded in `src/app/routes.tsx`. Keep content imports out of `routes.tsx`, `Layout.tsx` and `main.tsx`. The main nav is `NAV_GROUPS` in `Layout.tsx`: dropdowns (only Quiz so far: practice, questions, mock) plus a standalone Progress link, and phones get a Menu button. Add the Learn and Explore groups when their pages exist. Every page needs an `h1`.
+- **UI wording**: an objective group is called an "Objective" in the UI, which is Microsoft's term for the outline's second level. The query parameter is `?objective=2.1`. In code it stays `groupId`, and `objectives` are the bullets.
 - **Theme**: colour tokens (`brand` teal, `brand-dark`, `accent` yellow, `chalk`, `page`, `header`, `code`) are set in `src/index.css` via `@theme`. Dark mode follows the OS by remapping the tokens and the slate scale once, so components don't use `dark:` variants. Don't use Microsoft's colours or logos.
 - **`src/content/blueprint.ts`**:
   - `SOURCES` holds the URLs. `DOMAINS` carry weight ranges (`weight.min`/`max`; domain 4 also has `glanceTitle`). `GROUPS` are the 11 objective groups, with ids `<domain>.<n>`, the DP-900T00 `modules` that teach them, and their bullets (`objectives`, ids `<groupId>.<n>`). Every text is verbatim and the numbering is the app's own.
@@ -63,11 +64,31 @@ When a convention here is unclear, follow what those apps do.
   - at most 25% of yes/no sets are all Yes or all No
   - no duplicates, compared on content (statements, template, targets, steps or scenario), because yes/no and dropdown stems are boilerplate
   - no option letters in explanations or rationales
+- **Quiz engine** (`src/quiz/`, ported from AIF-C01):
+  - `grade.ts`: a `Response` per kind (`PartResponse` covers the four kinds a case part can be). `scoreParts()` returns `Points` (`earned`/`possible`) per scored question, one per case part. `partPoints()` scores one question, and `sumPoints()` adds them up.
+  - Scoring rules: wrong picks never cost points. `grade()` means full marks on every part, and practice stats, streaks and mastery use it. The mock score is points.
+  - Build lists: an `order` response holds `order` (indexes into `orderCandidates()`, which is the steps and then the distractors) and `offered` (the scrambled source list). Without distractors the answer list starts full and scrambled, and the mock runner tracks "touched" for it. With distractors it starts empty, and the learner adds actions from the source list.
+  - `answer.ts` `freshResponse()` scrambles build lists. `pools.ts` has `practicePool()` and `groupWeights()` (domain midpoint split by bullet count). `sampler.ts` has `buildMockExam` (15 · 12 · 9 · 14, about 8 extended questions with at most one case set, unseen items first, time scaled when the bank is short), `buildMixedSet`, `buildFocusSet` and `orderLeastMastered`.
+  - `results.ts` `scoreMock`: points, percent, scaled estimate, and rows by domain and group. `ScoreTable` shows points, and `SessionReview` lists misses first.
+  - `ItemView` renders all seven kinds and shows "n of m points" when an item is worth more than one:
+    - single and multi: options lettered A–F, never shuffled.
+    - yesno: one radio pair per statement, each a `group` named "Statement n".
+    - dropdown: inline `select`s named "Blank n"; `code: true` renders them in a code block.
+    - match: one `select` per target, listing values alphabetically. Values used elsewhere are disabled unless `reuseValues` is set.
+    - order: ↑/↓ buttons, Add/Remove when there are distractors, and drag and drop.
+    - case: scenario tabs (`tablist`) and parts as `region`s named "Question n of m".
+    - The `keyboard` prop binds 1–6 and A–F for single and multi questions.
+- **Pages**:
+  - `/practice`: `?objective=2.1`, `?domain=2` or `?mix=25`, each optionally with `&focus=1`, or `?weak=1`.
+  - `/questions`: filtered by `?objective=`/`?domain=`, `?kind=` and `?mastery=`. `/questions/:itemId` shows one item.
+  - `/mock`, and `/progress` (readiness, toggles, export/import).
+  - `components/ExtendedKindsToggle.tsx` holds the two toggles. `itemSummary()` in the schema gives list text; yes/no and dropdown stems are boilerplate, so their content is used instead.
+- **Progress** (`src/progress/store.ts`, key `dp900:progress`, version 1): item stats with a `streak`, mock results in points (`earned`/`possible`, `scaled`, domain rows), `lessonsRead` and the two toggles. Components read it with `useProgress()`. `readiness.ts` has group readiness (coverage × accuracy, weighted by `groupWeights()`), the weak-spot drill and `masteryOf()`.
 - **Tests**:
   - Tests run in Node. Component tests start with `// @vitest-environment jsdom`.
   - Vitest runs without globals, so `src/test/setup.ts` registers `cleanup` itself.
   - `src/test/fixtures.ts` has one valid Brightspoke item per kind.
-  - `src/pages/pages.test.tsx` renders the real routes with `createMemoryRouter` and waits for the lazy page's `h1`, so every page needs one.
+  - `src/pages/pages.test.tsx` renders the real routes with `createMemoryRouter` and waits for the lazy page's `h1`. It answers the seed items by their ids (`1.1-001`, `1.4-001`, `2.1-001`, `3.2-001`, `4.1-001`, `4.2-001`), so keep those items, or update the tests when you edit them.
 
 ## Rules that span the codebase
 
@@ -78,7 +99,7 @@ When a convention here is unclear, follow what those apps do.
 - Write every question for this app. Never reproduce live exam content (candidates are under NDA), the official practice assessment or question dumps. Explanations say why the key fits the requirement and why each distractor misses it, without option letters.
 - Ids are stored in progress (items `<groupId>-NNN`, flashcards, drill cards, exercises and walkthrough steps), so append and never renumber.
 - The app is static: no backend, no Azure calls, no credentials. Walkthroughs run in the learner's own account, are optional, state their cost and end with teardown.
-- `src/progress/store.ts` will be the only module that touches `localStorage` (key `dp900:progress`). It is versioned: on a shape change, bump `VERSION`, add a migration and keep the Zod schema in step.
+- `src/progress/store.ts` is the only module that touches `localStorage`. On an unknown version it discards stored data, so when the shape changes, bump `VERSION`, add a migration in `load()` and `importProgress()`, and keep the Zod `ProgressSchema` in step.
 - Use router `Link`s, never root-relative `<a href="/…">`: Pages serves the app under `/DP-900_prep/`.
 
 ## Commands

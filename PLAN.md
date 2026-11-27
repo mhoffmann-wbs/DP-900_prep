@@ -178,7 +178,11 @@ The same as AIF-C01 (see its `CLAUDE.md`), plus:
    - A home page with the skills measured.
 
    `content:sql` comes with the runtime in phase 2.
-1. **Quiz engine**: render and grade all 7 kinds with partial-credit points; practice, the question bank and the mock with the toggles; the scaled report by domain and group; the progress store and page. Seed items: at least one of each kind.
+1. **Quiz engine** (done 2026-11-27): all 7 kinds render and grade with partial-credit points. Ported from AIF-C01, with `grade.ts`, `results.ts` and `ItemView` rewritten for points:
+   - practice (by objective, domain, weighted mix, least mastered, weak spots), the question bank browser, and the mock exam (15 · 12 · 9 · 14 with the toggles; the report shows points and a scaled estimate by domain and objective)
+   - the progress store (`dp900:progress` v1) and page
+   - 7 seed items, one per kind, each checked against the module report: 1.1, 1.3, 1.4, 2.1, 3.2, 4.1 (case) and 4.2 (a build list with a distractor)
+   - Build lists with distractors use an Actions list and an Answer area with Add and Remove buttons, so they work with the keyboard and on phones.
 2. **SQL runtime**: the PGlite loader and the Node test helper, the Brightspoke seed database, `SqlCell`, the playground page and `content:sql`.
 3. **Lessons**: 11 MDX lessons with `## Big idea`, `## Key concepts` (one `###` per bullet), `## At Brightspoke`, `## Azure services` and `## Exam traps`. SQL cells are verified, and each lesson cites the Learn modules and docs behind its facts.
 4. **Question bank**: 650 items, every bullet at 8 or more. Written per group by agents from a shared brief, then reviewed. SQL items are verified.

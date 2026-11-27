@@ -1,0 +1,16 @@
+[
+  {
+    "id": "3.2-001",
+    "groupId": "3.2",
+    "kind": "yesno",
+    "objectives": ["3.2.2"],
+    "services": ["cosmos-db-nosql", "cosmos-db-gremlin", "cosmos-db-table", "cosmos-db-cassandra"],
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "statements": [
+      { "text": "Azure Cosmos DB for NoSQL stores data as JSON documents.", "answer": true, "rationale": "The NoSQL API, Cosmos DB's native API, stores JSON documents and queries them with a SQL-like language." },
+      { "text": "Azure Cosmos DB for Apache Gremlin stores data as vertices and edges.", "answer": true, "rationale": "The Gremlin API is a graph database: entities are vertices and the relationships between them are edges." },
+      { "text": "Azure Cosmos DB for Table is queried with the Cassandra Query Language (CQL).", "answer": false, "rationale": "CQL belongs to Azure Cosmos DB for Apache Cassandra. The Table API stores key-value rows addressed by partition key and row key." }
+    ],
+    "explanation": "Each Cosmos DB API keeps a familiar data model and query language: JSON documents for NoSQL, graphs for Gremlin, key-value tables for Table and column families with CQL for Cassandra."
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "id": "1.3-001",
+    "groupId": "1.3",
+    "kind": "multi",
+    "objectives": ["1.3.1"],
+    "stem": "Brightspoke's booking system records every ride start, ride end and payment as riders use the app. Which two characteristics describe this transactional workload? Each correct answer presents a complete solution. (Select TWO.)",
+    "select": 2,
+    "options": [
+      { "text": "Many small reads and writes, each touching a few rows", "correct": true, "rationale": "Online transaction processing (OLTP) handles large numbers of small, quick operations like a single ride or payment." },
+      { "text": "Each payment either completes fully or not at all", "correct": true, "rationale": "Transactions are atomic, part of the ACID guarantees that transactional systems give." },
+      { "text": "Queries that aggregate several years of ride history", "correct": false, "rationale": "Large aggregations over historical data are typical of analytical workloads, not of the system riders book with." },
+      { "text": "Data loaded in periodic batches for reporting", "correct": false, "rationale": "Batch loads for reporting feed analytical stores such as a data warehouse." },
+      { "text": "Data that is read-only once it has been loaded", "correct": false, "rationale": "A transactional system constantly inserts and updates rows; read-mostly data describes an analytical store." }
+    ],
+    "explanation": "Transactional (OLTP) workloads record business events as they happen: many small operations, each protected by ACID transactions. Analytical workloads read large amounts of historical data instead."
+  }
+]

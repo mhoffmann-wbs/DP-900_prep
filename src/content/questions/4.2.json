@@ -1,0 +1,18 @@
+[
+  {
+    "id": "4.2-001",
+    "groupId": "4.2",
+    "kind": "order",
+    "objectives": ["4.2.2"],
+    "services": ["fabric-eventstream", "fabric-eventhouse"],
+    "stem": "Brightspoke wants a live view of battery levels across its fleet, using Microsoft Fabric Real-Time Intelligence. Which four steps happen, in order?",
+    "steps": [
+      "A bike sends a telemetry event with its battery level",
+      "An eventstream ingests the event",
+      "The event is stored in a KQL database in an eventhouse",
+      "A real-time dashboard shows the latest battery levels"
+    ],
+    "distractors": ["A nightly job copies the previous day's events into a CSV file"],
+    "explanation": "Streaming data flows from the source (the bike) through an eventstream, which ingests and routes events, into an eventhouse for querying with KQL, and on to a real-time dashboard. A nightly copy is batch processing, which would make the view a day old."
+  }
+]

@@ -1,0 +1,52 @@
+[
+  {
+    "id": "4.1-001",
+    "groupId": "4.1",
+    "kind": "case",
+    "services": ["fabric-lakehouse", "onelake", "azure-sql-database"],
+    "scenario": [
+      { "heading": "Overview", "body": "Brightspoke is building an analytics platform in Microsoft Fabric so that its operations team can study rides across the city." },
+      {
+        "heading": "Existing environment",
+        "body": "Ride and payment data lives in an Azure SQL Database. Partners deliver station usage files as CSV and Parquet. An older archive of trip files sits in an Amazon S3 bucket owned by a partner."
+      },
+      {
+        "heading": "Requirements",
+        "body": "Keep raw files and analysis-ready tables in one place, queried with both Spark and SQL. Keep an up-to-date copy of the ride data in OneLake without building a pipeline. Use the S3 archive without copying it."
+      }
+    ],
+    "parts": [
+      {
+        "kind": "single",
+        "objectives": ["4.1.2"],
+        "stem": "Which Fabric item should store the raw files and the analysis-ready tables?",
+        "options": [
+          { "text": "A lakehouse", "correct": true, "rationale": "A lakehouse holds files and Delta tables in OneLake, which Spark notebooks and its SQL analytics endpoint can both query." },
+          { "text": "Azure Files", "correct": false, "rationale": "Azure Files provides network file shares, not an analytical store queried with Spark and SQL." },
+          { "text": "Azure Cosmos DB for Table", "correct": false, "rationale": "Cosmos DB for Table is an operational key-value store, not a place for analytical files and tables." },
+          { "text": "An eventhouse", "correct": false, "rationale": "An eventhouse stores streaming and time-series data for KQL queries, not partner files for Spark." }
+        ],
+        "explanation": "A lakehouse combines the file storage of a data lake with tables that SQL can query."
+      },
+      {
+        "kind": "dropdown",
+        "objectives": ["4.1.1"],
+        "stem": "Complete the sentence.",
+        "template": "To keep an up-to-date copy of the Azure SQL Database ride data in OneLake without building a pipeline, use Fabric {{1}}.",
+        "blanks": [{ "options": ["mirroring", "shortcuts", "notebooks"], "answer": "mirroring" }],
+        "explanation": "Mirroring replicates a database such as Azure SQL Database into OneLake. Shortcuts reference data where it already sits, and notebooks run code you write."
+      },
+      {
+        "kind": "yesno",
+        "objectives": ["4.1.1", "4.1.3"],
+        "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+        "statements": [
+          { "text": "A OneLake shortcut can reference the partner's Amazon S3 archive without copying the data.", "answer": true, "rationale": "Shortcuts are live references to data in places such as Azure Data Lake Storage Gen2, Amazon S3 and Google Cloud Storage." },
+          { "text": "In an ELT process, data is transformed before it is loaded into the target store.", "answer": false, "rationale": "That describes ETL. In ELT, data is loaded first and transformed inside the target store." },
+          { "text": "Parquet stores data by column rather than by row.", "answer": true, "rationale": "Parquet is a columnar format, which suits analytical queries that read a few columns from many rows." }
+        ],
+        "explanation": "Shortcuts avoid copying data, ELT transforms after loading, and columnar formats such as Parquet suit analytics."
+      }
+    ]
+  }
+]

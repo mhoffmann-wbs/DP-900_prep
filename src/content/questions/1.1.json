@@ -1,0 +1,16 @@
+[
+  {
+    "id": "1.1-001",
+    "groupId": "1.1",
+    "kind": "single",
+    "objectives": ["1.1.3"],
+    "stem": "Brightspoke mechanics take photos of damaged bikes and upload them with each repair. What type of data are the photos?",
+    "options": [
+      { "text": "Unstructured data", "correct": true, "rationale": "A photo has no fields or schema that describe its contents, which is what makes data unstructured." },
+      { "text": "Semi-structured data", "correct": false, "rationale": "Semi-structured data, such as JSON, carries its own field names. A photo has none." },
+      { "text": "Structured data", "correct": false, "rationale": "Structured data fits a fixed schema of rows and columns, like a table of repairs. A photo doesn't." },
+      { "text": "Key-value data", "correct": false, "rationale": "Key-value is a way to store data, not a type of data. A photo could be stored under a key and still be unstructured." }
+    ],
+    "explanation": "Images, audio, video and free text are unstructured: there is no schema describing what is inside them."
+  }
+]

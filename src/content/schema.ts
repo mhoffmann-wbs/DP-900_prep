@@ -182,6 +182,20 @@ export const isExtended = (item: Item) => EXTENDED_KINDS.includes(item.kind)
 export const itemObjectives = (item: Item): string[] =>
   item.kind === 'case' ? [...new Set(item.parts.flatMap((p) => p.objectives))] : item.objectives
 
+/** One line for lists: yes/no and dropdown stems are boilerplate, so their content stands in. */
+export function itemSummary(item: Item): string {
+  switch (item.kind) {
+    case 'yesno':
+      return item.statements.map((s) => s.text).join(' · ')
+    case 'dropdown':
+      return item.template.replace(BLANK, '___')
+    case 'case':
+      return item.scenario.map((s) => s.body).join(' ')
+    default:
+      return item.stem
+  }
+}
+
 /** Exam questions an item counts as in the mock: one per case part, otherwise one. */
 export const scoredCount = (item: Item) => (item.kind === 'case' ? item.parts.length : 1)
 

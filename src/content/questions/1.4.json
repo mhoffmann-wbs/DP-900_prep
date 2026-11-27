@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1.4-001",
+    "groupId": "1.4",
+    "kind": "match",
+    "objectives": ["1.4.1", "1.4.2", "1.4.3"],
+    "stem": "Match each Brightspoke task to the role responsible for it.",
+    "pairs": [
+      { "target": "Back up the rides database and control who can sign in to it", "value": "Database administrator" },
+      { "target": "Build the pipelines that load ride data into the analytics store", "value": "Data engineer" },
+      { "target": "Build the report that shows rides per station each week", "value": "Data analyst" }
+    ],
+    "explanation": "Database administrators look after operational databases: availability, backups and security. Data engineers build the pipelines that move and prepare data. Data analysts explore data and build reports and visualizations from it."
+  }
+]
