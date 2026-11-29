@@ -37,7 +37,7 @@ export default function VisualChooserSim({ params }: { params: VisualParams }) {
                           ? 'border-green-600 bg-green-50'
                           : v.id === pick
                             ? 'border-red-600 bg-red-50'
-                            : 'border-slate-200 text-slate-400'
+                            : 'border-slate-200 text-slate-500'
                     return (
                       <button
                         key={v.id}
@@ -55,7 +55,7 @@ export default function VisualChooserSim({ params }: { params: VisualParams }) {
                 {pick && (
                   <div className="mt-3 space-y-3">
                     <p className="text-sm">
-                      <strong className={pick === q.answer ? 'text-green-600' : 'text-red-600'}>
+                      <strong className={pick === q.answer ? 'text-green-600' : 'text-red-700'}>
                         {pick === q.answer ? '✓ Right.' : `✗ It's a ${visual(q.answer).name.toLowerCase()}.`}
                       </strong>{' '}
                       {q.why}
@@ -89,7 +89,7 @@ function Mockup({ visual, data }: { visual: VisualId; data: Dataset }) {
       return <Stat label={data.columns[0]!} value={data.rows[0]![0]!} />
     case 'table':
       return (
-        <div className="overflow-x-auto">
+        <div tabIndex={0} className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
               <tr className="border-b border-slate-300">

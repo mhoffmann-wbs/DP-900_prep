@@ -144,7 +144,7 @@ function withMode(search: string, focus: boolean) {
 function PracticeLink({ to, count, children }: { to: string; count: number; children: ReactNode }) {
   if (count === 0) {
     return (
-      <span className="text-slate-400">
+      <span className="text-slate-500">
         {children} <span className="text-xs">(no questions yet)</span>
       </span>
     )
@@ -233,7 +233,7 @@ function PracticeSession({ items: initial, label, onAgain }: { items: Item[]; la
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 text-sm text-slate-600">
-        <span>{label}</span>
+        <h1 className="font-semibold text-slate-800">{label}</h1>
         <span>
           Question {index + 1} of {items.length} · {right}/{answered.length} correct
         </span>

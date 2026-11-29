@@ -92,7 +92,7 @@ interface CardProps {
 function ScenarioCard({ scenario: s, params, pick, finished, onPick }: CardProps) {
   const ok = finished && isRight(s, pick as Placement)
   const tone = (isAnswer: boolean, isPick: boolean) =>
-    !finished ? (isPick ? 'border-brand bg-brand/10' : 'border-slate-300') : isAnswer ? 'border-green-600 bg-green-50' : isPick ? 'border-red-600 bg-red-50' : 'border-slate-200 text-slate-400'
+    !finished ? (isPick ? 'border-brand bg-brand/10' : 'border-slate-300') : isAnswer ? 'border-green-600 bg-green-50' : isPick ? 'border-red-600 bg-red-50' : 'border-slate-200 text-slate-500'
   const answerText = `${params.services.find((x) => x.id === s.answer.service)!.name}${s.answer.tier ? `, ${params.tiers.find((t) => t.id === s.answer.tier)!.name} tier` : ''}`
   return (
     <li className="rounded-lg border border-slate-200 bg-white p-4">
@@ -130,7 +130,7 @@ function ScenarioCard({ scenario: s, params, pick, finished, onPick }: CardProps
       )}
       {finished && (
         <p className="mt-2 text-sm">
-          <strong className={ok ? 'text-green-600' : 'text-red-600'}>{ok ? '✓ Right.' : `✗ It's ${answerText}.`}</strong> {s.why}
+          <strong className={ok ? 'text-green-600' : 'text-red-700'}>{ok ? '✓ Right.' : `✗ It's ${answerText}.`}</strong> {s.why}
         </p>
       )}
     </li>

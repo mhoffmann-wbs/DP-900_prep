@@ -27,7 +27,7 @@ export default function FileFormatsSim({ params }: { params: FormatsParams }) {
         <Panel title={isText(formatId) ? `${format.name}: what's in the file` : `${format.name}: how the file is laid out`}>
           {isText(formatId) ? (
             <>
-              <pre className="max-h-96 overflow-auto rounded bg-code p-3 font-mono text-xs text-chalk">{TEXT_RENDERERS[formatId](params.columns, params.rows)}</pre>
+              <pre tabIndex={0} className="max-h-96 overflow-auto rounded bg-code p-3 font-mono text-xs text-chalk">{TEXT_RENDERERS[formatId](params.columns, params.rows)}</pre>
               <p className="mt-2 text-xs text-slate-500">
                 {sizes.find((s) => s.id === formatId)!.bytes} bytes of text for {params.rows.length} rides.
               </p>
@@ -132,7 +132,7 @@ function AvroLayout({ params }: { params: FormatsParams }) {
     <div className="space-y-3 text-xs">
       <section aria-label="Header" className="rounded border border-slate-300 p-2">
         <p className="mb-1 font-semibold">Header: the schema, written in JSON</p>
-        <pre className="overflow-x-auto rounded bg-code p-2 font-mono text-chalk">{avroSchema(params.columns)}</pre>
+        <pre tabIndex={0} className="overflow-x-auto rounded bg-code p-2 font-mono text-chalk">{avroSchema(params.columns)}</pre>
       </section>
       <section aria-label="Block of records" className="rounded border border-slate-300 p-2">
         <p className="mb-1 font-semibold">A block of records: values only, row after row</p>

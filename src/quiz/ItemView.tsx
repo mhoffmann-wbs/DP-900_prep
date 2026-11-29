@@ -245,7 +245,7 @@ function Dropdowns({ question, response, onChange, revealed }: QuestionProps<Par
           value={picks[n]}
           disabled={revealed}
           onChange={(e) => set(n, e.target.value)}
-          className={`max-w-full rounded border-2 bg-white px-1 py-1 font-sans text-sm ${!revealed ? 'border-slate-300' : right ? 'border-green-600' : 'border-red-600'}`}
+          className={`max-w-full rounded border-2 bg-white px-1 py-1 font-sans text-sm text-slate-900 ${!revealed ? 'border-slate-300' : right ? 'border-green-600' : 'border-red-600'}`}
         >
           <option value="">Choose…</option>
           {blank.options.map((o) => (

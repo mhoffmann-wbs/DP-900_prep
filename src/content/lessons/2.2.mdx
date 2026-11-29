@@ -33,7 +33,7 @@ Everything you learned in objective 2.1 (tables, keys, SQL) works in all of them
 
 **Azure SQL** is the collective name for three services based on **SQL Server**, Microsoft's long-established relational database. They all speak **Transact-SQL (T-SQL)**, the SQL dialect from objective 2.1. They differ in who manages what and how much of SQL Server they include.
 
-| | SQL Server on Azure Virtual Machines | Azure SQL Managed Instance | Azure SQL Database |
+| Aspect | SQL Server on Azure Virtual Machines | Azure SQL Managed Instance | Azure SQL Database |
 |---|---|---|---|
 | Type of service | IaaS | PaaS | PaaS |
 | Compatibility with on-premises SQL Server | Fully compatible | Near-100% compatible | Most core database-level features; some features an old application relies on may be missing |
@@ -88,7 +88,7 @@ Some organizations already run an **open-source** database (software whose code 
 
 **MySQL** began as a simple, easy-to-use open-source database and is popular for web applications. It comes in Community (free), Standard and Enterprise editions. **PostgreSQL** is an **object-relational** database: besides ordinary tables it can store custom data types and geometric data such as lines, circles and polygons, and you can extend it with code modules. Its procedural language is **PL/pgSQL**, as you saw in objective 2.1. The [SQL playground](/explore/sql) in this app runs PostgreSQL, the same kind of database Azure Database for PostgreSQL runs.
 
-| | Azure Database for MySQL | Azure Database for PostgreSQL |
+| Aspect | Azure Database for MySQL | Azure Database for PostgreSQL |
 |---|---|---|
 | Type | PaaS, based on MySQL Community Edition | PaaS implementation of PostgreSQL |
 | Shared benefits | Built-in high availability with automatic failover, scaling, pay for what you use, encryption at rest and in motion, automatic backups | Same availability, performance, scaling, security and administrative benefits as the MySQL service |

@@ -201,7 +201,7 @@ function ExerciseView({ exercise: ex }: { exercise: Exercise }) {
           <button type="button" onClick={run} disabled={!!busy} className="rounded bg-brand px-4 py-2 font-medium text-chalk disabled:opacity-50">
             {busy === 'run' ? 'Running…' : 'Run'}
           </button>
-          <button type="button" onClick={check} disabled={!!busy} className="rounded bg-accent px-4 py-2 font-medium text-slate-900 disabled:opacity-50">
+          <button type="button" onClick={check} disabled={!!busy} className="rounded bg-accent px-4 py-2 font-medium text-ink disabled:opacity-50">
             {busy === 'check' ? 'Checking…' : 'Check'}
           </button>
           {code !== ex.starter && (
@@ -245,7 +245,7 @@ function ExerciseView({ exercise: ex }: { exercise: Exercise }) {
         {solutionShown && (
           <div className="space-y-1">
             <p className="text-sm text-slate-600">One way to solve it (yours can differ and still pass):</p>
-            <pre className="overflow-x-auto rounded-lg bg-code p-3 font-mono text-sm text-chalk">{ex.solution.trimEnd()}</pre>
+            <pre tabIndex={0} className="overflow-x-auto rounded-lg bg-code p-3 font-mono text-sm text-chalk">{ex.solution.trimEnd()}</pre>
           </div>
         )}
       </section>
@@ -280,7 +280,7 @@ function Report({ exercise: ex, report, next }: { exercise: Exercise; report: Ch
       {ex.check.kind === 'change' && (
         <details className="text-sm">
           <summary className="cursor-pointer text-slate-600">The check query</summary>
-          <pre className="mt-1 overflow-x-auto rounded bg-slate-100 p-2 font-mono text-xs">{ex.check.query}</pre>
+          <pre tabIndex={0} className="mt-1 overflow-x-auto rounded bg-slate-100 p-2 font-mono text-xs">{ex.check.query}</pre>
         </details>
       )}
       {!report.passed && (

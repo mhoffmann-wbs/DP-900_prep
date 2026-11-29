@@ -57,7 +57,7 @@ function Operations({ params }: { params: OltpOlapParams }) {
                 {op.label} <span className="ml-1 rounded bg-slate-100 px-1.5 py-0.5 text-xs font-normal">{op.crud}</span>
               </p>
               <p className="text-sm text-slate-600">{op.note}</p>
-              <pre className="mt-2 overflow-x-auto rounded bg-code p-2 font-mono text-xs text-chalk">{op.sql}</pre>
+              <pre tabIndex={0} className="mt-2 overflow-x-auto rounded bg-code p-2 font-mono text-xs text-chalk">{op.sql}</pre>
               <div className="mt-2 flex flex-wrap items-center gap-3">
                 <button
                   type="button"
@@ -151,7 +151,7 @@ function Questions({ params }: { params: OltpOlapParams }) {
               <p className="text-sm">
                 {plural(tables.length, 'table')}, {plural(tables.length - 1, 'join')}: <span className="font-mono">{tables.join(', ')}</span>
               </p>
-              <pre className="overflow-x-auto rounded bg-code p-2 font-mono text-xs text-chalk">{s.sql}</pre>
+              <pre tabIndex={0} className="overflow-x-auto rounded bg-code p-2 font-mono text-xs text-chalk">{s.sql}</pre>
               {answer && <ResultTable result={answer[s.key]} />}
             </section>
           )

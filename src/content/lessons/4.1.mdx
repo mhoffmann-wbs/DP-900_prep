@@ -105,7 +105,7 @@ Compare this with the normalized design in lesson 2.1. The star schema is shaped
 
 **Data lake.** A file store, usually on a distributed file system for fast access. Distributed engines like Apache Spark run queries over the files. Lakes often use **schema-on-read**: a tabular structure is defined when the data is read for analysis, not enforced when it is stored. That lets a lake hold structured, semi-structured and even unstructured data without checking it on the way in. Brightspoke's partner station-usage files arrive as CSV and Parquet, and can sit in a lake as they are.
 
-| | Data warehouse | Data lake |
+| Aspect | Data warehouse | Data lake |
 |---|---|---|
 | Stored as | Relational tables | Files |
 | Schema | Enforced when written | Applied when read |

@@ -23,7 +23,7 @@ export default function SqlChooserSim({ params }: { params: ChooserParams }) {
             <fieldset className="space-y-3" disabled={openSource}>
               <legend className="mb-1 text-sm font-medium">What does it need?</legend>
               {params.needs.map((n) => (
-                <label key={n.id} className={`flex items-start gap-2 ${openSource ? 'text-slate-400' : ''}`}>
+                <label key={n.id} className={`flex items-start gap-2 ${openSource ? 'text-slate-500' : ''}`}>
                   <input type="checkbox" checked={needs.includes(n.id)} onChange={() => toggle(n.id)} className="mt-1 accent-brand" />
                   <span>{n.label}</span>
                 </label>
@@ -93,7 +93,7 @@ export default function SqlChooserSim({ params }: { params: ChooserParams }) {
                           ? 'border-green-600 bg-green-50'
                           : svc.id === pick
                             ? 'border-red-600 bg-red-50'
-                            : 'border-slate-200 text-slate-400'
+                            : 'border-slate-200 text-slate-500'
                     return (
                       <button
                         key={svc.id}
@@ -110,7 +110,7 @@ export default function SqlChooserSim({ params }: { params: ChooserParams }) {
                 </div>
                 {pick && (
                   <p className="mt-2 text-sm">
-                    <strong className={pick === s.answer ? 'text-green-600' : 'text-red-600'}>
+                    <strong className={pick === s.answer ? 'text-green-600' : 'text-red-700'}>
                       {pick === s.answer ? '✓ Right.' : `✗ It's ${name(s.answer)}.`}
                     </strong>{' '}
                     {s.why}

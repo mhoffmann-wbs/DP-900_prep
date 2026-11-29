@@ -49,7 +49,7 @@ export default function DataShapesSim({ params }: { params: ShapesParams }) {
                           ? 'border-green-600 bg-green-50'
                           : s.id === pick
                             ? 'border-red-600 bg-red-50'
-                            : 'border-slate-200 text-slate-400'
+                            : 'border-slate-200 text-slate-500'
                     return (
                       <button
                         key={s.id}
@@ -67,7 +67,7 @@ export default function DataShapesSim({ params }: { params: ShapesParams }) {
                 {pick && (
                   <div className="mt-3 space-y-2">
                     <p className="text-sm">
-                      <strong className={pick === a.shape ? 'text-green-600' : 'text-red-600'}>
+                      <strong className={pick === a.shape ? 'text-green-600' : 'text-red-700'}>
                         {pick === a.shape ? '✓ Right.' : `✗ It's ${label(a.shape).toLowerCase()}.`}
                       </strong>{' '}
                       {a.why}
@@ -88,7 +88,7 @@ export default function DataShapesSim({ params }: { params: ShapesParams }) {
 function View({ artefact: { view } }: { artefact: Artefact }) {
   if (view.kind === 'table')
     return (
-      <div className="overflow-x-auto rounded border border-slate-200">
+      <div tabIndex={0} className="overflow-x-auto rounded border border-slate-200">
         <table className="w-full text-left font-mono text-xs">
           <thead className="bg-slate-100">
             <tr>
@@ -117,7 +117,7 @@ function View({ artefact: { view } }: { artefact: Artefact }) {
     return (
       <figure>
         <figcaption className="text-xs text-slate-500">{view.format}</figcaption>
-        <pre className="overflow-x-auto rounded bg-code p-3 font-mono text-xs text-chalk">{view.text}</pre>
+        <pre tabIndex={0} className="overflow-x-auto rounded bg-code p-3 font-mono text-xs text-chalk">{view.text}</pre>
       </figure>
     )
   return (

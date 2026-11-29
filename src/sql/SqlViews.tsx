@@ -64,7 +64,7 @@ export function ResultTable({ result }: { result: StatementResult }) {
   const shown = result.rows.slice(0, MAX_ROWS)
   return (
     <div>
-      <div className="max-h-96 overflow-auto rounded-lg border border-slate-200 bg-white">
+      <div tabIndex={0} className="max-h-96 overflow-auto rounded-lg border border-slate-200 bg-white">
         <table className="w-full text-left font-mono text-sm">
           <thead className="sticky top-0 bg-slate-100">
             <tr>
@@ -80,7 +80,7 @@ export function ResultTable({ result }: { result: StatementResult }) {
               <tr key={i} className="border-t border-slate-100">
                 {row.map((cell, j) => (
                   <td key={j} className="whitespace-nowrap px-3 py-1">
-                    {cell === null ? <span className="italic text-slate-400">NULL</span> : cell}
+                    {cell === null ? <span className="italic text-slate-500">NULL</span> : cell}
                   </td>
                 ))}
               </tr>

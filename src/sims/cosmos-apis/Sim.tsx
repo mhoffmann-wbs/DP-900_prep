@@ -25,7 +25,7 @@ export default function CosmosApisSim({ params }: { params: ApisParams }) {
         <Panel title="Describe the app">
           <div className="space-y-4">
             <Choice label="What does it run on today?" value={existing} options={params.existing} onChange={(e) => update(e, relationships)} />
-            <label className={`flex items-start gap-2 ${existing !== 'none' ? 'text-slate-400' : ''}`}>
+            <label className={`flex items-start gap-2 ${existing !== 'none' ? 'text-slate-500' : ''}`}>
               <input
                 type="checkbox"
                 checked={relationships}
@@ -76,7 +76,7 @@ export default function CosmosApisSim({ params }: { params: ApisParams }) {
                           ? 'border-green-600 bg-green-50'
                           : a.id === pick
                             ? 'border-red-600 bg-red-50'
-                            : 'border-slate-200 text-slate-400'
+                            : 'border-slate-200 text-slate-500'
                     return (
                       <button
                         key={a.id}
@@ -93,7 +93,7 @@ export default function CosmosApisSim({ params }: { params: ApisParams }) {
                 </div>
                 {pick && (
                   <p className="mt-2 text-sm">
-                    <strong className={pick === s.answer ? 'text-green-600' : 'text-red-600'}>
+                    <strong className={pick === s.answer ? 'text-green-600' : 'text-red-700'}>
                       {pick === s.answer ? '✓ Right.' : `✗ It's ${api(s.answer).name}.`}
                     </strong>{' '}
                     {s.why}
@@ -115,9 +115,9 @@ function ApiView({ api: a }: { api: ApiInfo }) {
       <p className="text-sm">
         <strong>{a.name}</strong>: {a.model}. Queried with {a.language}.
       </p>
-      {view.kind === 'document' && <pre className="overflow-x-auto rounded bg-code p-3 font-mono text-xs text-chalk">{view.text}</pre>}
+      {view.kind === 'document' && <pre tabIndex={0} className="overflow-x-auto rounded bg-code p-3 font-mono text-xs text-chalk">{view.text}</pre>}
       {view.kind === 'rows' && (
-        <div className="overflow-x-auto rounded border border-slate-200">
+        <div tabIndex={0} className="overflow-x-auto rounded border border-slate-200">
           <table className="w-full text-left font-mono text-xs">
             <thead className="bg-slate-100">
               <tr>
@@ -133,7 +133,7 @@ function ApiView({ api: a }: { api: ApiInfo }) {
                 <tr key={i} className="border-t border-slate-100">
                   {row.map((cell, j) => (
                     <td key={j} className="whitespace-nowrap px-2 py-1">
-                      {cell === '' ? <span className="italic text-slate-400">(none)</span> : cell}
+                      {cell === '' ? <span className="italic text-slate-500">(none)</span> : cell}
                     </td>
                   ))}
                 </tr>

@@ -28,10 +28,10 @@ export function Services({ ids }: { ids: string[] }) {
 /** A highlighted box for an exam trap or a key takeaway. */
 export function Callout({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <aside className="not-prose my-4 rounded-lg border-l-4 border-accent bg-white p-4">
+    <div role="note" className="not-prose my-4 rounded-lg border-l-4 border-accent bg-white p-4">
       <p className="font-semibold">{title}</p>
       <div className="mt-1 space-y-2 text-slate-700">{children}</div>
-    </aside>
+    </div>
   )
 }
 
@@ -41,4 +41,8 @@ function A({ href = '', ...props }: ComponentProps<'a'>) {
   return <a href={href} target="_blank" rel="noreferrer" {...props} />
 }
 
-export const lessonComponents: MDXComponents = { Services, Callout, SqlCell, a: A }
+// Code blocks and tables scroll sideways on phones, so they take keyboard focus (WCAG: scrollable regions must be reachable).
+const Pre = (props: ComponentProps<'pre'>) => <pre tabIndex={0} {...props} />
+const Table = (props: ComponentProps<'table'>) => <table tabIndex={0} {...props} />
+
+export const lessonComponents: MDXComponents = { Services, Callout, SqlCell, a: A, pre: Pre, table: Table }

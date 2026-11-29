@@ -37,7 +37,7 @@ function TryItem({ item }: { item: Item }) {
     <div className="space-y-4">
       <ItemView item={item} response={response} onChange={setResponse} revealed={revealed} />
       {revealed ? (
-        <p role="status" className={`font-semibold ${correct ? 'text-green-600' : 'text-red-600'}`}>
+        <p role="status" className={`font-semibold ${correct ? 'text-green-600' : 'text-red-700'}`}>
           {correct ? '✓ Correct' : '✗ Not quite'}
         </p>
       ) : (

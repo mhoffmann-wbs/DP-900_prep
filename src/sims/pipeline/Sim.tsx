@@ -43,7 +43,7 @@ export default function PipelineSim({ params }: { params: PipelineParams }) {
             <li key={stage} className="flex flex-1 flex-col items-stretch gap-2 sm:flex-row sm:items-center">
               <div className={`flex-1 rounded-lg border-2 p-3 text-sm ${tone}`}>
                 <p className="text-xs uppercase tracking-wide text-slate-500">{stageOf(stage).label}</p>
-                <p className="font-medium">{picks[stage] ? name(picks[stage]) : <span className="text-slate-400">not chosen</span>}</p>
+                <p className="font-medium">{picks[stage] ? name(picks[stage]) : <span className="text-slate-500">not chosen</span>}</p>
               </div>
               {i < STAGES.length - 1 && (
                 <span aria-hidden="true" className="text-center text-slate-400">
@@ -100,7 +100,7 @@ export default function PipelineSim({ params }: { params: PipelineParams }) {
           <ul className="space-y-2 text-sm">
             {results.map((r) => (
               <li key={r.stage}>
-                <strong className={r.correct ? 'text-green-600' : 'text-red-600'}>
+                <strong className={r.correct ? 'text-green-600' : 'text-red-700'}>
                   {r.correct ? '✓' : '✗'} {stageOf(r.stage).label}:
                 </strong>{' '}
                 {r.correct ? (

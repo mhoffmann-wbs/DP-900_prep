@@ -45,7 +45,7 @@ Microsoft updates the English exam first, and translations follow about eight we
 | Breaks | Allowed, but you can't return to questions you saw before the break | exam-duration page | Exam-day guide. |
 | Learn access | "NOT available on Fundamentals exams" | exam-duration page | Exam-day guide: it's closed book. |
 | Languages | 13; +30 min on request if yours isn't offered | certification page, study guide | Exam-day guide. |
-| Price, renewal | Price depends on the country. The certification page doesn't state renewal or expiry | certification page | Check the Fundamentals renewal and expiry policy against a Microsoft page in phase 7, never from memory. |
+| Price, renewal | Price depends on the country. "Fundamentals certifications do not expire" | certification page, renewal page | The exam-day guide states no price and no renewal (checked 2026-11-29). |
 
 ## 3. Blueprint → content map
 
@@ -216,11 +216,24 @@ The same as AIF-C01 (see its `CLAUDE.md`), plus:
      - *Departures from §6a:* `streaming-windows` uses the course's own terms ("a count per interval", "a rolling window such as the last 30 seconds"), because module 8 doesn't name tumbling, hopping or sliding windows. `cosmos-apis` shows five APIs, because the lesson and catalog treat Cosmos DB for PostgreSQL as a separate offering on a retirement path. The OLTP vs. OLAP sim compares the shape of the work (tables, joins, rows touched), not latency, since timings on 60 rows mean nothing.
      - **Fix found on the way:** PGlite reports `affectedRows` as a running total across a batch, so the playground said "2 rows affected" for the second single-row INSERT. `runSql` now reports per-statement counts.
      - **Browser check:** all 10 at 360 px in light and dark mode, with no console errors. Two pages scrolled sideways (a grid without an explicit phone column) and were fixed.
-7. **Walkthroughs and guides**: Azure and Fabric walkthroughs, the cheat sheet, the exam-day guide (format, partial credit, breaks, closed book, OnVUE rules, +30 min language rule, renewal), and a mobile and accessibility pass.
+7. **Walkthroughs and guides** (done 2026-11-29): six walkthroughs, the cheat sheet, the exam-day guide, and a mobile and accessibility pass. The progress store is now version 4.
+   - **How they were written:** five agents worked from a shared brief, three on walkthroughs (two each) and one on each guide. They fetched every Microsoft fact on the day, and all 139 cited links resolve.
+   - **Walkthroughs:** `azure-sql` (the free offer: 100,000 vCore seconds a month, auto-pause at the limit), `storage` (no free offer, so it costs pennies), `cosmos-db` (the free tier: 1,000 RU/s and 25 GB, one account per subscription, not serverless), `fabric-lakehouse` and `fabric-eventstream` (the 60-day Fabric trial, with Microsoft's Bicycle rentals sample as the stream), and `power-bi` (Desktop on Windows, or the browser route for Mac users).
+   - **Inline data:** every CSV, row and stated total was checked against the seed in PGlite.
+   - **Not included:** the lakehouse walkthrough has no notebook step, because the agent couldn't verify that flow. A few portal labels are hedged ("may differ").
+   - **Exam-day guide:** Fundamentals certifications don't expire. The study guide, but not the certification page, gives the +30 minutes language rule. No price is stated, because Microsoft gives none. Reschedule deadlines are left to Pearson VUE's page.
+   - **Mobile and accessibility pass:** a production build was checked with Chrome and axe-core: 46 routes at 360 px, in light and dark mode. No page scrolled sideways, and there were no console errors. The fixes:
+     - Light-mode `slate-500` muted text was 4.41:1 on the page colour, so it was darkened to pass AA. Text in `slate-400` moved to `slate-500`, and red verdicts in the sims moved to `red-700`.
+     - Two dark-mode buttons had light text on a light teal, and the yellow Check button had remapped text; the yellow button now uses a new `ink` token.
+     - Code-dropdown selects had near-white text on white in light mode.
+     - The practice session had no `h1`.
+     - Lesson callouts were `aside` landmarks nested in the main content.
+     - Scrolling code blocks, tables and result grids couldn't be reached by keyboard.
+     - Some tables had empty header cells.
 
 ## 9. Open points
 
 - The exact mock count (50) is an assumption inside Microsoft's 40–60. Revisit it if Microsoft publishes the DP-900 number.
 - The scaled estimate is linear (700 at 70%), the same as AIF, because Microsoft says 700 isn't a fixed percentage. It's always labelled an estimate.
 - Settled on 2026-11-27 (§3): the modules don't name Synapse, MariaDB or HDInsight, and Cosmos DB for PostgreSQL is retiring. Recheck the modules before phases 3 and 4, because they're updated often (learning-path pages were last updated 2026-10-28).
-- Walkthrough accounts: Azure free account vs. pay-as-you-go, and the Fabric trial's current terms. Decide in phase 7.
+- Settled on 2026-11-29 (phase 7): walkthroughs work in any Azure subscription and rely on per-service free offers (Azure SQL free offer, Cosmos DB free tier), not on the free account's credit. The Fabric ones use the 60-day trial, which needs a work or school Entra sign-in (Microsoft documents a route for personal email through a free Azure account). Recheck these terms when the walkthroughs' `updated` dates get old.

@@ -80,7 +80,7 @@ export default function NormalizationSim({ params }: { params: NormalizationPara
                 {a.kind}: {a.label}
               </p>
               <p>
-                <strong className={a.ok ? 'text-green-600' : 'text-red-600'}>{a.ok ? '✓ Fine.' : '✗ Problem.'}</strong> {a.text}
+                <strong className={a.ok ? 'text-green-600' : 'text-red-700'}>{a.ok ? '✓ Fine.' : '✗ Problem.'}</strong> {a.text}
               </p>
             </li>
           ))}
@@ -94,7 +94,7 @@ function TableView({ table, highlight }: { table: Table; highlight: string }) {
   return (
     <figure>
       <figcaption className="mb-1 font-mono text-sm font-semibold">{table.name}</figcaption>
-      <div className="overflow-x-auto rounded border border-slate-200">
+      <div tabIndex={0} className="overflow-x-auto rounded border border-slate-200">
         <table className="w-full text-left font-mono text-xs">
           <thead className="bg-slate-100">
             <tr>
