@@ -27,6 +27,7 @@ const NAV_GROUPS: { id: string; label: string; links: NavEntry[] }[] = [
       { to: '/explore', label: 'Overview', end: true },
       { to: '/explore/sql', label: 'SQL playground' },
       { to: '/exercises', label: 'SQL exercises' },
+      { to: '/explore/sims', label: 'Concept simulators' },
       { to: '/explore/drills', label: 'Service drills' },
     ],
   },

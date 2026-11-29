@@ -210,9 +210,12 @@ The same as AIF-C01 (see its `CLAUDE.md`), plus:
    - **Flashcards:** 138 built-in cards with 4–5 per bullet, plus 43 generated service cards whose backs carry the catalog's status notes.
    - **Lesson pages** link to the objective's flashcards and drills.
    - **Checks:** every page was checked in Chrome at 360 px.
-6. **Explore II**: SQL exercises and the concept simulators.
+6. **Explore II** (done 2026-11-29): SQL exercises and the concept simulators.
    - **SQL exercises** (done 2026-11-29): 21 tasks, fewer than the planned 25, because only four groups have SQL to practise: 2.1 (11: SELECT, joins, INSERT/UPDATE/DELETE, CREATE TABLE, ALTER, a view, an index, normalizing districts), 1.3 (4: a point lookup, a transaction, two aggregates), 4.1 (4: star-schema queries, an INSERT … SELECT load, CREATE TABLE AS) and 4.3 (2: numbers for a card visual and a bar chart). Grading compares against the solution run live, and the progress store is now version 3. Checked in Chrome at 360 px.
-   - *Still to do:* the concept simulators (§6a).
+   - **Concept simulators** (done 2026-11-29): all 10 from §6a, on AIF-C01's registry. I wrote `data-shapes` as the reference; three agents wrote the other nine from the lessons. Each has a tested pure model, and every seed figure or SQL statement a sim shows is checked on PGlite.
+     - *Departures from §6a:* `streaming-windows` uses the course's own terms ("a count per interval", "a rolling window such as the last 30 seconds"), because module 8 doesn't name tumbling, hopping or sliding windows. `cosmos-apis` shows five APIs, because the lesson and catalog treat Cosmos DB for PostgreSQL as a separate offering on a retirement path. The OLTP vs. OLAP sim compares the shape of the work (tables, joins, rows touched), not latency, since timings on 60 rows mean nothing.
+     - **Fix found on the way:** PGlite reports `affectedRows` as a running total across a batch, so the playground said "2 rows affected" for the second single-row INSERT. `runSql` now reports per-statement counts.
+     - **Browser check:** all 10 at 360 px in light and dark mode, with no console errors. Two pages scrolled sideways (a grid without an explicit phone column) and were fixed.
 7. **Walkthroughs and guides**: Azure and Fabric walkthroughs, the cheat sheet, the exam-day guide (format, partial credit, breaks, closed book, OnVUE rules, +30 min language rule, renewal), and a mobile and accessibility pass.
 
 ## 9. Open points

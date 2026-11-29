@@ -386,3 +386,26 @@ export const exerciseSchema = z
 export const exerciseFileSchema = z.array(exerciseSchema)
 
 export type Exercise = z.infer<typeof exerciseSchema>
+
+// Concept simulators (src/content/sims/<simId>.json). The interaction is a
+// component in src/sims/<simId>/; its copy and parameters stay here.
+export const simSchema = z.object({
+  id: z.string().regex(/^[a-z][a-z0-9-]*$/),
+  title: nonEmpty,
+  /** One sentence for the simulator list. */
+  description: nonEmpty,
+  /** What to try first, shown above the simulator. */
+  intro: nonEmpty,
+  /** Bullet ids the simulator teaches; lessons of their groups link to it. */
+  objectives: z.array(z.string().regex(/^[1-4]\.[1-4]\.\d+$/)).min(1),
+  /** Exam-relevant points, shown below the simulator. */
+  takeaways: z.array(nonEmpty).min(2),
+  /** 2–3 single or multi bank items for "Now you try"; each tests one of the objectives. */
+  tryItems: z.array(z.string()).min(2).max(3),
+  /** Sources for any Azure fact the simulator states. */
+  links: z.array(z.object({ title: nonEmpty, url: z.url().regex(LESSON_LINK) })).optional(),
+  /** Simulator-specific copy and parameters, validated by the registry's schema. */
+  params: z.unknown(),
+})
+
+export type Sim = z.infer<typeof simSchema>

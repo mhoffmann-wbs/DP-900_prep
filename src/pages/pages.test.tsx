@@ -167,6 +167,25 @@ describe('pages', () => {
     expect(getProgress().exercises['2.1-e1']?.code).toMatch(/^SELECT name, capacity/)
   })
 
+  it('sorts data in a simulator and answers a "Now you try" question', async () => {
+    const user = userEvent.setup()
+    expect(await renderAt('/explore/sims')).toHaveTextContent('Concept simulators')
+    await user.click(screen.getByRole('link', { name: 'Data shape sorter' }))
+    await screen.findByRole('heading', { level: 1, name: 'Data shape sorter' })
+    const choices = await screen.findByRole('group', { name: 'Kind of data: The daily ride export that analysts download' })
+    await user.click(within(choices).getByRole('button', { name: 'Semi-structured' }))
+    expect(screen.getByText(/It's structured\./)).toBeInTheDocument()
+    expect(screen.getByText('CSV file')).toBeInTheDocument()
+    expect(screen.getByText('0 of 1 right')).toBeInTheDocument()
+    const question = screen.getByRole('listitem', { name: 'Question 1 of 3' })
+    expect(within(question).getByRole('button', { name: 'Check answer' })).toBeDisabled()
+  })
+
+  it('links a lesson to its simulators', async () => {
+    await renderAt('/learn/1.1')
+    expect(screen.getByRole('link', { name: 'Simulator: Data shape sorter' })).toBeInTheDocument()
+  })
+
   it('links a lesson to its SQL exercises', async () => {
     await renderAt('/learn/2.1')
     expect(screen.getByRole('link', { name: 'Stations by the harbour' })).toBeInTheDocument()

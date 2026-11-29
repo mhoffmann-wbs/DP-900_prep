@@ -6,6 +6,7 @@ import { ITEMS } from '../content/bank'
 import { DRILL_DECKS } from '../content/drills'
 import { EXERCISES } from '../content/exercises'
 import { CARDS } from '../content/flashcards'
+import { SIMS, simGroups } from '../content/sims'
 import { LESSONS } from '../content/lessons'
 import { lessonComponents } from '../lessons/components'
 import { setLessonRead, useProgress } from '../progress/store'
@@ -186,6 +187,11 @@ function LessonView({ groupId }: { groupId: string }) {
             Flashcards for this objective ({cardCount})
           </Link>
         )}
+        {SIMS.filter((s) => simGroups(s).includes(groupId)).map((s) => (
+          <Link key={s.id} to={`/explore/sims/${s.id}`} className="rounded border px-4 py-2">
+            Simulator: {s.title}
+          </Link>
+        ))}
         {drills.map((d) => (
           <Link key={d.id} to={`/explore/drills/${d.id}`} className="rounded border px-4 py-2">
             Drill: {d.title}

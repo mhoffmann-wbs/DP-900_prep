@@ -13,6 +13,11 @@ const TOOLS = [
     text: 'Tasks on the same database, checked automatically: query it, change it, create tables and views, and summarize the star schema.',
   },
   {
+    to: '/explore/sims',
+    title: 'Concept simulators',
+    text: 'Sort data shapes, normalize a spreadsheet, pick the right Azure SQL option or Cosmos DB API, build a pipeline and watch streaming windows fill up.',
+  },
+  {
     to: '/explore/drills',
     title: 'Service drills',
     text: 'Quick rounds that match Brightspoke requirements to Azure services, and sorters for data shapes, workloads, roles, SQL statements and more.',
@@ -24,7 +29,7 @@ export default function ExplorePage() {
     <div className="space-y-6">
       <h1 className="text-3xl font-bold">Explore</h1>
       <p className="text-slate-600">
-        The exam has no labs, so instead you get tools that make the concepts stick: a real database to try SQL on and fast drills for
+        The exam has no labs, so instead you get tools that make the concepts stick: a real database to try SQL on, simulators to play with and fast drills for
         choosing the right service. Nothing here needs an Azure account.
       </p>
       <ul className="grid gap-4 sm:grid-cols-2">

@@ -1,0 +1,82 @@
+{
+  "id": "oltp-olap",
+  "title": "OLTP vs. OLAP",
+  "description": "Run the app's small transactional reads and writes, then answer a manager's questions on the operational tables and on the star schema, and compare the shape of the work.",
+  "intro": "Both halves run on a real copy of Brightspoke's database in your browser. First do some of the app's everyday work. Then pick a manager's question and run it both ways: on the normalized tables the app writes to, and on the star schema the analytics team reads from.",
+  "objectives": ["1.3.1", "1.3.2"],
+  "takeaways": [
+    "Transactional work (OLTP) is many small reads and writes of current, detailed records: create, read, update and delete, each touching a row or two, protected by ACID transactions.",
+    "Analytical work (OLAP) is fewer, larger, read-only queries over history: they read every relevant row and summarize it with GROUP BY, SUM, COUNT and AVG.",
+    "Operational databases are normalized so each fact is stored once. Analytical stores such as a star schema keep measures in a fact table and descriptions in dimension tables, accepting some duplication so reports need fewer joins and less work at query time.",
+    "Keeping the two apart stops heavy reports from slowing the app down while riders are trying to pay."
+  ],
+  "tryItems": ["1.3-009", "1.3-019", "1.3-022"],
+  "links": [
+    { "title": "Learn: Explore transactional data processing", "url": "https://learn.microsoft.com/en-us/training/modules/explore-core-data-concepts/5-transactional-data-processing" },
+    { "title": "Learn: Explore analytical data processing", "url": "https://learn.microsoft.com/en-us/training/modules/explore-core-data-concepts/6-analytical-processing" }
+  ],
+  "params": {
+    "operations": [
+      {
+        "id": "lookup",
+        "label": "A rider opens the receipt for ride 12",
+        "crud": "Read",
+        "sql": "SELECT amount, method, paid_at\nFROM payments\nWHERE ride_id = 12;",
+        "note": "A point lookup: find one record by its key, fast."
+      },
+      {
+        "id": "repair",
+        "label": "A mechanic takes bike 5 out of service",
+        "crud": "Update",
+        "sql": "UPDATE bikes\nSET status = 'in repair'\nWHERE bike_id = 5;",
+        "note": "Change one current record. The next rider who looks for a bike sees the new status straight away."
+      },
+      {
+        "id": "ride-ends",
+        "label": "A ride ends and is paid",
+        "crud": "Create",
+        "sql": "BEGIN;\n\nINSERT INTO rides (ride_id, rider_id, bike_id, start_station_id, end_station_id, started_at, ended_at, distance_km)\nVALUES (61, 2, 4, 1, 3, '2026-09-20 08:00', '2026-09-20 08:20', 4.2);\n\nINSERT INTO payments (payment_id, ride_id, amount, method, paid_at)\nVALUES (61, 61, 3.50, 'card', '2026-09-20 08:21');\n\nCOMMIT;",
+        "note": "Two small writes in one transaction: both are saved, or neither is."
+      }
+    ],
+    "questions": [
+      {
+        "id": "district-revenue",
+        "label": "How much revenue does each district bring in?",
+        "oltp": {
+          "sql": "SELECT s.district, sum(p.amount) AS revenue\nFROM rides AS r\nJOIN payments AS p ON p.ride_id = r.ride_id\nJOIN stations AS s ON s.station_id = r.start_station_id\nGROUP BY s.district\nORDER BY revenue DESC, s.district;",
+          "note": "The amount lives in payments and the district in stations, so the query has to join both to every ride."
+        },
+        "star": {
+          "sql": "SELECT s.district, sum(f.amount) AS revenue\nFROM fact_ride AS f\nJOIN dim_station AS s ON s.station_key = f.start_station_key\nGROUP BY s.district\nORDER BY revenue DESC, s.district;",
+          "note": "The fact table already carries each ride's amount, so one join to the station dimension is enough."
+        }
+      },
+      {
+        "id": "weekday-rides",
+        "label": "Which weekday is busiest?",
+        "oltp": {
+          "sql": "SELECT trim(to_char(r.started_at, 'Day')) AS day_name, count(*) AS rides\nFROM rides AS r\nGROUP BY 1\nORDER BY rides DESC, day_name;",
+          "note": "The rides table only has timestamps, so the query works out each ride's weekday while it runs."
+        },
+        "star": {
+          "sql": "SELECT d.day_name, count(*) AS rides\nFROM fact_ride AS f\nJOIN dim_date AS d ON d.date_key = f.date_key\nGROUP BY d.day_name\nORDER BY rides DESC, d.day_name;",
+          "note": "The date dimension already knows every date's weekday, worked out once when the warehouse was loaded."
+        }
+      },
+      {
+        "id": "plan-minutes",
+        "label": "How long are rides on each membership plan?",
+        "oltp": {
+          "sql": "SELECT p.name AS plan, round(avg(extract(epoch FROM r.ended_at - r.started_at) / 60), 1) AS avg_minutes\nFROM rides AS r\nJOIN memberships AS m ON m.rider_id = r.rider_id AND m.ended_on IS NULL\nJOIN plans AS p ON p.plan_id = m.plan_id\nGROUP BY p.name\nORDER BY avg_minutes DESC, plan;",
+          "note": "Three tables, a filter for the current membership, and the minutes worked out from two timestamps for every ride."
+        },
+        "star": {
+          "sql": "SELECT r.plan, round(avg(f.duration_min), 1) AS avg_minutes\nFROM fact_ride AS f\nJOIN dim_rider AS r ON r.rider_key = f.rider_key\nGROUP BY r.plan\nORDER BY avg_minutes DESC, r.plan;",
+          "note": "The rider dimension already holds each rider's plan, and the fact table stores the duration as a measure."
+        }
+      }
+    ],
+    "scopeSql": "SELECT count(*) FROM fact_ride;"
+  }
+}

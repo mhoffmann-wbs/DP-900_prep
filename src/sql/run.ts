@@ -28,12 +28,16 @@ const toCell = (v: unknown): Cell => (v === null || v === undefined ? null : typ
 export async function runSql(db: PGliteInterface, sql: string): Promise<SqlOutcome> {
   try {
     const results = await db.exec(sql, { rowMode: 'array', parsers: TEXT_PARSERS })
+    // PGlite reports affectedRows as a running total over the batch, so each statement's own count is the difference.
+    let total = 0
     return {
       ok: true,
       results: results.map((r) => {
         const columns = r.fields.map((f) => f.name)
         const rows = (r.rows as unknown[][]).map((row) => row.map(toCell))
-        return columns.length ? { columns, rows } : { columns, rows, affected: r.affectedRows ?? 0 }
+        const affected = Math.max(0, (r.affectedRows ?? total) - total)
+        total = Math.max(total, r.affectedRows ?? total)
+        return columns.length ? { columns, rows } : { columns, rows, affected }
       }),
     }
   } catch (e) {

@@ -24,6 +24,13 @@ const rowsOf = async (sql: string) => {
   return lastResultSet(outcome.results)!.rows
 }
 
+describe('runSql', () => {
+  it('counts the rows each statement changed, not a running total', async () => {
+    const outcome = await run("BEGIN; UPDATE bikes SET status = 'x' WHERE bike_id < 3; INSERT INTO plans VALUES (9, 'Trial', 1); SELECT 1; DELETE FROM repairs WHERE repair_id = 1; COMMIT;")
+    expect(outcome.ok && outcome.results.map((r) => r.affected)).toEqual([0, 2, 1, undefined, 1, 0])
+  })
+})
+
 describe('seed database', () => {
   it('has every operational and star-schema table, with data', async () => {
     for (const table of [...OLTP_TABLES, ...STAR_TABLES]) expect(Number((await rowsOf(`SELECT count(*) FROM ${table}`))[0]![0]), table).toBeGreaterThan(0)
