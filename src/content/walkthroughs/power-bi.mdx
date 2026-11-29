@@ -1,0 +1,133 @@
+export const meta = {
+  id: 'power-bi',
+  title: 'Your first Power BI report',
+  summary: 'Load two small Brightspoke CSV files into Power BI Desktop, relate them, and build a card, a bar chart and a line chart; or follow the browser route in the Power BI service if you have no Windows computer.',
+  updated: '2026-11-29',
+  groups: ['4.3'],
+  minutes: 30,
+  needs: 'Either a Windows computer for Power BI Desktop (a free application, no Azure subscription needed), or a work or school account that can sign in to the Power BI service in a browser (for example on a Mac).',
+  cost: 'Power BI Desktop is free to download and use. The browser route works with a free Power BI (Fabric) license in My workspace. Sharing a report with others needs a Pro or Premium Per User license, and this walkthrough does not share anything. If you have no work or school account, the Microsoft 365 trial Microsoft points to needs a credit card and must be cancelled before 30 days to avoid a charge.',
+  stayCheap: 'Stay in Power BI Desktop, or in My workspace with a free license. Do not publish to a shared workspace. If you start a Microsoft 365 trial only for this walkthrough, cancel it when you finish.',
+  steps: [
+    'Save the two CSV files',
+    'Install Power BI Desktop and load the files',
+    'Relate the two tables',
+    'Add a card',
+    'Add a bar chart',
+    'Add a line chart',
+    'Optional: build the report in the browser instead',
+    'Remove what you created',
+  ],
+  links: [
+    { title: 'Download Power BI Desktop (free, and its requirements)', url: 'https://learn.microsoft.com/en-us/power-bi/fundamentals/desktop-get-the-desktop' },
+    { title: 'Power Query Text/CSV connector', url: 'https://learn.microsoft.com/en-us/power-query/connectors/text-csv' },
+    { title: 'Create and manage relationships in Power BI Desktop', url: 'https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-create-and-manage-relationships' },
+    { title: 'Tutorial: get started creating in the Power BI service', url: 'https://learn.microsoft.com/en-us/power-bi/fundamentals/service-get-started' },
+    { title: 'Get data from CSV files in the Power BI service', url: 'https://learn.microsoft.com/en-us/power-bi/connect-data/service-comma-separated-value-files' },
+    { title: 'Sign up for or purchase Power BI as an individual', url: 'https://learn.microsoft.com/en-us/power-bi/fundamentals/service-self-service-signup-purchase-for-power-bi' },
+  ],
+}
+
+## Before you start
+
+- **Windows route**: Power BI Desktop is a free download. Microsoft's minimum requirements list Windows 10 (or Windows Server 2016) or later, 2 GB of memory (4 GB or more recommended) and a screen of at least 1440x900 or 1600x900. The requirements list no Mac version.
+- **Browser route**: the Power BI service runs in a browser on any computer. To sign up you need a **work or school email account**. Microsoft says you can't use consumer email such as Gmail or Hotmail directly. A free Power BI (Fabric) license lets you create reports in **My workspace**. Without a work or school account, Microsoft suggests a Microsoft 365 trial, which creates one for you.
+- Mei Lin, Brightspoke's data analyst, wants a one-page report for the council: total revenue, rides per district and rides per day. You will build a small version from 12 rides. Everything here is read from lesson [4.3](/learn/4.3).
+
+## Steps
+
+### Save the two CSV files
+
+Open a plain text editor and save each block below as its own file, exactly as written (the first line is the header).
+
+`stations.csv`:
+
+```
+station_id,station_name,district,capacity
+1,Harbour Square,Harbourside,24
+2,Old Mill Lane,Millbrook,16
+3,Central Station,City Centre,30
+4,University Gate,Northfield,20
+5,Riverside Park,Harbourside,18
+6,Market Hall,City Centre,22
+7,Hilltop Library,Northfield,12
+8,Ferry Pier,Harbourside,14
+```
+
+`rides.csv`:
+
+```
+ride_id,ride_date,station_id,distance_km,amount
+1,2026-09-01,4,4.25,3.55
+2,2026-09-01,7,7.00,5.20
+3,2026-09-01,2,9.75,6.85
+4,2026-09-02,5,3.75,3.25
+5,2026-09-02,8,6.50,4.90
+6,2026-09-02,3,9.25,6.55
+7,2026-09-03,6,3.25,2.95
+8,2026-09-03,1,6.00,4.60
+9,2026-09-03,4,8.75,6.25
+10,2026-09-03,7,2.75,2.65
+11,2026-09-04,2,5.50,4.30
+12,2026-09-04,5,8.25,5.95
+```
+
+Here `rides` is a **fact table** (one row per ride, with numbers) and `stations` is a **dimension table** (descriptions to group by).
+
+### Install Power BI Desktop and load the files
+
+Get **Power BI Desktop** from the Microsoft Store, or download the installer from the Microsoft Download Center and choose the 64-bit version. Open it.
+
+Select **Get data**, then **Text/CSV**. Pick `rides.csv`, check the preview, and select **Load**. Repeat for `stations.csv`. Both tables now appear in the **Data** pane on the right.
+
+### Relate the two tables
+
+Power BI may have related the tables already, because both have a `station_id` column. Check in **Model view** (the diagram icon on the left edge). If there is no line between `rides` and `stations`, drag `station_id` from `rides` onto `station_id` in `stations`.
+
+Double-click the line to open the relationship. It should read **Many to one**, with the many side on `rides`: each station appears in many rides, but each ride has one start station. This is a tiny **star schema**.
+
+### Add a card
+
+Go back to **Report view** (the chart icon). In the **Data** pane, tick `amount` in `rides`. Power BI picks a default visual, so with it selected choose **Card** in the **Visualizations** pane. It should show **57**, the sum of all 12 ride amounts. A **card** shows one key figure.
+
+### Add a bar chart
+
+Click an empty area of the canvas. Tick `district` in `stations` and `ride_id` in `rides`. In the **Visualizations** pane choose **Clustered bar chart**. Make sure the value shows **Count of ride_id** (use the arrow beside the field in the **X-axis** well to change it from the default).
+
+You should see four bars: Harbourside 4, Northfield 4, City Centre 2 and Millbrook 2. The relationship did the work: rides were counted by a column that lives in another table.
+
+### Add a line chart
+
+Click an empty area again. Tick `ride_date` and `ride_id`, then choose **Line chart**. If the axis shows a date hierarchy (year, quarter, month, day), use the arrow beside the field to switch it to **ride_date**. Set the value to **Count of ride_id**.
+
+You should see 3 rides on 1 and 2 September, 4 on 3 September and 2 on 4 September. A line shows change over time.
+
+Click a bar, such as Harbourside. The other visuals highlight or filter to match. That linking is built in.
+
+### Optional: build the report in the browser instead
+
+Do this if you have no Windows computer. It needs the work or school account described above.
+
+1. Open the Power BI service (app.powerbi.com) and sign in. If you have no account, use the sign-up path in the **Power BI service** link above.
+2. Select **My workspace** in the navigation pane, then **New item**. Under **Store data**, choose **Semantic model**, then **CSV**.
+3. Select **Upload file**, pick `rides.csv`, and select **Next**. Preview the data, select **Next**, then **Create a report** and give the model a name.
+4. In the report editor, tick `amount`, then pick **Card**, and add a line chart of `ride_date` against a count of `ride_id`.
+
+The district bar chart is not part of this route, because it would need a second table and a relationship. Microsoft's course says web editing is limited compared with Desktop, which is the exam point.
+
+## What this shows for the exam
+
+- **Desktop vs. service**: you built and modelled in **Power BI Desktop**, a Windows application. The **Power BI service** is the cloud where reports are published and read, and the browser route shows the basic web editing Microsoft describes. See lesson [4.3](/learn/4.3).
+- **Fact and dimension tables**: `rides` holds the events and numbers; `stations` holds the attributes you slice by.
+- **Relationship and star schema**: one dimension table related to one fact table by a key, many-to-one. This is what let you chart rides by district.
+- **Measure and dimension**: amount and ride count are measures; district and date are dimensions.
+- **Choosing the visual**: a card for one key figure, bars to compare categories, a line for a trend over time.
+- **Interactive reports**: visuals in one report are linked, so selecting one filters the others.
+
+## Teardown
+
+### Remove what you created
+
+- **Desktop**: close Power BI Desktop. You never published, so nothing exists in the cloud. Delete the two CSV files and any `.pbix` file you saved. You can uninstall Desktop if you don't want it.
+- **Browser route**: open **My workspace**, find the semantic model you created, and choose **More options (...)** then **Delete**. Power BI warns that this also deletes the reports and dashboard tiles that use it.
+- **Trial**: if you started a Microsoft 365 trial only for this walkthrough, cancel it before the 30 days end. Microsoft says the trial needs a credit card.

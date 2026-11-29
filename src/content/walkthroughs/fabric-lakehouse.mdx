@@ -1,0 +1,106 @@
+export const meta = {
+  id: 'fabric-lakehouse',
+  title: 'A Fabric lakehouse for Brightspoke rides',
+  summary: 'Upload a small Brightspoke rides CSV to a Microsoft Fabric lakehouse, load it as a Delta table and query it with the SQL analytics endpoint.',
+  updated: '2026-11-29',
+  groups: ['4.1'],
+  minutes: 30,
+  needs: 'A Microsoft Fabric account (a work or school Microsoft Entra ID sign-in) that can start the free Fabric trial, a browser, and a text editor to save a CSV file. If you only have a personal email address, Microsoft documents a route through a free Azure account and a Microsoft Entra ID user.',
+  cost: 'Free on the Fabric trial, which Microsoft describes as free access for 60 days with up to 1 TB of OneLake storage. No payment is needed to follow these steps. If the trial is unavailable to you, a paid Fabric capacity would bill, so stop there.',
+  stayCheap: 'Use only the trial capacity, keep everything in one workspace and delete the workspace at the end. Never buy or attach a paid capacity for this exercise.',
+  steps: [
+    'Start the Fabric trial',
+    'Create a workspace on the trial capacity',
+    'Create a lakehouse',
+    'Upload the rides file',
+    'Load the file into a Delta table',
+    'Query it with the SQL analytics endpoint',
+    'Delete the workspace',
+    'Decide what to do with the trial',
+  ],
+  links: [
+    { title: 'Microsoft Fabric trial capacity', url: 'https://learn.microsoft.com/en-us/fabric/fundamentals/fabric-trial' },
+    { title: 'Start a Fabric free trial with a personal email', url: 'https://learn.microsoft.com/en-us/fabric/fundamentals/free-trial-account-personal-email' },
+    { title: 'Lakehouse tutorial: create a workspace', url: 'https://learn.microsoft.com/en-us/fabric/data-engineering/tutorial-lakehouse-get-started' },
+    { title: 'Quickstart: get data into OneLake', url: 'https://learn.microsoft.com/en-us/fabric/onelake/quickstart-get-data' },
+    { title: 'What is the SQL analytics endpoint for a lakehouse?', url: 'https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-sql-analytics-endpoint' },
+    { title: 'Lakehouse tutorial: clean up resources', url: 'https://learn.microsoft.com/en-us/fabric/data-engineering/tutorial-lakehouse-clean-up' },
+  ],
+}
+
+## Before you start
+
+Brightspoke keeps its bookings in a relational database, but Mei Lin's analytics questions run better on a copy in a **lakehouse**: files and tables in one place, in Microsoft Fabric's single data lake, **OneLake**. In this walkthrough you play Tomás Herrera, the data engineer, and land a small rides file in a lakehouse.
+
+- You need a Fabric sign-in that can start the free **Fabric trial**. Microsoft says the trial gives free access for 60 days and up to 1 TB of OneLake storage. It runs on a small trial **capacity** (the pool of compute that Fabric items share), and it needs a per-user licence, which the free Fabric licence covers.
+- Trials can be switched off by an organization's Fabric administrator, and Microsoft limits how many trials a tenant gets. If you don't see **Start trial**, see the trial page in the links.
+- The data is an extract of 12 rides from Brightspoke's seed database, so it matches the [SQL playground](/explore/sql). Save these lines as `brightspoke_rides.csv`, with no blank lines before the header:
+
+```text
+ride_id,start_station,district,rider_id,started_at,duration_min,distance_km,amount
+1,University Gate,Northfield,7,2026-09-01 07:00:00,17,4.25,3.55
+2,Hilltop Library,Northfield,12,2026-09-01 14:13:00,28,7.00,5.20
+3,Old Mill Lane,Millbrook,2,2026-09-01 21:26:00,39,9.75,6.85
+4,Riverside Park,Harbourside,8,2026-09-02 04:39:00,15,3.75,3.25
+5,Ferry Pier,Harbourside,13,2026-09-02 11:52:00,26,6.50,4.90
+6,Central Station,City Centre,3,2026-09-02 19:05:00,37,9.25,6.55
+7,Market Hall,City Centre,9,2026-09-03 02:18:00,13,3.25,2.95
+8,Harbour Square,Harbourside,14,2026-09-03 09:31:00,24,6.00,4.60
+9,University Gate,Northfield,4,2026-09-03 16:44:00,35,8.75,6.25
+10,Hilltop Library,Northfield,10,2026-09-03 23:57:00,11,2.75,2.65
+11,Old Mill Lane,Millbrook,15,2026-09-04 07:10:00,22,5.50,4.30
+12,Riverside Park,Harbourside,6,2026-09-04 14:23:00,33,8.25,5.95
+```
+
+## Steps
+
+### Start the Fabric trial
+
+Sign in to the Fabric portal at `app.fabric.microsoft.com`. Select your profile picture at the top right to open the **Account manager**, then select **Start trial**. In the **Activate your 60-day free Fabric trial capacity** box, keep the default region (Microsoft recommends the region where your other resources are, and the default is usually your home region), agree to the terms and select **Activate**. If **Account manager** already shows a **Trial status**, a trial is already running and you can skip this step.
+
+### Create a workspace on the trial capacity
+
+A **workspace** is the folder-like place where Fabric items live. Select **Workspaces**, then **+ New workspace**. Name it `brightspoke-analytics` with your initials or a few digits added. Open **Advanced**, set **Workspace type** (the licence mode) to **Fabric Trial**, and select **Apply**.
+
+### Create a lakehouse
+
+In the workspace select **New item**, search for **Lakehouse** and select it. Name it `brightspoke_lakehouse` and select **Create**. The lakehouse opens in the **Explorer** view with empty **Tables** and **Files** sections. **Files** takes any file as it is. **Tables** holds structured tables. Every lakehouse also gets a SQL analytics endpoint automatically.
+
+### Upload the rides file
+
+In the lakehouse menu select **Get data**, then **Upload files**. Choose the folder icon, pick `brightspoke_rides.csv`, select **Upload** and close the pane. Open the **Files** folder and select the file to preview it. It is still only a raw CSV: SQL can't query it as a table yet.
+
+### Load the file into a Delta table
+
+In **Files**, hover over `brightspoke_rides.csv`, select the more options menu (**...**), then **Load to Tables** and **New table**. In the **Load to table** dialog, enter `rides` as the table name, keep the defaults and select **Load**. When it finishes, expand **Tables** and select `rides` to preview the rows. Fabric read the CSV, worked out the column types and wrote a **Delta** table (Parquet files plus a transaction log) into OneLake. The CSV in **Files** is unchanged.
+
+### Query it with the SQL analytics endpoint
+
+At the top right of the lakehouse, open the drop-down that shows **Lakehouse** and switch to **SQL analytics endpoint**. Start a new SQL query (the exact button label can differ between portal versions), paste this and select **Run**:
+
+```sql
+SELECT district, COUNT(*) AS rides, SUM(amount) AS revenue
+FROM rides
+GROUP BY district
+ORDER BY revenue DESC;
+```
+
+You should see four rows: Harbourside with 4 rides and 18.70 revenue, Northfield with 4 and 17.65, Millbrook with 2 and 11.15, and City Centre with 2 and 9.50. The endpoint speaks **T-SQL** and is **read-only** for tables: Microsoft says you can't insert, update or delete through it. To change the data, you go back to the lakehouse and use Spark.
+
+## What this shows for the exam
+
+- A **lakehouse** keeps raw files (**Files**) and Delta tables (**Tables**) in one place, so it blends data lake flexibility with SQL querying. See lesson [4.1](/learn/4.1).
+- **OneLake** is Fabric's single, tenant-wide data lake, and **Delta** is the table format on top of Parquet files.
+- Loading a CSV into a table is a small **ELT** step: copy first, then shape the data where it lives.
+- The **SQL analytics endpoint** exposes the Delta tables to T-SQL automatically, which is the "SQL over a lake" half of the lakehouse idea.
+- Fabric is **SaaS**: you never created a server, only a workspace and items on a capacity.
+
+## Teardown
+
+### Delete the workspace
+
+Deleting the workspace removes the lakehouse, the uploaded file, the Delta table and the SQL analytics endpoint in one action. Open the workspace, select **Workspace settings**, then **Other** (or the **General** tab on some portal versions) and choose **Remove this workspace**. Confirm with **Delete**. You must be a workspace admin, which you are because you created it.
+
+### Decide what to do with the trial
+
+The trial is a capacity, not a workspace, so deleting the workspace does not end it. It stops by itself after 60 days. To end it now, open the **Account manager** and select **Cancel trial**. Microsoft says that after a trial ends, non-Power BI Fabric items become unusable and can be deleted after seven days, which is another reason to delete your own items first. You may not be eligible for a second trial, so cancel only if you are sure you are done.

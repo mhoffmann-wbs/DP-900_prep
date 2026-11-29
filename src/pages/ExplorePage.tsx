@@ -22,6 +22,11 @@ const TOOLS = [
     title: 'Service drills',
     text: 'Quick rounds that match Brightspoke requirements to Azure services, and sorters for data shapes, workloads, roles, SQL statements and more.',
   },
+  {
+    to: '/explore/walkthroughs',
+    title: 'Azure and Fabric walkthroughs',
+    text: 'Optional checklists for trying the real services in your own Azure subscription or Fabric account, each with its cost and a teardown.',
+  },
 ]
 
 export default function ExplorePage() {
@@ -30,7 +35,7 @@ export default function ExplorePage() {
       <h1 className="text-3xl font-bold">Explore</h1>
       <p className="text-slate-600">
         The exam has no labs, so instead you get tools that make the concepts stick: a real database to try SQL on, simulators to play with and fast drills for
-        choosing the right service. Nothing here needs an Azure account.
+        choosing the right service. Only the optional walkthroughs need an Azure or Fabric account.
       </p>
       <ul className="grid gap-4 sm:grid-cols-2">
         {TOOLS.map((t) => (

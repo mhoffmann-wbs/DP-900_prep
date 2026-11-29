@@ -8,6 +8,7 @@ import { EXERCISES } from '../content/exercises'
 import { CARDS } from '../content/flashcards'
 import { SIMS, simGroups } from '../content/sims'
 import { LESSONS } from '../content/lessons'
+import { WALKTHROUGHS } from '../content/walkthroughs'
 import { lessonComponents } from '../lessons/components'
 import { setLessonRead, useProgress } from '../progress/store'
 
@@ -195,6 +196,11 @@ function LessonView({ groupId }: { groupId: string }) {
         {drills.map((d) => (
           <Link key={d.id} to={`/explore/drills/${d.id}`} className="rounded border px-4 py-2">
             Drill: {d.title}
+          </Link>
+        ))}
+        {WALKTHROUGHS.filter((w) => w.meta.groups.includes(groupId)).map(({ meta }) => (
+          <Link key={meta.id} to={`/explore/walkthroughs/${meta.id}`} className="rounded border px-4 py-2">
+            Walkthrough: {meta.title}
           </Link>
         ))}
       </footer>

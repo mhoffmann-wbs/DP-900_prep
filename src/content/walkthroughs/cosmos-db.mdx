@@ -1,0 +1,139 @@
+export const meta = {
+  id: 'cosmos-db',
+  title: 'Store rider profiles in Azure Cosmos DB',
+  summary: 'Create a free-tier Azure Cosmos DB for NoSQL account, make a container with a partition key in Data Explorer, add three rider-profile JSON documents and query them.',
+  updated: '2026-11-29',
+  groups: ['3.2'],
+  minutes: 30,
+  needs: 'An Azure subscription in which you can create resources, and a browser. No software to install. The free tier allows one account per subscription, so it is not free for you if that subscription already has a free-tier Cosmos DB account.',
+  cost: 'Free with the Azure Cosmos DB free tier: the first 1,000 RU/s of throughput and 25 GB of storage in the account are free for the lifetime of the account. Anything above that is billed at regular prices.',
+  stayCheap: 'Tick the free tier option when you create the account (it can\'t be turned on later), do not choose serverless (the free tier isn\'t available for serverless accounts), and keep the container\'s throughput at or below 1,000 RU/s. Then do the teardown.',
+  steps: [
+    'Create the account with the free tier',
+    'Create a database and container',
+    'Add three rider profiles',
+    'Query the profiles',
+    'Look at how the partition key was used',
+    'Delete the resource group',
+  ],
+  links: [
+    { title: 'Azure Cosmos DB lifetime free tier', url: 'https://learn.microsoft.com/en-us/azure/cosmos-db/free-tier' },
+    { title: 'Quickstart: create an Azure Cosmos DB for NoSQL account in the Azure portal', url: 'https://learn.microsoft.com/en-us/azure/cosmos-db/quickstart-portal' },
+    { title: 'Learn: Explore fundamentals of Azure Cosmos DB (includes the module exercise)', url: 'https://learn.microsoft.com/en-us/training/modules/explore-non-relational-data-stores-azure/' },
+  ],
+}
+
+## Before you start
+
+- Brightspoke's rider app needs to load a rider's profile, preferences and saved routes in one quick request. Tomás Herrera, the data engineer, chooses **Azure Cosmos DB for NoSQL**, which stores each profile as a flexible JSON **document** (lesson [3.2](/learn/3.2)).
+- A **free tier** account gives you 1,000 RU/s and 25 GB at no charge. An **RU/s** (request unit per second) is how Cosmos DB measures capacity: one RU is roughly the cost of reading a 1-KB item by its id.
+- Microsoft's page says the free tier is not available for **serverless** accounts, so this walkthrough uses provisioned throughput, not serverless.
+- Everything goes into one new resource group, `brightspoke-cosmos-rg`.
+
+## Steps
+
+### Create the account with the free tier
+
+1. In the Azure portal, search for **Azure Cosmos DB** and select it under **Services**.
+2. Choose **Create**, then **Azure Cosmos DB for NoSQL**.
+3. On the **Basics** tab, pick your **Subscription**. Next to **Resource Group** choose **Create new** and name it `brightspoke-cosmos-rg`.
+4. For **Account Name**, enter a globally unique name such as `brightspoke-cosmos-` plus your initials and a few digits. Choose a **Location** near you that your subscription supports. Set **Availability Zones** to **Disable**, as the Microsoft quickstart does.
+5. Set **Apply Free Tier Discount** to **Apply**. If the option is greyed out, your subscription already has a free-tier account: delete or use that one.
+6. Choose **Review + create**, wait for validation, then choose **Create**. When deployment finishes, choose **Go to resource**.
+
+### Create a database and container
+
+In the account's left menu choose **Data Explorer**, then **New Container**. Fill in the dialog:
+
+| Setting | Value |
+|---|---|
+| **Database id** | Create new: `brightspoke` |
+| **Share throughput across containers** | Leave unticked |
+| **Container id** | `riders` |
+| **Partition key** | `/riderId` |
+| **Container throughput** | Autoscale, **Container Max RU/s** `1000` (the value the Microsoft quickstart uses, within the free amount) |
+
+Choose **OK**. The **partition key** is the property Cosmos DB uses to spread documents across machines. Documents with the same `riderId` form one **logical partition**. A rider id has many different values, which spreads load evenly, as lesson 3.2 explains.
+
+### Add three rider profiles
+
+Expand `riders` and choose **Items**, then **New Item**. Replace the sample JSON with the first profile and choose **Save**:
+
+```json
+{
+  "id": "1",
+  "riderId": "1",
+  "name": { "first": "Amara", "last": "Okafor" },
+  "email": "amara.okafor@example.com",
+  "joinedOn": "2024-04-02",
+  "homeStation": "University Gate",
+  "savedRoutes": ["Gate to Harbour", "Gate to Market"]
+}
+```
+
+Add a second, with the same shape:
+
+```json
+{
+  "id": "2",
+  "riderId": "2",
+  "name": { "first": "Ben", "last": "Lindqvist" },
+  "email": "ben.lindqvist@example.com",
+  "joinedOn": "2024-05-19",
+  "homeStation": "Old Mill Lane",
+  "savedRoutes": ["Mill to Central"]
+}
+```
+
+Now a third that has a different shape: an extra property and no `savedRoutes`. Cosmos DB accepts it, because nobody has to change a table definition first.
+
+```json
+{
+  "id": "3",
+  "riderId": "3",
+  "name": { "first": "Chen", "last": "Wei" },
+  "email": "chen.wei@example.com",
+  "joinedOn": "2024-07-08",
+  "homeStation": "Central Station",
+  "helmetSize": "M"
+}
+```
+
+Cosmos DB also adds its own system properties (names starting with an underscore) when you save. Ignore them.
+
+### Query the profiles
+
+In the Data Explorer menu choose **New SQL Query**. Cosmos DB for NoSQL uses a SQL-like query language over JSON. Replace the text with:
+
+```sql
+SELECT r.name.first, r.homeStation
+FROM riders r
+WHERE r.joinedOn >= "2024-05-01"
+```
+
+Choose **Execute Query**. The result is a JSON array with Ben and Chen. Now try a query that reads one rider through the partition key:
+
+```sql
+SELECT * FROM riders r WHERE r.riderId = "1"
+```
+
+### Look at how the partition key was used
+
+Compare the two queries. The second filters on `riderId`, the partition key, so Cosmos DB only has to look in one logical partition. The first has no such filter, so it must check across partitions. With three documents you won't notice a difference, but with millions of riders the key decides how cheap a query is in RUs. After running a query, look at the query stats the portal shows for its request charge.
+
+## What this shows for the exam
+
+- **Cosmos DB for NoSQL stores JSON documents** that need not share a shape (Chen's profile). That is the **semi-structured** idea behind lesson [3.2](/learn/3.2).
+- **Account, database, container, item.** You created each level, and the partition key and throughput are set on the container.
+- **The partition key** spreads data across partitions. A good key has many distinct values and spreads load evenly.
+- **Request units** measure the cost of every operation, so one number covers performance and price. The free tier gives you the first 1,000 RU/s.
+- **The API is chosen when the account is created.** You picked NoSQL (the SQL-like query language); other APIs such as MongoDB, Table, Cassandra and Gremlin are separate account types.
+- **Not for everything:** complex joins across many tables fit Azure SQL Database better, as the [Azure SQL walkthrough](/explore/walkthroughs/azure-sql) shows.
+
+## Teardown
+
+### Delete the resource group
+
+In the Azure portal, search for **Resource groups**, open `brightspoke-cosmos-rg`, and choose **Delete resource group**. Type the name to confirm and choose **Delete**. This removes the account, database, container and all three documents.
+
+Microsoft's page says that if you delete a free-tier account you can apply the free tier to a new account in the same subscription. Check **Resource groups** a few minutes later to confirm it is gone.

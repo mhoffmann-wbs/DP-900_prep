@@ -1,0 +1,118 @@
+export const meta = {
+  id: 'storage',
+  title: 'Blobs, a file share and a table in one storage account',
+  summary: 'Create one Azure storage account for Brightspoke, upload a file to Blob storage and move it between access tiers, create a file share, add a Table with two entities, and spot the hierarchical namespace setting.',
+  updated: '2026-11-29',
+  groups: ['3.1'],
+  minutes: 30,
+  needs: 'An Azure subscription in which you can create resources (a free Azure account works), a web browser, and a tiny text file you create yourself.',
+  cost: 'Azure Storage is billed for what you use: data stored (per GB per month) and operations (per 10,000). A few bytes of data cost almost nothing, so a walkthrough that lasts under an hour and then deletes everything should cost cents at most. Microsoft Learn names no free amount of Blob storage, so treat this as a cost-pennies exercise, not a free one.',
+  stayCheap: 'Choose Standard performance and locally redundant storage (LRS), leave Enable backup off when you create the file share, upload only a tiny file, and delete the resource group when you finish.',
+  steps: [
+    'Start creating the storage account',
+    'Find the hierarchical namespace setting and create the account',
+    'Upload a file to a Blob container',
+    'Change the blob’s access tier',
+    'Create a file share',
+    'Add a table and two entities',
+    'Delete the resource group',
+    'Confirm nothing is left',
+  ],
+  links: [
+    { title: 'Create an Azure Storage account', url: 'https://learn.microsoft.com/en-us/azure/storage/common/storage-account-create' },
+    { title: 'Quickstart: upload, download and list blobs in the Azure portal', url: 'https://learn.microsoft.com/en-us/azure/storage/blobs/storage-quickstart-blobs-portal' },
+    { title: 'Access tiers for blob data', url: 'https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview' },
+    { title: 'Set a blob’s access tier', url: 'https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-online-manage' },
+    { title: 'Create a classic Azure file share', url: 'https://learn.microsoft.com/en-us/azure/storage/files/create-classic-file-share' },
+    { title: 'Create a table in the Azure portal', url: 'https://learn.microsoft.com/en-us/azure/storage/tables/table-storage-quickstart-portal' },
+    { title: 'Azure Blob Storage pricing', url: 'https://azure.microsoft.com/en-us/pricing/details/storage/blobs/' },
+  ],
+}
+
+## Before you start
+
+- An Azure subscription where you may create resources. If you have none, create a free account first (Microsoft says it needs a phone number and a card for identity checks).
+- Brightspoke keeps maintenance photos, depot spreadsheets and a dock-status lookup. Tomás Herrera wants to see all three storage services side by side in one **storage account**, the top-level Azure container for storage data. You will do the same.
+- Everything goes into one **resource group** (a folder for related Azure resources), so cleaning up is one action.
+- Create a tiny text file called `bike-17-note.txt` on your computer. Type one line in it, such as `Bike 17: rear tyre replaced at Harbour Square.`
+
+This walkthrough follows lesson [3.1](/learn/3.1). Portal menus change from time to time. If a label differs slightly from what you read here, look for the closest match.
+
+## Steps
+
+### Start creating the storage account
+
+Sign in to the Azure portal. Search for **storage accounts**, open **Storage accounts** under **Services**, and select **Create**. The **Create a storage account** page opens with a tab for each group of settings.
+
+On the **Basics** tab:
+
+- **Resource group**: choose **Create new** and name it `brightspoke-storage-rg`.
+- **Storage account name**: names must be 3 to 24 characters, only numbers and lowercase letters, and unique across Azure. Try `brightspokedocs` plus your initials or a few digits.
+- **Region**: a region near you.
+- **Preferred storage type**: choose **Blob storage or Azure Data Lake Storage (ADLS) Gen 2**. This only tailors the guidance; it doesn't stop you using the other services.
+- **Performance**: **Standard**.
+- **Redundancy**: **LRS** (locally redundant storage). That keeps copies in one datacenter.
+
+### Find the hierarchical namespace setting and create the account
+
+Select the **Advanced** tab. Find the **Data Lake Storage** section and the **Enable hierarchical namespace** checkbox. This one setting turns blob storage into Azure Data Lake Storage Gen2, with real folders. Look at it but **leave it unchecked**, because you want ordinary Blob storage here.
+
+Scroll to the **Blob storage** section and find **Access tier**. It is set to **Hot**, the default for frequently used data. Leave it.
+
+Select **Review + create**, wait for validation to pass, then select **Create**. When the deployment finishes, select **Go to resource**.
+
+### Upload a file to a Blob container
+
+In the storage account's left menu, under **Data storage**, select **Containers**, then **+ Container**. Name it `maintenance-photos`. Leave the anonymous access level on **Private (no anonymous access)**, then select **Create**.
+
+Open the container and select **Upload**. Choose your `bike-17-note.txt` file. Expand **Advanced** and look at the **Access tier** drop-down. Pick **Cool**, then select **Upload**.
+
+The file you uploaded is a **block blob**, the type for ordinary files.
+
+### Change the blob’s access tier
+
+In the container, check the **Access tier** column for your blob. It shows **Cool**, because you chose it explicitly on upload. (A blob that follows the account default would show **Hot (inferred)** instead.)
+
+Select the blob, choose **Change tier**, pick **Hot**, and select **Save**. Moving from cool to hot is immediate. Azure also has an **Archive** tier. Don't use it here. Archive is offline, and reading an archived blob means rehydrating it first, which can take up to 15 hours.
+
+Cool and cold blobs have a minimum stay (30 and 90 days). Moving or deleting one earlier can add a prorated early-deletion charge. For a file of a few bytes that is negligible.
+
+### Create a file share
+
+Back on the storage account, under **Data storage**, select **Classic file shares**, then **+ Classic file share**. On the **Basics** tab, name it `depot-documents`. **Access tier** defaults to **Transaction optimized**; leave it.
+
+Select the **Backup** tab. **Enable backup** is on by default for SMB shares and would add a backup vault and policy. **Clear Enable backup** to avoid extra cost. Select **Review + create**, then **Create**.
+
+Open the share and use the upload button in its toolbar to add the same text file. A file share holds real folders and files that computers can mount over SMB, unlike blobs, which applications reach through an API.
+
+### Add a table and two entities
+
+Back on the storage account, select **Storage browser** in the left menu. In the tree, select **Tables**, then **Add table**. Name it `DockStatus` and select **Ok**.
+
+Select the table, then **Add entity**. In the **Add entity** dialog, enter a partition key and a row key, then add extra properties:
+
+| Partition key | Row key | Extra property |
+|---|---|---|
+| Harbourside | Dock-01 | status = ok |
+| Harbourside | Dock-02 | status = broken, freeDocks left out |
+
+Add the second entity the same way. Compare them: the two rows don't need the same columns, which is what makes Table storage semi-structured and not a relational table.
+
+## What this shows for the exam
+
+- **One storage account, several services**: blobs, files, queues and tables all live in a storage account. Blob storage holds unstructured files in containers. Azure Files gives network file shares. Table storage keeps key-value rows. See lesson [3.1](/learn/3.1).
+- **Block blob**: the ordinary file you uploaded. Page blobs back virtual machine disks and append blobs suit growing logs.
+- **Access tiers**: hot, cool, cold and archive trade storage cost against access cost and delay. The account has a default tier, and each block blob can override it. Archive is offline.
+- **Hierarchical namespace**: the single checkbox that makes an account Data Lake Storage Gen2, with real folders and ACLs. The lesson notes that upgrading an existing account is one-way.
+- **Partition key plus row key**: the two-part key of a table row. Rows in the same partition are stored together, and rows can have different properties.
+- **Cost model**: you pay for capacity and for operations, which is why tiers exist.
+
+## Teardown
+
+### Delete the resource group
+
+In the Azure portal, search for **Resource groups** and open `brightspoke-storage-rg`. Select **Delete resource group**, type the group's name to confirm, and select **Delete**. This removes the storage account, the container and blob, the file share and the table.
+
+### Confirm nothing is left
+
+After a minute, open **Resource groups** again and check that `brightspoke-storage-rg` is gone. If you turned on backup for the file share despite the advice above, also check that no backup vault remains in your subscription. The storage account itself stops billing as soon as it is deleted.

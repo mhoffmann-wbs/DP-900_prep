@@ -268,6 +268,47 @@ export const lessonMetaSchema = z.object({
 
 export type LessonMeta = z.infer<typeof lessonMetaSchema>
 
+/** A print-ready guide (src/content/guides/<slug>.mdx), e.g. the cheat sheet. */
+export const guideMetaSchema = z.object({
+  slug: z.string().regex(/^[a-z-]+$/),
+  title: nonEmpty,
+  /** Date the guide's facts were last checked against the study guide and Microsoft pages. */
+  updated: z.iso.date(),
+  summary: nonEmpty,
+  links: z.array(z.object({ title: nonEmpty, url: z.url().regex(LESSON_LINK) })).min(1),
+})
+
+export type GuideMeta = z.infer<typeof guideMetaSchema>
+
+/**
+ * An optional walkthrough (src/content/walkthroughs/<id>.mdx), done in the
+ * learner's own Azure subscription or Fabric account. `steps` are the checklist
+ * labels: one per `###` heading under `## Steps` and `## Teardown`, in order.
+ * Ticked steps are stored in progress by index, so append steps rather than
+ * reorder them.
+ */
+export const walkthroughMetaSchema = z.object({
+  id: z.string().regex(/^[a-z][a-z0-9-]*$/),
+  title: nonEmpty,
+  /** One sentence on what the learner does and sees. */
+  summary: nonEmpty,
+  /** Date the portal steps, offers and prices were last checked against Microsoft pages. */
+  updated: z.iso.date(),
+  /** Objective groups whose lessons link to the walkthrough. */
+  groups: z.array(z.string().regex(GROUP_ID)).min(1),
+  minutes: z.number().int().positive(),
+  /** What the learner needs: an Azure subscription, a Fabric account or trial, Windows for Power BI Desktop. */
+  needs: nonEmpty,
+  /** Estimated cost in plain words, e.g. "Free with the Azure SQL Database free offer". */
+  cost: nonEmpty,
+  /** How to keep the cost at the estimate. */
+  stayCheap: nonEmpty,
+  steps: z.array(nonEmpty).min(2),
+  links: z.array(z.object({ title: nonEmpty, url: z.url().regex(LESSON_LINK) })).min(1),
+})
+
+export type WalkthroughMeta = z.infer<typeof walkthroughMetaSchema>
+
 // Service drills (src/content/drills/<deckId>.json). Card ids are `<deckId>-NN`
 // and are stored in progress, so never renumber or reuse one.
 

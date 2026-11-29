@@ -268,3 +268,32 @@ describe('flashcards', () => {
     expect(screen.getByRole('link', { name: /^Flashcards for this objective/ })).toHaveAttribute('href', '/flashcards/review?objective=3.1')
   })
 })
+
+describe('guides and walkthroughs', () => {
+  it('renders both guides with the exam facts and their sources', async () => {
+    expect(await renderAt('/guides/exam-day')).toHaveTextContent('Exam day')
+    expect(screen.getByText(/Expect 40 to 60/)).toBeInTheDocument()
+    expect(screen.getAllByRole('link', { name: 'cheat sheet' })[0]).toHaveAttribute('href', '/guides/cheat-sheet')
+    cleanup()
+    expect(await renderAt('/guides/cheat-sheet')).toHaveTextContent('Cheat sheet')
+    expect(screen.getByRole('heading', { name: 'Sources' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Lesson 3.1' })).toHaveAttribute('href', '/learn/3.1')
+  })
+
+  it('lists the walkthroughs and keeps a ticked checklist step', async () => {
+    const user = userEvent.setup()
+    expect(await renderAt('/explore/walkthroughs')).toHaveTextContent('Azure and Fabric walkthroughs')
+    await user.click(screen.getByRole('link', { name: 'Create an Azure SQL Database and query it' }))
+    expect(await screen.findByRole('heading', { level: 1, name: 'Create an Azure SQL Database and query it' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Teardown' })).toBeInTheDocument()
+    await user.click(screen.getByRole('checkbox', { name: /Delete the resource group/ }))
+    expect(getProgress().walkthroughs['azure-sql']).toEqual([7])
+    expect(screen.getByText('Checklist (1 of 8)')).toBeInTheDocument()
+    cleanup()
+    await renderAt('/learn/2.2')
+    expect(screen.getByRole('link', { name: 'Walkthrough: Create an Azure SQL Database and query it' })).toHaveAttribute(
+      'href',
+      '/explore/walkthroughs/azure-sql',
+    )
+  })
+})

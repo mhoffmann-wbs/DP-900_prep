@@ -5,7 +5,7 @@ import { z } from 'zod'
 // migration in `load()` and `importProgress()` whenever the shape changes, and
 // keep ProgressSchema in step; never read localStorage elsewhere.
 const STORAGE_KEY = 'dp900:progress'
-const VERSION = 3
+const VERSION = 4
 
 export interface ItemStat {
   attempts: number
@@ -112,10 +112,12 @@ export interface Progress {
   myCards: UserCard[]
   /** Per exercise id. Passing one counts toward "exercises solved", not toward readiness. */
   exercises: Record<string, ExerciseStat>
+  /** Per walkthrough id: the indices of the steps the learner ticked off. */
+  walkthroughs: Record<string, number[]>
 }
 
 function empty(): Progress {
-  return { version: VERSION, extendedInPractice: true, extendedInMock: true, items: {}, mockResults: [], lessonsRead: [], drills: {}, drillMisses: [], cards: {}, decks: [], myCards: [], exercises: {} }
+  return { version: VERSION, extendedInPractice: true, extendedInMock: true, items: {}, mockResults: [], lessonsRead: [], drills: {}, drillMisses: [], cards: {}, decks: [], myCards: [], exercises: {}, walkthroughs: {} }
 }
 
 function load(): Progress {
@@ -123,7 +125,7 @@ function load(): Progress {
     const raw = localStorage.getItem(STORAGE_KEY)
     if (!raw) return empty()
     const parsed = JSON.parse(raw) as { version?: number }
-    // Version 1 had no drills or flashcards and version 2 no exercises; the defaults from empty() fill them in.
+    // Version 1 had no drills or flashcards, version 2 no exercises and version 3 no walkthroughs; the defaults from empty() fill them in.
     if (typeof parsed.version !== 'number' || parsed.version < 1 || parsed.version > VERSION) return empty()
     return { ...empty(), ...parsed, version: VERSION } as Progress
   } catch {
@@ -221,6 +223,17 @@ export function setExerciseCode(exerciseId: string, code: string | null) {
   commit({ ...state, exercises: { ...state.exercises, [exerciseId]: { ...prev, code } } })
 }
 
+export function setWalkthroughStep(walkthroughId: string, step: number, done: boolean) {
+  const others = (state.walkthroughs[walkthroughId] ?? []).filter((i) => i !== step)
+  const steps = done ? [...others, step].sort((a, b) => a - b) : others
+  commit({ ...state, walkthroughs: { ...state.walkthroughs, [walkthroughId]: steps } })
+}
+
+export function resetWalkthrough(walkthroughId: string) {
+  const { [walkthroughId]: _, ...walkthroughs } = state.walkthroughs
+  commit({ ...state, walkthroughs })
+}
+
 export function recordCardReview(cardId: string, stat: CardStat) {
   commit({ ...state, cards: { ...state.cards, [cardId]: stat } })
 }
@@ -300,6 +313,7 @@ const ProgressSchema = z.object({
     z.object({ id: z.string(), deckId: z.string(), front: z.string(), back: z.string(), createdAt: z.number(), updatedAt: z.number() }),
   ),
   exercises: z.record(z.string(), z.object({ attempts: count, solvedAt: z.number().nullable(), code: z.string().nullable() })),
+  walkthroughs: z.record(z.string(), z.array(count)),
 })
 
 const EXPORT_APP = 'dp-900-prep'

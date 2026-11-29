@@ -11,9 +11,11 @@ import {
   recordMockResult,
   reloadProgress,
   resetProgress,
+  resetWalkthrough,
   setExerciseCode,
   setExtended,
   setLessonRead,
+  setWalkthroughStep,
 } from './store'
 
 beforeEach(() => {
@@ -55,10 +57,10 @@ describe('progress store', () => {
     const v1 = { version: 1, extendedInPractice: false, extendedInMock: true, items: {}, mockResults: [], lessonsRead: ['1.1'] }
     localStorage.setItem('dp900:progress', JSON.stringify(v1))
     reloadProgress()
-    expect(getProgress()).toMatchObject({ version: 3, extendedInPractice: false, lessonsRead: ['1.1'], drills: {}, drillMisses: [], cards: {}, myCards: [], exercises: {} })
+    expect(getProgress()).toMatchObject({ version: 4, extendedInPractice: false, lessonsRead: ['1.1'], drills: {}, drillMisses: [], cards: {}, myCards: [], exercises: {}, walkthroughs: {} })
     resetProgress()
     importProgress(JSON.stringify({ app: 'dp-900-prep', progress: v1 }))
-    expect(getProgress()).toMatchObject({ version: 3, lessonsRead: ['1.1'], drillMisses: [], decks: [], exercises: {} })
+    expect(getProgress()).toMatchObject({ version: 4, lessonsRead: ['1.1'], drillMisses: [], decks: [], exercises: {}, walkthroughs: {} })
   })
 
   it('keeps the best drill round and the cards still missed', () => {
@@ -78,6 +80,17 @@ describe('progress store', () => {
     expect(getProgress().exercises['2.1-e1']?.code).toBeNull()
   })
 
+  it('ticks walkthrough steps off and resets them', () => {
+    setWalkthroughStep('w', 2, true)
+    setWalkthroughStep('w', 0, true)
+    setWalkthroughStep('w', 2, true)
+    expect(getProgress().walkthroughs.w).toEqual([0, 2])
+    setWalkthroughStep('w', 0, false)
+    expect(getProgress().walkthroughs.w).toEqual([2])
+    resetWalkthrough('w')
+    expect(getProgress().walkthroughs.w).toBeUndefined()
+  })
+
   it('marks lessons read and unread', () => {
     setLessonRead('2.1', true)
     setLessonRead('3.1', true)
@@ -95,7 +108,7 @@ describe('progress store', () => {
     expect(getProgress().mockResults).toHaveLength(1)
     expect(() => importProgress('nope')).toThrow(/valid JSON/)
     expect(() => importProgress('{"app":"other","progress":{}}')).toThrow(/DP-900 Prep/)
-    expect(() => importProgress('{"app":"dp-900-prep","progress":{"version":4}}')).toThrow(/newer version/)
+    expect(() => importProgress('{"app":"dp-900-prep","progress":{"version":5}}')).toThrow(/newer version/)
     expect(() => importProgress('{"app":"dp-900-prep","progress":{"version":1,"items":{"x":{"attempts":-1}}}}')).toThrow(/damaged/)
   })
 

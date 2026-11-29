@@ -1,0 +1,275 @@
+export const meta = {
+  slug: 'cheat-sheet',
+  title: 'Cheat sheet',
+  updated: '2026-11-29',
+  summary:
+    'The facts DP-900 questions rely on, one part per exam domain, collected from the 11 lessons. Read it the night before; each topic has a full lesson with its sources.',
+  links: [
+    { title: 'DP-900 study guide (skills measured)', url: 'https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900' },
+    { title: 'Course DP-900T00: Microsoft Azure Data Fundamentals', url: 'https://learn.microsoft.com/en-us/training/courses/dp-900t00' },
+    { title: 'Learn: Explore core data concepts', url: 'https://learn.microsoft.com/en-us/training/modules/explore-core-data-concepts/1-introduction' },
+    { title: 'Learn: Explore data roles and services', url: 'https://learn.microsoft.com/en-us/training/modules/explore-roles-responsibilities-world-of-data/1-introduction' },
+    { title: 'Learn: Explore fundamental relational data concepts', url: 'https://learn.microsoft.com/en-us/training/modules/explore-relational-data-offerings/1-introduction' },
+    { title: 'Learn: Explore relational database services in Azure', url: 'https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-relational-database-offerings-azure/1-introduction' },
+    { title: 'Learn: Explore Azure Storage for nonrelational data', url: 'https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/1-introduction' },
+    { title: 'Learn: Explore fundamentals of Azure Cosmos DB', url: 'https://learn.microsoft.com/en-us/training/modules/explore-non-relational-data-stores-azure/1-introduction' },
+    { title: 'Learn: Explore fundamentals of large-scale analytics', url: 'https://learn.microsoft.com/en-us/training/modules/examine-components-of-modern-data-warehouse/1-introduction' },
+    { title: 'Learn: Explore fundamentals of real-time analytics', url: 'https://learn.microsoft.com/en-us/training/modules/explore-fundamentals-stream-processing/1-introduction' },
+    { title: 'Learn: Explore fundamentals of data visualization', url: 'https://learn.microsoft.com/en-us/training/modules/explore-fundamentals-data-visualization/1-introduction' },
+  ],
+}
+
+This page squeezes the 11 lessons into tables you can print. Every line comes from a lesson, and each lesson cites Microsoft Learn. If a line feels thin, open the lesson. For the day itself, see the [exam day](/guides/exam-day) guide.
+
+## 1. Describe core data concepts (25-30%)
+
+**Ways to represent data** ([Lesson 1.1](/learn/1.1))
+
+| Kind | Rule of thumb | Example |
+|---|---|---|
+| Structured | Same fixed fields (schema) in every item, rows and columns | Rides in a booking database; a CSV file |
+| Semi-structured | Self-describing items that can differ; fields can nest | JSON rider profiles |
+| Unstructured | No predefined layout; stored as a whole file | Photos, audio, video, binary files |
+
+- Vector data (embeddings) is a numeric form of content that lets AI find similar meaning. A definition is enough.
+- Traps: a CSV file is structured (judge the shape, not the file type). Semi-structured data still has fields you can look into; unstructured data does not. The kind of data and the store type are different questions.
+
+**Options for data storage** ([Lesson 1.2](/learn/1.2))
+
+| Format | Remember |
+|---|---|
+| CSV, TSV (delimited text) | Readable text; structured data many tools can open |
+| JSON | Readable; objects with named attributes; structured or semi-structured |
+| XML | Readable tags; the older, wordier cousin of JSON |
+| BLOB | Raw binary bytes: images, video, audio |
+| Parquet | **Columnar**, Apache project, common in lakes and lakehouses |
+| Avro | **Row-based**, JSON header describes the structure, compact |
+| Delta Lake | Parquet plus a transaction log: ACID, versioning, reliable updates |
+
+| Store | One line |
+|---|---|
+| File store | Keeps files; does not understand what is inside |
+| Relational database | Tables, primary keys, queried with SQL |
+| Key-value | Unique key plus a value in any format |
+| Document | A key-value store whose value is JSON the system can query |
+| Column family | Tabular rows with columns grouped into families |
+| Graph | Nodes plus links that describe relationships |
+| Data lake | Large volumes of file-based data |
+| Data warehouse | Relational schema optimized for reads, with a SQL engine |
+| Data lakehouse | Lake storage plus warehouse-style relational querying |
+
+- Medallion layers: **bronze** (raw), **silver** (cleansed), **gold** (aggregated, report-ready).
+- Normalized for operational databases; analytical tables may denormalize (add duplication) so queries run faster.
+- Traps: column **family** is not **columnar**. Table storage and Cosmos DB for Table share concepts; Table storage remains available.
+
+| If the question says ... | Think ... |
+|---|---|
+| Transactional data on SQL Server | Azure SQL family |
+| Transactional data on an open-source engine | Azure Database for PostgreSQL or MySQL |
+| Nonrelational at global scale, several APIs | Azure Cosmos DB |
+| Binary files, file shares, simple key-value tables | Azure Storage |
+| Data lake | Azure Storage with a hierarchical namespace |
+| Move and transform data (ETL) | Azure Data Factory or Fabric Data Factory |
+| All-in-one analytics on OneLake (SaaS) | Microsoft Fabric |
+| Spark-based data engineering and data science | Azure Databricks |
+| Log and telemetry data with timestamps | Azure Data Explorer |
+| Live streams | Azure Stream Analytics |
+| Reports and dashboards | Power BI |
+
+**Common data workloads** ([Lesson 1.3](/learn/1.3))
+
+| Aspect | Transactional (OLTP) | Analytical (OLAP) |
+|---|---|---|
+| Job | Record events as they happen | Study history for patterns |
+| Work | Many small reads and writes | Fewer, larger read-only queries |
+| Design | Normalized | Often denormalized |
+
+- **ACID:** Atomicity (all or nothing), Consistency (valid state to valid state), Isolation (concurrent transactions do not interfere), Durability (committed stays committed).
+- **CRUD** maps to `INSERT`, `SELECT`, `UPDATE`, `DELETE`.
+- **ETL** transforms before loading; **ELT** loads first and transforms afterward.
+- Analytics flow: ingest, store as tables (lakehouse or warehouse), model (semantic model, historically a cube), consume (reports and dashboards).
+- **Star schema:** a fact table of measurable events surrounded by dimension tables. Measures are the numbers; dimensions are what you slice by.
+- Traps: OLTP describes the workload, not the technology. Isolation is about concurrency, not hiding data. OLTP and OLAP differ by one letter.
+
+**Roles** ([Lesson 1.4](/learn/1.4))
+
+| If the task is ... | Role | Typical services |
+|---|---|---|
+| Restore after a failure; grant or deny access; keep databases fast and available | Database administrator | Azure SQL, Azure Database for MySQL and PostgreSQL |
+| Build and monitor pipelines, cleanse and load analytical stores, apply governance | Data engineer | Data Factory, Storage, Fabric, Databricks, Stream Analytics, Microsoft Purview |
+| Explore data, build models, reports and visualizations | Data analyst | Power BI, Databricks notebooks, Azure Data Explorer |
+
+- Roles describe tasks, not people; one person can fill several.
+- Azure Data Factory and Fabric Data Factory are related: Microsoft calls the Fabric one the next generation.
+
+## 2. Relational data on Azure (20-25%)
+
+**Relational concepts** ([Lesson 2.1](/learn/2.1))
+
+- A table holds one entity: a row is one instance, a column is one attribute, and every row has the same columns. Columns have data types. An empty value is **NULL** (not zero, not empty text).
+- Normalization: each entity in its own table, each attribute in its own column, a **primary key** per row, **foreign keys** to link tables. A **composite key** uses several columns. **Referential integrity** means every foreign key matches an existing primary key.
+
+| Group | Acts on | Statements |
+|---|---|---|
+| DDL | Objects (tables, views) | `CREATE`, `ALTER`, `DROP`, `RENAME` |
+| DCL | Permissions | `GRANT`, `DENY`, `REVOKE` |
+| DML | Rows | `SELECT`, `INSERT`, `UPDATE`, `DELETE` |
+
+| Dialect | Used by |
+|---|---|
+| T-SQL | SQL Server, Azure SQL Database, Managed Instance, SQL Server on VMs |
+| PL/pgSQL | PostgreSQL |
+| PL/SQL | Oracle |
+
+| Object | One line |
+|---|---|
+| View | A virtual table defined by a `SELECT`; stores the query, not data |
+| Stored procedure | Named SQL statements kept in the database, run with parameters |
+| Index | Speeds reads on its columns, costs storage and slows writes |
+
+- Traps: `DELETE` removes rows, `DROP` removes the table. No `WHERE` means every row. `SELECT` only reads but is still DML. Normalization reduces duplication, not report time.
+
+**Relational services** ([Lesson 2.2](/learn/2.2))
+
+| If the scenario says ... | Choose |
+|---|---|
+| New cloud app, least administration, variable load | Azure SQL Database (PaaS) |
+| Many databases with different busy times, share cost | SQL Database elastic pool |
+| Existing SQL Server, advanced features, minimal changes, still managed | Azure SQL Managed Instance (PaaS, near-100% compatible) |
+| Operating-system access, full control, or an app that cannot change | SQL Server on Azure Virtual Machines (IaaS) |
+| PostgreSQL or MySQL, managed | Azure Database for PostgreSQL or MySQL (PaaS) |
+
+- Single database: its own resources; serverless tier bills compute actually used and can pause in General Purpose.
+- Azure Database for MySQL: point-in-time restore up to 35 days (seven by default).
+- Traps: only the VM option is IaaS. Azure SQL means SQL Server and T-SQL; PostgreSQL and MySQL are separate. "Minimal changes" for an existing SQL Server points to Managed Instance (or a VM), not SQL Database.
+
+## 3. Non-relational data on Azure (15-20%)
+
+**Azure Storage** ([Lesson 3.1](/learn/3.1))
+
+| Service | Use it for |
+|---|---|
+| Blob storage | Unstructured files through an API: images, documents, backups |
+| Azure Files | A shared drive mounted over SMB or NFS |
+| Table storage | Key-value rows with a partition key plus a row key |
+
+| Blob type | Used for |
+|---|---|
+| Block | Large files that rarely change |
+| Page | Random reads and writes; virtual machine disks |
+| Append | Add to the end only; logs |
+
+| Tier | Best for | Minimum stay | Read delay |
+|---|---|---|---|
+| Hot (default) | Frequent use | None stated | Milliseconds |
+| Cool | Infrequent use | 30 days | Milliseconds |
+| Cold | Rarely used, still fast to read | 90 days | Milliseconds |
+| Archive | Keep but rarely need | 180 days | Up to 15 hours |
+
+- **Hierarchical namespace** turns on Data Lake Storage Gen2: real folders and ACLs. Upgrading an account is one-way. Without it, folders are only virtual.
+- **OneLake** comes automatically with each Fabric tenant and is built on Azure Data Lake Storage Gen2.
+- SMB works on Windows, Linux and macOS. NFS is for Linux clients, not Windows.
+- Traps: a Table storage table has no foreign keys, joins or views. The docs now call Data Lake Storage Gen2 simply Azure Data Lake Storage.
+
+**Azure Cosmos DB** ([Lesson 3.2](/learn/3.2))
+
+| API | Data model | Pick it when ... |
+|---|---|---|
+| NoSQL (formerly SQL API) | JSON documents, SQL-like queries | New app, or the native API |
+| MongoDB | BSON documents, MQL | Existing MongoDB skills or app |
+| Table | Key-value, PartitionKey plus RowKey | An Azure Table storage app needs scale or global distribution |
+| Apache Cassandra | Column family, CQL | Moving a Cassandra workload |
+| Apache Gremlin | Graph of vertices and edges | Connections matter as much as the items |
+
+- Hierarchy: account, database, container (the unit of storage and scaling; partition key set here), items.
+- Consistency, strongest to weakest: strong, bounded staleness, **session** (most widely used), consistent prefix, eventual.
+- Throughput: dedicated, shared (up to 25 containers), serverless (pay for request units used, one region), autoscale (set a maximum).
+- Good fits: IoT and telemetry, web and mobile apps, retail catalogs. Not for complex joins (Azure SQL Database) or large-scale analytics (Fabric; mirroring copies Cosmos DB data there).
+- Traps: PostgreSQL is not a Cosmos DB API, and Cosmos DB for PostgreSQL is on a retirement path, no longer recommended for new projects. Partition key, request unit and container are different things.
+
+## 4. Describe an analytics workload (25-30%)
+
+**Large-scale analytics** ([Lesson 4.1](/learn/4.1))
+
+| Compare | Data warehouse | Data lake |
+|---|---|---|
+| Stored as | Relational tables | Files |
+| Schema | Enforced when written | Applied when read |
+| Queried with | SQL | Engines such as Apache Spark |
+
+- A lakehouse keeps files in a lake (Delta tables) and exposes them to SQL through an endpoint.
+- Fact table holds the numbers; dimension tables hold what you group by; a snowflake schema adds tables hanging off the dimensions.
+
+| Fabric way in | What it does |
+|---|---|
+| Data Factory pipeline | Authored, scheduled movement and transformation (Dataflows Gen2 for low-code) |
+| OneLake shortcut | A live reference to external storage, no copying |
+| Mirroring | Continuous replication of a database into OneLake, no pipeline to build |
+| Eventstream | Streaming events in |
+| Notebooks | Code on Spark for custom logic |
+
+| Fabric item | Best when |
+|---|---|
+| Lakehouse | Mixed or semi-structured data, machine learning |
+| Warehouse | Structured data, T-SQL team, strong schema enforcement |
+
+- Fabric is a SaaS platform on OneLake; Azure Databricks is an Apache Spark platform. Both use Delta Lake and can work together.
+- Traps: cubes are the old way; today it is the semantic model with totals computed at query time. Azure Data Factory is the standalone service (Azure SQL Database destinations, on-premises sources). Azure Synapse Analytics is listed in the study guide's documentation links, but the DP-900T00 modules do not name it.
+
+**Real-time analytics** ([Lesson 4.2](/learn/4.2))
+
+| Aspect | Batch | Stream |
+|---|---|---|
+| Scope | All the data | Latest data or a rolling window |
+| Size | Large datasets | Single records or micro batches |
+| Latency | Typically hours | Seconds or milliseconds |
+| Analysis | Complex | Simple functions, aggregates, rolling averages |
+
+- Shape of a streaming solution: **source**, perpetual query, **sink**.
+
+| Service | Role |
+|---|---|
+| Fabric Real-Time Intelligence | Integrated Fabric toolset from ingestion to dashboard and action |
+| Eventstream | Ingests, routes and transforms streaming data |
+| Eventhouse | Stores time-series and event data; queried with KQL |
+| Real-Time Dashboards | Live visuals |
+| Activator | Triggers actions when conditions are met |
+| Azure Stream Analytics | PaaS streaming jobs: source, query, output |
+| Spark Structured Streaming | Streaming on Spark (Databricks, Fabric) |
+| Azure Event Hubs | High-volume event ingestion (source or sink) |
+| Azure IoT Hub | Like Event Hubs, optimized for IoT devices |
+
+- Traps: Event Hubs and IoT Hub are sources, not the processing engine. Lambda combines a batch path and a stream path; kappa treats everything as a stream. Only the names and one-line ideas are needed.
+
+**Power BI** ([Lesson 4.3](/learn/4.3))
+
+| Tool | Role |
+|---|---|
+| Power BI Desktop | Windows application where you build: import, model, design reports |
+| Power BI service | Cloud: publish, schedule refresh, share, view in a browser (limited editing) |
+| Phone app | Consume |
+
+| Question | Visual |
+|---|---|
+| Exact values | Table |
+| One key figure | Card |
+| Compare categories | Bar or column |
+| Trend over time | Line |
+| Share of a total | Pie |
+| Two measures against each other | Scatter |
+| Places | Map |
+
+- Measure = the number you add up; dimension = what you slice by. A hierarchy (day, month, year) allows drilling. Relationships are made in Model view.
+- Storage modes: **Import** copies data into the in-memory model; **Direct Lake** loads Delta tables from OneLake without copying, and framing points the model at the latest data.
+- Copilot in Power BI needs a workspace on paid Fabric capacity (F2 or higher) or Power BI Premium (P1 or higher), or a Fabric Copilot capacity. The Q&A visual is being retired in February 2027.
+
+## Last-minute list
+
+- Fixed fields: structured. Optional and extra fields: semi-structured. Photos and audio: unstructured.
+- Parquet columns, Avro rows, Delta Lake Parquet plus a log.
+- Only SQL Server on a virtual machine is IaaS in the Azure SQL family.
+- Archive means up to 15 hours to read; cool, cold and hot are milliseconds.
+- Cosmos DB: match the API to the existing app. Analytics belongs to Fabric.
+- Streaming for seconds and alerts; batch for the whole dataset and no hurry.
+
+Test yourself on the [mock exam](/mock) and review the lessons for any domain where you slip.

@@ -1,0 +1,155 @@
+export const meta = {
+  id: 'azure-sql',
+  title: 'Create an Azure SQL Database and query it',
+  summary: 'Create a free-tier Azure SQL Database for Brightspoke, open the query editor in the Azure portal, build two small tables and run SELECT, JOIN and TOP queries in T-SQL.',
+  updated: '2026-11-29',
+  groups: ['2.1', '2.2'],
+  minutes: 35,
+  needs: 'An Azure subscription in which you can create resources (the free tier is available with most subscription types, but not Azure for Students Starter), and a browser. No software to install.',
+  cost: 'Free with the Azure SQL Database free offer: each month you get 100,000 vCore seconds of compute, 32 GB of data and 32 GB of backup storage per database, for the lifetime of your subscription. Microsoft Learn describes the offer as having no SLA.',
+  stayCheap: 'Choose "Auto-pause the database until next month" when the portal asks what to do at the free limit, so you never pay overages. Disconnect or close the query editor when you finish, because open connections can stop the database from auto-pausing and keep using free seconds. Then do the teardown.',
+  steps: [
+    'Create the free database',
+    'Open the query editor and sign in',
+    'Create the stations and rides tables',
+    'Fill the tables',
+    'Read the data with SELECT',
+    'Join the two tables',
+    'Try the T-SQL dialect with TOP',
+    'Delete the resource group',
+  ],
+  links: [
+    { title: 'Azure SQL Database free tier', url: 'https://learn.microsoft.com/en-us/azure/azure-sql/database/free-tier?view=azuresql' },
+    { title: 'Azure portal query editor for Azure SQL Database', url: 'https://learn.microsoft.com/en-us/azure/azure-sql/database/query-editor?view=azuresql' },
+    { title: 'Learn: Describe Azure SQL services and capabilities', url: 'https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql' },
+  ],
+}
+
+## Before you start
+
+- Priya Nair, Brightspoke's database administrator, wants a new cloud database for stations and rides, with no servers to patch. That is **Azure SQL Database**, the PaaS choice from lesson [2.2](/learn/2.2).
+- You use the **free offer**. Microsoft's page says it is for new development and proof-of-concept databases, so you can't convert an existing database to it. Its allowance resets each calendar month.
+- A free-tier database **pauses itself after 15 minutes without use**. The first connection after a pause can take about a minute while it wakes up. That is normal.
+- Everything goes into one new resource group, `brightspoke-sql-rg`, so cleaning up is one action.
+
+## Steps
+
+### Create the free database
+
+1. Sign in to the Azure portal and open the Azure SQL hub at `aka.ms/azuresqlhub`.
+2. In the **Create a database** pane, choose **Start free**.
+3. On the **Basics** tab, next to **Resource group** choose **Create new** and name it `brightspoke-sql-rg`.
+4. Under **Database details**, keep the suggested **Database name** or use `brightspoke-db`. For **Server**, create a new **logical server** (the administrative home of your databases). Give it a globally unique name such as `brightspoke-sql-` plus your initials and a few digits, choose a region near you, and set an administrator login and a strong password. Write both down.
+5. Check that the **Cost summary** shows an estimated cost of zero per month. Keep the default behaviour of pausing the database when the free limit is reached.
+6. Choose **Review + create**, then **Create**. When deployment finishes, choose **Go to resource**.
+
+### Open the query editor and sign in
+
+In the database's left menu, choose **Query editor**. Choose **SQL authentication**, enter your administrator login and password, and choose **OK**.
+
+If the editor says your computer isn't allowed to reach the server, add your public IP address to the server's firewall rules, as the query editor page on Microsoft Learn explains, and try again. If it says the database isn't available, it is paused: choose the sign-in option again, wait about a minute and refresh.
+
+### Create the stations and rides tables
+
+The editor shows only the result of the **last** statement when you run several at once, so run each block below on its own. Paste the first block and choose **Run**:
+
+```sql
+CREATE TABLE stations (
+  station_id INT           NOT NULL PRIMARY KEY,
+  name       NVARCHAR(60)  NOT NULL,
+  district   NVARCHAR(40)  NOT NULL,
+  capacity   INT           NOT NULL
+);
+```
+
+Then replace it with the second block and run it:
+
+```sql
+CREATE TABLE rides (
+  ride_id          INT           NOT NULL PRIMARY KEY,
+  start_station_id INT           NOT NULL REFERENCES stations (station_id),
+  distance_km      DECIMAL(5,2)  NOT NULL
+);
+```
+
+The `PRIMARY KEY` and `REFERENCES` parts are the keys from lesson [2.1](/learn/2.1): each row gets a unique id, and each ride points at a real station.
+
+### Fill the tables
+
+Run this block to add Brightspoke's eight stations:
+
+```sql
+INSERT INTO stations (station_id, name, district, capacity) VALUES
+  (1, 'Harbour Square',  'Harbourside', 24),
+  (2, 'Old Mill Lane',   'Millbrook',   16),
+  (3, 'Central Station', 'City Centre', 30),
+  (4, 'University Gate', 'Northfield',  20),
+  (5, 'Riverside Park',  'Harbourside', 18),
+  (6, 'Market Hall',     'City Centre', 22),
+  (7, 'Hilltop Library', 'Northfield',  12),
+  (8, 'Ferry Pier',      'Harbourside', 14);
+```
+
+Then add six rides. Stations 1 and 6 have no rides on purpose:
+
+```sql
+INSERT INTO rides (ride_id, start_station_id, distance_km) VALUES
+  (1, 4, 4.25),
+  (2, 7, 7.00),
+  (3, 2, 9.75),
+  (4, 5, 3.75),
+  (5, 8, 6.50),
+  (6, 3, 9.25);
+```
+
+### Read the data with SELECT
+
+```sql
+SELECT name, district, capacity
+FROM stations
+WHERE district = 'Harbourside'
+ORDER BY name;
+```
+
+You should see the three Harbourside stations. Try changing the `WHERE` line, for example to `capacity >= 20`, and run it again.
+
+### Join the two tables
+
+A **join** combines rows from two tables using the matching key. Run:
+
+```sql
+SELECT s.name, r.ride_id, r.distance_km
+FROM rides AS r
+JOIN stations AS s ON s.station_id = r.start_station_id
+ORDER BY r.ride_id;
+```
+
+Each ride now shows the station name instead of a bare number. Change `JOIN` to `RIGHT JOIN` and run it again: Harbour Square and Market Hall now appear with empty ride columns, because the right-hand table (stations) keeps every row.
+
+### Try the T-SQL dialect with TOP
+
+Azure SQL speaks **T-SQL**. Where PostgreSQL writes `LIMIT 3`, T-SQL writes `TOP 3`:
+
+```sql
+SELECT TOP 3 ride_id, distance_km
+FROM rides
+ORDER BY distance_km DESC;
+```
+
+This is the dialect point from lesson 2.1: the core statements match across databases, and the details differ. Run this same query in the [SQL playground](/explore/sql) with `TOP 3` and it fails, because that playground runs PostgreSQL.
+
+## What this shows for the exam
+
+- **Azure SQL Database is PaaS.** You created a database without installing or patching anything, as lesson [2.2](/learn/2.2) describes. The logical server is only the administrative home.
+- **Relational means tables, keys and joins.** The `PRIMARY KEY`, `REFERENCES` and `JOIN` steps are the ideas from lesson [2.1](/learn/2.1).
+- **SQL statements fall into groups.** `CREATE TABLE` defines structure (DDL), `INSERT` changes data (DML) and `SELECT` reads it.
+- **T-SQL is SQL Server's dialect**, and Azure SQL Database, Managed Instance and SQL Server on a VM all use it.
+- **Serverless compute pauses when idle.** Your free database did that after 15 minutes. Lesson 2.2 covers the serverless tier of a single database.
+
+## Teardown
+
+### Delete the resource group
+
+Disconnect from the query editor and close it. In the Azure portal, search for **Resource groups**, open `brightspoke-sql-rg`, and choose **Delete resource group**. Type the group's name to confirm and choose **Delete**. This removes the database and the logical server.
+
+The free allowance belongs to your subscription, not to this database, so deleting it loses nothing. Check **Resource groups** a few minutes later to confirm it is gone.

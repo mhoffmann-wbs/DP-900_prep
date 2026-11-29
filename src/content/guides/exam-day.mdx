@@ -1,0 +1,104 @@
+import { EXAM_FORMAT, MOCK, SOURCES } from '../blueprint'
+
+export const meta = {
+  slug: 'exam-day',
+  title: 'Exam day',
+  updated: '2026-11-29',
+  summary:
+    'The format of the DP-900 exam, how to pace yourself, how to read scenario questions, and what to sort out before the day. Facts come from the Microsoft pages listed under Sources.',
+  links: [
+    { title: 'Study guide for Exam DP-900 (skills measured, language note)', url: 'https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900' },
+    { title: 'Exam duration and exam experience', url: 'https://learn.microsoft.com/en-us/credentials/support/exam-duration-exam-experience' },
+    { title: 'Exam scoring and score reports', url: 'https://learn.microsoft.com/en-us/credentials/certifications/exam-scoring-reports' },
+    { title: 'About online exams with Pearson VUE', url: 'https://learn.microsoft.com/en-us/credentials/certifications/online-exams' },
+    { title: 'Microsoft Certified: Azure Data Fundamentals', url: 'https://learn.microsoft.com/en-us/credentials/certifications/azure-data-fundamentals/' },
+    { title: 'Exam retake policy', url: 'https://learn.microsoft.com/en-us/credentials/support/retake-policy' },
+    { title: 'Register and schedule an exam', url: 'https://learn.microsoft.com/en-us/credentials/certifications/register-schedule-exam' },
+    { title: 'Accommodations for Microsoft Certifications', url: 'https://learn.microsoft.com/en-us/credentials/certifications/accommodations' },
+    { title: 'Microsoft Certification renewal', url: 'https://learn.microsoft.com/en-us/credentials/certifications/renew-your-microsoft-certification' },
+  ],
+}
+
+## The format
+
+| Fact | DP-900 |
+|---|---|
+| Questions | Microsoft says most exams "typically contain between 40-60 questions" and doesn't publish an exact count for DP-900. Expect {EXAM_FORMAT.minItems} to {EXAM_FORMAT.maxItems}. |
+| Time | {EXAM_FORMAT.minutes} minutes of exam time. Plan for {EXAM_FORMAT.seatMinutes} minutes in the seat, which includes the instructions, the candidate agreement and optional comments. |
+| Result | a scaled score from {EXAM_FORMAT.scaleMin} to {EXAM_FORMAT.scaleMax}; you pass at **{EXAM_FORMAT.passScore}**, which may not equal 70% of the points |
+| Where | online with a proctor (Pearson VUE OnVUE), or at a test centre |
+| Languages | 13, including English, Japanese, Chinese (Simplified and Traditional), Korean, French, German, Spanish, Portuguese (Brazil), Russian, Indonesian, Arabic and Italian |
+| Price | set by the country or region where you take the exam; check it when you schedule |
+| Valid for | Fundamentals certifications do not expire, so there is nothing to renew |
+
+- **Question types.** Microsoft doesn't announce the formats before the exam. Its sample videos show multiple choice, drag and drop, hot area, build list, active screen and case studies. Try them all in the <a href={SOURCES.sandboxUrl}>exam sandbox</a>, which has the real exam's screens, timer and review marking.
+- **Partial credit.** In a multi-part question you get one point for each correct component, so you can earn all, some or none of the points. A question worth more than one point says so.
+- **No penalty for guessing.** A wrong answer just earns nothing. Never leave a question blank.
+- **Some questions are unscored.** Microsoft uses them to test future questions. You can't tell which they are, so answer every one as if it counts.
+- **It's closed book.** Access to Microsoft Learn during the exam is not available on Fundamentals exams.
+- Microsoft updates the English exam first and translations follow later, so check the study guide's change log before the day.
+
+## Pacing
+
+{EXAM_FORMAT.minutes} minutes for {EXAM_FORMAT.minItems} to {EXAM_FORMAT.maxItems} questions is **45 to 68 seconds per question**. If you get 50, it is 54 seconds each. Keep a steady pace and expect some questions (case studies, multi-part sets) to take longer.
+
+| When you've used | you should have seen about |
+|---|---|
+| a third of the time (15 min) | a third of the questions |
+| two thirds (30 min) | two thirds |
+| 40 min | all of them, with about 5 minutes to go back |
+
+- **Use the review screen.** Mark any question you're unsure of, pick your best answer, and move on. Come back at the end if time allows.
+- **Breaks are risky.** Five minutes are built into the exam time for unscheduled breaks, but the clock keeps running while you're away. Once you start a break, you **can't return to the questions you saw before it**, even if they were marked for review. Answer and review first. You can't take a break in the middle of a problem-solution question set.
+- The [mock exam](/mock) is {MOCK.items} questions in {MOCK.minutes} minutes, the middle of the real range. Take at least two under exam conditions: no lessons, no notes, phone away.
+
+## Reading a scenario question
+
+1. **Read the last sentence first.** It tells you what is being asked: a service, a concept, a workload, a statement that is true.
+2. **Underline the constraint.** Most wrong options are good services that miss one requirement. Typical pointers from the lessons:
+
+| The question says | Usually points to |
+|---|---|
+| a new cloud app, least administration | Azure SQL Database (see [2.2](/learn/2.2)) |
+| an existing SQL Server, near-100% compatibility, still managed | Azure SQL Managed Instance |
+| full control of the operating system and SQL Server, you do the maintenance | SQL Server on Azure Virtual Machines, the only IaaS member of the family |
+| several databases whose busy times differ, to cut cost | an elastic pool |
+| images or backups reached through an API | Blob storage (see [3.1](/learn/3.1)) |
+| a shared drive that computers mount over SMB or NFS | Azure Files |
+| key-value rows by partition key and row key | Table storage |
+| real folders and access control lists on blob data | the hierarchical namespace (Data Lake Storage Gen2) |
+| an existing MongoDB or Cassandra workload | Cosmos DB for MongoDB, or for Apache Cassandra (see [3.2](/learn/3.2)) |
+| a graph of vertices and edges | Cosmos DB for Gremlin |
+| a new app with JSON documents | Cosmos DB for NoSQL |
+| results within seconds, a rolling average or an alert | streaming (see [4.2](/learn/4.2)) |
+| a whole dataset, scheduled or overnight, a delay is fine | batch |
+| load first, transform inside the store | ELT (ETL transforms before loading) |
+| a database for time-series event data, queried with KQL | a Fabric Eventhouse |
+| a total by category: which is the number and which the slicer | measure and dimension (see [4.3](/learn/4.3)) |
+
+3. **Eliminate before you choose.** Cross out options for the wrong workload (a document store for a multi-table join), the wrong service level (IaaS when the question wants least administration) or the wrong stage of the pipeline.
+4. **Watch for absolutes** such as "always" and "never", which are usually wrong.
+5. The [cheat sheet](/guides/cheat-sheet) collects the facts these questions rely on, domain by domain.
+
+## How this app relates to the real exam
+
+- The [mock exam](/mock) scores **every** item, with partial credit, and shows a scaled-score estimate. It's only an estimate: Microsoft says the passing score reflects question difficulty, and "not 70%".
+- The real exam has unscored items. You can't tell which, so treat every question the same.
+- The extended kinds (ordering, matching and case studies) can be switched off on the [progress page](/progress). Microsoft's sample videos include build list, drag and drop and case studies, so keep them on for the closest match, and off if you want only single, multiple-response, yes/no and dropdown questions.
+- Microsoft's own <a href={SOURCES.practiceAssessmentUrl}>practice assessment</a> is free and worth taking too. Its questions are written by Microsoft, which is the one thing this app can't give you.
+
+## Before the day
+
+- **Pick your option.** In most cases you can test online or at a centre. A centre gives you a quiet, ready-made room. Online gives you freedom, but your computer and room must meet the rules. Online exams are also recorded, and facial comparison may be used to verify your identity.
+- **Match your name to your ID.** You need a current government-issued ID, and the name on it must **exactly** match the name on your Microsoft Certification profile. Use a personal Microsoft account to register, not a work or school one.
+- **Scheduling.** You can book up to 90 days ahead, with at most two exams scheduled at a time. From your Learn profile you can reschedule, cancel or start an online exam. Check the deadlines and fees on the Pearson VUE appointment page when you book.
+- **Online exams.** Run the system test on the computer and in the room you'll use, before booking and again on the day. Use a personal computer if you can, and a wired connection. Check-in opens 30 minutes before the appointment and takes about 15 minutes, with phone photos of your ID and your room. The room needs a closed door, nobody else in it, and a clear desk: no books, notes or pens. The proctor can't answer questions about the exam.
+- **Need extra time or assistive tools?** Request accommodations **before** you schedule. If the exam isn't available in your preferred language, the study guide says you can request **an additional 30 minutes**, through the English-as-a-second-language form. Approval can take up to 10 business days.
+- **If you don't pass.** You can retake after 24 hours, then wait 14 days between later attempts. You can sit an exam at most 5 times in 12 months, and you pay each time. Your score report shows a bar chart by skill area, not a score per area and not which questions you missed.
+- **Results.** For most exams you get them within minutes, and the report is in your Learn profile within 24 hours. It shows your overall score, pass or fail, and the skill-area chart.
+
+## The day before
+
+- Read the [cheat sheet](/guides/cheat-sheet) once. Don't start new topics.
+- Review your weak objectives on the [progress page](/progress) and do one short [weak-spot practice](/practice?weak=1) set, not a full mock.
+- Sleep. A rested brain reads scenarios more carefully than a crammed one.

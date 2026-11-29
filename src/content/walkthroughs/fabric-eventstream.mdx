@@ -1,0 +1,104 @@
+export const meta = {
+  id: 'fabric-eventstream',
+  title: 'Streaming bike events into a Fabric Eventhouse',
+  summary: 'Create an Eventhouse and an Eventstream that reads Microsoft sample bicycle events, then run a first KQL query on the stream.',
+  updated: '2026-11-29',
+  groups: ['4.2'],
+  minutes: 35,
+  needs: 'A Microsoft Fabric account that can start the free Fabric trial (or already has a Fabric trial or capacity workspace in which you have Contributor or higher), and a browser.',
+  cost: 'Free on the Fabric trial, which Microsoft describes as free access for 60 days. Streaming consumes the capacity while it runs, so no money is involved, but the stream should be stopped or deleted when you finish.',
+  stayCheap: 'Use only the trial capacity and one workspace. Run the stream for a few minutes, then delete the workspace. Never attach a paid capacity for this exercise.',
+  steps: [
+    'Start the trial and create a workspace',
+    'Create an Eventhouse',
+    'Create an Eventstream with the sample bicycle data',
+    'Send the events to the Eventhouse',
+    'Query the stream with KQL',
+    'Delete the workspace',
+    'Decide what to do with the trial',
+  ],
+  links: [
+    { title: 'Microsoft Fabric trial capacity', url: 'https://learn.microsoft.com/en-us/fabric/fundamentals/fabric-trial' },
+    { title: 'Real-Time Intelligence tutorial part 1: set up Eventhouse', url: 'https://learn.microsoft.com/en-us/fabric/real-time-intelligence/tutorial-1-resources' },
+    { title: 'Real-Time Intelligence tutorial part 2: get data in the Real-Time hub', url: 'https://learn.microsoft.com/en-us/fabric/real-time-intelligence/tutorial-2-get-real-time-events' },
+    { title: 'Add a sample data source to an eventstream', url: 'https://learn.microsoft.com/en-us/fabric/real-time-intelligence/event-streams/add-source-sample-data' },
+    { title: 'Explore and transform sample bike-sharing data with Eventstream', url: 'https://learn.microsoft.com/en-us/fabric/real-time-intelligence/event-streams/transform-sample-data-and-route-to-kql' },
+    { title: 'Real-Time Intelligence tutorial part 9: clean up resources', url: 'https://learn.microsoft.com/en-us/fabric/real-time-intelligence/tutorial-9-clean-up-resources' },
+  ],
+}
+
+## Before you start
+
+Brightspoke's bikes report their dock status all day, and Tomás Herrera wants to watch it as it happens instead of waiting for an overnight batch. Fabric's **Real-Time Intelligence** does this with two pieces: an **Eventstream** that receives events and routes them, and an **Eventhouse**, a store built for streaming data that you query with **KQL** (Kusto Query Language).
+
+One honest caveat: Brightspoke has no live bike feed, so you use the **Bicycle rentals** sample data that Microsoft provides. It is bike-sharing data about docking points, not Brightspoke's, but the idea is identical.
+
+- You need a Fabric sign-in that can start the free **Fabric trial** (60 days, per Microsoft). See the first step of the [lakehouse walkthrough](/explore/walkthroughs/fabric-lakehouse) for how to start it and what to do if **Start trial** is missing. If you did that walkthrough and kept the trial, reuse it.
+- Microsoft's sample screens change often, so labels may differ slightly. Follow the linked Learn tutorials if one looks different.
+
+## Steps
+
+### Start the trial and create a workspace
+
+If you have no trial yet, sign in to the Fabric portal at `app.fabric.microsoft.com`, open the **Account manager** (your profile picture), select **Start trial** and then **Activate**. Next select **Workspaces**, then **+ New workspace**. Name it `brightspoke-streaming` with your initials or a few digits added. Under **Advanced**, set **Workspace type** to **Fabric Trial** and select **Apply**.
+
+### Create an Eventhouse
+
+In the workspace select **+ New item**, search for **Eventhouse** and select it. Name it `brightspoke_eventhouse` and select **Create**. Fabric creates the Eventhouse and a **KQL database** with the same name at the same time. When it finishes, select **Get started** in the welcome window if it appears.
+
+### Create an Eventstream with the sample bicycle data
+
+Select **Real-Time** in the left navigation bar, then **Add data** at the top right. Scroll down and select the **Bicycle rentals** tile. On **Connect data source**, enter `BikeSource` as the **Source name**. In **Stream details**, select the pencil icon, rename the eventstream `brightspoke_bike_events` and select **Next**. On **Review + connect**, select **Connect**, then **Open Eventstream**.
+
+The sample events carry fields such as `BikepointID`, `Street`, `Neighbourhood`, `No_Bikes` and `No_Empty_Docks` (Microsoft's spelling). Open the preview to see events arriving.
+
+### Send the events to the Eventhouse
+
+Select **Edit** on the ribbon so the canvas becomes editable. Point to the right edge of the stream tile, select the green plus, then **Destinations** and **Eventhouse**. Select the pencil icon on the new tile and fill in the pane:
+
+| Field | Value |
+|---|---|
+| **Data ingestion mode** | **Direct ingestion** (no transformation) |
+| **Destination name** | `BikeDestination` |
+| **Workspace** | The workspace you created |
+| **Eventhouse** | `brightspoke_eventhouse` |
+| **KQL Database** | `brightspoke_eventhouse` |
+| **Destination table** | **Create new**, with the name `BikeEvents` |
+| **Input data format** | **Json** |
+
+Keep **Activate ingestion after adding the data** ticked, select **Save**, then **Publish** on the ribbon. Microsoft's own tutorial uses **Event processing before ingestion** with a transformation step instead. Both modes exist, and the page for the second one notes that you can't change the mode after the destination is added. Wait a minute or two so events can reach the table.
+
+### Query the stream with KQL
+
+Open the Eventhouse, select its KQL database and open a **KQL queryset** (a saved query editor) from the database. Run each query with **Shift + Enter**. Because the sample feed is random, your numbers will differ from anyone else's:
+
+```kusto
+BikeEvents
+| take 10
+```
+
+```kusto
+BikeEvents
+| summarize docks = count(), avg_bikes = avg(No_Bikes) by Neighbourhood
+| sort by avg_bikes desc
+```
+
+The first query shows ten raw events. The second groups them by neighbourhood. If the table is not found, check that **Publish** completed and the destination shows as active.
+
+## What this shows for the exam
+
+- This is **stream processing**: each event is handled as it arrives, not collected into a batch. See lesson [4.2](/learn/4.2).
+- The **Eventstream** is the real-time ingestion and routing element, and the **Eventhouse** with its KQL database is the analytical store for streaming data.
+- The source here is simulated. In production the source is often **Azure Event Hubs** or **IoT Hub**, which an Eventstream can connect to.
+- **KQL** is the query language for real-time data, and the T-SQL you used in the [lakehouse walkthrough](/explore/walkthroughs/fabric-lakehouse) is for relational and lakehouse data.
+- Both walkthroughs run inside Fabric, one SaaS platform. This ties 4.2 back to [4.1](/learn/4.1).
+
+## Teardown
+
+### Delete the workspace
+
+Streaming keeps using capacity until you stop it, so remove everything. Open the workspace, select **Workspace settings**, then **Other** (or the **General** tab on some portal versions) and choose **Remove this workspace**, then confirm with **Delete**. This removes the Eventstream, the Eventhouse, the KQL database and its table together.
+
+### Decide what to do with the trial
+
+Deleting the workspace does not end the trial, which stops by itself after 60 days. To end it now, open the **Account manager** and select **Cancel trial**. Microsoft says non-Power BI Fabric items become unusable after a trial ends and can be deleted after seven days. You may not get a second trial, so cancel only if you are sure you are done.
