@@ -54,7 +54,7 @@ export function SqlResults({ outcome }: { outcome: SqlOutcome }) {
 /** Wide results scroll inside their box, never the page. */
 const MAX_ROWS = 200
 
-function ResultTable({ result }: { result: StatementResult }) {
+export function ResultTable({ result }: { result: StatementResult }) {
   if (result.columns.length === 0)
     return (
       <p className="text-sm text-slate-600">

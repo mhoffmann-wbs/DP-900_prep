@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import { ExtendedKindsToggle } from '../components/ExtendedKindsToggle'
 import { DOMAINS, EXAM_FORMAT, GROUPS, GROUP_BY_ID } from '../content/blueprint'
 import { ITEMS } from '../content/bank'
+import { EXERCISES } from '../content/exercises'
 import { groupReadiness, weightedReadiness } from '../progress/readiness'
 import { exportProgress, importProgress, useProgress } from '../progress/store'
 import { practicePool, groupWeights } from '../quiz/pools'
@@ -28,11 +29,12 @@ export default function ProgressPage() {
         </p>
       </section>
 
-      <section className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+      <section className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
         <Stat label="Weighted readiness" value={pct(weightedReadiness(rows, weights))} />
         <Stat label="Last mock (estimate)" value={lastMock ? String(lastMock.scaled) : '–'} hint={`pass at ${EXAM_FORMAT.passScore}`} />
         <Stat label="Questions answered" value={String(pool.filter((i) => progress.items[i.id]).length)} hint={`of ${pool.length}`} />
         <Stat label="Mocks taken" value={String(progress.mockResults.length)} />
+        <Stat label="SQL exercises solved" value={String(EXERCISES.filter((e) => progress.exercises[e.id]?.solvedAt).length)} hint={`of ${EXERCISES.length}`} />
       </section>
 
       <section className="rounded-lg border border-slate-200 bg-white p-4">

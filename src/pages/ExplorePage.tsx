@@ -8,6 +8,11 @@ const TOOLS = [
     text: "A real PostgreSQL database in your browser with Brightspoke's rides, riders, stations and payments. Query it, change it, reset it.",
   },
   {
+    to: '/exercises',
+    title: 'SQL exercises',
+    text: 'Tasks on the same database, checked automatically: query it, change it, create tables and views, and summarize the star schema.',
+  },
+  {
     to: '/explore/drills',
     title: 'Service drills',
     text: 'Quick rounds that match Brightspoke requirements to Azure services, and sorters for data shapes, workloads, roles, SQL statements and more.',

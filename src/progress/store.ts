@@ -5,7 +5,7 @@ import { z } from 'zod'
 // migration in `load()` and `importProgress()` whenever the shape changes, and
 // keep ProgressSchema in step; never read localStorage elsewhere.
 const STORAGE_KEY = 'dp900:progress'
-const VERSION = 2
+const VERSION = 3
 
 export interface ItemStat {
   attempts: number
@@ -64,6 +64,15 @@ export interface UserCard {
   updatedAt: number
 }
 
+/** A learner's work on one SQL exercise. */
+export interface ExerciseStat {
+  attempts: number
+  /** When the learner first passed the check; null until then. */
+  solvedAt: number | null
+  /** The learner's latest SQL, so a half-done exercise survives a reload. */
+  code: string | null
+}
+
 /** A learner's record on one drill deck. */
 export interface DrillStat {
   rounds: number
@@ -101,10 +110,12 @@ export interface Progress {
   cards: Record<string, CardStat>
   decks: UserDeck[]
   myCards: UserCard[]
+  /** Per exercise id. Passing one counts toward "exercises solved", not toward readiness. */
+  exercises: Record<string, ExerciseStat>
 }
 
 function empty(): Progress {
-  return { version: VERSION, extendedInPractice: true, extendedInMock: true, items: {}, mockResults: [], lessonsRead: [], drills: {}, drillMisses: [], cards: {}, decks: [], myCards: [] }
+  return { version: VERSION, extendedInPractice: true, extendedInMock: true, items: {}, mockResults: [], lessonsRead: [], drills: {}, drillMisses: [], cards: {}, decks: [], myCards: [], exercises: {} }
 }
 
 function load(): Progress {
@@ -112,7 +123,7 @@ function load(): Progress {
     const raw = localStorage.getItem(STORAGE_KEY)
     if (!raw) return empty()
     const parsed = JSON.parse(raw) as { version?: number }
-    // Version 1 had no drills or flashcards; the defaults from empty() fill them in.
+    // Version 1 had no drills or flashcards and version 2 no exercises; the defaults from empty() fill them in.
     if (typeof parsed.version !== 'number' || parsed.version < 1 || parsed.version > VERSION) return empty()
     return { ...empty(), ...parsed, version: VERSION } as Progress
   } catch {
@@ -196,6 +207,20 @@ export function recordDrillRound(deckId: string, round: DrillRound, at: number =
   })
 }
 
+const noExercise: ExerciseStat = { attempts: 0, solvedAt: null, code: null }
+
+export function recordExerciseCheck(exerciseId: string, passed: boolean, at: number = Date.now()) {
+  const prev = state.exercises[exerciseId] ?? noExercise
+  const solvedAt = prev.solvedAt ?? (passed ? at : null)
+  commit({ ...state, exercises: { ...state.exercises, [exerciseId]: { ...prev, attempts: prev.attempts + 1, solvedAt } } })
+}
+
+/** Keeps the learner's SQL for an exercise; null forgets it (back to the starter). */
+export function setExerciseCode(exerciseId: string, code: string | null) {
+  const prev = state.exercises[exerciseId] ?? noExercise
+  commit({ ...state, exercises: { ...state.exercises, [exerciseId]: { ...prev, code } } })
+}
+
 export function recordCardReview(cardId: string, stat: CardStat) {
   commit({ ...state, cards: { ...state.cards, [cardId]: stat } })
 }
@@ -274,6 +299,7 @@ const ProgressSchema = z.object({
   myCards: z.array(
     z.object({ id: z.string(), deckId: z.string(), front: z.string(), back: z.string(), createdAt: z.number(), updatedAt: z.number() }),
   ),
+  exercises: z.record(z.string(), z.object({ attempts: count, solvedAt: z.number().nullable(), code: z.string().nullable() })),
 })
 
 const EXPORT_APP = 'dp-900-prep'

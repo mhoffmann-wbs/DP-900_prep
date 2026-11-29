@@ -148,6 +148,30 @@ describe('pages', () => {
     expect(within(screen.getByRole('complementary', { name: 'Tables' })).getByText('fact_ride')).toBeInTheDocument()
   })
 
+  it('checks a SQL exercise, explains a miss, and records the solve', async () => {
+    const user = userEvent.setup()
+    expect(await renderAt('/exercises')).toHaveTextContent('SQL exercises')
+    await user.click(screen.getByRole('link', { name: 'Stations by the harbour' }))
+    await screen.findByRole('heading', { level: 1, name: 'Stations by the harbour' })
+    await user.click(screen.getByRole('button', { name: 'Check' }))
+    const report = await screen.findByRole('region', { name: 'Check results' }, { timeout: 15_000 })
+    expect(report).toHaveTextContent('Your result has 8 rows, but 3 are expected.')
+    expect(getProgress().exercises['2.1-e1']).toMatchObject({ attempts: 1, solvedAt: null })
+
+    const editor = screen.getByRole('textbox', { name: 'Your SQL' })
+    await user.clear(editor)
+    await user.type(editor, "SELECT name, capacity FROM stations WHERE district = 'Harbourside' ORDER BY capacity DESC")
+    await user.click(screen.getByRole('button', { name: 'Check' }))
+    await waitFor(() => expect(screen.getByRole('region', { name: 'Check results' })).toHaveTextContent('Correct'))
+    expect(getProgress().exercises['2.1-e1']?.solvedAt).toEqual(expect.any(Number))
+    expect(getProgress().exercises['2.1-e1']?.code).toMatch(/^SELECT name, capacity/)
+  })
+
+  it('links a lesson to its SQL exercises', async () => {
+    await renderAt('/learn/2.1')
+    expect(screen.getByRole('link', { name: 'Stations by the harbour' })).toBeInTheDocument()
+  })
+
   it('plays a drill round to the end and keeps the misses', async () => {
     const user = userEvent.setup()
     const deck = DRILL_DECKS.find((d) => d.kind === 'which')!

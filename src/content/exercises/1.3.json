@@ -1,0 +1,65 @@
+[
+  {
+    "id": "1.3-e1",
+    "groupId": "1.3",
+    "objectives": ["1.3.1"],
+    "title": "Look up one payment",
+    "prompt": "A rider calls support about ride 12. Transactional systems answer questions like this all day: find one record, fast.\n\nShow the `amount`, `method` and `paid_at` of the payment for ride 12.",
+    "starter": "SELECT amount, method, paid_at\nFROM payments;\n",
+    "solution": "SELECT amount, method, paid_at\nFROM payments\nWHERE ride_id = 12;\n",
+    "hints": [
+      "The starter returns every payment. Narrow it to one with WHERE.",
+      "Payments have a `ride_id` column: `WHERE ride_id = 12`."
+    ],
+    "check": { "kind": "query", "ordered": false }
+  },
+  {
+    "id": "1.3-e2",
+    "groupId": "1.3",
+    "objectives": ["1.3.1"],
+    "title": "A ride and its payment, all or nothing",
+    "prompt": "When a ride ends, the app records the ride and its payment. If only one of the two were saved, the books wouldn't balance, so both go in one transaction.\n\nBetween `BEGIN` and `COMMIT`, insert ride 61 and its payment:\n\n- ride: `ride_id` 61, `rider_id` 3, `bike_id` 2, from station 3 to station 6, started `2026-09-19 08:00`, ended `2026-09-19 08:20`, `distance_km` 5.00\n- payment: `payment_id` 61 for ride 61, `amount` 4.00, `method` card, `paid_at` `2026-09-19 08:20`",
+    "starter": "BEGIN;\n\nINSERT INTO rides (ride_id, rider_id, bike_id, start_station_id, end_station_id, started_at, ended_at, distance_km)\nVALUES ();\n\nCOMMIT;\n",
+    "solution": "BEGIN;\n\nINSERT INTO rides (ride_id, rider_id, bike_id, start_station_id, end_station_id, started_at, ended_at, distance_km)\nVALUES (61, 3, 2, 3, 6, '2026-09-19 08:00', '2026-09-19 08:20', 5.00);\n\nINSERT INTO payments (payment_id, ride_id, amount, method, paid_at)\nVALUES (61, 61, 4.00, 'card', '2026-09-19 08:20');\n\nCOMMIT;\n",
+    "hints": [
+      "Fill in the ride's VALUES in the order of its column list. Dates and times go in single quotes.",
+      "Add a second INSERT, into `payments (payment_id, ride_id, amount, method, paid_at)`, before COMMIT.",
+      "The ride must come first: the payment's `ride_id` is a foreign key to `rides`."
+    ],
+    "check": {
+      "kind": "change",
+      "query": "SELECT d.ride_id, d.rider_id, d.started_at, d.ended_at, d.distance_km, p.amount, p.method FROM rides AS d JOIN payments AS p ON p.ride_id = d.ride_id WHERE d.ride_id > 60 ORDER BY d.ride_id",
+      "ordered": true
+    }
+  },
+  {
+    "id": "1.3-e3",
+    "groupId": "1.3",
+    "objectives": ["1.3.2"],
+    "title": "Revenue by payment method",
+    "prompt": "Analytical queries read many rows and summarize them. Finance wants to know how riders pay.\n\nFor each payment `method`, show the `total` amount paid, highest total first.",
+    "starter": "SELECT method, amount\nFROM payments;\n",
+    "solution": "SELECT method, sum(amount) AS total\nFROM payments\nGROUP BY method\nORDER BY total DESC;\n",
+    "hints": [
+      "`GROUP BY method` turns all the payments into one row per method.",
+      "Add them up with `sum(amount)`, and name the column with `AS total`.",
+      "Sort with `ORDER BY total DESC`."
+    ],
+    "check": { "kind": "query", "ordered": true }
+  },
+  {
+    "id": "1.3-e4",
+    "groupId": "1.3",
+    "objectives": ["1.3.2"],
+    "title": "Rides per day",
+    "prompt": "Operations wants a daily trend. `started_at` holds a date and a time, so turn it into a date first.\n\nShow each `ride_date` with the number of `rides` that started that day, in date order.",
+    "starter": "SELECT CAST(started_at AS date) AS ride_date\nFROM rides;\n",
+    "solution": "SELECT CAST(started_at AS date) AS ride_date, count(*) AS rides\nFROM rides\nGROUP BY CAST(started_at AS date)\nORDER BY ride_date;\n",
+    "hints": [
+      "The starter already turns each start time into a date. Now group the rows by that date.",
+      "`count(*) AS rides` counts the rows in each group.",
+      "`GROUP BY CAST(started_at AS date) ORDER BY ride_date`."
+    ],
+    "check": { "kind": "query", "ordered": true }
+  }
+]

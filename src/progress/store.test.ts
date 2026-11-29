@@ -7,9 +7,11 @@ import {
   importProgress,
   recordAnswer,
   recordDrillRound,
+  recordExerciseCheck,
   recordMockResult,
   reloadProgress,
   resetProgress,
+  setExerciseCode,
   setExtended,
   setLessonRead,
 } from './store'
@@ -53,10 +55,10 @@ describe('progress store', () => {
     const v1 = { version: 1, extendedInPractice: false, extendedInMock: true, items: {}, mockResults: [], lessonsRead: ['1.1'] }
     localStorage.setItem('dp900:progress', JSON.stringify(v1))
     reloadProgress()
-    expect(getProgress()).toMatchObject({ version: 2, extendedInPractice: false, lessonsRead: ['1.1'], drills: {}, drillMisses: [], cards: {}, myCards: [] })
+    expect(getProgress()).toMatchObject({ version: 3, extendedInPractice: false, lessonsRead: ['1.1'], drills: {}, drillMisses: [], cards: {}, myCards: [], exercises: {} })
     resetProgress()
     importProgress(JSON.stringify({ app: 'dp-900-prep', progress: v1 }))
-    expect(getProgress()).toMatchObject({ version: 2, lessonsRead: ['1.1'], drillMisses: [], decks: [] })
+    expect(getProgress()).toMatchObject({ version: 3, lessonsRead: ['1.1'], drillMisses: [], decks: [], exercises: {} })
   })
 
   it('keeps the best drill round and the cards still missed', () => {
@@ -64,6 +66,16 @@ describe('progress store', () => {
     recordDrillRound('d', { correct: 1, total: 2, streak: 1, missed: ['d-02'], hit: ['d-01'] }, 2)
     expect(getProgress().drills.d).toEqual({ rounds: 2, best: 75, bestStreak: 2, lastAt: 2 })
     expect(getProgress().drillMisses).toEqual(['d-02'])
+  })
+
+  it('keeps the first solve of an exercise and the learner SQL', () => {
+    recordExerciseCheck('2.1-e1', false, 1)
+    recordExerciseCheck('2.1-e1', true, 2)
+    recordExerciseCheck('2.1-e1', false, 3)
+    setExerciseCode('2.1-e1', 'SELECT 1')
+    expect(getProgress().exercises['2.1-e1']).toEqual({ attempts: 3, solvedAt: 2, code: 'SELECT 1' })
+    setExerciseCode('2.1-e1', null)
+    expect(getProgress().exercises['2.1-e1']?.code).toBeNull()
   })
 
   it('marks lessons read and unread', () => {
@@ -83,7 +95,7 @@ describe('progress store', () => {
     expect(getProgress().mockResults).toHaveLength(1)
     expect(() => importProgress('nope')).toThrow(/valid JSON/)
     expect(() => importProgress('{"app":"other","progress":{}}')).toThrow(/DP-900 Prep/)
-    expect(() => importProgress('{"app":"dp-900-prep","progress":{"version":3}}')).toThrow(/newer version/)
+    expect(() => importProgress('{"app":"dp-900-prep","progress":{"version":4}}')).toThrow(/newer version/)
     expect(() => importProgress('{"app":"dp-900-prep","progress":{"version":1,"items":{"x":{"attempts":-1}}}}')).toThrow(/damaged/)
   })
 

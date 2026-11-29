@@ -145,7 +145,7 @@ All outputs are computed locally or precomputed; there are no live service calls
 Ported from AIF. **Which service?** decks give a Brightspoke requirement → 4 catalog services. **Sorters**: structured, semi-structured or unstructured; transactional or analytical; DBA, data engineer or data analyst; IaaS, PaaS or SaaS for the Azure SQL family; batch or streaming; DDL, DML or DCL statements. Misses can be replayed per deck.
 
 ### 6c. SQL exercises (`/exercises`, `/exercises/:exerciseId`)
-There are about 25 graded tasks on the seed database, 1–4 per relational or analytics group. Each has a prompt, a starter query, hints and a reference solution. Grading runs the learner's query and the reference on fresh copies and compares the result sets (column names, rows and, where the task asks, order). DDL and DML tasks are graded by a follow-up check query. The exercises are data (`src/content/exercises/<id>.json`). Passing one counts toward an "exercises done" stat, not toward readiness.
+There are about 25 graded tasks on the seed database, 1–4 per relational or analytics group. Each has a prompt, a starter query, hints and a reference solution. Grading runs the learner's query and the reference on fresh copies and compares the result sets (column names, rows and, where the task asks, order). DDL and DML tasks are graded by a follow-up check query. The exercises are data (`src/content/exercises/<groupId>.json`, one array per group, as in PCEP). Passing one counts toward an "exercises done" stat, not toward readiness.
 
 ### 6d. Flashcards (`/flashcards`, in the Quiz nav)
 Ported from AIF: Leitner boxes 0–5, about 3–5 cards per bullet (roughly 120 written cards), plus service cards generated from the catalog, own decks and file sharing.
@@ -211,6 +211,8 @@ The same as AIF-C01 (see its `CLAUDE.md`), plus:
    - **Lesson pages** link to the objective's flashcards and drills.
    - **Checks:** every page was checked in Chrome at 360 px.
 6. **Explore II**: SQL exercises and the concept simulators.
+   - **SQL exercises** (done 2026-11-29): 21 tasks, fewer than the planned 25, because only four groups have SQL to practise: 2.1 (11: SELECT, joins, INSERT/UPDATE/DELETE, CREATE TABLE, ALTER, a view, an index, normalizing districts), 1.3 (4: a point lookup, a transaction, two aggregates), 4.1 (4: star-schema queries, an INSERT … SELECT load, CREATE TABLE AS) and 4.3 (2: numbers for a card visual and a bar chart). Grading compares against the solution run live, and the progress store is now version 3. Checked in Chrome at 360 px.
+   - *Still to do:* the concept simulators (§6a).
 7. **Walkthroughs and guides**: Azure and Fabric walkthroughs, the cheat sheet, the exam-day guide (format, partial credit, breaks, closed book, OnVUE rules, +30 min language rule, renewal), and a mobile and accessibility pass.
 
 ## 9. Open points

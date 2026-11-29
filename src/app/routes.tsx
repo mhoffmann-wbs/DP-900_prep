@@ -11,6 +11,7 @@ const QuestionsPage = lazy(() => import('../pages/QuestionsPage'))
 const MockExamPage = lazy(() => import('../pages/MockExamPage'))
 const ProgressPage = lazy(() => import('../pages/ProgressPage'))
 const SqlPlaygroundPage = lazy(() => import('../pages/SqlPlaygroundPage'))
+const ExercisesPage = lazy(() => import('../pages/ExercisesPage'))
 const ExplorePage = lazy(() => import('../pages/ExplorePage'))
 const DrillsPage = lazy(() => import('../pages/DrillsPage'))
 const FlashcardsPage = lazy(() => import('../pages/FlashcardsPage'))
@@ -34,6 +35,8 @@ export const routes: RouteObject[] = [
       { path: 'explore', element: <ExplorePage /> },
       { path: 'explore/sql', element: <SqlPlaygroundPage /> },
       { path: 'explore/drills', element: <DrillsPage /> },
+      { path: 'exercises', element: <ExercisesPage /> },
+      { path: 'exercises/:exerciseId', element: <ExercisesPage /> },
       { path: 'explore/drills/:deckId', element: <DrillsPage /> },
       { path: 'progress', element: <ProgressPage /> },
       { path: '*', element: <h1 className="text-2xl font-semibold">Page not found</h1> },

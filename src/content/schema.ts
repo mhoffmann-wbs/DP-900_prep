@@ -347,3 +347,42 @@ export const cardSchema = z
 export const cardFileSchema = z.array(cardSchema)
 
 export type Card = z.infer<typeof cardSchema>
+
+// SQL exercises (src/content/exercises/<groupId>.json). Ids are
+// `<groupId>-eN` in file order and are stored in progress, so append, never
+// renumber. Grading runs the learner's SQL and the solution on fresh copies of
+// the seed database and compares results, so no expected rows are written here.
+export const exerciseSchema = z
+  .object({
+    id: z.string().regex(/^[1-4]\.[1-4]-e\d+$/),
+    groupId: z.string().regex(GROUP_ID),
+    /** Bullet ids the exercise practises. */
+    objectives: z.array(z.string().regex(/^[1-4]\.[1-4]\.\d+$/)).min(1),
+    title: nonEmpty,
+    /** The task. Paragraphs are separated by blank lines; `backticks` mark code, and every column the result must have. */
+    prompt: nonEmpty,
+    /** SQL the editor starts with. It must not already pass. */
+    starter: z.string(),
+    /** A model solution; a content test checks that it passes. */
+    solution: nonEmpty,
+    /** Revealed one at a time, from a gentle nudge to nearly the answer. */
+    hints: z.array(nonEmpty).min(1).max(3),
+    /**
+     * What is compared. `query`: the last result set of the learner's SQL and of the solution (column names and rows,
+     * in order when `ordered`). `change`: after the learner's SQL and after the solution, the result of `query`, so
+     * CREATE, INSERT, UPDATE and DELETE tasks are graded by what they leave behind.
+     */
+    check: z.discriminatedUnion('kind', [
+      z.object({ kind: z.literal('query'), ordered: z.boolean() }),
+      z.object({ kind: z.literal('change'), query: nonEmpty, ordered: z.boolean() }),
+    ]),
+  })
+  .superRefine((ex, ctx) => {
+    if (!ex.id.startsWith(`${ex.groupId}-`)) ctx.addIssue({ code: 'custom', message: 'id must start with groupId', path: ['id'] })
+    for (const [i, o] of ex.objectives.entries())
+      if (!o.startsWith(`${ex.groupId}.`)) ctx.addIssue({ code: 'custom', message: `bullet ${o} is not under ${ex.groupId}`, path: ['objectives', i] })
+  })
+
+export const exerciseFileSchema = z.array(exerciseSchema)
+
+export type Exercise = z.infer<typeof exerciseSchema>

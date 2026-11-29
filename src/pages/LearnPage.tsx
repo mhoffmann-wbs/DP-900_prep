@@ -4,6 +4,7 @@ import { Inline } from '../components/Inline'
 import { DOMAINS, DOMAIN_BY_ID, GROUPS, GROUP_BY_ID, MODULE_BY_ID, groupsOf } from '../content/blueprint'
 import { ITEMS } from '../content/bank'
 import { DRILL_DECKS } from '../content/drills'
+import { EXERCISES } from '../content/exercises'
 import { CARDS } from '../content/flashcards'
 import { LESSONS } from '../content/lessons'
 import { lessonComponents } from '../lessons/components'
@@ -56,7 +57,7 @@ function LessonIndex() {
 }
 
 function LessonView({ groupId }: { groupId: string }) {
-  const { lessonsRead } = useProgress()
+  const { lessonsRead, exercises: exercisesDone } = useProgress()
   const group = GROUP_BY_ID.get(groupId)
   const lesson = LESSONS.get(groupId)
   // The navigation sits at the bottom of the page, so start each lesson at the top
@@ -79,6 +80,7 @@ function LessonView({ groupId }: { groupId: string }) {
   const practiceCount = ITEMS.filter((i) => i.groupId === groupId).length
   const cardCount = CARDS.filter((c) => c.id.startsWith(`${groupId}-`)).length
   const drills = DRILL_DECKS.filter((d) => d.groups.includes(groupId))
+  const exercises = EXERCISES.filter((e) => e.groupId === groupId)
 
   return (
     <article className="space-y-6">
@@ -143,6 +145,22 @@ function LessonView({ groupId }: { groupId: string }) {
           </ul>
         </div>
       </section>
+
+      {exercises.length > 0 && (
+        <section className="rounded-lg border border-slate-200 bg-white p-4">
+          <h2 className="font-semibold">SQL exercises for this objective</h2>
+          <ul className="mt-2 space-y-1 text-sm">
+            {exercises.map((e) => (
+              <li key={e.id}>
+                <span className="inline-block w-4">{exercisesDone[e.id]?.solvedAt ? '✓' : ''}</span>
+                <Link to={`/exercises/${e.id}`} className="text-brand-dark underline">
+                  {e.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <footer className="flex flex-wrap items-center gap-3">
         {lesson && (
