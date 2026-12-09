@@ -1,0 +1,274 @@
+[
+  {
+    "en": "Azure SQL Database",
+    "de": "Azure SQL-Datenbank",
+    "rule": "official",
+    "article": "die",
+    "avoid": [
+      "Azure SQL Datenbank",
+      "Azure-SQL-Datenbank"
+    ],
+    "note": "Microsoft translates this product name. Note the hyphen.",
+    "kind": "product"
+  },
+  {
+    "en": "Azure Blob Storage",
+    "de": "Azure Blob Storage",
+    "rule": "keep-en",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Azure Cosmos DB",
+    "de": "Azure Cosmos DB",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "structured data",
+    "de": "strukturierte Daten",
+    "rule": "official",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "semi-structured data",
+    "de": "halbstrukturierte Daten",
+    "rule": "official",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "unstructured data",
+    "de": "unstrukturierte Daten",
+    "rule": "official",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "database",
+    "de": "Datenbank",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "data engineer",
+    "de": "Data Engineer",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [
+      "Dateningenieur",
+      "Datentechniker"
+    ],
+    "note": "The German study guide keeps the English title.",
+    "kind": "role"
+  },
+  {
+    "en": "table",
+    "de": "Tabelle",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "row",
+    "de": "Zeile",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "column",
+    "de": "Spalte",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "primary key",
+    "de": "Primärschlüssel",
+    "rule": "official",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "query",
+    "de": "Abfrage",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "statement",
+    "de": "SQL-Anweisung",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "Structured Query Language (SQL)",
+    "de": "SQL (Structured Query Language)",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "join",
+    "de": "Verknüpfung",
+    "rule": "both",
+    "article": null,
+    "avoid": [],
+    "note": "The DP-900 module says \"Verknüpfungen\" and \"JOIN-Klausel\"; the keyword JOIN stays. First use \"Verknüpfung (Join)\".",
+    "kind": "concept"
+  },
+  {
+    "en": "blob",
+    "de": "Blob",
+    "rule": "keep-en",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "entity",
+    "de": "Entität",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "pipeline",
+    "de": "Pipeline",
+    "rule": "keep-en",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "event",
+    "de": "Ereignis",
+    "rule": "official",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "report",
+    "de": "Bericht",
+    "rule": "official",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "capacity",
+    "de": "Kapazität",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "exam",
+    "de": "Prüfung",
+    "rule": "official",
+    "article": "die",
+    "avoid": [
+      "Examen"
+    ],
+    "note": null,
+    "kind": "exam-term"
+  },
+  {
+    "en": "objective",
+    "de": "Ziel",
+    "rule": "official",
+    "article": "das",
+    "avoid": [],
+    "note": "The study guide's word for the items inside each group. The app's objectives 1.1 to 4.3 are these.",
+    "kind": "exam-term"
+  },
+  {
+    "en": "(Select TWO.)",
+    "de": "(Wähle ZWEI aus.)",
+    "rule": "official",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "exam-phrase"
+  },
+  {
+    "en": "(Select THREE.)",
+    "de": "(Wähle DREI aus.)",
+    "rule": "official",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "exam-phrase"
+  },
+  {
+    "en": "rider (Brightspoke customer)",
+    "de": "Kunde",
+    "rule": "official",
+    "article": "der",
+    "avoid": [
+      "Rider",
+      "Ridern",
+      "Riders",
+      "Ridernummer",
+      "Ridernummern",
+      "Fahrende",
+      "Fahrenden",
+      "Fahrender",
+      "Fahrer",
+      "Fahrern",
+      "Fahrers"
+    ],
+    "note": "Brightspoke riders are its customers: \"Kunde\", \"Kundinnen und Kunden\", \"Kundschaft\". The table name `riders` stays.",
+    "kind": "ui"
+  },
+  {
+    "en": "bike (Brightspoke e-bike)",
+    "de": "E-Bike",
+    "rule": "official",
+    "article": "das",
+    "avoid": [],
+    "note": "Brightspoke rents e-bikes: \"E-Bike\", plural \"E-Bikes\"; \"Rad\" where it reads better. Not \"Bike\" alone. The table name `bikes` stays.",
+    "kind": "ui"
+  }
+]

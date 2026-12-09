@@ -1,0 +1,74 @@
+[
+  {
+    "front": "What makes data structured?",
+    "back": "Every item follows the same fixed schema (the same fields, each with a set type), usually as rows and columns in a table. Software knows what to expect in each column, so the data is easy to check, count and combine.",
+    "id": "1.1-c01",
+    "srcHash": "72fb2e05"
+  },
+  {
+    "front": "Structured, semi-structured or unstructured: Brightspoke's `stations` table with station_id, name, district and capacity?",
+    "back": "Structured. Every station has exactly the same four fields, laid out as rows and columns. If a capacity is missing, the cell stays empty but the column remains.",
+    "id": "1.1-c02",
+    "srcHash": "3d4412f9"
+  },
+  {
+    "front": "A CSV file is plain text. Is its data structured or unstructured?",
+    "back": "Structured. Every row has the same columns. The file format (text) is not the same as the kind of data. Judge the shape of the data, not the file it sits in.",
+    "id": "1.1-c03",
+    "srcHash": "282b4b76"
+  },
+  {
+    "front": "What is the main drawback of structured data?",
+    "back": "Rigidity. A fixed schema is awkward if half of your records suddenly need an extra attribute. That is why flexible data, such as app profiles, often goes into a different kind of store.",
+    "id": "1.1-c04",
+    "srcHash": "f26e0338"
+  },
+  {
+    "front": "Rider profile A lists favorite stations; profile B has a helmet size and saved routes. What kind of data is this?",
+    "back": "Semi-structured. Both profiles share some fields, such as riderId, but each item describes itself and can differ. No table has to be redesigned when a new preference appears.",
+    "id": "1.1-c05",
+    "srcHash": "02316811"
+  },
+  {
+    "front": "Semi-structured or unstructured: JSON documents with optional fields?",
+    "back": "Semi-structured. It still has named fields you can look into and query, such as `language`. Unstructured data has no such fields and is stored as a whole file.",
+    "id": "1.1-c06",
+    "srcHash": "0a4a46be"
+  },
+  {
+    "front": "Is JSON the only way to write semi-structured data?",
+    "back": "No. JSON is the classic example, but the point is the flexible shape, not the syntax. XML is another way. A JSON file whose documents all share identical fields is effectively structured data.",
+    "id": "1.1-c07",
+    "srcHash": "d565414f"
+  },
+  {
+    "front": "Priya's team lets riders choose a favorite bike color. Why does nobody have to change a table?",
+    "back": "The profiles are semi-structured JSON documents. The new field simply appears in some profiles, and fields can nest inside others. A fixed relational table would need a schema change first.",
+    "id": "1.1-c08",
+    "srcHash": "0e36cd38"
+  },
+  {
+    "front": "Name four examples of unstructured data.",
+    "back": "Documents, images, audio and video, and other binary files. At Brightspoke: damage photos, supplier invoice PDFs and call recordings. They have no predefined layout, so a computer cannot read a \"capacity\" column from them.",
+    "id": "1.1-c09",
+    "srcHash": "46f156b0"
+  },
+  {
+    "front": "Structured, semi-structured or unstructured: voice notes from the repair team?",
+    "back": "Unstructured. Audio has no predefined structure and is stored as a whole file, often called a BLOB. Extra tools, such as speech-to-text AI, are needed to pull facts out of it.",
+    "id": "1.1-c10",
+    "srcHash": "c634cad1"
+  },
+  {
+    "front": "How does unstructured data differ from semi-structured data when you want to query it?",
+    "back": "Semi-structured data can be looked into field by field. Unstructured data is stored as a whole file (an object or BLOB), so there are no fields to query without extra tools such as AI.",
+    "id": "1.1-c11",
+    "srcHash": "0dd6c9d5"
+  },
+  {
+    "front": "What is vector data (embeddings)?",
+    "back": "A numerical representation of content such as text or images. AI applications use it to find content with a similar meaning. For this exam, that definition is enough.",
+    "id": "1.1-c12",
+    "srcHash": "3b4dd8e6"
+  }
+]

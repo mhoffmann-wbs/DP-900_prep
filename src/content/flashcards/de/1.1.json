@@ -1,0 +1,74 @@
+[
+  {
+    "front": "Woran erkennst du strukturierte Daten?",
+    "back": "Jedes Element folgt demselben festen Schema (dieselben Felder, jeweils mit festem Typ), meist als Zeilen und Spalten in einer Tabelle. Die Software weiß bei jeder Spalte, was sie erwarten kann. Darum lassen sich die Daten leicht prüfen, zählen und kombinieren.",
+    "id": "1.1-c01",
+    "srcHash": "72fb2e05"
+  },
+  {
+    "front": "Strukturierte, halbstrukturierte oder unstrukturierte Daten: die Tabelle `stations` von Brightspoke mit station_id, name, district und capacity?",
+    "back": "Strukturierte Daten. Jede Station hat genau dieselben vier Felder, angeordnet in Zeilen und Spalten. Fehlt eine Kapazität, bleibt die Zelle leer, die Spalte selbst bleibt aber bestehen.",
+    "id": "1.1-c02",
+    "srcHash": "3d4412f9"
+  },
+  {
+    "front": "Eine CSV-Datei ist reiner Text. Sind ihre Daten strukturiert oder unstrukturiert?",
+    "back": "Strukturiert. Jede Zeile hat dieselben Spalten. Das Dateiformat (Text) ist nicht dasselbe wie die Art der Daten. Beurteile den Aufbau der Daten, nicht die Datei, in der sie liegen.",
+    "id": "1.1-c03",
+    "srcHash": "282b4b76"
+  },
+  {
+    "front": "Was ist der größte Nachteil strukturierter Daten?",
+    "back": "Die Starrheit. Ein festes Schema ist unpraktisch, wenn für die Hälfte deiner Datensätze plötzlich ein zusätzliches Attribut nötig ist. Darum landen flexible Daten, etwa App-Profile, oft in einer anderen Art von Datenspeicher.",
+    "id": "1.1-c04",
+    "srcHash": "f26e0338"
+  },
+  {
+    "front": "Kundenprofil A enthält Lieblingsstationen, Profil B eine Helmgröße und gespeicherte Routen. Um welche Art von Daten handelt es sich?",
+    "back": "Halbstrukturierte Daten. Beide Profile haben einige Felder gemeinsam, etwa riderId, aber jedes Element beschreibt sich selbst und kann abweichen. Wenn eine neue Einstellung dazukommt, muss keine Tabelle umgebaut werden.",
+    "id": "1.1-c05",
+    "srcHash": "02316811"
+  },
+  {
+    "front": "Halbstrukturierte oder unstrukturierte Daten: JSON-Dokumente mit optionalen Feldern?",
+    "back": "Halbstrukturierte Daten. Sie haben weiterhin benannte Felder, in die du hineinschauen und die du abfragen kannst, etwa `language`. Unstrukturierte Daten haben solche Felder nicht und werden als ganze Datei gespeichert.",
+    "id": "1.1-c06",
+    "srcHash": "0a4a46be"
+  },
+  {
+    "front": "Ist JSON die einzige Möglichkeit, halbstrukturierte Daten zu schreiben?",
+    "back": "Nein. JSON ist das klassische Beispiel, aber es kommt auf die flexible Form an, nicht auf die Schreibweise. XML ist eine weitere Möglichkeit. Eine JSON-Datei, deren Dokumente alle dieselben Felder haben, enthält praktisch strukturierte Daten.",
+    "id": "1.1-c07",
+    "srcHash": "d565414f"
+  },
+  {
+    "front": "Das Team von Priya lässt Kundinnen und Kunden eine Lieblingsfarbe für ihr E-Bike wählen. Warum muss dafür niemand eine Tabelle ändern?",
+    "back": "Die Profile sind halbstrukturierte JSON-Dokumente. Das neue Feld taucht einfach in einigen Profilen auf, und Felder können ineinander verschachtelt sein. Eine feste relationale Tabelle bräuchte zuerst eine Schemaänderung.",
+    "id": "1.1-c08",
+    "srcHash": "0e36cd38"
+  },
+  {
+    "front": "Nenne vier Beispiele für unstrukturierte Daten.",
+    "back": "Dokumente, Bilder, Audio und Video sowie andere Binärdateien. Bei Brightspoke sind das Fotos von Schäden, PDF-Rechnungen von Lieferanten und Gesprächsaufnahmen. Sie haben keinen vorgegebenen Aufbau, darum kann ein Computer aus ihnen keine Spalte „capacity“ auslesen.",
+    "id": "1.1-c09",
+    "srcHash": "46f156b0"
+  },
+  {
+    "front": "Strukturierte, halbstrukturierte oder unstrukturierte Daten: Sprachnotizen des Reparaturteams?",
+    "back": "Unstrukturierte Daten. Audio hat keinen vorgegebenen Aufbau und wird als ganze Datei gespeichert, oft Blob genannt. Um Fakten daraus zu gewinnen, braucht es zusätzliche Werkzeuge, etwa eine KI für die Umwandlung von Sprache in Text.",
+    "id": "1.1-c10",
+    "srcHash": "c634cad1"
+  },
+  {
+    "front": "Worin unterscheiden sich unstrukturierte und halbstrukturierte Daten, wenn du sie abfragen willst?",
+    "back": "In halbstrukturierte Daten kannst du Feld für Feld hineinschauen. Unstrukturierte Daten liegen als ganze Datei vor (als Objekt oder Blob), darum gibt es ohne zusätzliche Werkzeuge wie KI keine Felder, die du abfragen könntest.",
+    "id": "1.1-c11",
+    "srcHash": "0dd6c9d5"
+  },
+  {
+    "front": "Was sind Vektordaten (Embeddings)?",
+    "back": "Eine Zahlendarstellung von Inhalten wie Text oder Bildern. KI-Anwendungen nutzen sie, um Inhalte mit ähnlicher Bedeutung zu finden. Für diese Prüfung reicht diese Definition.",
+    "id": "1.1-c12",
+    "srcHash": "3b4dd8e6"
+  }
+]

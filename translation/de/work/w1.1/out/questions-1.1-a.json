@@ -1,0 +1,602 @@
+[
+  {
+    "stem": "Mechanikerinnen und Mechaniker bei Brightspoke fotografieren beschädigte E-Bikes und laden die Fotos zu jeder Reparatur hoch. Um welche Art von Daten handelt es sich bei den Fotos?",
+    "options": [
+      {
+        "text": "Unstrukturierte Daten",
+        "rationale": "Ein Foto hat keine Felder und kein Schema, die seinen Inhalt beschreiben. Genau das macht Daten unstrukturiert."
+      },
+      {
+        "text": "Halbstrukturierte Daten",
+        "rationale": "Halbstrukturierte Daten, etwa JSON, bringen ihre eigenen Feldnamen mit. Ein Foto hat keine."
+      },
+      {
+        "text": "Strukturierte Daten",
+        "rationale": "Strukturierte Daten folgen einem festen Schema aus Zeilen und Spalten, wie eine Tabelle mit Reparaturen. Ein Foto tut das nicht."
+      },
+      {
+        "text": "Key-Value-Daten",
+        "rationale": "Key-Value ist eine Art, Daten zu speichern, aber keine Datenart. Ein Foto könnte unter einem Schlüssel abgelegt werden und bliebe trotzdem unstrukturiert."
+      }
+    ],
+    "explanation": "Bilder, Audio, Video und freier Text sind unstrukturiert: Kein Schema beschreibt, was darin steckt.",
+    "id": "1.1-001",
+    "srcHash": "3d0df9c4"
+  },
+  {
+    "stem": "Brightspoke führt eine Tabelle der Fahrten. Jede Zeile enthält eine Fahrtnummer, eine Kundennummer, eine Startstation und eine Anzahl Minuten. Um welche Art von Daten handelt es sich?",
+    "explanation": "Strukturierte Daten folgen einem festen Schema, meist aus Zeilen und Spalten, sodass jedes Element dieselben Felder hat.",
+    "options": [
+      {
+        "text": "Halbstrukturierte Daten",
+        "rationale": "Halbstrukturierte Elemente können jeweils andere Felder haben. Diese Zeilen haben alle denselben Aufbau."
+      },
+      {
+        "text": "Strukturierte Daten",
+        "rationale": "Jede Zeile folgt denselben festen Spalten. Das ist das Kennzeichen strukturierter Daten."
+      },
+      {
+        "text": "Unstrukturierte Daten",
+        "rationale": "Unstrukturierte Daten haben keinen vorgegebenen Aufbau. Eine Tabelle der Fahrten hat einen sehr klaren."
+      },
+      {
+        "text": "Vektordaten",
+        "rationale": "Vektordaten sind eine Zahlendarstellung von Inhalten wie Text oder Bildern, mit der KI Ähnlichkeit im Sinn findet. Eine Tabelle der Fahrten ist das nicht."
+      }
+    ],
+    "id": "1.1-002",
+    "srcHash": "29a4aa56"
+  },
+  {
+    "stem": "Die Brightspoke-App für Kundinnen und Kunden speichert pro Person ein JSON-Dokument. In manchen Dokumenten stehen gespeicherte Routen und eine Helmgröße, in anderen keins von beidem. Welche Aussage beschreibt diese Daten am besten?",
+    "explanation": "Halbstrukturierte Daten haben eine gewisse Struktur, lassen aber Abweichungen zu. Die Elemente beschreiben sich selbst und brauchen deshalb keinen identischen Aufbau.",
+    "options": [
+      {
+        "text": "Sie sind strukturiert, weil JSON ein lesbares Textformat ist, das Menschen öffnen und bearbeiten können",
+        "rationale": "Lesbarkeit macht Daten nicht strukturiert. Strukturierte Daten brauchen in jedem Element dieselben festen Felder."
+      },
+      {
+        "text": "Sie sind unstrukturiert, weil die Dokumente nicht alle gleich aussehen",
+        "rationale": "Unstrukturierte Daten haben gar keine Felder. Diese Dokumente haben benannte Felder, in die man hineinschauen kann."
+      },
+      {
+        "text": "Sie sind strukturiert, weil jedes Dokument eine Kundennummer enthält",
+        "rationale": "Ein gemeinsames ID-Feld reicht nicht aus. Strukturierte Daten brauchen in allen Elementen übereinstimmende Felder."
+      },
+      {
+        "text": "Sie sind halbstrukturiert, weil jedes Dokument seine eigenen Felder benennt und sich diese unterscheiden können",
+        "rationale": "JSON-Dokumente bringen ihre Feldnamen mit. Die Elemente können sich unterscheiden und haben trotzdem eine erkennbare Struktur."
+      }
+    ],
+    "id": "1.1-003",
+    "srcHash": "3b31586e"
+  },
+  {
+    "stem": "Die Finanzabteilung von Brightspoke erhält Lieferantenrechnungen als gescannte PDF-Dateien. Um welche Art von Daten handelt es sich bei den gescannten Rechnungen?",
+    "explanation": "Dokumente, Bilder, Audio und Video sind unstrukturiert. Um Fakten daraus zu gewinnen, braucht man zusätzliche Werkzeuge wie KI.",
+    "options": [
+      {
+        "text": "Unstrukturierte Daten",
+        "rationale": "Eine gescannte Seite wird als ganze Datei gespeichert, ohne Felder, in die man hineinschauen könnte. Sie ist daher unstrukturiert."
+      },
+      {
+        "text": "Strukturierte Daten",
+        "rationale": "Strukturierte Daten liegen in Zeilen und Spalten mit festem Schema. Ein gescanntes Bild einer Seite nicht."
+      },
+      {
+        "text": "Halbstrukturierte Daten",
+        "rationale": "Halbstrukturierte Daten haben benannte Felder, wie JSON. Ein Scan hat solche Felder nicht."
+      },
+      {
+        "text": "Tabellarische Daten",
+        "rationale": "Tabellarische Daten sind in Zeilen und Spalten angeordnet und damit eine Form strukturierter Daten. Ein Scan ist das nicht."
+      }
+    ],
+    "id": "1.1-004",
+    "srcHash": "bf06344a"
+  },
+  {
+    "stem": "Welche Aussage beschreibt halbstrukturierte Daten?",
+    "explanation": "Das Stichwort lautet: etwas Struktur mit Abweichungen. Ein starrer Aufbau bedeutet strukturiert, kein Aufbau bedeutet unstrukturiert.",
+    "options": [
+      {
+        "text": "Jedes Element muss ohne Ausnahme einem festen Schema aus Zeilen und Spalten folgen",
+        "rationale": "Das beschreibt strukturierte Daten, die keine Abweichungen zwischen Elementen erlauben."
+      },
+      {
+        "text": "Sie haben keine vorgegebene Struktur und werden als ganze Datei gespeichert",
+        "rationale": "Das beschreibt unstrukturierte Daten, etwa Fotos oder Audio."
+      },
+      {
+        "text": "Sie haben eine gewisse Struktur, und Elemente können unterschiedliche Felder haben",
+        "rationale": "Halbstrukturierte Daten beschreiben sich selbst. Die Elemente können voneinander abweichen, wie es bei JSON-Dokumenten oft der Fall ist."
+      },
+      {
+        "text": "Sie lassen sich nur in einer relationalen Datenbank mit festen Tabellen speichern",
+        "rationale": "Halbstrukturierte Daten liegen meist in einem Dokumentspeicher. Eine relationale Tabelle verlangt den festen Aufbau, der ihnen fehlt."
+      }
+    ],
+    "id": "1.1-005",
+    "srcHash": "ad672e4b"
+  },
+  {
+    "stem": "Welche Aussage beschreibt strukturierte Daten?",
+    "explanation": "Strukturierte Daten haben ein festes Schema. Meist sind sie tabellarisch: eine Zeile pro Element und eine Spalte pro Attribut.",
+    "options": [
+      {
+        "text": "Die Elemente beschreiben sich selbst und können zusätzliche optionale Felder haben",
+        "rationale": "Das sind halbstrukturierte Daten."
+      },
+      {
+        "text": "Sie werden als ganze Datei gespeichert, etwa als Bild oder Video",
+        "rationale": "Das beschreibt unstrukturierte Daten."
+      },
+      {
+        "text": "Jedes Element folgt demselben Schema",
+        "rationale": "Ein festes Schema ist das Kennzeichen, und es wird meist als Zeilen und Spalten angelegt."
+      },
+      {
+        "text": "Sie müssen immer als JSON-Dokumente oder XML-Dateien gespeichert werden",
+        "rationale": "JSON enthält meist halbstrukturierte Daten. Strukturierte Daten sind eher tabellarisch."
+      }
+    ],
+    "id": "1.1-006",
+    "srcHash": "471071b7"
+  },
+  {
+    "stem": "Welche Aussage beschreibt unstrukturierte Daten?",
+    "explanation": "Unstrukturierte Daten werden als ganze Dateien gespeichert. Fakten daraus müssen mit zusätzlichen Werkzeugen gewonnen werden.",
+    "options": [
+      {
+        "text": "Sie haben keine bestimmte, vorgegebene Struktur",
+        "rationale": "Bilder, Audio, Video und Binärdateien haben kein Schema, das ihren Inhalt beschreibt."
+      },
+      {
+        "text": "Sie werden immer in Tabellen mit festgelegten Spalten gespeichert",
+        "rationale": "Tabellen mit festgelegten Spalten beschreiben strukturierte Daten."
+      },
+      {
+        "text": "Sie nutzen benannte Felder, die sich von Element zu Element unterscheiden können",
+        "rationale": "Benannte Felder, die variieren, beschreiben halbstrukturierte Daten."
+      },
+      {
+        "text": "Sie können nur von Datenbankadministratoren erstellt werden",
+        "rationale": "Jeder und alles kann Dateien wie Fotos erzeugen. Wer sie erstellt, sagt nichts über die Art der Daten."
+      }
+    ],
+    "id": "1.1-007",
+    "srcHash": "30caae17"
+  },
+  {
+    "stem": "Tomás Herrera erhält den täglichen Fahrtenexport als CSV-Datei, in der jede Zeile dieselben Spalten hat. Welche Art von Daten enthält die Datei?",
+    "explanation": "Beurteile die Form der Daten, nicht die Datei, in der sie liegen. Eine CSV-Datei mit identischen Spalten in jeder Zeile ist strukturiert.",
+    "options": [
+      {
+        "text": "Halbstrukturierte Daten",
+        "rationale": "Halbstrukturierte Elemente können voneinander abweichen. Diese Zeilen tun das nicht."
+      },
+      {
+        "text": "Unstrukturierte Daten",
+        "rationale": "Eine CSV-Datei hat einen klaren Spaltenaufbau. Unstrukturierte Daten haben keinen."
+      },
+      {
+        "text": "Binärdaten",
+        "rationale": "Eine CSV-Datei ist lesbarer Text. Das Dateiformat ist nicht dasselbe wie die Art der Daten, und binär ist es auch nicht."
+      },
+      {
+        "text": "Strukturierte Daten",
+        "rationale": "Jede Zeile hat dieselben Spalten, die Daten sind also strukturiert, obwohl die Datei reiner Text ist."
+      }
+    ],
+    "id": "1.1-008",
+    "srcHash": "be10bdc4"
+  },
+  {
+    "stem": "Das Brightspoke-Supportteam zeichnet Telefonate mit Kundinnen und Kunden auf und speichert jedes Gespräch als Audiodatei. Um welche Art von Daten handelt es sich bei einer Tonaufnahme?",
+    "explanation": "Audio, Video, Bilder und andere Binärdateien sind unstrukturiert.",
+    "options": [
+      {
+        "text": "Strukturierte Daten",
+        "rationale": "Strukturierte Daten haben ein festes Schema aus Feldern. Eine Aufnahme hat keins."
+      },
+      {
+        "text": "Unstrukturierte Daten",
+        "rationale": "Audio hat keinen vorgegebenen Aufbau aus Feldern und ist daher unstrukturiert."
+      },
+      {
+        "text": "Halbstrukturierte Daten",
+        "rationale": "Halbstrukturierte Daten tragen benannte Felder. Eine Audiodatei nicht."
+      },
+      {
+        "text": "Relationale Daten",
+        "rationale": "Relationale Daten liegen in verknüpften Tabellen. Audio ist eine Datei."
+      }
+    ],
+    "id": "1.1-009",
+    "srcHash": "2e85c0ce"
+  },
+  {
+    "stem": "Was ist ein Schema bei strukturierten Daten?",
+    "explanation": "Ein Schema ist der Bauplan. Strukturierte Daten haben ein Schema, das alle Elemente gemeinsam nutzen.",
+    "options": [
+      {
+        "text": "Eine Zahlendarstellung von Inhalten, mit der KI ähnliche Elemente anhand ihrer Bedeutung findet",
+        "rationale": "Das sind Vektordaten, auch Embeddings genannt."
+      },
+      {
+        "text": "Ein Trennzeichen zwischen den Feldern einer Textdatei",
+        "rationale": "Das ist ein Trennzeichen, das zu den Dateiformaten gehört."
+      },
+      {
+        "text": "Eine einzelne Instanz einer Entität, etwa eine Fahrt in der Tabelle",
+        "rationale": "Das ist eine Zeile, nicht der Aufbau selbst."
+      },
+      {
+        "text": "Der vereinbarte Aufbau aus Feldern und ihren Typen",
+        "rationale": "Ein Schema ist der feste Aufbau, dem jedes Element folgen muss."
+      }
+    ],
+    "id": "1.1-010",
+    "srcHash": "1ba9e9dd"
+  },
+  {
+    "stem": "Was stellt in einer Brightspoke-Tabelle der Stationen eine Zeile dar?",
+    "explanation": "Zeilen sind Instanzen der Entität, Spalten sind Attribute.",
+    "options": [
+      {
+        "text": "Ein Attribut aller Stationen, etwa die Kapazität",
+        "rationale": "Ein Attribut ist eine Spalte, keine Zeile."
+      },
+      {
+        "text": "Eine Instanz einer Entität, etwa eine einzelne Station",
+        "rationale": "Jede Zeile ist ein Element, und jede Spalte ist eines seiner Attribute."
+      },
+      {
+        "text": "Das Schema, dem alle Stationen folgen müssen",
+        "rationale": "Das Schema ist der Aufbau der gesamten Tabelle, nicht eine einzelne Zeile."
+      },
+      {
+        "text": "Ein Blob, der ein Foto einer Station speichert",
+        "rationale": "Ein Blob ist eine unverarbeitete Datei. Eine Zeile in einer Tabelle ist ein strukturierter Datensatz."
+      }
+    ],
+    "id": "1.1-011",
+    "srcHash": "219db259"
+  },
+  {
+    "stem": "Was stellt in einer Brightspoke-Tabelle der E-Bikes eine Spalte wie Rahmennummer oder Modell dar?",
+    "explanation": "Eine Entität hat Attribute. Bei einem E-Bike sind Modell und Rahmennummer Attribute.",
+    "options": [
+      {
+        "text": "Eine Entität, also etwas, das für das Unternehmen wichtig ist",
+        "rationale": "Das E-Bike ist die Entität. Seine Spalten beschreiben es."
+      },
+      {
+        "text": "Ein Schema, den Aufbau der ganzen Tabelle",
+        "rationale": "Das Schema ist die Gesamtheit aller Spalten und ihrer Typen, nicht eine einzelne Spalte."
+      },
+      {
+        "text": "Ein Attribut, ein Merkmal, das zu jedem E-Bike erfasst wird",
+        "rationale": "Spalten enthalten Attribute, die die Entität beschreiben."
+      },
+      {
+        "text": "Ein Dokument, ein Element mit eigenen, abweichenden Feldern",
+        "rationale": "Dokumente gehören zu halbstrukturierten Speichern. Eine Tabellenspalte ist keins."
+      }
+    ],
+    "id": "1.1-012",
+    "srcHash": "37c32d8d"
+  },
+  {
+    "stem": "Das App-Team möchte, dass Kundinnen und Kunden eine Lieblingsfarbe für E-Bikes angeben können, und nur manche werden das ausfüllen. Niemand soll dafür eine Tabelle neu entwerfen müssen. Welche Eigenschaft der Daten macht das einfach?",
+    "explanation": "Der praktische Vorteil halbstrukturierter Daten ist die Flexibilität: Man kann einigen Elementen Felder hinzufügen, ohne die anderen zu ändern.",
+    "options": [
+      {
+        "text": "Elemente können zusätzliche Felder haben, die anderen fehlen",
+        "rationale": "Ein neues Feld taucht einfach in einigen JSON-Profilen auf. Die anderen bleiben unberührt."
+      },
+      {
+        "text": "Ein festes Schema zwingt jedes Element zur neuen Spalte",
+        "rationale": "So funktionieren strukturierte Daten, und genau das macht diese Änderung umständlich."
+      },
+      {
+        "text": "Unstrukturierte Dateien werden immer als ganze Objekte gespeichert",
+        "rationale": "Unstrukturierte Daten sind Dateien wie Fotos. Profile sind das nicht."
+      },
+      {
+        "text": "Ein tabellarischer Aufbau speichert jede Tatsache nur einmal",
+        "rationale": "Jede Tatsache nur einmal zu speichern betrifft den relationalen Entwurf, nicht flexible Felder."
+      }
+    ],
+    "id": "1.1-013",
+    "srcHash": "e02d7b24"
+  },
+  {
+    "stem": "Was unterscheidet halbstrukturierte von unstrukturierten Daten?",
+    "explanation": "Beide sind lockerer als eine Tabelle, aber halbstrukturierte Daten haben noch eine Struktur, die man abfragen kann.",
+    "options": [
+      {
+        "text": "Sie haben benannte Felder, in die man hineinschauen kann",
+        "rationale": "Felder wie language oder riderId lassen sich in einem Profil finden."
+      },
+      {
+        "text": "Halbstrukturierte Daten müssen einem festen Schema folgen",
+        "rationale": "Ein festes Schema gehört zu strukturierten Daten."
+      },
+      {
+        "text": "Halbstrukturierte Daten werden immer in einer Tabelle gespeichert",
+        "rationale": "Sie werden meist als Dokumente gespeichert, nicht in Zeilen und Spalten."
+      },
+      {
+        "text": "Halbstrukturierte Daten können keine verschachtelten Werte enthalten",
+        "rationale": "JSON-Felder können verschachtelt sein, etwa eine Liste gespeicherter Routen in einem Profil."
+      }
+    ],
+    "id": "1.1-014",
+    "srcHash": "71866c68"
+  },
+  {
+    "stem": "Welcher Datenbestand von Brightspoke ist strukturiert?",
+    "explanation": "Immer dieselben Felder, angeordnet in Zeilen und Spalten, bedeutet strukturiert.",
+    "options": [
+      {
+        "text": "Schadensfotos, die Mechanikerinnen und Mechaniker hochladen",
+        "rationale": "Fotos sind unstrukturiert."
+      },
+      {
+        "text": "Profile aus der App für Kundinnen und Kunden mit unterschiedlichen optionalen Feldern",
+        "rationale": "Profile, die sich von Person zu Person unterscheiden, sind halbstrukturiert."
+      },
+      {
+        "text": "Eine Tabelle der Mitgliedschaften, in der jede Zeile dieselben Spalten hat",
+        "rationale": "Eine feste Menge von Spalten, die alle Zeilen teilen, ist ein strukturierter Datenbestand."
+      },
+      {
+        "text": "Sprachnotizen, die das Reparaturteam aufnimmt",
+        "rationale": "Sprachnotizen sind Audio und damit unstrukturiert."
+      }
+    ],
+    "id": "1.1-015",
+    "srcHash": "c0a178d0"
+  },
+  {
+    "stem": "Ein Altlieferant für Ersatzteile schickt Brightspoke einen Katalog in XML, in dem jedes Teil nur die Eigenschaften auflistet, die auf es zutreffen. Um welche Art von Daten handelt es sich?",
+    "explanation": "JSON ist das gängige Beispiel, aber auch XML ist eine Möglichkeit, halbstrukturierte Daten darzustellen.",
+    "options": [
+      {
+        "text": "Strukturierte Daten",
+        "rationale": "Teile mit unterschiedlichen Eigenschaften teilen kein festes Schema."
+      },
+      {
+        "text": "Halbstrukturierte Daten",
+        "rationale": "XML zeichnet Elemente mit benannten Bestandteilen aus, und jedes Element kann abweichen, genau wie bei JSON."
+      },
+      {
+        "text": "Unstrukturierte Daten",
+        "rationale": "Die Bestandteile sind benannt und lassen sich einsehen, die Daten sind also nicht unstrukturiert."
+      },
+      {
+        "text": "Vektordaten",
+        "rationale": "Vektordaten sind eine Zahlendarstellung für die Ähnlichkeitssuche mit KI."
+      }
+    ],
+    "id": "1.1-016",
+    "srcHash": "83f98688"
+  },
+  {
+    "stem": "Welche Aussage über JSON stimmt?",
+    "explanation": "JSON ist ein Format, um Elemente als benannte Felder zu schreiben, und das übliche Beispiel für halbstrukturierte Daten.",
+    "options": [
+      {
+        "text": "Es ist ein Binärformat, das eine Anwendung erst entschlüsseln muss, bevor es jemand lesen kann",
+        "rationale": "JSON ist lesbarer Text."
+      },
+      {
+        "text": "Es verlangt, dass jedes Dokument genau dieselben Felder hat",
+        "rationale": "JSON erlaubt, dass Elemente sich unterscheiden."
+      },
+      {
+        "text": "Es lässt sich nur für strukturierte Daten in Tabellen verwenden",
+        "rationale": "JSON ist das klassische Beispiel für halbstrukturierte Daten."
+      },
+      {
+        "text": "Es ist ein Textformat, das ein Element als benannte Felder schreibt, und Felder können andere Objekte oder Listen enthalten",
+        "rationale": "Das Verschachteln ist ein Grund, warum JSON sich für flexible Daten eignet."
+      }
+    ],
+    "id": "1.1-017",
+    "srcHash": "8be1e75d"
+  },
+  {
+    "stem": "Eine Mechanikerin lädt ein Foto eines beschädigten E-Bikes hoch, und Mei Lin möchte die Schadensart als Spalte in einer Tabelle haben. Was ist nötig, um diese Information aus unstrukturierten Daten zu gewinnen?",
+    "explanation": "Unstrukturierte Daten werden als Ganzes gespeichert, und Fakten müssen mit zusätzlichen Werkzeugen gewonnen werden.",
+    "options": [
+      {
+        "text": "Eine SELECT-Anweisung, die direkt auf die Fotodatei angewendet wird",
+        "rationale": "Abfragen lesen Felder in Tabellen. Ein Foto hat keine Felder, die man auswählen könnte."
+      },
+      {
+        "text": "Zusätzliche Werkzeuge, etwa KI, die Schäden erkennt",
+        "rationale": "Ein Foto hat keine Spalten zum Auslesen, daher muss etwas das Bild deuten."
+      },
+      {
+        "text": "Nichts, denn unstrukturierte Daten haben bereits ein Schema",
+        "rationale": "Unstrukturierte Daten haben per Definition keine vorgegebene Struktur."
+      },
+      {
+        "text": "Ein Primärschlüssel für das Foto",
+        "rationale": "Ein Schlüssel identifiziert eine Zeile. Er kann nicht sagen, was auf dem Foto zu sehen ist."
+      }
+    ],
+    "id": "1.1-018",
+    "srcHash": "71285708"
+  },
+  {
+    "stem": "Priya Nair sagt, die Datenbank könne eine Stationskapazität von „viele“ ablehnen. Welches Merkmal strukturierter Daten beschreibt das?",
+    "explanation": "Zu den Stärken strukturierter Daten gehören vorhersehbare Spalten, die sich leicht prüfen, zählen und kombinieren lassen.",
+    "options": [
+      {
+        "text": "Elemente können beliebige Felder enthalten",
+        "rationale": "Das sind halbstrukturierte Daten."
+      },
+      {
+        "text": "Fakten werden per KI aus ganzen Dateien gewonnen",
+        "rationale": "So geht man mit unstrukturierten Daten um."
+      },
+      {
+        "text": "Jedes Dokument verschachtelt andere Objekte in sich",
+        "rationale": "Verschachtelung ist ein Merkmal von JSON-Dokumenten."
+      },
+      {
+        "text": "Ein festes Schema lässt Software jeden Wert prüfen",
+        "rationale": "Weil jede Spalte einen festgelegten Typ hat, weiß die Datenbank, was sie erwarten kann, und lehnt ungültige Werte ab."
+      }
+    ],
+    "id": "1.1-019",
+    "srcHash": "e21eb230"
+  },
+  {
+    "stem": "Welche Einschränkung bringt ein festes Schema mit sich?",
+    "explanation": "Starrheit ist die Grenze strukturierter Daten. Sie ist zugleich der Grund, warum sie so berechenbar sind.",
+    "options": [
+      {
+        "text": "Es ist umständlich, wenn viele Datensätze ein zusätzliches Attribut brauchen",
+        "rationale": "Jede Zeile muss denselben Spalten folgen, ein Feld nur für wenige Datensätze hinzuzufügen ist daher starr."
+      },
+      {
+        "text": "Es macht Summen und Durchschnitte über Zeilen hinweg schwer berechenbar",
+        "rationale": "Das Gegenteil stimmt. Feste Spalten machen Summen und Filter einfach."
+      },
+      {
+        "text": "Es hindert Software daran zu wissen, was sie in jeder Spalte erwarten kann",
+        "rationale": "Ein Schema sagt der Software genau das."
+      },
+      {
+        "text": "Es lässt sich nicht in einer Datenbank speichern",
+        "rationale": "Strukturierte Daten liegen oft in einer relationalen Datenbank."
+      }
+    ],
+    "id": "1.1-020",
+    "srcHash": "cf223502"
+  },
+  {
+    "stem": "Ein Kundenprofil speichert innerhalb des Profildokuments ein Benachrichtigungsobjekt und eine Liste gespeicherter Routen. Welches Merkmal halbstrukturierter Daten zeigt das?",
+    "explanation": "Verschachtelte Objekte und Listen lassen ein einzelnes Dokument reichhaltige, ungleichmäßige Informationen beschreiben.",
+    "options": [
+      {
+        "text": "Ein festes Schema zwingt jedes Feld, ein einzelner Wert zu sein",
+        "rationale": "Verschachtelung widerspricht dem. Feste Schemas gehören zu strukturierten Daten."
+      },
+      {
+        "text": "Ein binäres Layout, das nur eine Anwendung entschlüsseln kann",
+        "rationale": "JSON ist lesbarer Text, kein rohes Binärformat."
+      },
+      {
+        "text": "Felder können verschachtelt sein, sodass Werte Objekte oder Listen sein können",
+        "rationale": "Sowohl ein Objekt als auch eine Liste von Objekten kann in einem Dokument stehen."
+      },
+      {
+        "text": "Eine Vorgabe, dass jedes Profil dieselben optionalen Felder hat",
+        "rationale": "Optionale Felder können sich zwischen Profilen unterscheiden."
+      }
+    ],
+    "id": "1.1-021",
+    "srcHash": "2dea0614"
+  },
+  {
+    "stem": "In der Prüfung heißt es, „Dokumente, Bilder, Audio und Video“ seien Beispiele für eine Art von Daten. Welche?",
+    "explanation": "Binärdateien wie Bilder, Audio und Video sind unstrukturiert.",
+    "options": [
+      {
+        "text": "Strukturierte Daten",
+        "rationale": "Strukturierte Daten folgen einem festen Tabellenschema."
+      },
+      {
+        "text": "Halbstrukturierte Daten",
+        "rationale": "Halbstrukturierte Daten haben benannte Felder, die variieren können."
+      },
+      {
+        "text": "Unstrukturierte Daten",
+        "rationale": "Sie werden als ganze Dateien gespeichert und haben keinen vorgegebenen Aufbau."
+      },
+      {
+        "text": "Transaktionsdaten",
+        "rationale": "Transaktional beschreibt eine Art von Arbeitslast, nicht die Form der Daten."
+      }
+    ],
+    "id": "1.1-022",
+    "srcHash": "2f29996b"
+  },
+  {
+    "stem": "Was sind Vektordaten, manchmal auch Embeddings genannt?",
+    "explanation": "Vektordaten werden neben unstrukturierten Daten genannt. Sie sind eine Zahlendarstellung von Inhalten für KI.",
+    "options": [
+      {
+        "text": "Eine Zahlendarstellung von Text oder Bildern, mit der KI Ähnlichkeit im Sinn findet",
+        "rationale": "Mit Embeddings können Anwendungen Inhalte nach Bedeutung vergleichen statt nach exaktem Text."
+      },
+      {
+        "text": "Eine Tabelle mit Zeilen, festem Schema und typisierten Spalten",
+        "rationale": "Das beschreibt strukturierte Daten."
+      },
+      {
+        "text": "Ein JSON-Dokument mit optionalen benannten Feldern",
+        "rationale": "Das sind halbstrukturierte Daten."
+      },
+      {
+        "text": "Ein Zeichen, das die Felder in einer Textdatei trennt",
+        "rationale": "Das ist ein Trennzeichen."
+      }
+    ],
+    "id": "1.1-023",
+    "srcHash": "9f9e197c"
+  },
+  {
+    "stem": "Welcher Azure-Dienst ist eine Dokumentdatenbank (document database), die Kundenprofile von Brightspoke als JSON speichern kann?",
+    "explanation": "Halbstrukturierte JSON-Dokumente passen gut in eine Dokumentdatenbank wie Azure Cosmos DB.",
+    "options": [
+      {
+        "text": "Azure Files",
+        "rationale": "Azure Files stellt Dateifreigaben im Netzwerk bereit. Dokumente lassen sich darin nicht nach ihren Feldern abfragen."
+      },
+      {
+        "text": "Power BI",
+        "rationale": "Power BI erstellt Berichte. Es ist kein Ort, um Profile zu speichern."
+      },
+      {
+        "text": "Azure Data Factory",
+        "rationale": "Data Factory verschiebt und transformiert Daten. Es speichert sie nicht."
+      },
+      {
+        "text": "Azure Cosmos DB",
+        "rationale": "Cosmos DB ist eine NoSQL-Datenbank, deren Dokumentmodell für JSON gebaut ist."
+      }
+    ],
+    "id": "1.1-024",
+    "srcHash": "8eb8bccb"
+  },
+  {
+    "stem": "Brightspoke lädt Wartungsfotos und Rechnungsscans in die Cloud hoch. Welcher Azure-Dienst ist dafür gedacht, solche unstrukturierten Dateien zu speichern?",
+    "explanation": "Unstrukturierte Dateien wie Fotos werden als Blobs in Azure Blob Storage abgelegt.",
+    "options": [
+      {
+        "text": "Azure SQL-Datenbank",
+        "rationale": "Eine relationale Datenbank braucht Zeilen und Spalten. Fotos haben keine."
+      },
+      {
+        "text": "Azure Blob Storage",
+        "rationale": "Blob Storage hält Dateien in großem Umfang als Objekte vor, was zu Fotos und Scans passt."
+      },
+      {
+        "text": "Azure Stream Analytics",
+        "rationale": "Stream Analytics verarbeitet Live-Datenströme von Ereignissen. Es speichert keine Dateien."
+      },
+      {
+        "text": "Azure Database for MySQL",
+        "rationale": "Das ist ein Dienst für relationale Datenbanken."
+      }
+    ],
+    "id": "1.1-025",
+    "srcHash": "b368d026"
+  }
+]

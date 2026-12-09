@@ -1,0 +1,718 @@
+[
+  {
+    "stem": "Which two Brightspoke data sets are structured? Each correct answer presents a complete solution. (Select TWO.)",
+    "explanation": "Tables of payments and memberships follow a fixed schema. Photos and recordings are unstructured and profiles are semi-structured.",
+    "options": [
+      {
+        "text": "A table of payments, with the same columns in every row",
+        "rationale": "A fixed set of columns means structured data."
+      },
+      {
+        "text": "Recordings of support calls",
+        "rationale": "Audio is unstructured."
+      },
+      {
+        "text": "A table of memberships, with one row per member",
+        "rationale": "Rows and columns with one schema are structured."
+      },
+      {
+        "text": "Rider profiles stored as JSON with optional fields",
+        "rationale": "Optional fields that vary make these semi-structured."
+      },
+      {
+        "text": "Photos of damaged bikes",
+        "rationale": "Photos are unstructured."
+      }
+    ],
+    "id": "1.1-026",
+    "srcHash": "407b43a1"
+  },
+  {
+    "stem": "Which three Brightspoke data sets are unstructured? Each correct answer presents a complete solution. (Select THREE.)",
+    "explanation": "Photos, audio and scans are files with no schema, so they are unstructured.",
+    "options": [
+      {
+        "text": "Scanned supplier invoices",
+        "rationale": "A scanned page is an image with no queryable fields."
+      },
+      {
+        "text": "Recordings of support calls",
+        "rationale": "Audio has no predefined layout."
+      },
+      {
+        "text": "A table of stations with capacity",
+        "rationale": "A fixed-column table is structured."
+      },
+      {
+        "text": "Photos of damaged bikes",
+        "rationale": "Photos are stored as whole files without fields."
+      },
+      {
+        "text": "Rider profiles stored as JSON documents",
+        "rationale": "JSON documents with variable fields are semi-structured."
+      }
+    ],
+    "id": "1.1-027",
+    "srcHash": "3f2ea68e"
+  },
+  {
+    "stem": "Which two statements describe semi-structured data? Each correct answer presents a complete solution. (Select TWO.)",
+    "explanation": "Semi-structured data is flexible but still has recognizable fields.",
+    "options": [
+      {
+        "text": "It must be arranged only in rows and columns",
+        "rationale": "Tabular layout is typical of structured data."
+      },
+      {
+        "text": "It has no fields that can be looked into",
+        "rationale": "That describes unstructured data."
+      },
+      {
+        "text": "Each item describes its own fields",
+        "rationale": "Items carry field names, so they are self-describing."
+      },
+      {
+        "text": "Every item must follow one fixed schema",
+        "rationale": "That is structured data."
+      },
+      {
+        "text": "Items can have different fields from each other",
+        "rationale": "Variation between items is the key feature."
+      }
+    ],
+    "id": "1.1-028",
+    "srcHash": "f4d2dceb"
+  },
+  {
+    "stem": "Which two statements describe structured data? Each correct answer presents a complete solution. (Select TWO.)",
+    "explanation": "A fixed schema in a tabular layout is the typical structured form.",
+    "options": [
+      {
+        "text": "It is commonly arranged in rows and columns",
+        "rationale": "The most common structured layout is tabular."
+      },
+      {
+        "text": "It follows a fixed schema",
+        "rationale": "Every item has the same fields."
+      },
+      {
+        "text": "Each item may have different fields",
+        "rationale": "That is semi-structured."
+      },
+      {
+        "text": "It can only be stored as images",
+        "rationale": "Images are unstructured."
+      },
+      {
+        "text": "It is stored as a whole file with no fields",
+        "rationale": "That describes unstructured data."
+      }
+    ],
+    "id": "1.1-029",
+    "srcHash": "a4271004"
+  },
+  {
+    "stem": "Which two statements about unstructured data are true? Each correct answer presents a complete solution. (Select TWO.)",
+    "explanation": "Unstructured data is stored whole, and getting facts from it takes interpretation.",
+    "options": [
+      {
+        "text": "It follows the same schema as a relational table",
+        "rationale": "A schema belongs to structured data."
+      },
+      {
+        "text": "It always has named fields you can look into",
+        "rationale": "That is semi-structured data."
+      },
+      {
+        "text": "It can only be a text file",
+        "rationale": "Unstructured data includes binary files such as photos and audio."
+      },
+      {
+        "text": "Extra tools, such as AI, are needed to extract facts from it",
+        "rationale": "Without columns or named fields, something must interpret the content."
+      },
+      {
+        "text": "It has no specific, predefined structure",
+        "rationale": "This is the defining feature."
+      }
+    ],
+    "id": "1.1-030",
+    "srcHash": "8af6c219"
+  },
+  {
+    "stem": "Which two items can represent semi-structured data? Each correct answer presents a complete solution. (Select TWO.)",
+    "explanation": "JSON and XML both give items named fields with room for variation.",
+    "options": [
+      {
+        "text": "A JSON document",
+        "rationale": "JSON is the classic example."
+      },
+      {
+        "text": "A relational table of memberships",
+        "rationale": "A relational table is structured."
+      },
+      {
+        "text": "An XML file",
+        "rationale": "XML marks up data with named elements that may vary."
+      },
+      {
+        "text": "An MP3 recording",
+        "rationale": "Audio is unstructured."
+      },
+      {
+        "text": "A JPEG photo",
+        "rationale": "A photo is unstructured."
+      }
+    ],
+    "id": "1.1-031",
+    "srcHash": "26a74767"
+  },
+  {
+    "stem": "For which two kinds of data is a flexible, self-describing format a better fit than a fixed table? Each correct answer presents a complete solution. (Select TWO.)",
+    "explanation": "Flexible items that differ or change shape are the use case for semi-structured data.",
+    "options": [
+      {
+        "text": "Payments, where every record needs the same columns",
+        "rationale": "Strict, identical records suit a table."
+      },
+      {
+        "text": "App profiles whose fields change over time",
+        "rationale": "Adding a field to some profiles needs no redesign."
+      },
+      {
+        "text": "A list of stations with the same four columns",
+        "rationale": "A uniform list suits a table."
+      },
+      {
+        "text": "A product catalog where each product has different properties",
+        "rationale": "Differing properties are awkward in fixed columns."
+      },
+      {
+        "text": "Reports that need strict totals by column",
+        "rationale": "Totals are simpler with fixed columns."
+      }
+    ],
+    "id": "1.1-032",
+    "srcHash": "9410a902"
+  },
+  {
+    "stem": "Which three are attributes of a Brightspoke bike? Each correct answer presents a part of the solution. (Select THREE.)",
+    "explanation": "Attributes are the characteristics recorded about an entity. A bike has model, frame number and fleet date.",
+    "options": [
+      {
+        "text": "The capacity of a station",
+        "rationale": "That describes a station."
+      },
+      {
+        "text": "A rider display name",
+        "rationale": "That describes a rider, which is a different entity."
+      },
+      {
+        "text": "Model",
+        "rationale": "A characteristic recorded about the bike."
+      },
+      {
+        "text": "Date it joined the fleet",
+        "rationale": "A characteristic recorded about the bike."
+      },
+      {
+        "text": "Frame number",
+        "rationale": "A characteristic recorded about the bike."
+      }
+    ],
+    "id": "1.1-033",
+    "srcHash": "24e264d3"
+  },
+  {
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "explanation": "Judge the shape of the data, not the file or system that holds it.",
+    "statements": [
+      {
+        "text": "A CSV file in which every row has the same columns holds structured data.",
+        "rationale": "The data has a fixed layout, even though the file is plain text."
+      },
+      {
+        "text": "A photo of a damaged bike can be queried field by field like a table.",
+        "rationale": "Photos are unstructured and have no fields to look into."
+      },
+      {
+        "text": "A relational table of rides is semi-structured because it is stored in a database.",
+        "rationale": "Where the data is kept does not set its kind. A table with fixed columns is structured."
+      }
+    ],
+    "id": "1.1-034",
+    "srcHash": "1801bd98"
+  },
+  {
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "explanation": "Columns are attributes, semi-structured items can differ, and unstructured data is stored as whole files.",
+    "statements": [
+      {
+        "text": "Each column in a table is one attribute of the entity.",
+        "rationale": "Columns hold attributes, and rows hold instances."
+      },
+      {
+        "text": "Semi-structured items must all have exactly the same fields.",
+        "rationale": "Variation between items is what makes data semi-structured."
+      },
+      {
+        "text": "Unstructured data is usually stored as a whole file, also called a BLOB.",
+        "rationale": "Photos, audio and video are stored as binary files."
+      }
+    ],
+    "id": "1.1-035",
+    "srcHash": "e0d4c09b"
+  },
+  {
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "explanation": "These statements mix up the kinds. Structured is fixed, audio is unstructured, and JSON is one of several formats.",
+    "statements": [
+      {
+        "text": "In structured data, each row may have a different set of columns.",
+        "rationale": "All rows follow the same schema."
+      },
+      {
+        "text": "A WAV audio recording is semi-structured data.",
+        "rationale": "Audio has no named fields, so it is unstructured."
+      },
+      {
+        "text": "JSON is the only way to represent semi-structured data.",
+        "rationale": "XML is another way. The point is flexibility, not the format."
+      }
+    ],
+    "id": "1.1-036",
+    "srcHash": "fde7a952"
+  },
+  {
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "explanation": "Semi-structured data keeps findable fields. Unstructured files need interpretation first.",
+    "statements": [
+      {
+        "text": "A JSON document can contain a list of objects, such as saved routes.",
+        "rationale": "JSON values can nest objects and lists."
+      },
+      {
+        "text": "Semi-structured data has no fields you can find inside an item.",
+        "rationale": "It has named fields. That separates it from unstructured data."
+      },
+      {
+        "text": "A scanned invoice needs extra tools, such as AI, before its facts can be put in a table.",
+        "rationale": "A scan has no fields to read, so its content must be interpreted."
+      }
+    ],
+    "id": "1.1-037",
+    "srcHash": "6ad6bd8e"
+  },
+  {
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "explanation": "Structured data trades flexibility for predictability, and semi-structured data does the reverse.",
+    "statements": [
+      {
+        "text": "A fixed schema makes it easy for a database to reject values of the wrong type.",
+        "rationale": "Each column has a defined type."
+      },
+      {
+        "text": "A new preference can appear in some JSON profiles without redesigning a table.",
+        "rationale": "Semi-structured items can gain fields independently."
+      },
+      {
+        "text": "A fixed schema is the best fit when half the records need an extra field.",
+        "rationale": "Rigid schemas are awkward in that case."
+      }
+    ],
+    "id": "1.1-038",
+    "srcHash": "a0af9e64"
+  },
+  {
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "explanation": "Match the data kind to its shape and then to its typical Azure store.",
+    "statements": [
+      {
+        "text": "Rows and columns with identical headings are typical of structured data.",
+        "rationale": "This is the tabular layout."
+      },
+      {
+        "text": "Rider profiles stored in Azure Cosmos DB are unstructured data.",
+        "rationale": "They are JSON documents with named fields, so they are semi-structured."
+      },
+      {
+        "text": "Maintenance photos are typically stored in Azure Blob Storage.",
+        "rationale": "Blob storage is the usual home for files such as photos."
+      }
+    ],
+    "id": "1.1-039",
+    "srcHash": "32f4428a"
+  },
+  {
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "explanation": "Shared fields mean structured, named but varying fields mean semi-structured, and video is a binary file.",
+    "statements": [
+      {
+        "text": "Structured data can be sorted into rows and columns because every item shares the same fields.",
+        "rationale": "A shared schema is what makes the tabular layout possible."
+      },
+      {
+        "text": "An XML file with varying elements holds unstructured data.",
+        "rationale": "Its elements are named, so it is semi-structured."
+      },
+      {
+        "text": "A video clip of a repair can be stored as a BLOB.",
+        "rationale": "Video is unstructured and is stored as a binary file."
+      }
+    ],
+    "id": "1.1-040",
+    "srcHash": "62ace34a"
+  },
+  {
+    "stem": "Complete the sentence.",
+    "template": "A {{1}} defines which fields exist and what type each field holds, and in a table each {{2}} is one instance of an entity.",
+    "explanation": "A schema is the layout. Rows are instances and columns are attributes.",
+    "blanks": [
+      {
+        "options": [
+          "schema",
+          "delimiter",
+          "BLOB"
+        ]
+      },
+      {
+        "options": [
+          "row",
+          "column",
+          "file"
+        ]
+      }
+    ],
+    "id": "1.1-041",
+    "srcHash": "c2e48dd5"
+  },
+  {
+    "stem": "Complete the sentence.",
+    "template": "Rider app profiles stored as JSON are {{1}} data, because {{2}}.",
+    "explanation": "JSON profiles have named fields but can differ, so they are semi-structured.",
+    "blanks": [
+      {
+        "options": [
+          "semi-structured",
+          "structured",
+          "unstructured"
+        ]
+      },
+      {
+        "options": [
+          "each profile can contain different fields",
+          "every profile has identical columns",
+          "a profile has no named fields"
+        ]
+      }
+    ],
+    "id": "1.1-042",
+    "srcHash": "d36adf0a"
+  },
+  {
+    "stem": "Complete the sentence.",
+    "template": "A photo of a damaged bike is {{1}} data, and it is stored as a whole file called a {{2}}.",
+    "explanation": "Photos are unstructured and are stored as binary large objects.",
+    "blanks": [
+      {
+        "options": [
+          "unstructured",
+          "structured",
+          "semi-structured"
+        ]
+      },
+      {
+        "options": [
+          "BLOB",
+          "primary key",
+          "schema"
+        ]
+      }
+    ],
+    "id": "1.1-043",
+    "srcHash": "9de767ce"
+  },
+  {
+    "stem": "Complete the sentence.",
+    "template": "A CSV ride export is a {{1}} file, and its data is {{2}} because every row has {{3}} columns.",
+    "explanation": "A CSV is readable text, and identical columns make its data structured.",
+    "blanks": [
+      {
+        "options": [
+          "plain-text",
+          "binary",
+          "video"
+        ]
+      },
+      {
+        "options": [
+          "structured",
+          "semi-structured",
+          "unstructured"
+        ]
+      },
+      {
+        "options": [
+          "the same",
+          "different",
+          "no"
+        ]
+      }
+    ],
+    "id": "1.1-044",
+    "srcHash": "d6811cf8"
+  },
+  {
+    "stem": "Match each Brightspoke data set to its type of data.",
+    "explanation": "Rides are rows and columns, profiles are flexible JSON, and photos are files with no fields.",
+    "pairs": [
+      {
+        "target": "The table of rides",
+        "value": "Structured"
+      },
+      {
+        "target": "Rider app profiles with optional fields",
+        "value": "Semi-structured"
+      },
+      {
+        "target": "Maintenance photos",
+        "value": "Unstructured"
+      }
+    ],
+    "id": "1.1-045",
+    "srcHash": "499bc7c9"
+  },
+  {
+    "stem": "Match each term to its meaning.",
+    "explanation": "Entities have attributes, a schema sets the layout, and a BLOB is a raw binary file.",
+    "pairs": [
+      {
+        "target": "Schema",
+        "value": "The agreed layout of fields and their types"
+      },
+      {
+        "target": "Entity",
+        "value": "A thing the business cares about, such as a bike"
+      },
+      {
+        "target": "Attribute",
+        "value": "A characteristic recorded about an entity"
+      },
+      {
+        "target": "BLOB",
+        "value": "A raw binary file that an application must interpret"
+      }
+    ],
+    "distractors": [
+      "A character that separates the fields in a text file"
+    ],
+    "id": "1.1-046",
+    "srcHash": "e9244e7e"
+  },
+  {
+    "stem": "Match each Brightspoke data set to its type of data. Values may be used more than once.",
+    "explanation": "Fixed-column tables are structured, flexible JSON is semi-structured, and whole files are unstructured.",
+    "pairs": [
+      {
+        "target": "The list of stations",
+        "value": "Structured"
+      },
+      {
+        "target": "Supplier invoices as PDF files",
+        "value": "Unstructured"
+      },
+      {
+        "target": "Rider app profiles",
+        "value": "Semi-structured"
+      },
+      {
+        "target": "The table of payments",
+        "value": "Structured"
+      },
+      {
+        "target": "Recorded support calls",
+        "value": "Unstructured"
+      }
+    ],
+    "id": "1.1-047",
+    "srcHash": "29554d16"
+  },
+  {
+    "stem": "Match each type of data to a characteristic.",
+    "explanation": "Each kind has a typical strength or need that follows from its shape.",
+    "pairs": [
+      {
+        "target": "Structured",
+        "value": "The database can reject a value that does not fit its column"
+      },
+      {
+        "target": "Semi-structured",
+        "value": "A new preference can appear in some items without redesigning a table"
+      },
+      {
+        "target": "Unstructured",
+        "value": "Extra tools, such as AI, are needed to pull facts out"
+      }
+    ],
+    "id": "1.1-048",
+    "srcHash": "5915754d"
+  },
+  {
+    "stem": "Match each Azure service to the Brightspoke data it typically holds.",
+    "explanation": "Structured tables, JSON documents and files each have a store that suits them.",
+    "pairs": [
+      {
+        "target": "Azure SQL Database",
+        "value": "Rides, payments and memberships"
+      },
+      {
+        "target": "Azure Cosmos DB",
+        "value": "Rider app profiles"
+      },
+      {
+        "target": "Azure Blob Storage",
+        "value": "Maintenance photos and invoices"
+      }
+    ],
+    "id": "1.1-049",
+    "srcHash": "370a0541"
+  },
+  {
+    "stem": "Match each file to the type of data it usually holds. Values may be used more than once.",
+    "explanation": "The format does not decide the kind. The shape of the data does.",
+    "pairs": [
+      {
+        "target": "A CSV ride export",
+        "value": "Structured"
+      },
+      {
+        "target": "A JSON file whose documents differ in their fields",
+        "value": "Semi-structured"
+      },
+      {
+        "target": "An MP3 recording",
+        "value": "Unstructured"
+      },
+      {
+        "target": "An XML parts catalog with varying elements",
+        "value": "Semi-structured"
+      }
+    ],
+    "id": "1.1-050",
+    "srcHash": "f836beab"
+  },
+  {
+    "stem": "Arrange the types of data from the most fixed structure to the least.",
+    "explanation": "Structured data follows one fixed schema, semi-structured data has some structure with variation, and unstructured data has none.",
+    "steps": [
+      "Structured data",
+      "Semi-structured data",
+      "Unstructured data"
+    ],
+    "id": "1.1-051",
+    "srcHash": "1eeb7aef"
+  },
+  {
+    "scenario": [
+      {
+        "heading": "Overview",
+        "body": "Tomás Herrera, the Brightspoke data engineer, is cataloging the company’s data before building new pipelines. Each data set must be labeled by its kind so that the right store and tools can be chosen."
+      },
+      {
+        "heading": "Data inventory",
+        "body": "Ride records: a table where every row has a ride ID, rider ID, station and minutes. Rider profiles: one JSON document per rider, where some include saved routes and others include a helmet size. Repair notes: voice recordings made by mechanics. Supplier catalog: an XML file in which each part lists only its own properties."
+      },
+      {
+        "heading": "Requirements",
+        "body": "The app team wants to add new rider preferences without redesigning any tables. Mei Lin wants to analyze the repair notes eventually."
+      }
+    ],
+    "parts": [
+      {
+        "stem": "What kind of data are the ride records?",
+        "explanation": "A fixed set of columns shared by all rows is structured data.",
+        "options": [
+          {
+            "text": "Semi-structured data",
+            "rationale": "The rows do not vary in their fields."
+          },
+          {
+            "text": "Unstructured data",
+            "rationale": "The rows follow a clear layout."
+          },
+          {
+            "text": "Vector data",
+            "rationale": "Vector data is a numeric representation of content for AI."
+          },
+          {
+            "text": "Structured data",
+            "rationale": "Every row has the same columns."
+          }
+        ]
+      },
+      {
+        "stem": "The app team wants to add rider preferences without redesigning tables. Which characteristic of the rider profiles makes this possible?",
+        "explanation": "Self-describing items with variable fields are the practical benefit of semi-structured data.",
+        "options": [
+          {
+            "text": "Every profile must follow one fixed schema of columns",
+            "rationale": "A fixed schema would require changing every item."
+          },
+          {
+            "text": "Each profile document names its own fields",
+            "rationale": "New fields can appear in some documents without affecting the others."
+          },
+          {
+            "text": "The profiles are stored as whole files without fields",
+            "rationale": "They have named fields. That is why they are not unstructured."
+          },
+          {
+            "text": "The profiles are arranged only in rows and columns",
+            "rationale": "Rows and columns suggest a fixed schema."
+          }
+        ]
+      },
+      {
+        "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+        "explanation": "XML is another way to write semi-structured data, and audio is unstructured.",
+        "statements": [
+          {
+            "text": "The supplier catalog in XML is semi-structured data.",
+            "rationale": "XML uses named elements and each part can differ."
+          },
+          {
+            "text": "The repair voice recordings are unstructured data.",
+            "rationale": "Audio has no predefined layout."
+          },
+          {
+            "text": "The repair voice recordings can be queried by column once saved to a file.",
+            "rationale": "Audio has no columns, and facts must be extracted by other tools."
+          }
+        ]
+      },
+      {
+        "stem": "Complete the sentence.",
+        "template": "To use the repair notes in a table, Mei Lin needs {{1}} to turn the {{2}} data into fields.",
+        "explanation": "Unstructured recordings need interpretation before their facts can be analyzed.",
+        "blanks": [
+          {
+            "options": [
+              "extra tools such as speech-to-text",
+              "a primary key",
+              "a delimiter"
+            ]
+          },
+          {
+            "options": [
+              "unstructured",
+              "structured",
+              "semi-structured"
+            ]
+          }
+        ]
+      }
+    ],
+    "id": "1.1-052",
+    "srcHash": "8c174ef9"
+  }
+]

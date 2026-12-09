@@ -1,0 +1,170 @@
+[
+  {
+    "english": {
+      "id": "1.1-c01",
+      "objectiveId": "1.1.1",
+      "front": "What makes data structured?",
+      "back": "Every item follows the same fixed schema (the same fields, each with a set type), usually as rows and columns in a table. Software knows what to expect in each column, so the data is easy to check, count and combine."
+    },
+    "german": {
+      "id": "1.1-c01",
+      "objectiveId": "1.1.1",
+      "front": "Woran erkennst du strukturierte Daten?",
+      "back": "Jedes Element folgt demselben festen Schema (dieselben Felder, jeweils mit festem Typ), meist als Zeilen und Spalten in einer Tabelle. Die Software weiß bei jeder Spalte, was sie erwarten kann. Darum lassen sich die Daten leicht prüfen, zählen und kombinieren."
+    }
+  },
+  {
+    "english": {
+      "id": "1.1-c02",
+      "objectiveId": "1.1.1",
+      "front": "Structured, semi-structured or unstructured: Brightspoke's `stations` table with station_id, name, district and capacity?",
+      "back": "Structured. Every station has exactly the same four fields, laid out as rows and columns. If a capacity is missing, the cell stays empty but the column remains."
+    },
+    "german": {
+      "id": "1.1-c02",
+      "objectiveId": "1.1.1",
+      "front": "Strukturierte, halbstrukturierte oder unstrukturierte Daten: die Tabelle `stations` von Brightspoke mit station_id, name, district und capacity?",
+      "back": "Strukturierte Daten. Jede Station hat genau dieselben vier Felder, angeordnet in Zeilen und Spalten. Fehlt eine Kapazität, bleibt die Zelle leer, die Spalte selbst bleibt aber bestehen."
+    }
+  },
+  {
+    "english": {
+      "id": "1.1-c03",
+      "objectiveId": "1.1.1",
+      "front": "A CSV file is plain text. Is its data structured or unstructured?",
+      "back": "Structured. Every row has the same columns. The file format (text) is not the same as the kind of data. Judge the shape of the data, not the file it sits in."
+    },
+    "german": {
+      "id": "1.1-c03",
+      "objectiveId": "1.1.1",
+      "front": "Eine CSV-Datei ist reiner Text. Sind ihre Daten strukturiert oder unstrukturiert?",
+      "back": "Strukturiert. Jede Zeile hat dieselben Spalten. Das Dateiformat (Text) ist nicht dasselbe wie die Art der Daten. Beurteile den Aufbau der Daten, nicht die Datei, in der sie liegen."
+    }
+  },
+  {
+    "english": {
+      "id": "1.1-c04",
+      "objectiveId": "1.1.1",
+      "front": "What is the main drawback of structured data?",
+      "back": "Rigidity. A fixed schema is awkward if half of your records suddenly need an extra attribute. That is why flexible data, such as app profiles, often goes into a different kind of store."
+    },
+    "german": {
+      "id": "1.1-c04",
+      "objectiveId": "1.1.1",
+      "front": "Was ist der größte Nachteil strukturierter Daten?",
+      "back": "Die Starrheit. Ein festes Schema ist unpraktisch, wenn für die Hälfte deiner Datensätze plötzlich ein zusätzliches Attribut nötig ist. Darum landen flexible Daten, etwa App-Profile, oft in einer anderen Art von Datenspeicher."
+    }
+  },
+  {
+    "english": {
+      "id": "1.1-c05",
+      "objectiveId": "1.1.2",
+      "front": "Rider profile A lists favorite stations; profile B has a helmet size and saved routes. What kind of data is this?",
+      "back": "Semi-structured. Both profiles share some fields, such as riderId, but each item describes itself and can differ. No table has to be redesigned when a new preference appears."
+    },
+    "german": {
+      "id": "1.1-c05",
+      "objectiveId": "1.1.2",
+      "front": "Kundenprofil A enthält Lieblingsstationen, Profil B eine Helmgröße und gespeicherte Strecken. Um welche Art von Daten handelt es sich?",
+      "back": "Halbstrukturierte Daten. Beide Profile haben einige Felder gemeinsam, etwa riderId, aber jedes Element beschreibt sich selbst und kann abweichen. Wenn eine neue Einstellung dazukommt, muss keine Tabelle umgebaut werden."
+    }
+  },
+  {
+    "english": {
+      "id": "1.1-c06",
+      "objectiveId": "1.1.2",
+      "front": "Semi-structured or unstructured: JSON documents with optional fields?",
+      "back": "Semi-structured. It still has named fields you can look into and query, such as `language`. Unstructured data has no such fields and is stored as a whole file."
+    },
+    "german": {
+      "id": "1.1-c06",
+      "objectiveId": "1.1.2",
+      "front": "Halbstrukturierte oder unstrukturierte Daten: JSON-Dokumente mit optionalen Feldern?",
+      "back": "Halbstrukturierte Daten. Sie haben weiterhin benannte Felder, in die du hineinschauen und die du abfragen kannst, etwa `language`. Unstrukturierte Daten haben solche Felder nicht und werden als ganze Datei gespeichert."
+    }
+  },
+  {
+    "english": {
+      "id": "1.1-c07",
+      "objectiveId": "1.1.2",
+      "front": "Is JSON the only way to write semi-structured data?",
+      "back": "No. JSON is the classic example, but the point is the flexible shape, not the syntax. XML is another way. A JSON file whose documents all share identical fields is effectively structured data."
+    },
+    "german": {
+      "id": "1.1-c07",
+      "objectiveId": "1.1.2",
+      "front": "Ist JSON die einzige Möglichkeit, halbstrukturierte Daten zu schreiben?",
+      "back": "Nein. JSON ist das klassische Beispiel, aber es kommt auf die flexible Form an, nicht auf die Schreibweise. XML ist eine weitere Möglichkeit. Eine JSON-Datei, deren Dokumente alle dieselben Felder haben, enthält praktisch strukturierte Daten."
+    }
+  },
+  {
+    "english": {
+      "id": "1.1-c08",
+      "objectiveId": "1.1.2",
+      "front": "Priya's team lets riders choose a favorite bike color. Why does nobody have to change a table?",
+      "back": "The profiles are semi-structured JSON documents. The new field simply appears in some profiles, and fields can nest inside others. A fixed relational table would need a schema change first."
+    },
+    "german": {
+      "id": "1.1-c08",
+      "objectiveId": "1.1.2",
+      "front": "Das Team von Priya lässt Kundinnen und Kunden eine Lieblingsfarbe für ihr E-Bike wählen. Warum muss dafür niemand eine Tabelle ändern?",
+      "back": "Die Profile sind halbstrukturierte JSON-Dokumente. Das neue Feld taucht einfach in einigen Profilen auf, und Felder können ineinander verschachtelt sein. Eine feste relationale Tabelle bräuchte zuerst eine Schemaänderung."
+    }
+  },
+  {
+    "english": {
+      "id": "1.1-c09",
+      "objectiveId": "1.1.3",
+      "front": "Name four examples of unstructured data.",
+      "back": "Documents, images, audio and video, and other binary files. At Brightspoke: damage photos, supplier invoice PDFs and call recordings. They have no predefined layout, so a computer cannot read a \"capacity\" column from them."
+    },
+    "german": {
+      "id": "1.1-c09",
+      "objectiveId": "1.1.3",
+      "front": "Nenne vier Beispiele für unstrukturierte Daten.",
+      "back": "Dokumente, Bilder, Audio und Video sowie andere Binärdateien. Bei Brightspoke sind das Fotos von Schäden, PDF-Rechnungen von Lieferanten und Gesprächsaufnahmen. Sie haben keinen vorgegebenen Aufbau, darum kann ein Computer aus ihnen keine Spalte „capacity“ auslesen."
+    }
+  },
+  {
+    "english": {
+      "id": "1.1-c10",
+      "objectiveId": "1.1.3",
+      "front": "Structured, semi-structured or unstructured: voice notes from the repair team?",
+      "back": "Unstructured. Audio has no predefined structure and is stored as a whole file, often called a BLOB. Extra tools, such as speech-to-text AI, are needed to pull facts out of it."
+    },
+    "german": {
+      "id": "1.1-c10",
+      "objectiveId": "1.1.3",
+      "front": "Strukturierte, halbstrukturierte oder unstrukturierte Daten: Sprachnotizen des Reparaturteams?",
+      "back": "Unstrukturierte Daten. Audio hat keinen vorgegebenen Aufbau und wird als ganze Datei gespeichert, oft Blob genannt. Um Fakten daraus zu gewinnen, braucht es zusätzliche Werkzeuge, etwa eine KI für die Umwandlung von Sprache in Text."
+    }
+  },
+  {
+    "english": {
+      "id": "1.1-c11",
+      "objectiveId": "1.1.3",
+      "front": "How does unstructured data differ from semi-structured data when you want to query it?",
+      "back": "Semi-structured data can be looked into field by field. Unstructured data is stored as a whole file (an object or BLOB), so there are no fields to query without extra tools such as AI."
+    },
+    "german": {
+      "id": "1.1-c11",
+      "objectiveId": "1.1.3",
+      "front": "Worin unterscheiden sich unstrukturierte und halbstrukturierte Daten, wenn du sie abfragen willst?",
+      "back": "In halbstrukturierte Daten kannst du Feld für Feld hineinschauen. Unstrukturierte Daten liegen als ganze Datei vor (als Objekt oder Blob), darum gibt es ohne zusätzliche Werkzeuge wie KI keine Felder, die du abfragen könntest."
+    }
+  },
+  {
+    "english": {
+      "id": "1.1-c12",
+      "objectiveId": "1.1.3",
+      "front": "What is vector data (embeddings)?",
+      "back": "A numerical representation of content such as text or images. AI applications use it to find content with a similar meaning. For this exam, that definition is enough."
+    },
+    "german": {
+      "id": "1.1-c12",
+      "objectiveId": "1.1.3",
+      "front": "Was sind Vektordaten (Embeddings)?",
+      "back": "Eine Zahlendarstellung von Inhalten wie Text oder Bildern. KI-Anwendungen nutzen sie, um Inhalte mit ähnlicher Bedeutung zu finden. Für diese Prüfung reicht diese Definition."
+    }
+  }
+]

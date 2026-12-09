@@ -1,0 +1,162 @@
+export const meta = {
+  groupId: '1.1',
+  updated: '2026-11-27',
+  tldr: 'Daten werden danach eingeteilt, wie viel festen Aufbau sie haben. Strukturierte Daten (structured data) folgen einem festen Schema, meist als Zeilen und Spalten in Tabellen. Halbstrukturierte Daten (semi-structured data) haben einen gewissen Aufbau, erlauben aber Abweichungen von Element zu Element, so wie JSON-Dokumente. Unstrukturierte Daten (unstructured data) wie Fotos, Audio, Video und Dokumente haben keinen festen Aufbau.',
+  objectivesCovered: ['1.1.1', '1.1.2', '1.1.3'],
+  links: [
+    { title: 'Learn: Einführung (Grundlagen von Daten erkunden)', url: 'https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/1-introduction' },
+    { title: 'Learn: Datenformate erkennen', url: 'https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/2-data-formats' },
+    { title: 'Learn: Dateispeicher kennenlernen', url: 'https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/3-file-storage' },
+    { title: 'Learn: Datenbanken kennenlernen', url: 'https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/4-databases' },
+    { title: 'Learn: Zusammenfassung (Grundlagen von Daten erkunden)', url: 'https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/8-summary' },
+  ],
+}
+
+## Das Wichtigste in Kürze
+
+Daten sind schlicht eine Sammlung von Fakten: Zahlen, Beschreibungen und Beobachtungen, die etwas festhalten. Ein Unternehmen ordnet seine Fakten meist rund um **Entitäten (entities)**, also die Dinge, die für es wichtig sind, etwa Kundschaft, Produkte oder Verkäufe. Jede Entität hat **Attribute (attributes)**, die Merkmale, die du über sie festhältst. Ein E-Bike von Brightspoke ist eine Entität; sein Modell, seine Rahmennummer und das Datum, an dem es in die Flotte kam, sind Attribute.
+
+Die erste Frage zu allen Daten lautet: **Wie viel fester Aufbau steckt darin?** Die Antwort teilt Daten in drei Arten ein:
+
+| Art | Wie viel Aufbau? | Typisches Beispiel bei Brightspoke |
+|---|---|---|
+| **Strukturiert** | Jedes Element folgt demselben festen Aufbau | Fahrten, Zahlungen und Mitgliedschaften in der Buchungsdatenbank |
+| **Halbstrukturiert** | Ein loser Aufbau; Elemente können voneinander abweichen | Das App-Profil und die Einstellungen einer Kundin oder eines Kunden, gespeichert als JSON-Dokument |
+| **Unstrukturiert** | Kein vorgegebener Aufbau | Fotos beschädigter E-Bikes, eingescannte Rechnungen, Sprachnotizen des Reparaturteams |
+
+Warum ist das wichtig? Weil die Art der Daten bestimmt, worin du sie speichern kannst, wie leicht du sie abfragen kannst und welcher Azure-Dienst passt. Die nächste Lektion (1.2) behandelt die Dateiformate und Datenspeicher. In dieser Lektion geht es darum, die drei Arten auseinanderzuhalten, und genau das wird in der Prüfung direkt abgefragt.
+
+Neben den drei Arten gibt es noch eine vierte Idee: **Vektordaten (vector data)**, auch **Embeddings** genannt. Das ist eine Zahlendarstellung von Inhalten wie Text oder Bildern. KI-Anwendungen nutzen sie, um Inhalte mit ähnlicher Bedeutung zu finden. Die Microsoft-Schulung erwähnt sie nur kurz neben den unstrukturierten Daten, und mehr als diese Definition brauchst du nicht.
+
+## Wichtige Konzepte
+
+### Strukturierte Daten
+
+**Strukturierte Daten** folgen einem festen **Schema**. Ein Schema ist der vereinbarte Aufbau der Daten: welche Felder es gibt und welchen Typ jedes Feld hat. Bei strukturierten Daten hat jedes Element dieselben Felder.
+
+Der häufigste strukturierte Aufbau ist **tabellarisch**: eine Tabelle, in der jede **Zeile** eine Instanz einer Entität ist und jede **Spalte** ein Attribut. Stell dir eine Kalkulationstabelle vor, in der jede Zeile dieselben Spaltenüberschriften hat und niemand für eine einzelne Zeile eine Spalte hinzufügen darf.
+
+So könnten die Stationen von Brightspoke aussehen:
+
+| station_id | name | district | capacity |
+|---|---|---|---|
+| 1 | University Gate | Northfield | 20 |
+| 2 | Market Hall | City Centre | 16 |
+| 3 | Old Mill Lane | Millbrook | 12 |
+
+Jede Station hat genau diese vier Felder. Ist für eine Station keine Kapazität erfasst, bleibt die Zelle leer; die Spalte selbst verschwindet nicht.
+
+Strukturierte Daten liegen oft in einer **relationalen Datenbank**, in der mehrere Tabellen über **Schlüssel**werte aufeinander verweisen. Eine Fahrtzeile speichert die Nummer ihrer Station, statt den Namen der Station zu wiederholen. Das vertiefst du in Ziel 2.1, und die SQL-Spielwiese zeigt es live.
+
+Stärken strukturierter Daten:
+
+- **Vorhersehbar.** Die Software weiß genau, was sie in jeder Spalte erwarten kann.
+- **Leicht zu prüfen.** Die Datenbank kann eine Kapazität von „viele“ ablehnen.
+- **Leicht zu zählen und zu kombinieren.** Summen, Durchschnitte und Filter sind einfach.
+
+Die Grenze ist die Starrheit. Wenn für die Hälfte deiner Datensätze ein zusätzliches Attribut nötig ist, ist ein festes Schema unpraktisch.
+
+### Halbstrukturierte Daten
+
+**Halbstrukturierte Daten** haben *einen gewissen* Aufbau, erlauben aber Abweichungen von Element zu Element. Jedes Element beschreibt sich selbst, darum müssen die Elemente nicht alle denselben Aufbau haben.
+
+Das Standardbeispiel ist **JSON** (JavaScript Object Notation), ein Textformat, das ein Element als benannte Felder schreibt. Stell dir ein Formular vor, in dem manche Felder optional sind und manche Leute zusätzliche Anmerkungen eintragen. Die Microsoft-Schulung nutzt Kundendaten als Beispiel, in denen ein Eintrag mehrere E-Mail-Adressen hat und ein anderer keine. Brightspoke hat dieselbe Situation bei den App-Profilen der Kundschaft. Hier sind zwei davon:
+
+```json
+{
+  "riderId": 14,
+  "displayName": "Gabriel",
+  "language": "pt",
+  "favoriteStations": ["University Gate", "Market Hall"],
+  "notifications": { "rideReceipts": true, "promotions": false }
+}
+```
+
+```json
+{
+  "riderId": 27,
+  "displayName": "Ben",
+  "language": "en",
+  "helmetSize": "L",
+  "notifications": { "rideReceipts": true },
+  "savedRoutes": [
+    { "name": "Commute", "from": "Old Mill Lane", "to": "Market Hall" }
+  ]
+}
+```
+
+Beide sind gültig. Beide haben eine `riderId` und einen `displayName`, aber nur das erste listet Lieblingsstationen auf, und nur das zweite hat eine Helmgröße und gespeicherte Routen. Felder können sich auch **verschachteln**: `notifications` ist ein Objekt innerhalb des Profils, und `savedRoutes` ist eine Liste von Objekten. Keine Tabelle muss umgebaut werden, wenn das App-Team eine neue Einstellung hinzufügt.
+
+Diese Flexibilität ist der Grund, warum sich halbstrukturierte Daten für Profile eignen, für Produktkataloge, in denen jedes Produkt andere Eigenschaften hat, und für Informationen, deren Aufbau sich mit der Zeit ändert. Eine Datenbank, die solche Dokumente speichert, ist eine **Dokumentdatenbank (document database)**; Brightspoke nutzt Azure Cosmos DB für die Profile. Lektion 1.2 erklärt diese Art von Datenspeicher.
+
+Zwei Punkte solltest du dir merken:
+
+- **JSON ist nur eine Möglichkeit**, halbstrukturierte Daten darzustellen. Die Microsoft-Schulung betont, dass es auf die flexible Natur ankommt, nicht auf die Schreibweise. XML, dem du in Lektion 1.2 begegnest, ist eine andere Möglichkeit.
+- **Es gibt einen Aufbau, aber er ist lockerer.** Das Feld `language` findest du in einem Profil trotzdem. Das unterscheidet halbstrukturierte von unstrukturierten Daten.
+
+### Unstrukturierte Daten
+
+**Unstrukturierte Daten** haben keinen bestimmten, vorgegebenen Aufbau. Die Schulung nennt Dokumente, Bilder, Audio und Video sowie **Binärdateien** (Dateien, die rohe Bytes speichern, die eine Anwendung deuten und anzeigen muss, anstatt lesbaren Text).
+
+Bei Brightspoke fotografiert das Wartungsteam jedes beschädigte E-Bike, die Finanzabteilung erhält Rechnungen von Lieferanten als PDF, und das Support-Team zeichnet Telefongespräche auf. Ein Computer kann diese Dateien speichern und verschieben, aber er kann die Frage „Wie groß ist die Kapazität?“ nicht beantworten, indem er in eine Spalte schaut, denn es gibt keine Spalten. Um Fakten aus unstrukturierten Daten zu gewinnen, braucht es zusätzliche Werkzeuge, zum Beispiel eine KI, die Schäden auf einem Foto erkennt oder Sprache in Text umwandelt.
+
+Als Merkhilfe: Unstrukturierte Daten werden **als ganze Datei gespeichert** (oft als *Objekt* oder **Blob** bezeichnet, ein Binary Large Object, das Lektion 1.2 behandelt), während du in strukturierte und halbstrukturierte Daten **Feld für Feld hineinschauen** kannst.
+
+### Die drei Arten auseinanderhalten
+
+Wenn eine Prüfungsfrage Daten beschreibt, gehe drei schnelle Tests durch:
+
+1. **Dieselben festen Felder in jedem Element, angeordnet in Zeilen und Spalten?** Strukturiert.
+2. **Selbstbeschreibende Elemente, die voneinander abweichen können, etwa JSON mit optionalen Feldern?** Halbstrukturiert.
+3. **Fotos, Video, Audio, eingescannte oder frei formulierte Dokumente, Binärdateien?** Unstrukturiert.
+
+Ein paar knifflige Stellen:
+
+- **Eine CSV-Datei** enthält strukturierte Daten, denn jede Zeile hat dieselben Spalten, obwohl sie eine reine Textdatei ist. Das *Format* (Text) ist nicht dasselbe wie die *Art* der Daten (strukturiert).
+- **JSON** ist ein *Format*, und was darin steckt, ist meist halbstrukturiert. Eine JSON-Datei, in der jedes Dokument dieselben Felder hat, enthält aber praktisch strukturierte Daten in einer flexiblen Hülle. Die Prüfung nimmt JSON meist als Beispiel für halbstrukturierte Daten.
+- **Eine E-Mail** hat einige strukturierte Teile (Absender, Datum) und einen frei formulierten Text, ist also ein Mischfall. Die Prüfung treibt dich bei solchen Grenzfällen nicht in die Enge; achte auf das klarste Signal in der Frage.
+
+## Bei Brightspoke
+
+Im Datenbestand von Brightspoke kommen alle drei Arten vor, und jede liegt in einem passenden Datenspeicher:
+
+| Daten | Art | Wo sie liegen |
+|---|---|---|
+| Fahrten, Zahlungen, Mitgliedschaften, Stationen, E-Bikes | Strukturiert | Relationale Datenbank (die Seed-Datenbank, die in der [SQL-Spielwiese](/explore/sql) verwendet wird) |
+| Tägliche Fahrtexporte für die Analyse | Strukturiert | CSV- und Parquet-Dateien in Blob Storage und im Data Lake |
+| App-Profile und Einstellungen der Kundschaft | Halbstrukturiert (JSON) | Dokumente in Azure Cosmos DB |
+| Nachrichten von E-Bike- und Dock-Sensoren (Akkustand, Schlosszustand, Zeitstempel) | Halbstrukturiert oder strukturiert, je nach Aufbau der Nachricht | Werden per Stream eingespeist und dann zur Analyse gespeichert |
+| Wartungsfotos, Lieferantenrechnungen, Gesprächsaufnahmen | Unstrukturiert | Azure Blob Storage |
+| Gemeinsame Betriebsdokumente (Checklisten, Dienstplan-Tabellen) | Überwiegend unstrukturierte Dateien | Azure Files |
+
+Priya Nair, Database Administrator bei Brightspoke, kümmert sich um die strukturierten Daten und schätzt deren strenge Regeln. Tomás Herrera, Data Engineer, baut die Pipelines, die alle drei Arten in die Analyseplattform bringen. Mei Lin, Data Analyst, arbeitet meist mit strukturierten Tabellen, bittet Tomás Herrera aber manchmal, Felder aus den JSON-Profilen herauszulösen, damit auch diese Felder ausgewertet werden können.
+
+Wenn das App-Team beschließt, dass Kundinnen und Kunden eine Lieblingsfarbe für ihr E-Bike wählen dürfen, bittet niemand Priya Nair, eine Tabelle zu ändern. Das neue Feld taucht einfach in einigen JSON-Profilen auf. Das ist der Alltagsnutzen halbstrukturierter Daten.
+
+## Azure-Dienste
+
+Für dieses Ziel musst du keinen Dienst beherrschen, aber du solltest jede Art von Daten mit dem Ort verbinden, an dem Azure sie typischerweise ablegt. Ziel 1.2 und die späteren funktionalen Gruppen gehen tiefer.
+
+<Services ids={['azure-sql-database', 'azure-cosmos-db', 'cosmos-db-nosql', 'azure-blob-storage', 'azure-files']} />
+
+## Prüfungsfallen
+
+<Callout title="Strukturiert heißt festes Schema, nicht einfach Datenbank">
+Daten sind strukturiert, wenn jedes Element dieselben Felder hat, meist als Zeilen und Spalten. Eine CSV-Datei enthält strukturierte Daten, obwohl sie eine reine Textdatei ist. Beurteile den Aufbau der Daten, nicht die Datei, in der sie liegen.
+</Callout>
+
+<Callout title="JSON ist das klassische Beispiel für halbstrukturierte Daten">
+Beschreibt eine Frage Dokumente mit denselben Kernfeldern, aber optionalen oder zusätzlichen Feldern, die von Element zu Element abweichen, geht es um halbstrukturierte Daten. JSON ist das übliche Beispiel, aber nur eines von mehreren Formaten.
+</Callout>
+
+<Callout title="Bilder, Audio, Video und Binärdateien sind unstrukturiert">
+Fragen nennen oft Fotos, Video oder Audio und wollen die Art der Daten wissen. Die Antwort lautet unstrukturiert. Das Wort „Dokumente“ kann in die Irre führen; achte darauf, ob das Dokument einen festgelegten Aufbau hat.
+</Callout>
+
+<Callout title="Halbstrukturiert ist nicht dasselbe wie unstrukturiert">
+Halbstrukturierte Daten haben noch erkennbare Felder, in die du hineinschauen und die du abfragen kannst. Unstrukturierte Daten werden als ganze Datei gespeichert, ohne solche Felder.
+</Callout>
+
+<Callout title="Art der Daten gegenüber Art des Datenspeichers">
+In diesem Ziel geht es um die Art der Daten. Wo du sie ablegst (in einer relationalen Datenbank, einer Dokumentdatenbank (document database) oder einem Dateispeicher), ist das Thema von 1.2. Eine Frage kann verlangen, beides zu verbinden, zum Beispiel JSON-Dokumente mit einer Dokumentdatenbank.
+</Callout>
