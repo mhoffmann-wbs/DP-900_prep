@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { useT } from '../i18n/lang'
 import { ITEMS } from '../content/bank'
+import { useLang } from '../i18n/lang'
+import { useLocalize } from '../i18n/content'
 import type { Item } from '../content/schema'
 import { recordAnswer } from '../progress/store'
 import { freshResponse } from '../quiz/answer'
@@ -10,13 +12,15 @@ import { ItemView } from '../quiz/ItemView'
 /** "Now you try": bank items under a simulator, each checked and recorded like a practice answer. */
 export function TryItems({ itemIds }: { itemIds: readonly string[] }) {
   const t = useT()
-  const items = itemIds.map((id) => ITEMS.find((i) => i.id === id)).filter((i): i is Item => i !== undefined)
+  const lang = useLang()
+  const loc = useLocalize('questions')
+  const items = itemIds.map((id) => ITEMS.find((i) => i.id === id)).filter((i): i is Item => i !== undefined).map((i) => loc(i))
   return (
     <section className="space-y-6">
       <h2 className="text-xl font-semibold">{t('sql.try.title')}</h2>
       <ol className="space-y-8">
         {items.map((item, n) => (
-          <li key={item.id} aria-label={t('sql.try.question', { n: n + 1, total: items.length })} className="rounded-lg border border-slate-200 bg-white p-4">
+          <li key={`${item.id}|${lang}`} aria-label={t('sql.try.question', { n: n + 1, total: items.length })} className="rounded-lg border border-slate-200 bg-white p-4">
             <TryItem item={item} />
           </li>
         ))}

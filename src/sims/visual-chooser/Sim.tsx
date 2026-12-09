@@ -1,8 +1,11 @@
 import { useState } from 'react'
-import { Bar, Panel, Stat } from '../ui'
+import { Bar, Panel, Stat, lowerEn } from '../ui'
+import { interpolate, useLang, useT } from '../../i18n/lang'
 import { type Dataset, type VisualId, type VisualParams, pieAngles, scale, series } from './model'
 
 export default function VisualChooserSim({ params }: { params: VisualParams }) {
+  const t = useT()
+  const lang = useLang()
   const [picks, setPicks] = useState<Record<string, VisualId>>({})
   const answered = params.questions.filter((q) => picks[q.id])
   const right = answered.filter((q) => picks[q.id] === q.answer).length
@@ -12,12 +15,14 @@ export default function VisualChooserSim({ params }: { params: VisualParams }) {
     <div className="space-y-6">
       <section className="space-y-3">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="text-xl font-semibold">Pick the visual</h2>
+          <h2 className="text-xl font-semibold">{t('sims.visual.title')}</h2>
           <p className="text-sm text-slate-600" aria-live="polite">
-            {answered.length === 0 ? `${params.questions.length} questions` : `${right} of ${answered.length} right`}
+            {answered.length === 0
+              ? t('sims.visual.count', { n: params.questions.length })
+              : t('sims.common.rightOf', { right, total: answered.length })}
             {answered.length > 0 && (
               <button type="button" onClick={() => setPicks({})} className="ml-3 rounded border px-2 py-0.5">
-                Start over
+                {t('sims.common.startOver')}
               </button>
             )}
           </p>
@@ -28,7 +33,7 @@ export default function VisualChooserSim({ params }: { params: VisualParams }) {
             return (
               <li key={q.id} className="rounded-lg border border-slate-200 bg-white p-4">
                 <p className="font-medium">{q.text}</p>
-                <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label={`Visual for: ${q.text}`}>
+                <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label={t('sims.visual.visualFor', { text: q.text })}>
                   {params.visuals.map((v) => {
                     const tone =
                       pick === undefined
@@ -56,13 +61,14 @@ export default function VisualChooserSim({ params }: { params: VisualParams }) {
                   <div className="mt-3 space-y-3">
                     <p className="text-sm">
                       <strong className={pick === q.answer ? 'text-green-600' : 'text-red-700'}>
-                        {pick === q.answer ? '✓ Right.' : `✗ It's a ${visual(q.answer).name.toLowerCase()}.`}
+                        {pick === q.answer ? t('sims.common.right') : t('sims.visual.itsA', { name: lowerEn(lang, visual(q.answer).name) })}
                       </strong>{' '}
                       {q.why}
-                      {pick !== q.answer && ` A ${visual(pick).name.toLowerCase()} is for: ${visual(pick).bestFor.toLowerCase()}.`}
+                      {pick !== q.answer &&
+                        t('sims.visual.isFor', { name: lowerEn(lang, visual(pick).name), bestFor: lowerEn(lang, visual(pick).bestFor) })}
                     </p>
                     <figure className="rounded border border-slate-200 p-3">
-                      <figcaption className="mb-2 text-xs text-slate-500">Mock-up: {visual(q.answer).name}, from the seed database</figcaption>
+                      <figcaption className="mb-2 text-xs text-slate-500">{t('sims.visual.mockup', { name: visual(q.answer).name })}</figcaption>
                       <Mockup visual={q.answer} data={params.datasets[q.dataset]!} />
                     </figure>
                   </div>
@@ -82,6 +88,7 @@ export default function VisualChooserSim({ params }: { params: VisualParams }) {
 const SLICES = ['fill-brand', 'fill-accent', 'fill-slate-400', 'fill-brand-dark']
 
 function Mockup({ visual, data }: { visual: VisualId; data: Dataset }) {
+  const t = useT()
   const points = series(data)
   const max = Math.max(...points.map((p) => p.value))
   switch (visual) {
@@ -125,7 +132,7 @@ function Mockup({ visual, data }: { visual: VisualId; data: Dataset }) {
     case 'line': {
       const xy = scale(points.map((p, i) => ({ x: i, y: p.value })), 300, 100)
       return (
-        <svg viewBox="-4 -6 308 130" className="w-full" role="img" aria-label={`Line chart of ${data.columns[1]} by ${data.columns[0]}`}>
+        <svg viewBox="-4 -6 308 130" className="w-full" role="img" aria-label={t('sims.visual.lineAria', { y: data.columns[1]!, x: data.columns[0]! })}>
           <line x1={0} x2={300} y1={100} y2={100} className="stroke-slate-300" />
           <polyline points={xy.map((p) => `${p.x},${p.y}`).join(' ')} fill="none" strokeWidth={2} className="stroke-brand" />
           {xy.map((p, i) => (
@@ -146,7 +153,7 @@ function Mockup({ visual, data }: { visual: VisualId; data: Dataset }) {
       const at = (a: number) => `${50 + 45 * Math.sin(a)},${50 - 45 * Math.cos(a)}`
       return (
         <div className="flex flex-wrap items-center gap-4">
-          <svg viewBox="0 0 100 100" className="w-32 shrink-0" role="img" aria-label={`Pie chart of ${data.columns[1]} by ${data.columns[0]}`}>
+          <svg viewBox="0 0 100 100" className="w-32 shrink-0" role="img" aria-label={t('sims.visual.pieAria', { y: data.columns[1]!, x: data.columns[0]! })}>
             {angles.map((s, i) => (
               <path key={i} d={`M50,50 L${at(s.start)} A45,45 0 ${s.end - s.start > Math.PI ? 1 : 0} 1 ${at(s.end)} Z`} className={SLICES[i % SLICES.length]} />
             ))}
@@ -157,7 +164,7 @@ function Mockup({ visual, data }: { visual: VisualId; data: Dataset }) {
                 <svg viewBox="0 0 10 10" className="h-3 w-3" aria-hidden="true">
                   <rect width={10} height={10} className={SLICES[i % SLICES.length]} />
                 </svg>
-                {p.label}: {Math.round((p.value / total) * 100)}%
+                {p.label}: {t('sims.common.pct', { n: Math.round((p.value / total) * 100) })}
               </li>
             ))}
           </ul>
@@ -167,7 +174,7 @@ function Mockup({ visual, data }: { visual: VisualId; data: Dataset }) {
     case 'scatter': {
       const xy = scale(data.rows.map((r) => ({ x: Number(r[0]), y: Number(r[1]) })), 300, 100)
       return (
-        <svg viewBox="-24 -6 330 130" className="w-full" role="img" aria-label={`Scatter plot of ${data.columns[1]} against ${data.columns[0]}`}>
+        <svg viewBox="-24 -6 330 130" className="w-full" role="img" aria-label={t('sims.visual.scatterAria', { y: data.columns[1]!, x: data.columns[0]! })}>
           <line x1={0} x2={300} y1={100} y2={100} className="stroke-slate-300" />
           <line x1={0} x2={0} y1={0} y2={100} className="stroke-slate-300" />
           {xy.map((p, i) => (
@@ -202,7 +209,7 @@ function Mockup({ visual, data }: { visual: VisualId; data: Dataset }) {
               </div>
             ))}
           </div>
-          <p className="mt-1 text-xs text-slate-500">Districts drawn as tiles; a real map visual places them by location.</p>
+          <p className="mt-1 text-xs text-slate-500">{t('sims.visual.mapNote')}</p>
         </div>
       )
   }
@@ -210,6 +217,8 @@ function Mockup({ visual, data }: { visual: VisualId; data: Dataset }) {
 
 /** The star schema behind the report: pick a dimension to follow its relationship, and drill through its hierarchy. */
 function ModelExplorer({ params }: { params: VisualParams }) {
+  const t = useT()
+  const lang = useLang()
   const { model } = params
   const [table, setTable] = useState(model.dimensions[0]!.table)
   const [depth, setDepth] = useState(0)
@@ -220,21 +229,23 @@ function ModelExplorer({ params }: { params: VisualParams }) {
   const max = Math.max(...points.map((p) => p.value))
 
   return (
-    <Panel title="The model behind the report">
+    <Panel title={t('sims.visual.modelTitle')}>
       <p className="text-sm text-slate-600">
-        The measure is <strong>{model.measure}</strong> in the fact table <code className="font-mono">{model.fact}</code>. Pick a dimension
-        table to slice it by.
+        {interpolate(t('sims.visual.modelIntro', { measure: '{measure}', fact: '{fact}' }), {
+          measure: <strong>{model.measure}</strong>,
+          fact: <code className="font-mono">{model.fact}</code>,
+        })}
       </p>
       <div className="mt-3 grid grid-cols-1 items-center gap-2 sm:grid-cols-[1fr_auto_1fr]">
         <div className="rounded-lg border-2 border-brand p-3 text-center font-mono text-sm">
           {model.fact}
-          <span className="block font-sans text-xs text-slate-500">fact table</span>
+          <span className="block font-sans text-xs text-slate-500">{t('sims.visual.factTable')}</span>
         </div>
         <span aria-hidden="true" className="text-center text-slate-400">
           <span className="sm:hidden">↕</span>
           <span className="hidden sm:inline">⟷</span>
         </span>
-        <div className="flex flex-col gap-2" role="group" aria-label="Dimension tables">
+        <div className="flex flex-col gap-2" role="group" aria-label={t('sims.visual.dimensions')}>
           {model.dimensions.map((d) => (
             <button
               key={d.table}
@@ -252,13 +263,15 @@ function ModelExplorer({ params }: { params: VisualParams }) {
         </div>
       </div>
       <p className="mt-3 text-sm">
-        Relationship: <code className="font-mono">{model.fact}.{dim.factKey}</code> → <code className="font-mono">{dim.table}.{dim.key}</code>.
-        Each ride's key points at one row of the dimension.
+        {interpolate(t('sims.visual.relationship', { from: '{from}', to: '{to}' }), {
+          from: <code className="font-mono">{model.fact}.{dim.factKey}</code>,
+          to: <code className="font-mono">{dim.table}.{dim.key}</code>,
+        })}
       </p>
 
       {dim.levels.length > 1 && (
         <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
-          <span>Hierarchy:</span>
+          <span>{t('sims.visual.hierarchy')}</span>
           {dim.levels.map((l, i) => (
             <span key={l.name} className={i === depth ? 'font-semibold' : 'text-slate-500'}>
               {i > 0 && <span aria-hidden="true">› </span>}
@@ -266,7 +279,7 @@ function ModelExplorer({ params }: { params: VisualParams }) {
             </span>
           ))}
           <button type="button" onClick={() => setDepth((d) => d - 1)} disabled={depth === 0} className="ml-2 rounded border px-2 py-0.5 disabled:opacity-40">
-            Drill up
+            {t('sims.visual.drillUp')}
           </button>
           <button
             type="button"
@@ -274,14 +287,14 @@ function ModelExplorer({ params }: { params: VisualParams }) {
             disabled={depth === dim.levels.length - 1}
             className="rounded border px-2 py-0.5 disabled:opacity-40"
           >
-            Drill down
+            {t('sims.visual.drillDown')}
           </button>
         </div>
       )}
 
       <div className="mt-3 space-y-1" aria-live="polite">
         <p className="text-xs text-slate-500">
-          Revenue by {level.name.toLowerCase()} (the same total at every level)
+          {t('sims.visual.revenueBy', { level: lowerEn(lang, level.name) })}
         </p>
         {points.map((p) => (
           <Bar key={p.label} label={p.label} fraction={p.value / max} text={p.value.toFixed(2)} />

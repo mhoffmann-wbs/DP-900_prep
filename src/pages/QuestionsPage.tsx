@@ -4,12 +4,13 @@ import { ExtendedKindsToggle } from '../components/ExtendedKindsToggle'
 import { Inline } from '../components/Inline'
 import { DOMAINS, GROUPS, groupsOf } from '../content/blueprint'
 import { ITEMS } from '../content/bank'
+import { useLocalize } from '../i18n/content'
 import { type Item, itemSummary } from '../content/schema'
 import { MASTERY_LEVELS, type Mastery, masteryOf } from '../progress/readiness'
 import { type Progress, recordAnswer, useProgress } from '../progress/store'
 import { freshResponse } from '../quiz/answer'
 import { grade, isAnswered } from '../quiz/grade'
-import { useT } from '../i18n/lang'
+import { useLang, useT } from '../i18n/lang'
 import { ItemView, KIND_KEYS, KIND_LABELS } from '../quiz/ItemView'
 import { practicePool } from '../quiz/pools'
 import { ShortcutHint } from '../quiz/ShortcutHint'
@@ -17,8 +18,10 @@ import { useShortcuts } from '../quiz/shortcuts'
 
 export default function QuestionsPage() {
   const { itemId } = useParams()
+  const lang = useLang()
   // Keying on the id resets the answer state when moving to another item.
-  return itemId ? <ItemDetail key={itemId} itemId={itemId} /> : <ItemIndex />
+  // Keyed on the language too: a response holds option text, so a language switch starts the item afresh.
+  return itemId ? <ItemDetail key={`${itemId}|${lang}`} itemId={itemId} /> : <ItemIndex />
 }
 
 /** Items matching the topic (`?objective=` or `?domain=`) and kind (`?kind=`) filters, in bank order. */
@@ -165,7 +168,9 @@ function ItemDetail({ itemId }: { itemId: string }) {
   const t = useT()
   const progress = useProgress()
   const [params] = useSearchParams()
-  const item = ITEMS.find((i) => i.id === itemId)
+  const loc = useLocalize('questions')
+  const base = ITEMS.find((i) => i.id === itemId)
+  const item = base && loc(base)
   const [response, setResponse] = useState(() => (item ? freshResponse(item) : null))
   const [revealed, setRevealed] = useState(false)
   const navigate = useNavigate()

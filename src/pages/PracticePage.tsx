@@ -5,6 +5,7 @@ import type { UiKey } from '../i18n/ui'
 import { ExtendedKindsToggle } from '../components/ExtendedKindsToggle'
 import { DOMAINS, DOMAIN_BY_ID, MOCK, GROUPS, GROUP_BY_ID, groupsOf } from '../content/blueprint'
 import { ITEMS } from '../content/bank'
+import { useLocalize } from '../i18n/content'
 import type { Item } from '../content/schema'
 import { weakAreaItems } from '../progress/readiness'
 import { getProgress, recordAnswer, useProgress } from '../progress/store'
@@ -163,7 +164,9 @@ function PracticeLink({ to, count, children }: { to: string; count: number; chil
 /** Runs `items` in the order given; callers decide how they are sampled and ordered. */
 function PracticeSession({ items: initial, label, onAgain }: { items: Item[]; label: string; onAgain: () => void }) {
   const t = useT()
-  const [items] = useState(initial)
+  // The session keeps the language it started in: responses hold option text, so they must be graded on the item shown.
+  const loc = useLocalize('questions')
+  const [items] = useState(() => initial.map((i) => loc(i)))
   const [index, setIndex] = useState(0)
   const [response, setResponse] = useState<Response | null>(() => (initial[0] ? freshResponse(initial[0]) : null))
   const [revealed, setRevealed] = useState(false)

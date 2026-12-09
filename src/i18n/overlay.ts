@@ -34,6 +34,8 @@ const CODE_KEYS = new Set(['template', 'blanks'])
 /** Whether `key` of the English object `owner` is off limits for translation. */
 function isProtected(owner: unknown, key: string): boolean {
   if (PROTECTED_KEYS.has(key)) return true
+  // A "which service?" drill card (it has a prompt) lists distractor service ids; in match and order items they are text.
+  if (key === 'distractors' && !!owner && typeof owner === 'object' && 'prompt' in owner) return true
   return CODE_KEYS.has(key) && !!owner && typeof owner === 'object' && (owner as { code?: unknown }).code === true
 }
 

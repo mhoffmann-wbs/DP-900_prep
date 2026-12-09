@@ -1,7 +1,9 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { GROUP_BY_ID } from '../content/blueprint'
 import { BLANK, type CasePart, type Item } from '../content/schema'
+import { EnglishOnly } from '../components/EnglishOnly'
 import { Inline } from '../components/Inline'
+import { useEnglishOnly } from '../i18n/content'
 import { type PartResponse, type Points, type Response, orderCandidates, partPoints, scoreParts, sumPoints } from './grade'
 import { type ShortcutMap, useShortcuts } from './shortcuts'
 import { useT } from '../i18n/lang'
@@ -49,11 +51,13 @@ type PartOf<K extends CasePart['kind']> = Extract<CasePart, { kind: K }>
 export function ItemView({ item, response, onChange, revealed = false, keyboard = false }: Props) {
   const t = useT()
   const group = GROUP_BY_ID.get(item.groupId)!
+  const englishOnly = useEnglishOnly(item)
   return (
-    <article className="space-y-4" data-item-id={item.id}>
-      <p className="text-xs uppercase tracking-wide text-slate-500">
+    <article className="space-y-4" data-item-id={item.id} lang={englishOnly ? 'en' : undefined}>
+      <p className="text-xs uppercase tracking-wide text-slate-500" lang={englishOnly ? 'de' : undefined}>
         {t('quiz.item.objective', { id: group.id, title: group.title })}
         <span className="normal-case">{t(KIND_KEYS[item.kind])}</span>
+        {englishOnly && <EnglishOnly />}
       </p>
       {item.kind === 'case' ? (
         <CaseStudy item={item} response={response} onChange={onChange} revealed={revealed} />

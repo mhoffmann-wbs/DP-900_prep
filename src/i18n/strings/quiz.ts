@@ -172,7 +172,7 @@ export const de = {
   'quiz.extended.practice': 'Drag-&-Drop-, Buildlisten- und Fallstudienfragen beim Üben einbeziehen',
   'quiz.extended.mock': 'Drag-&-Drop-, Buildlisten- und Fallstudienfragen in der Probeprüfung einbeziehen',
   'quiz.extended.note':
-    'Microsoft nennt diese Fragetypen, sagt aber nicht, welche davon DP-900 verwendet. Bei Drag & Drop gibt es einen Punkt pro richtiger Zuordnung, eine Buildliste zählt ganz oder gar nicht, und jede Frage einer Fallstudie zählt einzeln.',
+    'Microsoft nennt diese Fragetypen, sagt aber nicht, welche davon DP-900 verwendet. Bei Drag & Drop gibt es einen Punkt pro richtiger Zuordnung, eine Buildliste (build list) zählt ganz oder gar nicht, und jede Frage einer Fallstudie zählt einzeln.',
   'quiz.practice.weak': 'Schwachstellen-Drill',
   'quiz.practice.mixed': 'Gemischte Runde',
   'quiz.practice.leastSuffix': ': am wenigsten beherrscht',

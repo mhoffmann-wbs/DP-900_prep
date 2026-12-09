@@ -4,7 +4,9 @@ import { DRILL_DECKS, DRILL_DECK_BY_ID, cardIds } from '../content/drills'
 import type { DrillDeck } from '../content/schema'
 import { SERVICE_BY_ID } from '../content/services'
 import { type DrillQuestion, ROUND_SIZE, buildRound } from '../drills/round'
-import { interpolate, useT } from '../i18n/lang'
+import { EnglishOnly } from '../components/EnglishOnly'
+import { useLocalize } from '../i18n/content'
+import { interpolate, useLang, useT } from '../i18n/lang'
 import { getProgress, recordDrillRound, useProgress } from '../progress/store'
 import { ShortcutHint } from '../quiz/ShortcutHint'
 import { useShortcuts } from '../quiz/shortcuts'
@@ -13,13 +15,16 @@ export default function DrillsPage() {
   const t = useT()
   const { deckId } = useParams()
   const [params] = useSearchParams()
-  const deck = deckId ? DRILL_DECK_BY_ID.get(deckId) : undefined
+  const lang = useLang()
+  const loc = useLocalize('drills')
+  const base = deckId ? DRILL_DECK_BY_ID.get(deckId) : undefined
+  const deck = base && loc(base)
   // Bumping the round re-samples the deck and remounts the runner.
   const [round, setRound] = useState(0)
   if (!deckId) return <DeckList />
   if (!deck) return <h1 className="text-2xl font-semibold">{t('cards.drills.noDrill', { id: deckId })}</h1>
   const misses = params.get('misses') === '1'
-  return <DrillRunner key={`${deck.id}|${misses}|${round}`} deck={deck} misses={misses} onAgain={() => setRound((r) => r + 1)} />
+  return <DrillRunner key={`${deck.id}|${misses}|${round}|${lang}`} deck={deck} misses={misses} onAgain={() => setRound((r) => r + 1)} />
 }
 
 function missesOf(deck: DrillDeck, missed: readonly string[]): string[] {
@@ -30,6 +35,7 @@ function missesOf(deck: DrillDeck, missed: readonly string[]): string[] {
 function DeckList() {
   const t = useT()
   const progress = useProgress()
+  const loc = useLocalize('drills')
   return (
     <div className="space-y-6">
       <h1 className="text-3xl font-bold">{t('cards.drills.title')}</h1>
@@ -40,7 +46,8 @@ function DeckList() {
         })}
       </p>
       <ul className="grid gap-4 sm:grid-cols-2">
-        {DRILL_DECKS.map((deck) => {
+        {DRILL_DECKS.map((base) => {
+          const deck = loc(base)
           const stat = progress.drills[deck.id]
           const misses = missesOf(deck, progress.drillMisses).length
           const size = cardIds(deck).length
@@ -48,6 +55,7 @@ function DeckList() {
             <li key={deck.id} className="flex flex-col rounded-lg border border-slate-200 bg-white p-4">
               <p className="text-xs uppercase tracking-wide text-slate-500">
                 {t('cards.drills.meta', { kind: deck.kind === 'which' ? t('cards.drills.whichBold') : t('cards.drills.sorter'), size, groups: deck.groups.join(', ') })}
+                {!loc.translated(deck) && <EnglishOnly />}
               </p>
               <h2 className="mt-1 font-semibold">{deck.title}</h2>
               <p className="mt-1 flex-1 text-sm text-slate-600">{deck.description}</p>

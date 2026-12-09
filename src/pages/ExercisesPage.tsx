@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
+import { EnglishOnly } from '../components/EnglishOnly'
+import { useLocalize } from '../i18n/content'
 import { interpolate, useLang, useT } from '../i18n/lang'
 import { Inline } from '../components/Inline'
 import { GROUPS, GROUP_BY_ID } from '../content/blueprint'
@@ -14,8 +16,11 @@ import { ResultTable, SqlEditor, SqlResults } from '../sql/SqlViews'
 export default function ExercisesPage() {
   const t = useT()
   const { exerciseId } = useParams()
+  const lang = useLang()
+  const loc = useLocalize('exercises')
   if (!exerciseId) return <ExerciseIndex />
-  const exercise = EXERCISE_BY_ID.get(exerciseId)
+  const base = EXERCISE_BY_ID.get(exerciseId)
+  const exercise = base && loc(base)
   if (!exercise) {
     return (
       <p>
@@ -29,13 +34,14 @@ export default function ExercisesPage() {
       </p>
     )
   }
-  return <ExerciseView key={exerciseId} exercise={exercise} />
+  return <ExerciseView key={`${exerciseId}|${lang}`} exercise={exercise} />
 }
 
 const KIND_KEY = { query: 'sql.ex.kind.query', change: 'sql.ex.kind.change' } as const
 
 function ExerciseIndex() {
   const t = useT()
+  const loc = useLocalize('exercises')
   const { exercises } = useProgress()
   const solved = EXERCISES.filter((e) => exercises[e.id]?.solvedAt).length
   return (
@@ -48,7 +54,7 @@ function ExerciseIndex() {
         {t('sql.ex.note')}
       </p>
       {GROUPS.map((g) => {
-        const list = EXERCISES.filter((e) => e.groupId === g.id)
+        const list = EXERCISES.filter((e) => e.groupId === g.id).map((e) => loc(e))
         if (list.length === 0) return null
         return (
           <section key={g.id} className="rounded-lg border border-slate-200 bg-white p-4">
@@ -64,6 +70,7 @@ function ExerciseIndex() {
                   <Link to={`/exercises/${e.id}`} className="text-brand-dark hover:underline">
                     {e.title}
                   </Link>
+                  {!loc.translated(e) && <EnglishOnly />}
                   <span className="text-xs text-slate-500">{t(KIND_KEY[e.check.kind])}</span>
                 </li>
               ))}
@@ -165,7 +172,7 @@ function ExerciseView({ exercise: ex }: { exercise: Exercise }) {
     }
   }
 
-  const index = EXERCISES.indexOf(ex)
+  const index = EXERCISES.findIndex((e) => e.id === ex.id)
   const prev = EXERCISES[index - 1]
   const next = EXERCISES[index + 1]
 
@@ -264,7 +271,8 @@ function ExerciseView({ exercise: ex }: { exercise: Exercise }) {
   )
 }
 
-function NavCard({ ex, label, align }: { ex: Exercise; label: string; align: string }) {
+function NavCard({ ex: base, label, align }: { ex: Exercise; label: string; align: string }) {
+  const ex = useLocalize('exercises')(base)
   return (
     <Link to={`/exercises/${ex.id}`} className={`flex-1 rounded-lg border border-slate-200 bg-white p-4 hover:border-brand ${align}`}>
       <span className="block text-xs text-slate-500">{label}</span>

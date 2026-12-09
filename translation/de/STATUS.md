@@ -33,7 +33,7 @@ Consequences:
 | Step | State |
 |---|---|
 | 0 Exam language | done 2026-12-09 |
-| 1 Plumbing | part 1 done 2026-12-09: switch, note, /glossary, overlay loader, i18n:check. Part 2 done 2026-12-09: all pages' UI text in `src/i18n/strings/<area>.ts` (learn, quiz, check, cards, sql; about 550 keys, German reviewed by Opus, rulings ui-terms-1…4). Open: the 10 `src/sims/<id>/Sim.tsx` files and `pct()` in `src/sims/ui.tsx` |
+| 1 Plumbing | part 1 done 2026-12-09: switch, note, /glossary, overlay loader, i18n:check. Part 2 done 2026-12-09: all UI text in `src/i18n/strings/<area>.ts` (learn, quiz, check, cards, sql, sims; about 720 keys, German reviewed by Opus, rulings ui-terms-1…6). Part 3 done 2026-12-09: overlays wired into pages (`src/i18n/content.ts`), German MDX loaders for lessons, guides, walkthroughs, "Nur auf Englisch verfügbar" note |
 | 2 Term mining | first pass 2026-12-09: 152 key terms (products, blueprint concepts, exam vocabulary); full mining of content files still to do |
 | 3 Term verification | first pass 2026-12-09: 5 Sonnet batches + Terminology Collection lookup by script; 67 concerns |
 | 4 Glossary | first version 2026-12-09: `src/content/i18n/de/glossary.json`, 187 entries (153 verified, 34 decided, 0 proposed; +10 exam-outline terms such as Ziel and funktionale Gruppe from `evidence/exam-outline.json`), built by `scripts/i18n/build-glossary-de.py`; rulings in the script and `decisions.jsonl` |
@@ -46,9 +46,13 @@ The exam demo (https://aka.ms/examdemo) exists only in English (Markus, 2026-12-
 ## Next steps (as of 2026-12-09)
 
 1. Branch: decided (Markus, 2026-12-09). All German work stays on `german-foundation` and is merged into `main` in one go once the translation is complete.
-2. Plumbing part 2 rest: the simulator components (`src/sims/<id>/Sim.tsx`), same brief (`ui-brief.md`), new area `sims`.
-3. Wire `applyOverlay()` into the content loaders (bank, flashcards, drills, …) and German MDX for lessons.
-4. Pilot translation of one objective (lesson + questions + flashcards) with Sonnet translator + separate Sonnet reviewer, Opus adjudication; judge quality before scaling.
+2. Still plumbing, before the pilot:
+   - Blueprint and service catalog in German: domain, group and bullet titles (from the de-de study guide, decision 4) and service one-liners are TypeScript, not overlay files. Needs a `src/content/i18n/de/blueprint.json` + `services.json` overlay and a lookup used wherever titles are shown.
+   - Tests for German MDX files: same `meta` ids, objectives, links and step count as English (walkthrough steps are stored by index); `i18n:check` already checks sections and SQL.
+   - German mock exam: decide whether it draws only from translated items (skill says yes) once enough exist; today it mixes, with the English-only note.
+   - Sim overlays translate `params` text too: check each sim's template for strings the model compares before translating a sim.
+3. Pilot translation of one objective (lesson + questions + flashcards) with Sonnet translator + separate Sonnet reviewer, Opus adjudication; judge quality before scaling.
+4. Glossary: the UI rulings in decisions.jsonl (ui-terms-*) feed into full term mining.
 5. Later: full term mining over all content files (only the 152 key terms are done).
 
 Note: the Microsoft Terminology Collection (GERMAN.tbx) was only in a temporary folder. Re-download it (see the skill) before the next verification round.

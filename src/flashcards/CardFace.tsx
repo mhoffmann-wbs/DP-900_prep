@@ -1,4 +1,7 @@
+import { EnglishOnly } from '../components/EnglishOnly'
 import { Inline } from '../components/Inline'
+import { CARDS } from '../content/flashcards'
+import { useEnglishOnly, useLocalize } from '../i18n/content'
 import { useT } from '../i18n/lang'
 import type { StudyCard } from './decks'
 
@@ -18,12 +21,24 @@ export function CardText({ text }: { text: string }) {
   )
 }
 
+const BUILT_IN = new Map(CARDS.map((c) => [c.id, c]))
+
 /** The question side, plus the answer once `revealed`. */
-export function CardFace({ card, revealed }: { card: StudyCard; revealed: boolean }) {
+export function CardFace({ card: study, revealed }: { card: StudyCard; revealed: boolean }) {
   const t = useT()
-  const front = card.serviceName ? t('cards.serviceFront', { name: card.serviceName }) : card.front
+  // Built-in cards can have a German overlay; own cards are the learner's text and stay as written.
+  const loc = useLocalize('flashcards')
+  const raw = BUILT_IN.get(study.id)
+  const card = raw ? loc(raw) : study
+  const englishOnly = useEnglishOnly(card) && raw !== undefined
+  const front = study.serviceName ? t('cards.serviceFront', { name: study.serviceName }) : card.front
   return (
-    <div className="space-y-4">
+    <div className="space-y-4" lang={englishOnly ? 'en' : undefined}>
+      {englishOnly && (
+        <p lang="de">
+          <EnglishOnly />
+        </p>
+      )}
       <div className="space-y-2 text-lg">
         <CardText text={front} />
       </div>

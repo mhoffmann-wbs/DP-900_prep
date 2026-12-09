@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import { Choice, Panel } from '../ui'
+import { interpolate, useT } from '../../i18n/lang'
 import { type Api, type ApiInfo, type ApisParams, type Existing, recommend } from './model'
 
 export default function CosmosApisSim({ params }: { params: ApisParams }) {
+  const t = useT()
   const [existing, setExisting] = useState<Existing>('none')
   const [relationships, setRelationships] = useState(false)
   const [shown, setShown] = useState<Api>('nosql')
@@ -22,9 +24,9 @@ export default function CosmosApisSim({ params }: { params: ApisParams }) {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
-        <Panel title="Describe the app">
+        <Panel title={t('sims.cosmosApis.describe')}>
           <div className="space-y-4">
-            <Choice label="What does it run on today?" value={existing} options={params.existing} onChange={(e) => update(e, relationships)} />
+            <Choice label={t('sims.cosmosApis.existing')} value={existing} options={params.existing} onChange={(e) => update(e, relationships)} />
             <label className={`flex items-start gap-2 ${existing !== 'none' ? 'text-slate-500' : ''}`}>
               <input
                 type="checkbox"
@@ -37,26 +39,28 @@ export default function CosmosApisSim({ params }: { params: ApisParams }) {
             </label>
           </div>
           <p role="status" className="mt-4 rounded border border-brand bg-brand/10 p-3">
-            Best fit: <strong>{api(rec).name}</strong>
+            {interpolate(t('sims.common.bestFit', { name: '{name}' }), { name: <strong>{api(rec).name}</strong> })}
             <span className="block text-sm">{api(rec).pickWhen}</span>
           </p>
           <p className="mt-3 text-xs text-slate-500">{params.notAnApi}</p>
         </Panel>
 
-        <Panel title="One rider, five data models">
-          <Choice label="Show the rider in" value={shown} options={params.apis.map((a) => ({ id: a.id, label: a.name.replace(/^Cosmos DB for /, '') }))} onChange={setShown} />
+        <Panel title={t('sims.cosmosApis.oneRider')}>
+          <Choice label={t('sims.cosmosApis.showRider')} value={shown} options={params.apis.map((a) => ({ id: a.id, label: a.name.replace(/^Cosmos DB for /, '') }))} onChange={setShown} />
           <ApiView api={api(shown)} />
         </Panel>
       </div>
 
       <section className="space-y-3">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="text-xl font-semibold">Pick the API for each workload</h2>
+          <h2 className="text-xl font-semibold">{t('sims.cosmosApis.workloadsTitle')}</h2>
           <p className="text-sm text-slate-600" aria-live="polite">
-            {answered.length === 0 ? `${params.scenarios.length} workloads` : `${right} of ${answered.length} right`}
+            {answered.length === 0
+              ? t('sims.cosmosApis.count', { n: params.scenarios.length })
+              : t('sims.common.rightOf', { right, total: answered.length })}
             {answered.length > 0 && (
               <button type="button" onClick={() => setPicks({})} className="ml-3 rounded border px-2 py-0.5">
-                Start over
+                {t('sims.common.startOver')}
               </button>
             )}
           </p>
@@ -67,7 +71,7 @@ export default function CosmosApisSim({ params }: { params: ApisParams }) {
             return (
               <li key={s.id} className="rounded-lg border border-slate-200 bg-white p-4">
                 <p>{s.text}</p>
-                <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label={`API for: ${s.text}`}>
+                <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label={t('sims.cosmosApis.apiFor', { text: s.text })}>
                   {params.apis.map((a) => {
                     const tone =
                       pick === undefined
@@ -94,7 +98,7 @@ export default function CosmosApisSim({ params }: { params: ApisParams }) {
                 {pick && (
                   <p className="mt-2 text-sm">
                     <strong className={pick === s.answer ? 'text-green-600' : 'text-red-700'}>
-                      {pick === s.answer ? '✓ Right.' : `✗ It's ${api(s.answer).name}.`}
+                      {pick === s.answer ? t('sims.common.right') : t('sims.common.wrongIs', { answer: api(s.answer).name })}
                     </strong>{' '}
                     {s.why}
                   </p>
@@ -109,11 +113,12 @@ export default function CosmosApisSim({ params }: { params: ApisParams }) {
 }
 
 function ApiView({ api: a }: { api: ApiInfo }) {
+  const t = useT()
   const { view } = a
   return (
     <div className="mt-3 space-y-2">
       <p className="text-sm">
-        <strong>{a.name}</strong>: {a.model}. Queried with {a.language}.
+        {interpolate(t('sims.cosmosApis.queried', { name: '{name}', model: a.model, language: a.language }), { name: <strong>{a.name}</strong> })}
       </p>
       {view.kind === 'document' && <pre tabIndex={0} className="overflow-x-auto rounded bg-code p-3 font-mono text-xs text-chalk">{view.text}</pre>}
       {view.kind === 'rows' && (
@@ -133,7 +138,7 @@ function ApiView({ api: a }: { api: ApiInfo }) {
                 <tr key={i} className="border-t border-slate-100">
                   {row.map((cell, j) => (
                     <td key={j} className="whitespace-nowrap px-2 py-1">
-                      {cell === '' ? <span className="italic text-slate-500">(none)</span> : cell}
+                      {cell === '' ? <span className="italic text-slate-500">{t('sims.cosmosApis.none')}</span> : cell}
                     </td>
                   ))}
                 </tr>
@@ -145,7 +150,7 @@ function ApiView({ api: a }: { api: ApiInfo }) {
       {view.kind === 'graph' && (
         <div className="grid gap-3 text-sm sm:grid-cols-2">
           <div>
-            <p className="text-xs uppercase tracking-wide text-slate-500">Vertices</p>
+            <p className="text-xs uppercase tracking-wide text-slate-500">{t('sims.cosmosApis.vertices')}</p>
             <ul className="mt-1 space-y-1">
               {view.vertices.map((v) => (
                 <li key={v.id} className="rounded-full border border-brand px-3 py-0.5 font-mono text-xs">
@@ -155,7 +160,7 @@ function ApiView({ api: a }: { api: ApiInfo }) {
             </ul>
           </div>
           <div>
-            <p className="text-xs uppercase tracking-wide text-slate-500">Edges</p>
+            <p className="text-xs uppercase tracking-wide text-slate-500">{t('sims.cosmosApis.edges')}</p>
             <ul className="mt-1 space-y-1 font-mono text-xs">
               {view.edges.map((e, i) => (
                 <li key={i}>

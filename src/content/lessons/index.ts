@@ -15,12 +15,26 @@ export interface Lesson {
   Content: LessonModule['default']
 }
 
-export const LESSONS: Map<string, Lesson> = new Map(
-  Object.values(modules).map((mod) => {
-    const meta = lessonMetaSchema.parse(mod.meta)
-    return [meta.groupId, { meta, Content: mod.default }]
-  }),
-)
+const byGroup = (mods: Record<string, LessonModule>): Map<string, Lesson> =>
+  new Map(
+    Object.values(mods).map((mod) => {
+      const meta = lessonMetaSchema.parse(mod.meta)
+      return [meta.groupId, { meta, Content: mod.default }]
+    }),
+  )
+
+export const LESSONS: Map<string, Lesson> = byGroup(modules)
+
+/** German lessons: whole-file translations in ./de/, same file name; lessons.test.ts checks they match. */
+export const LESSONS_DE: Map<string, Lesson> = byGroup(import.meta.glob<LessonModule>('./de/*.mdx', { eager: true }))
+
+/** The lesson in `lang`, falling back to English; `translated` is false when German has none yet. */
+export function lessonIn(lang: 'en' | 'de', groupId: string): { lesson: Lesson; translated: boolean } | undefined {
+  const de = lang === 'de' ? LESSONS_DE.get(groupId) : undefined
+  if (de) return { lesson: de, translated: true }
+  const en = LESSONS.get(groupId)
+  return en && { lesson: en, translated: lang === 'en' }
+}
 
 /** Every lesson body must contain these sections, in this order. */
 export const REQUIRED_SECTIONS = ['## Big idea', '## Key concepts', '## At Brightspoke', '## Azure services', '## Exam traps'] as const

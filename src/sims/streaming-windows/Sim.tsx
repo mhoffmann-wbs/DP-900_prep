@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Bar, Choice, Panel, Slider, Stat } from '../ui'
+import { useT } from '../../i18n/lang'
 import { type WindowsParams, arrived, batchTotal, clock, intervals, rollingCount, rollingSeries } from './model'
 
 type Mode = 'interval' | 'rolling'
@@ -8,11 +9,12 @@ type Mode = 'interval' | 'rolling'
 const W = 600
 
 export default function StreamingWindowsSim({ params }: { params: WindowsParams }) {
+  const t = useT()
   const [mode, setMode] = useState<Mode>('interval')
   const [intervalSize, setIntervalSize] = useState(params.intervalSizes[1] ?? params.intervalSizes[0]!)
   const [rollingSize, setRollingSize] = useState(params.rollingSizes[0]!)
   const [now, setNow] = useState(Math.round(params.duration / 2))
-  const x = (t: number) => (t / params.duration) * W
+  const x = (sec: number) => (sec / params.duration) * W
   const seen = arrived(params.events, now)
   const windows = intervals(params.events, intervalSize, now, params.duration)
   const maxCount = Math.max(1, ...intervals(params.events, intervalSize, params.duration, params.duration).map((w) => w.count))
@@ -25,24 +27,24 @@ export default function StreamingWindowsSim({ params }: { params: WindowsParams 
       <Panel>
         <div className="grid gap-4 md:grid-cols-2">
           <Choice
-            label="How the stream counts"
+            label={t('sims.streaming.howCounts')}
             value={mode}
             options={[
-              { id: 'interval', label: 'Count per interval' },
-              { id: 'rolling', label: 'Rolling window' },
+              { id: 'interval', label: t('sims.streaming.modeInterval') },
+              { id: 'rolling', label: t('sims.streaming.modeRolling') },
             ]}
             onChange={setMode}
           />
           {mode === 'interval' ? (
             <Choice
-              label="Interval length"
+              label={t('sims.streaming.intervalLength')}
               value={String(intervalSize)}
               options={params.intervalSizes.map((s) => ({ id: String(s), label: `${s} s` }))}
               onChange={(v) => setIntervalSize(Number(v))}
             />
           ) : (
             <Choice
-              label="Look back over the last"
+              label={t('sims.streaming.lookBack')}
               value={String(rollingSize)}
               options={params.rollingSizes.map((s) => ({ id: String(s), label: `${s} s` }))}
               onChange={(v) => setRollingSize(Number(v))}
@@ -51,18 +53,18 @@ export default function StreamingWindowsSim({ params }: { params: WindowsParams 
         </div>
         <div className="mt-4">
           <Slider
-            label="Time since the stream started"
+            label={t('sims.streaming.sliderLabel')}
             value={now}
             min={0}
             max={params.duration}
             step={1}
             onChange={setNow}
             format={clock}
-            hint={`Each tick is one event: ${params.eventLabel}. Events after the current time haven't happened yet.`}
+            hint={t('sims.streaming.sliderHint', { event: params.eventLabel })}
           />
         </div>
 
-        <svg viewBox={`0 -14 ${W} 70`} className="mt-3 w-full" role="img" aria-label={`Timeline: ${seen.length} of ${params.events.length} events have arrived by ${clock(now)}`}>
+        <svg viewBox={`0 -14 ${W} 70`} className="mt-3 w-full" role="img" aria-label={t('sims.streaming.timelineAria', { seen: seen.length, total: params.events.length, time: clock(now) })}>
           {mode === 'interval'
             ? windows.map((w) => (
                 <g key={w.start}>
@@ -95,17 +97,18 @@ export default function StreamingWindowsSim({ params }: { params: WindowsParams 
           </text>
         </svg>
         <p className="mt-1 text-xs text-slate-500">
-          {latest ? `Latest event: ${params.eventLabel} at ${latest.station}, ${clock(latest.t)}.` : 'No events yet.'}
+          {latest
+            ? t('sims.streaming.latest', { event: params.eventLabel, station: latest.station, time: clock(latest.t) })
+            : t('sims.streaming.noEvents')}
         </p>
       </Panel>
 
       <div className="grid gap-4 md:grid-cols-2">
-        <Panel title="Stream processing">
+        <Panel title={t('sims.streaming.streamTitle')}>
           {mode === 'interval' ? (
             <div className="space-y-1" aria-live="polite">
               <p className="mb-2 text-sm text-slate-600">
-                One count per {intervalSize}-second interval. A finished interval's count is final the moment it closes; the current one is
-                still filling.
+                {t('sims.streaming.intervalText', { size: intervalSize })}
               </p>
               {windows.map((w) => (
                 <Bar
@@ -119,27 +122,25 @@ export default function StreamingWindowsSim({ params }: { params: WindowsParams 
             </div>
           ) : (
             <div className="space-y-3">
-              <Stat label={`Events in the last ${rollingSize} s`} value={String(rolling)} note={`at ${clock(now)}, updated as each event arrives`} />
+              <Stat label={t('sims.streaming.lastN', { n: rollingSize })} value={String(rolling)} note={t('sims.streaming.lastNote', { time: clock(now) })} />
               <Sparkline values={rollingSeries(params.events, rollingSize, now)} duration={params.duration} />
               <p className="text-sm text-slate-600">
-                The window slides along with time: old events drop out as new ones come in, so the count goes up and down.
+                {t('sims.streaming.slides')}
               </p>
             </div>
           )}
         </Panel>
 
-        <Panel title="Nightly batch job">
+        <Panel title={t('sims.streaming.batchTitle')}>
           {batch === null ? (
             <p className="text-sm" role="status">
-              <strong>No answer yet.</strong> The batch job runs once all the data is in. {seen.length} of {params.events.length} events have been
-              collected so far.
+              <strong>{t('sims.streaming.noAnswer')}</strong> {t('sims.streaming.noAnswerRest', { seen: seen.length, total: params.events.length })}
             </p>
           ) : (
             <div className="space-y-2" role="status">
-              <Stat label="Events in the whole stream" value={String(batch)} note="computed in one go, after the stream ended" />
+              <Stat label={t('sims.streaming.wholeStream')} value={String(batch)} note={t('sims.streaming.wholeNote')} />
               <p className="text-sm text-slate-600">
-                The same total as all the interval counts added up, but it only arrives at the end. A real nightly job would report it hours
-                later.
+                {t('sims.streaming.batchText')}
               </p>
             </div>
           )}
@@ -151,10 +152,11 @@ export default function StreamingWindowsSim({ params }: { params: WindowsParams 
 
 /** The rolling count over time, up to now. */
 function Sparkline({ values, duration }: { values: number[]; duration: number }) {
+  const t = useT()
   const max = Math.max(1, ...values)
-  const points = values.map((v, t) => `${(t / duration) * W},${50 - (v / max) * 46}`).join(' ')
+  const points = values.map((v, i) => `${(i / duration) * W},${50 - (v / max) * 46}`).join(' ')
   return (
-    <svg viewBox={`0 0 ${W} 54`} className="w-full" role="img" aria-label="Rolling count over time">
+    <svg viewBox={`0 0 ${W} 54`} className="w-full" role="img" aria-label={t('sims.streaming.sparkAria')}>
       <line x1={0} x2={W} y1={50} y2={50} className="stroke-slate-300" />
       <polyline points={points} fill="none" strokeWidth={2} className="stroke-brand" />
     </svg>

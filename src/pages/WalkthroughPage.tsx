@@ -1,17 +1,19 @@
 import { useEffect } from 'react'
 import { Link, useParams } from 'react-router'
-import { WALKTHROUGHS, WALKTHROUGH_BY_ID, type Walkthrough } from '../content/walkthroughs'
+import { EnglishOnly } from '../components/EnglishOnly'
+import { WALKTHROUGHS, type Walkthrough, walkthroughIn } from '../content/walkthroughs'
 import { lessonComponents } from '../lessons/components'
-import { useT } from '../i18n/lang'
+import { useLang, useT } from '../i18n/lang'
 import { resetWalkthrough, setWalkthroughStep, useProgress } from '../progress/store'
 
 export default function WalkthroughPage() {
   const { walkthroughId } = useParams()
   const t = useT()
+  const lang = useLang()
   if (!walkthroughId) return <WalkthroughList />
-  const walkthrough = WALKTHROUGH_BY_ID.get(walkthroughId)
-  if (!walkthrough) return <h1 className="text-2xl font-semibold">{t('learn.walk.notFound', { id: walkthroughId })}</h1>
-  return <WalkthroughView key={walkthroughId} walkthrough={walkthrough} />
+  const found = walkthroughIn(lang, walkthroughId)
+  if (!found) return <h1 className="text-2xl font-semibold">{t('learn.walk.notFound', { id: walkthroughId })}</h1>
+  return <WalkthroughView key={`${walkthroughId}|${lang}`} walkthrough={found.walkthrough} englishOnly={!found.translated} />
 }
 
 function Optional() {
@@ -26,6 +28,7 @@ function Optional() {
 function WalkthroughList() {
   const { walkthroughs } = useProgress()
   const t = useT()
+  const lang = useLang()
   return (
     <div className="space-y-6">
       <h1 className="text-3xl font-bold">{t('learn.walk.title')}</h1>
@@ -34,7 +37,9 @@ function WalkthroughList() {
       </p>
       <Optional />
       <ul className="grid gap-4 sm:grid-cols-2">
-        {WALKTHROUGHS.map(({ meta }) => {
+        {WALKTHROUGHS.map(({ meta: base }) => {
+          const { walkthrough, translated } = walkthroughIn(lang, base.id)!
+          const meta = walkthrough.meta
           const done = walkthroughs[meta.id]?.length ?? 0
           return (
             <li key={meta.id} className="flex flex-col rounded-lg border border-slate-200 bg-white p-4">
@@ -45,6 +50,7 @@ function WalkthroughList() {
                 <Link to={`/explore/walkthroughs/${meta.id}`} className="text-brand-dark underline-offset-2 hover:underline">
                   {meta.title}
                 </Link>
+                {!translated && <EnglishOnly />}
               </h2>
               <p className="mt-1 text-sm text-slate-600">{meta.summary}</p>
               <p className="mt-2 text-sm">
@@ -66,7 +72,7 @@ function WalkthroughList() {
   )
 }
 
-function WalkthroughView({ walkthrough: { meta, Content } }: { walkthrough: Walkthrough }) {
+function WalkthroughView({ walkthrough: { meta, Content }, englishOnly }: { walkthrough: Walkthrough; englishOnly: boolean }) {
   const t = useT()
   const ticked = useProgress().walkthroughs[meta.id] ?? []
   useEffect(() => {
@@ -82,6 +88,7 @@ function WalkthroughView({ walkthrough: { meta, Content } }: { walkthrough: Walk
         <p className="text-lg text-slate-700">{meta.summary}</p>
         <p className="text-sm text-slate-500">
           {t('learn.walk.checked', { minutes: meta.minutes, date: meta.updated })}
+          {englishOnly && <EnglishOnly />}
         </p>
       </header>
       <Optional />
@@ -123,7 +130,7 @@ function WalkthroughView({ walkthrough: { meta, Content } }: { walkthrough: Walk
           )}
         </fieldset>
       </section>
-      <div className="prose max-w-none prose-a:text-brand-dark prose-code:before:content-none prose-code:after:content-none">
+      <div className="prose max-w-none prose-a:text-brand-dark prose-code:before:content-none prose-code:after:content-none" lang={englishOnly ? 'en' : undefined}>
         <Content components={lessonComponents} />
       </div>
       <footer className="space-y-3 border-t border-slate-200 pt-4 text-sm">

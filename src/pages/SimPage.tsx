@@ -1,6 +1,8 @@
 import { Suspense } from 'react'
 import { Link, useParams } from 'react-router'
-import { useT } from '../i18n/lang'
+import { EnglishOnly } from '../components/EnglishOnly'
+import { useLocalize } from '../i18n/content'
+import { useLang, useT } from '../i18n/lang'
 import { GROUP_BY_ID, OBJECTIVE_BY_ID } from '../content/blueprint'
 import { SIMS, SIM_BY_ID, simGroups } from '../content/sims'
 import type { Sim } from '../content/schema'
@@ -10,16 +12,20 @@ import { TryItems } from '../sims/TryItems'
 export default function SimPage() {
   const t = useT()
   const { simId } = useParams()
+  const lang = useLang()
+  const loc = useLocalize('sims')
   if (!simId) return <SimList />
-  const sim = SIM_BY_ID.get(simId)
+  const base = SIM_BY_ID.get(simId)
+  const sim = base && loc(base)
   if (!sim || !SIM_REGISTRY.has(simId)) return <h1 className="text-2xl font-semibold">{t('sql.sims.notFound', { id: simId })}</h1>
   // Keying on the id resets every slider when moving to another simulator.
-  return <SimView key={sim.id} sim={sim} />
+  return <SimView key={`${sim.id}|${lang}`} sim={sim} />
 }
 
 function SimList() {
   const t = useT()
-  const sims = SIMS.filter((s) => SIM_REGISTRY.has(s.id))
+  const loc = useLocalize('sims')
+  const sims = SIMS.filter((s) => SIM_REGISTRY.has(s.id)).map((s) => loc(s))
   return (
     <div className="space-y-6">
       <h1 className="text-3xl font-bold">{t('sql.sims.title')}</h1>
@@ -34,6 +40,7 @@ function SimList() {
               <Link to={`/explore/sims/${s.id}`} className="text-brand-dark underline-offset-2 hover:underline">
                 {s.title}
               </Link>
+              {!loc.translated(s) && <EnglishOnly />}
             </h2>
             <p className="mt-1 text-sm text-slate-600">{s.description}</p>
           </li>

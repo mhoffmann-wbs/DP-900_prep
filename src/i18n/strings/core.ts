@@ -60,6 +60,7 @@ export const en = {
   'glossary.source': 'Source {n}',
   'glossary.none': 'No term matches.',
   'glossary.alsoCalled': 'also: {terms}',
+  'content.englishOnly': 'Only available in English',
 } as const
 
 
@@ -123,5 +124,6 @@ export const de = {
   'glossary.source': 'Quelle {n}',
   'glossary.none': 'Kein Begriff gefunden.',
   'glossary.alsoCalled': 'auch: {terms}',
+  'content.englishOnly': 'Nur auf Englisch verfügbar',
 } as const satisfies Record<keyof typeof en, string>
 

@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import { Choice, Panel } from '../ui'
+import { useT } from '../../i18n/lang'
 import { type NormalizationParams, type Stage, type Table, canAddStationWithoutRide, riderKeptAfterDelete, rowsToUpdate, tablesAt } from './model'
 
 export default function NormalizationSim({ params }: { params: NormalizationParams }) {
+  const t = useT()
   const [stage, setStage] = useState<Stage>(0)
   const step = params.steps[stage]!
   const tables = tablesAt(params, stage)
@@ -16,38 +18,38 @@ export default function NormalizationSim({ params }: { params: NormalizationPara
 
   const anomalies = [
     {
-      kind: 'Update',
+      kind: t('sims.normalization.update'),
       label: params.update.label,
       ok: updateRows === 1,
       text:
         updateRows === 1
-          ? `One row changes, in riders. Every ride picks up ${params.update.newEmail} through rider_id.`
-          : `${updateRows} rows must change. Miss one and the sheet gives ${updated.firstName} two different email addresses.`,
+          ? t('sims.normalization.updateOne', { email: params.update.newEmail })
+          : t('sims.normalization.updateMany', { n: updateRows, name: updated.firstName }),
     },
     {
-      kind: 'Insert',
+      kind: t('sims.normalization.insert'),
       label: params.insert.label,
       ok: canInsert,
       text: canInsert
-        ? `One new row in stations: ${params.insert.name}, ${params.insert.district}. No ride needed.`
+        ? t('sims.normalization.insertOk', { name: params.insert.name, district: params.insert.district })
         : stage === 0
-          ? 'There is nowhere to put it. A row in this sheet is a ride, so the station would need a made-up ride or a row full of blanks.'
-          : 'Still stuck: station details live inside the rides table, so a station without a ride has no row.',
+          ? t('sims.normalization.insertNowhere')
+          : t('sims.normalization.insertStuck'),
     },
     {
-      kind: 'Delete',
+      kind: t('sims.normalization.delete'),
       label: params.delete.label,
       ok: kept,
       text: kept
-        ? `The ride goes, and ${deletedName} stays on record in riders.`
-        : `${deletedName}'s name and email vanish with the ride: the sheet no longer knows the rider exists.`,
+        ? t('sims.normalization.deleteOk', { name: deletedName })
+        : t('sims.normalization.deleteBad', { name: deletedName }),
     },
   ]
 
   return (
     <div className="space-y-6">
       <Choice
-        label="Design"
+        label={t('sims.normalization.design')}
         value={String(stage)}
         options={params.steps.map((s, i) => ({ id: String(i), label: `${i}. ${s.title}` }))}
         onChange={(v) => setStage(Number(v) as Stage)}
@@ -63,16 +65,16 @@ export default function NormalizationSim({ params }: { params: NormalizationPara
           </ul>
         )}
         <div className="mt-4 space-y-4">
-          {tables.map((t) => (
-            <TableView key={t.name} table={t} highlight={updated.email} />
+          {tables.map((tbl) => (
+            <TableView key={tbl.name} table={tbl} highlight={updated.email} />
           ))}
         </div>
         <p className="mt-2 text-xs text-slate-500">
-          Highlighted: every copy of {updated.firstName}'s email. 🔑 marks a primary key, → a foreign key.
+          {t('sims.normalization.highlighted', { name: updated.firstName })}
         </p>
       </Panel>
 
-      <Panel title="Try three changes on this design">
+      <Panel title={t('sims.normalization.tryTitle')}>
         <ul className="space-y-3">
           {anomalies.map((a) => (
             <li key={a.kind} className={`rounded border-l-4 p-3 text-sm ${a.ok ? 'border-green-600 bg-green-50' : 'border-red-600 bg-red-50'}`}>
@@ -80,7 +82,7 @@ export default function NormalizationSim({ params }: { params: NormalizationPara
                 {a.kind}: {a.label}
               </p>
               <p>
-                <strong className={a.ok ? 'text-green-600' : 'text-red-700'}>{a.ok ? '✓ Fine.' : '✗ Problem.'}</strong> {a.text}
+                <strong className={a.ok ? 'text-green-600' : 'text-red-700'}>{a.ok ? t('sims.normalization.fine') : t('sims.normalization.problem')}</strong> {a.text}
               </p>
             </li>
           ))}
@@ -91,6 +93,7 @@ export default function NormalizationSim({ params }: { params: NormalizationPara
 }
 
 function TableView({ table, highlight }: { table: Table; highlight: string }) {
+  const t = useT()
   return (
     <figure>
       <figcaption className="mb-1 font-mono text-sm font-semibold">{table.name}</figcaption>
@@ -100,8 +103,8 @@ function TableView({ table, highlight }: { table: Table; highlight: string }) {
             <tr>
               {table.columns.map((c) => (
                 <th key={c} scope="col" className="whitespace-nowrap px-2 py-1">
-                  {c === table.key && <span aria-label="primary key">🔑 </span>}
-                  {table.foreign?.[c] && <span aria-label={`foreign key to ${table.foreign[c]}`}>→ </span>}
+                  {c === table.key && <span aria-label={t('sims.normalization.primaryKey')}>🔑 </span>}
+                  {table.foreign?.[c] && <span aria-label={t('sims.normalization.foreignKey', { table: table.foreign[c]! })}>→ </span>}
                   {c}
                 </th>
               ))}

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { DRILL_DECKS } from '../content/drills'
 import { FIXTURES } from '../test/fixtures'
 import { applyOverlay, overlayProblems, overlayTemplate, textHash, type Overlay } from './overlay'
 
@@ -93,5 +94,10 @@ describe('overlays', () => {
       expect(overlayProblems(item, template), item.id).toEqual([])
       expect(applyOverlay(item, template)).toEqual({ status: 'translated', value: item })
     }
+  })
+
+  it('never offers ids for translation: drill distractors and sorter buckets stay service and bucket ids', () => {
+    const offered = DRILL_DECKS.filter((deck) => /"(distractors|answer|bucket)"/.test(JSON.stringify(overlayTemplate(deck)))).map((d) => d.id)
+    expect(offered).toEqual([])
   })
 })

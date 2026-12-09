@@ -2,6 +2,7 @@
 // alike: labelled sliders and choices that work with the keyboard, panels,
 // bars and stats. Colours come from the theme tokens, so dark mode just works.
 import { type ReactNode, useId } from 'react'
+import { type Lang, formatNumber } from '../i18n/lang'
 
 export function Panel({ title, children, className = '' }: { title?: string; children: ReactNode; className?: string }) {
   return (
@@ -109,4 +110,9 @@ export function Illustrative({ children }: { children: ReactNode }) {
   return <p className="rounded border border-amber-300 bg-amber-50 px-3 py-2 text-sm">{children}</p>
 }
 
-export const pct = (x: number, digits = 0) => `${(x * 100).toFixed(digits)}%`
+/** 72% in English, 72 % in German (with a decimal comma when digits > 0). */
+export const pct = (x: number, digits = 0, lang: Lang = 'en') =>
+  lang === 'de' ? `${formatNumber(lang, x * 100, { minimumFractionDigits: digits, maximumFractionDigits: digits })} %` : `${(x * 100).toFixed(digits)}%`
+
+/** Lower-cases a content label inside an English sentence; German nouns keep their capital. */
+export const lowerEn = (lang: Lang, text: string) => (lang === 'en' ? text.toLowerCase() : text)

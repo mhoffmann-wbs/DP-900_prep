@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import { ExtendedKindsToggle } from '../components/ExtendedKindsToggle'
 import { EXAM_FORMAT, MOCK } from '../content/blueprint'
 import { ITEMS } from '../content/bank'
+import { useLocalize } from '../i18n/content'
 import { type Item, scoredCount } from '../content/schema'
 import { getProgress, recordAnswer, recordMockResult, useProgress } from '../progress/store'
 import { freshResponse } from '../quiz/answer'
@@ -27,9 +28,12 @@ export default function MockExamPage() {
   const [result, setResult] = useState<{ score: MockScore; answers: Answers } | null>(null)
   // Keys the runner so a new exam starts with a fresh clock, answers and flags.
   const [attempt, setAttempt] = useState(0)
+  // An exam keeps the language it started in, so answers are graded on the items shown.
+  const loc = useLocalize('questions')
 
   function start() {
-    setExam(newExam())
+    const fresh = newExam()
+    setExam({ ...fresh, items: fresh.items.map((i) => loc(i)) })
     setResult(null)
     setAttempt((a) => a + 1)
   }

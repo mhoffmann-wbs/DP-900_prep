@@ -42,6 +42,19 @@ describe('UI strings', () => {
     expect(hits).toEqual([])
   })
 
+  it('writes "both" terms as German (English)', () => {
+    // "Karte" is also the everyday word for a flashcard; as a Power BI visual it only appears in the visual simulator.
+    const homonyms = new Map([['Karte', 'sims.visual.']])
+    const both = GLOSSARY.filter((entry) => entry.rule === 'both' && entry.de.toLowerCase() !== entry.en.toLowerCase())
+    const missing = Object.entries(de).flatMap(([key, text]) =>
+      both
+        .filter((entry) => !homonyms.has(entry.de) || key.startsWith(homonyms.get(entry.de)!))
+        .filter((entry) => containsTerm(text, entry.de) && !text.toLowerCase().includes(`(${entry.en.toLowerCase()}`))
+        .map((entry) => `${key}: ${entry.de} needs (${entry.en})`),
+    )
+    expect(missing).toEqual([])
+  })
+
   it('addresses the learner as du, never Sie', () => {
     const formal = Object.entries(de).filter(([, text]) => /\b(Ihnen|Ihre[mnrs]?|Ihr)\b|[^.!?:]\s+Sie\b/.test(text)).map(([key]) => key)
     expect(formal).toEqual([])

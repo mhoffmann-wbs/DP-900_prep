@@ -7,10 +7,11 @@ import { DRILL_DECKS } from '../content/drills'
 import { EXERCISES } from '../content/exercises'
 import { CARDS } from '../content/flashcards'
 import { SIMS, simGroups } from '../content/sims'
-import { LESSONS } from '../content/lessons'
+import { LESSONS, lessonIn } from '../content/lessons'
 import { WALKTHROUGHS } from '../content/walkthroughs'
 import { lessonComponents } from '../lessons/components'
-import { useT } from '../i18n/lang'
+import { EnglishOnly } from '../components/EnglishOnly'
+import { useLang, useT } from '../i18n/lang'
 import { setLessonRead, useProgress } from '../progress/store'
 
 export default function LearnPage() {
@@ -61,7 +62,9 @@ function LessonView({ groupId }: { groupId: string }) {
   const { lessonsRead, exercises: exercisesDone } = useProgress()
   const t = useT()
   const group = GROUP_BY_ID.get(groupId)
-  const lesson = LESSONS.get(groupId)
+  const found = lessonIn(useLang(), groupId)
+  const lesson = found?.lesson
+  const englishOnly = found !== undefined && !found.translated
   // The navigation sits at the bottom of the page, so start each lesson at the top
   // (the view is keyed by group, so this runs once per lesson).
   useEffect(() => {
@@ -96,15 +99,23 @@ function LessonView({ groupId }: { groupId: string }) {
         <h1 className="text-3xl font-bold">
           {group.id} {group.title}
         </h1>
-        {lesson && <p className="text-sm text-slate-600">{t('learn.lesson.checked', { date: lesson.meta.updated })}</p>}
+        {lesson && (
+          <p className="text-sm text-slate-600">
+            {t('learn.lesson.checked', { date: lesson.meta.updated })}
+            {englishOnly && <EnglishOnly />}
+          </p>
+        )}
       </header>
 
       {lesson ? (
         <>
           <p className="rounded-lg border-l-4 border-brand bg-white p-4">
-            <strong>{t('learn.lesson.inShort')}</strong> <Inline text={lesson.meta.tldr} />
+            <strong>{t('learn.lesson.inShort')}</strong>{' '}
+            <span lang={englishOnly ? 'en' : undefined}>
+              <Inline text={lesson.meta.tldr} />
+            </span>
           </p>
-          <div className="prose max-w-none prose-a:text-brand-dark prose-code:before:content-none prose-code:after:content-none">
+          <div className="prose max-w-none prose-a:text-brand-dark prose-code:before:content-none prose-code:after:content-none" lang={englishOnly ? 'en' : undefined}>
             <lesson.Content components={lessonComponents} />
           </div>
         </>
