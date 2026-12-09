@@ -1,0 +1,578 @@
+[
+  {
+    "stem": "Tomás Herrera hat auf einem Depotserver einen Ordner mit Tabellenkalkulationen und möchte ihn mit einem Befehlszeilenprogramm in eine Azure-Dateifreigabe hochladen. Welches Tool wird im Modul genannt?",
+    "options": [
+      {
+        "text": "PL/pgSQL",
+        "rationale": "Das ist eine prozedurale Sprache von PostgreSQL."
+      },
+      {
+        "text": "T-SQL",
+        "rationale": "T-SQL ist eine Abfragesprache für SQL Server, kein Tool zum Hochladen von Dateien."
+      },
+      {
+        "text": "AzCopy",
+        "rationale": "Es ist ein Befehlszeilenprogramm zum Kopieren und Hochladen von Dateien."
+      },
+      {
+        "text": "Azure Data Explorer",
+        "rationale": "Er analysiert Telemetriedaten und ist kein Programm zum Hochladen."
+      }
+    ],
+    "explanation": "AzCopy kann Dateien nach Azure Storage kopieren.",
+    "id": "3.1-024",
+    "srcHash": "5076a5ef"
+  },
+  {
+    "stem": "Was ist der wichtigste Unterschied zwischen Azure Files und Blob Storage?",
+    "options": [
+      {
+        "text": "Azure Files speichert Schlüssel-Wert-Zeilen mit Partitionsschlüsseln, während Blobs Dateien in Containern speichern",
+        "rationale": "Schlüssel-Wert-Zeilen gehören zu Table Storage."
+      },
+      {
+        "text": "Azure Files ist ein relationaler Dienst mit Tabellen und Schlüsseln, während Blobs nicht relational sind",
+        "rationale": "Keiner der beiden Dienste ist relational, daher trennt das die beiden nicht."
+      },
+      {
+        "text": "Azure Files kann nur Parquet-Dateien für Analysen aufnehmen, während Blobs Dateien jedes Typs aufnehmen können, aber nur in Containern mit echten Ordnern",
+        "rationale": "Eine Freigabe kann Dateien jedes Typs enthalten; eine Regel „nur Parquet“ gibt es nicht."
+      },
+      {
+        "text": "Azure Files verhält sich wie ein normales Laufwerk mit echten Ordnern, während Anwendungen auf Blobs über eine API zugreifen",
+        "rationale": "Das ist der Hauptunterschied, den die Lektion beschreibt."
+      }
+    ],
+    "explanation": "Files ist für Personen und Laufwerke da, Blobs sind für Anwendungen und Objekte.",
+    "id": "3.1-025",
+    "srcHash": "202dec12"
+  },
+  {
+    "stem": "Welche Medienstufe von Azure Files bietet mehr Durchsatz zu einem höheren Preis?",
+    "options": [
+      {
+        "text": "HDD",
+        "rationale": "Festplatten sind die günstigere Option mit weniger Durchsatz."
+      },
+      {
+        "text": "Archivzugriffsebene (Archive)",
+        "rationale": "Sie ist eine Zugriffsebene für Blobs, keine Medienstufe von Azure Files."
+      },
+      {
+        "text": "SSD",
+        "rationale": "Solid-State-Laufwerke bieten mehr Durchsatz zu höheren Kosten."
+      },
+      {
+        "text": "Heiße Zugriffsebene (Hot)",
+        "rationale": "Hot ist der Name einer Zugriffsebene für Blobs, keine Medienstufe von Azure Files."
+      }
+    ],
+    "explanation": "SSD ist die Medienstufe mit der höheren Leistung.",
+    "id": "3.1-026",
+    "srcHash": "90bd4602"
+  },
+  {
+    "stem": "Brightspoke braucht eine einfache Abfrage „Dockstatus pro Station“ ohne Verknüpfungen oder Beziehungen, nur mit schnellen Zugriffen über einen Schlüssel. Welcher Azure Storage-Dienst passt?",
+    "options": [
+      {
+        "text": "Azure Table Storage",
+        "rationale": "Er ist ein nicht relationaler Schlüssel-Wert-Speicher (key-value store) und unterstützt schnelle Punkt- und Bereichsabfragen über den Schlüssel."
+      },
+      {
+        "text": "Azure Blob Storage",
+        "rationale": "Blob Storage speichert Dateien, keine Schlüssel-Wert-Zeilen mit Partitions- und Zeilenschlüsseln."
+      },
+      {
+        "text": "Azure Files",
+        "rationale": "Azure Files bietet freigegebene Ordner für Computer, keine Schlüssel-Wert-Tabelle zum Nachschlagen."
+      },
+      {
+        "text": "SQL Server auf virtuellen Azure-Computern",
+        "rationale": "Ein relationaler Server ist mehr, als ein einfaches Nachschlagen braucht."
+      }
+    ],
+    "explanation": "Schlüssel-Wert-Zugriffe sind der Anwendungsfall von Table Storage.",
+    "id": "3.1-027",
+    "srcHash": "0984995e"
+  },
+  {
+    "stem": "Was bewirkt der Partitionsschlüssel in Azure Table Storage?",
+    "options": [
+      {
+        "text": "Er stellt sicher, dass jede Zeile dieselben Spalten hat, sodass sich die Tabelle wie eine relationale Tabelle mit festem Schema verhält",
+        "rationale": "Die Spalten können von Zeile zu Zeile verschieden sein, nichts erzwingt, dass sie übereinstimmen."
+      },
+      {
+        "text": "Er bestimmt die Partition, eine Gruppe zusammengehöriger Zeilen, die gemeinsam gespeichert werden",
+        "rationale": "Wenn er in einer Suche vorkommt, verringert sich, was das System durchsuchen muss."
+      },
+      {
+        "text": "Er verknüpft eine Zeile mit einer Zeile in einer anderen Tabelle",
+        "rationale": "Es gibt keine Fremdschlüssel oder Beziehungen, daher kann ein Schlüssel keine Zeilen tabellenübergreifend verknüpfen."
+      },
+      {
+        "text": "Er verschlüsselt die Zeile",
+        "rationale": "Schlüssel dienen der Adressierung und Gruppierung."
+      }
+    ],
+    "explanation": "Partitionen gruppieren zusammengehörige Zeilen.",
+    "id": "3.1-028",
+    "srcHash": "3c7a975d"
+  },
+  {
+    "stem": "Welche Aussage zum Zeilenschlüssel in Azure Table Storage ist richtig?",
+    "options": [
+      {
+        "text": "Er muss in der gesamten Tabelle eindeutig sein, unabhängig davon, in welcher Partition die Zeile liegt, sodass zwei Partitionen nie denselben Zeilenschlüssel verwenden können",
+        "rationale": "Er muss nur innerhalb der Partition eindeutig sein."
+      },
+      {
+        "text": "Er ist innerhalb seiner Partition eindeutig, und die Zeilen einer Partition werden nach Zeilenschlüssel sortiert gespeichert",
+        "rationale": "Zusammen mit dem Partitionsschlüssel identifiziert er eine Zeile."
+      },
+      {
+        "text": "Er ist ein Fremdschlüssel, der auf eine Zeile in einer anderen Tabelle des Kontos verweist",
+        "rationale": "Table Storage hat keine Fremdschlüssel, und der Zeilenschlüssel ist nur ein Bezeichner innerhalb einer Partition."
+      },
+      {
+        "text": "Er ist optional, weil der Partitionsschlüssel allein eine Zeile identifiziert",
+        "rationale": "Jede Zeile braucht einen eindeutigen Schlüssel aus beiden Teilen, daher ist er nicht optional."
+      }
+    ],
+    "explanation": "Das Paar aus Partitionsschlüssel und Zeilenschlüssel identifiziert eine Zeile.",
+    "id": "3.1-029",
+    "srcHash": "d8851948"
+  },
+  {
+    "stem": "Welche Funktion gibt es in Azure Table Storage NICHT?",
+    "options": [
+      {
+        "text": "Zeilen mit voneinander verschiedenen Spalten innerhalb derselben Partition einer einzelnen Tabelle",
+        "rationale": "Zeilen können unterschiedliche Spalten haben, daher gibt es das."
+      },
+      {
+        "text": "Einen Zeitstempel für jede Zeile",
+        "rationale": "Jede Zeile erhält einen Zeitstempel für ihre letzte Änderung, daher gibt es das."
+      },
+      {
+        "text": "Fremdschlüssel und Beziehungen zwischen Tabellen",
+        "rationale": "Laut Modul gibt es sie nicht, ebenso wenig wie Ansichten und gespeicherte Prozeduren."
+      },
+      {
+        "text": "Punktabfragen über einen Schlüssel",
+        "rationale": "Punktabfragen für eine einzelne Zeile sind eine Kernstärke, daher gibt es das."
+      }
+    ],
+    "explanation": "Es ist keine relationale Tabelle.",
+    "id": "3.1-030",
+    "srcHash": "e6f77a53"
+  },
+  {
+    "stem": "Ein Table Storage-Eintrag für eine Kundin oder einen Kunden enthält alle Telefonnummern in einer Zeile, statt sie auf mehrere Tabellen zu verteilen. Wie heißt dieser Entwurfsansatz?",
+    "options": [
+      {
+        "text": "Denormalisierung",
+        "rationale": "Eine Zeile enthält alles über eine logische Entität."
+      },
+      {
+        "text": "Normalisierung",
+        "rationale": "Dabei würden die Daten auf mehrere Tabellen aufgeteilt, also das Gegenteil."
+      },
+      {
+        "text": "Rehydrierung (rehydration)",
+        "rationale": "Rehydrierung ist das Verschieben eines archivierten Blobs auf eine schnellere Ebene und kein Ansatz für den Datenentwurf."
+      },
+      {
+        "text": "Virtuelle Ordner",
+        "rationale": "Das ist eine Namensidee von Blob Storage."
+      }
+    ],
+    "explanation": "Daten in Table Storage sind meist denormalisiert.",
+    "id": "3.1-031",
+    "srcHash": "916b1f3f"
+  },
+  {
+    "stem": "Die Table Storage-Zeilen für Docks bei Brightspoke haben nicht alle dieselben Spalten: In einer fehlt der Wert „freie Docks“. Welche Datenklassifizierung zeigt das?",
+    "options": [
+      {
+        "text": "Strukturierte Daten mit festem Schema",
+        "rationale": "Alle Zeilen hätten dieselben Spalten."
+      },
+      {
+        "text": "Unstrukturierte Daten wie Fotos",
+        "rationale": "Fotos sind unstrukturiert; diese Zeilen sind dagegen über Schlüssel organisiert, auch wenn ihre Spalten variieren."
+      },
+      {
+        "text": "Relationale Daten mit Fremdschlüsseln",
+        "rationale": "Table Storage hat keine Fremdschlüssel oder andere Beziehungen."
+      },
+      {
+        "text": "Halbstrukturierte Daten",
+        "rationale": "Jede Zeile hat einen Schlüssel, aber die Spalten können variieren."
+      }
+    ],
+    "explanation": "Flexible Spalten sprechen für halbstrukturierte Daten.",
+    "id": "3.1-032",
+    "srcHash": "fc54d16a"
+  },
+  {
+    "stem": "Welcher Azure-Dienst wird als der neuere Dienst beschrieben, der dasselbe Schlüssel-Wert-Format wie Table Storage verwendet, mit globaler Verteilung und automatischen sekundären Indizes?",
+    "options": [
+      {
+        "text": "Azure Cosmos DB for Apache Gremlin",
+        "rationale": "Die Gremlin-API modelliert Graphen, keine Schlüssel-Wert-Daten im Table-Format."
+      },
+      {
+        "text": "Azure Cosmos DB for Table",
+        "rationale": "Er ist der neuere Dienst mit höherer Leistung und Verfügbarkeit."
+      },
+      {
+        "text": "Azure SQL-Datenbank",
+        "rationale": "Azure SQL-Datenbank ist relational mit festem Schema und hat nicht das Schlüssel-Wert-Format von Table."
+      },
+      {
+        "text": "Azure Files",
+        "rationale": "Azure Files stellt Dateifreigaben bereit, keine Schlüssel-Wert-Tabellen."
+      }
+    ],
+    "explanation": "Dieselben Konzepte, neuerer Dienst.",
+    "id": "3.1-033",
+    "srcHash": "1e364550"
+  },
+  {
+    "stem": "Welchen zusätzlichen Wert speichert Azure Table Storage automatisch für jede Zeile?",
+    "options": [
+      {
+        "text": "Einen Fremdschlüssel auf die übergeordnete Zeile, damit sich Kundinnen und Kunden sowie Docks tabellenübergreifend verknüpfen lassen",
+        "rationale": "Table Storage hat keine Fremdschlüssel oder andere Beziehungen."
+      },
+      {
+        "text": "Eine SQL-Ansichtsdefinition",
+        "rationale": "Table Storage unterstützt keine Ansichten, daher wird keine Ansichtsdefinition gespeichert."
+      },
+      {
+        "text": "Eine Zugriffsebene",
+        "rationale": "Zugriffsebenen gelten für Blobs, nicht für Zeilen in Table Storage."
+      },
+      {
+        "text": "Einen Zeitstempel, wann die Zeile zuletzt geändert wurde",
+        "rationale": "Jede Zeile erhält einen, zusätzlich zu ihrem Schlüssel."
+      }
+    ],
+    "explanation": "Zeilen haben einen Schlüssel und einen Zeitstempel.",
+    "id": "3.1-034",
+    "srcHash": "4792db1d"
+  },
+  {
+    "stem": "Eine App braucht schnell alle Dock-Zeilen der Station Harbourside. Warum ist in Azure Table Storage eine Abfrage effizient, die den Partitionsschlüssel enthält?",
+    "options": [
+      {
+        "text": "Sie verknüpft die Tabelle mit einer zweiten Tabelle",
+        "rationale": "Table Storage kennt keine Verknüpfungen, daher kann die Abfrage keine Tabellen verknüpfen."
+      },
+      {
+        "text": "Sie verschiebt die Zeilen in die heiße Zugriffsebene (Hot)",
+        "rationale": "Zugriffsebenen gelten für Blobs, nicht für Zeilen in Table Storage."
+      },
+      {
+        "text": "Sie begrenzt das, was das System durchsuchen muss, auf eine Partition",
+        "rationale": "Zeilen einer Partition werden gemeinsam gespeichert."
+      },
+      {
+        "text": "Sie wandelt die Zeilen in JSON-Dokumente um",
+        "rationale": "Zeilen werden nicht umgewandelt; eine Abfrage liest sie nur."
+      }
+    ],
+    "explanation": "Partitionen sind die Einheit, die Abfragen beschleunigt.",
+    "id": "3.1-035",
+    "srcHash": "5eab8427"
+  },
+  {
+    "stem": "Welche zwei Abfragearten kann Azure Table Storage dank Partitionsschlüssel und Zeilenschlüssel schnell ausführen?",
+    "options": [
+      {
+        "text": "Punktabfragen für eine Zeile und Bereichsabfragen für einen zusammenhängenden Block von Zeilen in einer Partition",
+        "rationale": "Die Zeilen sind innerhalb einer Partition nach Zeilenschlüssel sortiert."
+      },
+      {
+        "text": "Verknüpfungen und Unterabfragen, die Zeilen aus mehreren Tabellen kombinieren",
+        "rationale": "Table Storage unterstützt das nicht; es hat keine gespeicherten Prozeduren oder Verknüpfungen."
+      },
+      {
+        "text": "Aufrufe gespeicherter Prozeduren, die Logik im Speicherdienst selbst ausführen",
+        "rationale": "Table Storage unterstützt das nicht; es hat keine gespeicherten Prozeduren oder Verknüpfungen."
+      },
+      {
+        "text": "Volltextsuche im Inhalt hochgeladener Wartungsfotos",
+        "rationale": "Table Storage durchsucht den Inhalt von Fotos nicht; Fotos gehören in Blob Storage."
+      }
+    ],
+    "explanation": "Punkt- und Bereichsabfragen sind seine Stärke.",
+    "id": "3.1-036",
+    "srcHash": "d4e6d34b"
+  },
+  {
+    "stem": "Tomás Herrera richtet eine Richtlinie zur Lebenszyklusverwaltung (lifecycle management policy) für die Blobs von Brightspoke ein. Welche Aktionen kann die Richtlinie anhand der Tage seit der letzten Änderung eines Blobs ausführen? Jede richtige Antwort ist ein Teil der Lösung. (Wähle DREI aus.)",
+    "options": [
+      {
+        "text": "Blockblobs in Anfügeblobs umwandeln",
+        "rationale": "Der Blobtyp wird beim Erstellen eines Blobs gewählt; eine Richtlinie für Ebenen ändert ihn nicht."
+      },
+      {
+        "text": "Blobs von der heißen Zugriffsebene (Hot) auf die kalte Zugriffsebene (Cool) verschieben",
+        "rationale": "Blobs nach Alter auf günstigere Ebenen zu verschieben ist die Hauptaufgabe der Richtlinie."
+      },
+      {
+        "text": "Das Speicherkonto auf einen hierarchischen Namespace hochstufen",
+        "rationale": "Das ist eine manuelle Änderung des Kontos, die sich nicht rückgängig machen lässt, und keine Aufgabe einer Richtlinie."
+      },
+      {
+        "text": "Blobs in die Archivzugriffsebene (Archive) verschieben",
+        "rationale": "Mit zunehmendem Alter kann sie weitergehen, über die Zugriffsebene „Cold“ bis zur Archivzugriffsebene (Archive)."
+      },
+      {
+        "text": "Veraltete Blobs löschen",
+        "rationale": "Das Löschen veralteter Blobs ist eine der Aktionen, die sie ausführen kann."
+      },
+      {
+        "text": "Die Blobs in Zeilen von Table Storage kopieren",
+        "rationale": "Richtlinien arbeiten innerhalb von Blob Storage und verschieben keine Daten in andere Dienste."
+      }
+    ],
+    "explanation": "Eine Richtlinie zur Lebenszyklusverwaltung ändert Ebenen oder löscht Blobs nach Alter und sonst nichts.",
+    "id": "3.1-037",
+    "srcHash": "c6f33e8c"
+  },
+  {
+    "stem": "Welche Brightspoke-Aufgaben passen gut zu Blockblobs (block blobs)? Jede richtige Antwort ist eine vollständige Lösung. (Wähle ZWEI aus.)",
+    "options": [
+      {
+        "text": "Ein Nachschlagen des Dockstatus pro Station",
+        "rationale": "Das ist ein Schlüssel-Wert-Bedarf, den Table Storage abdeckt."
+      },
+      {
+        "text": "Der Datenträger eines virtuellen Computers",
+        "rationale": "Azure verwendet für die Datenträger virtueller Computer Seitenblobs."
+      },
+      {
+        "text": "Eine Protokolldatei, die nur immer weiter wächst",
+        "rationale": "Ein Anfügeblob ist für das Anfügen am Ende optimiert."
+      },
+      {
+        "text": "Rechnungs-PDFs, die selten bearbeitet werden",
+        "rationale": "Dasselbe Muster: ganze Dateien, die einmal geschrieben werden."
+      },
+      {
+        "text": "Wartungsfotos, die einmal hochgeladen und später angesehen werden",
+        "rationale": "Es sind einzelne, große Binärobjekte, die sich selten ändern."
+      }
+    ],
+    "explanation": "Blockblobs enthalten große Objekte, die sich selten ändern; Datenträger, wachsende Protokolle und Schlüsselzugriffe haben jeweils einen besser passenden Dienst oder Blobtyp.",
+    "id": "3.1-038",
+    "srcHash": "7673e98f"
+  },
+  {
+    "stem": "Priya Nair aktiviert den hierarchischen Namespace (hierarchical namespace) für ein Speicherkonto von Brightspoke. Welche Ergebnisse bringt das? Jede richtige Antwort ist ein Teil der Lösung. (Wähle ZWEI aus.)",
+    "options": [
+      {
+        "text": "Das Konto kann später wieder auf einen flachen Namespace zurückgestellt werden",
+        "rationale": "Die Hochstufung ist nicht umkehrbar."
+      },
+      {
+        "text": "Ordner werden zu echten Objekten, die sich direkt ansprechen lassen",
+        "rationale": "Ohne diese Einstellung sind sie nur ein Teil des Blobnamens."
+      },
+      {
+        "text": "Blobs werden in Zeilen einer Tabelle umgewandelt",
+        "rationale": "Die Einstellung ändert den Namespace, nicht das Datenmodell."
+      },
+      {
+        "text": "Zugriffssteuerungslisten (ACLs) lassen sich für einzelne Dateien und Ordner festlegen",
+        "rationale": "ACLs vergeben Lese-, Schreib- und Ausführungsrechte unterhalb der Containerebene."
+      },
+      {
+        "text": "Computer können das Konto als SMB-Freigabe einbinden",
+        "rationale": "Das Einbinden von Freigaben ist die Aufgabe von Azure Files."
+      }
+    ],
+    "explanation": "Echte Ordner und ACLs sind das, was der hierarchische Namespace hinzufügt, und ergeben Data Lake Storage Gen2.",
+    "id": "3.1-039",
+    "srcHash": "838100b7"
+  },
+  {
+    "stem": "Tomás Herrera richtet eine NFS-Dateifreigabe in Azure Files ein. Welche Aussagen sind richtig? Jede richtige Antwort ist ein Teil der Lösung. (Wähle DREI aus.)",
+    "options": [
+      {
+        "text": "Auf die Freigabe kann nur über das öffentliche Internet zugegriffen werden",
+        "rationale": "Der Zugriff erfolgt über einen privaten Endpunkt oder einen Dienstendpunkt."
+      },
+      {
+        "text": "Die Freigabe braucht die Medienstufe SSD",
+        "rationale": "Das Modul nennt die Medienstufe SSD als Voraussetzung."
+      },
+      {
+        "text": "Die Freigabe ist für Linux-Clients gedacht",
+        "rationale": "NFS wird für Linux unterstützt, für Windows nicht."
+      },
+      {
+        "text": "Windows-Clients können die Freigabe über NFS einbinden",
+        "rationale": "Windows wird für NFS nicht unterstützt."
+      },
+      {
+        "text": "Die Freigabe kann die Medienstufe HDD verwenden",
+        "rationale": "NFS braucht SSD."
+      },
+      {
+        "text": "Der Zugriff muss über einen privaten Endpunkt oder Dienstendpunkt in einem virtuellen Netzwerk erfolgen",
+        "rationale": "Auch das ist eine genannte Voraussetzung."
+      }
+    ],
+    "explanation": "NFS in Azure Files ist auf Linux, SSD und den Zugriff über ein virtuelles Netzwerk beschränkt.",
+    "id": "3.1-040",
+    "srcHash": "e4d6ef26"
+  },
+  {
+    "stem": "Mit welchen Tools oder Diensten kann Brightspoke Dateien in Azure Files übertragen oder dort aktuell halten? Jede richtige Antwort ist ein Teil der Lösung. (Wähle ZWEI aus.)",
+    "options": [
+      {
+        "text": "Azure Stream Analytics",
+        "rationale": "Er verarbeitet Ereignisströme in Echtzeit."
+      },
+      {
+        "text": "Azure-Dateisynchronisierung (Azure File Sync)",
+        "rationale": "Sie hält lokal zwischengespeicherte Kopien mit der Cloud-Freigabe synchron."
+      },
+      {
+        "text": "AzCopy",
+        "rationale": "Dieses Befehlszeilenprogramm kann Dateien in eine Freigabe hochladen."
+      },
+      {
+        "text": "Azure Database Migration Service",
+        "rationale": "Er verschiebt Datenbanken, keine Dateien."
+      },
+      {
+        "text": "Power BI Desktop",
+        "rationale": "Es erstellt Berichte aus Daten und kopiert keine Dateien in Freigaben."
+      }
+    ],
+    "explanation": "AzCopy lädt hoch, und die Dateisynchronisierung hält Kopien aktuell.",
+    "id": "3.1-041",
+    "srcHash": "f76f744d"
+  },
+  {
+    "stem": "Welche Aussagen über Zeilen in Azure Table Storage sind richtig? Jede richtige Antwort ist ein Teil der Lösung. (Wähle DREI aus.)",
+    "options": [
+      {
+        "text": "Zeilen lassen sich mit gespeicherten Prozeduren verarbeiten",
+        "rationale": "Gespeicherte Prozeduren werden nicht unterstützt."
+      },
+      {
+        "text": "Zeilen müssen verknüpft werden, um ein Ergebnis zu liefern",
+        "rationale": "Es gibt keine Verknüpfungen; die Daten sind in einer Zeile denormalisiert."
+      },
+      {
+        "text": "Jede Zeile hält fest, wann sie zuletzt geändert wurde",
+        "rationale": "Für jede Zeile wird ein Zeitstempel geführt."
+      },
+      {
+        "text": "Die Spalten können von Zeile zu Zeile verschieden sein",
+        "rationale": "Deshalb sind die Daten halbstrukturiert."
+      },
+      {
+        "text": "Zeilen können über Fremdschlüssel auf Zeilen in anderen Tabellen verweisen",
+        "rationale": "Table Storage hat keine Fremdschlüssel oder Beziehungen."
+      },
+      {
+        "text": "Jede Zeile hat einen eindeutigen Schlüssel",
+        "rationale": "Der Schlüssel besteht aus einem Partitionsschlüssel zusammen mit einem Zeilenschlüssel."
+      }
+    ],
+    "explanation": "Zeilen haben Schlüssel, sind flexibel und mit Zeitstempel versehen, und sie haben keine relationalen Funktionen.",
+    "id": "3.1-042",
+    "srcHash": "f90cbe78"
+  },
+  {
+    "stem": "Welche Anforderungen von Brightspoke passen gut zu Azure Table Storage? Jede richtige Antwort ist eine vollständige Lösung. (Wähle ZWEI aus.)",
+    "options": [
+      {
+        "text": "Ein Nachschlagen des Dockstatus, bei dem die Station der Partitionsschlüssel und die Docknummer der Zeilenschlüssel ist",
+        "rationale": "Schnelle Zugriffe über Schlüssel sind seine Stärke."
+      },
+      {
+        "text": "Fahrten und Zahlungen mit SQL verknüpfen",
+        "rationale": "Dafür braucht es eine relationale Datenbank wie Azure SQL-Datenbank."
+      },
+      {
+        "text": "Rohe Wartungsfotos speichern",
+        "rationale": "Fotos sind unstrukturierte Dateien für Blob Storage."
+      },
+      {
+        "text": "Ein Laufwerk, das sich Laptops im Depot teilen",
+        "rationale": "Gemeinsame Laufwerke sind die Aufgabe von Azure Files."
+      },
+      {
+        "text": "Eine einfache Schlüssel-Wert-Liste, die keine Verknüpfungen braucht",
+        "rationale": "Table Storage bewältigt das ohne relationale Funktionen."
+      }
+    ],
+    "explanation": "Table Storage eignet sich für Schlüssel-Wert-Daten; relationale Verknüpfungen, Fotos und gemeinsame Laufwerke gehören zu anderen Diensten.",
+    "id": "3.1-043",
+    "srcHash": "6ba6f728"
+  },
+  {
+    "stem": "Welche Aussagen über die Schlüssel in Azure Table Storage sind richtig? Jede richtige Antwort ist ein Teil der Lösung. (Wähle ZWEI aus.)",
+    "options": [
+      {
+        "text": "Der Zeilenschlüssel ist innerhalb seiner Partition eindeutig",
+        "rationale": "Die Zeilen einer Partition werden nach Zeilenschlüssel sortiert gespeichert."
+      },
+      {
+        "text": "Jede Zeile muss einen anderen Partitionsschlüssel haben",
+        "rationale": "Viele Zeilen teilen sich eine Partition; darin liegt der Sinn der Partitionierung."
+      },
+      {
+        "text": "Eine Tabelle kommt ohne jeden Schlüssel aus",
+        "rationale": "Jede Zeile braucht einen eindeutigen Schlüssel."
+      },
+      {
+        "text": "Der Partitionsschlüssel fasst zusammengehörige Zeilen zu einer Partition zusammen",
+        "rationale": "Zusammengehörige Zeilen werden gemeinsam gespeichert, und Partitionen sind voneinander unabhängig."
+      },
+      {
+        "text": "Der Zeilenschlüssel muss über alle Partitionen der Tabelle hinweg eindeutig sein",
+        "rationale": "Eindeutigkeit ist nur innerhalb einer Partition nötig."
+      }
+    ],
+    "explanation": "Das Paar aus Partitionsschlüssel und Zeilenschlüssel adressiert eine Zeile.",
+    "id": "3.1-044",
+    "srcHash": "41bd419d"
+  },
+  {
+    "stem": "Priya Nair liest über die Archivzugriffsebene (Archive access tier). Welche Aussagen sind richtig? Jede richtige Antwort ist ein Teil der Lösung. (Wähle ZWEI aus.)",
+    "options": [
+      {
+        "text": "Die Rehydrierung (rehydration) kann bis zu 15 Stunden dauern",
+        "rationale": "Das Modul nennt dies als Leseverzögerung für Archive."
+      },
+      {
+        "text": "Ein archiviertes Blob kann innerhalb weniger Millisekunden gelesen werden",
+        "rationale": "Das gilt nur für die heiße Zugriffsebene (Hot), die kalte Zugriffsebene (Cool) und die Zugriffsebene „Cold“."
+      },
+      {
+        "text": "Archive ist ein Blobtyp wie Seiten- oder Anfügeblob",
+        "rationale": "Es ist eine Zugriffsebene und kein Blobtyp."
+      },
+      {
+        "text": "Ein archiviertes Blob ist praktisch offline, bis es rehydriert wird",
+        "rationale": "Du änderst seine Ebene auf Hot, Cool oder Cold, bevor es gelesen werden kann."
+      },
+      {
+        "text": "Die Mindestdauer bis zur Gebühr für frühzeitiges Löschen beträgt 30 Tage",
+        "rationale": "Das gilt für die kalte Zugriffsebene (Cool); bei Archive sind es 180 Tage."
+      }
+    ],
+    "explanation": "Archive ist Offline-Speicher mit langer Abrufverzögerung.",
+    "id": "3.1-045",
+    "srcHash": "2b7e3d88"
+  }
+]

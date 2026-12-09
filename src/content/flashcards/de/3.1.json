@@ -1,0 +1,80 @@
+[
+  {
+    "front": "Wann ist Archive besser als Cool für Blob Storage?",
+    "back": "Wenn Daten aufbewahrt werden müssen, aber selten gebraucht werden, etwa alte Datenbanksicherungen. Die Archivzugriffsebene (Archive) hat die niedrigsten Speicherkosten, ist aber offline: Das Rehydrieren (rehydration) in eine andere Ebene kann bis zu 15 Stunden dauern. Die kalte Zugriffsebene (Cool) liest in Millisekunden und passt zu seltenem Zugriff.",
+    "id": "3.1-c01",
+    "srcHash": "3e146ce1"
+  },
+  {
+    "front": "Blockblob, Seitenblob oder Anfügeblob: eine Protokolldatei, die nur wächst?",
+    "back": "Anfügeblob (append blob), ein Blockblob, das darauf optimiert ist, Blöcke am Ende anzufügen; vorhandene Blöcke können nicht aktualisiert oder gelöscht werden. Blockblobs (block blobs) passen zu großen Dateien, die sich selten ändern, und Seitenblobs (page blobs) zu zufälligem Lesen und Schreiben, etwa bei VM-Datenträgern.",
+    "id": "3.1-c02",
+    "srcHash": "2afa703f"
+  },
+  {
+    "front": "Warum kann Tomás keine Berechtigungen für den Ordner „2026“ eines Blobs namens `2026/09/bike-17.jpg` festlegen?",
+    "back": "Standardmäßig sind die Ordner virtuell: Das „/“ ist nur Teil des Blobnamens. Der hierarchische Namespace erzeugt echte Ordner mit ACLs. Das ist Data Lake Storage Gen2, und das Upgrade eines Kontos ist eine Einbahnstraße.",
+    "id": "3.1-c03",
+    "srcHash": "147cc79c"
+  },
+  {
+    "front": "Was macht eine Richtlinie zur Lebenszyklusverwaltung?",
+    "back": "Sie verschiebt Blobs automatisch zwischen Zugriffsebenen, etwa von Hot über Cool und Cold nach Archive, je nach Tagen seit der letzten Änderung, und kann veraltete Blobs löschen. So spart sie Kosten, ohne dass jemand Dateien von Hand verschiebt.",
+    "id": "3.1-c04",
+    "srcHash": "2e983dba"
+  },
+  {
+    "front": "Mindestverweildauer vor einer Gebühr für frühzeitiges Löschen: Welche Zugriffsebene hat 30, 90 und 180 Tage?",
+    "back": "Die kalte Zugriffsebene (Cool) hat 30 Tage, die Zugriffsebene „Cold“ 90 Tage und die Archivzugriffsebene (Archive) 180 Tage. Hot, Cool und Cold lesen innerhalb von Millisekunden, Archive ist offline, bis das Blob rehydriert (rehydration) wird.",
+    "id": "3.1-c05",
+    "srcHash": "349f1a94"
+  },
+  {
+    "front": "Blob Storage oder Azure Files: Depot-Laptops sollen gemeinsame Tabellen wie von einem normalen Laufwerk öffnen?",
+    "back": "Azure Files. Es bietet Cloud-Dateifreigaben mit echten Ordnern über SMB oder NFS. Blob Storage hält unstrukturierte Dateien, auf die Anwendungen über eine API zugreifen statt über ein eingebundenes Laufwerk.",
+    "id": "3.1-c06",
+    "srcHash": "d8bd21ae"
+  },
+  {
+    "front": "SMB oder NFS: Windows-, Linux- und macOS-Clients sollen alle eine Azure-Dateifreigabe nutzen?",
+    "back": "SMB, das auf allen dreien funktioniert. NFS ist für Linux-Clients gedacht und wird unter Windows nicht unterstützt. NFS braucht außerdem die SSD-Medienebene und Zugriff über einen privaten Endpunkt oder einen Dienstendpunkt.",
+    "id": "3.1-c07",
+    "srcHash": "5aedb7bb"
+  },
+  {
+    "front": "Was macht die Azure-Dateisynchronisierung (Azure File Sync)?",
+    "back": "Sie gleicht lokal zwischengespeicherte Kopien freigegebener Dateien mit der Azure-Dateifreigabe ab, sodass der lokale Server im Depot und die Cloudkopie übereinstimmen. Azure Files selbst ist die Netzwerkfreigabe in der Cloud, die Hardwarekosten und Wartung vermeidet.",
+    "id": "3.1-c08",
+    "srcHash": "89a6bd35"
+  },
+  {
+    "front": "In welchem übergeordneten Azure-Container liegen Azure Files-Freigaben, und was sind die zwei Medienebenen?",
+    "back": "Dateifreigaben werden in einem Speicherkonto erstellt. Die zwei Medienebenen sind HDD (Festplatten) und SSD (Solid-State-Laufwerke, mit mehr Durchsatz zu einem höheren Preis).",
+    "id": "3.1-c09",
+    "srcHash": "53f35d1b"
+  },
+  {
+    "front": "Table Storage: Welche zwei Schlüssel identifizieren eine Zeile, und was macht jeder?",
+    "back": "Der Partitionsschlüssel wählt die Partition, eine Gruppe zusammengehöriger Zeilen, die gemeinsam gespeichert werden. Der Zeilenschlüssel ist innerhalb seiner Partition eindeutig. Zusammen ermöglichen sie schnelle Punktabfragen (eine Zeile) und Bereichsabfragen (ein Block von Zeilen).",
+    "id": "3.1-c10",
+    "srcHash": "d8c27d5b"
+  },
+  {
+    "front": "Ist eine Tabelle in Azure Table Storage eine relationale Tabelle?",
+    "back": "Nein. Sie speichert halbstrukturierte Schlüssel-Wert-Zeilen, sodass sich die Spalten von Zeile zu Zeile unterscheiden können. Es gibt keine Fremdschlüssel, Verknüpfungen (Joins), Ansichten oder gespeicherten Prozeduren, und Daten sind meist denormalisiert, eine Zeile pro Entität.",
+    "id": "3.1-c11",
+    "srcHash": "36780da0"
+  },
+  {
+    "front": "Brightspoke möchte eine einfache Abfrage des Dock-Status nach Station und Dock-Nummer. Welche Azure Storage-Option passt?",
+    "back": "Table Storage: die Station als Partitionsschlüssel und die Dock-Nummer als Zeilenschlüssel. Gebraucht werden schnelle Nachschlagevorgänge, keine Verknüpfungen. Umfangreichere Abfragen oder weltweite Reichweite sprechen stattdessen für Cosmos DB.",
+    "id": "3.1-c12",
+    "srcHash": "ef32b358"
+  },
+  {
+    "front": "Azure Table Storage oder Cosmos DB for Table: Die App braucht globale Verteilung und automatische sekundäre Indizes?",
+    "back": "Cosmos DB for Table, der neuere Dienst mit denselben Schlüssel-Wert-Konzepten. Er bringt höhere Leistung und Verfügbarkeit, globale Verteilung und automatische sekundäre Indizes. Table Storage bleibt verfügbar.",
+    "id": "3.1-c13",
+    "srcHash": "70ca1c7f"
+  }
+]

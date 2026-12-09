@@ -1,0 +1,646 @@
+[
+  {
+    "stem": "Welche Aussagen über OneLake sind richtig? Jede richtige Antwort ist ein Teil der Lösung. (Wähle ZWEI aus.)",
+    "options": [
+      {
+        "text": "Es basiert auf Azure Data Lake Storage Gen2",
+        "rationale": "Es unterstützt die vorhandenen APIs und SDKs von Data Lake Storage Gen2."
+      },
+      {
+        "text": "Es speichert Tabellen ausschließlich als CSV-Dateien",
+        "rationale": "Es verwendet offene Formate wie Delta Parquet oder Iceberg."
+      },
+      {
+        "text": "Jede Analyse-Engine braucht ihre eigene Kopie der Daten",
+        "rationale": "Mehrere Engines nutzen dieselben Daten, ohne sie zu verschieben oder zu kopieren."
+      },
+      {
+        "text": "Es wird automatisch mit jedem Microsoft Fabric-Mandanten angelegt",
+        "rationale": "Du legst es nicht selbst an."
+      },
+      {
+        "text": "Es entsteht, indem du eine Einstellung auf einem Speicherkonto aktivierst",
+        "rationale": "So entsteht Data Lake Storage Gen2, nicht OneLake."
+      }
+    ],
+    "explanation": "OneLake ist der einheitliche Data Lake, der zu Fabric gehört.",
+    "id": "3.1-046",
+    "srcHash": "ec15f052"
+  },
+  {
+    "stem": "Welche der folgenden Dienste gehören zu Azure Storage und speichern nicht relationale Daten? Jede richtige Antwort ist ein Teil der Lösung. (Wähle DREI aus.)",
+    "options": [
+      {
+        "text": "Azure Blob Storage",
+        "rationale": "Er speichert unstrukturierte Dateien in Containern."
+      },
+      {
+        "text": "Azure Database for PostgreSQL",
+        "rationale": "Er ist ein relationaler Open-Source-Dienst."
+      },
+      {
+        "text": "Azure Files",
+        "rationale": "Er stellt Dateifreigaben in der Cloud bereit."
+      },
+      {
+        "text": "Azure SQL-Datenbank",
+        "rationale": "Sie ist ein relationaler Dienst und gehört nicht zur Familie der Speicherkonten."
+      },
+      {
+        "text": "Azure Table Storage",
+        "rationale": "Er speichert Schlüssel-Wert-Zeilen."
+      }
+    ],
+    "explanation": "Ein Speicherkonto bietet Blobs, Dateien und Tabellen für nicht relationale Daten.",
+    "id": "3.1-047",
+    "srcHash": "379118f5"
+  },
+  {
+    "stem": "Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“.",
+    "statements": [
+      {
+        "text": "Ein Blob auf der kalten Zugriffsebene (Cool) lässt sich innerhalb weniger Millisekunden lesen.",
+        "rationale": "Die Zugriffsebenen Hot, Cool und Cold liefern Daten alle in Millisekunden."
+      },
+      {
+        "text": "Die Mindestverweildauer auf der Archivzugriffsebene (Archive), bevor eine Gebühr für frühzeitiges Löschen anfällt, beträgt 180 Tage.",
+        "rationale": "Das Modul nennt für Archive 180 Tage."
+      },
+      {
+        "text": "Die Mindestverweildauer auf der Zugriffsebene „Cold“, bevor eine Gebühr für frühzeitiges Löschen anfällt, beträgt 30 Tage.",
+        "rationale": "Bei Cold sind es 90 Tage; 30 Tage gelten für die Zugriffsebene Cool."
+      }
+    ],
+    "explanation": "Merke dir die Mindestdauern: 30, 90 und 180 Tage für Cool, Cold und Archive.",
+    "id": "3.1-048",
+    "srcHash": "0cdec820"
+  },
+  {
+    "stem": "Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“.",
+    "statements": [
+      {
+        "text": "Auf Azure Files-Freigaben lässt sich von Windows, Linux und macOS aus über SMB zugreifen.",
+        "rationale": "SMB ist das plattformübergreifende Protokoll."
+      },
+      {
+        "text": "Eine Azure Files-Freigabe lässt sich von einem Windows-Client aus über NFS einbinden.",
+        "rationale": "NFS wird unter Windows nicht unterstützt."
+      },
+      {
+        "text": "Eine Azure-Dateifreigabe verhält sich wie ein normales Laufwerk mit echten Ordnern.",
+        "rationale": "Das ist der wesentliche Unterschied zu Blob Storage."
+      }
+    ],
+    "explanation": "SMB funktioniert plattformübergreifend, NFS nur unter Linux.",
+    "id": "3.1-049",
+    "srcHash": "1927f763"
+  },
+  {
+    "stem": "Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“.",
+    "statements": [
+      {
+        "text": "Jede Zeile in einer Azure Table Storage-Tabelle muss dieselben Spalten haben.",
+        "rationale": "Die Spalten können von Zeile zu Zeile verschieden sein."
+      },
+      {
+        "text": "Ein Zeilenschlüssel ist innerhalb seiner Partition eindeutig.",
+        "rationale": "Partitionsschlüssel und Zeilenschlüssel zusammen identifizieren eine Zeile."
+      },
+      {
+        "text": "Table Storage erzwingt Fremdschlüssel zwischen Tabellen.",
+        "rationale": "Es gibt keine Fremdschlüssel und keine Beziehungen."
+      }
+    ],
+    "explanation": "Table Storage ist semistrukturiert.",
+    "id": "3.1-050",
+    "srcHash": "753a34e7"
+  },
+  {
+    "stem": "Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“.",
+    "statements": [
+      {
+        "text": "Ein vorhandenes Speicherkonto kann auf die Nutzung des hierarchischen Namespace umgestellt werden.",
+        "rationale": "Die Umstellung ist möglich, entweder beim Anlegen oder bei einem vorhandenen Konto."
+      },
+      {
+        "text": "Der hierarchische Namespace lässt sich später wieder ausschalten.",
+        "rationale": "Die Umstellung gilt nur in eine Richtung."
+      },
+      {
+        "text": "Mit dem hierarchischen Namespace sind Ordner echte Objekte und nicht Teil eines Blobnamens.",
+        "rationale": "Das ist der Unterschied zum flachen Blob Storage."
+      }
+    ],
+    "explanation": "Der hierarchische Namespace liefert echte Ordner, und er ist dauerhaft.",
+    "id": "3.1-051",
+    "srcHash": "3ae32850"
+  },
+  {
+    "stem": "Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“.",
+    "statements": [
+      {
+        "text": "Ein Seitenblob (page blob) ist eine Sammlung von Seiten fester Größe mit je 512 Byte.",
+        "rationale": "Dieser Aufbau eignet sich für wahlfreie Lese- und Schreibzugriffe."
+      },
+      {
+        "text": "Bei einem Anfügeblob (append blob) kannst du vorhandene Blöcke in der Mitte aktualisieren.",
+        "rationale": "Erlaubt ist nur das Anfügen von Blöcken am Ende."
+      },
+      {
+        "text": "Ein Blockblob (block blob) ist der Typ für Fotos und Rechnungen, die sich selten ändern.",
+        "rationale": "Blockblobs eignen sich für große Objekte, die selten geändert werden."
+      }
+    ],
+    "explanation": "Blockblobs, Seitenblobs und Anfügeblobs haben jeweils ihre eigene Aufgabe.",
+    "id": "3.1-052",
+    "srcHash": "825e2bed"
+  },
+  {
+    "stem": "Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“.",
+    "statements": [
+      {
+        "text": "Eine Richtlinie zur Lebenszyklusverwaltung kann auf die Anzahl der Tage seit der letzten Änderung eines Blobs reagieren.",
+        "rationale": "Das ist ihre Bedingung für eine Aktion."
+      },
+      {
+        "text": "Eine Richtlinie zur Lebenszyklusverwaltung kann veraltete Blobs löschen.",
+        "rationale": "Das Löschen ist eine ihrer Aktionen."
+      },
+      {
+        "text": "Die heiße Zugriffsebene (Hot) ist die Standardzugriffsebene.",
+        "rationale": "Neue Blobs beginnen auf Hot, sofern nichts anderes festgelegt ist."
+      }
+    ],
+    "explanation": "Richtlinien automatisieren den Wechsel zwischen den Zugriffsebenen.",
+    "id": "3.1-053",
+    "srcHash": "60957900"
+  },
+  {
+    "stem": "Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“.",
+    "statements": [
+      {
+        "text": "OneLake wird automatisch mit jedem Microsoft Fabric-Mandanten angelegt.",
+        "rationale": "Du musst es nicht manuell anlegen."
+      },
+      {
+        "text": "OneLake kann nur von einer einzigen Analyse-Engine genutzt werden.",
+        "rationale": "Mehrere Engines können dieselben Daten ohne Kopieren nutzen."
+      },
+      {
+        "text": "OneLake basiert auf Azure Data Lake Storage Gen2.",
+        "rationale": "Es unterstützt auch die Gen2-APIs."
+      }
+    ],
+    "explanation": "OneLake ist der Data Lake von Fabric.",
+    "id": "3.1-054",
+    "srcHash": "60a6789f"
+  },
+  {
+    "stem": "Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“.",
+    "statements": [
+      {
+        "text": "Azure-Dateisynchronisierung (Azure File Sync) kann lokal zwischengespeicherte Kopien freigegebener Dateien mit der Cloud abgleichen.",
+        "rationale": "Dafür ist sie gedacht."
+      },
+      {
+        "text": "Eine NFS-Freigabe in Azure Files funktioniert auf der Medienstufe HDD.",
+        "rationale": "NFS setzt die Medienstufe SSD voraus."
+      },
+      {
+        "text": "SSD ist eine Medienstufe von Azure Files.",
+        "rationale": "HDD und SSD sind die beiden Medienstufen."
+      }
+    ],
+    "explanation": "Azure Files hat Medienstufen und einen Synchronisierungsdienst.",
+    "id": "3.1-055",
+    "srcHash": "e177576d"
+  },
+  {
+    "stem": "Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“.",
+    "statements": [
+      {
+        "text": "Azure Cosmos DB for Table ist ein neuerer Dienst, der dasselbe Schlüssel-Wert-Format wie Table Storage nutzt.",
+        "rationale": "Er ergänzt globale Verteilung und automatische sekundäre Indizes."
+      },
+      {
+        "text": "Azure Table Storage ist nicht mehr verfügbar.",
+        "rationale": "Er ist weiterhin verfügbar."
+      },
+      {
+        "text": "Zeilen in Table Storage lassen sich mit Punktabfragen und Bereichsabfragen abfragen.",
+        "rationale": "Durch die Schlüssel sind beide schnell."
+      }
+    ],
+    "explanation": "Table Storage gibt es weiterhin neben dem neueren Dienst.",
+    "id": "3.1-056",
+    "srcHash": "5c03bd2d"
+  },
+  {
+    "stem": "Vervollständige den Satz.",
+    "template": "Kurzfristige Sicherungen, auf die selten zugegriffen wird, die aber schnell abrufbar sein müssen, gehören auf {{1}}, für die eine Mindestverweildauer von {{2}} Tagen gilt, bevor eine Gebühr für frühzeitiges Löschen anfällt.",
+    "blanks": [
+      {
+        "options": [
+          "die Archivzugriffsebene (Archive)",
+          "die heiße Zugriffsebene (Hot)",
+          "die Zugriffsebene „Cold“"
+        ]
+      },
+      {
+        "options": [
+          "90",
+          "180",
+          "30"
+        ]
+      }
+    ],
+    "explanation": "Cold ist für selten genutzte Daten mit schnellem Abruf gedacht, und die Mindestdauer beträgt 90 Tage.",
+    "id": "3.1-057",
+    "srcHash": "e601b3f8"
+  },
+  {
+    "stem": "Vervollständige den Satz.",
+    "template": "Bevor ein archivierter Blob gelesen werden kann, muss er {{1}}, was {{2}} dauern kann.",
+    "blanks": [
+      {
+        "options": [
+          "in einen Seitenblob umgewandelt werden",
+          "auf Hot, Cool oder Cold rehydriert werden",
+          "in eine Tabelle kopiert werden"
+        ]
+      },
+      {
+        "options": [
+          "bis zu 15 Stunden",
+          "bis zu 30 Sekunden",
+          "wenige Millisekunden"
+        ]
+      }
+    ],
+    "explanation": "Archive ist offline; die Rehydrierung (rehydration) kann bis zu 15 Stunden dauern.",
+    "id": "3.1-058",
+    "srcHash": "a86faca8"
+  },
+  {
+    "stem": "Vervollständige den Satz.",
+    "template": "Auf Azure Files-Freigaben lässt sich von Windows, Linux und macOS aus über {{1}} zugreifen, während {{2}} nur für Linux-Clients unterstützt wird.",
+    "blanks": [
+      {
+        "options": [
+          "Gremlin",
+          "CQL",
+          "SMB"
+        ]
+      },
+      {
+        "options": [
+          "NFS",
+          "SMB",
+          "AzCopy"
+        ]
+      }
+    ],
+    "explanation": "SMB funktioniert plattformübergreifend, NFS nur unter Linux.",
+    "id": "3.1-059",
+    "srcHash": "1417875b"
+  },
+  {
+    "stem": "Vervollständige den Satz.",
+    "template": "Jede Zeile in Azure Table Storage wird durch {{1}} und {{2}} identifiziert, und der Zeilenschlüssel ist innerhalb {{3}} eindeutig.",
+    "blanks": [
+      {
+        "options": [
+          "einen Primärindex",
+          "einen Fremdschlüssel",
+          "einen Partitionsschlüssel"
+        ]
+      },
+      {
+        "options": [
+          "einen Containernamen",
+          "einen Zeilenschlüssel",
+          "einen Zeitstempel"
+        ]
+      },
+      {
+        "options": [
+          "der Partition",
+          "des Containers",
+          "des logischen Servers"
+        ]
+      }
+    ],
+    "explanation": "Zeilen werden über Partitionsschlüssel plus Zeilenschlüssel adressiert, und der Zeilenschlüssel muss nur innerhalb seiner Partition eindeutig sein.",
+    "id": "3.1-060",
+    "srcHash": "1e60f080"
+  },
+  {
+    "stem": "Vervollständige den Satz.",
+    "template": "Wenn du {{1}} für ein Speicherkonto aktivierst, entsteht {{2}}, wo du {{3}} für einzelne Dateien und Ordner festlegen kannst.",
+    "blanks": [
+      {
+        "options": [
+          "die Richtlinie zur Lebenszyklusverwaltung",
+          "die Archivzugriffsebene (Archive)",
+          "den hierarchischen Namespace"
+        ]
+      },
+      {
+        "options": [
+          "Azure Files",
+          "Azure Data Lake Storage Gen2",
+          "Azure Table Storage"
+        ]
+      },
+      {
+        "options": [
+          "Zugriffsebenen",
+          "Partitionsschlüssel",
+          "Zugriffssteuerungslisten (ACLs)"
+        ]
+      }
+    ],
+    "explanation": "Die Einstellung liefert Data Lake Storage Gen2 mit ACLs.",
+    "id": "3.1-061",
+    "srcHash": "f1bbcc98"
+  },
+  {
+    "stem": "Vervollständige den Satz.",
+    "template": "Azure verwendet {{1}} für die Datenträger virtueller Computer, {{2}} für Protokolldateien, die nur wachsen, und {{3}} für Fotos und Rechnungen.",
+    "blanks": [
+      {
+        "options": [
+          "Seitenblobs (page blobs)",
+          "Anfügeblobs (append blobs)",
+          "Blockblobs (block blobs)"
+        ]
+      },
+      {
+        "options": [
+          "Anfügeblobs (append blobs)",
+          "Blockblobs (block blobs)",
+          "Seitenblobs (page blobs)"
+        ]
+      },
+      {
+        "options": [
+          "Seitenblobs (page blobs)",
+          "Anfügeblobs (append blobs)",
+          "Blockblobs (block blobs)"
+        ]
+      }
+    ],
+    "explanation": "Seitenblobs, Anfügeblobs und Blockblobs.",
+    "id": "3.1-062",
+    "srcHash": "825bd51a"
+  },
+  {
+    "stem": "Ordne jedem Bedarf von Brightspoke den Blobtyp zu, der dazu passt.",
+    "pairs": [
+      {
+        "target": "Der Datenträger eines virtuellen Computers",
+        "value": "Seitenblob (page blob)"
+      },
+      {
+        "target": "Eine Protokolldatei, die nur wächst",
+        "value": "Anfügeblob (append blob)"
+      },
+      {
+        "target": "Wartungsfotos und Rechnungs-PDFs",
+        "value": "Blockblob (block blob)"
+      }
+    ],
+    "explanation": "Jeder Blobtyp ist für ein anderes Zugriffsmuster gedacht.",
+    "id": "3.1-063",
+    "srcHash": "281ffdcc"
+  },
+  {
+    "stem": "Ordne jeder Zugriffsebene die Daten von Brightspoke zu, die dorthin gehören.",
+    "pairs": [
+      {
+        "target": "Heiße Zugriffsebene (Hot)",
+        "value": "Wartungsfotos des laufenden Monats, die mehrmals täglich angesehen werden"
+      },
+      {
+        "target": "Kalte Zugriffsebene (Cool)",
+        "value": "Rechnungen des letzten Quartals, die gelegentlich geöffnet werden"
+      },
+      {
+        "target": "Zugriffsebene „Cold“",
+        "value": "Kurzfristige Sicherungen, die selten angefasst, aber schnell gebraucht werden"
+      },
+      {
+        "target": "Archivzugriffsebene (Archive)",
+        "value": "Sieben Jahre alte Sicherungen, die aus rechtlichen Gründen aufbewahrt werden"
+      }
+    ],
+    "explanation": "Kältere Ebenen kosten im Speicher weniger und beim Lesen mehr.",
+    "id": "3.1-064",
+    "srcHash": "8ca3998d"
+  },
+  {
+    "stem": "Ordne jedem Begriff seine Bedeutung zu.",
+    "pairs": [
+      {
+        "target": "Container",
+        "value": "Eine Gruppe zusammengehöriger Blobs in einem Speicherkonto"
+      },
+      {
+        "target": "Rehydrierung (rehydration)",
+        "value": "Das Ändern eines archivierten Blobs auf Hot, Cool oder Cold, damit er gelesen werden kann"
+      },
+      {
+        "target": "Richtlinie zur Lebenszyklusverwaltung",
+        "value": "Eine Regel, die Blobs anhand der Tage seit der letzten Änderung verschiebt oder löscht"
+      },
+      {
+        "target": "Zugriffssteuerungsliste (ACL)",
+        "value": "Lese-, Schreib- und Ausführungsberechtigungen für eine Datei oder einen Ordner"
+      }
+    ],
+    "distractors": [
+      "Eine Gruppe zusammengehöriger Zeilen, die gemeinsam gespeichert werden"
+    ],
+    "explanation": "Vier Begriffe aus Blob Storage und Data Lake Storage Gen2.",
+    "id": "3.1-065",
+    "srcHash": "4a474b78"
+  },
+  {
+    "stem": "Ordne jeder Arbeitslast von Brightspoke die Azure Storage-Option zu, die sie verwenden sollte.",
+    "pairs": [
+      {
+        "target": "Monatliche Parquet-Exporte, die als echte Ordner mit Berechtigungen pro Ordner organisiert sind",
+        "value": "Blob Storage mit hierarchischem Namespace"
+      },
+      {
+        "target": "Gemeinsame Depotdokumente, die wie auf einem normalen Laufwerk geöffnet werden",
+        "value": "Azure Files"
+      },
+      {
+        "target": "Ein Nachschlagen des Dockstatus mit Station und Dock-Nummer als Schlüssel",
+        "value": "Azure Table Storage"
+      }
+    ],
+    "distractors": [
+      "Azure SQL-Datenbank"
+    ],
+    "explanation": "Ordner mit ACLs bedeuten einen Data Lake, Laufwerke bedeuten Files, Schlüssel bedeuten Tables.",
+    "id": "3.1-066",
+    "srcHash": "2b18cb57"
+  },
+  {
+    "stem": "Ordne jeder Redundanzoption ihre Beschreibung zu.",
+    "pairs": [
+      {
+        "target": "Lokal redundanter Speicher (LRS)",
+        "value": "Drei Kopien in einem Rechenzentrum"
+      },
+      {
+        "target": "Zonenredundanter Speicher (ZRS)",
+        "value": "Kopien über drei Verfügbarkeitszonen in einer Region"
+      },
+      {
+        "target": "Georedundanter Speicher (GRS)",
+        "value": "Asynchrone Kopie in eine zweite Region"
+      },
+      {
+        "target": "Georedundanter Speicher mit Lesezugriff (RA-GRS)",
+        "value": "Georedundant, mit Lesezugriff auf die zweite Region"
+      }
+    ],
+    "explanation": "Die Redundanzoptionen unterscheiden sich darin, wo die Kopien liegen.",
+    "id": "3.1-067",
+    "srcHash": "9b6567c6"
+  },
+  {
+    "stem": "Bringe die Zugriffsebenen von Azure Blob Storage in die richtige Reihenfolge, von den höchsten zu den niedrigsten Speicherkosten.",
+    "steps": [
+      "Heiße Zugriffsebene (Hot)",
+      "Kalte Zugriffsebene (Cool)",
+      "Zugriffsebene „Cold“",
+      "Archivzugriffsebene (Archive)"
+    ],
+    "explanation": "Hot kostet im Speicher am meisten, und jede kältere Ebene kostet im Speicher weniger, beim Zugriff aber mehr.",
+    "id": "3.1-068",
+    "srcHash": "a115881b"
+  },
+  {
+    "stem": "Bringe die Zugriffsebenen mit einer Mindestverweildauer für frühzeitiges Löschen in die richtige Reihenfolge, von der kürzesten zur längsten Mindestdauer.",
+    "steps": [
+      "Kalte Zugriffsebene (Cool)",
+      "Zugriffsebene „Cold“",
+      "Archivzugriffsebene (Archive)"
+    ],
+    "explanation": "Die Mindestdauern betragen 30, 90 und 180 Tage.",
+    "id": "3.1-069",
+    "srcHash": "56d6f4bc"
+  },
+  {
+    "stem": "Priya muss einen Blob auf der Archivzugriffsebene (Archive) lesen. Bringe die Schritte in die richtige Reihenfolge.",
+    "steps": [
+      "Die Zugriffsebene des Blobs auf Hot, Cool oder Cold ändern",
+      "Warten, bis die Rehydrierung (rehydration) abgeschlossen ist, was Stunden dauern kann",
+      "Den Blob lesen"
+    ],
+    "distractors": [
+      "Den Blob direkt von der Archivzugriffsebene lesen"
+    ],
+    "explanation": "Der Wechsel der Zugriffsebene startet die Rehydrierung, und das Lesen kommt zuletzt. Direkt von Archive zu lesen ist nicht möglich.",
+    "id": "3.1-070",
+    "srcHash": "b6b80222"
+  },
+  {
+    "stem": "Bringe die Bestandteile eines Data Lake Storage Gen2-Kontos in die richtige Reihenfolge, von der obersten Ebene abwärts.",
+    "steps": [
+      "Speicherkonto mit aktiviertem hierarchischem Namespace",
+      "Container",
+      "Ordner",
+      "Datei"
+    ],
+    "explanation": "Ein Speicherkonto enthält Container, diese enthalten Ordner, und Ordner enthalten Dateien.",
+    "id": "3.1-071",
+    "srcHash": "ed0a65dd"
+  },
+  {
+    "scenario": [
+      {
+        "heading": "Überblick",
+        "body": "Brightspoke führt seine unstrukturierten und semistrukturierten Dateien in Azure Storage zusammen. Tomás Herrera und Mei Lin verantworten den Entwurf."
+      },
+      {
+        "heading": "Daten",
+        "body": "Wartungsfotos und Rechnungs-PDFs kommen täglich herein und werden selten geändert. Monatliche CSV- und Parquet-Exporte werden von Mei Lin analysiert, und es werden Berechtigungen pro Ordner benötigt. Das Depotpersonal teilt Betriebs-Tabellenkalkulationen auf Laptops mit Windows und macOS. Ein einfaches Nachschlagen des Dockstatus verwendet Station und Dock-Nummer."
+      },
+      {
+        "heading": "Anforderungen",
+        "body": "Niedrigste Speicherkosten für Dateien, die jahrelang aufbewahrt und fast nie gelesen werden. Berechtigungen auf Ordnerebene für die Exporte. Ein gemeinsames Laufwerk für die Depots. Schnelle Schlüsselabfragen für den Dockstatus."
+      }
+    ],
+    "parts": [
+      {
+        "stem": "Welcher Blobtyp und welche Zugriffsebene sollen die sieben Jahre alten Rechnungs-PDFs enthalten, die aufbewahrt werden müssen, aber fast nie gelesen werden?",
+        "options": [
+          {
+            "text": "Blockblobs auf der Archivzugriffsebene (Archive)",
+            "rationale": "Rechnungen sind ganze Dateien, die sich selten ändern, daher passen Blockblobs, und Archive hat die niedrigsten Speicherkosten für Daten, die aufbewahrt, aber selten gebraucht werden."
+          },
+          {
+            "text": "Anfügeblobs auf der heißen Zugriffsebene (Hot)",
+            "rationale": "Rechnungen werden nicht angefügt, und Hot ist die teuerste Ebene im Speicher."
+          },
+          {
+            "text": "Seitenblobs auf der kalten Zugriffsebene (Cool)",
+            "rationale": "Seitenblobs sind für wahlfreien Zugriff wie bei Datenträgern gedacht, und Cool kostet im Speicher immer noch mehr als Archive."
+          },
+          {
+            "text": "Blockblobs auf der heißen Zugriffsebene (Hot)",
+            "rationale": "Der Typ stimmt, aber Hot speichert Daten, die niemand liest, zu den höchsten Kosten."
+          }
+        ],
+        "explanation": "Wähle den Blobtyp nach dem Zugriffsmuster und die Zugriffsebene danach, wie oft die Daten gelesen werden."
+      },
+      {
+        "stem": "Wie sollten die monatlichen CSV- und Parquet-Exporte gespeichert werden, damit Berechtigungen pro Ordner möglich sind?",
+        "options": [
+          {
+            "text": "In einer Azure Table Storage-Tabelle mit Partitionsschlüsseln",
+            "rationale": "Table Storage enthält Schlüssel-Wert-Zeilen, keine Dateien und Ordner."
+          },
+          {
+            "text": "In einem flachen Blob-Container, der nur virtuelle Ordner nutzt",
+            "rationale": "Virtuelle Ordner sind Teil eines Blobnamens, daher lassen sich Berechtigungen nicht pro Ordner festlegen."
+          },
+          {
+            "text": "In einem Anfügeblob pro Export",
+            "rationale": "Der Blobtyp bietet weder Ordner noch ACLs."
+          },
+          {
+            "text": "In Blob Storage mit aktiviertem hierarchischem Namespace (Data Lake Storage Gen2)",
+            "rationale": "Ordner werden zu echten Objekten, und für sie lassen sich ACLs festlegen."
+          }
+        ],
+        "explanation": "Echte Ordner mit ACLs bedeuten den hierarchischen Namespace."
+      },
+      {
+        "stem": "Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“.",
+        "statements": [
+          {
+            "text": "Die Depot-Laptops könnten die gemeinsamen Tabellenkalkulationen über SMB aus einer Azure-Dateifreigabe öffnen.",
+            "rationale": "SMB funktioniert mit Windows und macOS."
+          },
+          {
+            "text": "Die Depot-Laptops könnten NFS verwenden, weil sie unter Windows und macOS laufen.",
+            "rationale": "NFS gilt nur für Linux-Clients."
+          },
+          {
+            "text": "Azure Table Storage passt gut für das Nachschlagen des Dockstatus mit Station und Dock-Nummer als Schlüssel.",
+            "rationale": "Die Station könnte der Partitionsschlüssel und die Dock-Nummer der Zeilenschlüssel sein."
+          }
+        ],
+        "explanation": "SMB für gemischte Laptops, Table Storage für Schlüsselabfragen."
+      }
+    ],
+    "id": "3.1-072",
+    "srcHash": "0203f4d7"
+  }
+]

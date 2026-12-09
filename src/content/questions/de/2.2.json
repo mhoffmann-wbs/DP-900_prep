@@ -391,7 +391,7 @@
         "rationale": "Das ist der Vorgang, Tabellen so zu gliedern, dass weniger Daten doppelt vorkommen, und kein Migrationsansatz."
       },
       {
-        "text": "Rehydration",
+        "text": "Rehydrierung",
         "rationale": "Das heißt, ein archiviertes Blob in eine schnellere Ebene zu verschieben, damit es gelesen werden kann; es ist kein Ansatz für Datenbankmigrationen."
       },
       {

@@ -1,0 +1,153 @@
+export const meta = {
+  groupId: '3.1',
+  updated: '2026-11-27',
+  tldr: 'Azure Storage speichert nicht relationale Daten in einem Speicherkonto. Blob Storage hält unstrukturierte Dateien in Containern, mit Blockblobs (block blobs), Seitenblobs (page blobs) und Anfügeblobs (append blobs) sowie den Zugriffsebenen Heiß (Hot), Kalt (Cool), „Cold“ und Archiv (Archive); wer einen hierarchischen Namespace einschaltet, erhält Data Lake Storage Gen2. Azure Files bietet Cloud-Dateifreigaben über SMB oder NFS, und Table Storage speichert Schlüssel-Wert-Zeilen, die über einen Partitionsschlüssel und einen Zeilenschlüssel identifiziert werden.',
+  objectivesCovered: ['3.1.1', '3.1.2', '3.1.3'],
+  links: [
+    { title: 'Learn: Azure Storage für nicht relationale Daten kennenlernen, Einführung', url: 'https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/1-introduction' },
+    { title: 'Learn: Azure Blob Storage kennenlernen', url: 'https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage' },
+    { title: 'Learn: Azure Data Lake Storage Gen2 kennenlernen', url: 'https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/3-azure-data-lake-gen2' },
+    { title: 'Learn: Microsoft OneLake in Fabric kennenlernen', url: 'https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/3a-one-lake' },
+    { title: 'Learn: Azure Files kennenlernen', url: 'https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/4-azure-files' },
+    { title: 'Learn: Azure Tables kennenlernen', url: 'https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/5-azure-tables' },
+    { title: 'Learn: Modulzusammenfassung', url: 'https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/8-summary' },
+  ],
+}
+
+## Das Wichtigste in Kürze
+
+Nicht alles, was ein Unternehmen aufbewahrt, passt sauber in Zeilen und Spalten. Brightspoke hat auch Fotos beschädigter E-Bikes, PDF-Rechnungen, nächtliche Sicherungsdateien, Tabellenkalkulationen mit dem Depotbestand und eine schnelle Liste, welche Docks frei sind. Der Microsoft-Kurs weist darauf hin, dass viele Anwendungen die starre Struktur einer relationalen Datenbank nicht brauchen und stattdessen **nicht relationalen** Speicher nutzen (oft **NoSQL** genannt).
+
+**Azure Storage** ist die Familie von Diensten dafür. Du erstellst ein **Speicherkonto**, einen übergeordneten Container für deine Daten in Azure, und darin kannst du drei Arten von Speicher nutzen:
+
+| Dienst | Was er speichert | Stell ihn dir so vor |
+|---|---|---|
+| **Blob Storage** | Unstrukturierte Dateien beliebiger Größe (Bilder, Dokumente, Sicherungen, Exporte) | Ein riesiger Aktenschrank für Dateien |
+| **Azure Files** | Dateien in Ordnern, die für viele Computer freigegeben sind | Ein Netzlaufwerk in der Cloud |
+| **Table Storage** | Schlüssel-Wert-Zeilen mit flexibler Form | Eine sehr einfache Nachschlagetabelle |
+
+Diese Lektion behandelt diese drei, dazu **Data Lake Storage Gen2** (Blob Storage mit echten Ordnern) und die kurze Einheit des Moduls zu **OneLake**.
+
+## Wichtige Konzepte
+
+### Azure Blob Storage
+
+**Blob** steht für **Binary Large Object**: eine Datei beliebigen Typs, die als Block von Bytes behandelt wird. Blob Storage ist der Azure-Dienst, um riesige Mengen **unstrukturierter** Daten zu speichern (Daten ohne feste Form, siehe Ziel 1.1). Anwendungen lesen und schreiben Blobs über die Azure-Blob-API.
+
+**Container.** In einem Speicherkonto liegen Blobs in **Containern**, die zusammengehörige Blobs gruppieren. Brightspoke könnte einen Container für Wartungsfotos und einen weiteren für Rechnungen haben. Wer lesen und schreiben darf, steuerst du auf Containerebene. Laut Modul ist die Anmeldung mit **Microsoft Entra ID** die empfohlene Methode, mit Berechtigungen, die über die **rollenbasierte Zugriffssteuerung (RBAC, role-based access control)** von Azure vergeben werden, ein System, das festlegt, wer welche Aktionen auf Azure-Ressourcen ausführen darf.
+
+**Virtuelle Ordner.** Du kannst ein Blob `2026/09/bike-17.jpg` nennen, und Tools zeigen dann die Ordner `2026` und `09` an. Standardmäßig sind diese Ordner aber nur ein „/“-Zeichen im Namen des Blobs. Die Ordner sind rein virtuell, sodass du für einen Ordner weder Zugriff festlegen noch Massenvorgänge ausführen kannst. (Merk dir das für den Abschnitt zum Data Lake.)
+
+**Drei Blobtypen.**
+
+| Typ | Funktionsweise | Verwendung |
+|---|---|---|
+| **Blockblob (block blob)** | Wird als Menge von Blöcken behandelt; der Block ist die kleinste Einheit, die gelesen oder geschrieben wird | Einzelne, große binäre Objekte, die sich selten ändern: Fotos, Rechnungen, Exporte |
+| **Seitenblob (page blob)** | Eine Sammlung von Seiten fester Größe (512 Byte), optimiert für zufällige Lese- und Schreibvorgänge auf einzelnen Seiten | Azure nutzt Seitenblobs für Datenträger virtueller Computer |
+| **Anfügeblob (append blob)** | Ein Blockblob, das darauf optimiert ist, nur am Ende Blöcke anzufügen; vorhandene Blöcke können nicht aktualisiert oder gelöscht werden | Protokolldateien, die nur wachsen |
+
+**Zugriffsebenen.** Nicht alle Daten werden gleich oft genutzt. Eine Ebene wägt **Speicherkosten** gegen **Zugriffskosten und Verzögerung** (Latenz) ab. Es gibt vier:
+
+| Ebene | Am besten für | Mindestverweildauer vor Gebühr für frühzeitiges Löschen | Leseverzögerung |
+|---|---|---|---|
+| **Heiße Zugriffsebene (Hot)** (der Standard) | Häufig genutzte Daten auf Hochleistungsmedien | Keine angegeben | Wenige Millisekunden |
+| **Kalte Zugriffsebene (Cool)** | Selten genutzte Daten; niedrigere Speicherkosten, höhere Zugriffskosten als bei der heißen Zugriffsebene (Hot) | 30 Tage | Wenige Millisekunden |
+| **Zugriffsebene „Cold“** | Daten, auf die selten zugegriffen wird oder die sich selten ändern, die aber schnell abrufbar sein müssen, etwa kurzfristige Sicherungen; billiger in der Speicherung und teurer im Zugriff als die kalte Zugriffsebene (Cool) | 90 Tage | Wenige Millisekunden |
+| **Archivzugriffsebene (Archive)** | Historische Daten, die aufbewahrt werden müssen, aber selten gebraucht werden; niedrigste Speicherkosten | 180 Tage | Bis zu 15 Stunden |
+
+Blobs in der Archivzugriffsebene (Archive) sind praktisch **offline**. Um eines zu lesen, änderst du zuerst seine Ebene auf Hot, Cool oder Cold. Dieser Vorgang heißt **Rehydrierung (rehydration)**, und du kannst das Blob erst lesen, wenn die Rehydrierung abgeschlossen ist. Du kannst ein Blob auch von Cool zurück auf Hot verschieben.
+
+Eine **Richtlinie zur Lebenszyklusverwaltung** automatisiert das: Anhand der Anzahl der Tage seit der letzten Änderung eines Blobs kann sie Blobs von Hot über Cool und Cold nach Archive verschieben und veraltete Blobs löschen.
+
+**Redundanz.** Azure hält Kopien deiner Daten vor. Das Modul nennt lokal redundanten Speicher (**LRS**: drei Kopien in einem Rechenzentrum), zonenredundanten Speicher (**ZRS**: Kopien in drei Verfügbarkeitszonen einer Region) und georedundante Optionen (**GRS** und **GZRS**), die asynchron in eine zweite Region kopieren, die Hunderte Kilometer entfernt liegt, dazu Varianten mit Lesezugriff (RA-GRS, RA-GZRS).
+
+### Data Lake Storage Gen2 und OneLake
+
+Ein **Data Lake** ist ein Speicher, der große Mengen Rohdaten in vielen Formaten für spätere Analysen aufnimmt (Ziel 4.1 kommt darauf zurück). **Azure Data Lake Storage Gen2** ist ein Data Lake, der in Azure Storage eingebaut ist. Er verbindet die Skalierung und Kostenkontrolle von Blob Storage, einschließlich der Zugriffsebenen und der Lebenszyklusverwaltung, mit einem **hierarchischen Dateisystem**, das mit den wichtigen Analysesystemen kompatibel ist. Azure Databricks kann sich zum Beispiel damit verbinden und riesige Datenmengen verarbeiten.
+
+Du erhältst ihn, indem du die Einstellung **hierarchischer Namespace** eines Speicherkontos einschaltest, beim Erstellen oder durch ein Upgrade eines vorhandenen Kontos. Das Upgrade ist **eine Einbahnstraße**: Zurück zu einem flachen Namespace kommst du nicht. Mit eingeschalteter Einstellung sind Ordner echte Objekte, und du kannst außerdem **Zugriffssteuerungslisten (ACLs, access control lists)** festlegen, das sind fein abgestufte Lese-, Schreib- und Ausführungsberechtigungen für einzelne Dateien und Ordner, getrennt von RBAC.
+
+(Neuere Microsoft-Dokumentation lässt das „Gen2“ weg und sagt nur Azure Data Lake Storage; das Prüfungsmodul verwendet weiterhin „Gen2“.)
+
+**OneLake** ist die nächste Einheit des Moduls. Es ist ein einziger, einheitlicher, **logischer** Data Lake für eine ganze Organisation. Jeder **Microsoft Fabric**-Mandant bekommt automatisch einen, und er baut auf Azure Data Lake Storage Gen2 auf. Das Versprechen: alle Analysedaten an einem Ort, nutzbar für mehrere Analyse-Engines, ohne sie zu verschieben oder zu kopieren. Verschiedene Teile der Organisation verwalten ihre eigenen Daten in **Arbeitsbereichen** (workspaces). OneLake speichert Tabellen in offenen Formaten (Delta Parquet oder Iceberg) und unterstützt die vorhandenen APIs und SDKs von Data Lake Storage Gen2. Du kannst es unter Windows mit dem OneLake-Datei-Explorer durchsuchen. Fabric lernst du in Ziel 4.1 richtig kennen.
+
+### Azure Files
+
+Lokale Büros nutzen oft **Dateifreigaben**: einen Ordner auf einem Computer, den andere Personen und Programme über das Netzwerk öffnen können. Das skaliert schlecht, wenn die Zahl der Nutzenden wächst oder sich die Standorte verteilen. **Azure Files** bietet Netzwerkfreigaben in der Cloud, sodass die Organisation Hardwarekosten und Wartung spart und hochverfügbaren, skalierbaren Speicher für Dateien erhält.
+
+Du erstellst Dateifreigaben in einem Speicherkonto. Du kannst Dateien über das Azure-Portal oder mit Tools wie **AzCopy** (ein Kopierprogramm für die Befehlszeile) hochladen, und der Dienst **Azure-Dateisynchronisierung (Azure File Sync)** kann lokal zwischengespeicherte Kopien freigegebener Dateien mit der Cloud abgleichen.
+
+Azure Files unterstützt zwei **Protokolle** (vereinbarte Regeln, wie Computer miteinander sprechen):
+
+| Protokoll | Genutzt von | Hinweise |
+|---|---|---|
+| **SMB** (Server Message Block) | Windows, Linux und macOS | Die übliche Wahl über Betriebssysteme hinweg |
+| **NFS** (Network File System) | Linux-Clients; unter Windows nicht unterstützt | Braucht die SSD-Medienebene und Zugriff über einen privaten Endpunkt oder einen Dienstendpunkt in einem virtuellen Netzwerk |
+
+Es gibt zwei **Medienebenen**: **HDD** (Festplatten) und **SSD** (Solid-State-Laufwerke, mit mehr Durchsatz zu einem höheren Preis). Das Modul nennt auch Größengrenzen für Freigaben und Dateien; die aktuellen Werte findest du in der verlinkten Learn-Einheit, du musst sie nicht auswendig lernen.
+
+Der wichtigste Unterschied zu Blob Storage: Azure Files verhält sich wie ein normales Laufwerk mit echten Ordnern, die Menschen von ihren Computern aus öffnen können, während Anwendungen auf Blob Storage über eine API zugreifen.
+
+### Azure Table Storage
+
+**Azure Table Storage** ist ein NoSQL-Dienst mit Tabellen aus **Schlüssel-Wert-Elementen**. Jedes Element ist eine Zeile, mit Spalten für seine Daten. Das Modul warnt: Denke nicht an eine relationale Tabelle. Der Dienst speichert **halbstrukturierte** Daten: Jede Zeile braucht einen eindeutigen Schlüssel und erhält einen **Zeitstempel** mit ihrer letzten Änderung, aber ansonsten können sich die Spalten **von Zeile zu Zeile unterscheiden**. Es gibt keine Fremdschlüssel, Beziehungen, Ansichten oder gespeicherten Prozeduren.
+
+Die Daten sind meist **denormalisiert**: Eine Zeile enthält alles über eine logische Entität (etwa eine Kundin oder einen Kunden mit mehreren Telefonnummern), statt wie in Ziel 2.1 auf mehrere Tabellen verteilt zu sein.
+
+**Der Schlüssel besteht aus zwei Teilen:**
+
+- Der **Partitionsschlüssel** wählt die **Partition**, eine Gruppe zusammengehöriger Zeilen, die gemeinsam gespeichert werden. Partitionen sind voneinander unabhängig, und eine Tabelle kann beliebig viele davon haben. Wenn du den Partitionsschlüssel in eine Suche einbeziehst, muss das System weniger prüfen, und Abfragen werden schneller.
+- Der **Zeilenschlüssel** ist innerhalb seiner Partition eindeutig. Zeilen einer Partition sind nach Zeilenschlüssel sortiert gespeichert.
+
+So können Anwendungen schnelle **Punktabfragen** (eine Zeile finden) und **Bereichsabfragen** (einen zusammenhängenden Block von Zeilen einer Partition abrufen) ausführen.
+
+| Partitionsschlüssel | Zeilenschlüssel | Status | Freie Docks |
+|---|---|---|---|
+| Harbourside | Dock-01 | ok | 4 |
+| Harbourside | Dock-02 | broken | |
+| Millbrook | Dock-01 | ok | 7 |
+
+(Erfundenes Beispiel. Beachte, dass die zweite Zeile einfach keinen Wert für freie Docks hat; Zeilen müssen nicht zueinander passen.)
+
+**Hinweis zum Status.** Laut Modul gelten dieselben Konzepte für **Azure Cosmos DB for Table**, einen neueren Dienst, der Daten im selben Schlüssel-Wert-Format speichert, mit höherer Leistung und Verfügbarkeit, globaler Verteilung und automatischen sekundären Indizes. Table Storage selbst bleibt verfügbar, und Cosmos DB lernst du in Ziel 3.2 kennen.
+
+## Bei Brightspoke
+
+- **Blob Storage**: Tomás Herrera legt Wartungsfotos und Rechnungs-PDFs in Blockblobs (block blobs) ab, ein Container pro Art, und nutzt für den laufenden Monat die heiße Zugriffsebene (Hot). Eine Richtlinie zur Lebenszyklusverwaltung verschiebt sie in die kalte Zugriffsebene (Cool), dann in die Zugriffsebene „Cold“, und nächtliche Datenbanksicherungen, die über die Aufbewahrungsfrist hinaus sind, kommen in die Archivzugriffsebene (Archive). Falls Priya Nair je eine sehr alte Sicherung braucht, muss die Sicherung erst rehydriert werden, was Stunden dauern kann.
+- **Data Lake**: Monatliche CSV- und Parquet-Exporte für die Analysen von Mei Lin liegen in einem Speicherkonto mit aktiviertem hierarchischem Namespace (Data Lake Storage Gen2), organisiert als echte Ordner nach Jahr und Monat, mit Berechtigungen pro Ordner.
+- **Azure Files**: Gemeinsam genutzte Betriebsdokumente und die Depot-Tabellen liegen in einer Dateifreigabe, die Depot-Laptops über SMB wie ein normales Laufwerk öffnen.
+- **Table Storage**: Eine einfache Abfrage „Dock-Status je Station“ nutzt die Station als Partitionsschlüssel und die Dock-Nummer als Zeilenschlüssel. Verknüpfungen (Joins) sind nicht nötig, nur schnelle Nachschlagevorgänge. (Kundenprofile, die umfangreichere Abfragen und weltweite Reichweite brauchen, liegen in Cosmos DB, Lektion 3.2.)
+
+## Azure-Dienste
+
+<Services ids={['azure-storage', 'azure-blob-storage', 'azure-data-lake-storage', 'onelake', 'azure-files', 'azure-table-storage', 'azure-file-sync']} />
+
+## Prüfungsfallen
+
+<Callout title="Blob Storage, Azure Files oder Table Storage">
+Unstrukturierte Dateien, auf die über eine API zugegriffen wird (Bilder, Sicherungen): Blob Storage. Ein Laufwerk, das Computer über SMB oder NFS einbinden: Azure Files. Schlüssel-Wert-Zeilen, die über Partitionsschlüssel und Zeilenschlüssel adressiert werden: Table Storage.
+</Callout>
+
+<Callout title="Cool, Cold und Archive im Vergleich">
+Die heiße Zugriffsebene (Hot), die kalte Zugriffsebene (Cool) und die Zugriffsebene „Cold“ werden innerhalb von Millisekunden gelesen. Die Archivzugriffsebene (Archive) ist offline: Du musst das Blob zuerst in eine andere Ebene rehydrieren (Rehydrierung, rehydration), was bis zu 15 Stunden dauern kann. Die Mindestverweildauer vor einer Gebühr für frühzeitiges Löschen beträgt 30 Tage (Cool), 90 Tage (Cold) und 180 Tage (Archive).
+</Callout>
+
+<Callout title="Blob-Ordner sind virtuell, bis du den hierarchischen Namespace aktivierst">
+Ohne ihn sieht ein „/“ im Blobnamen nur wie ein Ordner aus. Wenn du den hierarchischen Namespace aktivierst, entsteht Data Lake Storage Gen2, mit echten Ordnern und ACLs. Das Upgrade eines Kontos ist eine Einbahnstraße.
+</Callout>
+
+<Callout title="Blockblobs, Seitenblobs und Anfügeblobs">
+Blockblob (block blob): große Dateien, die sich selten ändern. Seitenblob (page blob): zufälliges Lesen und Schreiben, etwa bei Datenträgern virtueller Computer. Anfügeblob (append blob): nur am Ende anfügen, etwa bei Protokollen.
+</Callout>
+
+<Callout title="SMB oder NFS">
+SMB funktioniert unter Windows, Linux und macOS. NFS ist für Linux-Clients gedacht und wird unter Windows nicht unterstützt.
+</Callout>
+
+<Callout title="Eine Tabelle in Table Storage ist keine relationale Tabelle">
+Sie hat keine Fremdschlüssel, Verknüpfungen (Joins), Ansichten oder gespeicherten Prozeduren, und Zeilen können unterschiedliche Spalten haben. Der Schlüssel ist Partitionsschlüssel plus Zeilenschlüssel. Azure Cosmos DB for Table ist der neuere Dienst mit denselben Konzepten.
+</Callout>
+
+<Callout title="OneLake gehört zu Fabric">
+OneLake wird automatisch mit jedem Microsoft Fabric-Mandanten erstellt und baut auf Azure Data Lake Storage Gen2 auf. Du erstellst es nicht in einem Speicherkonto.
+</Callout>

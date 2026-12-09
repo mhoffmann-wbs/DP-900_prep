@@ -146,3 +146,10 @@ Report: files written, items translated, concerns by severity, the final checker
   "Silberschicht", "Goldschicht".
 - IaaS/PaaS/SaaS are "Servicemodelle" ("Servicemodell"), never "Dienstebene" (that is a tier) or "Servicestufe".
 - limitation/restriction → "Beschränkung" or "Grenze"; "Einschränkung" is only Constraint.
+
+## Rulings from wave 3.1, binding
+
+- Access tiers: "Heiße Zugriffsebene (Hot)", "Kalte Zugriffsebene (Cool)", "Zugriffsebene „Cold“", "Archivzugriffsebene (Archive)";
+  never "kälter/kalt" loosely (kalt = Cool): "Ebenen mit selteneren Zugriffen".
+- Medienebene (Azure Files SSD/HDD), Mindestverweildauer, GZRS "geozonenredundanter Speicher", Verfügbarkeitszone,
+  Dienstendpunkt, privater Endpunkt, "rollenbasierte Zugriffssteuerung (RBAC)", Rehydrierung (rehydration).

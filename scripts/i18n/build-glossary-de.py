@@ -373,6 +373,14 @@ e('early-deletion', 'early deletion (fee/penalty)', 'early deletion fee', 'Gebü
 e('performance-tier', 'standard / premium performance tier (storage account)', 'performance tier (Standard, Premium)', 'Leistungsstufe', 'concept', 'official', 'decided', 'die',
   note='"Standard-Leistungsstufe", "Premium-Leistungsstufe"; the tier names stay English.', d='Only "Premium-Leistungsstufe" is attested; Standard built the same way.', concerns=T(4))
 
+# ---------- wave 3.1 review spot check (evidence/review-w3.1-terms.json) ----------
+e('gzrs', 'geo-zone-redundant storage (GZRS)', 'geo-zone-redundant storage (GZRS)', 'geozonenredundanter Speicher (GZRS)', 'feature', 'official', 'verified', 'der', m='Geozonenredundant'.lower())
+e('availability-zone', 'availability zone', 'availability zone', 'Verfügbarkeitszone', 'concept', 'official', 'verified', 'die')
+e('service-endpoint', 'service endpoint', 'service endpoint', 'Dienstendpunkt', 'concept', 'official', 'verified', 'der')
+e('private-endpoint', 'private endpoint', 'private endpoint', 'privater Endpunkt', 'concept', 'official', 'verified', 'der', m='private Endpunkt')
+e('azure-rbac', 'Azure role-based access control (Azure RBAC)', 'Azure role-based access control (Azure RBAC)', 'rollenbasierte Zugriffssteuerung (RBAC)', 'concept', 'official', 'verified', 'die', m='rollenbasierte Zugriffssteuerung')
+e('media-tier', 'media tier (Azure Files SSD/HDD)', 'media tier (Azure Files)', 'Medienebene', 'concept', 'official', 'verified', 'die', avoid=['Medienstufe'], note='"Medienebene SSD", "Medienebene HDD".')
+
 # ---------- assemble ----------
 def sources(row):
     ev = evidence.get(row['c'], {})

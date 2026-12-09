@@ -1,0 +1,68 @@
+[
+ {
+  "en": "geo-zone-redundant storage (GZRS)",
+  "findings": [
+   {
+    "de": "Geozonenredundanter Speicher",
+    "url": "https://learn.microsoft.com/de-de/azure/storage/common/storage-redundancy",
+    "quote": "Geozonenredundanter Speicher (heading); also once \"Geo-zone-redundanter Speicher (GZRS)\"",
+    "sourceRank": 3
+   }
+  ]
+ },
+ {
+  "en": "availability zone",
+  "findings": [
+   {
+    "de": "Verfügbarkeitszone",
+    "url": "https://learn.microsoft.com/de-de/azure/storage/common/storage-redundancy",
+    "quote": "drei oder mehr Azure-Verfügbarkeitszonen",
+    "sourceRank": 3
+   }
+  ]
+ },
+ {
+  "en": "service endpoint",
+  "findings": [
+   {
+    "de": "Dienstendpunkt",
+    "url": "https://learn.microsoft.com/de-de/azure/storage/common/storage-network-security",
+    "quote": "Dienstendpunkte; Azure Storage-Dienstendpunkt",
+    "sourceRank": 3
+   }
+  ]
+ },
+ {
+  "en": "private endpoint",
+  "findings": [
+   {
+    "de": "privater Endpunkt",
+    "url": "https://learn.microsoft.com/de-de/azure/storage/files/storage-files-planning",
+    "quote": "private Endpunkte",
+    "sourceRank": 3
+   }
+  ]
+ },
+ {
+  "en": "Azure role-based access control (Azure RBAC)",
+  "findings": [
+   {
+    "de": "rollenbasierte Zugriffssteuerung",
+    "url": "https://learn.microsoft.com/de-de/azure/role-based-access-control/overview",
+    "quote": "rollenbasierte Zugriffssteuerung in Azure (Azure RBAC)",
+    "sourceRank": 3
+   }
+  ]
+ },
+ {
+  "en": "media tier (Azure Files SSD/HDD)",
+  "findings": [
+   {
+    "de": "Medienebene",
+    "url": "https://learn.microsoft.com/de-de/azure/storage/files/storage-files-planning",
+    "quote": "Azure Files bietet zwei Medienebenen: Solid-State Disk (SSD) und Festplattenlaufwerk (HDD)",
+    "sourceRank": 3
+   }
+  ]
+ }
+]

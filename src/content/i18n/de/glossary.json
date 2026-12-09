@@ -6648,5 +6648,145 @@
    "terms-w3.1-4"
   ],
   "updated": "2026-12-09"
+ },
+ {
+  "id": "gzrs",
+  "en": "geo-zone-redundant storage (GZRS)",
+  "de": "geozonenredundanter Speicher (GZRS)",
+  "kind": "feature",
+  "rule": "official",
+  "article": "der",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/storage/common/storage-redundancy",
+    "quote": "Geozonenredundanter Speicher (heading); also once \"Geo-zone-redundanter Speicher (GZRS)\"",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "availability-zone",
+  "en": "availability zone",
+  "de": "Verfügbarkeitszone",
+  "kind": "concept",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/storage/common/storage-redundancy",
+    "quote": "drei oder mehr Azure-Verfügbarkeitszonen",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "service-endpoint",
+  "en": "service endpoint",
+  "de": "Dienstendpunkt",
+  "kind": "concept",
+  "rule": "official",
+  "article": "der",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/storage/common/storage-network-security",
+    "quote": "Dienstendpunkte; Azure Storage-Dienstendpunkt",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "private-endpoint",
+  "en": "private endpoint",
+  "de": "privater Endpunkt",
+  "kind": "concept",
+  "rule": "official",
+  "article": "der",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/storage/files/storage-files-planning",
+    "quote": "private Endpunkte",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "azure-rbac",
+  "en": "Azure role-based access control (Azure RBAC)",
+  "de": "rollenbasierte Zugriffssteuerung (RBAC)",
+  "kind": "concept",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/role-based-access-control/overview",
+    "quote": "rollenbasierte Zugriffssteuerung in Azure (Azure RBAC)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "media-tier",
+  "en": "media tier (Azure Files)",
+  "de": "Medienebene",
+  "kind": "concept",
+  "rule": "official",
+  "article": "die",
+  "avoid": [
+   "Medienstufe"
+  ],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/storage/files/storage-files-planning",
+    "quote": "Azure Files bietet zwei Medienebenen: Solid-State Disk (SSD) und Festplattenlaufwerk (HDD)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "\"Medienebene SSD\", \"Medienebene HDD\".",
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
  }
 ]
