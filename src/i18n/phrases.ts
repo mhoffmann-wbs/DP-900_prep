@@ -5,6 +5,9 @@
 // Runs in plain Node too, so it has no imports.
 
 export const EXAM_PHRASES: { en: string; de: string }[] = [
+  { en: 'Each correct answer presents part of the solution.', de: 'Jede richtige Antwort ist ein Teil der Lösung.' },
+  { en: 'Each correct answer presents a part of the solution.', de: 'Jede richtige Antwort ist ein Teil der Lösung.' },
+  { en: 'Each correct answer presents a complete solution.', de: 'Jede richtige Antwort ist eine vollständige Lösung.' },
   { en: '(Select TWO.)', de: '(Wähle ZWEI aus.)' },
   { en: '(Select THREE.)', de: '(Wähle DREI aus.)' },
   {

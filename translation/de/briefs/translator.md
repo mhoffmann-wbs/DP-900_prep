@@ -66,6 +66,8 @@ feature, portal label or exam concept), keep the English term and raise a `term`
 
 | English | German |
 |---|---|
+| Each correct answer presents part of the solution. | Jede richtige Antwort ist ein Teil der Lösung. |
+| Each correct answer presents a complete solution. | Jede richtige Antwort ist eine vollständige Lösung. |
 | (Select TWO.) | (Wähle ZWEI aus.) |
 | (Select THREE.) | (Wähle DREI aus.) |
 | For each of the following statements, select Yes if the statement is true. Otherwise, select No. | Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“. |

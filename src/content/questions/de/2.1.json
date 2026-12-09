@@ -1278,7 +1278,7 @@
     "srcHash": "c998a6a1"
   },
   {
-    "stem": "Welche SQL-Anweisungen sind DDL-Anweisungen (Data Definition Language, Datendefinitionssprache)? Jede richtige Antwort stellt einen Teil der Lösung dar. (Wähle ZWEI aus.)",
+    "stem": "Welche SQL-Anweisungen sind DDL-Anweisungen (Data Definition Language, Datendefinitionssprache)? Jede richtige Antwort ist ein Teil der Lösung. (Wähle ZWEI aus.)",
     "options": [
       {
         "text": "ALTER TABLE",
@@ -1306,7 +1306,7 @@
     "srcHash": "c9b1c729"
   },
   {
-    "stem": "Welche SQL-Anweisungen sind DCL-Anweisungen (Data Control Language, Datenkontrollsprache)? Jede richtige Antwort stellt einen Teil der Lösung dar. (Wähle DREI aus.)",
+    "stem": "Welche SQL-Anweisungen sind DCL-Anweisungen (Data Control Language, Datenkontrollsprache)? Jede richtige Antwort ist ein Teil der Lösung. (Wähle DREI aus.)",
     "options": [
       {
         "text": "UPDATE",
@@ -1338,7 +1338,7 @@
     "srcHash": "b61cf775"
   },
   {
-    "stem": "Welche Aussagen beschreiben relationale Daten? Jede richtige Antwort stellt einen Teil der Lösung dar. (Wähle ZWEI aus.)",
+    "stem": "Welche Aussagen beschreiben relationale Daten? Jede richtige Antwort ist ein Teil der Lösung. (Wähle ZWEI aus.)",
     "options": [
       {
         "text": "Eine Spalte kann nur leer sein, wenn sie den Wert 0 enthält",
@@ -1366,7 +1366,7 @@
     "srcHash": "0664df6c"
   },
   {
-    "stem": "Welche Vorteile hat die Normalisierung einer Datenbank? Jede richtige Antwort stellt einen Teil der Lösung dar. (Wähle ZWEI aus.)",
+    "stem": "Welche Vorteile hat die Normalisierung einer Datenbank? Jede richtige Antwort ist ein Teil der Lösung. (Wähle ZWEI aus.)",
     "options": [
       {
         "text": "Berichte, die keine Verknüpfungen (Joins) brauchen",
@@ -1394,7 +1394,7 @@
     "srcHash": "f44c944f"
   },
   {
-    "stem": "Was sind sinnvolle Einsatzzwecke einer Ansicht? Jede richtige Antwort stellt einen Teil der Lösung dar. (Wähle ZWEI aus.)",
+    "stem": "Was sind sinnvolle Einsatzzwecke einer Ansicht? Jede richtige Antwort ist ein Teil der Lösung. (Wähle ZWEI aus.)",
     "options": [
       {
         "text": "Das Einfügen in die Tabelle rides beschleunigen",
@@ -1422,7 +1422,7 @@
     "srcHash": "c140ccf3"
   },
   {
-    "stem": "Priya überlegt, ob die stark genutzte Tabelle rides einen Index bekommen soll. Welche ZWEI Aussagen über Indizes sind richtig? Jede richtige Antwort stellt einen Teil der Lösung dar. (Wähle ZWEI aus.)",
+    "stem": "Priya überlegt, ob die stark genutzte Tabelle rides einen Index bekommen soll. Welche ZWEI Aussagen über Indizes sind richtig? Jede richtige Antwort ist ein Teil der Lösung. (Wähle ZWEI aus.)",
     "options": [
       {
         "text": "Sie beschleunigen Abfragen, die nach den indizierten Spalten filtern",
@@ -1450,7 +1450,7 @@
     "srcHash": "a66da133"
   },
   {
-    "stem": "Welche der folgenden Elemente sind neben Tabellen Datenbankobjekte? Jede richtige Antwort stellt einen Teil der Lösung dar. (Wähle DREI aus.)",
+    "stem": "Welche der folgenden Elemente sind neben Tabellen Datenbankobjekte? Jede richtige Antwort ist ein Teil der Lösung. (Wähle DREI aus.)",
     "options": [
       {
         "text": "Normalform",
@@ -1482,7 +1482,7 @@
     "srcHash": "0bc1b2b2"
   },
   {
-    "stem": "Welche Azure-Dienste verwenden T-SQL als SQL-Dialekt? Jede richtige Antwort stellt einen Teil der Lösung dar. (Wähle DREI aus.)",
+    "stem": "Welche Azure-Dienste verwenden T-SQL als SQL-Dialekt? Jede richtige Antwort ist ein Teil der Lösung. (Wähle DREI aus.)",
     "options": [
       {
         "text": "SQL Server auf virtuellen Azure-Computern",
@@ -1514,7 +1514,7 @@
     "srcHash": "06f41a6e"
   },
   {
-    "stem": "Brightspoke normalisiert die erste Tabellenkalkulation mit Fahrten. Welche ZWEI Regeln gelten? Jede richtige Antwort stellt einen Teil der Lösung dar. (Wähle ZWEI aus.)",
+    "stem": "Brightspoke normalisiert die erste Tabellenkalkulation mit Fahrten. Welche ZWEI Regeln gelten? Jede richtige Antwort ist ein Teil der Lösung. (Wähle ZWEI aus.)",
     "options": [
       {
         "text": "Tabellen nicht verknüpfen, damit sie unabhängig bleiben",
@@ -1542,7 +1542,7 @@
     "srcHash": "0e366a5c"
   },
   {
-    "stem": "Welche ZWEI SQL-Anweisungen ändern Daten, die bereits in Tabellen gespeichert sind? Jede richtige Antwort stellt einen Teil der Lösung dar. (Wähle ZWEI aus.)",
+    "stem": "Welche ZWEI SQL-Anweisungen ändern Daten, die bereits in Tabellen gespeichert sind? Jede richtige Antwort ist ein Teil der Lösung. (Wähle ZWEI aus.)",
     "options": [
       {
         "text": "SELECT",
@@ -1570,7 +1570,7 @@
     "srcHash": "bdbfb879"
   },
   {
-    "stem": "Welche ZWEI Aussagen über Schlüssel sind richtig? Jede richtige Antwort stellt einen Teil der Lösung dar. (Wähle ZWEI aus.)",
+    "stem": "Welche ZWEI Aussagen über Schlüssel sind richtig? Jede richtige Antwort ist ein Teil der Lösung. (Wähle ZWEI aus.)",
     "options": [
       {
         "text": "Ein Primärschlüssel identifiziert jede Zeile in ihrer eigenen Tabelle eindeutig",
@@ -1598,7 +1598,7 @@
     "srcHash": "0929d4df"
   },
   {
-    "stem": "Welche ZWEI Änderungen würde die referenzielle Integrität in der Datenbank von Brightspoke verhindern? Jede richtige Antwort ist Teil der Lösung. (Wähle ZWEI aus.)",
+    "stem": "Welche ZWEI Änderungen würde die referenzielle Integrität in der Datenbank von Brightspoke verhindern? Jede richtige Antwort ist ein Teil der Lösung. (Wähle ZWEI aus.)",
     "options": [
       {
         "text": "Eine Fahrt hinzufügen, die eine Kundennummer nennt, zu der es keine Zeile in riders gibt",
@@ -1626,7 +1626,7 @@
     "srcHash": "03b40eb8"
   },
   {
-    "stem": "Welche ZWEI Aussagen über DELETE und DROP sind richtig? Jede richtige Antwort ist Teil der Lösung. (Wähle ZWEI aus.)",
+    "stem": "Welche ZWEI Aussagen über DELETE und DROP sind richtig? Jede richtige Antwort ist ein Teil der Lösung. (Wähle ZWEI aus.)",
     "options": [
       {
         "text": "DELETE entfernt die Definition der Tabelle",
@@ -1654,7 +1654,7 @@
     "srcHash": "6689f842"
   },
   {
-    "stem": "Welche ZWEI Aussagen über gespeicherte Prozeduren sind richtig? Jede richtige Antwort ist Teil der Lösung. (Wähle ZWEI aus.)",
+    "stem": "Welche ZWEI Aussagen über gespeicherte Prozeduren sind richtig? Jede richtige Antwort ist ein Teil der Lösung. (Wähle ZWEI aus.)",
     "options": [
       {
         "text": "Sie laufen automatisch bei jeder Änderung einer Zeile",
@@ -1682,7 +1682,7 @@
     "srcHash": "7e93fb16"
   },
   {
-    "stem": "Welche ZWEI Zuordnungen von SQL-Dialekt und Produkt sind richtig? Jede richtige Antwort ist Teil der Lösung. (Wähle ZWEI aus.)",
+    "stem": "Welche ZWEI Zuordnungen von SQL-Dialekt und Produkt sind richtig? Jede richtige Antwort ist ein Teil der Lösung. (Wähle ZWEI aus.)",
     "options": [
       {
         "text": "PL/pgSQL und Microsoft SQL Server",
@@ -2443,7 +2443,7 @@
         "explanation": "GRANT ist eine DCL-Anweisung, die eine Berechtigung erteilt. SELECT ist die Leseberechtigung."
       },
       {
-        "stem": "Welche ZWEI SQL-Anweisungen helfen dabei, die Anforderung zu erfüllen, dass die App Fahrten lesen und hinzufügen, aber nicht ändern oder löschen darf? Jede richtige Antwort ist Teil der Lösung. (Wähle ZWEI aus.)",
+        "stem": "Welche ZWEI SQL-Anweisungen helfen dabei, die Anforderung zu erfüllen, dass die App Fahrten lesen und hinzufügen, aber nicht ändern oder löschen darf? Jede richtige Antwort ist ein Teil der Lösung. (Wähle ZWEI aus.)",
         "options": [
           {
             "text": "GRANT SELECT, INSERT ON rides TO ops_app;",
