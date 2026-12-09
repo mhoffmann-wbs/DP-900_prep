@@ -143,6 +143,25 @@ e('point-in-time-restore', 'backup / point-in-time restore', 'point-in-time rest
   m='Wiederherstellung', variants=['Point-in-Time-Wiederherstellung', 'Wiederherstellung zu einem bestimmten Zeitpunkt'],
   d='Terminology collection (rank 2) over module; English shown because three German forms circulate.', concerns=['concepts-1-11'])
 
+# Pilot 2.1 terms (evidence/pilot-2.1-terms.json)
+e('composite-key', 'composite key', 'composite key', 'zusammengesetzter Schlüssel', 'concept', 'both', 'decided', None,
+  note='Microsoft has only the compound "zusammengesetzte Primärschlüsseleinschränkung"; write "zusammengesetzter Schlüssel (composite key)".',
+  d='Standard German term; no stand-alone Microsoft quote, so decided.', concerns=['pilot-2.1-questions-a-1', 'pilot-2.1-questions-b-2'])
+e('referential-integrity', 'referential integrity', 'referential integrity', 'referenzielle Integrität', 'concept', 'official', 'verified', None,
+  avoid=['relationale Integrität'], variants=['referentielle Integrität'], d='Majority spelling on de-de SQL docs.', concerns=['pilot-2.1-questions-a-1'])
+e('trigger', 'trigger (database trigger)', 'trigger', 'Trigger', 'concept', 'keep-en', 'verified', 'der',
+  avoid=['Auslöser'], note='The DP-900 module says "gespeicherter Prozeduren und Trigger".', concerns=['pilot-2.1-questions-b-1'])
+e('constraint', 'constraint (foreign key constraint, CHECK constraint)', 'constraint', 'Einschränkung', 'concept', 'both', 'verified', None,
+  m='Einschränkung', avoid=['Fremdschlüsselbeschränkung', 'Primärschlüsselbedingung'],
+  note='Compounds: Fremdschlüsseleinschränkung, CHECK-Einschränkung. First use "Einschränkung (Constraint)", because the plain German word is ambiguous.',
+  concerns=['pilot-2.1-questions-a-3'])
+e('join', 'join (SQL JOIN, inner join)', 'join', 'Verknüpfung', 'concept', 'both', 'verified', None,
+  note='The DP-900 module says "Verknüpfungen" and "JOIN-Klausel"; the keyword JOIN stays. First use "Verknüpfung (Join)".', concerns=['pilot-2.1-questions-a-3'])
+for abbr, long in [('TCL', 'Transaction Control Language'), ('DQL', 'Data Query Language')]:
+    e(abbr.lower(), f'{long} ({abbr})', f'{long} ({abbr})', f'{abbr} ({long})', 'concept', 'keep-en', 'decided', None,
+      note='Not taught in DP-900 (the module files SELECT under DML); appears only as a distractor.', d='No German Microsoft term; keep English.',
+      concerns=['pilot-2.1-questions-a-2'])
+
 # ---------- domain 3 ----------
 for c, id, en, de in [('key-value store', 'key-value-store', 'key-value store', 'Schlüssel-Wert-Speicher'),
                       ('document database', 'document-database', 'document database', 'Dokumentdatenbank'),
@@ -287,6 +306,21 @@ for id, en, de in [('select-two', '(Select TWO.)', '(Wähle ZWEI aus.)'), ('sele
                    ('complete-the-sentence', 'Select the answer that correctly completes the sentence.', 'Wähle die Antwort, die den Satz richtig vervollständigt.'),
                    ('yes-no', 'Yes / No', 'Ja / Nein')]:
     e(id, X, en, de, 'exam-phrase', 'official', 'decided', None, d=D_UI + ' Own wording in du form; the schema test builds its German pattern from these.', concerns=['exam-phrases-1'])
+
+# ---------- app vocabulary (kind 'ui': enforced in content, not shown to learners) ----------
+e('rider', 'rider', 'rider (Brightspoke customer)', 'Kunde', 'ui', 'official', 'decided', 'der',
+  avoid=['Rider', 'Ridern', 'Riders', 'Ridernummer', 'Ridernummern', 'Fahrende', 'Fahrenden', 'Fahrender', 'Fahrer', 'Fahrern', 'Fahrers'],
+  note='Brightspoke riders are its customers: "Kunde", "Kundinnen und Kunden", "Kundschaft". The table name `riders` stays.',
+  d='Markus, 2026-12-09. "Fahrende" also names travelling communities (Jenische, Sinti), so it is banned.',
+  concerns=['pilot-2.1-flashcards-1', 'pilot-2.1-lesson-1', 'pilot-2.1-questions-a-3', 'pilot-2.1-questions-b-3', 'pilot-2.1-questions-c-3'])
+e('zero', 'zero', 'zero (the number 0)', 'die Zahl 0', 'ui', 'official', 'decided', 'die',
+  avoid=['null', 'Null'],
+  note='German "null" reads as SQL NULL, so write "0", "die Zahl 0" or "der Wert 0". NULL (the missing value) stays uppercase NULL.',
+  d='Opus, pilot 2.1: review-pilot-2.1-questions-b-1 found a distractor made defensible by "null" for zero.',
+  concerns=['review-pilot-2.1-questions-b-1', 'review-pilot-2.1-questions-b-2'])
+e('bike', 'bike', 'bike (Brightspoke e-bike)', 'E-Bike', 'ui', 'official', 'decided', 'das',
+  note='Brightspoke rents e-bikes: "E-Bike", plural "E-Bikes"; "Rad" where it reads better. Not "Bike" alone. The table name `bikes` stays.',
+  d='Opus, pilot 2.1: one word across the app.')
 
 # ---------- assemble ----------
 def sources(row):

@@ -113,7 +113,7 @@ export const de = {
 
   'sql.pg.title': 'SQL-Spielwiese',
   'sql.pg.intro':
-    'Eine echte PostgreSQL-Datenbank, die in deinem Browser läuft und mit den Fahrten, Fahrern, Stationen und Zahlungen von Brightspoke gefüllt ist. Nichts verlässt dein Gerät. Ändere, was du willst: {reset} bringt die ursprünglichen Daten zurück.',
+    'Eine echte PostgreSQL-Datenbank, die in deinem Browser läuft und mit den Fahrten, der Kundschaft, den Stationen und den Zahlungen von Brightspoke gefüllt ist. Nichts verlässt dein Gerät. Ändere, was du willst: {reset} bringt die ursprünglichen Daten zurück.',
   'sql.pg.resetDb': 'Datenbank zurücksetzen',
   'sql.pg.dialect':
     'Die Datenbanken von Microsoft nutzen einen eigenen SQL-Dialekt, Transact-SQL (T-SQL). Die grundlegenden Anweisungen aus DP-900 (SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER, DROP, Joins und Ansichten) sehen in beiden gleich aus; einige Details unterscheiden sich, zum Beispiel nutzt T-SQL TOP, wo PostgreSQL LIMIT nutzt.',

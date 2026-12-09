@@ -1,0 +1,257 @@
+export const meta = {
+  groupId: '2.1',
+  updated: '2026-11-27',
+  tldr: 'Eine relationale Datenbank (relational database) speichert jede Art von Sache in einer eigenen Tabelle aus Zeilen und Spalten, die über Schlüssel miteinander verbunden sind. Die Normalisierung (normalization) teilt die Daten so auf, dass jede Tatsache nur einmal gespeichert wird. Mit der Datenbank sprichst du in SQL: DDL legt Objekte an, DCL steuert, wer sie nutzen darf, und DML liest und ändert die Zeilen. Neben Tabellen enthalten Datenbanken auch Ansichten, gespeicherte Prozeduren und Indizes.',
+  objectivesCovered: ['2.1.1', '2.1.2', '2.1.3', '2.1.4'],
+  links: [
+    { title: 'Learn: Grundlagen relationaler Daten', url: 'https://learn.microsoft.com/de-de/training/modules/explore-relational-data-offerings/2-understand-relational-data' },
+    { title: 'Learn: Grundlagen der Normalisierung', url: 'https://learn.microsoft.com/de-de/training/modules/explore-relational-data-offerings/3-normalization' },
+    { title: 'Learn: SQL kennenlernen', url: 'https://learn.microsoft.com/de-de/training/modules/explore-relational-data-offerings/4-query-with-sql' },
+    { title: 'Learn: Datenbankobjekte beschreiben', url: 'https://learn.microsoft.com/de-de/training/modules/explore-relational-data-offerings/5-database-objects' },
+    { title: 'PostgreSQL-Handbuch: CREATE PROCEDURE', url: 'https://www.postgresql.org/docs/current/sql-createprocedure.html' },
+  ],
+}
+
+## Das Wichtigste in Kürze
+
+Die meisten Geschäftssysteme speichern ihre Daten in einer **relationalen Datenbank (relational database)**. Die Idee ist alt und einfach: Jede Art von Sache, die für das Unternehmen wichtig ist, bekommt eine eigene **Tabelle (table)**, eine Tabelle ist ein Raster aus **Zeilen (rows)** und **Spalten (columns)**, und Tabellen verweisen über **Schlüssel (keys)** aufeinander. Das Buchungssystem von Brightspoke hat eine Tabelle mit Stationen, eine mit E-Bikes, eine mit Kundschaft und eine mit Fahrten. Eine Fahrtzeile wiederholt nicht den Namen der Station, sondern speichert nur die Nummer der Station.
+
+Dieses Ziel (objective) umfasst vier Themen:
+
+1. **Was Daten relational macht**: Tabellen, Zeilen, Spalten, Datentypen und leere Werte.
+2. **Normalisierung (normalization)**: die Entwurfsregeln, die Daten so auf Tabellen verteilen, dass jede Tatsache nur einmal gespeichert wird.
+3. **SQL**: die Sprache, mit der du diese Daten definierst, absicherst, liest und änderst.
+4. **Datenbankobjekte** neben Tabellen: Ansichten, gespeicherte Prozeduren und Indizes.
+
+Hier geht es um Konzepte, nicht um ein einzelnes Produkt. Dieselben Ideen gelten in Azure SQL-Datenbank, in Azure Database for PostgreSQL oder MySQL und in der Spielwiese dieser App, in der im Browser eine echte PostgreSQL-Datenbank läuft. Du kannst jedes graue SQL-Feld auf dieser Seite ausführen und bearbeiten.
+
+## Wichtige Konzepte
+
+### Merkmale relationaler Daten
+
+Eine relationale Datenbank bildet die reale Welt als **Tabellen** ab. Jede Tabelle enthält eine Art von **Entität (entity)**: etwas, über das du Informationen festhalten willst, zum Beispiel eine Station, ein Kunde oder eine Fahrt. Die Microsoft-Schulung beschreibt das so: Sammlungen von Entitäten aus der realen Welt werden als Tabellen modelliert.
+
+- Eine **Zeile** ist eine einzelne Instanz der Entität: eine Station, ein Kunde, eine Fahrt.
+- Eine **Spalte** ist ein Attribut: der Name der Station, ihr Stadtteil, ihre Kapazität. **Jede Zeile einer Tabelle hat dieselben Spalten.**
+- Jede Spalte hat einen **Datentyp**: ganze Zahlen (`integer`), Dezimalzahlen (`numeric` oder `decimal`), Text (`varchar`, Text mit variabler Länge), Datums- und Zeitangaben. Die Datenbank lehnt Werte des falschen Typs ab, daher kann eine Kapazität nie „viel“ lauten.
+- Eine Spalte darf **leer** sein. Ein leerer Wert heißt **NULL**. NULL bedeutet „kein Wert“ oder „unbekannt“. Es ist weder die Zahl 0 noch ein leerer Text.
+
+Hier sind die Stationen von Brightspoke. Klicke auf **Ausführen**:
+
+<SqlCell sql={`SELECT station_id, name, district, capacity
+FROM stations;`} />
+
+Weil jede Zeile dieselben Spalten mit festen Typen hat, sind relationale Daten **strukturierte Daten (structured data)** (siehe Ziel 1.1). Genau diese feste Form erlaubt es einer Datenbank, Daten zuverlässig zu prüfen, zu verknüpfen und zu summieren.
+
+Die Tabelle der Reparaturen von Brightspoke zeigt NULL in der Praxis: Eine Reparatur, deren Kosten noch nicht bekannt sind, hat in der Spalte `cost` keinen Wert.
+
+<SqlCell sql={`SELECT repair_id, fault, cost
+FROM repairs
+WHERE cost IS NULL;`} />
+
+Beachte `IS NULL`: Auf „kein Wert“ kannst du nicht mit `= NULL` prüfen, denn NULL ist mit nichts gleich, nicht einmal mit einem anderen NULL.
+
+### Normalisierung und wozu sie dient
+
+Stell dir vor, Brightspoke hätte mit einer einzigen Tabellenkalkulation für Fahrten angefangen:
+
+| Fahrt | Kunde | E-Mail des Kunden | Startstation | Stadtteil der Station | Minuten |
+|---|---|---|---|---|---|
+| 1 | Gabriel Costa | gabriel.costa@example.com | University Gate | Northfield | 17 |
+| 3 | Ben Lindqvist | ben.lindqvist@example.com | Old Mill Lane | Millbrook | 39 |
+| 15 | Gabriel Costa | gabriel.costa@example.com | Market Hall | City Centre | 31 |
+
+Das funktioniert, bis sich etwas ändert. Die E-Mail-Adresse von Gabriel steht bei jeder Fahrt von Gabriel, also muss eine neue Adresse in allen diesen Zeilen geändert werden; wird eine vergessen, widersprechen sich die Daten. Eine neue Station kann erst erfasst werden, wenn jemand von dort losfährt. Und wer die einzige Fahrt einer Person löscht, verliert die Information, dass es diese Person überhaupt gibt.
+
+Die **Normalisierung** ist der Entwurfsprozess, der das behebt. Microsoft beschreibt sie als Prozess, der doppelte Daten minimiert und die Datenintegrität durchsetzt. Fachleute für Datenbanken unterscheiden mehrere Stufen, die **Normalformen**, doch für DP-900 reichen die praktischen Regeln:
+
+1. **Lege jede Entität in einer eigenen Tabelle ab**: Kunden, Stationen und Fahrten werden zu drei Tabellen.
+2. **Lege jedes einzelne Attribut in einer eigenen Spalte ab**: Vorname und Nachname, nicht „Amara Okafor“ in einer Zelle; Straße und Ort, nicht eine ganze Adresse.
+3. **Identifiziere jede Zeile mit einem Primärschlüssel (primary key)**: einer Spalte (oder Spaltenkombination), deren Wert für jede Zeile eindeutig ist, zum Beispiel `rider_id`.
+4. **Verknüpfe zusammengehörige Tabellen mit Fremdschlüsseln (foreign keys)**: Die Tabelle `rides` speichert `rider_id` und `start_station_id`, die auf die Primärschlüssel der Tabellen `riders` und `stations` verweisen.
+
+Jetzt steht die E-Mail-Adresse von Gabriel in genau einer Zeile von `riders`. Du änderst sie einmal, und jede Fahrt „sieht“ den neuen Wert, weil die Fahrten nur die Kundennummer speichern. Die folgende Verknüpfung (Join) setzt die Tabellenkalkulation bei Bedarf wieder zusammen:
+
+<SqlCell sql={`SELECT r.ride_id, ri.first_name, ri.last_name, s.name AS start_station
+FROM rides AS r
+JOIN riders AS ri ON ri.rider_id = r.rider_id
+JOIN stations AS s ON s.station_id = r.start_station_id
+WHERE r.ride_id IN (1, 3, 15)
+ORDER BY r.ride_id;`} />
+
+Drei weitere Begriffe, die in der Prüfung (exam) vorkommen:
+
+- **Zusammengesetzter Schlüssel (composite key)**: ein Schlüssel aus mehreren Spalten, deren *Kombination* eindeutig ist. In einem Bestellsystem könnte eine Bestellposition durch Bestellnummer plus Positionsnummer identifiziert werden.
+- **Referenzielle Integrität (referential integrity)**: Die Datenbank stellt sicher, dass jeder Fremdschlüsselwert zu einem vorhandenen Primärschlüssel passt. Brightspoke kann keine Fahrt für die Kundennummer 999 erfassen, weil es keine Kundennummer 999 gibt:
+
+<SqlCell error="violates foreign key constraint" sql={`INSERT INTO rides (ride_id, rider_id, bike_id, start_station_id, end_station_id, started_at, ended_at, distance_km)
+VALUES (61, 999, 1, 1, 2, '2026-09-20 08:00', '2026-09-20 08:15', 3.5);`} />
+
+- **Relationales Datenbankverwaltungssystem (relational database management system, RDBMS)**: die Software, die die Tabellen speichert und diese Regeln durchsetzt, zum Beispiel SQL Server, PostgreSQL oder MySQL.
+
+Warum normalisieren? Weniger Duplikate bedeuten **weniger Widersprüche**, **eine einzige Stelle zum Ändern** jeder Tatsache und **passende Datentypen** je Spalte, was auch das Filtern einfach macht (alle Kunden eines Stadtteils, alle E-Bikes eines Modells). Der Preis: Um eine Frage zu beantworten, musst du oft mehrere Tabellen **verknüpfen**. Das ist ein guter Tausch für Systeme, die viele kleine Änderungen erfassen (Transaktionsworkloads, Ziel 1.3). Analytische Speicher gehen oft den umgekehrten Weg und behalten etwas Duplikation, damit Berichte weniger Verknüpfungen brauchen; das lernst du in Ziel 4.1 als *Sternschema (star schema)* kennen.
+
+### Gängige SQL-Anweisungen
+
+**SQL** (Structured Query Language) ist die Standardsprache für relationale Datenbanken. Das American National Standards Institute (ANSI) hat sie 1986 genormt, die International Organization for Standardization (ISO) 1987. Seitdem haben Hersteller eigene Erweiterungen ergänzt, deshalb gibt es mehrere **Dialekte**:
+
+| Dialekt | Verwendet von |
+|---|---|
+| **Transact-SQL (T-SQL)** | Microsoft SQL Server, Azure SQL-Datenbank, Azure SQL Managed Instance, SQL Server auf virtuellen Azure-Computern |
+| **PL/pgSQL** | Prozedurale Sprache von PostgreSQL |
+| **PL/SQL** | Oracle (Procedural Language/SQL) |
+
+Die zentralen SQL-Anweisungen (statements) sehen überall gleich aus; Unterschiede zeigen sich im Detail. T-SQL schreibt zum Beispiel `SELECT TOP 5 …`, wo PostgreSQL `… LIMIT 5` schreibt.
+
+SQL-Anweisungen gehören zu drei Gruppen. Diese Tabelle solltest du dir merken:
+
+| Gruppe | Zweck | Anweisungen |
+|---|---|---|
+| **DDL** (Data Definition Language, Datendefinitionssprache) | *Objekte* anlegen, ändern und entfernen: Tabellen, Ansichten, gespeicherte Prozeduren … | `CREATE`, `ALTER`, `DROP`, `RENAME` |
+| **DCL** (Data Control Language, Datenkontrollsprache) | *Berechtigungen* für Objekte verwalten | `GRANT`, `DENY`, `REVOKE` |
+| **DML** (Data Manipulation Language, Datenbearbeitungssprache) | Die *Zeilen* in Tabellen lesen und ändern | `SELECT`, `INSERT`, `UPDATE`, `DELETE` |
+
+**DML: Zeilen lesen.** `SELECT` nennt die Spalten, `FROM` die Tabelle, `WHERE` filtert die Zeilen und `ORDER BY` sortiert sie:
+
+<SqlCell sql={`SELECT name, capacity
+FROM stations
+WHERE district = 'Harbourside'
+ORDER BY capacity DESC;`} />
+
+Eine **Verknüpfung** verbindet Tabellen, meist indem ein Fremdschlüssel der einen Tabelle mit dem Primärschlüssel der anderen abgeglichen wird. Du hast oben schon eine gesehen; `AS` gibt einer Tabelle einen kurzen **Alias**, sodass `r.ride_id` für „die Spalte ride_id der Tabelle rides“ steht.
+
+**DML: Zeilen ändern.** `INSERT` fügt Zeilen hinzu, `UPDATE` ändert sie und `DELETE` entfernt sie. Der folgende Lauf fügt eine Station ein, benennt sie um und zeigt das Ergebnis:
+
+<SqlCell sql={`INSERT INTO stations (station_id, name, district, capacity)
+VALUES (9, 'Tram Depot', 'Millbrook', 10);
+
+UPDATE stations
+SET name = 'Tram Depot East'
+WHERE station_id = 9;
+
+SELECT * FROM stations WHERE station_id = 9;`} />
+
+**Denk immer an `WHERE`.** Ohne `WHERE` ändert `UPDATE` *jede* Zeile und `DELETE` entfernt *jede* Zeile, und SQL fragt nie „Bist du sicher?“. (Jeder Lauf hier arbeitet mit einer frischen Kopie der Daten, du kannst also unbesorgt experimentieren.)
+
+**DDL: Objekte definieren.** `CREATE TABLE` definiert eine Tabelle: Name und Datentyp jeder Spalte, ob sie einen Wert haben muss (`NOT NULL`) und welche Spalte der Primärschlüssel ist. `ALTER` ändert die Struktur eines Objekts, etwa durch eine zusätzliche Spalte, und `DROP` entfernt das Objekt vollständig, samt Zeilen.
+
+<SqlCell sql={`CREATE TABLE helmets (
+  helmet_id integer PRIMARY KEY,
+  size      varchar(2) NOT NULL,
+  station_id integer REFERENCES stations (station_id)
+);
+
+ALTER TABLE helmets ADD COLUMN colour varchar(20);
+
+INSERT INTO helmets VALUES (1, 'M', 3, 'yellow');
+SELECT * FROM helmets;`} />
+
+Achte auf den Unterschied: `DELETE FROM helmets` leert die Tabelle, behält sie aber (DML); `DROP TABLE helmets` entfernt die Tabelle selbst (DDL). Ohne Sicherung (backup) ist eine mit `DROP` entfernte Tabelle weg.
+
+**DCL: Berechtigungen.** Datenbankadministratoren (database administrators) nutzen `GRANT`, um einem Benutzer eine Berechtigung zu erteilen, `REVOKE`, um eine erteilte Berechtigung wieder zu entziehen, und in T-SQL `DENY`, um sie ausdrücklich zu verbieten. Ein Beispiel in T-SQL:
+
+```sql
+GRANT SELECT, INSERT, UPDATE ON stations TO ops_app;
+REVOKE INSERT ON stations FROM ops_app;
+```
+
+(Die Spielwiese hat nur einen Benutzer und führt daher keine DCL-Beispiele aus. PostgreSQL kennt `GRANT` und `REVOKE`, aber kein `DENY`.)
+
+### Gängige Datenbankobjekte
+
+Eine Datenbank enthält mehr als Tabellen. Drei weitere **Objekte** kommen in der Prüfung vor:
+
+**Ansichten (views).** Eine Ansicht ist eine **virtuelle Tabelle**, die durch eine `SELECT`-Abfrage (query) definiert wird: Stell sie dir als gespeichertes Fenster auf Zeilen einer oder mehrerer Tabellen vor. Sie speichert die Abfrage, nicht eine Kopie der Daten, und du fragst sie ab wie eine Tabelle. Brightspoke hat eine Ansicht der Kundschaft mit aktueller Mitgliedschaft:
+
+<SqlCell sql={`SELECT first_name, last_name, plan
+FROM active_members
+WHERE plan = 'Unlimited';`} />
+
+Ansichten verbergen Komplexität (die Verknüpfung wird einmal in der Ansicht geschrieben) und können einschränken, was Benutzer sehen (nur bestimmte Spalten oder Zeilen). Eine Ansicht legst du mit `CREATE VIEW` an:
+
+<SqlCell sql={`CREATE VIEW long_rides AS
+  SELECT ride_id, rider_id, distance_km
+  FROM rides
+  WHERE distance_km >= 9;
+
+SELECT count(*) AS long_rides FROM long_rides;`} />
+
+**Gespeicherte Prozeduren (stored procedures).** Eine gespeicherte Prozedur ist eine benannte Menge von SQL-Anweisungen, die *in* der Datenbank liegt und auf Befehl ausgeführt wird, meist mit **Parametern**. Anwendungen rufen sie auf, statt die Anweisungen selbst zu senden, wodurch die Logik an einer Stelle bleibt. In T-SQL sieht sie so aus, und du führst sie mit `EXEC` aus:
+
+```sql
+CREATE PROCEDURE RetireBike @BikeID INT
+AS
+UPDATE bikes SET status = 'retired' WHERE bike_id = @BikeID;
+
+EXEC RetireBike 3;
+```
+
+PostgreSQL schreibt dieselbe Idee anders und führt sie mit `CALL` aus, was du hier ausprobieren kannst:
+
+<SqlCell sql={`CREATE PROCEDURE retire_bike(id integer)
+LANGUAGE sql
+AS $$
+  UPDATE bikes SET status = 'retired' WHERE bike_id = id;
+$$;
+
+CALL retire_bike(3);
+SELECT bike_id, status FROM bikes WHERE bike_id = 3;`} />
+
+Dialekte erlauben außerdem **Trigger**, also Code, der automatisch ausgeführt wird, wenn sich Zeilen ändern. Für DP-900 genügt es zu wissen, dass es sie gibt: Sie sind Anwendungscode, der in der Datenbank gespeichert ist.
+
+**Indizes (indexes).** Ein Index hilft der Datenbank, Zeilen schnell zu finden, wie das Register hinten in einem Buch: eine sortierte Kopie einer oder mehrerer Spalten mit Verweisen auf die passenden Zeilen, sodass die Datenbank nicht die ganze Tabelle lesen muss. Du legst ihn auf einer Spalte an, nach der du oft filterst:
+
+<SqlCell sql={`CREATE INDEX idx_rides_bike ON rides (bike_id);
+
+SELECT ride_id, started_at
+FROM rides
+WHERE bike_id = 3;`} />
+
+Indizes sind nicht umsonst. Jeder **braucht Speicherplatz**, und jedes `INSERT`, `UPDATE` und `DELETE` muss auch **die Indizes aktualisieren**, was das Schreiben verlangsamt. In einer winzigen Tabelle ignoriert die Datenbank den Index unter Umständen und liest einfach jede Zeile. Ein guter Entwurf wägt schnelleres Lesen gegen langsameres Schreiben ab.
+
+## Bei Brightspoke
+
+Das Buchungssystem von Brightspoke ist eine Bilderbuch-Datenbank im normalisierten Zustand. Öffne in der [SQL-Spielwiese](/explore/sql) die Liste **Tabellen**, um sie dir anzusehen:
+
+- **Entitäten in eigenen Tabellen**: `stations`, `bikes`, `riders`, `plans`, `memberships`, `rides`, `payments` und `repairs`.
+- **Primärschlüssel** in jeder Tabelle (`station_id`, `rider_id` …) und **Fremdschlüssel**, die sie verknüpfen: Eine Fahrt verweist auf ihre Kundin oder ihren Kunden, das E-Bike und zwei Stationen; eine Zahlung verweist auf ihre Fahrt.
+- **Einschränkungen (Constraints)**, die die Daten sauber halten: Stationsnamen sind eindeutig, jede Kundin und jeder Kunde braucht eine E-Mail-Adresse, und eine Zahlung kann nicht ohne ihre Fahrt existieren.
+- **Eine Ansicht**, `active_members`, die Kundschaft, Mitgliedschaften und Tarife verknüpft, damit das Support-Team das nicht selbst tun muss.
+- **Indizes** auf `rides.rider_id` und `rides.started_at`, weil die App ständig die letzten Fahrten einer Kundin oder eines Kunden nachschlägt.
+- **DCL** in der Produktion: Das Konto der mobilen App darf Fahrten mit `SELECT` lesen und mit `INSERT` anlegen, aber niemals etwas mit `DROP` entfernen; diese Berechtigung hat nur der Datenbankadministrator.
+
+## Azure-Dienste
+
+Jeder relationale Datenbankdienst in Azure spricht SQL und unterstützt diese Konzepte. Ziel 2.2 vergleicht sie.
+
+<Services ids={['azure-sql-database', 'azure-sql-managed-instance', 'sql-server-on-azure-vms', 'azure-database-for-postgresql', 'azure-database-for-mysql']} />
+
+## Prüfungsfallen
+
+<Callout title="DDL, DML oder DCL? Frage, worauf die Anweisung wirkt">
+Objekte (Tabellen, Ansichten) → DDL: `CREATE`, `ALTER`, `DROP`, `RENAME`. Zeilen → DML: `SELECT`, `INSERT`, `UPDATE`, `DELETE`. Berechtigungen → DCL: `GRANT`, `DENY`, `REVOKE`. `SELECT` liest nur, ist aber trotzdem DML.
+</Callout>
+
+<Callout title="DELETE entfernt Zeilen; DROP entfernt die Tabelle">
+`DELETE` ist DML und lässt eine leere Tabelle zurück. `DROP` ist DDL und entfernt das Objekt, seine Zeilen und seine Definition.
+</Callout>
+
+<Callout title="Ohne WHERE sind alle Zeilen betroffen">
+Ein `UPDATE` oder `DELETE` ohne `WHERE`-Klausel wirkt auf die ganze Tabelle.
+</Callout>
+
+<Callout title="Bei der Normalisierung geht es um Duplikate und Integrität, nicht um Geschwindigkeit">
+Die Normalisierung verringert doppelte Daten und Widersprüche. Meist bedeutet sie mehr Verknüpfungen (Joins), macht also Berichtsabfragen nicht schneller; analytische Modelle denormalisieren oft absichtlich.
+</Callout>
+
+<Callout title="Eine Ansicht speichert eine Abfrage, keine Daten">
+Eine Ansicht ist eine virtuelle Tabelle. Wenn du sie abfragst, wird ihr `SELECT` auf den zugrunde liegenden Tabellen ausgeführt.
+</Callout>
+
+<Callout title="Indizes: schnelleres Lesen, langsameres Schreiben">
+Ein Index beschleunigt Abfragen, die nach seinen Spalten filtern, kostet aber Speicherplatz und verlangsamt Einfügen, Ändern und Löschen.
+</Callout>
+
+<Callout title="Primärschlüssel und Fremdschlüssel">
+Ein Primärschlüssel identifiziert eine Zeile in ihrer eigenen Tabelle eindeutig. Ein Fremdschlüssel speichert den Primärschlüssel einer anderen Tabelle, um die beiden zu verknüpfen. Ein Schlüssel aus mehreren Spalten ist ein zusammengesetzter Schlüssel (composite key).
+</Callout>

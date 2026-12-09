@@ -6,7 +6,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { GUIDES, GUIDES_DE } from '../content/guides'
-import { LESSONS, LESSONS_DE } from '../content/lessons'
+import { LESSONS, LESSONS_DE, REQUIRED_SECTIONS_DE } from '../content/lessons'
 import { WALKTHROUGH_BY_ID, WALKTHROUGHS_DE } from '../content/walkthroughs'
 
 /** A link target, with the German Learn locale treated as the English page. */
@@ -36,6 +36,10 @@ describe('German lessons', () => {
     expect(en, `no English lesson ${groupId}`).toBeDefined()
     expect(de.meta.objectivesCovered).toEqual(en!.meta.objectivesCovered)
     expect(targets(de.meta.links)).toEqual(targets(en!.meta.links))
+    const source = deSource('lessons', `${groupId}.mdx`)
+    const positions = REQUIRED_SECTIONS_DE.map((heading) => source.indexOf(`\n${heading}\n`))
+    expect(REQUIRED_SECTIONS_DE.filter((_, i) => positions[i]! < 0), 'missing sections').toEqual([])
+    expect(positions, 'sections out of order').toEqual([...positions].sort((a, b) => a - b))
   })
 
   it('has one German file per loaded lesson', () => expect(deFiles('lessons').length).toBe(LESSONS_DE.size))

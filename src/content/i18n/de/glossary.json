@@ -2696,6 +2696,193 @@
   "updated": "2026-12-09"
  },
  {
+  "id": "composite-key",
+  "en": "composite key",
+  "de": "zusammengesetzter Schlüssel",
+  "kind": "concept",
+  "rule": "both",
+  "article": null,
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [],
+  "status": "decided",
+  "note": "Microsoft has only the compound \"zusammengesetzte Primärschlüsseleinschränkung\"; write \"zusammengesetzter Schlüssel (composite key)\".",
+  "decision": "Standard German term; no stand-alone Microsoft quote, so decided.",
+  "concerns": [
+   "pilot-2.1-questions-a-1",
+   "pilot-2.1-questions-b-2"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "referential-integrity",
+  "en": "referential integrity",
+  "de": "referenzielle Integrität",
+  "kind": "concept",
+  "rule": "official",
+  "article": null,
+  "avoid": [
+   "relationale Integrität"
+  ],
+  "variants": [
+   "referentielle Integrität"
+  ],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/sql/relational-databases/tables/primary-and-foreign-key-constraints",
+    "quote": "Die Einschränkung erzwingt die referenzielle Integrität, indem sichergestellt wird, dass Änderungen an Daten in der Primärschlüsseltabelle nicht möglich sind, wenn diese Änderungen dazu führen, dass der Link zu Daten in der Fremdschlüsseltabelle ungültig wird.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/sql/relational-databases/triggers/dml-triggers",
+    "quote": "die referenzielle Integrität (RI) sollte durch `FOREIGN KEY` Einschränkungen erzwungen werden.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": "Majority spelling on de-de SQL docs.",
+  "concerns": [
+   "pilot-2.1-questions-a-1"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "trigger",
+  "en": "trigger",
+  "de": "Trigger",
+  "kind": "concept",
+  "rule": "keep-en",
+  "article": "der",
+  "avoid": [
+   "Auslöser"
+  ],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-relational-data-offerings/4-query-with-sql",
+    "quote": "Diese Implementierung umfasst proprietäre Erweiterungen zum Schreiben gespeicherter Prozeduren und Trigger (Anwendungscode, der in der Datenbank gespeichert werden kann) und das Verwalten von Benutzerkonten.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/sql/relational-databases/triggers/dml-triggers",
+    "quote": "Der DML-Trigger ist ein spezieller Typ gespeicherter Prozedur, der automatisch wirksam wird, wenn ein DML-Ereignis (Data Manipulation Language) stattfindet, das sich auf die im Trigger definierte Tabelle oder Ansicht auswirkt.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "The DP-900 module says \"gespeicherter Prozeduren und Trigger\".",
+  "decision": null,
+  "concerns": [
+   "pilot-2.1-questions-b-1"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "constraint",
+  "en": "constraint",
+  "de": "Einschränkung",
+  "kind": "concept",
+  "rule": "both",
+  "article": null,
+  "avoid": [
+   "Fremdschlüsselbeschränkung",
+   "Primärschlüsselbedingung"
+  ],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/sql/relational-databases/tables/primary-and-foreign-key-constraints",
+    "quote": "Primärschlüssel und Fremdschlüssel sind zwei Typen von Einschränkungen, die zum Erzwingen der Datenintegrität in SQL Server-Tabellen verwendet werden können.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/sql/relational-databases/tables/unique-constraints-and-check-constraints",
+    "quote": "`CHECK`-Einschränkungen erzwingen die Domänenintegrität, indem sie die Werte begrenzen, die in einer oder mehreren Spalten zulässig sind.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "Compounds: Fremdschlüsseleinschränkung, CHECK-Einschränkung. First use \"Einschränkung (Constraint)\", because the plain German word is ambiguous.",
+  "decision": null,
+  "concerns": [
+   "pilot-2.1-questions-a-3"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "join",
+  "en": "join",
+  "de": "Verknüpfung",
+  "kind": "concept",
+  "rule": "both",
+  "article": null,
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-relational-data-offerings/4-query-with-sql",
+    "quote": "Sie können auch SELECT-Anweisungen ausführen, die Daten aus mehreren Tabellen mithilfe einer **JOIN-Klausel** abrufen. Verknüpfungen geben an, wie die Zeilen in einer Tabelle mit Zeilen in der anderen verknüpft sind, um zu bestimmen, welche Daten zurückgegeben werden sollen.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/sql/relational-databases/performance/joins",
+    "quote": "Logische Verknüpfungsvorgänge umfassen: - Innere Verknüpfungen - Linke, rechte und vollständig äußere Joins - Kreuzprodukte ... **Inner Joins** können entweder in der `FROM`- oder der `WHERE`-Klausel angegeben werden.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "The DP-900 module says \"Verknüpfungen\" and \"JOIN-Klausel\"; the keyword JOIN stays. First use \"Verknüpfung (Join)\".",
+  "decision": null,
+  "concerns": [
+   "pilot-2.1-questions-a-3"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "tcl",
+  "en": "Transaction Control Language (TCL)",
+  "de": "TCL (Transaction Control Language)",
+  "kind": "concept",
+  "rule": "keep-en",
+  "article": null,
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [],
+  "status": "decided",
+  "note": "Not taught in DP-900 (the module files SELECT under DML); appears only as a distractor.",
+  "decision": "No German Microsoft term; keep English.",
+  "concerns": [
+   "pilot-2.1-questions-a-2"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "dql",
+  "en": "Data Query Language (DQL)",
+  "de": "DQL (Data Query Language)",
+  "kind": "concept",
+  "rule": "keep-en",
+  "article": null,
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [],
+  "status": "decided",
+  "note": "Not taught in DP-900 (the module files SELECT under DML); appears only as a distractor.",
+  "decision": "No German Microsoft term; keep English.",
+  "concerns": [
+   "pilot-2.1-questions-a-2"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
   "id": "key-value-store",
   "en": "key-value store",
   "de": "Schlüssel-Wert-Speicher",
@@ -5670,6 +5857,81 @@
   "concerns": [
    "exam-phrases-1"
   ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "rider",
+  "en": "rider (Brightspoke customer)",
+  "de": "Kunde",
+  "kind": "ui",
+  "rule": "official",
+  "article": "der",
+  "avoid": [
+   "Rider",
+   "Ridern",
+   "Riders",
+   "Ridernummer",
+   "Ridernummern",
+   "Fahrende",
+   "Fahrenden",
+   "Fahrender",
+   "Fahrer",
+   "Fahrern",
+   "Fahrers"
+  ],
+  "variants": [],
+  "objectives": [],
+  "sources": [],
+  "status": "decided",
+  "note": "Brightspoke riders are its customers: \"Kunde\", \"Kundinnen und Kunden\", \"Kundschaft\". The table name `riders` stays.",
+  "decision": "Markus, 2026-12-09. \"Fahrende\" also names travelling communities (Jenische, Sinti), so it is banned.",
+  "concerns": [
+   "pilot-2.1-flashcards-1",
+   "pilot-2.1-lesson-1",
+   "pilot-2.1-questions-a-3",
+   "pilot-2.1-questions-b-3",
+   "pilot-2.1-questions-c-3"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "zero",
+  "en": "zero (the number 0)",
+  "de": "die Zahl 0",
+  "kind": "ui",
+  "rule": "official",
+  "article": "die",
+  "avoid": [
+   "null",
+   "Null"
+  ],
+  "variants": [],
+  "objectives": [],
+  "sources": [],
+  "status": "decided",
+  "note": "German \"null\" reads as SQL NULL, so write \"0\", \"die Zahl 0\" or \"der Wert 0\". NULL (the missing value) stays uppercase NULL.",
+  "decision": "Opus, pilot 2.1: review-pilot-2.1-questions-b-1 found a distractor made defensible by \"null\" for zero.",
+  "concerns": [
+   "review-pilot-2.1-questions-b-1",
+   "review-pilot-2.1-questions-b-2"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "bike",
+  "en": "bike (Brightspoke e-bike)",
+  "de": "E-Bike",
+  "kind": "ui",
+  "rule": "official",
+  "article": "das",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [],
+  "status": "decided",
+  "note": "Brightspoke rents e-bikes: \"E-Bike\", plural \"E-Bikes\"; \"Rad\" where it reads better. Not \"Bike\" alone. The table name `bikes` stays.",
+  "decision": "Opus, pilot 2.1: one word across the app.",
+  "concerns": [],
   "updated": "2026-12-09"
  }
 ]

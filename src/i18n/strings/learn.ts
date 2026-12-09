@@ -174,7 +174,7 @@ export const de = {
     'Die Prüfung hat keine Praxisaufgaben, deshalb bekommst du Werkzeuge, mit denen die Konzepte hängen bleiben: eine echte Datenbank zum Ausprobieren von SQL, Simulatoren zum Spielen und schnelle Drills, um den richtigen Dienst zu wählen. Nur die optionalen Anleitungen brauchen ein Azure- oder Fabric-Konto.',
   'learn.explore.sql.title': 'SQL-Spielwiese',
   'learn.explore.sql.text':
-    'Eine echte PostgreSQL-Datenbank in deinem Browser mit den Fahrten, Fahrern, Stationen und Zahlungen von Brightspoke. Abfragen, ändern, zurücksetzen.',
+    'Eine echte PostgreSQL-Datenbank in deinem Browser mit den Fahrten, der Kundschaft, den Stationen und den Zahlungen von Brightspoke. Abfragen, ändern, zurücksetzen.',
   'learn.explore.exercises.title': 'SQL-Übungen',
   'learn.explore.exercises.text':
     'Aufgaben auf derselben Datenbank, automatisch geprüft: abfragen, ändern, Tabellen und Ansichten anlegen und das Sternschema zusammenfassen.',

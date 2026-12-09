@@ -1,0 +1,104 @@
+[
+  {
+    "front": "Zeile oder Spalte: eine Station in der Tabelle `stations`? Und ihre Kapazität?",
+    "back": "Eine Zeile ist eine Instanz der Entität, also ist eine Station eine Zeile. Eine Spalte ist ein Attribut, also ist die Kapazität eine Spalte. Jede Zeile einer Tabelle hat dieselben Spalten, jeweils mit einem Datentyp.",
+    "id": "2.1-c01",
+    "srcHash": "e838526b"
+  },
+  {
+    "front": "Die Kosten einer Reparatur sind noch nicht bekannt. Wie hält eine relationale Tabelle das fest, und wie findest du diese Zeilen?",
+    "back": "Die Zelle `cost` enthält NULL, also keinen Wert oder einen unbekannten. Es ist weder die Zahl 0 noch eine leere Zeichenfolge. Teste mit `WHERE cost IS NULL`, denn `= NULL` trifft nie zu: NULL ist mit nichts gleich.",
+    "id": "2.1-c02",
+    "srcHash": "19f5802d"
+  },
+  {
+    "front": "Warum heißen relationale Daten strukturierte Daten?",
+    "back": "Jede Zeile hat dieselben Spalten, und jede Spalte hat einen festen Datentyp. Die Datenbank weist falsche Werte ab, etwa „viele“ in einer Kapazitätsspalte. So kann sie Daten zuverlässig prüfen, verknüpfen und summieren.",
+    "id": "2.1-c03",
+    "srcHash": "e17ff0cc"
+  },
+  {
+    "front": "Was bewirkt ein Fremdschlüssel in `rides.rider_id`?",
+    "back": "Er speichert den Primärschlüssel einer Zeile in `riders` und verknüpft so die beiden Tabellen. Eine Fahrtzeile enthält die Nummer der Kundin oder des Kunden, statt deren Daten zu wiederholen. Die referenzielle Integrität lehnt dann eine Fahrt für eine nicht vorhandene Kundin oder einen nicht vorhandenen Kunden ab.",
+    "id": "2.1-c04",
+    "srcHash": "161bbadc"
+  },
+  {
+    "front": "Welches Problem löst die Normalisierung, und was kostet sie?",
+    "back": "Sie minimiert Duplikate und erzwingt Integrität: Eine Tatsache wie die E-Mail-Adresse einer Kundin oder eines Kunden steht in nur einer Zeile und kann sich nicht widersprechen. Der Preis sind mehr Verknüpfungen (Joins). Es geht um Integrität, nicht um schnellere Berichtsabfragen.",
+    "id": "2.1-c05",
+    "srcHash": "00a8ebea"
+  },
+  {
+    "front": "Gabriels E-Mail-Adresse steht in jeder Fahrtzeile, und bei einer Aktualisierung wurde eine Zeile übersehen. Was ist am Entwurf schiefgelaufen?",
+    "back": "Die Daten waren nicht normalisiert. Die E-Mail-Adresse einer Kundin oder eines Kunden gehört in eine Zeile einer Tabelle `riders`, und die Fahrten speichern nur den Schlüssel der Person. Durch Duplikate konnten sich die Daten widersprechen.",
+    "id": "2.1-c06",
+    "srcHash": "68837f04"
+  },
+  {
+    "front": "Nenne die vier praktischen Normalisierungsregeln.",
+    "back": "Gib jeder Entität eine eigene Tabelle, jedem einzelnen Attribut eine eigene Spalte, identifiziere jede Zeile mit einem Primärschlüssel und verknüpfe zusammengehörige Tabellen mit Fremdschlüsseln. „Amara Okafor“ in einer Zelle verletzt die zweite Regel.",
+    "id": "2.1-c07",
+    "srcHash": "2196059a"
+  },
+  {
+    "front": "Zusammengesetzter Schlüssel oder Fremdschlüssel: Bestellnummer plus Positionsnummer identifizieren zusammen eine Bestellposition?",
+    "back": "Zusammengesetzter Schlüssel (composite key): ein Schlüssel aus mehreren Spalten, deren Kombination eindeutig ist. Ein Fremdschlüssel ist etwas anderes. Er speichert den Primärschlüssel einer anderen Tabelle, um zwei Tabellen zu verknüpfen.",
+    "id": "2.1-c08",
+    "srcHash": "5b8e42d4"
+  },
+  {
+    "front": "DDL, DML oder DCL: `GRANT SELECT ON rides TO ops_app`?",
+    "back": "DCL. Es verwaltet Berechtigungen. `GRANT`, `DENY` und `REVOKE` gehören zu DCL, `CREATE`, `ALTER` und `DROP` zu DDL, `SELECT`, `INSERT`, `UPDATE` und `DELETE` zu DML. PostgreSQL kennt kein `DENY`.",
+    "id": "2.1-c09",
+    "srcHash": "9d3d5395"
+  },
+  {
+    "front": "DDL, DML oder DCL: `SELECT * FROM stations`?",
+    "back": "DML. Es wirkt auf Zeilen. `SELECT` liest nur und ändert nichts, gehört aber trotzdem zur Data Manipulation Language, zusammen mit `INSERT`, `UPDATE` und `DELETE`.",
+    "id": "2.1-c10",
+    "srcHash": "1b7b256c"
+  },
+  {
+    "front": "DELETE oder DROP: Was lässt eine leere Tabelle zurück?",
+    "back": "`DELETE FROM helmets` ist DML und entfernt Zeilen, behält aber die Tabelle. `DROP TABLE helmets` ist DDL und entfernt die Tabelle selbst, mit Zeilen und Definition. Ohne Sicherung ist eine so entfernte Tabelle verloren.",
+    "id": "2.1-c11",
+    "srcHash": "5463a1bc"
+  },
+  {
+    "front": "Was passiert, wenn du `UPDATE bikes SET status = 'retired'` ohne `WHERE` ausführst?",
+    "back": "Jede Zeile in `bikes` wird geändert, und SQL fragt nicht „Bist du sicher?“. Dasselbe gilt für `DELETE` ohne `WHERE`. Ergänze `WHERE bike_id = 3`, um eine einzelne Zeile zu treffen.",
+    "id": "2.1-c12",
+    "srcHash": "d73dd0d2"
+  },
+  {
+    "front": "T-SQL oder PL/pgSQL: Welchen Dialekt verwenden SQL Server und Azure SQL-Datenbank?",
+    "back": "Transact-SQL (T-SQL). PL/pgSQL ist die prozedurale Sprache von PostgreSQL und PL/SQL die von Oracle. Die Kernanweisungen sehen überall gleich aus. T-SQL schreibt `SELECT TOP 5`, wo PostgreSQL `LIMIT 5` schreibt.",
+    "id": "2.1-c13",
+    "srcHash": "123eeffd"
+  },
+  {
+    "front": "Ansicht, gespeicherte Prozedur oder Index: ein gespeichertes `SELECT`, das der Support wie eine Tabelle abfragt?",
+    "back": "Eine Ansicht, eine virtuelle Tabelle, die durch eine Abfrage definiert ist. Sie speichert die Abfrage, nicht eine Kopie der Daten, und verbirgt Komplexität wie Verknüpfungen (Joins). Eine gespeicherte Prozedur ist benanntes SQL, das du auf Befehl ausführst, und ein Index beschleunigt Suchvorgänge.",
+    "id": "2.1-c14",
+    "srcHash": "484e1dd0"
+  },
+  {
+    "front": "Die App von Brightspoke sucht oft die letzten Fahrten einer Kundin oder eines Kunden heraus, und das ist langsam. Welches Objekt hilft, und was kostet es?",
+    "back": "Ein Index auf der Spalte, wie das Register hinten in einem Buch. Er beschleunigt Lesezugriffe, braucht aber Speicherplatz und verlangsamt `INSERT`, `UPDATE` und `DELETE`, weil der Index mit aktualisiert werden muss.",
+    "id": "2.1-c15",
+    "srcHash": "cc3b377f"
+  },
+  {
+    "front": "Wie führst du in T-SQL eine gespeicherte Prozedur aus?",
+    "back": "Mit `EXEC`, zum Beispiel `EXEC RetireBike 3`. PostgreSQL verwendet `CALL`. Eine gespeicherte Prozedur ist eine benannte Folge von SQL-Anweisungen in der Datenbank, meist mit Parametern. Anwendungen rufen sie auf, statt die Anweisungen zu senden.",
+    "id": "2.1-c16",
+    "srcHash": "d9b420d2"
+  },
+  {
+    "front": "Liest die Abfrage einer Ansicht eine gespeicherte Kopie der Daten?",
+    "back": "Nein. Eine Ansicht speichert nur ihre `SELECT`-Abfrage. Fragst du sie ab, läuft diese Abfrage auf den zugrunde liegenden Tabellen, daher sind die Ergebnisse immer aktuell. Eine Ansicht kann auch einschränken, welche Spalten oder Zeilen Nutzer sehen.",
+    "id": "2.1-c17",
+    "srcHash": "f8a096a7"
+  }
+]

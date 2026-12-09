@@ -94,7 +94,7 @@ export function duplicateStems(items: Item[]): string[] {
   return problems
 }
 
-const LETTER_REF = /\b([Oo]ption|[Aa]nswer|[Cc]hoice)\s+[A-F]\b|\([A-F]\)|\b[A-F]\)\s/
+const LETTER_REF = /\b([Oo]ption|[Aa]nswer|[Cc]hoice|Antwort|Auswahl)\s+[A-F]\b|\([A-F]\)|\b[A-F]\)\s/
 
 function explanationTexts(q: Item | CasePart): string[] {
   switch (q.kind) {

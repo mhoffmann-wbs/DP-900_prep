@@ -7,6 +7,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { CATALOG_FILES } from './catalog-items.ts'
+import { missingPhrases } from './phrases.ts'
 import { applyOverlay, overlayProblems, textLeaves, type Overlay } from './overlay.ts'
 
 export interface GlossaryTerm {
@@ -53,16 +54,16 @@ export function containsTerm(text: string, term: string): boolean {
 const readJson = (path: string): unknown => JSON.parse(readFileSync(path, 'utf8'))
 const asList = <T>(value: T | T[]): T[] => (Array.isArray(value) ? value : [value])
 
+/** `code` spans in a text, sorted: SQL and identifiers in backticks stay exactly as in English. */
+export const codeSpans = (text: string) => [...text.matchAll(/`([^`]+)`/g)].map((m) => m[1]!).sort()
+
 /** Text that probably wasn't translated: identical to English and more than a few words. */
 const looksUntranslated = (en: string, de: string) => en === de && en.trim().split(/\s+/).length > 3
 
-export function checkTranslation(contentDir: string): CheckReport {
+/** Overlay checks bound to a glossary; problems collect in `errors` and `warnings`. */
+export function overlayChecker(glossary: GlossaryTerm[]) {
   const errors: string[] = []
   const warnings: string[] = []
-  const coverage: AreaCoverage[] = []
-
-  const glossaryPath = join(contentDir, 'i18n/de/glossary.json')
-  const glossary = readJson(glossaryPath) as GlossaryTerm[]
   const unsettled = new Set(glossary.filter((g) => g.status === 'proposed' || g.status === 'disputed').map((g) => g.de))
   const banned = glossary.flatMap((g) => g.avoid.map((word) => ({ word, entry: g })))
   /** Terms the glossary keeps in English: identical text is right for them, not a miss. */
@@ -97,10 +98,27 @@ export function checkTranslation(contentDir: string): CheckReport {
     const en = new Map(textLeaves(base))
     for (const [path, text] of textLeaves(result.value)) {
       lintText(`${at} ${path}`, text)
+      for (const phrase of missingPhrases(en.get(path) ?? '', text)) errors.push(`${at} ${path}: must contain "${phrase}"`)
+      const slots = (t: string) => (t.match(/\{\{\d\}\}/g) ?? []).join('')
+      if (slots(en.get(path) ?? '') !== slots(text)) errors.push(`${at} ${path}: blanks must stay {{1}}, {{2}} … in the English order`)
+      const enCode = codeSpans(en.get(path) ?? '')
+      const deCode = codeSpans(text)
+      if (enCode.join('\u0000') !== deCode.join('\u0000')) {
+        errors.push(`${at} ${path}: code spans differ from English (English: ${enCode.map((c) => `\`${c}\``).join(' ') || 'none'})`)
+      }
       if (!keptEnglish.has(text) && looksUntranslated(en.get(path) ?? '', text)) warnings.push(`${at} ${path}: still in English`)
     }
     return 'translated'
   }
+
+
+  return { errors, warnings, lintText, checkOverlay }
+}
+
+export function checkTranslation(contentDir: string): CheckReport {
+  const coverage: AreaCoverage[] = []
+  const glossary = readJson(join(contentDir, 'i18n/de/glossary.json')) as GlossaryTerm[]
+  const { errors, warnings, lintText, checkOverlay } = overlayChecker(glossary)
 
   // Blueprint and service catalog: TypeScript in English, projected onto overlay items (catalog-items.ts).
   for (const [file, items] of Object.entries(CATALOG_FILES)) {

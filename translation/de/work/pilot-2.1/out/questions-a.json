@@ -1,0 +1,752 @@
+[
+  {
+    "stem": "Brightspoke braucht eine Liste der Fahrten mit dem Namen der Station, an der jede Fahrt begonnen hat, sortiert nach Fahrtnummer. Vervollständige die Abfrage.",
+    "explanation": "JOIN verbindet die Zeilen zweier Tabellen über eine passende Spalte, hier die Stations-ID. ORDER BY sortiert das Ergebnis. WHERE filtert Zeilen, statt sie zu sortieren, und SORT ist keine SQL-Klausel.",
+    "id": "2.1-001",
+    "srcHash": "f65f577c"
+  },
+  {
+    "stem": "Was stellt eine einzelne Zeile in Brightspokes Tabelle riders dar?",
+    "options": [
+      {
+        "text": "Ein Attribut, etwa die E-Mail-Adresse, aufgelistet für jede Kundin und jeden Kunden",
+        "rationale": "Das beschreibt eine Spalte, die ein Attribut für alle Zeilen enthält."
+      },
+      {
+        "text": "Die Regel, die verhindert, dass zwei Kunden dieselbe E-Mail-Adresse haben",
+        "rationale": "Das ist eine Einschränkung (Constraint) für eine Spalte, keine Zeile."
+      },
+      {
+        "text": "Ein Verweis von der Tabelle riders auf die Tabelle rides",
+        "rationale": "Beziehungen zwischen Tabellen entstehen über Schlüssel, nicht über eine Zeile."
+      },
+      {
+        "text": "Eine Kundin oder ein Kunde mit je einem Wert für jede Spalte der Tabelle",
+        "rationale": "Eine Zeile ist eine Instanz der Entität, die die Tabelle beschreibt, hier eine Kundin oder ein Kunde."
+      }
+    ],
+    "explanation": "Eine Tabelle enthält eine Art von Entität. Jede Zeile ist eine Instanz davon (eine Kundin oder ein Kunde) und jede Spalte ein Attribut, etwa Name, E-Mail-Adresse oder Beitrittsdatum.",
+    "id": "2.1-002",
+    "srcHash": "a193e3a3"
+  },
+  {
+    "stem": "Priya möchte, dass die Tabelle stations festhält, wie viele E-Bikes jede Station aufnehmen kann. Was ist die Kapazität im relationalen Sinn?",
+    "options": [
+      {
+        "text": "Eine Spalte, also ein Attribut der Entität Station",
+        "rationale": "Jede Zeile hat dieselben Spalten, und die Kapazität ist ein Attribut einer Station."
+      },
+      {
+        "text": "Eine Zeile, also eine Instanz einer Station",
+        "rationale": "Eine Zeile ist eine ganze Station, nicht eine einzelne Angabe dazu."
+      },
+      {
+        "text": "Ein Fremdschlüssel, der Stationen mit Kunden verbindet",
+        "rationale": "Ein Fremdschlüssel speichert den Schlüssel einer anderen Tabelle; die Kapazität ist ein einfaches Attribut."
+      },
+      {
+        "text": "Eine Tabelle, die alle Kapazitäten der Stadt enthält",
+        "rationale": "Eine Tabelle enthält eine ganze Art von Entität, nicht ein einzelnes Attribut."
+      }
+    ],
+    "explanation": "Zeilen sind Instanzen einer Entität und Spalten ihre Attribute. Die Kapazität ist ein Attribut, also eine Spalte.",
+    "id": "2.1-003",
+    "srcHash": "ff4887ee"
+  },
+  {
+    "stem": "Für ein E-Bike wurde gerade ein Akkudefekt gemeldet, und Tomás kennt die Reparaturkosten noch nicht. Die Spalte cost erlaubt leere Werte. Was sollte in cost gespeichert werden, bis der Betrag bekannt ist?",
+    "options": [
+      {
+        "text": "0, weil eine kostenlose Reparatur der sicherste Standardwert ist",
+        "rationale": "Null ist ein echter Betrag und würde behaupten, die Reparatur koste nichts."
+      },
+      {
+        "text": "Das Wort „unbekannt“ als Text",
+        "rationale": "Eine numerische Spalte lehnt Text ab, und das Wort wäre trotzdem keine Zahl."
+      },
+      {
+        "text": "NULL, was bedeutet, dass es noch keinen Wert gibt",
+        "rationale": "NULL kennzeichnet einen fehlenden oder unbekannten Wert, ohne einen echten Betrag vorzutäuschen."
+      },
+      {
+        "text": "Ein leerer Text",
+        "rationale": "Leerer Text ist ein Wert eines Texttyps; er passt nicht in eine numerische Spalte und ist nicht dasselbe wie kein Wert."
+      }
+    ],
+    "explanation": "NULL bedeutet: kein Wert oder unbekannt. Es ist weder null noch leerer Text und lässt sich daher nicht mit echten Kosten verwechseln.",
+    "id": "2.1-004",
+    "srcHash": "2485ded6"
+  },
+  {
+    "stem": "Zwei Brightspoke-Reparaturen haben keine erfassten Kosten. Mei Lin führt `SELECT count(*) FROM repairs WHERE cost = NULL;` aus. Was liefert die Abfrage?",
+    "options": [
+      {
+        "text": "2, die beiden Reparaturen ohne Kosten",
+        "rationale": "Das wäre die Antwort der Abfrage mit IS NULL, aber = NULL trifft nie zu."
+      },
+      {
+        "text": "0, weil NULL nie gleich etwas ist und deshalb keine Zeile passt",
+        "rationale": "Ein Vergleich mit NULL ist nie wahr, daher behält der Filter keine Zeile. Der Test braucht IS NULL."
+      },
+      {
+        "text": "6, weil der Filter ignoriert wird, wenn er NULL enthält",
+        "rationale": "Der Filter wird angewendet und trifft auf nichts zu; er wird nicht ignoriert."
+      },
+      {
+        "text": "Einen Fehler, weil = nicht mit NULL verwendet werden kann",
+        "rationale": "Die SQL-Anweisung läuft problemlos; sie trifft nur auf keine Zeile zu."
+      }
+    ],
+    "explanation": "NULL ist nicht gleich etwas, nicht einmal gleich einem anderen NULL, daher findet `= NULL` nichts. Verwende `IS NULL`, um fehlende Werte zu finden.",
+    "id": "2.1-005",
+    "srcHash": "bfdae4e2"
+  },
+  {
+    "stem": "Welcher Datentyp passt am besten für die monatliche Gebühr eines Mitgliedschaftstarifs, etwa 19,90?",
+    "options": [
+      {
+        "text": "integer, weil Gebühren immer in ganzen Einheiten gezählt werden",
+        "rationale": "Ein integer kann die Cent in 19,90 nicht aufnehmen."
+      },
+      {
+        "text": "date, weil eine Gebühr an einem bestimmten Kalendertag erhoben wird",
+        "rationale": "Eine date-Spalte enthält Kalenderdaten, keine Beträge."
+      },
+      {
+        "text": "boolean, weil ein Tarif entweder eine Gebühr hat oder nicht",
+        "rationale": "Ein boolean enthält nur wahr oder falsch, nicht den Betrag."
+      },
+      {
+        "text": "numeric (Dezimalzahl), weil er exakte Dezimalwerte speichert",
+        "rationale": "Ein numeric-Typ speichert Beträge mit Nachkommastellen, und die Datenbank kann sie addieren."
+      }
+    ],
+    "explanation": "Jede Spalte hat einen Datentyp, der zu ihren Werten passt. Eine Gebühr mit Cent braucht einen Dezimaltyp wie numeric.",
+    "id": "2.1-006",
+    "srcHash": "b24270c3"
+  },
+  {
+    "stem": "Welche Aussage über die Spalten einer relationalen Tabelle trifft zu?",
+    "options": [
+      {
+        "text": "Jede Zeile darf beim Einfügen eigene zusätzliche Spalten festlegen",
+        "rationale": "Das ist typisch für halbstrukturierte Dokumente; die Spalten einer Tabelle sind für alle Zeilen festgelegt."
+      },
+      {
+        "text": "Jede Zeile hat dieselben Spalten, und jede Spalte hat einen Datentyp",
+        "rationale": "Eine feste Menge typisierter Spalten macht relationale Daten zu strukturierten Daten."
+      },
+      {
+        "text": "Eine Spalte darf in einer Zeile Zahlen und in einer anderen Datumsangaben enthalten",
+        "rationale": "Eine Spalte hat genau einen Datentyp, und die Datenbank lehnt Werte des falschen Typs ab."
+      },
+      {
+        "text": "Spaltennamen werden in jeder Zeile gespeichert, sodass sich Zeilen unterscheiden können",
+        "rationale": "Spaltennamen gehören zur Definition der Tabelle, nicht zu den einzelnen Zeilen."
+      }
+    ],
+    "explanation": "Eine relationale Tabelle hat eine feste Menge von Spalten, jede Zeile nutzt sie, und jede Spalte hat einen Datentyp. Diese starre Form macht sie zu strukturierten Daten.",
+    "id": "2.1-007",
+    "srcHash": "96af54fb"
+  },
+  {
+    "stem": "Priya führt `INSERT INTO stations (station_id, name, district, capacity) VALUES (9, 'Tram Depot', 'Millbrook', 'lots');` aus, wobei die Spalte capacity den Typ integer hat. Ist die SQL-Anweisung erfolgreich, und warum oder warum nicht?",
+    "options": [
+      {
+        "text": "Sie schlägt fehl, weil 'lots' keine gültige ganze Zahl ist",
+        "rationale": "Die Datenbank lehnt Werte des falschen Datentyps ab."
+      },
+      {
+        "text": "Sie ist erfolgreich und speichert 'lots' als Text",
+        "rationale": "Eine Spalte behält einen Datentyp, daher kann Text nicht in einer integer-Spalte gespeichert werden."
+      },
+      {
+        "text": "Sie ist erfolgreich und speichert stattdessen NULL",
+        "rationale": "Die Datenbank ersetzt einen ungültigen Wert nicht stillschweigend durch NULL."
+      },
+      {
+        "text": "Sie schlägt fehl, weil Station 9 bereits existiert",
+        "rationale": "Station 9 existiert noch nicht; das Problem ist der Wert für capacity."
+      }
+    ],
+    "explanation": "Datentypen werden durchgesetzt. Das Einfügen wird abgelehnt, weil der Text keine gültige ganze Zahl ist.",
+    "id": "2.1-008",
+    "srcHash": "d571bf2c"
+  },
+  {
+    "stem": "Priya führt `INSERT INTO stations (station_id, name, district, capacity) VALUES (9, NULL, 'Millbrook', 10);` aus. Die Spalte name ist als NOT NULL definiert. Ist die SQL-Anweisung erfolgreich, und warum oder warum nicht?",
+    "options": [
+      {
+        "text": "Sie ist erfolgreich und speichert eine Station ohne Namen",
+        "rationale": "Das wäre nur erlaubt, wenn die Spalte NULL akzeptierte."
+      },
+      {
+        "text": "Sie schlägt fehl, weil INSERT niemals NULL akzeptiert",
+        "rationale": "INSERT akzeptiert NULL für Spalten, die es erlauben; diese Spalte tut das nicht."
+      },
+      {
+        "text": "Sie schlägt fehl, weil name einen Wert haben muss",
+        "rationale": "NOT NULL bedeutet, dass die Spalte nicht leer bleiben darf."
+      },
+      {
+        "text": "Sie ist erfolgreich und speichert leeren Text in name",
+        "rationale": "Die Datenbank tauscht NULL nicht gegen leeren Text aus."
+      }
+    ],
+    "explanation": "Eine Spalte mit NOT NULL muss immer einen Wert haben, daher wird das Einfügen abgelehnt.",
+    "id": "2.1-009",
+    "srcHash": "82bd6701"
+  },
+  {
+    "stem": "Die Spalte email von riders ist als UNIQUE definiert, und Amara Okafor hat bereits amara.okafor@example.com. Eine neue Kundin versucht, sich mit genau dieser Adresse anzumelden. Ist das INSERT erfolgreich, und warum oder warum nicht?",
+    "options": [
+      {
+        "text": "Es schlägt fehl, weil die E-Mail-Adresse bereits in einer anderen Zeile existiert",
+        "rationale": "Eine UNIQUE-Spalte lehnt eine zweite Zeile mit demselben Wert ab."
+      },
+      {
+        "text": "Es ist erfolgreich, sodass sich nun zwei Kunden dieselbe E-Mail-Adresse teilen",
+        "rationale": "Genau das verhindert eine UNIQUE-Regel."
+      },
+      {
+        "text": "Es ist erfolgreich und Amaras E-Mail-Adresse wird auf NULL gesetzt",
+        "rationale": "Die Datenbank ändert nie eine andere Zeile, um Platz zu schaffen."
+      },
+      {
+        "text": "Es schlägt fehl, weil Kundennummern zur E-Mail-Adresse passen müssen",
+        "rationale": "Keine Regel verknüpft die Kundennummer mit dem Text der E-Mail-Adresse."
+      }
+    ],
+    "explanation": "Eine UNIQUE-Einschränkung verhindert, dass sich Werte in einer Spalte wiederholen, daher wird die doppelte E-Mail-Adresse abgelehnt.",
+    "id": "2.1-010",
+    "srcHash": "ae3bbc2b"
+  },
+  {
+    "stem": "Warum sollte Brightspoke seine Buchungsdatenbank normalisieren?",
+    "options": [
+      {
+        "text": "Damit große Berichtsabfragen weniger Verknüpfungen (Joins) brauchen",
+        "rationale": "Normalisieren fügt meist Verknüpfungen hinzu; analytische Modelle denormalisieren oft, um sie zu vermeiden."
+      },
+      {
+        "text": "Um die Daten jeder Kundin und jedes Kunden als flexibles JSON-Dokument zu speichern",
+        "rationale": "JSON-Dokumente sind ein anderes, nicht relationales Modell."
+      },
+      {
+        "text": "Um Primärschlüssel überflüssig zu machen",
+        "rationale": "Normalisierte Entwürfe verlassen sich auf Primärschlüssel, um Zeilen zu identifizieren."
+      },
+      {
+        "text": "Um doppelte Daten zu verringern und die Daten konsistent zu halten",
+        "rationale": "Normalisierung minimiert Duplikate und sichert die Datenintegrität."
+      }
+    ],
+    "explanation": "Die Normalisierung teilt Daten so auf Tabellen auf, dass jede Tatsache nur einmal gespeichert wird. So gibt es weniger Widersprüche, und eine Tatsache wird an genau einer Stelle geändert.",
+    "id": "2.1-011",
+    "srcHash": "11f3d52f"
+  },
+  {
+    "stem": "Brightspokes erste Tabellenkalkulation der Fahrten wiederholt die E-Mail-Adresse jeder Kundin und jedes Kunden in jeder Fahrtzeile. Welches Problem entsteht dadurch?",
+    "options": [
+      {
+        "text": "Fahrten lassen sich nicht mehr nach ihrer Startzeit sortieren",
+        "rationale": "Das Sortieren funktioniert unabhängig davon, wie viele Daten wiederholt werden."
+      },
+      {
+        "text": "E-Mail-Adressen lassen sich nicht speichern, weil Textspalten zu klein sind",
+        "rationale": "Die Größe ist nicht das Problem, sondern die Wiederholung."
+      },
+      {
+        "text": "Eine Kundin oder ein Kunde kann nur eine Fahrt machen, weil eine Zeile nur eine E-Mail-Adresse enthält",
+        "rationale": "Dieselbe Person kann in vielen Zeilen vorkommen; genau das ist die Duplikation."
+      },
+      {
+        "text": "Eine E-Mail-Adresse zu ändern heißt, viele Zeilen zu bearbeiten, und eine übersehene Zeile hinterlässt widersprüchliche Daten",
+        "rationale": "Doppelt gespeicherte Tatsachen müssen überall aktualisiert werden, damit sie konsistent bleiben."
+      }
+    ],
+    "explanation": "Wird dieselbe Tatsache in vielen Zeilen gespeichert, sind Änderungen fehleranfällig. Die Normalisierung hält die E-Mail-Adresse in einer Zeile der Tabelle riders.",
+    "id": "2.1-012",
+    "srcHash": "239446c4"
+  },
+  {
+    "stem": "In Brightspokes erstem Entwurf konnte eine neue Station erst erfasst werden, wenn jemand von dort gefahren war, weil die Stationsdetails in der Tabelle rides lagen. Wie behebt die Normalisierung das?",
+    "options": [
+      {
+        "text": "Der Tabelle rides werden weitere leere Stationsspalten hinzugefügt",
+        "rationale": "Dadurch bleiben Stationen von Fahrten abhängig."
+      },
+      {
+        "text": "Die Stationsdetails wandern in eine eigene Tabelle stations, die rides über einen Schlüssel verknüpft",
+        "rationale": "Jede Entität bekommt eine eigene Tabelle, sodass eine Station ohne Fahrt existieren kann."
+      },
+      {
+        "text": "Für die Spalte der Startstation wird ein Index angelegt",
+        "rationale": "Ein Index beschleunigt Suchen, lässt eine Station aber nicht eigenständig existieren."
+      },
+      {
+        "text": "Der Stationsname wird in eine Ansicht der Tabelle rides kopiert",
+        "rationale": "Eine Ansicht stellt nur vorhandene Daten dar; sie schafft keinen Platz zum Speichern von Stationen."
+      }
+    ],
+    "explanation": "Wenn jede Entität eine eigene Tabelle hat, kann jede Tatsache unabhängig existieren. Fahrten verweisen dann über einen Fremdschlüssel auf Stationen.",
+    "id": "2.1-013",
+    "srcHash": "99719c66"
+  },
+  {
+    "stem": "Welcher Entwurf folgt der Normalisierungsregel „ein Attribut pro Spalte“?",
+    "options": [
+      {
+        "text": "Eine Spalte full_name mit dem Wert 'Amara Okafor'",
+        "rationale": "Zwei Attribute sind in einer Zelle zusammengepackt."
+      },
+      {
+        "text": "Eine Spalte address mit Straße, Stadt und Postleitzahl zusammen",
+        "rationale": "Mehrere Attribute sind in einer Zelle zusammengepackt."
+      },
+      {
+        "text": "Getrennte Spalten first_name und last_name in der Tabelle riders",
+        "rationale": "Jedes Attribut, Vorname und Nachname, hat eine eigene Spalte."
+      },
+      {
+        "text": "Eine Spalte contact mit E-Mail-Adresse und Telefonnummer",
+        "rationale": "Zwei verschiedene Attribute sind in einer Zelle zusammengepackt."
+      }
+    ],
+    "explanation": "Die Normalisierung legt jedes eigene Attribut in eine eigene Spalte, was auch das Filtern und Sortieren danach erleichtert.",
+    "id": "2.1-014",
+    "srcHash": "0c6bdea3"
+  },
+  {
+    "stem": "Welche Spalte der Tabelle riders sollte ihr Primärschlüssel sein?",
+    "options": [
+      {
+        "text": "rider_id, eine Zahl, die für jede Kundin und jeden Kunden anders ist",
+        "rationale": "Ein Primärschlüssel muss für jede Zeile eindeutig sein, und eine Kundennummer ist das."
+      },
+      {
+        "text": "last_name, weil er leicht zu lesen ist",
+        "rationale": "Zwei Kunden können denselben Nachnamen haben, daher kann er keine Zeile identifizieren."
+      },
+      {
+        "text": "joined_on, weil Kunde zu unterschiedlichen Zeiten beitreten",
+        "rationale": "Mehrere Kunden können am selben Tag beitreten."
+      },
+      {
+        "text": "first_name, weil er immer ausgefüllt ist",
+        "rationale": "Vornamen wiederholen sich; ein Primärschlüssel muss eindeutig sein."
+      }
+    ],
+    "explanation": "Ein Primärschlüssel identifiziert jede Zeile in ihrer eigenen Tabelle eindeutig. Namen und Datumsangaben können sich wiederholen, eine Kundennummer nicht.",
+    "id": "2.1-015",
+    "srcHash": "098680c8"
+  },
+  {
+    "stem": "Welche Spalte der Tabelle rides ist ein Fremdschlüssel auf die Tabelle riders?",
+    "options": [
+      {
+        "text": "ride_id, die jede Fahrt nummeriert",
+        "rationale": "Das ist der eigene Primärschlüssel der Tabelle rides."
+      },
+      {
+        "text": "distance_km, die die Strecke misst",
+        "rationale": "Sie ist ein einfaches Attribut, keine Verknüpfung mit einer anderen Tabelle."
+      },
+      {
+        "text": "started_at, die die Abfahrtszeit festhält",
+        "rationale": "Sie ist ein einfaches Attribut, keine Verknüpfung mit einer anderen Tabelle."
+      },
+      {
+        "text": "rider_id, die einen Wert aus riders speichert",
+        "rationale": "Ein Fremdschlüssel speichert den Primärschlüsselwert einer anderen Tabelle; rider_id tut das."
+      }
+    ],
+    "explanation": "Ein Fremdschlüssel verknüpft eine Zeile mit einer Zeile in einer anderen Tabelle, indem er deren Primärschlüsselwert speichert. Hier zeigt rider_id auf riders.",
+    "id": "2.1-016",
+    "srcHash": "6f050a30"
+  },
+  {
+    "stem": "Brightspokes Teilekatalog identifiziert jede Zeile einer Bestellung über die Bestellnummer zusammen mit der Zeilennummer. Welcher Begriff beschreibt diese Art von Schlüssel?",
+    "options": [
+      {
+        "text": "Ein Fremdschlüssel",
+        "rationale": "Ein Fremdschlüssel verweist auf eine andere Tabelle; er ist keine Kombination, die eine Zeile identifiziert."
+      },
+      {
+        "text": "Eine Ansicht",
+        "rationale": "Eine Ansicht ist eine gespeicherte Abfrage, kein Schlüssel."
+      },
+      {
+        "text": "Ein zusammengesetzter Schlüssel (composite key)",
+        "rationale": "Ein zusammengesetzter Schlüssel besteht aus mehreren Spalten, deren Kombination eindeutig ist."
+      },
+      {
+        "text": "Ein Index über eine einzelne Spalte",
+        "rationale": "Ein Index beschleunigt Suchen; er legt für sich allein keine Eindeutigkeit über mehrere Spalten fest."
+      }
+    ],
+    "explanation": "Ein Schlüssel aus mehreren Spalten, die nur in Kombination eindeutig sind, ist ein zusammengesetzter Schlüssel.",
+    "id": "2.1-017",
+    "srcHash": "72406169"
+  },
+  {
+    "stem": "Welche Funktion verhindert, dass Brightspoke eine Fahrt für eine nicht existierende Kundennummer erfasst?",
+    "options": [
+      {
+        "text": "Ein Index auf der Spalte rider_id",
+        "rationale": "Ein Index beschleunigt Suchen, lehnt aber keine fehlenden Kunde ab."
+      },
+      {
+        "text": "Referenzielle Integrität, durchgesetzt über einen Fremdschlüssel",
+        "rationale": "Die Datenbank prüft, dass jeder Fremdschlüsselwert zu einem vorhandenen Primärschlüssel passt."
+      },
+      {
+        "text": "Eine Ansicht über die Tabelle rides",
+        "rationale": "Eine Ansicht stellt nur Daten dar; sie prüft keine Einfügungen."
+      },
+      {
+        "text": "Ein zusammengesetzter Schlüssel (composite key) aus Fahrt und E-Bike",
+        "rationale": "Schlüssel, die Spalten kombinieren, identifizieren Zeilen; sie prüfen keine Kunde."
+      }
+    ],
+    "explanation": "Referenzielle Integrität heißt: Fremdschlüsselwerte müssen zu einem vorhandenen Primärschlüssel passen, sodass Fahrten nicht auf fehlende Kunden zeigen können.",
+    "id": "2.1-018",
+    "srcHash": "60a5c4bd"
+  },
+  {
+    "stem": "Tomás führt `INSERT INTO rides (ride_id, rider_id, bike_id, start_station_id, end_station_id, started_at, ended_at, distance_km) VALUES (61, 999, 1, 1, 2, '2026-09-20 08:00', '2026-09-20 08:15', 3.5);` aus. Einen Kunden 999 gibt es nicht. Ist die SQL-Anweisung erfolgreich, und warum oder warum nicht?",
+    "options": [
+      {
+        "text": "Sie schlägt fehl, weil rider_id 999 in riders nicht existiert",
+        "rationale": "Der Fremdschlüssel auf rider_id lehnt einen Wert ohne passenden Kunden ab."
+      },
+      {
+        "text": "Sie ist erfolgreich und legt Kunde 999 automatisch an",
+        "rationale": "Die Datenbank erstellt die fehlende übergeordnete Zeile nie von selbst."
+      },
+      {
+        "text": "Sie ist erfolgreich und speichert NULL in rider_id",
+        "rationale": "Die Anweisung wird nicht abgeändert; der Wert wird abgelehnt."
+      },
+      {
+        "text": "Sie schlägt fehl, weil Fahrt 61 über den erlaubten 60 Fahrten liegt",
+        "rationale": "Es gibt keine Obergrenze für die Zahl der Fahrten."
+      }
+    ],
+    "explanation": "Der Fremdschlüssel setzt die referenzielle Integrität durch: Jede rider_id in rides muss in riders vorhanden sein.",
+    "id": "2.1-019",
+    "srcHash": "42289ea3"
+  },
+  {
+    "stem": "Priya führt `DELETE FROM riders WHERE rider_id = 1;` aus. Kunde 1 hat noch Zeilen in der Tabelle memberships. Ist die SQL-Anweisung erfolgreich, und warum oder warum nicht?",
+    "options": [
+      {
+        "text": "Sie schlägt fehl, weil memberships noch auf den Schlüssel dieser Kundin oder dieses Kunden zeigen",
+        "rationale": "Ein Fremdschlüssel verhindert das Entfernen einer Zeile, von der andere Zeilen noch abhängen."
+      },
+      {
+        "text": "Sie ist erfolgreich, und die Mitgliedschaften der Kundin oder des Kunden zeigen ins Leere",
+        "rationale": "Das würde die referenzielle Integrität verletzen, was die Datenbank verhindert."
+      },
+      {
+        "text": "Sie ist erfolgreich und entfernt die Zeilen der Kundin oder des Kunden aus allen Tabellen",
+        "rationale": "DELETE wirkt nur auf die genannte Tabelle."
+      },
+      {
+        "text": "Sie schlägt fehl, weil DELETE auf riders nicht verwendet werden kann",
+        "rationale": "DELETE ist für jede Tabelle erlaubt, für die du die Berechtigung hast; die Sperre kommt vom Fremdschlüssel."
+      }
+    ],
+    "explanation": "Referenzielle Integrität wirkt in beide Richtungen: Du kannst keine untergeordnete Zeile ohne übergeordnete hinzufügen und keine übergeordnete entfernen, die noch untergeordnete hat.",
+    "id": "2.1-020",
+    "srcHash": "8affadb0"
+  },
+  {
+    "stem": "Priya erstellt eine Tabelle helmets, deren helmet_id der Primärschlüssel ist, fügt Helm 1 mit der Größe 'M' ein und führt dann `INSERT INTO helmets (helmet_id, size) VALUES (1, 'L');` aus. Ist das zweite INSERT erfolgreich, und warum oder warum nicht?",
+    "options": [
+      {
+        "text": "Es ist erfolgreich und ersetzt die Größe von Helm 1 durch 'L'",
+        "rationale": "INSERT fügt Zeilen hinzu; es überschreibt keine vorhandenen."
+      },
+      {
+        "text": "Es schlägt fehl, weil helmet_id 1 schon vergeben ist",
+        "rationale": "Ein Primärschlüsselwert muss innerhalb seiner Tabelle eindeutig sein."
+      },
+      {
+        "text": "Es ist erfolgreich, und die Tabelle enthält nun zwei Helme mit der Nummer 1",
+        "rationale": "Das würde die Eindeutigkeit eines Primärschlüssels verletzen."
+      },
+      {
+        "text": "Es schlägt fehl, weil die Größe 'L' nicht als Wert definiert wurde",
+        "rationale": "Es gibt keine Liste erlaubter Größen; das Problem ist der wiederholte Schlüssel."
+      }
+    ],
+    "explanation": "Ein Primärschlüssel identifiziert jede Zeile eindeutig, daher wird eine zweite Zeile mit demselben Schlüssel abgelehnt.",
+    "id": "2.1-021",
+    "srcHash": "29f96c08"
+  },
+  {
+    "stem": "Was ist der wichtigste Nachteil eines normalisierten Datenbankentwurfs?",
+    "options": [
+      {
+        "text": "Eine Tatsache muss nun in mehreren Tabellen statt an einer Stelle geändert werden",
+        "rationale": "Die Normalisierung erreicht das Gegenteil: eine Stelle pro Tatsache."
+      },
+      {
+        "text": "Spalten verlieren ihre Datentypen",
+        "rationale": "Datentypen bleiben für jede Spalte erhalten."
+      },
+      {
+        "text": "Tabellen lassen sich nicht mehr miteinander verknüpfen",
+        "rationale": "Fremdschlüssel verknüpfen normalisierte Tabellen."
+      },
+      {
+        "text": "Eine Frage zu beantworten erfordert oft, mehrere Tabellen per Verknüpfung (Join) zusammenzuführen",
+        "rationale": "Wenn Daten in Entitäten aufgeteilt sind, müssen zusammengehörige Tatsachen wieder zusammengeführt werden."
+      }
+    ],
+    "explanation": "Die Normalisierung vermeidet Duplikate, verteilt die Daten aber auf mehrere Tabellen, sodass Abfragen Verknüpfungen nutzen. Das passt zu Systemen mit vielen kleinen Änderungen.",
+    "id": "2.1-022",
+    "srcHash": "31485535"
+  },
+  {
+    "stem": "Eine Kundin oder ein Kunde ändert seine E-Mail-Adresse. Wie viele Zeilen müssen in Brightspokes normalisierter Datenbank aktualisiert werden, um die neue Adresse zu speichern?",
+    "options": [
+      {
+        "text": "Eine Zeile für jede Fahrt, die die Person unternommen hat",
+        "rationale": "Fahrten speichern nur die Kundennummer, nicht die E-Mail-Adresse."
+      },
+      {
+        "text": "Eine Zeile in riders plus eine für jede Mitgliedschaft",
+        "rationale": "Mitgliedschaften speichern die Kundennummer, nicht die E-Mail-Adresse."
+      },
+      {
+        "text": "Jede Zeile jeder Tabelle, in der die Person vorkommt",
+        "rationale": "Andere Tabellen speichern nur den Schlüssel, der sich nicht ändert."
+      },
+      {
+        "text": "Eine Zeile in der Tabelle riders",
+        "rationale": "Die E-Mail-Adresse ist einmal gespeichert, daher ändert ein einziges Update sie überall, wo sie angezeigt wird."
+      }
+    ],
+    "explanation": "Weil jede Tatsache nur einmal gespeichert ist, erfolgt die Änderung in einer Zeile. Andere Tabellen verweisen über die Nummer auf die Kundin oder den Kunden.",
+    "id": "2.1-023",
+    "srcHash": "227aad14"
+  },
+  {
+    "stem": "Eine lernende Person führt eine Abfrage aus, die rides mit riders und stations für Fahrt 1 verknüpft: `SELECT ri.first_name, s.name FROM rides AS r JOIN riders AS ri ON ri.rider_id = r.rider_id JOIN stations AS s ON s.station_id = r.start_station_id WHERE r.ride_id = 1;`. Was liefert sie?",
+    "options": [
+      {
+        "text": "Eine Zeile: Amara und Harbour Square",
+        "rationale": "Diese Werte gehören zu anderen Zeilen als denen, auf die Fahrt 1 verweist."
+      },
+      {
+        "text": "Zwei Zeilen, eine für den Kunden und eine für die Station",
+        "rationale": "Eine Verknüpfung fasst die Daten pro Fahrt zu einer einzigen Zeile zusammen."
+      },
+      {
+        "text": "Eine Zeile: Gabriel und University Gate",
+        "rationale": "Die Verknüpfungen folgen den Fremdschlüsseln von Fahrt 1 zu ihrem Kunden und ihrer Startstation."
+      },
+      {
+        "text": "Keine Zeilen, weil die Fahrt keine passende Station hat",
+        "rationale": "Die Startstation der Fahrt existiert, daher findet die Verknüpfung sie."
+      }
+    ],
+    "explanation": "Eine Verknüpfung (Join) setzt die normalisierten Tabellen bei Bedarf wieder zusammen, entlang der Schlüssel, die in der Fahrtzeile gespeichert sind.",
+    "id": "2.1-024",
+    "srcHash": "aeca01b8"
+  },
+  {
+    "stem": "Priya führt `CREATE TABLE helmets (helmet_id integer PRIMARY KEY, size varchar(2) NOT NULL);` aus. Zu welcher Kategorie von SQL-Anweisungen gehört das?",
+    "options": [
+      {
+        "text": "DML (Data Manipulation Language, Datenbearbeitungssprache)",
+        "rationale": "DML liest und ändert Zeilen; diese Anweisung erstellt eine Tabelle."
+      },
+      {
+        "text": "DDL (Data Definition Language, Datendefinitionssprache)",
+        "rationale": "CREATE definiert ein Objekt, hier eine Tabelle."
+      },
+      {
+        "text": "DCL (Data Control Language, Datenkontrollsprache)",
+        "rationale": "DCL verwaltet Berechtigungen, die diese Anweisung nicht berührt."
+      },
+      {
+        "text": "TCL (Transaction Control Language)",
+        "rationale": "TCL fasst Anweisungen zu Transaktionen zusammen; CREATE TABLE tut das nicht."
+      }
+    ],
+    "explanation": "SQL-Anweisungen, die Objekte wie Tabellen erstellen, ändern oder entfernen, gehören zu DDL.",
+    "id": "2.1-025",
+    "srcHash": "77f9b299"
+  },
+  {
+    "stem": "Priya erteilt dem Konto der Brightspoke-Mobil-App mit GRANT die Berechtigung, Fahrten einzufügen. Zu welcher Kategorie von SQL-Anweisungen gehört GRANT?",
+    "options": [
+      {
+        "text": "DCL (Data Control Language, Datenkontrollsprache)",
+        "rationale": "GRANT, DENY und REVOKE verwalten Berechtigungen."
+      },
+      {
+        "text": "DDL (Data Definition Language, Datendefinitionssprache)",
+        "rationale": "DDL erstellt, ändert und entfernt Objekte."
+      },
+      {
+        "text": "DML (Data Manipulation Language, Datenbearbeitungssprache)",
+        "rationale": "DML arbeitet mit den Zeilen in Tabellen."
+      },
+      {
+        "text": "DQL (Data Query Language)",
+        "rationale": "SQL-Anweisungen werden als DDL, DCL und DML gruppiert; ein rein lesendes SELECT gehört zu DML."
+      }
+    ],
+    "explanation": "DCL-Anweisungen steuern, wer was mit den Objekten der Datenbank tun darf.",
+    "id": "2.1-026",
+    "srcHash": "7a3cbfec"
+  },
+  {
+    "stem": "Mei Lin führt eine `SELECT`-Anweisung aus, die nur Zeilen liest und nichts ändert. Zu welcher Kategorie gehört SELECT?",
+    "options": [
+      {
+        "text": "DDL (Data Definition Language, Datendefinitionssprache)",
+        "rationale": "SELECT definiert keine Objekte."
+      },
+      {
+        "text": "DCL (Data Control Language, Datenkontrollsprache)",
+        "rationale": "SELECT erteilt oder entzieht keine Berechtigungen."
+      },
+      {
+        "text": "Zu keiner der Gruppen, weil es keine Daten ändert",
+        "rationale": "SELECT gehört trotzdem zu DML; die Gruppe umfasst das Lesen ebenso wie das Ändern von Zeilen."
+      },
+      {
+        "text": "DML (Data Manipulation Language, Datenbearbeitungssprache)",
+        "rationale": "SELECT, INSERT, UPDATE und DELETE gehören alle zu DML, auch wenn SELECT nichts ändert."
+      }
+    ],
+    "explanation": "DML umfasst die Arbeit mit den Zeilen in Tabellen, und dazu gehört auch das Lesen.",
+    "id": "2.1-027",
+    "srcHash": "3c88d730"
+  },
+  {
+    "stem": "Welche SQL-Anweisung entfernt die Tabelle helmets samt ihren Zeilen und ihrer Definition aus der Datenbank?",
+    "options": [
+      {
+        "text": "DELETE FROM helmets;",
+        "rationale": "DELETE entfernt die Zeilen, lässt aber die leere Tabelle bestehen."
+      },
+      {
+        "text": "REVOKE SELECT ON helmets FROM ops_app;",
+        "rationale": "REVOKE entzieht eine Berechtigung; die Tabelle bleibt bestehen."
+      },
+      {
+        "text": "DROP TABLE helmets;",
+        "rationale": "DROP gehört zu DDL und entfernt das Objekt selbst."
+      },
+      {
+        "text": "ALTER TABLE helmets ADD COLUMN colour varchar(20);",
+        "rationale": "ALTER ändert die Struktur einer Tabelle; es entfernt die Tabelle nicht."
+      }
+    ],
+    "explanation": "DROP entfernt ein ganzes Objekt. DELETE entfernt nur Zeilen und lässt die Tabelle bestehen.",
+    "id": "2.1-028",
+    "srcHash": "0336ce82"
+  },
+  {
+    "stem": "Tomás möchte alle Zeilen der Tabelle helmets löschen, die Tabelle aber behalten, damit später neue Helme hinzugefügt werden können. Welche SQL-Anweisung leistet das?",
+    "options": [
+      {
+        "text": "DROP TABLE helmets;",
+        "rationale": "DROP entfernt die Tabelle selbst, sodass keine neuen Zeilen hinzugefügt werden können."
+      },
+      {
+        "text": "DELETE FROM helmets;",
+        "rationale": "Ohne WHERE-Klausel entfernt DELETE jede Zeile und lässt die Tabelle bestehen."
+      },
+      {
+        "text": "UPDATE helmets SET size = NULL;",
+        "rationale": "UPDATE ändert Werte in Zeilen; es entfernt sie nicht."
+      },
+      {
+        "text": "GRANT DELETE ON helmets TO tomas;",
+        "rationale": "GRANT erteilt nur eine Berechtigung; es entfernt keine Zeilen."
+      }
+    ],
+    "explanation": "DELETE gehört zu DML und entfernt nur Zeilen. DROP gehört zu DDL und entfernt die Tabelle samt Zeilen.",
+    "id": "2.1-029",
+    "srcHash": "5dfd6b1c"
+  },
+  {
+    "stem": "Jemand aus dem Technikteam führt `UPDATE bikes SET status = 'in service';` aus und vergisst die WHERE-Klausel. Danach führt dieselbe Person `SELECT count(*) FROM bikes WHERE status = 'in repair';` aus. Was liefert die Zählung?",
+    "options": [
+      {
+        "text": "0, weil das Update den Status jedes E-Bikes geändert hat",
+        "rationale": "Ohne WHERE ändert UPDATE jede Zeile, sodass keine mehr 'in repair' ist."
+      },
+      {
+        "text": "2, die E-Bikes, die zuvor in Reparatur waren",
+        "rationale": "Auch diese Zeilen wurden überschrieben."
+      },
+      {
+        "text": "10, die E-Bikes, die schon im Einsatz waren",
+        "rationale": "Gezählt werden Zeilen mit 'in repair', nicht mit 'in service'."
+      },
+      {
+        "text": "12, weil ein UPDATE ohne WHERE-Klausel gar nichts bewirkt",
+        "rationale": "Es ändert alle zwölf E-Bikes."
+      }
+    ],
+    "explanation": "Ein UPDATE oder DELETE ohne WHERE-Klausel betrifft jede Zeile, und SQL fragt nicht nach einer Bestätigung.",
+    "id": "2.1-030",
+    "srcHash": "4ebdbdaf"
+  },
+  {
+    "stem": "Tomás führt `DELETE FROM repairs WHERE cost IS NULL;` und danach `SELECT count(*) FROM repairs;` aus. Die Tabelle repairs hatte anfangs sechs Zeilen, zwei davon ohne Kosten. Was liefert die Zählung?",
+    "options": [
+      {
+        "text": "0",
+        "rationale": "Nur Zeilen, die zur WHERE-Klausel passen, werden entfernt."
+      },
+      {
+        "text": "4",
+        "rationale": "Die zwei Zeilen ohne Kosten werden entfernt, vier bleiben übrig."
+      },
+      {
+        "text": "2",
+        "rationale": "Zwei ist die Zahl der entfernten Zeilen, nicht die der verbleibenden."
+      },
+      {
+        "text": "6",
+        "rationale": "Das Löschen hat Zeilen getroffen, daher hat die Tabelle jetzt weniger als sechs."
+      }
+    ],
+    "explanation": "DELETE mit einer WHERE-Klausel entfernt nur die passenden Zeilen.",
+    "id": "2.1-031",
+    "srcHash": "b6f44dec"
+  },
+  {
+    "stem": "Mei Lin führt `SELECT name, capacity FROM stations WHERE district = 'City Centre' ORDER BY capacity DESC;` aus. Was liefert die Abfrage?",
+    "options": [
+      {
+        "text": "Central Station (30), dann Market Hall (22)",
+        "rationale": "Zwei Stationen in City Centre, von der größten Kapazität abwärts sortiert."
+      },
+      {
+        "text": "Market Hall (22), dann Central Station (30)",
+        "rationale": "DESC sortiert von groß nach klein, daher ist diese Reihenfolge vertauscht."
+      },
+      {
+        "text": "Nur Central Station (30), die größte Station",
+        "rationale": "ORDER BY sortiert Zeilen; es begrenzt nicht, wie viele zurückgegeben werden."
+      },
+      {
+        "text": "Central Station (30), Harbour Square (24), dann Market Hall (22)",
+        "rationale": "Harbour Square liegt in Harbourside, daher entfernt die WHERE-Klausel es."
+      }
+    ],
+    "explanation": "WHERE behält die Zeilen eines Stadtbezirks, und ORDER BY ... DESC sortiert sie von der höchsten zur niedrigsten Kapazität.",
+    "id": "2.1-032",
+    "srcHash": "4b8096b6"
+  }
+]

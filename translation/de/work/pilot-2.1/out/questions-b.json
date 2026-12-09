@@ -1,0 +1,850 @@
+[
+  {
+    "stem": "Mei Lin führt `SELECT name FROM stations WHERE district = 'Harbourside' AND capacity > 15 ORDER BY name;` aus. Welche Stationen werden zurückgegeben?",
+    "options": [
+      {
+        "text": "Ferry Pier, Harbour Square und Riverside Park",
+        "rationale": "Ferry Pier liegt in Harbourside, hat aber nur 14 Plätze, daher schließt AND sie aus."
+      },
+      {
+        "text": "Nur Riverside Park",
+        "rationale": "Auch Harbour Square erfüllt beide Bedingungen."
+      },
+      {
+        "text": "Harbour Square und Riverside Park",
+        "rationale": "Beide liegen in Harbourside und haben eine Kapazität über 15."
+      },
+      {
+        "text": "Central Station, Harbour Square und Market Hall",
+        "rationale": "Das sind die Stationen mit einer Kapazität über 20, unabhängig vom Bezirk."
+      }
+    ],
+    "explanation": "AND behält nur Zeilen, die beide Bedingungen erfüllen.",
+    "id": "2.1-033",
+    "srcHash": "a198b431"
+  },
+  {
+    "stem": "Mei Lin führt `SELECT name FROM stations WHERE district = 'Northfield' OR capacity >= 30 ORDER BY name;` aus. Welche Stationen werden zurückgegeben?",
+    "options": [
+      {
+        "text": "Hilltop Library und University Gate",
+        "rationale": "Dabei fällt die Station mit Kapazität 30 weg, die die zweite Bedingung erfüllt."
+      },
+      {
+        "text": "Nur Central Station",
+        "rationale": "Dabei fallen die Stationen in Northfield weg, die die erste Bedingung erfüllen."
+      },
+      {
+        "text": "Central Station, Harbour Square, Hilltop Library und University Gate",
+        "rationale": "Harbour Square hat Kapazität 24 und liegt in Harbourside, daher trifft keine der Bedingungen zu."
+      },
+      {
+        "text": "Central Station, Hilltop Library und University Gate",
+        "rationale": "OR behält jede Zeile, die mindestens eine Bedingung erfüllt: die beiden Stationen in Northfield und die Station mit Kapazität 30."
+      }
+    ],
+    "explanation": "OR gibt Zeilen zurück, die mindestens eine der Bedingungen erfüllen.",
+    "id": "2.1-034",
+    "srcHash": "6e8ca45f"
+  },
+  {
+    "stem": "Mei Lin führt `SELECT r.first_name FROM riders AS r LEFT JOIN rides AS x ON x.rider_id = r.rider_id WHERE x.ride_id IS NULL;` aus. Ein LEFT JOIN behält jede Kundin und jeden Kunden, auch ohne passende Fahrt. Was gibt die Abfrage zurück?",
+    "options": [
+      {
+        "text": "Emil, den einzigen Kunden ohne Fahrten",
+        "rationale": "Die Fahrtspalten sind nur bei einem Kunden ohne passende Fahrt NULL."
+      },
+      {
+        "text": "Alle fünfzehn Kundinnen und Kunden",
+        "rationale": "Kundschaft mit Fahrten wird vom IS NULL-Filter entfernt."
+      },
+      {
+        "text": "Keine Zeilen, weil jede Kundin und jeder Kunde schon eine Fahrt gemacht hat",
+        "rationale": "Ein Kunde, Emil, hat noch nie eine Fahrt gemacht."
+      },
+      {
+        "text": "Amara, die erste Kundin in der Tabelle",
+        "rationale": "Amara hat Fahrten gemacht, daher sind die Fahrtspalten nicht NULL."
+      }
+    ],
+    "explanation": "Ein LEFT JOIN behält Zeilen der linken Tabelle ohne Treffer und füllt die rechte Seite mit NULL. Wer auf dieses NULL filtert, findet Kundschaft ohne Fahrten.",
+    "id": "2.1-035",
+    "srcHash": "e0923564"
+  },
+  {
+    "stem": "Priya führt `ALTER TABLE bikes ADD COLUMN colour varchar(20);` und danach `SELECT colour FROM bikes WHERE bike_id = 1;` aus. Was gibt die Abfrage zurück?",
+    "options": [
+      {
+        "text": "Eine Zeile mit dem Text 'none'",
+        "rationale": "Die Datenbank erfindet keinen Textwert."
+      },
+      {
+        "text": "Einen Fehler, weil E-Bike 1 schon vor der Spalte existierte",
+        "rationale": "ALTER TABLE ADD COLUMN funktioniert auch bei Tabellen, die bereits Zeilen enthalten."
+      },
+      {
+        "text": "Eine Zeile mit NULL, weil noch keine Farbe gesetzt wurde",
+        "rationale": "Bestehende Zeilen erhalten in einer neuen Spalte ohne Standardwert keinen Wert."
+      },
+      {
+        "text": "Keine Zeilen, weil das Hinzufügen einer Spalte die alten Daten gelöscht hat",
+        "rationale": "ALTER ändert die Struktur; die vorhandenen Zeilen bleiben erhalten."
+      }
+    ],
+    "explanation": "ALTER ist DDL. Eine neue Spalte lässt bestehende Zeilen leer (NULL), bis Werte eingetragen werden.",
+    "id": "2.1-036",
+    "srcHash": "615a92fd"
+  },
+  {
+    "stem": "Tomás führt `SELECT p.ride_id, p.amount FROM rides AS r JOIN payments AS p ON p.ride_id = r.ride_id WHERE r.ride_id <= 3 ORDER BY r.ride_id;` aus. Was gibt die Abfrage zurück?",
+    "options": [
+      {
+        "text": "Drei Zeilen in umgekehrter Reihenfolge: Fahrt 3, Fahrt 2, Fahrt 1",
+        "rationale": "ORDER BY ohne DESC sortiert von der kleinsten Zahl aufwärts."
+      },
+      {
+        "text": "Zwei Zeilen: Fahrt 1 mit 3.55 und Fahrt 2 mit 5.20",
+        "rationale": "WHERE behält die Fahrten 1, 2 und 3, und jede hat eine Zahlung."
+      },
+      {
+        "text": "Eine Zeile: Fahrt 1 mit 3.55",
+        "rationale": "Der Filter behält jede Fahrt bis Nummer 3, nicht nur die erste."
+      },
+      {
+        "text": "Drei Zeilen: Fahrt 1 mit 3.55, Fahrt 2 mit 5.20 und Fahrt 3 mit 6.85",
+        "rationale": "Jede der ersten drei Fahrten wird mit ihrer einen Zahlung verbunden und nach Fahrtnummer sortiert."
+      }
+    ],
+    "explanation": "JOIN ordnet jeder Fahrt ihre Zahlung über die Fahrtnummer zu, WHERE behält die Fahrten 1 bis 3 und ORDER BY sortiert sie aufsteigend.",
+    "id": "2.1-037",
+    "srcHash": "3026ad8a"
+  },
+  {
+    "stem": "Welchen SQL-Dialekt verwenden Azure SQL-Datenbank und SQL Server?",
+    "options": [
+      {
+        "text": "PL/pgSQL",
+        "rationale": "Das ist die prozedurale Sprache von PostgreSQL."
+      },
+      {
+        "text": "Transact-SQL (T-SQL)",
+        "rationale": "T-SQL ist die Erweiterung von SQL durch Microsoft und wird von SQL Server und den Azure SQL-Diensten verwendet."
+      },
+      {
+        "text": "PL/SQL",
+        "rationale": "Das ist die prozedurale Sprache Procedural Language/SQL von Oracle."
+      },
+      {
+        "text": "Kusto Query Language (KQL)",
+        "rationale": "KQL wird für Azure Data Explorer und ähnliche Speicher für Protokoll- und Telemetriedaten verwendet, nicht für SQL Server."
+      }
+    ],
+    "explanation": "SQL ist standardisiert, aber Hersteller fügen Erweiterungen hinzu. Die von Microsoft heißt Transact-SQL.",
+    "id": "2.1-038",
+    "srcHash": "d03b9d6e"
+  },
+  {
+    "stem": "Tomás hat eine T-SQL-Abfrage `SELECT TOP 5 ride_id FROM rides ORDER BY distance_km DESC;` und braucht dasselbe Ergebnis in PostgreSQL, das TOP nicht unterstützt. Welche Änderung begrenzt die Zeilen in PostgreSQL?",
+    "options": [
+      {
+        "text": "TOP 5 durch FIRST 5 hinter dem Tabellennamen ersetzen",
+        "rationale": "FIRST ist kein Schlüsselwort von PostgreSQL zum Begrenzen von Zeilen."
+      },
+      {
+        "text": "TOP 5 entfernen und die Abfrage mit LIMIT 5 beenden",
+        "rationale": "PostgreSQL begrenzt die Zeilenzahl mit LIMIT am Ende der Abfrage."
+      },
+      {
+        "text": "TOP 5 durch MAX 5 hinter SELECT ersetzen",
+        "rationale": "MAX ist eine Aggregatfunktion und keine Möglichkeit, Zeilen zu begrenzen."
+      },
+      {
+        "text": "WHERE ROWS = 5 zur Abfrage hinzufügen",
+        "rationale": "Es gibt keine Spalte ROWS; WHERE filtert nach Spaltenwerten."
+      }
+    ],
+    "explanation": "Die Kernanweisungen sind in allen Dialekten gleich, die Details unterscheiden sich. T-SQL verwendet TOP, PostgreSQL verwendet LIMIT.",
+    "id": "2.1-039",
+    "srcHash": "a5fc8fa1"
+  },
+  {
+    "stem": "Priya soll Mei Lin erlauben, die Tabelle stations zu lesen, aber nicht zu ändern. Welche T-SQL-Anweisung erteilt diese Berechtigung?",
+    "options": [
+      {
+        "text": "GRANT SELECT ON stations TO mei;",
+        "rationale": "GRANT erteilt eine Berechtigung, und SELECT ist die Leseberechtigung."
+      },
+      {
+        "text": "DENY SELECT ON stations TO mei;",
+        "rationale": "DENY verbietet das Lesen, also das Gegenteil des Gewünschten."
+      },
+      {
+        "text": "REVOKE INSERT ON stations FROM mei;",
+        "rationale": "REVOKE entzieht eine erteilte Berechtigung; es gewährt keinen Lesezugriff."
+      },
+      {
+        "text": "ALTER TABLE stations ADD mei;",
+        "rationale": "ALTER ändert die Struktur einer Tabelle; es erteilt keine Berechtigungen."
+      }
+    ],
+    "explanation": "GRANT, DENY und REVOKE sind die DCL-Anweisungen. GRANT fügt eine Berechtigung wie SELECT hinzu.",
+    "id": "2.1-040",
+    "srcHash": "5eac8869"
+  },
+  {
+    "stem": "Priya möchte in T-SQL einem Benutzer das Löschen von Zeilen in der Tabelle rides ausdrücklich verbieten. Welche Anweisung leistet das?",
+    "options": [
+      {
+        "text": "REVOKE DELETE ON rides FROM temp_user;",
+        "rationale": "REVOKE nimmt eine erteilte Berechtigung zurück, ist aber kein ausdrückliches Verbot."
+      },
+      {
+        "text": "GRANT DELETE ON rides TO temp_user;",
+        "rationale": "GRANT erteilt die Berechtigung, statt sie zu verbieten."
+      },
+      {
+        "text": "DROP TABLE rides;",
+        "rationale": "DROP entfernt die Tabelle für alle."
+      },
+      {
+        "text": "DENY DELETE ON rides TO temp_user;",
+        "rationale": "DENY verbietet eine Berechtigung ausdrücklich."
+      }
+    ],
+    "explanation": "DENY ist in T-SQL die Möglichkeit, eine Berechtigung ausdrücklich zu verbieten. PostgreSQL kennt GRANT und REVOKE, aber kein DENY.",
+    "id": "2.1-041",
+    "srcHash": "30d02516"
+  },
+  {
+    "stem": "Was ist eine Ansicht (view) in einer relationalen Datenbank?",
+    "options": [
+      {
+        "text": "Eine physische Kopie einer Tabelle, die jede Nacht aktualisiert wird",
+        "rationale": "Eine Ansicht enthält keine Kopie der Daten."
+      },
+      {
+        "text": "Eine benannte Gruppe von Anweisungen, die Parameter annimmt",
+        "rationale": "Das beschreibt eine gespeicherte Prozedur."
+      },
+      {
+        "text": "Eine sortierte Struktur, die Suchvorgänge beschleunigt",
+        "rationale": "Das beschreibt einen Index."
+      },
+      {
+        "text": "Eine virtuelle Tabelle, die durch eine SELECT-Abfrage definiert ist",
+        "rationale": "Eine Ansicht speichert eine Abfrage und zeigt deren Ergebnis wie eine Tabelle."
+      }
+    ],
+    "explanation": "Eine Ansicht ist ein gespeichertes Fenster auf eine oder mehrere Tabellen. Wer sie abfragt, führt ihr SELECT auf den zugrunde liegenden Tabellen aus.",
+    "id": "2.1-042",
+    "srcHash": "335b0b07"
+  },
+  {
+    "stem": "Das Support-Team von Brightspoke muss Name und Tarif jeder Kundin und jedes Kunden sehen, darf aber keine E-Mail-Adressen sehen, und Priya möchte keine Daten kopieren. Welches Datenbankobjekt passt?",
+    "options": [
+      {
+        "text": "Ein Index auf der Spalte plan",
+        "rationale": "Ein Index beschleunigt Suchvorgänge, legt aber dieselben Spalten offen."
+      },
+      {
+        "text": "Eine Ansicht, die nur die Spalten für Vorname, Nachname und Tarif auswählt",
+        "rationale": "Eine Ansicht kann die sichtbaren Spalten begrenzen, ohne eine Kopie der Daten zu speichern."
+      },
+      {
+        "text": "Ein zusammengesetzter Schlüssel (composite key) aus Vorname und Nachname",
+        "rationale": "Schlüssel identifizieren Zeilen; sie verbergen keine Spalten."
+      },
+      {
+        "text": "Ein Fremdschlüssel von riders zu plans",
+        "rationale": "Ein Fremdschlüssel verknüpft Tabellen; er begrenzt keine sichtbaren Spalten."
+      }
+    ],
+    "explanation": "Ansichten verbergen Komplexität und begrenzen, was Benutzer sehen, indem sie nur einige Spalten oder Zeilen zeigen.",
+    "id": "2.1-043",
+    "srcHash": "40ff5467"
+  },
+  {
+    "stem": "Mei Lin führt `SELECT count(*) FROM active_members;` aus. Die Ansicht verbindet riders mit ihren aktuellen Mitgliedschaften (ended_on ist leer). Die Datenbank hat 15 Kundinnen und Kunden und 16 Mitgliedschaften; zwei Mitgliedschaften sind beendet. Wie viele Zeilen gibt die Ansicht zurück?",
+    "options": [
+      {
+        "text": "14",
+        "rationale": "16 Mitgliedschaften minus die zwei beendeten ergibt 14 aktuelle."
+      },
+      {
+        "text": "15",
+        "rationale": "Das ist die Zahl der Kundinnen und Kunden; eine Person hatte zwei Mitgliedschaften und eine andere hat derzeit keine."
+      },
+      {
+        "text": "16",
+        "rationale": "Das zählt jede Mitgliedschaft, auch die zwei beendeten."
+      },
+      {
+        "text": "2",
+        "rationale": "Das ist die Zahl der beendeten Mitgliedschaften, also der Zeilen, die die Ansicht auslässt."
+      }
+    ],
+    "explanation": "Eine Ansicht führt ihre Abfrage bei jedem Lesen auf den Tabellen aus. Hier ist das die Verknüpfung (Join), gefiltert auf Mitgliedschaften ohne Enddatum.",
+    "id": "2.1-044",
+    "srcHash": "96f44f66"
+  },
+  {
+    "stem": "Priya erstellt eine Ansicht `CREATE VIEW in_repair AS SELECT bike_id FROM bikes WHERE status = 'in repair';`. Die E-Bikes 3 und 10 sind in Reparatur. Danach führt Priya `UPDATE bikes SET status = 'in service' WHERE bike_id = 3;` und `SELECT bike_id FROM in_repair ORDER BY bike_id;` aus. Was gibt das SELECT zurück?",
+    "options": [
+      {
+        "text": "Die E-Bikes 3 und 10, weil die Ansicht die Zeilen beim Erstellen gespeichert hat",
+        "rationale": "Eine Ansicht speichert eine Abfrage, keine Momentaufnahme von Zeilen."
+      },
+      {
+        "text": "Keine Zeilen, weil das Update die Ansicht gelöscht hat",
+        "rationale": "Das Aktualisieren von Zeilen in der Tabelle entfernt die Ansicht nicht."
+      },
+      {
+        "text": "Nur E-Bike 10",
+        "rationale": "Die Ansicht führt ihre Abfrage auf den aktuellen Tabellendaten aus, und E-Bike 3 passt nicht mehr."
+      },
+      {
+        "text": "Nur E-Bike 3, weil es zuletzt geändert wurde",
+        "rationale": "E-Bike 3 erfüllt den Filter der Ansicht nicht mehr."
+      }
+    ],
+    "explanation": "Eine Ansicht speichert die Abfrage, nicht die Daten, und spiegelt daher immer die aktuellen Zeilen wider.",
+    "id": "2.1-045",
+    "srcHash": "7b33de87"
+  },
+  {
+    "stem": "Priya führt `CREATE VIEW all_bikes AS SELECT bike_id FROM bikes;`, dann `DROP VIEW all_bikes;` und dann `SELECT count(*) FROM bikes;` aus. Was gibt die letzte SQL-Anweisung zurück?",
+    "options": [
+      {
+        "text": "12, weil das Löschen einer Ansicht die Zeilen der Tabelle unberührt lässt",
+        "rationale": "Eine Ansicht enthält keine eigenen Daten, daher entfernt ihr Löschen nur die gespeicherte Abfrage."
+      },
+      {
+        "text": "0, weil das Löschen einer Ansicht die Zeilen löscht, die sie gezeigt hat",
+        "rationale": "Die Zeilen liegen in der Tabelle bikes, nicht in der Ansicht."
+      },
+      {
+        "text": "Einen Fehler, weil die Tabelle bikes zusammen mit der Ansicht gelöscht wurde",
+        "rationale": "DROP VIEW entfernt nur die Ansicht."
+      },
+      {
+        "text": "6, weil die Hälfte der Zeilen in der Ansicht gespeichert war",
+        "rationale": "Eine Ansicht speichert keine Zeilen."
+      }
+    ],
+    "explanation": "Eine Ansicht speichert eine Abfrage, keine Daten, daher berührt ihr Löschen niemals die zugrunde liegenden Tabellen.",
+    "id": "2.1-046",
+    "srcHash": "cf749456"
+  },
+  {
+    "stem": "Priya erstellt `CREATE VIEW bike_ids AS SELECT bike_id FROM bikes;` und Mei Lin führt `SELECT status FROM bike_ids;` aus. Ist die SQL-Anweisung erfolgreich, und warum oder warum nicht?",
+    "options": [
+      {
+        "text": "Sie gibt den Status jedes E-Bikes zurück, weil die Tabelle diese Spalte hat",
+        "rationale": "Die Ansicht verbirgt Spalten, die ihre Abfrage nicht auswählt."
+      },
+      {
+        "text": "Sie gibt für jedes E-Bike NULL zurück",
+        "rationale": "Eine Spalte auszuwählen, die nicht in der Ansicht ist, führt zu einem Fehler, nicht zu NULL-Werten."
+      },
+      {
+        "text": "Die SQL-Anweisung schlägt fehl, weil die Ansicht keine Spalte status bereitstellt",
+        "rationale": "Eine Ansicht zeigt nur die Spalten, die ihr SELECT aufführt, auch wenn die Tabelle mehr hat."
+      },
+      {
+        "text": "Sie gibt die bike_id-Werte zurück, weil nur diese eine Spalte dort sichtbar ist",
+        "rationale": "Die SQL-Anweisung verlangt status, und das gibt es in der Ansicht nicht."
+      }
+    ],
+    "explanation": "Eine Ansicht begrenzt, was Benutzer sehen können, auf die Spalten und Zeilen ihrer Abfrage.",
+    "id": "2.1-047",
+    "srcHash": "70ae59b6"
+  },
+  {
+    "stem": "Welche Aussage beschreibt eine gespeicherte Prozedur?",
+    "options": [
+      {
+        "text": "Eine virtuelle Tabelle, die durch eine SELECT-Abfrage definiert ist",
+        "rationale": "Das beschreibt eine Ansicht."
+      },
+      {
+        "text": "Eine benannte Gruppe von SQL-Anweisungen, die in der Datenbank liegt und auf Aufruf ausgeführt wird, oft mit Parametern",
+        "rationale": "Anwendungen rufen die Prozedur auf, statt die Anweisungen selbst zu senden."
+      },
+      {
+        "text": "Eine sortierte Kopie von Spalten, mit der Zeilen schnell gefunden werden",
+        "rationale": "Das beschreibt einen Index."
+      },
+      {
+        "text": "Eine Regel, die sicherstellt, dass ein Fremdschlüssel zu einem Primärschlüssel passt",
+        "rationale": "Das beschreibt die referenzielle Integrität."
+      }
+    ],
+    "explanation": "Eine gespeicherte Prozedur bündelt SQL-Logik in der Datenbank, damit sie wiederverwendet und mit Parametern ausgeführt werden kann.",
+    "id": "2.1-048",
+    "srcHash": "7076b87e"
+  },
+  {
+    "stem": "Priya hat eine gespeicherte T-SQL-Prozedur namens RetireBike erstellt, die eine E-Bike-Nummer entgegennimmt. Wie wird sie ausgeführt?",
+    "options": [
+      {
+        "text": "CALL RetireBike(3);",
+        "rationale": "CALL führt in PostgreSQL eine Prozedur aus."
+      },
+      {
+        "text": "SELECT RetireBike 3;",
+        "rationale": "SELECT liest Zeilen; es führt auf diese Weise keine Prozedur aus."
+      },
+      {
+        "text": "GRANT RetireBike 3;",
+        "rationale": "GRANT erteilt Berechtigungen und führt keinen Code aus."
+      },
+      {
+        "text": "EXEC RetireBike 3;",
+        "rationale": "EXEC führt in T-SQL eine gespeicherte Prozedur aus."
+      }
+    ],
+    "explanation": "T-SQL führt eine gespeicherte Prozedur mit EXEC aus. PostgreSQL verwendet dafür CALL.",
+    "id": "2.1-049",
+    "srcHash": "071ae373"
+  },
+  {
+    "stem": "Im PostgreSQL-Playground führt Priya `CREATE PROCEDURE retire_bike(id integer) LANGUAGE sql AS $$ UPDATE bikes SET status = 'retired' WHERE bike_id = id; $$;` aus, dann `CALL retire_bike(3);` und `SELECT bike_id, status FROM bikes WHERE status = 'retired';`. Was gibt das SELECT zurück?",
+    "options": [
+      {
+        "text": "Eine Zeile: 3 und retired",
+        "rationale": "Die Prozedur hat E-Bike 3 beim Aufruf aktualisiert."
+      },
+      {
+        "text": "Keine Zeilen, weil das Erstellen der Prozedur keine Daten ändert",
+        "rationale": "Das CALL hat die Prozedur ausgeführt, die E-Bike 3 aktualisiert hat."
+      },
+      {
+        "text": "Alle zwölf E-Bikes mit dem Status retired",
+        "rationale": "Die WHERE-Klausel der Prozedur begrenzt das Update auf die übergebene E-Bike-Nummer."
+      },
+      {
+        "text": "Einen Fehler, weil CALL keine gültige SQL-Anweisung ist",
+        "rationale": "CALL führt in PostgreSQL Prozeduren aus."
+      }
+    ],
+    "explanation": "Eine gespeicherte Prozedur enthält SQL, das beim Aufruf ausgeführt wird, mit der E-Bike-Nummer als Parameter.",
+    "id": "2.1-050",
+    "srcHash": "73ee1f53"
+  },
+  {
+    "stem": "Die Brightspoke-App sucht oft Fahrten nach E-Bike-Nummer, und die Tabelle rides ist groß. Welches Datenbankobjekt sollte Priya hinzufügen, um diese Suchvorgänge zu beschleunigen?",
+    "options": [
+      {
+        "text": "Eine Ansicht, die jede Spalte von rides auswählt",
+        "rationale": "Eine Ansicht speichert keine Daten und beschleunigt die zugrunde liegende Tabelle nicht."
+      },
+      {
+        "text": "Einen Index auf der Spalte bike_id von rides",
+        "rationale": "Mit einem Index findet die Datenbank passende Zeilen, ohne die ganze Tabelle zu lesen."
+      },
+      {
+        "text": "Eine gespeicherte Prozedur, die aus rides auswählt",
+        "rationale": "Eine Prozedur bündelt Anweisungen, aber die Datenbank muss die Zeilen trotzdem finden."
+      },
+      {
+        "text": "Eine zweite Kopie der Tabelle rides namens rides_backup",
+        "rationale": "Eine Kopie hilft den Suchvorgängen der Originaltabelle nicht und verdoppelt die zu pflegenden Daten."
+      }
+    ],
+    "explanation": "Ein Index funktioniert wie das Register am Ende eines Buchs. Die Datenbank kann direkt zu den passenden Zeilen springen.",
+    "id": "2.1-051",
+    "srcHash": "712f1879"
+  },
+  {
+    "stem": "Was ist der wichtigste Nachteil, wenn man der stark genutzten Tabelle rides viele Indizes hinzufügt?",
+    "options": [
+      {
+        "text": "Abfragen, die nach indizierten Spalten filtern, können falsche Zeilen zurückgeben",
+        "rationale": "Indizes ändern die Geschwindigkeit, nie die Ergebnisse."
+      },
+      {
+        "text": "Die Tabelle kann keinen Primärschlüssel mehr haben",
+        "rationale": "Indizes und Primärschlüssel können nebeneinander bestehen."
+      },
+      {
+        "text": "Bei jedem Einfügen, Aktualisieren und Löschen müssen auch die Indizes angepasst werden, was Schreibvorgänge verlangsamt",
+        "rationale": "Indizes belegen Speicherplatz und müssen mit der Tabelle abgeglichen werden."
+      },
+      {
+        "text": "Ansichten, die auf der Tabelle beruhen, funktionieren nicht mehr",
+        "rationale": "Indizes wirken sich nicht auf Ansichten aus."
+      }
+    ],
+    "explanation": "Indizes tauschen langsamere Schreibvorgänge und zusätzlichen Speicher gegen schnelleres Lesen, daher wägt ein Entwurf beides ab.",
+    "id": "2.1-052",
+    "srcHash": "8560f4b2"
+  },
+  {
+    "stem": "Welches Datenbankobjekt führt automatisch Code aus, wenn sich Zeilen in einer Tabelle ändern?",
+    "options": [
+      {
+        "text": "Eine Ansicht",
+        "rationale": "Eine Ansicht läuft nur, wenn sie abgefragt wird."
+      },
+      {
+        "text": "Ein Index",
+        "rationale": "Ein Index unterstützt Suchvorgänge; er führt keinen Code aus."
+      },
+      {
+        "text": "Ein zusammengesetzter Schlüssel (composite key)",
+        "rationale": "Ein Schlüssel identifiziert Zeilen und führt keinen Code aus."
+      },
+      {
+        "text": "Ein Trigger",
+        "rationale": "Trigger sind gespeicherter Anwendungscode, der beim Einfügen, Aktualisieren oder Löschen von Zeilen läuft."
+      }
+    ],
+    "explanation": "Dialekte erlauben es, Trigger zu speichern, also Code, der automatisch läuft, wenn sich Zeilen ändern. Für DP-900 solltest du wissen, dass es sie gibt.",
+    "id": "2.1-053",
+    "srcHash": "58fa484e"
+  },
+  {
+    "stem": "Die mobile App von Brightspoke ruft eine gespeicherte Prozedur auf, um ein E-Bike auszumustern, statt ein eigenes UPDATE zu senden. Was ist der Vorteil?",
+    "options": [
+      {
+        "text": "Die Prozedur hält eine zweite Kopie der Tabelle bikes für die App vor",
+        "rationale": "Prozeduren enthalten Anweisungen, keine Kopien von Daten."
+      },
+      {
+        "text": "Berechtigungen müssen für die App nicht mehr verwaltet werden",
+        "rationale": "Benutzer brauchen weiterhin die Berechtigung, die Prozedur auszuführen."
+      },
+      {
+        "text": "Jede Abfrage auf der Tabelle bikes wird schneller",
+        "rationale": "Suchvorgänge zu beschleunigen ist die Aufgabe eines Index."
+      },
+      {
+        "text": "Die Logik liegt an einer Stelle in der Datenbank und wird wiederverwendet",
+        "rationale": "Anwendungen rufen die Prozedur auf, statt die Anweisungen zu wiederholen."
+      }
+    ],
+    "explanation": "Eine gespeicherte Prozedur ist eine benannte, wiederverwendbare Gruppe von Anweisungen, die mit Parametern läuft, sodass die Logik an einer Stelle liegt.",
+    "id": "2.1-054",
+    "srcHash": "c998a6a1"
+  },
+  {
+    "stem": "Welche SQL-Anweisungen sind DDL-Anweisungen (Data Definition Language, Datendefinitionssprache)? Jede richtige Antwort stellt einen Teil der Lösung dar. (Wähle ZWEI aus.)",
+    "options": [
+      {
+        "text": "ALTER TABLE",
+        "rationale": "ALTER ändert die Struktur eines bestehenden Objekts."
+      },
+      {
+        "text": "CREATE TABLE",
+        "rationale": "CREATE definiert ein neues Objekt."
+      },
+      {
+        "text": "GRANT",
+        "rationale": "GRANT verwaltet Berechtigungen, das ist DCL."
+      },
+      {
+        "text": "INSERT",
+        "rationale": "INSERT fügt Zeilen hinzu, das ist DML."
+      },
+      {
+        "text": "SELECT",
+        "rationale": "SELECT liest Zeilen, das ist DML."
+      }
+    ],
+    "explanation": "DDL erstellt, ändert und entfernt Objekte: CREATE, ALTER, DROP und RENAME.",
+    "id": "2.1-055",
+    "srcHash": "c9b1c729"
+  },
+  {
+    "stem": "Welche SQL-Anweisungen sind DCL-Anweisungen (Data Control Language, Datenkontrollsprache)? Jede richtige Antwort stellt einen Teil der Lösung dar. (Wähle DREI aus.)",
+    "options": [
+      {
+        "text": "UPDATE",
+        "rationale": "Das ändert Zeilen, das ist DML."
+      },
+      {
+        "text": "GRANT",
+        "rationale": "GRANT erteilt eine Berechtigung."
+      },
+      {
+        "text": "CREATE VIEW",
+        "rationale": "Das definiert ein Objekt, das ist DDL."
+      },
+      {
+        "text": "REVOKE",
+        "rationale": "REVOKE entzieht eine erteilte Berechtigung."
+      },
+      {
+        "text": "DROP TABLE",
+        "rationale": "Das entfernt ein Objekt, das ist DDL."
+      },
+      {
+        "text": "DENY",
+        "rationale": "DENY verbietet in T-SQL eine Berechtigung ausdrücklich."
+      }
+    ],
+    "explanation": "DCL verwaltet Berechtigungen mit GRANT, DENY und REVOKE.",
+    "id": "2.1-056",
+    "srcHash": "b61cf775"
+  },
+  {
+    "stem": "Welche Aussagen beschreiben relationale Daten? Jede richtige Antwort stellt einen Teil der Lösung dar. (Wähle ZWEI aus.)",
+    "options": [
+      {
+        "text": "Eine Spalte kann nur leer sein, wenn sie null enthält",
+        "rationale": "Ein leerer Wert ist NULL, nicht null."
+      },
+      {
+        "text": "Jede Zeile kann eigene zusätzliche Felder hinzufügen",
+        "rationale": "Das ist ein Merkmal halbstrukturierter Dokumente."
+      },
+      {
+        "text": "Jede Spalte hat einen Datentyp",
+        "rationale": "Die Datenbank weist Werte des falschen Typs zurück."
+      },
+      {
+        "text": "Tabellen können nicht miteinander verknüpft werden",
+        "rationale": "Schlüssel verknüpfen Tabellen in einer relationalen Datenbank."
+      },
+      {
+        "text": "Jede Zeile einer Tabelle hat dieselben Spalten",
+        "rationale": "Die Spalten einer Tabelle sind für alle ihre Zeilen festgelegt."
+      }
+    ],
+    "explanation": "Relationale Daten sind strukturiert: Tabellen aus Zeilen und typisierten Spalten, die durch Schlüssel verknüpft sind.",
+    "id": "2.1-057",
+    "srcHash": "0664df6c"
+  },
+  {
+    "stem": "Welche Vorteile hat die Normalisierung einer Datenbank? Jede richtige Antwort stellt einen Teil der Lösung dar. (Wähle ZWEI aus.)",
+    "options": [
+      {
+        "text": "Berichte, die keine Verknüpfungen (Joins) brauchen",
+        "rationale": "Die Normalisierung fügt meist Verknüpfungen hinzu."
+      },
+      {
+        "text": "Weniger Widersprüche zwischen Zeilen",
+        "rationale": "Ein Ort pro Fakt bedeutet keine widersprüchlichen Kopien."
+      },
+      {
+        "text": "Keine Notwendigkeit für Primärschlüssel",
+        "rationale": "Normalisierte Entwürfe beruhen auf Schlüsseln."
+      },
+      {
+        "text": "Schnelleres Schreiben in Indizes",
+        "rationale": "Die Normalisierung sagt nichts über Indizes aus."
+      },
+      {
+        "text": "Weniger doppelte Daten",
+        "rationale": "Jeder Fakt wird nur einmal gespeichert."
+      }
+    ],
+    "explanation": "Die Normalisierung minimiert Duplikate und erzwingt Integrität, auf Kosten von mehr Verknüpfungen.",
+    "id": "2.1-058",
+    "srcHash": "f44c944f"
+  },
+  {
+    "stem": "Was sind sinnvolle Einsatzzwecke einer Ansicht? Jede richtige Antwort stellt einen Teil der Lösung dar. (Wähle ZWEI aus.)",
+    "options": [
+      {
+        "text": "Das Einfügen in die Tabelle rides beschleunigen",
+        "rationale": "Ansichten ändern die Schreibgeschwindigkeit nicht."
+      },
+      {
+        "text": "Eine komplizierte Verknüpfung (Join) hinter einem einfachen Namen verbergen",
+        "rationale": "Die Verknüpfung wird einmal geschrieben, innerhalb der Ansicht."
+      },
+      {
+        "text": "Benutzer auf bestimmte Spalten oder Zeilen beschränken",
+        "rationale": "Eine Ansicht zeigt nur, was ihre Abfrage auswählt."
+      },
+      {
+        "text": "Automatisch Code ausführen, wenn sich Zeilen ändern",
+        "rationale": "Das ist die Aufgabe eines Triggers."
+      },
+      {
+        "text": "Eine separate Kopie der Daten aus rides als Sicherung speichern",
+        "rationale": "Eine Ansicht enthält keine Daten."
+      }
+    ],
+    "explanation": "Eine Ansicht ist ein gespeichertes SELECT. Sie verbirgt Komplexität und begrenzt, was Benutzer sehen.",
+    "id": "2.1-059",
+    "srcHash": "c140ccf3"
+  },
+  {
+    "stem": "Priya überlegt, ob die stark genutzte Tabelle rides einen Index bekommen soll. Welche ZWEI Aussagen über Indizes sind richtig? Jede richtige Antwort stellt einen Teil der Lösung dar. (Wähle ZWEI aus.)",
+    "options": [
+      {
+        "text": "Sie beschleunigen Abfragen, die nach den indizierten Spalten filtern",
+        "rationale": "Die Datenbank kann direkt zu den passenden Zeilen springen."
+      },
+      {
+        "text": "Sie ersetzen die Notwendigkeit eines Primärschlüssels",
+        "rationale": "Ein Index ist kein Schlüssel; beides kommt zum Einsatz."
+      },
+      {
+        "text": "Sie speichern keine zusätzlichen Daten",
+        "rationale": "Ein Index ist eine sortierte Kopie von Spalten mit Verweisen und belegt daher Speicherplatz."
+      },
+      {
+        "text": "Sie ändern die Zeilen, die eine Abfrage zurückgibt",
+        "rationale": "Indizes ändern die Geschwindigkeit, nicht die Ergebnisse."
+      },
+      {
+        "text": "Sie verlangsamen das Einfügen, Aktualisieren und Löschen",
+        "rationale": "Jede Änderung muss auch die Indizes anpassen."
+      }
+    ],
+    "explanation": "Indizes tauschen schnelleres Lesen gegen zusätzlichen Speicher und langsameres Schreiben.",
+    "id": "2.1-060",
+    "srcHash": "a66da133"
+  },
+  {
+    "stem": "Welche der folgenden Elemente sind neben Tabellen Datenbankobjekte? Jede richtige Antwort stellt einen Teil der Lösung dar. (Wähle DREI aus.)",
+    "options": [
+      {
+        "text": "Normalform",
+        "rationale": "Eine Normalform ist eine Entwurfsstufe, kein Objekt."
+      },
+      {
+        "text": "Datentyp",
+        "rationale": "Ein Datentyp beschreibt die Werte einer Spalte."
+      },
+      {
+        "text": "Dialekt",
+        "rationale": "Ein Dialekt ist eine Variante von SQL, kein Objekt."
+      },
+      {
+        "text": "Index",
+        "rationale": "Ein Index beschleunigt Suchvorgänge."
+      },
+      {
+        "text": "Ansicht",
+        "rationale": "Eine Ansicht ist eine virtuelle Tabelle."
+      },
+      {
+        "text": "Gespeicherte Prozedur",
+        "rationale": "Eine gespeicherte Prozedur ist eine benannte Gruppe von SQL-Anweisungen."
+      }
+    ],
+    "explanation": "Ansichten, gespeicherte Prozeduren und Indizes sind Datenbankobjekte, die neben Tabellen gespeichert werden.",
+    "id": "2.1-061",
+    "srcHash": "0bc1b2b2"
+  },
+  {
+    "stem": "Welche Azure-Dienste verwenden T-SQL als SQL-Dialekt? Jede richtige Antwort stellt einen Teil der Lösung dar. (Wähle DREI aus.)",
+    "options": [
+      {
+        "text": "SQL Server auf virtuellen Azure-Computern",
+        "rationale": "Er führt SQL Server selbst aus, und das verwendet T-SQL."
+      },
+      {
+        "text": "Azure Table Storage",
+        "rationale": "Er ist ein NoSQL-Schlüssel-Wert-Speicher (key-value store) und hat keinen SQL-Dialekt."
+      },
+      {
+        "text": "Azure SQL-Datenbank",
+        "rationale": "Sie führt die SQL Server-Engine aus und verwendet daher T-SQL."
+      },
+      {
+        "text": "Azure Database for PostgreSQL",
+        "rationale": "PostgreSQL verwendet einen eigenen Dialekt, mit PL/pgSQL als prozeduraler Sprache."
+      },
+      {
+        "text": "Azure Cosmos DB for Apache Cassandra",
+        "rationale": "Er verwendet ein nicht relationales Abfragemodell."
+      },
+      {
+        "text": "Azure SQL Managed Instance",
+        "rationale": "Sie basiert ebenfalls auf SQL Server und verwendet T-SQL."
+      }
+    ],
+    "explanation": "T-SQL ist der SQL-Dialekt von Microsoft und wird von SQL Server, Azure SQL-Datenbank, Azure SQL Managed Instance und SQL Server auf virtuellen Azure-Computern gemeinsam genutzt.",
+    "id": "2.1-062",
+    "srcHash": "06f41a6e"
+  },
+  {
+    "stem": "Brightspoke normalisiert die erste Tabellenkalkulation mit Fahrten. Welche ZWEI Regeln gelten? Jede richtige Antwort stellt einen Teil der Lösung dar. (Wähle ZWEI aus.)",
+    "options": [
+      {
+        "text": "Tabellen nicht verknüpfen, damit sie unabhängig bleiben",
+        "rationale": "Fremdschlüssel verknüpfen zusammengehörige Tabellen."
+      },
+      {
+        "text": "Jede Entität, etwa Kundschaft und Stationen, in eine eigene Tabelle legen",
+        "rationale": "Jede Art von Ding bekommt eine eigene Tabelle."
+      },
+      {
+        "text": "Den vollständigen Namen einer Kundin oder eines Kunden in einer einzigen Spalte speichern",
+        "rationale": "Jedes Attribut sollte eine eigene Spalte haben."
+      },
+      {
+        "text": "Den Stationsnamen in jeder Fahrtzeile wiederholen",
+        "rationale": "Das dupliziert einen Fakt."
+      },
+      {
+        "text": "Jede Zeile mit einem Primärschlüssel identifizieren",
+        "rationale": "Ein eindeutiger Schlüssel erlaubt es anderen Tabellen, auf die Zeile zu verweisen."
+      }
+    ],
+    "explanation": "Die Normalisierung trennt Entitäten in Tabellen, gibt jedem Attribut eine Spalte, identifiziert Zeilen mit Primärschlüsseln und verknüpft Tabellen mit Fremdschlüsseln.",
+    "id": "2.1-063",
+    "srcHash": "0e366a5c"
+  },
+  {
+    "stem": "Welche ZWEI SQL-Anweisungen ändern Daten, die bereits in Tabellen gespeichert sind? Jede richtige Antwort stellt einen Teil der Lösung dar. (Wähle ZWEI aus.)",
+    "options": [
+      {
+        "text": "SELECT",
+        "rationale": "SELECT liest Zeilen nur."
+      },
+      {
+        "text": "UPDATE",
+        "rationale": "UPDATE ändert Werte in bestehenden Zeilen."
+      },
+      {
+        "text": "DELETE",
+        "rationale": "DELETE entfernt bestehende Zeilen."
+      },
+      {
+        "text": "GRANT",
+        "rationale": "GRANT ändert Berechtigungen, nicht die Zeilen."
+      },
+      {
+        "text": "CREATE VIEW",
+        "rationale": "Das definiert ein Objekt, ändert aber keine gespeicherten Zeilen."
+      }
+    ],
+    "explanation": "UPDATE und DELETE sind DML-Anweisungen, die Zeilen ändern; SELECT liest sie.",
+    "id": "2.1-064",
+    "srcHash": "bdbfb879"
+  },
+  {
+    "stem": "Welche ZWEI Aussagen über Schlüssel sind richtig? Jede richtige Antwort stellt einen Teil der Lösung dar. (Wähle ZWEI aus.)",
+    "options": [
+      {
+        "text": "Ein Primärschlüssel identifiziert jede Zeile in ihrer eigenen Tabelle eindeutig",
+        "rationale": "Seine Werte dürfen sich nicht wiederholen."
+      },
+      {
+        "text": "Der Wert eines Fremdschlüssels muss in seiner eigenen Tabelle eindeutig sein",
+        "rationale": "Eine rider_id kann bei vielen Fahrten vorkommen."
+      },
+      {
+        "text": "Ein Fremdschlüssel speichert den Primärschlüsselwert einer anderen Tabelle",
+        "rationale": "So werden Zeilen zweier Tabellen verknüpft."
+      },
+      {
+        "text": "Fremdschlüssel erlauben es einer Tabelle, auf Zeilen zu verweisen, die nicht existieren",
+        "rationale": "Die referenzielle Integrität verbietet das."
+      },
+      {
+        "text": "Ein Primärschlüssel muss aus genau einer Spalte bestehen",
+        "rationale": "Ein zusammengesetzter Schlüssel kombiniert mehrere Spalten."
+      }
+    ],
+    "explanation": "Ein Primärschlüssel identifiziert Zeilen, ein Fremdschlüssel verknüpft sie, und mehrere Spalten können zusammen einen zusammengesetzten Schlüssel (composite key) bilden.",
+    "id": "2.1-065",
+    "srcHash": "0929d4df"
+  }
+]

@@ -1,0 +1,97 @@
+# Translator brief: DP-900 prep app, objective 2.1 pilot
+
+You translate content of a self-study web app for the Microsoft DP-900 exam (Azure Data
+Fundamentals) into German. The learners are non-technical adults. The exam is offered in
+German, so Microsoft's official German terms are what they will see in the exam. Many also sit
+the English exam, so English terms appear in brackets where the rules below say so.
+
+Repo: /Users/markuswbs/Documents/DP-900_prep. Your batch files are in
+`translation/de/work/pilot-2.1/`. Write only the files your task names: never the glossary,
+never another batch's files, never English content.
+
+## Binding glossary
+
+Your batch has a glossary file (`<batch>.glossary.json`) with the entries that occur in it.
+Use its `de` wording **exactly**. `rule`:
+- `official` / `keep-en`: write `de` as given (for keep-en that is the English term).
+- `both`: write "German (English)" on first use in an item, explanation or lesson section,
+  e.g. "rollierendes Fenster (tumbling window)". Later uses in the same text may use German alone.
+- Never use a word listed in `avoid`.
+- `article` gives the gender of nouns kept in English (der/die/das).
+
+Other fixed terms that may not be in your subset (from `src/content/i18n/de/glossary.json`,
+which you may read): Prüfung (never "Examen"), Ziel (objective), Abfrage (query),
+SQL-Anweisung (statement), Tabelle/Zeile/Spalte, Primärschlüssel, Fremdschlüssel, Ansicht
+(view), gespeicherte Prozedur, Index, Normalisierung, Datenbank, Azure SQL-Datenbank.
+
+**A term that is not in the glossary**: don't invent an "official" translation. If it is
+everyday language, translate it naturally. If it is a technical or vendor term (a product,
+feature, portal label or exam concept), keep the English term and raise a `term` concern.
+
+## Style
+
+- Address the learner as **"du"** (lowercase), never "Sie". Imperatives: "Wähle …", "Ordne … zu".
+- Plain, natural German for non-technical learners. Don't translate word for word.
+- Brightspoke is an invented e-bike sharing company. Its staff are Priya Nair (DBA), Tomás
+  Herrera (data engineer) and Mei Lin (data analyst). **Never use a pronoun (er/sie/ihm/ihr/sein)
+  or a gendered job title for them**. Repeat the name, rephrase, or use the English role
+  ("Priya Nair, Database Administrator bei Brightspoke"). No "Analyst:in" or "*innen" forms.
+- Numbers in prose: German format (19,90 €, 1.000). **Values from the database stay exactly as
+  the database prints them** (`'19.90'`, `2026-09-01 07:00:00`, `t`), and so does anything in
+  backticks.
+- Everything in `backticks` is code: copy it unchanged, and keep the same code spans in each
+  text (the checker compares them). Don't put new words in backticks.
+- SQL keywords, table and column names (`rides`, `station_id`, SELECT, JOIN …) stay English.
+- No option letters (A, B, C …) in explanations or rationales.
+- Keep lengths balanced: German runs about 30% longer. Don't make the correct option clearly the
+  longest. If the English options are of similar length, keep the German ones similar too.
+
+## Fixed exam phrases (the checker enforces these)
+
+| English | German |
+|---|---|
+| (Select TWO.) | (Wähle ZWEI aus.) |
+| (Select THREE.) | (Wähle DREI aus.) |
+| For each of the following statements, select Yes if the statement is true. Otherwise, select No. | Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“. |
+| Complete the sentence. | Vervollständige den Satz. |
+| Complete the query. | Vervollständige die Abfrage. |
+| Complete the T-SQL statements. | Vervollständige die T-SQL-Anweisungen. |
+| Match each term to its meaning. | Ordne jedem Begriff seine Bedeutung zu. |
+| Match each term to its description. | Ordne jedem Begriff seine Beschreibung zu. |
+| Match each term to its definition. | Ordne jedem Begriff seine Definition zu. |
+
+Other "Match each …" / "Put … in order" stems: "Ordne jedem/jeder … zu." / "Bringe … in die
+richtige Reihenfolge."
+
+## Question overlays (JSON batches)
+
+`<batch>.english.json` holds the English items; `<batch>.template.json` holds the overlay
+skeleton for each: only the translatable text, plus `id` and `srcHash`. Copy the template to
+`out/<batch>.json` and replace every English string with German. Rules:
+- Keep `id` and `srcHash` exactly. Don't add, remove or reorder keys, list entries or items.
+  A `null` in a list stays `null` (it keeps a protected English entry).
+- Answer keys, option order, `correct` flags, SQL and links aren't in the template and must not
+  be added. A code drop-down (`code: true`) has no template or blanks in the overlay: that SQL
+  stays English.
+- An option, step, value or blank option that is itself SQL or an identifier (e.g. "ORDER BY",
+  "`stations`") is copied unchanged.
+- Options in one list must stay distinct, and so must `values` in a match item.
+- Yes/no: translate each statement and its rationale.
+- Meaning must not move. Watch negations, "always/never/only", "most cost-effective",
+  "at least", singular vs. plural. **If your German could make a wrong option defensible or
+  the key debatable, raise a `meaning` concern with severity `blocker`** and explain.
+
+## Concerns
+
+Write to `translation/de/concerns/pilot-2.1-<batch>.jsonl`, one JSON object per line:
+`{"id": "pilot-2.1-<batch>-<n>", "item": "<item id>", "field": "<path>", "type": "term|meaning|style|source", "severity": "blocker|check|nit", "english": "…", "german": "<what you wrote>", "reason": "…", "agent": "translator-<batch>"}`.
+Raise few concerns and make them useful: real term gaps and meaning risks, not routine choices.
+
+## Check your work
+
+For a question or flashcard batch, run:
+`node scripts/i18n/check-overlay.ts translation/de/work/pilot-2.1/<batch>.english.json translation/de/work/pilot-2.1/out/<batch>.json --all`
+and fix every error. Warnings that say "still in English" are fine only for text that really
+stays English (SQL, product names). Repeat until there are 0 errors.
+
+Report: files written, items translated, concerns by severity, the final checker line.

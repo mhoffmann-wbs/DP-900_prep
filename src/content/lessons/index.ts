@@ -39,6 +39,9 @@ export function lessonIn(lang: 'en' | 'de', groupId: string): { lesson: Lesson; 
 /** Every lesson body must contain these sections, in this order. */
 export const REQUIRED_SECTIONS = ['## Big idea', '## Key concepts', '## At Brightspoke', '## Azure services', '## Exam traps'] as const
 
+/** The same sections in a German lesson (translation/de/decisions.jsonl, lessons-1). */
+export const REQUIRED_SECTIONS_DE = ['## Das Wichtigste in Kürze', '## Wichtige Konzepte', '## Bei Brightspoke', '## Azure-Dienste', '## Prüfungsfallen'] as const
+
 /**
  * Every `<SqlCell sql={`…`} />` in an MDX source, for the tests that run them. A
  * cell that demonstrates a failure says so with `error="…"` (text the error
