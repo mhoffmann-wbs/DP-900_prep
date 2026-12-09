@@ -1,0 +1,44 @@
+# German translation: status
+
+Process: user-level skill `translate-prep-app-de`. This folder is the audit trail and is never imported by `src/`.
+
+## Step 0: exam language (checked 2026-12-09)
+
+- **The exam is offered in German.** The certification page (en-us) says: "This exam is offered in the following languages: English, Japanese, Chinese (Simplified), Korean, French, German, Spanish, Portuguese (Brazil), Russian, Indonesian (Indonesia), Arabic (Saudi Arabia), Chinese (Traditional), Italian".
+  → **Glossary role: the German term is authoritative**, with the English term in brackets on first use in each lesson and on `/glossary`.
+- **A German study guide exists**: https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900. Its H1 is "Studienleitfaden für Prüfung DP-900: Datengrundlagen von Microsoft Azure" and its skills date is "Ab dem 21. Juli 2026 gemessene Fähigkeiten", the same revision as the English "Skills measured as of July 21, 2026". The page metadata shows it updated on 2026-12-03, and it carries no machine-translation note.
+  - Domain headings and weights:
+    - "Wichtige Datenkonzepte beschreiben (25–30 %)"
+    - "Identifizieren von Überlegungen zu relationalen Daten in Azure (20–25 %)"
+    - "Überlegungen zur Arbeit mit nicht relationalen Daten auf Azure beschreiben (15–20 %)"
+    - "Eine Analyse-Workload beschreiben (25–30 %)"
+  - Extra time: "Wenn die Prüfung nicht in Ihrer bevorzugten Sprache verfügbar ist, können Sie eine zusätzliche Zeit von 30 Minuten anfordern, um sie abzuschließen." (EN: "If the exam isn't available in your preferred language, you can request an additional 30 minutes …")
+- **German course page** exists: "Einführung in Microsoft Azure Data" (DP-900T00-A). The fetch didn't render the learning-path titles, so they still need checking per module page.
+
+## Observations that affect the glossary
+
+The de-de pages look machine-translated and are inconsistent with each other:
+- The certification name is translated on its own page ("Microsoft zertifiziert: Grundlagen zu Azure-Daten") but appears differently in the study guide H1 ("Datengrundlagen von Microsoft Azure"), and stays in English in body text ("Sie können Azure Data Fundamentals …").
+- The exam is called "Examen DP-900" on the certification page and "Prüfung DP-900" in the study guide.
+- Question-type names on the de-de exam-experience page are literal or half-translated: "Heißer Bereich" (hot area), "Buildliste", "Aktiver Bildschirm", "Mark review" (left in English).
+- The domain headings mix grammatical forms ("… beschreiben" vs. "Identifizieren von …"; "in Azure" vs. "auf Azure").
+
+Consequences:
+- Expect many terms where de-de pages disagree. Those become concerns for Opus, not a verifier's choice.
+- The study guide and product UI outrank prose pages. "Prüfung" (study guide) beats "Examen".
+- Show the English term alongside the German more generously than planned: in brackets on first use in lessons and in every glossary row. That way a learner can map whatever wording the German exam uses.
+
+## Progress
+
+| Step | State |
+|---|---|
+| 0 Exam language | done 2026-12-09 |
+| 1 Plumbing | not started |
+| 2 Term mining | first pass 2026-12-09: 152 key terms (products, blueprint concepts, exam vocabulary); full mining of content files still to do |
+| 3 Term verification | first pass 2026-12-09: 5 Sonnet batches + Terminology Collection lookup by script; 67 concerns |
+| 4 Glossary | first version 2026-12-09: `src/content/i18n/de/glossary.json`, 177 entries (143 verified, 34 decided, 0 proposed), built by `scripts/i18n/build-glossary-de.py`; rulings in the script and `decisions.jsonl` |
+| 5–8 Translation, checks, review, adjudication | not started |
+
+## Exam UI wording
+
+The exam demo (https://aka.ms/examdemo) exists only in English (Markus, 2026-12-09), and the practice assessment can't be read by fetch. No German exam instruction wording is publicly available, so those entries are `decided` (own wording, "du"), with English alongside where useful.

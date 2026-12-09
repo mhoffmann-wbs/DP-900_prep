@@ -308,4 +308,46 @@ describe('guides and walkthroughs', () => {
       '/explore/walkthroughs/azure-sql',
     )
   })
+
+  it('switches to German, shows the translation note and keeps the choice', async () => {
+    const user = userEvent.setup()
+    await renderAt('/')
+    expect(screen.queryByRole('note', { name: 'Hinweis zur deutschen Fassung' })).not.toBeInTheDocument()
+    // Phones and desktops each get a switch; jsdom renders both.
+    await user.click(screen.getAllByRole('button', { name: 'Deutsch' })[0]!)
+    expect(getProgress().lang).toBe('de')
+    expect(document.documentElement.lang).toBe('de')
+    expect(screen.getAllByRole('button', { name: 'Deutsch' })[0]).toHaveAttribute('aria-pressed', 'true')
+    const nav = screen.getByRole('navigation', { name: 'Hauptmenü' })
+    expect(within(nav).getByRole('link', { name: 'Glossar' })).toHaveAttribute('href', '/glossary')
+    const note = screen.getByRole('note', { name: 'Hinweis zur deutschen Fassung' })
+    expect(within(note).getByRole('link', { name: 'Glossar' })).toHaveAttribute('href', '/glossary')
+    await user.click(within(note).getByRole('button', { name: 'Verstanden' }))
+    expect(screen.queryByRole('note', { name: 'Hinweis zur deutschen Fassung' })).not.toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Hinweis zur deutschen Fassung' }))
+    expect(screen.getByRole('note', { name: 'Hinweis zur deutschen Fassung' })).toBeInTheDocument()
+    await user.click(screen.getAllByRole('button', { name: 'English' })[0]!)
+    expect(within(screen.getByRole('navigation', { name: 'Main' })).queryByRole('link', { name: /Glossar|glossary/ })).not.toBeInTheDocument()
+    expect(screen.getByText(/Not affiliated with or endorsed by Microsoft/)).toBeInTheDocument()
+  })
+
+  it('takes the language from ?lang=de', async () => {
+    await renderAt('/?lang=de')
+    await waitFor(() => expect(getProgress().lang).toBe('de'))
+    expect(screen.getByText(/Nicht mit Microsoft verbunden/)).toBeInTheDocument()
+  })
+
+  it('lists the glossary with sources, the own-translation marker and a search', async () => {
+    const user = userEvent.setup()
+    await renderAt('/glossary?lang=de')
+    expect(await screen.findByRole('heading', { level: 1, name: 'Glossar der Prüfungsbegriffe' })).toBeInTheDocument()
+    const sqlDb = screen.getByRole('row', { name: /Azure SQL-Datenbank/ })
+    expect(within(sqlDb).getByRole('link', { name: 'Quelle 1' })).toHaveAttribute('href', expect.stringMatching(/^https:\/\/learn\.microsoft\.com\/de-de\//))
+    await user.type(screen.getByRole('searchbox', { name: 'Suche' }), 'cool')
+    const cool = screen.getByRole('row', { name: /kalte Zugriffsebene/ })
+    expect(within(cool).getByText('cool access tier')).toBeInTheDocument()
+    await user.clear(screen.getByRole('searchbox', { name: 'Suche' }))
+    await user.type(screen.getByRole('searchbox', { name: 'Suche' }), 'Select TWO')
+    expect(within(screen.getByRole('row', { name: /Wähle ZWEI aus/ })).getByText('(eigene Übersetzung)')).toBeInTheDocument()
+  })
 })

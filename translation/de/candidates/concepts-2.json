@@ -1,0 +1,155 @@
+[
+ {
+  "en": "key-value store"
+ },
+ {
+  "en": "document database"
+ },
+ {
+  "en": "column-family database"
+ },
+ {
+  "en": "graph database"
+ },
+ {
+  "en": "NoSQL"
+ },
+ {
+  "en": "blob"
+ },
+ {
+  "en": "block blob / page blob / append blob"
+ },
+ {
+  "en": "container (blob container)"
+ },
+ {
+  "en": "storage account"
+ },
+ {
+  "en": "access tier (hot / cool / cold / archive)"
+ },
+ {
+  "en": "hierarchical namespace"
+ },
+ {
+  "en": "file share"
+ },
+ {
+  "en": "Server Message Block (SMB) / Network File System (NFS)"
+ },
+ {
+  "en": "partition key"
+ },
+ {
+  "en": "row key"
+ },
+ {
+  "en": "entity (Table storage)"
+ },
+ {
+  "en": "request unit (RU)"
+ },
+ {
+  "en": "consistency level"
+ },
+ {
+  "en": "multi-region writes / global distribution"
+ },
+ {
+  "en": "API (Cosmos DB API)"
+ },
+ {
+  "en": "data ingestion"
+ },
+ {
+  "en": "data processing"
+ },
+ {
+  "en": "extract, transform, load (ETL) / extract, load, transform (ELT)"
+ },
+ {
+  "en": "pipeline"
+ },
+ {
+  "en": "activity (pipeline activity)"
+ },
+ {
+  "en": "data warehouse"
+ },
+ {
+  "en": "data lake"
+ },
+ {
+  "en": "data lakehouse"
+ },
+ {
+  "en": "star schema"
+ },
+ {
+  "en": "fact table"
+ },
+ {
+  "en": "dimension table"
+ },
+ {
+  "en": "Apache Spark"
+ },
+ {
+  "en": "notebook"
+ },
+ {
+  "en": "batch processing"
+ },
+ {
+  "en": "stream processing / streaming data"
+ },
+ {
+  "en": "real-time analytics"
+ },
+ {
+  "en": "event"
+ },
+ {
+  "en": "window (tumbling / hopping / sliding / session window)"
+ },
+ {
+  "en": "data model (Power BI)"
+ },
+ {
+  "en": "measure"
+ },
+ {
+  "en": "calculated column"
+ },
+ {
+  "en": "hierarchy"
+ },
+ {
+  "en": "relationship (table relationship)"
+ },
+ {
+  "en": "report"
+ },
+ {
+  "en": "dashboard"
+ },
+ {
+  "en": "visualization / visual"
+ },
+ {
+  "en": "bar chart / column chart / line chart / pie chart / scatter plot / map / matrix / card / table visual"
+ },
+ {
+  "en": "semantic model"
+ },
+ {
+  "en": "workspace"
+ },
+ {
+  "en": "tenant"
+ },
+ {
+  "en": "capacity"
+ }
+]

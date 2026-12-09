@@ -1,0 +1,97 @@
+[
+ {
+  "id": "azure-sql-database",
+  "en": "Azure SQL Database",
+  "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/sql-database-paas-overview"
+ },
+ {
+  "id": "azure-sql-managed-instance",
+  "en": "Azure SQL Managed Instance",
+  "url": "https://learn.microsoft.com/de-de/azure/azure-sql/managed-instance/sql-managed-instance-paas-overview"
+ },
+ {
+  "id": "sql-server-on-azure-vms",
+  "en": "SQL Server on Azure Virtual Machines",
+  "url": "https://learn.microsoft.com/de-de/azure/azure-sql/virtual-machines/windows/sql-server-on-azure-vm-iaas-what-is-overview"
+ },
+ {
+  "id": "azure-database-for-postgresql",
+  "en": "Azure Database for PostgreSQL",
+  "url": "https://learn.microsoft.com/de-de/azure/postgresql/flexible-server/overview"
+ },
+ {
+  "id": "azure-database-for-mysql",
+  "en": "Azure Database for MySQL",
+  "url": "https://learn.microsoft.com/de-de/azure/mysql/flexible-server/overview"
+ },
+ {
+  "id": "azure-database-migration-service",
+  "en": "Azure Database Migration Service",
+  "url": "https://learn.microsoft.com/de-de/azure/dms/dms-overview"
+ },
+ {
+  "id": "azure-storage",
+  "en": "Azure Storage",
+  "url": "https://learn.microsoft.com/de-de/azure/storage/"
+ },
+ {
+  "id": "azure-blob-storage",
+  "en": "Azure Blob Storage",
+  "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/storage-blobs-overview"
+ },
+ {
+  "id": "azure-data-lake-storage",
+  "en": "Azure Data Lake Storage Gen2",
+  "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/data-lake-storage-introduction"
+ },
+ {
+  "id": "azure-files",
+  "en": "Azure Files",
+  "url": "https://learn.microsoft.com/de-de/azure/storage/files/storage-files-introduction"
+ },
+ {
+  "id": "azure-table-storage",
+  "en": "Azure Table storage",
+  "url": "https://learn.microsoft.com/de-de/azure/storage/tables/table-storage-overview"
+ },
+ {
+  "id": "azure-file-sync",
+  "en": "Azure File Sync",
+  "url": "https://learn.microsoft.com/de-de/azure/storage/file-sync/file-sync-introduction"
+ },
+ {
+  "id": "azure-cosmos-db",
+  "en": "Azure Cosmos DB",
+  "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/overview"
+ },
+ {
+  "id": "cosmos-db-nosql",
+  "en": "Azure Cosmos DB for NoSQL",
+  "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/nosql/"
+ },
+ {
+  "id": "cosmos-db-mongodb",
+  "en": "Azure Cosmos DB for MongoDB",
+  "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/mongodb/overview"
+ },
+ {
+  "id": "cosmos-db-table",
+  "en": "Azure Cosmos DB for Table",
+  "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/table/overview"
+ },
+ {
+  "id": "cosmos-db-cassandra",
+  "en": "Azure Cosmos DB for Apache Cassandra",
+  "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/cassandra/overview"
+ },
+ {
+  "id": "cosmos-db-gremlin",
+  "en": "Azure Cosmos DB for Apache Gremlin",
+  "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/gremlin/overview"
+ },
+ {
+  "id": "cosmos-db-postgresql",
+  "en": "Azure Cosmos DB for PostgreSQL",
+  "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/postgresql/introduction"
+ }
+]

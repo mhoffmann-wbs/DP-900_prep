@@ -1,0 +1,1160 @@
+[
+ {
+  "en": "data (structured / semi-structured / unstructured data)",
+  "id": "data-shapes",
+  "findings": [
+   {
+    "de": "Strukturierte Daten",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/2-data-formats/",
+    "quote": "Strukturierte Daten sind Daten, die einem festen Schema folgen, sodass alle Daten die gleichen Felder oder Eigenschaften aufweisen.",
+    "sourceRank": 4
+   },
+   {
+    "de": "halbstrukturierte Daten",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Beschreiben Sie die Features halbstrukturierter Daten",
+    "sourceRank": 1
+   },
+   {
+    "de": "Teilweise strukturierte Daten",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/2-data-formats/",
+    "quote": "Teilweise strukturierte Daten",
+    "sourceRank": 4
+   },
+   {
+    "de": "unstrukturierter Daten",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Beschreiben Sie die Merkmale unstrukturierter Daten",
+    "sourceRank": 1
+   },
+   {
+    "de": "Unstrukturierte Daten",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/2-data-formats/",
+    "quote": "Unstrukturierte Daten",
+    "sourceRank": 4
+   }
+  ],
+  "rule": "official",
+  "article": null,
+  "plural": null,
+  "suggested": "strukturierte / halbstrukturierte / unstrukturierte Daten",
+  "confidence": "medium",
+  "note": "Study guide says halbstrukturiert, module unit says 'Teilweise strukturiert'. Not in terminology collection."
+ },
+ {
+  "en": "data file / file format",
+  "id": "data-file-format",
+  "findings": [
+   {
+    "de": "Datendateien",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Beschreiben gängige Formate von Datendateien",
+    "sourceRank": 1
+   },
+   {
+    "de": "Datendatei",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "data file -> Datendatei (Feminine)",
+    "sourceRank": 2
+   },
+   {
+    "de": "Dateiformat",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "file format -> Dateiformat (Neuter)",
+    "sourceRank": 2
+   },
+   {
+    "de": "Dateiformat",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/3-file-storage/",
+    "quote": "Das zum Speichern von Daten verwendete spezifische Dateiformat hängt von vielen Faktoren ab, darunter:",
+    "sourceRank": 4
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": null,
+  "suggested": "Datendatei / das Dateiformat",
+  "confidence": "high",
+  "note": "Datendatei is die; Dateiformat is das (TBX)."
+ },
+ {
+  "en": "delimited text file",
+  "id": "delimited-text-file",
+  "findings": [
+   {
+    "de": "Textdateien mit Trennzeichen",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/3-file-storage/",
+    "quote": "Textdateien mit Trennzeichen",
+    "sourceRank": 4
+   },
+   {
+    "de": "durch Trennzeichen getrennte Daten",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/3-file-storage/",
+    "quote": "Das gängigste Format für durch Trennzeichen getrennte Daten sind durch Kommas getrennte Werte (CSV)",
+    "sourceRank": 4
+   },
+   {
+    "de": "durch Trennzeichen getrennte Textdatei",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "delimited text file -> durch Trennzeichen getrennte Textdatei (Feminine)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": null,
+  "suggested": "Textdateien mit Trennzeichen",
+  "confidence": "medium",
+  "note": "Module heading vs TBX 'durch Trennzeichen getrennte Textdatei'."
+ },
+ {
+  "en": "data store",
+  "id": "data-store",
+  "findings": [
+   {
+    "de": "Datenspeicher",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Beschreiben Sie Features allgemeiner Datenspeicher, einschließlich Datenbanken",
+    "sourceRank": 1
+   },
+   {
+    "de": "Datenspeicher",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "data store -> Datenspeicher (Masculine)",
+    "sourceRank": 2
+   },
+   {
+    "de": "Datenspeicher",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/2-data-formats/",
+    "quote": "Die beiden gängigsten Kategorien für Datenspeicher sind:",
+    "sourceRank": 4
+   }
+  ],
+  "rule": "official",
+  "article": "der",
+  "plural": null,
+  "suggested": "Datenspeicher",
+  "confidence": "high",
+  "note": "Plural identical."
+ },
+ {
+  "en": "database",
+  "id": "database",
+  "findings": [
+   {
+    "de": "Datenbanken",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Beschreiben Sie Features allgemeiner Datenspeicher, einschließlich Datenbanken",
+    "sourceRank": 1
+   },
+   {
+    "de": "Datenbank",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "database -> Datenbank (Feminine)",
+    "sourceRank": 2
+   },
+   {
+    "de": "Datenbank",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql/",
+    "quote": "Sie erstellen einen verwalteten Datenbankserver in der Cloud und stellen dann die Datenbanken auf diesem Server bereit.",
+    "sourceRank": 4
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": "Datenbanken",
+  "suggested": "Datenbank",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "en": "relational database",
+  "id": "relational-database",
+  "findings": [
+   {
+    "de": "Relationale Datenbanken",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/4-databases/",
+    "quote": "Relationale Datenbanken werden häufig zum Speichern und Abfragen strukturierter Daten verwendet.",
+    "sourceRank": 4
+   },
+   {
+    "de": "relationale Datenbank",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "relational database -> relationale Datenbank",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": "relationale Datenbanken",
+  "suggested": "relationale Datenbank",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "en": "non-relational database",
+  "id": "non-relational-database",
+  "findings": [
+   {
+    "de": "Nichtrelationale Datenbanken",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/4-databases/",
+    "quote": "Nichtrelationale Datenbanken sind Datenverwaltungssysteme, die kein relationales Schema auf die Daten anwenden.",
+    "sourceRank": 4
+   },
+   {
+    "de": "nicht relationale Datenbank",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/7-knowledge-check/",
+    "quote": "Eine nicht relationale Datenbank, die für Lese- und Schreibvorgänge optimiert ist",
+    "sourceRank": 4
+   },
+   {
+    "de": "nicht relationalen Daten",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Überlegungen zur Arbeit mit nicht relationalen Daten auf Azure beschreiben (15–20 %)",
+    "sourceRank": 1
+   },
+   {
+    "de": "nichtrelationalen Datenbanken",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/4-databases/",
+    "quote": "Es gibt vier gängige Typen von nichtrelationalen Datenbanken, die häufig verwendet werden.",
+    "sourceRank": 4
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": null,
+  "suggested": "nicht relationale Datenbank",
+  "confidence": "medium",
+  "note": "Guide and quiz: two words; prose: one word. Not in TBX."
+ },
+ {
+  "en": "transactional workload",
+  "id": "transactional-workload",
+  "findings": [
+   {
+    "de": "Transaktionsworkloads",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Merkmale von Transaktionsworkloads beschreiben",
+    "sourceRank": 1
+   },
+   {
+    "de": "Workload",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "workload -> Workload (Feminine)",
+    "sourceRank": 2
+   },
+   {
+    "de": "Transaktionsworkloads",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/5-transactional-data-processing/",
+    "quote": "um Transaktionsworkloads zu unterstützen, in denen Datensätze erstellt, abgerufen, aktualisiert und gelöscht werden",
+    "sourceRank": 4
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": "Transaktionsworkloads",
+  "suggested": "Transaktionsworkload",
+  "confidence": "high",
+  "note": "Workload kept English; TBX also offers 'Arbeitsauslastung' (not used in guide)."
+ },
+ {
+  "en": "online transaction processing (OLTP)",
+  "id": "oltp",
+  "findings": [
+   {
+    "de": "Onlinetransaktionsverarbeitung (OLTP",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/5-transactional-data-processing/",
+    "quote": "Die von transaktionalen Systemen ausgeführte Arbeit wird oft als Onlinetransaktionsverarbeitung (OLTP, Online T",
+    "sourceRank": 4
+   },
+   {
+    "de": "Onlinetransaktionsverarbeitung",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "online transaction processing -> Onlinetransaktionsverarbeitung (Feminine)",
+    "sourceRank": 2
+   },
+   {
+    "de": "OLTP",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "online transaction processing -> OLTP (Neuter)",
+    "sourceRank": 2
+   },
+   {
+    "de": "OLTP",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/5-transactional-data-processing/",
+    "quote": "OLTP-Lösungen basieren auf einem Datenbanksystem, in dem die Datenspeicherung für Lese- und Schreibvorgänge optimiert ist",
+    "sourceRank": 4
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": null,
+  "suggested": "Onlinetransaktionsverarbeitung (OLTP)",
+  "confidence": "high",
+  "note": "Expanded once, then abbreviation."
+ },
+ {
+  "en": "analytical workload",
+  "id": "analytical-workload",
+  "findings": [
+   {
+    "de": "Analyseworkloads",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Beschreiben Sie die Merkmale von Analyseworkloads",
+    "sourceRank": 1
+   },
+   {
+    "de": "analytische Workloads",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/6-analytical-processing/",
+    "quote": "Ein OLAP-Modell (oder semantisches Modell) ist ein aggregierter Datenspeichertyp, der für analytische Workloads optimiert ist.",
+    "sourceRank": 4
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": "Analyseworkloads",
+  "suggested": "Analyseworkload",
+  "confidence": "medium",
+  "note": "Guide: Analyseworkloads; module prose: analytische Workloads."
+ },
+ {
+  "en": "online analytical processing (OLAP)",
+  "id": "olap",
+  "findings": [
+   {
+    "de": "OLAP-Modell (Online Analytical Processing)",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/6-analytical-processing/",
+    "quote": "Daten im Data Warehouse können aggregiert und in ein OLAP-Modell (Online Analytical Processing) geladen werden",
+    "sourceRank": 4
+   },
+   {
+    "de": "analytische Onlineverarbeitung",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "online analytical processing -> analytische Onlineverarbeitung (Feminine)",
+    "sourceRank": 2
+   },
+   {
+    "de": "OLAP",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "online analytical processing -> OLAP (Neuter)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "official",
+  "article": null,
+  "plural": null,
+  "suggested": "OLAP (Online Analytical Processing)",
+  "confidence": "medium",
+  "note": "Module keeps English expansion; TBX has 'analytische Onlineverarbeitung', not seen in the training units."
+ },
+ {
+  "en": "ACID (atomicity, consistency, isolation, durability)",
+  "id": "acid",
+  "findings": [
+   {
+    "de": "Atomität",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/5-transactional-data-processing/",
+    "quote": "Atomität – jede Transaktion wird als einzelne Einheit behandelt, die vollständig erfolgreich ist oder völlig fehlschlägt.",
+    "sourceRank": 4
+   },
+   {
+    "de": "Unteilbarkeit",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "atomicity -> Unteilbarkeit (Feminine)",
+    "sourceRank": 2
+   },
+   {
+    "de": "Konsistenz",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/5-transactional-data-processing/",
+    "quote": "Konsistenz – Transaktionen können nur die Daten in der Datenbank von einem gültigen Zustand in einen anderen übernehmen.",
+    "sourceRank": 4
+   },
+   {
+    "de": "Isolation",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/5-transactional-data-processing/",
+    "quote": "Isolation – gleichzeitige Transaktionen können sich nicht gegenseitig stören und müssen zu einem konsistenten Datenbankstatus führen.",
+    "sourceRank": 4
+   },
+   {
+    "de": "Dauerhaftigkeit",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/5-transactional-data-processing/",
+    "quote": "Dauerhaftigkeit – Wenn für eine Transaktion ein Commit ausgeführt wurde, bleibt sie committet.",
+    "sourceRank": 4
+   },
+   {
+    "de": "ACID-Semantik",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/5-transactional-data-processing/",
+    "quote": "Hierzu erzwingen OLTP-Systeme Transaktionen, die die sogenannte ACID-Semantik unterstützen:",
+    "sourceRank": 4
+   }
+  ],
+  "rule": "official",
+  "article": null,
+  "plural": null,
+  "suggested": "ACID: Atomität, Konsistenz, Isolation, Dauerhaftigkeit",
+  "confidence": "medium",
+  "note": "Atomicity: module 'Atomität' vs TBX 'Unteilbarkeit'. Others agree (TBX: Konsistenz, Isolation, Dauerhaftigkeit)."
+ },
+ {
+  "en": "database administrator",
+  "id": "dba",
+  "findings": [
+   {
+    "de": "Datenbankadministrator*innen",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Beschreiben Sie die Zuständigkeiten für Datenbankadministrator*innen",
+    "sourceRank": 1
+   },
+   {
+    "de": "Datenbankadministrator",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "database administrator -> Datenbankadministrator (Masculine)",
+    "sourceRank": 2
+   },
+   {
+    "de": "Datenbankadministrator",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-roles-responsibilities-world-of-data/2-explore-job-roles/",
+    "quote": "Ein Datenbankadministrator ist für den Entwurf, die Implementierung, Wartung und den Betrieb von lokalen und cloudbasierten Datenbanksystemen verantwortlich.",
+    "sourceRank": 4
+   }
+  ],
+  "rule": "official",
+  "article": "der",
+  "plural": "Datenbankadministratoren",
+  "suggested": "Datenbankadministrator",
+  "confidence": "medium",
+  "note": "Gendered asterisk in guide and some units, masculine in others."
+ },
+ {
+  "en": "data engineer",
+  "id": "data-engineer",
+  "findings": [
+   {
+    "de": "Data Engineers",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Beschreiben Sie die Verantwortlichkeiten von Data Engineers",
+    "sourceRank": 1
+   },
+   {
+    "de": "Datentechniker",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-roles-responsibilities-world-of-data/2-explore-job-roles/",
+    "quote": "Ein Datentechniker arbeitet mit den Projektbeteiligten zusammen, um datenbezogene Workloads zu entwerfen und zu implementieren",
+    "sourceRank": 4
+   },
+   {
+    "de": "Dateningenieure",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-roles-responsibilities-world-of-data/2-explore-job-roles/",
+    "quote": "KI-Tools können Dateningenieure bei Pipelineentwicklungsaufgaben unterstützen, z. B. das Generieren von Transformationscode",
+    "sourceRank": 4
+   },
+   {
+    "de": "Data Engineers",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-roles-responsibilities-world-of-data/3-data-services/",
+    "quote": "Data Engineers können Azure SQL-Datenbanksysteme als Quellen für Datenpipelines verwenden, die ETL-Vorgänge (Extrahieren, Transformieren und Laden) ausführen",
+    "sourceRank": 4
+   }
+  ],
+  "rule": "unclear",
+  "article": null,
+  "plural": "Data Engineers",
+  "suggested": "Data Engineer",
+  "confidence": "medium",
+  "note": "Guide keeps English (plural -s); same unit uses Datentechniker, Dateningenieure and Data Engineers. Not in TBX."
+ },
+ {
+  "en": "data analyst",
+  "id": "data-analyst",
+  "findings": [
+   {
+    "de": "Datenanalysten",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Beschreiben Sie die Zuständigkeiten von Datenanalysten",
+    "sourceRank": 1
+   },
+   {
+    "de": "Datenanalyst",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-roles-responsibilities-world-of-data/2-explore-job-roles/",
+    "quote": "Ein Datenanalyst ermöglicht Es Unternehmen, den Wert ihrer Datenressourcen zu maximieren.",
+    "sourceRank": 4
+   },
+   {
+    "de": "Data Analysts",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-roles-responsibilities-world-of-data/3-data-services/",
+    "quote": "Data Analysts können Azure SQL-Datenbanken direkt abfragen, um Berichte zu erstellen.",
+    "sourceRank": 4
+   }
+  ],
+  "rule": "official",
+  "article": "der",
+  "plural": "Datenanalysten",
+  "suggested": "Datenanalyst",
+  "confidence": "medium",
+  "note": "Guide German; some units English 'Data Analysts'. Not in TBX."
+ },
+ {
+  "en": "normalization",
+  "id": "normalization",
+  "findings": [
+   {
+    "de": "Normalisierung",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Normalisierung beschreiben und erklären, warum sie verwendet wird",
+    "sourceRank": 1
+   },
+   {
+    "de": "Normalisierung",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "normalization -> Normalisierung (Feminine)",
+    "sourceRank": 2
+   },
+   {
+    "de": "Normalisierung",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-relational-data-offerings/3-normalization/",
+    "quote": "Normalisierung ist ein Begriff, der von Datenbankexperten für einen Schemaentwurfsprozess verwendet wird, der die Datenduplizierung minimiert und die Datenintegrität erzwingt.",
+    "sourceRank": 4
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": null,
+  "suggested": "Normalisierung",
+  "confidence": "high",
+  "note": "Also 'Denormalisierung' in module."
+ },
+ {
+  "en": "table",
+  "id": "table",
+  "findings": [
+   {
+    "de": "Tabelle",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "table -> Tabelle (Feminine)",
+    "sourceRank": 2
+   },
+   {
+    "de": "Tabellen",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/2-data-formats/",
+    "quote": "Dabei werden die Daten in einer oder mehreren Tabellen dargestellt, die aus Z",
+    "sourceRank": 4
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": "Tabellen",
+  "suggested": "Tabelle",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "en": "row",
+  "id": "row",
+  "findings": [
+   {
+    "de": "Zeile",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "row -> Zeile (Feminine)",
+    "sourceRank": 2
+   },
+   {
+    "de": "Zeile",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-relational-data-offerings/3-normalization/",
+    "quote": "Identifizieren Sie jede Entitätsinstanz (Zeile) eindeutig mithilfe eines Primärschlüssels.",
+    "sourceRank": 4
+   },
+   {
+    "de": "Zeilen",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/7-knowledge-check/",
+    "quote": "Zeilen und Spalten",
+    "sourceRank": 4
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": "Zeilen",
+  "suggested": "Zeile",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "en": "column",
+  "id": "column",
+  "findings": [
+   {
+    "de": "Spalte",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "column -> Spalte (Feminine)",
+    "sourceRank": 2
+   },
+   {
+    "de": "Spalte",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-relational-data-offerings/4-query-with-sql/",
+    "quote": "einschließlich des Namens, des Datentyps, ob die Spalte immer einen Wert (NOT NULL) enthalten muss",
+    "sourceRank": 4
+   },
+   {
+    "de": "Spalten",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/7-knowledge-check/",
+    "quote": "Zeilen und Spalten",
+    "sourceRank": 4
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": "Spalten",
+  "suggested": "Spalte",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "en": "primary key",
+  "id": "primary-key",
+  "findings": [
+   {
+    "de": "Primärschlüssel",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "primary key -> Primärschlüssel (Masculine)",
+    "sourceRank": 2
+   },
+   {
+    "de": "Primärschlüssel",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-relational-data-offerings/3-normalization/",
+    "quote": "Identifizieren Sie jede Entitätsinstanz (Zeile) eindeutig mithilfe eines Primärschlüssels.",
+    "sourceRank": 4
+   }
+  ],
+  "rule": "official",
+  "article": "der",
+  "plural": "Primärschlüssel",
+  "suggested": "Primärschlüssel",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "en": "foreign key",
+  "id": "foreign-key",
+  "findings": [
+   {
+    "de": "Fremdschlüssel",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "foreign key -> Fremdschlüssel (Masculine)",
+    "sourceRank": 2
+   },
+   {
+    "de": "Fremdschlüssel",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-relational-data-offerings/3-normalization/",
+    "quote": "Verwenden Sie die Fremdschlüsselspalten, um verwandte Entitäten zu verknüpfen.",
+    "sourceRank": 4
+   }
+  ],
+  "rule": "official",
+  "article": "der",
+  "plural": "Fremdschlüssel",
+  "suggested": "Fremdschlüssel",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "en": "view",
+  "id": "view",
+  "findings": [
+   {
+    "de": "Ansicht",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-relational-data-offerings/5-database-objects/",
+    "quote": "Eine Ansicht ist eine virtuelle Tabelle, die auf den Ergebnissen einer SELECT-Abfrage basiert.",
+    "sourceRank": 4
+   },
+   {
+    "de": "Ansicht",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "view -> Ansicht (Feminine)",
+    "sourceRank": 2
+   },
+   {
+    "de": "Sicht",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/3-azure-database-open-source/",
+    "quote": "Sie fragen die query_store. qs_view-Sicht ab, um diese Informationen anzuzeigen",
+    "sourceRank": 4
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": "Ansichten",
+  "suggested": "Ansicht",
+  "confidence": "medium",
+  "note": "Ansicht in SQL-objects unit and TBX; 'Sicht' once in PostgreSQL unit."
+ },
+ {
+  "en": "index",
+  "id": "index",
+  "findings": [
+   {
+    "de": "Index",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "index -> Index (Masculine)",
+    "sourceRank": 2
+   },
+   {
+    "de": "Index",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-relational-data-offerings/5-database-objects/",
+    "quote": "Ein Index unterstützt Sie bei der Suche nach Daten in einer Tabelle.",
+    "sourceRank": 4
+   }
+  ],
+  "rule": "official",
+  "article": "der",
+  "plural": "Indizes",
+  "suggested": "Index",
+  "confidence": "medium",
+  "note": "Plural not seen in any source; Indizes is inference only."
+ },
+ {
+  "en": "stored procedure",
+  "id": "stored-procedure",
+  "findings": [
+   {
+    "de": "gespeicherte Prozedur",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-relational-data-offerings/5-database-objects/",
+    "quote": "Eine gespeicherte Prozedur definiert SQL-Anweisungen, die für den Befehl ausgeführt werden können.",
+    "sourceRank": 4
+   },
+   {
+    "de": "gespeicherte Prozedur",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "stored procedure -> gespeicherte Prozedur (Feminine)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": "gespeicherte Prozeduren",
+  "suggested": "gespeicherte Prozedur",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "en": "query",
+  "id": "query",
+  "findings": [
+   {
+    "de": "Abfrage",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "query -> Abfrage (Feminine)",
+    "sourceRank": 2
+   },
+   {
+    "de": "Abfrage",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-relational-data-offerings/5-database-objects/",
+    "quote": "Eine Ansicht ist eine virtuelle Tabelle, die auf den Ergebnissen einer SELECT-Abfrage basiert.",
+    "sourceRank": 4
+   },
+   {
+    "de": "Abfragen",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/6-analytical-processing/",
+    "quote": "in erster Linie Abfragen zur Unterstützung der Berichterstellung und Datenvisualisierung.",
+    "sourceRank": 4
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": "Abfragen",
+  "suggested": "Abfrage",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "en": "Structured Query Language (SQL)",
+  "id": "sql",
+  "findings": [
+   {
+    "de": "Structured Query Language",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-relational-data-offerings/4-query-with-sql/",
+    "quote": "SQL steht für Structured Query Language und wird für die Kommunikation mit einer relationalen Datenbank verwendet.",
+    "sourceRank": 4
+   },
+   {
+    "de": "strukturierte Abfragesprache",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "structured query language -> strukturierte Abfragesprache (Feminine)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "keep-en",
+  "article": null,
+  "plural": null,
+  "suggested": "SQL (Structured Query Language)",
+  "confidence": "medium",
+  "note": "Training unit leaves the expansion English; TBX has 'strukturierte Abfragesprache' (not seen in training)."
+ },
+ {
+  "en": "Data Definition Language (DDL)",
+  "id": "ddl",
+  "findings": [
+   {
+    "de": "Data Definition Language (DDL)",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-relational-data-offerings/4-query-with-sql/",
+    "quote": "Data Definition Language (DDL)",
+    "sourceRank": 4
+   },
+   {
+    "de": "Datendefinitionssprache",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "data definition language -> Datendefinitionssprache (Feminine)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "keep-en",
+  "article": null,
+  "plural": null,
+  "suggested": "Data Definition Language (DDL)",
+  "confidence": "medium",
+  "note": "Heading English; TBX Datendefinitionssprache (also Datenbeschreibungssprache)."
+ },
+ {
+  "en": "Data Manipulation Language (DML)",
+  "id": "dml",
+  "findings": [
+   {
+    "de": "Data Manipulation Language (DML, Datenbearbeitungssprache)",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-relational-data-offerings/4-query-with-sql/",
+    "quote": "Data Manipulation Language (DML, Datenbearbeitungssprache)",
+    "sourceRank": 4
+   },
+   {
+    "de": "Datenbearbeitungssprache",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "data manipulation language -> Datenbearbeitungssprache (Feminine)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "keep-en",
+  "article": null,
+  "plural": null,
+  "suggested": "Data Manipulation Language (DML)",
+  "confidence": "medium",
+  "note": "Heading English with German gloss matching TBX."
+ },
+ {
+  "en": "Data Control Language (DCL)",
+  "id": "dcl",
+  "findings": [
+   {
+    "de": "Data Control Language (DCL)",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-relational-data-offerings/4-query-with-sql/",
+    "quote": "Data Control Language (DCL)",
+    "sourceRank": 4
+   },
+   {
+    "de": "Datenkontrollsprache",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "data control language -> Datenkontrollsprache (Feminine)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "keep-en",
+  "article": null,
+  "plural": null,
+  "suggested": "Data Control Language (DCL)",
+  "confidence": "medium",
+  "note": "Heading English; TBX Datenkontrollsprache."
+ },
+ {
+  "en": "statement (SQL statement)",
+  "id": "sql-statement",
+  "findings": [
+   {
+    "de": "Anweisung",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "statement -> Anweisung (Feminine)",
+    "sourceRank": 2
+   },
+   {
+    "de": "SQL-Anweisungen",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-relational-data-offerings/4-query-with-sql/",
+    "quote": "Mithilfe von SQL-Anweisungen werden Aufgaben wie das Aktualisieren von Daten in einer Datenbank oder das Abrufen",
+    "sourceRank": 4
+   },
+   {
+    "de": "DROP-Anweisung",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-relational-data-offerings/4-query-with-sql/",
+    "quote": "Die DROP-Anweisung entfernt ein Objekt dauerhaft.",
+    "sourceRank": 4
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": "Anweisungen",
+  "suggested": "SQL-Anweisung",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "en": "Infrastructure as a service (IaaS)",
+  "id": "iaas",
+  "findings": [
+   {
+    "de": "IaaS-Lösung (Infrastructure-as-a-Service)",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql/",
+    "quote": "Durch die Verwendung einer VM stellt diese Option eine IaaS-Lösung (Infrastructure-as-a-Service) dar",
+    "sourceRank": 4
+   },
+   {
+    "de": "IaaS",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "infrastructure as a service -> IaaS",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "keep-en",
+  "article": null,
+  "plural": null,
+  "suggested": "IaaS (Infrastructure-as-a-Service)",
+  "confidence": "medium",
+  "note": "English, hyphenated in training."
+ },
+ {
+  "en": "Platform as a service (PaaS)",
+  "id": "paas",
+  "findings": [
+   {
+    "de": "PaaS-Option (Platform-as-a-Service)",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql/",
+    "quote": "Azure SQL Managed Instance: Eine PaaS-Option (Platform-as-a-Service), die eine Kompatibilität von nahezu 100 % mit lokalen SQL Server-Instanzen bietet",
+    "sourceRank": 4
+   },
+   {
+    "de": "PaaS-Angebot",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql/",
+    "quote": "Azure SQL-Datenbank ist ein PaaS-Angebot von Microsoft.",
+    "sourceRank": 4
+   },
+   {
+    "de": "PaaS",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "platform as a service -> PaaS (Feminine)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "keep-en",
+  "article": null,
+  "plural": null,
+  "suggested": "PaaS (Platform-as-a-Service)",
+  "confidence": "medium",
+  "note": ""
+ },
+ {
+  "en": "Software as a service (SaaS)",
+  "id": "saas",
+  "findings": [
+   {
+    "de": "Software as a Service (SaaS)",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/6-analytical-processing/",
+    "quote": "Microsoft Fabric ist eine einheitliche Software as a Service (SaaS)-Analyseplattform",
+    "sourceRank": 4
+   },
+   {
+    "de": "SaaS (Software-as-a-Service)",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-roles-responsibilities-world-of-data/3-data-services/",
+    "quote": "In dieser Einheit treffen Sie auf die Begriffe PaaS (Platform-as-a-Service) und SaaS (Software-as-a-Service).",
+    "sourceRank": 4
+   }
+  ],
+  "rule": "keep-en",
+  "article": null,
+  "plural": null,
+  "suggested": "SaaS (Software-as-a-Service)",
+  "confidence": "medium",
+  "note": "Hyphenation varies between units; not in TBX."
+ },
+ {
+  "en": "open-source database",
+  "id": "open-source-database",
+  "findings": [
+   {
+    "de": "Open-Source-Datenbanken",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/3-azure-database-open-source/",
+    "quote": "Beschreiben von Azure-Diensten für Open-Source-Datenbanken",
+    "sourceRank": 4
+   },
+   {
+    "de": "relationale Open-Source-Datenbank",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/3-azure-database-open-source/",
+    "quote": "Heutzutage handelt es sich um die führende relationale Open-Source-Datenbank für Stapel-Apps",
+    "sourceRank": 4
+   },
+   {
+    "de": "Open Source",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "open source -> Open Source",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": "Open-Source-Datenbanken",
+  "suggested": "Open-Source-Datenbank",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "en": "managed instance",
+  "id": "managed-instance",
+  "findings": [
+   {
+    "de": "Azure SQL Managed Instance",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql/",
+    "quote": "Azure SQL Managed Instance: Eine PaaS-Option (Platform-as-a-Service), die eine Kompatibilität von nahezu 100 % mit lokalen SQL Server-Instanzen bietet",
+    "sourceRank": 4
+   },
+   {
+    "de": "azure SQL Managed Instance",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Beschreiben der Azure SQL-Produktfamilie, einschließlich Azure SQL-Datenbank, azure SQL Managed Instance und SQL Server auf virtuellen Azure-Computern",
+    "sourceRank": 1
+   },
+   {
+    "de": "verwaltete Instanzen",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql/",
+    "quote": "Verwaltete Instanzen hängen von anderen Azure-Diensten ab, z. B. von Azure Storage für Sicherungen",
+    "sourceRank": 4
+   },
+   {
+    "de": "verwaltete Instanz",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "managed instance -> verwaltete Instanz (Feminine)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "keep-en",
+  "article": "die",
+  "plural": null,
+  "suggested": "Azure SQL Managed Instance",
+  "confidence": "high",
+  "note": "Product name English; generic 'verwaltete Instanz' (die). Guide has lowercase 'azure' typo."
+ },
+ {
+  "en": "elastic pool",
+  "id": "elastic-pool",
+  "findings": [
+   {
+    "de": "Pool für elastische Datenbanken",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql/",
+    "quote": "Azure SQL-Datenbank ist als Einzeldatenbank oder als Pool für elastische Datenbanken verfügbar.",
+    "sourceRank": 4
+   },
+   {
+    "de": "Elastischer Pool",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql/",
+    "quote": "Elastischer Pool",
+    "sourceRank": 4
+   },
+   {
+    "de": "Pool für elastische Datenbanken",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "elastic pool -> Pool für elastische Datenbanken (Masculine)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "official",
+  "article": "der",
+  "plural": null,
+  "suggested": "Pool für elastische Datenbanken",
+  "confidence": "medium",
+  "note": "Prose and TBX 'Pool für elastische Datenbanken' vs heading 'Elastischer Pool'."
+ },
+ {
+  "en": "serverless (compute tier)",
+  "id": "serverless",
+  "findings": [
+   {
+    "de": "Serverless",
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/serverless-tier-overview",
+    "quote": "Serverless ist eine Berechnungsebene für einzelne Datenbanken in Azure SQL-Datenbank, die die Berechnungsressourcen automatisch basierend auf der Arbeitslastnachfrage skaliert",
+    "sourceRank": 3
+   },
+   {
+    "de": "serverlosen Compute-Schicht",
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/serverless-tier-overview",
+    "quote": "Weitere Informationen zur automatischen Skalierung und zur Reaktionsfähigkeit der serverlosen Compute-Schicht finden Sie unter",
+    "sourceRank": 3
+   },
+   {
+    "de": "serverlos",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "serverless -> serverlos",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "unclear",
+  "article": null,
+  "plural": null,
+  "suggested": "Serverless (Berechnungsebene)",
+  "confidence": "medium",
+  "note": "Not in the four modules. Docs page mixes 'Berechnungsebene', 'Compute-Schicht', 'serverlos'."
+ },
+ {
+  "en": "high availability",
+  "id": "high-availability",
+  "findings": [
+   {
+    "de": "Hochverfügbarkeit",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/1-introduction/",
+    "quote": "Dank der Leistung auf Unternehmensniveau und der integrierten Hochverfügbarkeit können Sie schnell skalieren",
+    "sourceRank": 4
+   },
+   {
+    "de": "Hochverfügbarkeit",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "high availability -> Hochverfügbarkeit (Feminine)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": "Hochverfügbarkeit",
+  "suggested": "Hochverfügbarkeit",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "en": "backup / point-in-time restore",
+  "id": "backup-pitr",
+  "findings": [
+   {
+    "de": "Point-in-Time-Wiederherstellung",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql/",
+    "quote": "Azure SQL-Datenbank unterstützt Point-in-Time-Wiederherstellung, sodass Sie eine Datenbank in dem Zustand wiederherstellen können",
+    "sourceRank": 4
+   },
+   {
+    "de": "Sicherung",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql/",
+    "quote": "Vollständig automatisierte Updates, Sicherungen und Wiederherstellung.",
+    "sourceRank": 4
+   },
+   {
+    "de": "Sicherung",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "backup -> Sicherung (Feminine)",
+    "sourceRank": 2
+   },
+   {
+    "de": "Zeitpunktwiederherstellung",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "point-in-time restore -> Zeitpunktwiederherstellung (Feminine)",
+    "sourceRank": 2
+   },
+   {
+    "de": "Wiederherstellung zu einem bestimmten Zeitpunkt",
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/business-continuity-high-availability-disaster-recover-hadr-overview",
+    "quote": "Wenn der maximal unterstützte Aufbewahrungszeitraum für die Wiederherstellung zu einem bestimmten Zeitpunkt für Ihre Anwendung nicht ausreicht",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": null,
+  "suggested": "Sicherung / Point-in-Time-Wiederherstellung",
+  "confidence": "medium",
+  "note": "Three wordings for PITR (training English hybrid, docs paraphrase, TBX Zeitpunktwiederherstellung)."
+ }
+]

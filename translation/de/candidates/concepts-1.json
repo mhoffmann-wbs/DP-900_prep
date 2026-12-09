@@ -1,0 +1,119 @@
+[
+ {
+  "en": "data (structured / semi-structured / unstructured data)"
+ },
+ {
+  "en": "data file / file format"
+ },
+ {
+  "en": "delimited text file"
+ },
+ {
+  "en": "data store"
+ },
+ {
+  "en": "database"
+ },
+ {
+  "en": "relational database"
+ },
+ {
+  "en": "non-relational database"
+ },
+ {
+  "en": "transactional workload"
+ },
+ {
+  "en": "online transaction processing (OLTP)"
+ },
+ {
+  "en": "analytical workload"
+ },
+ {
+  "en": "online analytical processing (OLAP)"
+ },
+ {
+  "en": "ACID (atomicity, consistency, isolation, durability)"
+ },
+ {
+  "en": "database administrator"
+ },
+ {
+  "en": "data engineer"
+ },
+ {
+  "en": "data analyst"
+ },
+ {
+  "en": "normalization"
+ },
+ {
+  "en": "table"
+ },
+ {
+  "en": "row"
+ },
+ {
+  "en": "column"
+ },
+ {
+  "en": "primary key"
+ },
+ {
+  "en": "foreign key"
+ },
+ {
+  "en": "view"
+ },
+ {
+  "en": "index"
+ },
+ {
+  "en": "stored procedure"
+ },
+ {
+  "en": "query"
+ },
+ {
+  "en": "Structured Query Language (SQL)"
+ },
+ {
+  "en": "Data Definition Language (DDL)"
+ },
+ {
+  "en": "Data Manipulation Language (DML)"
+ },
+ {
+  "en": "Data Control Language (DCL)"
+ },
+ {
+  "en": "statement (SQL statement)"
+ },
+ {
+  "en": "Infrastructure as a service (IaaS)"
+ },
+ {
+  "en": "Platform as a service (PaaS)"
+ },
+ {
+  "en": "Software as a service (SaaS)"
+ },
+ {
+  "en": "open-source database"
+ },
+ {
+  "en": "managed instance"
+ },
+ {
+  "en": "elastic pool"
+ },
+ {
+  "en": "serverless (compute tier)"
+ },
+ {
+  "en": "high availability"
+ },
+ {
+  "en": "backup / point-in-time restore"
+ }
+]

@@ -1,0 +1,758 @@
+[
+ {
+  "en": "Azure SQL Database",
+  "id": "azure-sql-database",
+  "findings": [
+   {
+    "de": "Azure SQL-Datenbank",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Beschreiben der Azure SQL-Produktfamilie, einschließlich Azure SQL-Datenbank, azure SQL Managed Instance und SQL Server auf virtuellen Azure-Computern",
+    "sourceRank": 1
+   },
+   {
+    "de": "Azure SQL-Datenbank",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "Azure SQL Database => Azure SQL-Datenbank (also SQL database => SQL-Datenbank, Feminine)",
+    "sourceRank": 2
+   },
+   {
+    "de": "Azure SQL-Datenbank",
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/sql-database-paas-overview",
+    "quote": "Dieser Artikel bietet eine Übersicht über Azure SQL-Datenbank, eine vollständig verwaltete Platform-as-a-Service (PaaS)-Datenbank-Engine",
+    "sourceRank": 3
+   },
+   {
+    "de": "Azure SQL-Datenbank",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql",
+    "quote": "Azure SQL-Datenbank: Ein vollständig verwalteter PaaS-Datenbankdienst mit hoher Skalierbarkeit, der für die Cloud konzipiert wurde.",
+    "sourceRank": 4
+   },
+   {
+    "de": "Azure SQL Database",
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/sql-database-paas-overview",
+    "quote": "Worum handelt es sich beim Azure SQL-Datenbank-Dienst? - Azure SQL Database | Microsoft Learn",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": null,
+  "suggested": "Azure SQL-Datenbank",
+  "confidence": "high",
+  "note": "Hyphenated, translated in prose and headings; English only in browser-tab suffix. Gender die: 'in der Azure SQL-Datenbank' (dative, docs); termbase SQL-Datenbank Feminine. Plural not attested."
+ },
+ {
+  "en": "Azure SQL Managed Instance",
+  "id": "azure-sql-managed-instance",
+  "findings": [
+   {
+    "de": "Azure SQL Managed Instance",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "azure SQL Managed Instance und SQL Server auf virtuellen Azure-Computern",
+    "sourceRank": 1
+   },
+   {
+    "de": "Azure SQL Managed Instance",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "Azure SQL Managed Instance => Azure SQL Managed Instance (also SQL Managed Instance)",
+    "sourceRank": 2
+   },
+   {
+    "de": "Azure SQL Managed Instance",
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/managed-instance/sql-managed-instance-paas-overview",
+    "quote": "Azure SQL Managed Instance ist ein PaaS-Dienst, der nahezu 100% Kompatibilität mit dem neuesten Enterprise Edition SQL Server-Datenbankmodul aufweist.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Azure SQL Managed Instance",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql",
+    "quote": "Azure SQL Managed Instance: Eine PaaS-Option (Platform-as-a-Service), die eine Kompatibilität von nahezu 100 % mit lokalen SQL Server-Instanzen bietet",
+    "sourceRank": 4
+   },
+   {
+    "de": "Verwaltete Azure SQL-Instanz",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql",
+    "quote": "Table header: Verwaltete Azure SQL-Instanz",
+    "sourceRank": 4
+   },
+   {
+    "de": "verwaltete SQL-Instanz",
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/managed-instance/sql-managed-instance-paas-overview",
+    "quote": "Die verwaltete SQL-Instanz wurde für Kunden entwickelt, die eine große Anzahl von Apps aus einer lokalen oder IaaS-, self-built- oder ISV-Umgebung zu einer vollständig verwalteten PaaS-Cloudumgebung migrieren möchten",
+    "sourceRank": 3
+   },
+   {
+    "de": "verwaltete Instanz",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "Managed Instance => verwaltete Instanz (Feminine); also verwaltete SQL-Datenbank-Instanz",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "keep-en",
+  "article": "die",
+  "plural": null,
+  "suggested": "Azure SQL Managed Instance",
+  "confidence": "high",
+  "note": "Name kept in English in study guide, headings, definitions and termbase; generic 'verwaltete Instanz' appears in running prose (plural 'Verwaltete Instanzen'). Gender die: 'in der Azure SQL Managed Instance' (docs 'der' dative); termbase: verwaltete Instanz Feminine."
+ },
+ {
+  "en": "SQL Server on Azure Virtual Machines",
+  "id": "sql-server-on-azure-vms",
+  "findings": [
+   {
+    "de": "SQL Server auf virtuellen Azure-Computern",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "SQL Server auf virtuellen Azure-Computern",
+    "sourceRank": 1
+   },
+   {
+    "de": "SQL Server auf Azure Virtual Machines (VMs)",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql",
+    "quote": "SQL Server auf Azure Virtual Machines (VMs): Ein virtueller Computer, der in Azure mit einer Installation von SQL Server ausgeführt wird.",
+    "sourceRank": 4
+   },
+   {
+    "de": "SQL Server auf Azure-VMs",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql",
+    "quote": "Table header and prose: SQL Server auf Azure-VMs",
+    "sourceRank": 4
+   },
+   {
+    "de": "SQL Server auf Azure Windows-VMs",
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/virtual-machines/windows/sql-server-on-azure-vm-iaas-what-is-overview",
+    "quote": "Übersicht über SQL Server auf Azure Windows-VMs - SQL Server on Azure VMs | Microsoft Learn",
+    "sourceRank": 3
+   },
+   {
+    "de": "SQL Server auf Azure virtuellen Computern",
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/virtual-machines/windows/sql-server-on-azure-vm-iaas-what-is-overview",
+    "quote": "Wenn Sie mit SQL Server auf Azure virtuellen Computern beginnen möchten, lesen Sie die folgenden Ressourcen:",
+    "sourceRank": 3
+   },
+   {
+    "de": "virtueller Computer",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "virtual machine => virtueller Computer (Masculine); also virtuelle Maschine, VM; Azure Virtual Machines kept in English",
+    "sourceRank": 2
+   },
+   {
+    "de": "SQL Server on Azure",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "SQL Server on Azure => SQL Server auf Azure",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "unclear",
+  "article": "der",
+  "plural": null,
+  "suggested": "SQL Server auf virtuellen Azure-Computern",
+  "confidence": "medium",
+  "note": "Four variants. Study guide (rank 1) uses 'virtuellen Azure-Computern'; module uses 'Azure Virtual Machines (VMs)'/'Azure-VMs'. 'SQL Server' is the head noun ('der SQL Server', termbase Masculine). Concern raised."
+ },
+ {
+  "en": "Azure Database for PostgreSQL",
+  "id": "azure-database-for-postgresql",
+  "findings": [
+   {
+    "de": "Azure Database for PostgreSQL",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/3-azure-database-open-source",
+    "quote": "Azure Database for PostgreSQL auswählen, um eine PaaS-Implementierung von PostgreSQL in der Azure-Cloud auszuführen.",
+    "sourceRank": 4
+   },
+   {
+    "de": "Azure Database for PostgreSQL",
+    "url": "https://learn.microsoft.com/de-de/azure/postgresql/flexible-server/overview",
+    "quote": "Azure Database for PostgreSQL ist ein vollständig verwalteter Datenbankdienst, der Ihnen präzise Kontrolle und Flexibilität über Datenbankverwaltungsfunktionen bietet.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Azure-Datenbank für PostgreSQL",
+    "url": "https://learn.microsoft.com/de-de/azure/postgresql/flexible-server/overview",
+    "quote": "Dieser Artikel enthält eine Übersicht über die Azure-Datenbank für PostgreSQL, die Ihnen hilft, sich mit den wichtigsten Features und Kernkonzepten vertraut zu machen.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Azure Database for PostgreSQL flexible Server",
+    "url": "https://learn.microsoft.com/de-de/azure/postgresql/flexible-server/overview",
+    "quote": "Was ist Azure Database for PostgreSQL flexible Server?",
+    "sourceRank": 3
+   },
+   {
+    "de": "Azure Database for PostgreSQL – Flexibler Server",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/3-azure-database-open-source",
+    "quote": "Azure Database for PostgreSQL – Flexibler Server",
+    "sourceRank": 4
+   }
+  ],
+  "rule": "keep-en",
+  "article": "der",
+  "plural": null,
+  "suggested": "Azure Database for PostgreSQL",
+  "confidence": "medium",
+  "note": "English in nearly all headings and prose; one machine-translated 'Azure-Datenbank für PostgreSQL' (same sentence in the page's own text, probably an error). Gender: 'der Dienst' (Azure Database for PostgreSQL ist ein ... Datenbankdienst); no direct article attested, so unverified. 'Flexibler Server' deployment option."
+ },
+ {
+  "en": "Azure Database for MySQL",
+  "id": "azure-database-for-mysql",
+  "findings": [
+   {
+    "de": "Azure Database for MySQL",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/3-azure-database-open-source",
+    "quote": "Azure Database for MySQL ist eine PaaS-Lösung von MySQL in der Azure-Cloud, die auf der Community-Edition von MySQL basiert.",
+    "sourceRank": 4
+   },
+   {
+    "de": "Azure Database for MySQL",
+    "url": "https://learn.microsoft.com/de-de/azure/mysql/flexible-server/overview",
+    "quote": "Azure Database for MySQL flexible Server ist ein vollständig verwalteter, produktionsfähiger relationaler Datenbankdienst im Microsoft Cloud.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Azure Database for MySQL – Flexibler Server",
+    "url": "https://learn.microsoft.com/de-de/azure/mysql/flexible-server/overview",
+    "quote": "Was ist Azure Database for MySQL – Flexibler Server?",
+    "sourceRank": 3
+   },
+   {
+    "de": "Azure-Datenbank für MySQL Flexible Server",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/3-azure-database-open-source",
+    "quote": "Azure-Datenbank für MySQL Flexible Server",
+    "sourceRank": 4
+   }
+  ],
+  "rule": "keep-en",
+  "article": null,
+  "plural": null,
+  "suggested": "Azure Database for MySQL",
+  "confidence": "medium",
+  "note": "English in prose and page headings; module has one stray 'Azure-Datenbank für MySQL Flexible Server' heading (machine translation). Gender not shown."
+ },
+ {
+  "en": "Azure Database Migration Service",
+  "id": "azure-database-migration-service",
+  "findings": [
+   {
+    "de": "Azure Database Migration Service",
+    "url": "https://learn.microsoft.com/de-de/azure/dms/dms-overview",
+    "quote": "Azure Database Migration Service (Azure DMS) ist ein vollständig verwalteter Dienst, der nahtlose Migrationen von mehreren Datenbankquellen zu Azure-Datenplattformen ermöglicht.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Azure-Datenbankmigrationsdienst",
+    "url": "https://learn.microsoft.com/de-de/azure/dms/dms-overview",
+    "quote": "Was ist der Azure-Datenbankmigrationsdienst? | Microsoft Learn",
+    "sourceRank": 3
+   },
+   {
+    "de": "Azure Database Migration Service",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql",
+    "quote": "migriert werden: Azure Database Migration Service",
+    "sourceRank": 4
+   },
+   {
+    "de": "Azure Database Migration Service",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "Azure Database Migration Service => Azure Database Migration Service (also DMS)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "keep-en",
+  "article": "der",
+  "plural": null,
+  "suggested": "Azure Database Migration Service",
+  "confidence": "medium",
+  "note": "Termbase and body keep English; page title translated 'der Azure-Datenbankmigrationsdienst' (gives gender der). Not named in the study guide bullets."
+ },
+ {
+  "en": "Azure Storage",
+  "id": "azure-storage",
+  "findings": [
+   {
+    "de": "Azure Storage",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Azure Storage-Dokumentation",
+    "sourceRank": 1
+   },
+   {
+    "de": "Azure Storage",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "Azure Storage => Azure Storage (Other); also Storage, Masculine",
+    "sourceRank": 2
+   },
+   {
+    "de": "Azure Storage",
+    "url": "https://learn.microsoft.com/de-de/azure/storage/",
+    "quote": "Azure Storage bietet hochverwendbare, massiv skalierbare, dauerhafte und sichere Speicher für eine Vielzahl von Datenobjekten in der Cloud.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Azure Storage",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/1-introduction",
+    "quote": "Erkunden von Azure Storage für nichtrelationale Daten",
+    "sourceRank": 4
+   },
+   {
+    "de": "Speicherkonto",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/3-azure-data-lake-gen2",
+    "quote": "Sie können dies beim anfänglichen Erstellen des Speicherkontos tun",
+    "sourceRank": 4
+   }
+  ],
+  "rule": "keep-en",
+  "article": "das",
+  "plural": null,
+  "suggested": "Azure Storage",
+  "confidence": "high",
+  "note": "Kept in English everywhere; compounds with hyphen ('Azure Storage-Konto') or generic 'Speicherkonto' (termbase: Speicherkonto Neuter). Product article not directly attested; 'Azure Storage-Konto' is das Konto."
+ },
+ {
+  "en": "Azure Blob Storage",
+  "id": "azure-blob-storage",
+  "findings": [
+   {
+    "de": "Azure Blob Storage",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Beschreiben von Features von Azure Blob Storage",
+    "sourceRank": 1
+   },
+   {
+    "de": "Azure Blob Storage",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "Azure Blob Storage => Azure Blob Storage (Masculine); Blob Storage => Blob Storage",
+    "sourceRank": 2
+   },
+   {
+    "de": "Azure Blob Storage",
+    "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/storage-blobs-overview",
+    "quote": "Azure Blob Storage ist die Objektspeicherlösung von Microsoft für die Cloud.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Azure Blob Storage",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage",
+    "quote": "Azure Blob Storage ist ein Dienst, mit dem Sie massive Mengen unstrukturierter Daten als binäre große Objekte speichern können.",
+    "sourceRank": 4
+   },
+   {
+    "de": "Blob-Speicher",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage",
+    "quote": "Blob-Speicher bietet vier Zugriffsebenen, die dazu beitragen, die Zugriffslatenz und die Speicherkosten auszugleichen",
+    "sourceRank": 4
+   },
+   {
+    "de": "Azure BLOB-Speicher-API",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage",
+    "quote": "mithilfe der Azure BLOB-Speicher-API lesen und schreiben",
+    "sourceRank": 4
+   }
+  ],
+  "rule": "keep-en",
+  "article": "der",
+  "plural": null,
+  "suggested": "Azure Blob Storage",
+  "confidence": "high",
+  "note": "English name; 'der Azure Blob Storage-Dienst' in ADLS unit and termbase Masculine. Occasional machine-translated 'Blob-Speicher'."
+ },
+ {
+  "en": "Azure Data Lake Storage Gen2",
+  "id": "azure-data-lake-storage",
+  "findings": [
+   {
+    "de": "Azure Data Lake Storage Gen2",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/3-azure-data-lake-gen2",
+    "quote": "Azure Data Lake Storage Gen2 ist eine cloudskalische Data Lake-Lösung, die in Azure Storage integriert ist.",
+    "sourceRank": 4
+   },
+   {
+    "de": "Azure Data Lake Storage Gen2",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "Azure Data Lake Storage Gen2 => Azure Data Lake Storage Gen2 (also ADLS Gen2)",
+    "sourceRank": 2
+   },
+   {
+    "de": "Azure Data Lake Storage",
+    "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/data-lake-storage-introduction",
+    "quote": "Azure Data Lake Storage ist eine Reihe von Funktionalitäten für Big Data-Analysen, die auf Azure Blob Storage erstellt wurden.",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "keep-en",
+  "article": null,
+  "plural": null,
+  "suggested": "Azure Data Lake Storage Gen2",
+  "confidence": "high",
+  "note": "Kept in English; 'Data Lake-Lösung' hyphenated compound. Not in study-guide bullets. Gender not shown (die Lösung/ der Dienst)."
+ },
+ {
+  "en": "Azure Files",
+  "id": "azure-files",
+  "findings": [
+   {
+    "de": "Azure Files",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Features von Azure Files beschreiben",
+    "sourceRank": 1
+   },
+   {
+    "de": "Azure Files",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "Azure Files => Azure Files (Other); File Storage => Azure Files",
+    "sourceRank": 2
+   },
+   {
+    "de": "Azure Files",
+    "url": "https://learn.microsoft.com/de-de/azure/storage/files/storage-files-introduction",
+    "quote": "Azure Files bietet vollständig verwaltete Dateifreigaben in der Cloud",
+    "sourceRank": 3
+   },
+   {
+    "de": "Azure-Dateien",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/4-azure-files",
+    "quote": "Azure-Dateien erkunden",
+    "sourceRank": 4
+   },
+   {
+    "de": "Azure File Storage",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/4-azure-files",
+    "quote": "Sie erstellen Azure File Storage in einem Speicherkonto.",
+    "sourceRank": 4
+   },
+   {
+    "de": "Azure Dateispeicher",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/4-azure-files",
+    "quote": "mit den Daten in Azure Dateispeicher zu synchronisieren",
+    "sourceRank": 4
+   }
+  ],
+  "rule": "keep-en",
+  "article": null,
+  "plural": null,
+  "suggested": "Azure Files",
+  "confidence": "high",
+  "note": "English in guide, page and prose; machine-translated heading 'Azure-Dateien' and 'Azure Dateispeicher' appear in one unit. 'Azure Files-Bereitstellung' compound. Gender: 'eine Azure Files-Bereitstellung' does not show product gender."
+ },
+ {
+  "en": "Azure Table storage",
+  "id": "azure-table-storage",
+  "findings": [
+   {
+    "de": "Azure Table Storage",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Beschreiben Sie die Funktionen von Azure Table Storage",
+    "sourceRank": 1
+   },
+   {
+    "de": "Azure Table Storage",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "Table Storage => Table Storage (NotSelected)",
+    "sourceRank": 2
+   },
+   {
+    "de": "Azure Table Storage",
+    "url": "https://learn.microsoft.com/de-de/azure/storage/tables/table-storage-overview",
+    "quote": "Beim Dienst Azure Table Storage werden nicht relationale strukturierte Daten in der Cloud gespeichert",
+    "sourceRank": 3
+   },
+   {
+    "de": "Azure Tables",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/5-azure-tables",
+    "quote": "Azure Tables erkunden",
+    "sourceRank": 4
+   },
+   {
+    "de": "Azure-Tabellenspeicher",
+    "url": "https://learn.microsoft.com/de-de/azure/storage/tables/table-storage-overview",
+    "quote": "Der Inhalt in diesem Artikel gilt für den ursprünglichen Azure-Tabellenspeicher.",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "keep-en",
+  "article": "der",
+  "plural": null,
+  "suggested": "Azure Table Storage",
+  "confidence": "high",
+  "note": "English in study guide (capital S) and prose; 'Azure-Tabellenspeicher' once (gender der: 'den ursprünglichen Azure-Tabellenspeicher'). Module heading 'Azure Tables'. Compound: 'Azure Table Storage-Tabelle'."
+ },
+ {
+  "en": "Azure File Sync",
+  "id": "azure-file-sync",
+  "findings": [
+   {
+    "de": "Azure-Dateisynchronisierung",
+    "url": "https://learn.microsoft.com/de-de/azure/storage/file-sync/file-sync-introduction",
+    "quote": "Azure-Dateisynchronisierung zentralisiert die Dateifreigaben Ihrer Organisation in Azure Files",
+    "sourceRank": 3
+   },
+   {
+    "de": "Azure-Dateisynchronisierung",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "Azure File Sync => Azure-Dateisynchronisierung (Feminine)",
+    "sourceRank": 2
+   },
+   {
+    "de": "Azure-Dateisynchronisierung",
+    "url": "https://learn.microsoft.com/de-de/azure/storage/files/storage-files-introduction",
+    "quote": "Allgemeine Dateifreigaben, Lift & Shift-Apps, Hybrid mit Azure-Dateisynchronisierung",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": null,
+  "suggested": "Azure-Dateisynchronisierung",
+  "confidence": "high",
+  "note": "Translated and hyphenated, consistent with termbase. Gender die: 'die Azure-Dateisynchronisierung' (guide: 'eine Azure-Dateisynchronisierung Bereitstellung' on same page). Not in the study guide. Rank-4 finding weak: no verbatim use in modules."
+ },
+ {
+  "en": "Azure Cosmos DB",
+  "id": "azure-cosmos-db",
+  "findings": [
+   {
+    "de": "Azure Cosmos DB",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Beschreiben Sie die Funktionen und Features von Azure Cosmos DB",
+    "sourceRank": 1
+   },
+   {
+    "de": "Azure Cosmos DB",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "Azure Cosmos DB => Azure Cosmos DB (Other)",
+    "sourceRank": 2
+   },
+   {
+    "de": "Azure Cosmos DB",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/overview",
+    "quote": "Erste Schritte mit Azure Cosmos DB für NoSQL",
+    "sourceRank": 3
+   },
+   {
+    "de": "Azure Cosmos DB",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/2-describe-azure-cosmos-db",
+    "quote": "Azure Cosmos DB ist ein vollständig verwalteter NoSQL-Datenbankdienst auf Azure – einem PaaS-Angebot (Platform-as-a-Service).",
+    "sourceRank": 4
+   }
+  ],
+  "rule": "keep-en",
+  "article": null,
+  "plural": null,
+  "suggested": "Azure Cosmos DB",
+  "confidence": "high",
+  "note": "Always English. Compounds: 'Azure Cosmos DB-Konto', 'Azure Cosmos DB-APIs'. Gender not shown; 'der Dienst'."
+ },
+ {
+  "en": "Azure Cosmos DB for NoSQL",
+  "id": "cosmos-db-nosql",
+  "findings": [
+   {
+    "de": "Azure Cosmos DB für NoSQL",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/3-cosmos-db-apis",
+    "quote": "Azure Cosmos DB für NoSQL ist die systemeigene Cosmos DB-API. Es speichert Daten als JSON-Dokumente",
+    "sourceRank": 4
+   },
+   {
+    "de": "Azure Cosmos DB für NoSQL",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/overview",
+    "quote": "Erste Schritte mit Azure Cosmos DB für NoSQL",
+    "sourceRank": 3
+   },
+   {
+    "de": "Azure Cosmos DB for NoSQL",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "Azure Cosmos DB for NoSQL => Azure Cosmos DB for NoSQL (NotSelected)",
+    "sourceRank": 2
+   },
+   {
+    "de": "Azure Cosmos DB for NoSQL",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/nosql/",
+    "quote": "Erstellen eines Azure Cosmos DB for NoSQL-Kontos",
+    "sourceRank": 3
+   },
+   {
+    "de": "NoSQL-API",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/3-cosmos-db-apis",
+    "quote": "Die NoSQL-API ist die systemeigene Cosmos DB-API.",
+    "sourceRank": 4
+   }
+  ],
+  "rule": "unclear",
+  "article": "die",
+  "plural": null,
+  "suggested": "Azure Cosmos DB für NoSQL",
+  "confidence": "medium",
+  "note": "'für' (machine-translated preposition) and 'for' both in de-de; termbase keeps 'for'. Study guide only says 'Azure Cosmos DB-APIs'. Concern."
+ },
+ {
+  "en": "Azure Cosmos DB for MongoDB",
+  "id": "cosmos-db-mongodb",
+  "findings": [
+   {
+    "de": "Azure Cosmos DB für MongoDB",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/mongodb/overview",
+    "quote": "Azure Cosmos DB für MongoDB ist ein vollständig verwalteter NoSQL-Datenbankdienst, mit dem Sie MongoDB-Workloads in der Cloud ausführen können.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Azure Cosmos DB für MongoDB",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/3-cosmos-db-apis",
+    "quote": "Azure Cosmos DB für MongoDB ist mit MongoDB-Treibern und Clientbibliotheken kompatibel",
+    "sourceRank": 4
+   },
+   {
+    "de": "Azure Cosmos DB for MongoDB",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/mongodb/overview",
+    "quote": "Einführung/Übersicht - Azure Cosmos DB for MongoDB | Microsoft Learn",
+    "sourceRank": 3
+   },
+   {
+    "de": "Azure Cosmos DB-Konto für MongoDB",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/2-describe-azure-cosmos-db",
+    "quote": "Azure Cosmos DB-Konto für MongoDB erstellen",
+    "sourceRank": 4
+   }
+  ],
+  "rule": "unclear",
+  "article": null,
+  "plural": null,
+  "suggested": "Azure Cosmos DB für MongoDB",
+  "confidence": "medium",
+  "note": "für in prose, for in page title; same pattern for all API names. Concern."
+ },
+ {
+  "en": "Azure Cosmos DB for Table",
+  "id": "cosmos-db-table",
+  "findings": [
+   {
+    "de": "Azure Cosmos DB for Table",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/table/overview",
+    "quote": "Azure Cosmos DB for Table ist ein vollständig verwalteter NoSQL-Datenbankdienst, mit dem Sie große Mengen von Schlüsselwertdaten speichern können.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Azure Cosmos DB for Table",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "Azure Cosmos DB for Table => Azure Cosmos DB for Table (NotSelected)",
+    "sourceRank": 2
+   },
+   {
+    "de": "Azure Cosmos DB für Tabelle",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/table/overview",
+    "quote": "Beginnen Sie mit der Verwendung von Azure Cosmos DB für Tabelle",
+    "sourceRank": 3
+   },
+   {
+    "de": "Cosmos DB für Tabellen",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/3-cosmos-db-apis",
+    "quote": "Cosmos DB für Tabellen speichert Daten als Schlüsselwertpaare in Tabellen",
+    "sourceRank": 4
+   },
+   {
+    "de": "Cosmos DB for Table",
+    "url": "https://learn.microsoft.com/de-de/azure/storage/tables/table-storage-overview",
+    "quote": "das neuere Azure Cosmos DB for Table, das höhere Leistung und Verfügbarkeit bietet",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "unclear",
+  "article": null,
+  "plural": null,
+  "suggested": "Azure Cosmos DB for Table",
+  "confidence": "medium",
+  "note": "Three forms: for Table, für Tabelle, für Tabellen. Termbase keeps 'for Table'. Concern."
+ },
+ {
+  "en": "Azure Cosmos DB for Apache Cassandra",
+  "id": "cosmos-db-cassandra",
+  "findings": [
+   {
+    "de": "Azure Cosmos DB für Apache Cassandra",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/cassandra/overview",
+    "quote": "Azure Cosmos DB für Apache Cassandra ist ein vollständig verwalteter NoSQL-Datenbankdienst, mit dem Sie Cassandra-Workloads in der Cloud ausführen können.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Azure Cosmos DB für Apache Cassandra",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/3-cosmos-db-apis",
+    "quote": "Azure Cosmos DB für Apache Cassandra ist kompatibel mit Apache Cassandra, einer Open-Source-Datenbank",
+    "sourceRank": 4
+   },
+   {
+    "de": "Azure Cosmos DB for Apache Cassandra",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/cassandra/overview",
+    "quote": "Einführung/Übersicht - Azure Cosmos DB for Apache Cassandra | Microsoft Learn",
+    "sourceRank": 3
+   },
+   {
+    "de": "Azure Cosmos DB für Cassandra",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/cassandra/overview",
+    "quote": "Anpassung an Azure Cosmos DB für Cassandra aufgrund von Unterschieden beim Verhalten oder der Konfiguration",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "unclear",
+  "article": null,
+  "plural": null,
+  "suggested": "Azure Cosmos DB für Apache Cassandra",
+  "confidence": "medium",
+  "note": "für/for split; shortened 'für Cassandra' once. Concern."
+ },
+ {
+  "en": "Azure Cosmos DB for Apache Gremlin",
+  "id": "cosmos-db-gremlin",
+  "findings": [
+   {
+    "de": "Azure Cosmos DB für Apache Gremlin",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/gremlin/overview",
+    "quote": "Azure Cosmos DB für Apache Gremlin ist ein vollständig verwalteter Graph-Datenbankdienst",
+    "sourceRank": 3
+   },
+   {
+    "de": "Azure Cosmos DB für Apache Gremlin",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/3-cosmos-db-apis",
+    "quote": "Cosmos DB für Apache Gremlin: Azure Cosmos DB für Apache Gremlin",
+    "sourceRank": 4
+   },
+   {
+    "de": "Azure Cosmos DB for Apache Gremlin",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/gremlin/overview",
+    "quote": "Einführung/Übersicht - Azure Cosmos DB for Apache Gremlin | Microsoft Learn",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "unclear",
+  "article": null,
+  "plural": null,
+  "suggested": "Azure Cosmos DB für Apache Gremlin",
+  "confidence": "medium",
+  "note": "für/for split. Concern. 'Graph' vs 'Diagramm' also: unit says 'Diagrammdaten' (machine error), page 'Graphdaten'."
+ },
+ {
+  "en": "Azure Cosmos DB for PostgreSQL",
+  "id": "cosmos-db-postgresql",
+  "findings": [
+   {
+    "de": "Azure Cosmos DB für PostgreSQL",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/postgresql/introduction",
+    "quote": "Azure Cosmos DB für PostgreSQL befindet sich auf einem Ruhestandspfad und wird nicht mehr für neue Projekte empfohlen.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Azure Cosmos DB für PostgreSQL",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/3-cosmos-db-apis",
+    "quote": "Azure Cosmos DB für PostgreSQL ist ein separates Angebot auf dem Weg zur Einstellung und wird für neue Projekte nicht empfohlen.",
+    "sourceRank": 4
+   },
+   {
+    "de": "Azure Cosmos DB for PostgreSQL",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/postgresql/introduction",
+    "quote": "Einführung/Übersicht - Azure Cosmos DB for PostgreSQL | Microsoft Learn",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "unclear",
+  "article": null,
+  "plural": null,
+  "suggested": "Azure Cosmos DB für PostgreSQL",
+  "confidence": "medium",
+  "note": "für/for split; retiring note wording differs between sources ('Ruhestandspfad' vs 'auf dem Weg zur Einstellung'). Concern."
+ }
+]

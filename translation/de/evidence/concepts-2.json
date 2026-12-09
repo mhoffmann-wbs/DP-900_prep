@@ -1,0 +1,2216 @@
+[
+ {
+  "en": "key-value store",
+  "id": "key-value-store",
+  "findings": [
+   {
+    "de": "Schlüsselwertpaare",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/3-cosmos-db-apis",
+    "quote": "Azure Cosmos DB für \"Table speichert Daten als Schlüsselwertpaare in Tabellen, wobei dasselbe Programmiermodell wie Azure Table Storage verwendet wird.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Schlüssel-Wert-Format",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/5-azure-tables",
+    "quote": "einen neueren Dienst, der Daten im selben Schlüssel-Wert-Format speichert und höhere Leistung und Verfügbarkeit, globale Verteilung und automatische sekundäre Indizes bietet.",
+    "sourceRank": 3
+   },
+   {
+    "de": "key/value",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/5-azure-tables",
+    "quote": "Azure Table Storage ist eine NoSQL Speicherlösung, die Tabellen verwendet, die key/value Datenelemente enthalten.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Key-Value-Workload",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/3-cosmos-db-apis",
+    "quote": "Berücksichtigen Sie es also, wenn Ihr Key-Value-Workload diese Funktionen benötigt.",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "unclear",
+  "article": null,
+  "plural": null,
+  "suggested": "Schlüssel-Wert-Speicher",
+  "confidence": "low",
+  "note": "No German source names the store type \"key-value store\" itself; only Schlüsselwertpaare / Schlüssel-Wert-Format / English key/value. Not in Terminology collection."
+ },
+ {
+  "en": "document database",
+  "id": "document-database",
+  "findings": [
+   {
+    "de": "JSON-Dokumente",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/3-cosmos-db-apis",
+    "quote": "Es speichert Daten als JSON-Dokumente und ermöglicht es Ihnen, eine SQL-ähnliche Syntax zu abfragen.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Dokumente",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/2-describe-azure-cosmos-db",
+    "quote": "Je nachdem, welche API Sie verwenden, werden Elemente möglicherweise als Dokumente, Zeilen, Knoten oder Kanten bezeichnet.",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "unclear",
+  "article": null,
+  "plural": null,
+  "suggested": "Dokumentdatenbank",
+  "confidence": "low",
+  "note": "The phrase \"Dokumentdatenbank\" does not occur in the fetched DP-900 modules or the Terminology collection; only \"JSON-Dokumente\" / \"Dokumente\"."
+ },
+ {
+  "en": "column-family database",
+  "id": "column-family-database",
+  "findings": [
+   {
+    "de": "Spaltenfamilie",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/3-cosmos-db-apis",
+    "quote": "Apache Cassandra, einer Open-Source-Datenbank, die ein Speichermodell der Spaltenfamilie verwendet.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Spaltenfamilientabellen",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/3-cosmos-db-apis",
+    "quote": "In Spaltenfamilientabellen müssen Zeilen nicht dieselben Spalten enthalten – im Gegensatz zu einer relationalen Tabelle, in der das Schema für alle Zeilen festgelegt ist.",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "unclear",
+  "article": null,
+  "plural": null,
+  "suggested": "Spaltenfamilien-Datenbank",
+  "confidence": "low",
+  "note": "Only \"Speichermodell der Spaltenfamilie\" and \"Spaltenfamilientabellen\" seen; no source for \"database\" compound. Not in Terminology collection."
+ },
+ {
+  "en": "graph database",
+  "id": "graph-database",
+  "findings": [
+   {
+    "de": "Graph-Datenbanken",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/3-cosmos-db-apis",
+    "quote": "Graph-Datenbanken sind nützlich, wenn die Verbindungen zwischen Ihren Daten ebenso wichtig sind wie die Daten selbst",
+    "sourceRank": 3
+   },
+   {
+    "de": "Graphdatenbank",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "graph database -> Graphdatenbank (Feminine)",
+    "sourceRank": 2
+   },
+   {
+    "de": "graph data",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/3-cosmos-db-apis",
+    "quote": "ist für **graph data** konzipiert – ein Modell, in dem Entitäten dargestellt werden als **vertices** (Knoten) und Beziehungen als **edges**.",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": null,
+  "suggested": "Graphdatenbank",
+  "confidence": "medium",
+  "note": "Terminology collection joins it (die Graphdatenbank); training page writes \"Graph-Datenbanken\". Vertices/edges: \"Scheitelpunkte\", \"Knoten\", \"Ränder\", \"Kanten\" mixed in the same unit."
+ },
+ {
+  "en": "NoSQL",
+  "id": "nosql",
+  "findings": [
+   {
+    "de": "NoSQL-Datenbankdienst",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/2-describe-azure-cosmos-db",
+    "quote": "Azure Cosmos DB ist ein vollständig verwalteter NoSQL-Datenbankdienst auf Azure – einem PaaS-Angebot (Platform-as-a-Service).",
+    "sourceRank": 3
+   },
+   {
+    "de": "Cosmos DB für NoSQL",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/3-cosmos-db-apis",
+    "quote": "**Azure Cosmos DB für NoSQL** ist die systemeigene Cosmos DB-API.",
+    "sourceRank": 3
+   },
+   {
+    "de": "NoSQL",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "NoSQL -> NoSQL (NotSelected)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "keep-en",
+  "article": null,
+  "plural": null,
+  "suggested": "NoSQL",
+  "confidence": "high",
+  "note": "Kept in English everywhere; used as compound prefix (NoSQL-Datenbank, NoSQL-API)."
+ },
+ {
+  "en": "blob",
+  "id": "blob",
+  "findings": [
+   {
+    "de": "Blobs",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage",
+    "quote": "Azure Blob Storage ist ein Dienst, mit dem Sie massive Mengen unstrukturierter Daten als binäre große Objekte oder *Blobs* in der Cloud speichern können.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Blob",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "blob -> Blob (Neuter)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "keep-en",
+  "article": "das",
+  "plural": "Blobs",
+  "suggested": "Blob",
+  "confidence": "high",
+  "note": "\"binäre große Objekte\" is the expansion; \"Blob\" used in prose and compounds (Blobtypen, Blobname)."
+ },
+ {
+  "en": "block blob / page blob / append blob",
+  "id": "block-page-append-blob",
+  "findings": [
+   {
+    "de": "Blockblob",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage",
+    "quote": "Ein Blockblob wird als Gruppe von Blöcken behandelt.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Seitenblobs",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage",
+    "quote": "**Seitenblobs**. Seitenblobs werden als Sammlungen von Seiten mit einer festen Größe von 512 Bytes organisiert.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Anfügeblobs",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage",
+    "quote": "Anfügeblobs sind Blockblobs, die zur Unterstützung von Anfügevorgängen optimiert sind.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Blockieren von Blobs",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage",
+    "quote": "**Blockieren von Blobs**. Ein Blockblob wird als Gruppe von Blöcken behandelt.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Blobs anfügen",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage",
+    "quote": "**Blobs anfügen**. Anfügeblobs sind Blockblobs",
+    "sourceRank": 3
+   },
+   {
+    "de": "Block-Blob",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage",
+    "quote": "Ein Block-Blob kann bis zu 190,7 TiB (4.000 MiB X 50.000 Blöcke) enthalten.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Append und Page Blobs",
+    "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/access-tiers-overview",
+    "quote": "Tier-Änderungen werden für Append und Page Blobs nicht unterstützt.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Blockblob",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "block blob -> Blockblob (Neuter)",
+    "sourceRank": 2
+   },
+   {
+    "de": "Seitenblob",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "page blob -> Seitenblob (Neuter)",
+    "sourceRank": 2
+   },
+   {
+    "de": "Anfügeblob",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "append blob -> Anfügeblob (Neuter)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "official",
+  "article": "das",
+  "plural": "Blockblobs / Seitenblobs / Anfügeblobs",
+  "suggested": "Blockblob / Seitenblob / Anfügeblob",
+  "confidence": "medium",
+  "note": "Body and Terminology agree; bullet headings are machine-translated (\"Blockieren von Blobs\", \"Blobs anfügen\") and docs keep English \"Append und Page Blobs\"."
+ },
+ {
+  "en": "container (blob container)",
+  "id": "container",
+  "findings": [
+   {
+    "de": "Container",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage",
+    "quote": "In einem Azure-Speicherkonto speichern Sie Blobs in *Containern*. Ein Container bietet eine praktische Möglichkeit zum Gruppieren verwandter Blobs.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Container",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/2-describe-azure-cosmos-db",
+    "quote": "**Container**: Die primäre Speicher- und Skalierungseinheit.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Container",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "container -> Container (Masculine)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "keep-en",
+  "article": "der",
+  "plural": "Container",
+  "suggested": "Container",
+  "confidence": "high",
+  "note": "Same word in German; also Cosmos DB container."
+ },
+ {
+  "en": "storage account",
+  "id": "storage-account",
+  "findings": [
+   {
+    "de": "Azure-Speicherkonto",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage",
+    "quote": "In einem Azure-Speicherkonto speichern Sie Blobs in *Containern*.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Speicherkonto",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/4-azure-files",
+    "quote": "Sie erstellen Azure File Storage in einem Speicherkonto.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Azure Storage-Konto",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/3-azure-data-lake-gen2",
+    "quote": "Zum Erstellen eines Azure Data Lake Storage Gen2-Dateisystems müssen Sie die **Einstellung „Hierarchischer Namespace“** eines Azure Storage-Kontos aktivieren.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Azure Storage Konto",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/3-azure-data-lake-gen2",
+    "quote": "oder Sie können ein vorhandenes Azure Storage Konto aktualisieren, um einen hierarchischen Namespace zu unterstützen.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Azure Speicherkonto",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/4-azure-files",
+    "quote": "Diagramm eines Azure Speicherkontos mit einem Azure Files share.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Speicherkonto",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "storage account -> Speicherkonto (Neuter)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "official",
+  "article": "das",
+  "plural": "Speicherkonten",
+  "suggested": "Speicherkonto",
+  "confidence": "high",
+  "note": "Prose and Terminology: Speicherkonto. Hyphenation with \"Azure\" varies (Azure-Speicherkonto / Azure Storage-Konto)."
+ },
+ {
+  "en": "access tier (hot / cool / cold / archive)",
+  "id": "access-tier",
+  "findings": [
+   {
+    "de": "Zugriffsebenen",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage",
+    "quote": "Blob-Speicher bietet vier Zugriffsebenen, die dazu beitragen, die Zugriffslatenz und die Speicherkosten auszugleichen:",
+    "sourceRank": 3
+   },
+   {
+    "de": "heiße",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage",
+    "quote": "Die **heiße** Ebene ist die Standardeinstellung.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Cool-Stufe",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage",
+    "quote": "Die **Cool-Stufe** hat niedrigere Speicherkosten, aber höhere Zugriffskosten im Vergleich zur Hot-Stufe.",
+    "sourceRank": 3
+   },
+   {
+    "de": "kalte Zugriffsebene (= Cool)",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage",
+    "quote": "Verwenden Sie die kalte Zugriffsebene für Daten, auf die nur selten zugegriffen wird.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Kaltleiste",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage",
+    "quote": "Die **Kaltleiste** ist für das Speichern von Daten optimiert, auf die selten zugegriffen oder geändert wird, aber dennoch einen schnellen Abruf erfordert.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Archivebene",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage",
+    "quote": "Die **Archivebene** bietet die niedrigsten Speicherkosten, aber mit erhöhter Latenz.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Hot Tier / Cool-Tier / Cold tier / Archivierungsstufe",
+    "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/access-tiers-overview",
+    "quote": "**Hot Tier** – Eine Online-Stufe, die für das Speichern von Daten optimiert ist, auf die häufig zugegriffen oder die häufig geändert wird.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Ebene „Cold“",
+    "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/access-tiers-overview",
+    "quote": "Die kalte Ebene oder die Ebene „Cold“ sind ideal für Daten, auf die seltener zugegriffen wird, die aber dennoch für Lese- und Schreibvorgänge verfügbar sein müssen.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Archivierungsstufe",
+    "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/access-tiers-overview",
+    "quote": "**Archivierungsstufe** – Eine Offline-Stufe, die für die Speicherung von Daten optimiert ist, auf die selten zugegriffen wird",
+    "sourceRank": 3
+   },
+   {
+    "de": "Zugriffsebene „Archiv“",
+    "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/access-tiers-overview",
+    "quote": "Die Zugriffsebene „Archiv“ weist die niedrigsten Speicherkosten auf.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Zugriffsebene",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "access tier -> Zugriffsebene (Feminine)",
+    "sourceRank": 2
+   },
+   {
+    "de": "heiße Zugriffsebene",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "hot -> heiße Zugriffsebene (Feminine)",
+    "sourceRank": 2
+   },
+   {
+    "de": "kalte Zugriffsebene",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "cool -> kalte Zugriffsebene (Feminine)",
+    "sourceRank": 2
+   },
+   {
+    "de": "Archivzugriffsebene",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "archive -> Archivzugriffsebene (Feminine)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "unclear",
+  "article": "die",
+  "plural": "Zugriffsebenen",
+  "suggested": "Zugriffsebene: heiß, kalt, Cold, Archiv",
+  "confidence": "low",
+  "note": "\"Zugriffsebene\" is solid (Terminology + docs). Tier names are NOT stable: docs use \"kalt\" for Cool and keep English \"Cold\" for Cold; training mixes Hot/Cool/Cold with heiß/kalt/Kaltleiste/Stufe. Terminology: hot = heiße, cool = kalte, archive = Archivzugriffsebene; \"cold\" has no entry."
+ },
+ {
+  "en": "hierarchical namespace",
+  "id": "hierarchical-namespace",
+  "findings": [
+   {
+    "de": "Hierarchischer Namespace",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/3-azure-data-lake-gen2",
+    "quote": "Zum Erstellen eines Azure Data Lake Storage Gen2-Dateisystems müssen Sie die **Einstellung „Hierarchischer Namespace“** eines Azure Storage-Kontos aktivieren.",
+    "sourceRank": 3
+   },
+   {
+    "de": "hierarchischer Namespace",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/3-azure-data-lake-gen2",
+    "quote": "Der hierarchische Namespace ermöglicht außerdem POSIX-kompatible Zugriffssteuerungslisten (ACCESS Control Lists, ACLs)",
+    "sourceRank": 3
+   },
+   {
+    "de": "flachen Namespace",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/3-azure-data-lake-gen2",
+    "quote": "nach dem Upgrade können Sie das Speicherkonto nicht auf einen flachen Namespace zurücksetzen.",
+    "sourceRank": 3
+   },
+   {
+    "de": "hierarchischer Namespace",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "hierarchical namespace -> hierarchischer Namespace (Masculine)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "official",
+  "article": "der",
+  "plural": null,
+  "suggested": "hierarchischer Namespace",
+  "confidence": "high",
+  "note": "Consistent in unit and Terminology collection; \"Namespace\" kept English."
+ },
+ {
+  "en": "file share",
+  "id": "file-share",
+  "findings": [
+   {
+    "de": "Dateifreigabe",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/4-azure-files",
+    "quote": "Mit einer Dateifreigabe können Sie eine Datei auf einem Computer speichern und Benutzern und Anwendungen, die auf anderen Computern ausgeführt werden, Zugriff auf diese Datei gewähren.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Dateifreigaben",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/4-azure-files",
+    "quote": "Durch das Hosten von Dateifreigaben in Azure können Organisationen Hardwarekosten und Wartungsaufwand beseitigen",
+    "sourceRank": 3
+   },
+   {
+    "de": "Netzwerkfreigaben",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/4-azure-files",
+    "quote": "Azure Files ist im Wesentlichen eine Möglichkeit, cloudbasierte Netzwerkfreigaben zu erstellen",
+    "sourceRank": 3
+   },
+   {
+    "de": "Dateifreigabe",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "file share -> Dateifreigabe (Feminine)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": "Dateifreigaben",
+  "suggested": "Dateifreigabe",
+  "confidence": "high",
+  "note": "Product name varies in the same unit (\"Azure Files\", \"Azure-Dateien\" in title, \"Azure Dateispeicher\", \"Azure File Storage\"); flag for products batch."
+ },
+ {
+  "en": "Server Message Block (SMB) / Network File System (NFS)",
+  "id": "smb-nfs",
+  "findings": [
+   {
+    "de": "Server Message Block (SMB)",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/4-azure-files",
+    "quote": "Die Dateifreigabe über **Server Message Block (SMB)** wird häufig unter mehreren Betriebssystemen (Windows, Linux, macOS) verwendet.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Network File System (NFS)",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/4-azure-files",
+    "quote": "**Freigaben des Network File System (NFS)** werden von Linux-Clients verwendet.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Server Message Block",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "SMB -> Server Message Block (Masculine)",
+    "sourceRank": 2
+   },
+   {
+    "de": "Network File System",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "NFS -> Network File System (Neuter)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "keep-en",
+  "article": null,
+  "plural": null,
+  "suggested": "Server Message Block (SMB) / Network File System (NFS)",
+  "confidence": "high",
+  "note": "Protocol names stay English with acronym. Terminology gives der/das but those are for the bare words."
+ },
+ {
+  "en": "partition key",
+  "id": "partition-key",
+  "findings": [
+   {
+    "de": "Partitionsschlüssel",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/5-azure-tables",
+    "quote": "Alle Zeilen in einer Tabelle müssen über einen eindeutigen Schlüssel verfügen (bestehend aus einem **Partitionsschlüssel** und **einem Zeilenschlüssel**)",
+    "sourceRank": 3
+   },
+   {
+    "de": "Partitionsschlüssel",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/2-describe-azure-cosmos-db",
+    "quote": "Der **Partitionsschlüssel** ist eine Eigenschaft, die Sie auswählen, um Daten über logische Partitionen zu verteilen.",
+    "sourceRank": 3
+   },
+   {
+    "de": "PartitionKey",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/5-azure-tables",
+    "quote": "basierend auf dem **PartitionKey** — einem Wert, den Sie auswählen, um eine gemeinsame Eigenschaft zusammengehöriger Zeilen darzustellen.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Schlüssel partition",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/5-azure-tables",
+    "quote": "dem Schlüssel **partition**, die die Partition mit der Zeile und einen **row key** identifiziert",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "official",
+  "article": "der",
+  "plural": "Partitionsschlüssel",
+  "suggested": "Partitionsschlüssel",
+  "confidence": "high",
+  "note": "Prose Partitionsschlüssel; code identifier PartitionKey stays; one MT glitch leaves \"partition\"/\"row key\" English."
+ },
+ {
+  "en": "row key",
+  "id": "row-key",
+  "findings": [
+   {
+    "de": "Zeilenschlüssel",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/5-azure-tables",
+    "quote": "bestehend aus einem **Partitionsschlüssel** und **einem Zeilenschlüssel**",
+    "sourceRank": 3
+   },
+   {
+    "de": "Zeilenschlüssel",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/5-azure-tables",
+    "quote": "Elemente in derselben Partition werden in der Reihenfolge der Zeilenschlüssel gespeichert.",
+    "sourceRank": 3
+   },
+   {
+    "de": "RowKey",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/3-cosmos-db-apis",
+    "quote": "Jede Zeile wird durch eine **PartitionKey** - und **RowKey-Kombination** identifiziert.",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "official",
+  "article": "der",
+  "plural": "Zeilenschlüssel",
+  "suggested": "Zeilenschlüssel",
+  "confidence": "high",
+  "note": "Code identifier RowKey stays English."
+ },
+ {
+  "en": "entity (Table storage)",
+  "id": "entity-table-storage",
+  "findings": [
+   {
+    "de": "Entität",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/5-azure-tables",
+    "quote": "wobei jede Zeile die gesamten Daten für eine logische Entität enthält.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Entität",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "entity -> Entität (Feminine)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": "Entitäten",
+  "suggested": "Entität",
+  "confidence": "medium",
+  "note": "Table Storage unit uses \"Entität\" once; Cosmos unit also \"Datenentitäten\" for items."
+ },
+ {
+  "en": "request unit (RU)",
+  "id": "request-unit",
+  "findings": [
+   {
+    "de": "Anforderungseinheit (RU)",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/2-describe-azure-cosmos-db",
+    "quote": "Eine Anforderungseinheit (RU) entspricht ungefähr den Kosten für das Lesen eines einzelnen 1-KB-Elements anhand der ID und des Partitionsschlüssels.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Anforderungseinheiten pro Sekunde (RU/s)",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/2-describe-azure-cosmos-db",
+    "quote": "Cosmos DB misst die Kapazität in **Anforderungseinheiten pro Sekunde (RU/s).**",
+    "sourceRank": 3
+   },
+   {
+    "de": "Anforderungseinheiten",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/request-units",
+    "quote": "Eine Anforderungseinheit ist eine Leistungseinheit, die Systemressourcen wie Verarbeitung (CPU), Ein-/Ausgabevorgänge pro Sekunde (IOPS) und Arbeitsspeicher abstrahiert",
+    "sourceRank": 3
+   },
+   {
+    "de": "Anforderungseinheit",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "request unit -> Anforderungseinheit (Feminine)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": "Anforderungseinheiten",
+  "suggested": "Anforderungseinheit (RU)",
+  "confidence": "high",
+  "note": "Acronym RU/RUs kept; the Table-API Q&A page also says \"Request-Charge-Header\"."
+ },
+ {
+  "en": "consistency level",
+  "id": "consistency-level",
+  "findings": [
+   {
+    "de": "Konsistenzstufen",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/2-describe-azure-cosmos-db",
+    "quote": "Cosmos DB bietet fünf **Konsistenzstufen** , sodass Sie diesen Kompromiss optimieren können:",
+    "sourceRank": 3
+   },
+   {
+    "de": "Konsistenzebenen",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/consistency-levels",
+    "quote": "Azure Cosmos DB bietet fünf klar definierte Ebenen.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Konsistenzebene",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/consistency-levels",
+    "quote": "Weitere Informationen zur Standardkonsistenzebene finden Sie unter Konfigurieren der Standardkonsistenzebene",
+    "sourceRank": 3
+   },
+   {
+    "de": "Konsistenzstufe",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/consistency-levels",
+    "quote": "Azure Cosmos DB garantiert, dass 100% von Leseanforderungen die Konsistenzgarantie für die gewählte Konsistenzstufe erfüllen.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Konsistenzgrad",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/2-describe-azure-cosmos-db",
+    "quote": "| Konsistenzgrad | Description |",
+    "sourceRank": 3
+   },
+   {
+    "de": "Konsistenzniveau",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/distribute-data-globally",
+    "quote": "mit den Konsistenzgarantien des von Ihnen gewählten Konsistenzniveaus.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Stark",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/2-describe-azure-cosmos-db",
+    "quote": "| **Stark** | Jeder Lesevorgang spiegelt den letzten Schreibvorgang wider. |",
+    "sourceRank": 3
+   },
+   {
+    "de": "Begrenzte Veraltung / Begrenzte Stalität / begrenzte Veralterung",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/consistency-levels",
+    "quote": "*Starke Konsistenz* *Begrenzte Stalität* *Sitzung* *Konsistentes Präfix* *Eventual*",
+    "sourceRank": 3
+   },
+   {
+    "de": "Einheitliches Präfix",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/2-describe-azure-cosmos-db",
+    "quote": "| **Einheitliches Präfix** | Leseoperationen beobachten niemals Schreibvorgänge in falscher Reihenfolge, können aber veraltete Daten sehen. |",
+    "sourceRank": 3
+   },
+   {
+    "de": "Letztliche Konsistenz",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/2-describe-azure-cosmos-db",
+    "quote": "| **Letztliche Konsistenz** | Repliken konvergieren im Laufe der Zeit; die schwächste Garantie, aber die höchste Verfügbarkeit. |",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "unclear",
+  "article": null,
+  "plural": null,
+  "suggested": "Konsistenzebene (Stark, Begrenzte Veraltung, Sitzung, Konsistentes Präfix, Letztliche Konsistenz)",
+  "confidence": "low",
+  "note": "Five wordings for \"level\" (Stufe/Ebene/Grad/Niveau) and several for each level name across the module and docs; no single source authoritative."
+ },
+ {
+  "en": "multi-region writes / global distribution",
+  "id": "multi-region-writes-global-distribution",
+  "findings": [
+   {
+    "de": "Mehrregionenschreibvorgänge",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/2-describe-azure-cosmos-db",
+    "quote": "mit aktivierten Mehrregionenschreibvorgängen schreiben sie auch in die nächste Region, wodurch die Latenz unabhängig davon gering bleibt",
+    "sourceRank": 3
+   },
+   {
+    "de": "Multi-Region-Schreibvorgänge",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/2-describe-azure-cosmos-db",
+    "quote": "Konten mit Multi-Region-Schreibvorgängen weisen eine SLA für die Verfügbarkeit von 99,999 % auf.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Schreibvorgängen in mehreren Regionen",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/distribute-data-globally",
+    "quote": "Mit dem neuen Replikationsprotokoll für Schreibvorgänge in mehreren Regionen unterstützt jetzt jede Region sowohl Schreib- als auch Lesevorgänge.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Schreibvorgänge mit mehreren Regionen",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/distribute-data-globally",
+    "quote": "Konfigurieren von Schreibvorgängen mit mehreren Regionen in Ihren Anwendungen",
+    "sourceRank": 3
+   },
+   {
+    "de": "mehrere Schreibbereiche",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/consistency-levels",
+    "quote": "Azure Cosmos DB-Konten mit mehreren Schreibbereichen können keine starke Konsistenz verwenden",
+    "sourceRank": 3
+   },
+   {
+    "de": "globale Verteilung",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/2-describe-azure-cosmos-db",
+    "quote": "## Globale Verteilung und Leistung",
+    "sourceRank": 3
+   },
+   {
+    "de": "global verteilt",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/distribute-data-globally",
+    "quote": "Azure Cosmos DB ist ein global verteiltes Datenbanksystem, mit dem Sie Daten aus den lokalen Replikaten Ihrer Datenbank lesen und schreiben können.",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "official",
+  "article": null,
+  "plural": null,
+  "suggested": "Schreibvorgänge in mehreren Regionen / globale Verteilung",
+  "confidence": "medium",
+  "note": "\"globale Verteilung\" is stable. Multi-region writes appear as Mehrregionen-/Multi-Region-/in mehreren Regionen/Schreibbereiche (MT)."
+ },
+ {
+  "en": "API (Cosmos DB API)",
+  "id": "cosmos-db-api",
+  "findings": [
+   {
+    "de": "Azure Cosmos DB für NoSQL",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/3-cosmos-db-apis",
+    "quote": "**Azure Cosmos DB für NoSQL** ist die systemeigene Cosmos DB-API.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Azure Cosmos DB für MongoDB",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/3-cosmos-db-apis",
+    "quote": "**Azure Cosmos DB für MongoDB** ist mit MongoDB-Treibern und Clientbibliotheken kompatibel",
+    "sourceRank": 3
+   },
+   {
+    "de": "Azure Cosmos DB für \"Table",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/3-cosmos-db-apis",
+    "quote": "**Azure Cosmos DB für \"Table** speichert Daten als Schlüsselwertpaare in Tabellen",
+    "sourceRank": 3
+   },
+   {
+    "de": "Cosmos DB für Tabellen",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/3-cosmos-db-apis",
+    "quote": "## Cosmos DB für Tabellen",
+    "sourceRank": 3
+   },
+   {
+    "de": "API für Gremlin oder Table",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/consistency-levels",
+    "quote": "Für die API für Gremlin oder Table verwendet Azure Cosmos DB die auf dem Konto konfigurierte Standardkonsistenzstufe.",
+    "sourceRank": 3
+   },
+   {
+    "de": "NoSQL-API / SQL-API",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/3-cosmos-db-apis",
+    "quote": "Diese API wurde zuvor als SQL-API bezeichnet.",
+    "sourceRank": 3
+   },
+   {
+    "de": "SQL, MongoDB, Cassandra, Gremlin und Tabelle",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/request-units",
+    "quote": "Azure Cosmos DB unterstützt viele APIs wie z.B. SQL, MongoDB, Cassandra, Gremlin und Tabelle.",
+    "sourceRank": 3
+   },
+   {
+    "de": "API",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "API -> API (Feminine)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": "APIs",
+  "suggested": "API",
+  "confidence": "medium",
+  "note": "Naming pattern is \"Azure Cosmos DB für X\" in the module; docs say \"API für X\". Table API appears as \"Table\" and \"Tabelle(n)\" (module heading \"Cosmos DB für Tabellen\", body \"für Table\")."
+ },
+ {
+  "en": "data ingestion",
+  "id": "data-ingestion",
+  "findings": [
+   {
+    "de": "Datenerfassung und -verarbeitung",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Überlegungen zur Datenerfassung und -verarbeitung beschreiben",
+    "sourceRank": 3
+   },
+   {
+    "de": "Datenerfassung",
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/2-describe-warehousing",
+    "quote": "Die Datenerfassung umfasst sowohl die Batchverarbeitung statischer Daten als auch die Echtzeitverarbeitung von Streamingdaten.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Datenerfassungspipelines",
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/",
+    "quote": "Beschreiben wesentlicher Features von Datenerfassungspipelines",
+    "sourceRank": 3
+   },
+   {
+    "de": "Datenaufnahme und -verarbeitung",
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/2-describe-warehousing",
+    "quote": "**Datenaufnahme und -verarbeitung**: Daten aus einem oder mehreren Transaktionsdatenspeichern, Dateien, Echtzeitdatenströmen oder anderen Quellen werden in einen Data Lake oder ein relationales Data Warehouse geladen.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Datenaufnahmedienst",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/3-explore-common-elements",
+    "quote": "**Azure Event Hubs**: Ein Datenaufnahmedienst, den Sie verwenden können, um große Mengen von Ereignisdaten aufzunehmen.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Dateningestionsaufgaben",
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/3-data-ingestion-pipelines",
+    "quote": "eignen sich ideal für Ad-hoc- oder explorative Dateningestionsaufgaben",
+    "sourceRank": 3
+   },
+   {
+    "de": "Datenerfassung",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "data ingestion -> Datenerfassung (Feminine)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": null,
+  "suggested": "Datenerfassung",
+  "confidence": "medium",
+  "note": "Study guide and Terminology: Datenerfassung. The module also uses Datenaufnahme, Aufnahme, Erfassung, Ingestion."
+ },
+ {
+  "en": "data processing",
+  "id": "data-processing",
+  "findings": [
+   {
+    "de": "Datenverarbeitung",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/2-batch-stream",
+    "quote": "Datenverarbeitung bedeutet, dass Rohdaten durch einen Prozess in sinnvolle Informationen konvertiert werden.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Datenerfassung und -verarbeitung",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Überlegungen zur Datenerfassung und -verarbeitung beschreiben",
+    "sourceRank": 3
+   },
+   {
+    "de": "Datenverarbeitung",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "data processing -> Datenverarbeitung (Feminine)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": null,
+  "suggested": "Datenverarbeitung",
+  "confidence": "high",
+  "note": "Stable."
+ },
+ {
+  "en": "extract, transform, load (ETL) / extract, load, transform (ELT)",
+  "id": "etl-elt",
+  "findings": [
+   {
+    "de": "ETL-Prozess (Extrahieren, Transformieren und Laden)",
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/2-describe-warehousing",
+    "quote": "Der Ladevorgang umfasst in der Regel einen ETL-Prozess (*Extrahieren, Transformieren und Laden*) oder einen ELT-Prozess (*Extrahieren, Laden und Transformieren*)",
+    "sourceRank": 3
+   },
+   {
+    "de": "pipelinebasiertes ETL",
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/3-data-ingestion-pipelines",
+    "quote": "wobei alles von pipelinebasiertem ETL bis hin zu Zero-Copy-Partnerverbund und Echtzeitstreaming abgedeckt wird.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Extrahieren, Transformieren und Laden",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "ETL -> Extrahieren, Transformieren und Laden (NotSelected)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "official",
+  "article": null,
+  "plural": null,
+  "suggested": "Extrahieren, Transformieren und Laden (ETL) / Extrahieren, Laden und Transformieren (ELT)",
+  "confidence": "high",
+  "note": "Acronyms ETL/ELT kept, spelled out German on first use. \"ETL-Prozess\" is der Prozess."
+ },
+ {
+  "en": "pipeline",
+  "id": "pipeline",
+  "findings": [
+   {
+    "de": "Pipelines",
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/3-data-ingestion-pipelines",
+    "quote": "**Pipelines**: orchestrieren mehrstufige Workflows zur Datenverschiebung und -transformation, die Aktivitäten verketten, die nacheinander oder parallel ausgeführt werden.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Datenerfassungspipelines",
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/",
+    "quote": "Beschreiben wesentlicher Features von Datenerfassungspipelines",
+    "sourceRank": 3
+   },
+   {
+    "de": "Datenpipelinen",
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/4-analytical-data-stores",
+    "quote": "Fabric umfasst auch integrierte Datenpipelinen (Fabric Data Factory) für die Erfassung und Transformation von Daten",
+    "sourceRank": 3
+   },
+   {
+    "de": "Pipeline",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "pipeline -> Pipeline (Feminine)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "keep-en",
+  "article": "die",
+  "plural": "Pipelines",
+  "suggested": "Pipeline",
+  "confidence": "high",
+  "note": "Kept English; plural \"Pipelines\" (one MT slip \"Datenpipelinen\")."
+ },
+ {
+  "en": "activity (pipeline activity)",
+  "id": "pipeline-activity",
+  "findings": [
+   {
+    "de": "Aktivitäten",
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/3-data-ingestion-pipelines",
+    "quote": "Pipelines bestehen aus einer oder mehreren *Aktivitäten* , die mit Daten arbeiten.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Aktivität",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "activity -> Aktivität (Feminine)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": "Aktivitäten",
+  "suggested": "Aktivität",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "en": "data warehouse",
+  "id": "data-warehouse",
+  "findings": [
+   {
+    "de": "Data Warehouse",
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/4-analytical-data-stores",
+    "quote": "Ein *Data Warehouse* ist eine relationale Datenbank, in der die Daten in einem Schema gespeichert werden, das für Datenanalysen und nicht für transaktionsbezogene Workloads optimiert ist.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Data Warehouse",
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/2-describe-warehousing",
+    "quote": "in einen Data Lake oder ein relationales Data Warehouse geladen.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Data Warehousing-Architektur",
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/",
+    "quote": "Beschreiben der Data Warehousing-Architektur",
+    "sourceRank": 3
+   },
+   {
+    "de": "Data Warehouse",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "data warehouse -> Data Warehouse (Neuter)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "keep-en",
+  "article": "das",
+  "plural": "Data Warehouses",
+  "suggested": "Data Warehouse",
+  "confidence": "high",
+  "note": "Kept English, neuter."
+ },
+ {
+  "en": "data lake",
+  "id": "data-lake",
+  "findings": [
+   {
+    "de": "Data Lake",
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/4-analytical-data-stores",
+    "quote": "Ein **Data Lake** ist ein Dateispeicher, in der Regel auf einem verteilten Dateisystem für einen leistungsfähigen Datenzugriff.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Datenseen",
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/2-describe-warehousing",
+    "quote": "relationale *Data Warehouses*, dateisystembasierte *Datenseen* und Hybridarchitekturen",
+    "sourceRank": 3
+   },
+   {
+    "de": "Datensee",
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/2-describe-warehousing",
+    "quote": "Speicher wird von **OneLake** bereitgestellt – einem mandantenweiten Datensee, den jeder Fabric Workload teilt.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Data Lake",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "data lake -> Data Lake (Masculine)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "unclear",
+  "article": "der",
+  "plural": "Data Lakes / Datenseen",
+  "suggested": "Data Lake",
+  "confidence": "medium",
+  "note": "Both English \"Data Lake\" and German \"Datensee/Datenseen\" appear in the same unit; Terminology only has Data Lake (der)."
+ },
+ {
+  "en": "data lakehouse",
+  "id": "data-lakehouse",
+  "findings": [
+   {
+    "de": "Data Lakehouse",
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/4-analytical-data-stores",
+    "quote": "Sie können einen Hybridansatz verwenden, der Features von Datenseen und Data Warehouses in einem **Data Lakehouse** kombiniert.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Data Lakehouses",
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/2-describe-warehousing",
+    "quote": "(manchmal als *Data Lakehouses* oder *Lake-Datenbanken* bezeichnet)",
+    "sourceRank": 3
+   },
+   {
+    "de": "Lakehouse",
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/4-analytical-data-stores",
+    "quote": "**Fabric Lakehouse**: Speichert Daten im Delta Lake-Format auf OneLake",
+    "sourceRank": 3
+   },
+   {
+    "de": "Lakehouse",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "lakehouse -> Lakehouse (Neuter)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "keep-en",
+  "article": "das",
+  "plural": "Data Lakehouses",
+  "suggested": "Data Lakehouse",
+  "confidence": "high",
+  "note": "Kept English; alternative \"Lake-Datenbank\" mentioned once."
+ },
+ {
+  "en": "star schema",
+  "id": "star-schema",
+  "findings": [
+   {
+    "de": "Sternschema",
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/4-analytical-data-stores",
+    "quote": "Diese Art von Schema aus Fakten- und Dimensionstabellen wird als **Sternschema** bezeichnet;",
+    "sourceRank": 3
+   },
+   {
+    "de": "Sternschema",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/3-data-modeling",
+    "quote": "Wenn sich eine Faktentabelle auf eine oder mehrere Dimensionstabellen bezieht, wird das Design als **Sternschema** bezeichnet.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Sternschema",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "star schema -> Sternschema (Neuter)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "official",
+  "article": "das",
+  "plural": "Sternschemas",
+  "suggested": "Sternschema",
+  "confidence": "high",
+  "note": "Snowflake = Schneeflockenschema."
+ },
+ {
+  "en": "fact table",
+  "id": "fact-table",
+  "findings": [
+   {
+    "de": "Faktentabellen",
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/4-analytical-data-stores",
+    "quote": "in zentralen **Faktentabellen** gespeichert werden, die mit einer oder mehreren **Dimensionstabellen** zusammenhängen",
+    "sourceRank": 3
+   },
+   {
+    "de": "Faktentabellen",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/3-data-modeling",
+    "quote": "**Faktentabellen** enthalten die numerischen Kennzahlen, die Sie analysieren möchten.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Faktentabelle",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "fact table -> Faktentabelle (Feminine)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": "Faktentabellen",
+  "suggested": "Faktentabelle",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "en": "dimension table",
+  "id": "dimension-table",
+  "findings": [
+   {
+    "de": "Dimensionstabellen",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/3-data-modeling",
+    "quote": "**Dimensionstabellen** stellen die Entitäten dar, nach denen Sie gruppieren oder filtern möchten, z. B. Produkt oder Kunde.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Bemaßungstabellen",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/3-data-modeling",
+    "quote": "Wenn Bemaßungstabellen weitere Detailtabellen betreffen, z. B. eine **Kategorietabelle**",
+    "sourceRank": 3
+   },
+   {
+    "de": "Dimensionstabelle",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "dimension table -> Dimensionstabelle (Feminine)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": "Dimensionstabellen",
+  "suggested": "Dimensionstabelle",
+  "confidence": "high",
+  "note": "One MT slip \"Bemaßungstabellen\" in the same unit."
+ },
+ {
+  "en": "Apache Spark",
+  "id": "apache-spark",
+  "findings": [
+   {
+    "de": "Apache Spark",
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/4-analytical-data-stores",
+    "quote": "Cloud-native verteilte Verarbeitungsmodule wie **Apache Spark** werden verwendet, um Abfragen zu den gespeicherten Dateien zu verarbeiten",
+    "sourceRank": 3
+   },
+   {
+    "de": "Apache Spark-Streamings",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/",
+    "quote": "Beschreiben der Features und Funktionen des strukturierten Apache Spark-Streamings in Azure",
+    "sourceRank": 3
+   },
+   {
+    "de": "Apache Spark-basierte Dienste",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/3-explore-common-elements",
+    "quote": "Eine Open-Source-Bibliothek, mit der Sie komplexe Streaminglösungen für Apache Spark-basierte Dienste entwickeln können",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "keep-en",
+  "article": null,
+  "plural": null,
+  "suggested": "Apache Spark",
+  "confidence": "high",
+  "note": "Product name, no article seen. \"Spark Structured Streaming\" is also rendered \"strukturiertes Apache Spark-Streaming\" in the module outline but kept English in the body."
+ },
+ {
+  "en": "notebook",
+  "id": "notebook",
+  "findings": [
+   {
+    "de": "Notizbücher",
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/3-data-ingestion-pipelines",
+    "quote": "Pipelines verwenden *Verbindungen* , um Quellen und Ziele zu erreichen, sodass Sie Daten laden, gespeicherte Prozeduren ausführen, Notizbücher aufrufen und benutzerdefinierte Logik in einem einzigen Workflow anwenden können.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Fabric-Notizbücher",
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/3-data-ingestion-pipelines",
+    "quote": "### Fabric-Notizbücher",
+    "sourceRank": 3
+   },
+   {
+    "de": "Fabric Notebooks",
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/3-data-ingestion-pipelines",
+    "quote": "**Fabric Notebooks** (unterstützt von Apache Spark) sind eine Code-first-Option für die Datenaufnahme",
+    "sourceRank": 3
+   },
+   {
+    "de": "Databricks Notebooks",
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/3-data-ingestion-pipelines",
+    "quote": "**Databricks Notebooks** unterstützen PySpark, Python, Scala, SQL und R",
+    "sourceRank": 3
+   },
+   {
+    "de": "Databricks-Notizbücher",
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/3-data-ingestion-pipelines",
+    "quote": "### Databricks-Notizbücher",
+    "sourceRank": 3
+   },
+   {
+    "de": "Notebook",
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/4-analytical-data-stores",
+    "quote": "ein in Azure Databricks ausgeführtes Notebook verwenden, um große Datenmengen zu verarbeiten",
+    "sourceRank": 3
+   },
+   {
+    "de": "Notizbuch",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "notebook -> Notizbuch (Neuter)",
+    "sourceRank": 2
+   },
+   {
+    "de": "Notebook",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "notebook -> Notebook (Neuter)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "unclear",
+  "article": "das",
+  "plural": "Notebooks / Notizbücher",
+  "suggested": "Notebook",
+  "confidence": "low",
+  "note": "Both Notizbuch and Notebook occur, within the same unit and even the same section; Terminology collection lists both neuter."
+ },
+ {
+  "en": "batch processing",
+  "id": "batch-processing",
+  "findings": [
+   {
+    "de": "Batchverarbeitung",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/2-batch-stream",
+    "quote": "Die **Batchverarbeitung**, bei der mehrere Datensätze erfasst und gespeichert werden, bevor sie in einem einzigen Vorgang gemeinsam verarbeitet werden",
+    "sourceRank": 3
+   },
+   {
+    "de": "Batch- und Streamingdaten",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Beschreiben Sie den Unterschied zwischen Batch- und Streamingdaten",
+    "sourceRank": 3
+   },
+   {
+    "de": "Batchverarbeitung",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "batch processing -> Batchverarbeitung (Feminine)",
+    "sourceRank": 2
+   },
+   {
+    "de": "Stapelverarbeitung",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "batch processing -> Stapelverarbeitung (Feminine)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": null,
+  "suggested": "Batchverarbeitung",
+  "confidence": "high",
+  "note": "Study guide and training use Batch-; Terminology lists both Batchverarbeitung and Stapelverarbeitung. \"Batch\" (Charge/Stapel) is used as a noun: \"als Batch verarbeitet\"."
+ },
+ {
+  "en": "stream processing / streaming data",
+  "id": "stream-processing",
+  "findings": [
+   {
+    "de": "Streamverarbeitung",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/2-batch-stream",
+    "quote": "Die **Streamverarbeitung**, bei der eine Datenquelle fortlaufend überwacht und in Echtzeit verarbeitet wird, sobald neue Datenereignisse auftreten.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Datenstromverarbeitung",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/2-batch-stream",
+    "quote": "Bei der Datenstromverarbeitung **wird jedes neue Datenstück verarbeitet, wenn es eingeht**.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Streamingdatenverarbeitung",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/2-batch-stream",
+    "quote": "Die Streamingdatenverarbeitung ist in Szenarios nützlich, in denen kontinuierlich neue, dynamische Daten generiert werden.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Streamingdaten",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Beschreiben Sie den Unterschied zwischen Batch- und Streamingdaten",
+    "sourceRank": 3
+   },
+   {
+    "de": "Datenstreaming",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/",
+    "quote": "Beschreiben allgemeiner Elemente von Lösungen für das Datenstreaming",
+    "sourceRank": 3
+   },
+   {
+    "de": "Datenströmen",
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/2-describe-warehousing",
+    "quote": "Daten aus einem oder mehreren Transaktionsdatenspeichern, Dateien, Echtzeitdatenströmen oder anderen Quellen",
+    "sourceRank": 3
+   },
+   {
+    "de": "Streaming",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "streaming -> Streaming (Neuter)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "unclear",
+  "article": "die",
+  "plural": null,
+  "suggested": "Streamverarbeitung / Streamingdaten",
+  "confidence": "medium",
+  "note": "Study guide: \"Streamingdaten\". Module: Streamverarbeitung (titles) next to Datenstromverarbeitung and Streamingdatenverarbeitung within one unit."
+ },
+ {
+  "en": "real-time analytics",
+  "id": "real-time-analytics",
+  "findings": [
+   {
+    "de": "Echtzeitdatenanalysen",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Beschreiben Sie Überlegungen zu Echtzeitdatenanalysen",
+    "sourceRank": 3
+   },
+   {
+    "de": "Echtzeitanalysen",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/",
+    "quote": "Lernen Sie die Grundlagen der Streamverarbeitung und die Dienste in Microsoft Azure kennen, die Sie zur Implementierung von Lösungen für Echtzeitanalysen nutzen können.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Microsoft Cloud Services für Echtzeitanalysen",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Identifizieren von Microsoft Cloud Services für Echtzeitanalysen",
+    "sourceRank": 3
+   },
+   {
+    "de": "Echtzeitintelligenz",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/4-fabric-real-time-intelligence",
+    "quote": "Der Microsoft Fabric-Echtzeit-Hub fungiert als zentraler Katalog für Ihre Organisation.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Real-Time Intelligence",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/4-fabric-real-time-intelligence",
+    "quote": "Microsoft Fabric Real-Time Intelligence ist eine Reihe von Tools, die in Microsoft Fabric zum Aufnehmen, Verarbeiten und Analysieren von Streamingdaten integriert sind.",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "official",
+  "article": null,
+  "plural": null,
+  "suggested": "Echtzeitanalysen",
+  "confidence": "high",
+  "note": "Study guide: \"Echtzeitdatenanalysen\" (heading) and \"Echtzeitanalysen\" (bullet). Fabric product name Real-Time Intelligence is German \"Echtzeitintelligenz\" in titles but English in body."
+ },
+ {
+  "en": "event",
+  "id": "event",
+  "findings": [
+   {
+    "de": "Ereignis",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/3-explore-common-elements",
+    "quote": "Ein Ereignis generiert einige Daten.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Ereignisse",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/2-batch-stream",
+    "quote": "Datenereignisse aus einer Streamingdatenquelle werden in Echtzeit erfasst.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Eventstream",
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/3-data-ingestion-pipelines",
+    "quote": "Für die Echtzeit-Streamingerfassung verbindet sich **Fabric Eventstream** mit Ereignisquellen wie Azure Event Hubs",
+    "sourceRank": 3
+   },
+   {
+    "de": "Ereignis",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "event -> Ereignis (Neuter)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "official",
+  "article": "das",
+  "plural": "Ereignisse",
+  "suggested": "Ereignis",
+  "confidence": "high",
+  "note": "Product names (Eventstream, Event Hubs, Eventhouse) keep English \"Event\"."
+ },
+ {
+  "en": "window (tumbling / hopping / sliding / session window)",
+  "id": "windows",
+  "findings": [
+   {
+    "de": "Fenster",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/3-explore-common-elements",
+    "quote": "über zeitliche (zeitbasierte) Zeiträume (oder **Fenster**) auszuwählen, z. B. durch Zählen der Anzahl der Sensoremissionen pro Minute.",
+    "sourceRank": 3
+   },
+   {
+    "de": "rollierenden Zeitfensters",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/2-batch-stream",
+    "quote": "oder innerhalb eines rollierenden Zeitfensters (z. B. die letzten 30 Sekunden) empfangenen Daten.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Rollierendes Fenster",
+    "url": "https://learn.microsoft.com/de-de/azure/stream-analytics/stream-analytics-window-functions",
+    "quote": "## Rollierendes Fenster",
+    "sourceRank": 3
+   },
+   {
+    "de": "Tumbling-Fenster",
+    "url": "https://learn.microsoft.com/de-de/azure/stream-analytics/stream-analytics-window-functions",
+    "quote": "Verwenden Sie **Tumbling-Fensterfunktionen** , um einen Datenstrom in unterschiedliche Zeitsegmente zu segmentieren und eine Funktion dafür auszuführen.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Sturzfensters",
+    "url": "https://learn.microsoft.com/de-de/azure/stream-analytics/stream-analytics-window-functions",
+    "quote": "Die wichtigsten Unterscheidungsmerkmale eines Sturzfensters sind:",
+    "sourceRank": 3
+   },
+   {
+    "de": "kippenden",
+    "url": "https://learn.microsoft.com/de-de/azure/stream-analytics/stream-analytics-window-functions",
+    "quote": "Gleitende Fenster, im Gegensatz zu kippenden oder springenden Fenstern, geben Ereignisse nur zu Zeitpunkten aus",
+    "sourceRank": 3
+   },
+   {
+    "de": "Springendes Fenster",
+    "url": "https://learn.microsoft.com/de-de/azure/stream-analytics/stream-analytics-window-functions",
+    "quote": "## Springendes Fenster",
+    "sourceRank": 3
+   },
+   {
+    "de": "Hopping-Fenster",
+    "url": "https://learn.microsoft.com/de-de/azure/stream-analytics/stream-analytics-window-functions",
+    "quote": "Um ein Hopping-Fenster wie ein Tumbling-Fenster zu gestalten, geben Sie die Sprunggröße an, sodass sie mit der Fenstergröße identisch ist.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Gleitendes Fenster",
+    "url": "https://learn.microsoft.com/de-de/azure/stream-analytics/stream-analytics-window-functions",
+    "quote": "## Gleitendes Fenster",
+    "sourceRank": 3
+   },
+   {
+    "de": "Gleitfenster",
+    "url": "https://learn.microsoft.com/de-de/azure/stream-analytics/stream-analytics-window-functions",
+    "quote": "[![Diagramm, das ein Beispiel für ein Gleitfenster zeigt.]",
+    "sourceRank": 3
+   },
+   {
+    "de": "Sitzungsfenster",
+    "url": "https://learn.microsoft.com/de-de/azure/stream-analytics/stream-analytics-window-functions",
+    "quote": "## Sitzungsfenster",
+    "sourceRank": 3
+   },
+   {
+    "de": "Momentaufnahmefenster",
+    "url": "https://learn.microsoft.com/de-de/azure/stream-analytics/stream-analytics-window-functions",
+    "quote": "## Momentaufnahmefenster",
+    "sourceRank": 3
+   },
+   {
+    "de": "rollierendes Fenster",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "tumbling window -> rollierendes Fenster (Neuter)",
+    "sourceRank": 2
+   },
+   {
+    "de": "Fenster",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "window -> Fenster (Neuter)",
+    "sourceRank": 2
+   },
+   {
+    "de": "springendes Fenster",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "hopping window -> springendes Fenster (Neuter)",
+    "sourceRank": 2
+   },
+   {
+    "de": "gleitendes Fenster",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "sliding window -> gleitendes Fenster (Neuter)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "unclear",
+  "article": "das",
+  "plural": "Fenster",
+  "suggested": "Fenster: rollierendes / springendes / gleitendes / Sitzungsfenster",
+  "confidence": "medium",
+  "note": "Headings in the Stream Analytics docs: Rollierendes, Springendes, Gleitendes, Sitzungsfenster, Momentaufnahmefenster; running text mixes English Tumbling/Hopping/Sliding and MT slips (Sturzfenster, kippend). Terminology confirms \"rollierendes Fenster\"."
+ },
+ {
+  "en": "data model (Power BI)",
+  "id": "data-model-power-bi",
+  "findings": [
+   {
+    "de": "Datenmodelle in Power BI",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Beschreiben Sie die Merkmale von Datenmodellen in Power BI",
+    "sourceRank": 3
+   },
+   {
+    "de": "Analytisches Datenmodell",
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/2-describe-warehousing",
+    "quote": "**Analytisches Datenmodell**: Während Datenanalysten und Data Scientists direkt im analytischen Datenspeicher mit den Daten arbeiten können",
+    "sourceRank": 3
+   },
+   {
+    "de": "Datenmodellierung",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/",
+    "quote": "Beschreiben der grundlegenden Konzepte der Datenmodellierung",
+    "sourceRank": 3
+   },
+   {
+    "de": "Datenmodell",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "data model -> Datenmodell (Masculine)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "official",
+  "article": "das",
+  "plural": "Datenmodelle",
+  "suggested": "Datenmodell",
+  "confidence": "high",
+  "note": "Study guide: Datenmodelle. Terminology collection marks Datenmodell as Masculine (Microsoft tag), which contradicts standard German \"das Datenmodell\"; Opus should check."
+ },
+ {
+  "en": "measure",
+  "id": "measure",
+  "findings": [
+   {
+    "de": "Measures",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/3-data-modeling",
+    "quote": "Es definiert die numerischen Werte, die Sie analysieren oder melden möchten, die als **Measures** bezeichnet werden, und die Entitäten, mit denen Sie sie aggregieren, die als **Dimensionen** bezeichnet werden.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Kennzahlen",
+    "url": "https://learn.microsoft.com/de-de/power-bi/transform-model/desktop-measures",
+    "quote": "# Kennzahlen in Power BI Desktop - Power BI",
+    "sourceRank": 3
+   },
+   {
+    "de": "Measures",
+    "url": "https://learn.microsoft.com/de-de/power-bi/transform-model/desktop-measures",
+    "quote": "Measures werden in einigen der am häufigsten verwendeten Datenanalysen verwendet.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Maßnahmen",
+    "url": "https://learn.microsoft.com/de-de/power-bi/transform-model/desktop-measures",
+    "quote": "In diesem Artikel werden Maßnahmen vorgestellt und erläutert, wie Sie diese verwenden und organisieren.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Kennzahlen (numerische Werte)",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/3-data-modeling",
+    "quote": "**Faktentabellen** enthalten die numerischen Kennzahlen, die Sie analysieren möchten.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Messgröße",
+    "url": "https://learn.microsoft.com/de-de/power-bi/transform-model/desktop-measures",
+    "quote": "Janice zieht dann die neue Messgröße **Projected Sales** in das Diagramm.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Kennzahl",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "measure -> Kennzahl (Feminine)",
+    "sourceRank": 2
+   },
+   {
+    "de": "Measure",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "measure -> Measure (NotSelected)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "unclear",
+  "article": null,
+  "plural": "Measures",
+  "suggested": "Measure",
+  "confidence": "low",
+  "note": "Learn page title says \"Kennzahlen\", body says Measures, Maßnahmen (MT error), Maße, Messgröße, Messwerte. Study guide has no measure bullet."
+ },
+ {
+  "en": "calculated column",
+  "id": "calculated-column",
+  "findings": [
+   {
+    "de": "berechnete Spalten",
+    "url": "https://learn.microsoft.com/de-de/power-bi/transform-model/desktop-calculated-columns",
+    "quote": "Mit berechneten Spalten können Sie einer Tabelle, die bereits im Modell enthalten ist, neue Daten hinzufügen.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Berechnete Spalten",
+    "url": "https://learn.microsoft.com/de-de/power-bi/transform-model/desktop-calculated-columns",
+    "quote": "# Verwenden berechneter Spalten in Power BI Desktop - Power BI",
+    "sourceRank": 3
+   },
+   {
+    "de": "berechnete Spalte",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "calculated column -> berechnete Spalte (Feminine)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": "berechnete Spalten",
+  "suggested": "berechnete Spalte",
+  "confidence": "high",
+  "note": "Not in the DP-900 modules; from Power BI docs."
+ },
+ {
+  "en": "hierarchy",
+  "id": "hierarchy",
+  "findings": [
+   {
+    "de": "Hierarchien",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/3-data-modeling",
+    "quote": "**Hierarchien** ermöglichen es Ihnen, auf verschiedenen Ebenen einer Dimension durch aggregierte Werte nach oben oder unten zu navigieren.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Attributhierarchien",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/3-data-modeling",
+    "quote": "## Attributhierarchien",
+    "sourceRank": 3
+   },
+   {
+    "de": "Hierarchie",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "hierarchy -> Hierarchie (Feminine)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": "Hierarchien",
+  "suggested": "Hierarchie",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "en": "relationship (table relationship)",
+  "id": "relationship",
+  "findings": [
+   {
+    "de": "Beziehungen",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/3-data-modeling",
+    "quote": "Verwenden Sie die **Model-Ansicht** in Power BI Desktop, um Beziehungen zwischen Fakten- und Dimensionstabellen zu erstellen",
+    "sourceRank": 3
+   },
+   {
+    "de": "Beziehungen",
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/2-describe-warehousing",
+    "quote": "Ein semantisches Modell definiert Tabellen, Beziehungen, Hierarchien und Measures, die in DAX geschrieben wurden",
+    "sourceRank": 3
+   },
+   {
+    "de": "Beziehung",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "relationship -> Beziehung (Feminine)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": "Beziehungen",
+  "suggested": "Beziehung",
+  "confidence": "high",
+  "note": "Also \"Model-Ansicht\" / \"Modellansicht\" in the same unit."
+ },
+ {
+  "en": "report",
+  "id": "report",
+  "findings": [
+   {
+    "de": "Berichte",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/2-power-bi",
+    "quote": "Benutzer*innen können Berichte, Dashboards und Apps im Power BI-Dienst über einen Webbrowser oder auf mobilen Geräten mithilfe der **Power BI-App für Smartphones** nutzen.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Bericht",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/4-data-visualizations",
+    "quote": "Nachdem Sie ein Modell erstellt haben, können Sie damit Datenvisualisierungen generieren, die in einen Bericht einbezogen werden können.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Bericht",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "report -> Bericht (Masculine)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "official",
+  "article": "der",
+  "plural": "Berichte",
+  "suggested": "Bericht",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "en": "dashboard",
+  "id": "dashboard",
+  "findings": [
+   {
+    "de": "Dashboards",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/2-power-bi",
+    "quote": "Sie können auch Dashboards und Apps definieren, die verwandte Berichte an einem einzigen Ort bündeln, der einfach zu finden ist.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Echtzeitdashboards",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/2-batch-stream",
+    "quote": "sie in Form von Echtzeitdashboards und -visualisierungen darzustellen",
+    "sourceRank": 3
+   },
+   {
+    "de": "webbasierte Dashboards",
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/2-describe-warehousing",
+    "quote": "als webbasierte Dashboards sowie als interaktive Umgebungen vorliegen",
+    "sourceRank": 3
+   },
+   {
+    "de": "Dashboard",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "dashboard -> Dashboard (Neuter)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "keep-en",
+  "article": "das",
+  "plural": "Dashboards",
+  "suggested": "Dashboard",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "en": "visualization / visual",
+  "id": "visualization",
+  "findings": [
+   {
+    "de": "Visualisierungen",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/4-data-visualizations",
+    "quote": "Power BI enthält ein umfangreiches Satz integrierter Visualisierungen, die mit benutzerdefinierten Visualisierungen und Visualisierungen von Drittanbietern erweitert werden können.",
+    "sourceRank": 3
+   },
+   {
+    "de": "visuelle Elemente",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/4-data-visualizations",
+    "quote": "In Power BI werden die visuellen Elemente für verwandte Daten in einem Bericht automatisch miteinander verknüpft und bieten Interaktivität.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Visualisierungen, auch als visuelle Elemente bezeichnet",
+    "url": "https://learn.microsoft.com/de-de/power-bi/visuals/power-bi-visualizations-overview",
+    "quote": "Visualisierungen, auch als visuelle Elemente bezeichnet, sind die Bausteine von Power BI-Berichten.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Visuelle",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/4-data-visualizations",
+    "quote": "Identifiziert, welche Faktoren am stärksten eine ausgewählte Metrik steuern und Ergebnisse als interaktives Visuelles anzeigen.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Visual",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/2-power-bi",
+    "quote": "Das Erzählungs-Visual kann automatisch eine Textzusammenfassung generieren",
+    "sourceRank": 3
+   },
+   {
+    "de": "Datenvisualisierung",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Beschreiben Sie die Datenvisualisierung in Microsoft Power BI",
+    "sourceRank": 3
+   },
+   {
+    "de": "Visualisierungen für Daten",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Geeignete Visualisierungen für Daten identifizieren",
+    "sourceRank": 3
+   },
+   {
+    "de": "Visualisierung",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "visualization -> Visualisierung (Feminine)",
+    "sourceRank": 2
+   },
+   {
+    "de": "Visual",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "visual -> Visual (Neuter)",
+    "sourceRank": 2
+   },
+   {
+    "de": "visuelles Objekt",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "visual -> visuelles Objekt (Neuter)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": "Visualisierungen",
+  "suggested": "Visualisierung (Power BI: visuelles Element / Visual)",
+  "confidence": "medium",
+  "note": "Study guide: Visualisierung. Power BI also calls the single object \"visuelles Element\", \"Visual\", \"Visuelle\"."
+ },
+ {
+  "en": "bar chart / column chart / line chart / pie chart / scatter plot / map / matrix / card / table visual",
+  "id": "chart-types",
+  "findings": [
+   {
+    "de": "Balken- und Säulendiagramme",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/4-data-visualizations",
+    "quote": "Balken- und Säulendiagramme sind eine gute Möglichkeit, numerische Werte für diskrete Kategorien visuell zu vergleichen.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Liniendiagramme",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/4-data-visualizations",
+    "quote": "Liniendiagramme können auch verwendet werden, um kategorisierte Werte zu vergleichen",
+    "sourceRank": 3
+   },
+   {
+    "de": "Kreisdiagramme",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/4-data-visualizations",
+    "quote": "Kreisdiagramme werden häufig in Geschäftsberichten verwendet, um kategorische Werte als Anteile eines Gesamtwerts visuell zu vergleichen.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Torten- und Donutdiagramme",
+    "url": "https://learn.microsoft.com/de-de/power-bi/visuals/power-bi-visualizations-overview",
+    "quote": "### Torten- und Donutdiagramme",
+    "sourceRank": 3
+   },
+   {
+    "de": "Punktdiagramme",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/4-data-visualizations",
+    "quote": "## Punktdiagramme",
+    "sourceRank": 3
+   },
+   {
+    "de": "Streudiagramme",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/4-data-visualizations",
+    "quote": "Streudiagramme sind nützlich, wenn Sie zwei numerische Messgrößen vergleichen und eine Beziehung oder Korrelation zwischen ihnen erkennen möchten.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Streu-, Blasen- und Punktdiagramme",
+    "url": "https://learn.microsoft.com/de-de/power-bi/visuals/power-bi-visualizations-overview",
+    "quote": "### Streu-, Blasen- und Punktdiagramme",
+    "sourceRank": 3
+   },
+   {
+    "de": "Karten (Landkarte)",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/4-data-visualizations",
+    "quote": "Karten sind eine gute Möglichkeit, Werte für verschiedene geografische Gebiete oder Standorte visuell zu vergleichen.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Karten (Kartenvisual, Kennzahl)",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/4-data-visualizations",
+    "quote": "einzelne Textwerte in Karten können ein nützliches Mittel sein, um wichtige Zahlen oder Metriken darzustellen.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Kartendarstellungen",
+    "url": "https://learn.microsoft.com/de-de/power-bi/visuals/power-bi-visualizations-overview",
+    "quote": "### Kartendarstellungen",
+    "sourceRank": 3
+   },
+   {
+    "de": "Matrixvisuals",
+    "url": "https://learn.microsoft.com/de-de/power-bi/visuals/power-bi-visualizations-overview",
+    "quote": "### Matrixvisuals",
+    "sourceRank": 3
+   },
+   {
+    "de": "Matrizen",
+    "url": "https://learn.microsoft.com/de-de/power-bi/visuals/power-bi-visualizations-overview",
+    "quote": "## Tabellen und Matrizen",
+    "sourceRank": 3
+   },
+   {
+    "de": "Tabellen",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/4-data-visualizations",
+    "quote": "Tabellen sind nützlich, wenn zahlreiche zusammenhängende Werte angezeigt werden müssen",
+    "sourceRank": 3
+   },
+   {
+    "de": "Balkendiagramm",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "bar chart -> Balkendiagramm (Neuter)",
+    "sourceRank": 2
+   },
+   {
+    "de": "Säulendiagramm",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "column chart -> Säulendiagramm (Neuter)",
+    "sourceRank": 2
+   },
+   {
+    "de": "Liniendiagramm",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "line chart -> Liniendiagramm (Neuter)",
+    "sourceRank": 2
+   },
+   {
+    "de": "Kreisdiagramm",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "pie chart -> Kreisdiagramm (Neuter)",
+    "sourceRank": 2
+   },
+   {
+    "de": "Matrix",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "matrix -> Matrix (Feminine)",
+    "sourceRank": 2
+   },
+   {
+    "de": "Karte",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "card -> Karte (Feminine)",
+    "sourceRank": 2
+   },
+   {
+    "de": "Punktdiagramm",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "scatter chart -> Punktdiagramm (Neuter)",
+    "sourceRank": 2
+   },
+   {
+    "de": "XY-Diagramm",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "scatter chart -> XY-Diagramm (Neuter)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "official",
+  "article": "das",
+  "plural": "Balken-/Säulen-/Linien-/Kreisdiagramme",
+  "suggested": "Balkendiagramm, Säulendiagramm, Liniendiagramm, Kreisdiagramm, Punktdiagramm (Streudiagramm), Karte, Matrix, Karte/Kartenvisual, Tabelle",
+  "confidence": "medium",
+  "note": "Bar/column/line/pie/matrix/table are stable. Scatter = Punktdiagramm and Streudiagramm; pie also Tortendiagramm in docs; \"Karte\" names both the map and the card visual. Terminology: scatter chart = Punktdiagramm."
+ },
+ {
+  "en": "semantic model",
+  "id": "semantic-model",
+  "findings": [
+   {
+    "de": "semantisches Modell",
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/2-describe-warehousing",
+    "quote": "Ein semantisches Modell definiert Tabellen, Beziehungen, Hierarchien und Measures, die in DAX geschrieben wurden",
+    "sourceRank": 3
+   },
+   {
+    "de": "semantischen Modellen",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/2-power-bi",
+    "quote": "**Arbeitsbereiche**: freigegebene Umgebungen, in denen Teams an Berichten und **semantischen Modellen** in einem Browser zusammenarbeiten",
+    "sourceRank": 3
+   },
+   {
+    "de": "Semantikmodell",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/2-power-bi",
+    "quote": "**Semantische Modelle**: Ein Semantikmodell definiert die Measures, Beziehungen und Hierarchien, auf denen Berichte basieren",
+    "sourceRank": 3
+   },
+   {
+    "de": "Power BI-Semantikmodell",
+    "url": "https://learn.microsoft.com/de-de/power-bi/visuals/power-bi-visualizations-overview",
+    "quote": "aus Ihrem [Power BI-Semantikmodell](../connect-data/service-datasets-understand) in aussagekräftige Erkenntnisse",
+    "sourceRank": 3
+   },
+   {
+    "de": "semantic-Modell",
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/2-describe-warehousing",
+    "quote": "Heute ist der bevorzugte Ansatz ein **semantic-Modell** – das tabellarische Modell, das Power BI und Microsoft Fabric untermauert.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Semantikmodelle",
+    "url": "https://learn.microsoft.com/de-de/fabric/admin/capacity-settings",
+    "quote": "Suchen Sie den Abschnitt **\"Semantikmodelle** \".",
+    "sourceRank": 3
+   },
+   {
+    "de": "Semantische Modelle (Fabric Admin)",
+    "url": "https://learn.microsoft.com/de-de/fabric/admin/capacity-settings",
+    "quote": "Konfigurieren von Power BI-Workloads für:- Semantische Modelle",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "unclear",
+  "article": "das",
+  "plural": "semantische Modelle",
+  "suggested": "semantisches Modell",
+  "confidence": "medium",
+  "note": "No Terminology entry; \"semantisches Modell\" dominates the training module, but \"Semantikmodell\" appears in the same list item and in docs."
+ },
+ {
+  "en": "workspace",
+  "id": "workspace",
+  "findings": [
+   {
+    "de": "Arbeitsbereich",
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/2-describe-warehousing",
+    "quote": "Microsoft Fabric organisiert alle diese Ebenen in einem einzigen einheitlichen SaaS-Arbeitsbereich.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Arbeitsbereiche",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/2-power-bi",
+    "quote": "**Arbeitsbereiche**: freigegebene Umgebungen, in denen Teams an Berichten und **semantischen Modellen** in einem Browser zusammenarbeiten",
+    "sourceRank": 3
+   },
+   {
+    "de": "workspaces",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/2-power-bi",
+    "quote": "Innerhalb Fabric befinden sich Power BI Inhalte in freigegebenen **workspaces** zusammen mit anderen Datentechnik- und Analyseelementen",
+    "sourceRank": 3
+   },
+   {
+    "de": "Arbeitsbereich",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "workspace -> Arbeitsbereich (Masculine)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "official",
+  "article": "der",
+  "plural": "Arbeitsbereiche",
+  "suggested": "Arbeitsbereich",
+  "confidence": "high",
+  "note": "Stable; one English \"workspaces\" slip."
+ },
+ {
+  "en": "tenant",
+  "id": "tenant",
+  "findings": [
+   {
+    "de": "Mandant",
+    "url": "https://learn.microsoft.com/de-de/fabric/admin/capacity-settings",
+    "quote": "Auf der Seite „Kapazitätseinstellungen“ wird eine Liste aller Kapazitäten in Ihrem [Mandanten](../enterprise/licenses#tenant) angezeigt.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Mandanten",
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/2-describe-warehousing",
+    "quote": "Speicher wird von **OneLake** bereitgestellt – OneLake – einem mandantenweiten Datensee, den jeder Fabric Workload teilt.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Mieter",
+    "url": "https://learn.microsoft.com/de-de/fabric/admin/admin-overview",
+    "quote": "[Mietereinstellungen](about-tenant-settings)",
+    "sourceRank": 3
+   },
+   {
+    "de": "Mieterzugriff",
+    "url": "https://learn.microsoft.com/de-de/fabric/admin/admin-overview",
+    "quote": "ohne vollen Mieterzugriff zu benötigen.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Mandantenmaßstab",
+    "url": "https://learn.microsoft.com/de-de/fabric/admin/admin-overview",
+    "quote": "Betreiben Sie die Plattform auch im Mandantenmaßstab zuverlässig.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Fabric Mandanten",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/3-azure-data-lake-gen2",
+    "quote": "Microsoft Fabric Mandanten stellen OneLake automatisch bereit, das auf Azure Data Lake Storage Gen2 basiert.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Mandant",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "tenant -> Mandant (Masculine)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "official",
+  "article": "der",
+  "plural": "Mandanten",
+  "suggested": "Mandant",
+  "confidence": "medium",
+  "note": "Mandant (Terminology, admin docs, modules) vs Mieter (MT in Fabric overview). Fabric tenant has no study-guide bullet."
+ },
+ {
+  "en": "capacity",
+  "id": "capacity",
+  "findings": [
+   {
+    "de": "Kapazität",
+    "url": "https://learn.microsoft.com/de-de/fabric/admin/capacity-settings",
+    "quote": "# Verwalten Ihrer Fabric-Kapazität - Microsoft Fabric",
+    "sourceRank": 3
+   },
+   {
+    "de": "Kapazitäten",
+    "url": "https://learn.microsoft.com/de-de/fabric/admin/capacity-settings",
+    "quote": "Auf der Seite „Kapazitätseinstellungen“ wird eine Liste aller Kapazitäten in Ihrem Mandanten angezeigt.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Fabric Kapazität",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/2-power-bi",
+    "quote": "Copilot Funktionen erfordern einen Arbeitsbereich für eine kostenpflichtige Fabric Kapazität (F2 oder höher)",
+    "sourceRank": 3
+   },
+   {
+    "de": "Kapazität",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "capacity -> Kapazität (Feminine)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": "Kapazitäten",
+  "suggested": "Kapazität",
+  "confidence": "high",
+  "note": "Stable (Fabric capacity / Power BI Premium capacity)."
+ }
+]

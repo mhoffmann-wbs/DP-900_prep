@@ -12,8 +12,10 @@ import {
   reloadProgress,
   resetProgress,
   resetWalkthrough,
+  setDeNoticeDismissed,
   setExerciseCode,
   setExtended,
+  setLang,
   setLessonRead,
   setWalkthroughStep,
 } from './store'
@@ -57,10 +59,17 @@ describe('progress store', () => {
     const v1 = { version: 1, extendedInPractice: false, extendedInMock: true, items: {}, mockResults: [], lessonsRead: ['1.1'] }
     localStorage.setItem('dp900:progress', JSON.stringify(v1))
     reloadProgress()
-    expect(getProgress()).toMatchObject({ version: 4, extendedInPractice: false, lessonsRead: ['1.1'], drills: {}, drillMisses: [], cards: {}, myCards: [], exercises: {}, walkthroughs: {} })
+    expect(getProgress()).toMatchObject({ version: 5, extendedInPractice: false, lessonsRead: ['1.1'], drills: {}, drillMisses: [], cards: {}, myCards: [], exercises: {}, walkthroughs: {}, lang: 'en', deNoticeDismissed: false })
     resetProgress()
     importProgress(JSON.stringify({ app: 'dp-900-prep', progress: v1 }))
-    expect(getProgress()).toMatchObject({ version: 4, lessonsRead: ['1.1'], drillMisses: [], decks: [], exercises: {}, walkthroughs: {} })
+    expect(getProgress()).toMatchObject({ version: 5, lessonsRead: ['1.1'], drillMisses: [], decks: [], exercises: {}, walkthroughs: {}, lang: 'en' })
+  })
+
+  it('stores the language and the German note across reloads', () => {
+    setLang('de')
+    setDeNoticeDismissed(true)
+    reloadProgress()
+    expect(getProgress()).toMatchObject({ lang: 'de', deNoticeDismissed: true })
   })
 
   it('keeps the best drill round and the cards still missed', () => {
@@ -108,7 +117,7 @@ describe('progress store', () => {
     expect(getProgress().mockResults).toHaveLength(1)
     expect(() => importProgress('nope')).toThrow(/valid JSON/)
     expect(() => importProgress('{"app":"other","progress":{}}')).toThrow(/DP-900 Prep/)
-    expect(() => importProgress('{"app":"dp-900-prep","progress":{"version":5}}')).toThrow(/newer version/)
+    expect(() => importProgress('{"app":"dp-900-prep","progress":{"version":6}}')).toThrow(/newer version/)
     expect(() => importProgress('{"app":"dp-900-prep","progress":{"version":1,"items":{"x":{"attempts":-1}}}}')).toThrow(/damaged/)
   })
 

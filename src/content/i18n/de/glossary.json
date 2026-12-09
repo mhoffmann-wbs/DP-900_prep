@@ -1,0 +1,5443 @@
+[
+ {
+  "id": "azure-sql-database",
+  "en": "Azure SQL Database",
+  "de": "Azure SQL-Datenbank",
+  "kind": "product",
+  "rule": "official",
+  "article": "die",
+  "avoid": [
+   "Azure SQL Datenbank",
+   "Azure-SQL-Datenbank"
+  ],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Beschreiben der Azure SQL-Produktfamilie, einschließlich Azure SQL-Datenbank, azure SQL Managed Instance und SQL Server auf virtuellen Azure-Computern",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/sql-database-paas-overview",
+    "quote": "Dieser Artikel bietet eine Übersicht über Azure SQL-Datenbank, eine vollständig verwaltete Platform-as-a-Service (PaaS)-Datenbank-Engine",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "Azure SQL Database → SQL-Datenbank (no gender)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "Microsoft translates this product name. Note the hyphen.",
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "azure-sql-managed-instance",
+  "en": "Azure SQL Managed Instance",
+  "de": "Azure SQL Managed Instance",
+  "kind": "product",
+  "rule": "keep-en",
+  "article": "die",
+  "avoid": [],
+  "variants": [
+   "verwaltete Instanz"
+  ],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "azure SQL Managed Instance und SQL Server auf virtuellen Azure-Computern",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/managed-instance/sql-managed-instance-paas-overview",
+    "quote": "Azure SQL Managed Instance ist ein PaaS-Dienst, der nahezu 100% Kompatibilität mit dem neuesten Enterprise Edition SQL Server-Datenbankmodul aufweist.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "Azure SQL Managed Instance → Azure SQL Managed Instance (no gender)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "Product name stays English; \"verwaltete Instanz\" is the generic term.",
+  "decision": null,
+  "concerns": [
+   "products-a-8"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "sql-server-on-azure-vms",
+  "en": "SQL Server on Azure Virtual Machines",
+  "de": "SQL Server auf virtuellen Azure-Computern",
+  "kind": "product",
+  "rule": "official",
+  "article": "der",
+  "avoid": [
+   "SQL Server auf Azure virtuellen Computern"
+  ],
+  "variants": [
+   "SQL Server auf Azure-VMs"
+  ],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "SQL Server auf virtuellen Azure-Computern",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "Wording from the German study guide; training modules also say \"SQL Server auf Azure-VMs\".",
+  "decision": "Study guide (rank 1) wins over module VM forms; the short form is allowed as a variant.",
+  "concerns": [
+   "products-a-1"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "azure-database-for-postgresql",
+  "en": "Azure Database for PostgreSQL",
+  "de": "Azure Database for PostgreSQL",
+  "kind": "product",
+  "rule": "keep-en",
+  "article": "der",
+  "avoid": [
+   "Azure-Datenbank für PostgreSQL"
+  ],
+  "variants": [
+   "Azure Database for PostgreSQL – Flexibler Server"
+  ],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/postgresql/flexible-server/overview",
+    "quote": "Azure Database for PostgreSQL ist ein vollständig verwalteter Datenbankdienst, der Ihnen präzise Kontrolle und Flexibilität über Datenbankverwaltungsfunktionen bietet.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/3-azure-database-open-source",
+    "quote": "Azure Database for PostgreSQL auswählen, um eine PaaS-Implementierung von PostgreSQL in der Azure-Cloud auszuführen.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": "English form dominant; translated forms are machine-translation slips.",
+  "concerns": [
+   "products-a-3"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "azure-database-for-mysql",
+  "en": "Azure Database for MySQL",
+  "de": "Azure Database for MySQL",
+  "kind": "product",
+  "rule": "keep-en",
+  "article": null,
+  "avoid": [
+   "Azure-Datenbank für MySQL"
+  ],
+  "variants": [
+   "Azure Database for MySQL – Flexibler Server"
+  ],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/mysql/flexible-server/overview",
+    "quote": "Azure Database for MySQL flexible Server ist ein vollständig verwalteter, produktionsfähiger relationaler Datenbankdienst im Microsoft Cloud.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/3-azure-database-open-source",
+    "quote": "Azure Database for MySQL ist eine PaaS-Lösung von MySQL in der Azure-Cloud, die auf der Community-Edition von MySQL basiert.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": "English form dominant; translated forms are machine-translation slips.",
+  "concerns": [
+   "products-a-3"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "azure-database-migration-service",
+  "en": "Azure Database Migration Service",
+  "de": "Azure Database Migration Service",
+  "kind": "product",
+  "rule": "keep-en",
+  "article": "der",
+  "avoid": [
+   "Azure-Datenbankmigrationsdienst"
+  ],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/dms/dms-overview",
+    "quote": "Azure Database Migration Service (Azure DMS) ist ein vollständig verwalteter Dienst, der nahtlose Migrationen von mehreren Datenbankquellen zu Azure-Datenplattformen ermöglicht.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql",
+    "quote": "migriert werden: Azure Database Migration Service",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "Azure Database Migration Service → Azure Database Migration Service (no gender)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [
+   "products-a-6"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "azure-storage",
+  "en": "Azure Storage",
+  "de": "Azure Storage",
+  "kind": "product",
+  "rule": "keep-en",
+  "article": "das",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Azure Storage-Dokumentation",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/storage/",
+    "quote": "Azure Storage bietet hochverwendbare, massiv skalierbare, dauerhafte und sichere Speicher für eine Vielzahl von Datenobjekten in der Cloud.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "Azure Storage → Storage (Masculine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "azure-blob-storage",
+  "en": "Azure Blob Storage",
+  "de": "Azure Blob Storage",
+  "kind": "product",
+  "rule": "keep-en",
+  "article": "der",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Beschreiben von Features von Azure Blob Storage",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/storage-blobs-overview",
+    "quote": "Azure Blob Storage ist die Objektspeicherlösung von Microsoft für die Cloud.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "Azure Blob Storage → Blob Storage (no gender)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "azure-data-lake-storage",
+  "en": "Azure Data Lake Storage Gen2",
+  "de": "Azure Data Lake Storage Gen2",
+  "kind": "product",
+  "rule": "keep-en",
+  "article": null,
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/3-azure-data-lake-gen2",
+    "quote": "Azure Data Lake Storage Gen2 ist eine cloudskalische Data Lake-Lösung, die in Azure Storage integriert ist.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "Azure Data Lake Storage Gen2 → Azure Data Lake Storage Gen2 (no gender)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "azure-files",
+  "en": "Azure Files",
+  "de": "Azure Files",
+  "kind": "product",
+  "rule": "keep-en",
+  "article": null,
+  "avoid": [
+   "Azure-Dateien",
+   "Azure Dateispeicher"
+  ],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Features von Azure Files beschreiben",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/storage/files/storage-files-introduction",
+    "quote": "Azure Files bietet vollständig verwaltete Dateifreigaben in der Cloud",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "Azure Files → Azure Files (no gender)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": "Study guide form; others are MT variants.",
+  "concerns": [
+   "products-a-4",
+   "concepts-2-8"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "azure-table-storage",
+  "en": "Azure Table storage",
+  "de": "Azure Table Storage",
+  "kind": "product",
+  "rule": "keep-en",
+  "article": "der",
+  "avoid": [],
+  "variants": [
+   "Azure-Tabellenspeicher"
+  ],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Beschreiben Sie die Funktionen von Azure Table Storage",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/storage/tables/table-storage-overview",
+    "quote": "Beim Dienst Azure Table Storage werden nicht relationale strukturierte Daten in der Cloud gespeichert",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "Table storage → Table Storage (no gender)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": "Study guide form. Tabellenspeicher appears in docs, allowed as variant but not used.",
+  "concerns": [
+   "products-a-5"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "azure-file-sync",
+  "en": "Azure File Sync",
+  "de": "Azure-Dateisynchronisierung",
+  "kind": "product",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/storage/file-sync/file-sync-introduction",
+    "quote": "Azure-Dateisynchronisierung zentralisiert die Dateifreigaben Ihrer Organisation in Azure Files",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/storage/files/storage-files-introduction",
+    "quote": "Allgemeine Dateifreigaben, Lift & Shift-Apps, Hybrid mit Azure-Dateisynchronisierung",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "Azure File Sync → Dateisynchronisierung (Feminine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [
+   "products-a-7"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "azure-cosmos-db",
+  "en": "Azure Cosmos DB",
+  "de": "Azure Cosmos DB",
+  "kind": "product",
+  "rule": "keep-en",
+  "article": null,
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Beschreiben Sie die Funktionen und Features von Azure Cosmos DB",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/overview",
+    "quote": "Erste Schritte mit Azure Cosmos DB für NoSQL",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "Azure Cosmos DB → Azure Cosmos DB (no gender)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "cosmos-db-nosql",
+  "en": "Azure Cosmos DB for NoSQL",
+  "de": "Azure Cosmos DB for NoSQL",
+  "kind": "product",
+  "rule": "keep-en",
+  "article": null,
+  "avoid": [],
+  "variants": [
+   "Azure Cosmos DB für NoSQL"
+  ],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/overview",
+    "quote": "Erste Schritte mit Azure Cosmos DB für NoSQL",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/nosql/",
+    "quote": "Erstellen eines Azure Cosmos DB for NoSQL-Kontos",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "Azure Cosmos DB for NoSQL → Azure Cosmos DB for NoSQL (no gender)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "German pages also write \"für\" instead of \"for\"; both mean the same API.",
+  "decision": "Terminology collection (rank 2) and page titles keep \"for\"; prose \"für\" allowed as variant. One form across all six APIs.",
+  "concerns": [
+   "products-a-2",
+   "concepts-2-11"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "cosmos-db-mongodb",
+  "en": "Azure Cosmos DB for MongoDB",
+  "de": "Azure Cosmos DB for MongoDB",
+  "kind": "product",
+  "rule": "keep-en",
+  "article": null,
+  "avoid": [],
+  "variants": [
+   "Azure Cosmos DB für MongoDB"
+  ],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/mongodb/overview",
+    "quote": "Azure Cosmos DB für MongoDB ist ein vollständig verwalteter NoSQL-Datenbankdienst, mit dem Sie MongoDB-Workloads in der Cloud ausführen können.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/3-cosmos-db-apis",
+    "quote": "Azure Cosmos DB für MongoDB ist mit MongoDB-Treibern und Clientbibliotheken kompatibel",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "decided",
+  "note": "German pages also write \"für\" instead of \"for\"; both mean the same API.",
+  "decision": "Terminology collection (rank 2) and page titles keep \"for\"; prose \"für\" allowed as variant. One form across all six APIs.",
+  "concerns": [
+   "products-a-2",
+   "concepts-2-11"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "cosmos-db-table",
+  "en": "Azure Cosmos DB for Table",
+  "de": "Azure Cosmos DB for Table",
+  "kind": "product",
+  "rule": "keep-en",
+  "article": null,
+  "avoid": [
+   "Azure Cosmos DB für Tabellen"
+  ],
+  "variants": [
+   "Azure Cosmos DB für Table"
+  ],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/table/overview",
+    "quote": "Azure Cosmos DB for Table ist ein vollständig verwalteter NoSQL-Datenbankdienst, mit dem Sie große Mengen von Schlüsselwertdaten speichern können.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/storage/tables/table-storage-overview",
+    "quote": "das neuere Azure Cosmos DB for Table, das höhere Leistung und Verfügbarkeit bietet",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "Azure Cosmos DB for Table → Azure Cosmos DB for Table (no gender)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "German pages also write \"für\" instead of \"for\"; both mean the same API.",
+  "decision": "Terminology collection (rank 2) and page titles keep \"for\"; prose \"für\" allowed as variant. One form across all six APIs.",
+  "concerns": [
+   "products-a-2",
+   "concepts-2-11"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "cosmos-db-cassandra",
+  "en": "Azure Cosmos DB for Apache Cassandra",
+  "de": "Azure Cosmos DB for Apache Cassandra",
+  "kind": "product",
+  "rule": "keep-en",
+  "article": null,
+  "avoid": [],
+  "variants": [
+   "Azure Cosmos DB für Apache Cassandra"
+  ],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/cassandra/overview",
+    "quote": "Azure Cosmos DB für Apache Cassandra ist ein vollständig verwalteter NoSQL-Datenbankdienst, mit dem Sie Cassandra-Workloads in der Cloud ausführen können.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/3-cosmos-db-apis",
+    "quote": "Azure Cosmos DB für Apache Cassandra ist kompatibel mit Apache Cassandra, einer Open-Source-Datenbank",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "decided",
+  "note": "German pages also write \"für\" instead of \"for\"; both mean the same API.",
+  "decision": "Terminology collection (rank 2) and page titles keep \"for\"; prose \"für\" allowed as variant. One form across all six APIs.",
+  "concerns": [
+   "products-a-2",
+   "concepts-2-11"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "cosmos-db-gremlin",
+  "en": "Azure Cosmos DB for Apache Gremlin",
+  "de": "Azure Cosmos DB for Apache Gremlin",
+  "kind": "product",
+  "rule": "keep-en",
+  "article": null,
+  "avoid": [],
+  "variants": [
+   "Azure Cosmos DB für Apache Gremlin"
+  ],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/gremlin/overview",
+    "quote": "Azure Cosmos DB für Apache Gremlin ist ein vollständig verwalteter Graph-Datenbankdienst",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/3-cosmos-db-apis",
+    "quote": "Cosmos DB für Apache Gremlin: Azure Cosmos DB für Apache Gremlin",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "decided",
+  "note": "German pages also write \"für\" instead of \"for\"; both mean the same API.",
+  "decision": "Terminology collection (rank 2) and page titles keep \"for\"; prose \"für\" allowed as variant. One form across all six APIs.",
+  "concerns": [
+   "products-a-2",
+   "concepts-2-11"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "cosmos-db-postgresql",
+  "en": "Azure Cosmos DB for PostgreSQL",
+  "de": "Azure Cosmos DB for PostgreSQL",
+  "kind": "product",
+  "rule": "keep-en",
+  "article": null,
+  "avoid": [],
+  "variants": [
+   "Azure Cosmos DB für PostgreSQL"
+  ],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/postgresql/introduction",
+    "quote": "Azure Cosmos DB für PostgreSQL befindet sich auf einem Ruhestandspfad und wird nicht mehr für neue Projekte empfohlen.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/3-cosmos-db-apis",
+    "quote": "Azure Cosmos DB für PostgreSQL ist ein separates Angebot auf dem Weg zur Einstellung und wird für neue Projekte nicht empfohlen.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "decided",
+  "note": "German pages also write \"für\" instead of \"for\"; both mean the same API.",
+  "decision": "Terminology collection (rank 2) and page titles keep \"for\"; prose \"für\" allowed as variant. One form across all six APIs.",
+  "concerns": [
+   "products-a-2",
+   "concepts-2-11"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "azure-data-factory",
+  "en": "Azure Data Factory",
+  "de": "Azure Data Factory",
+  "kind": "product",
+  "rule": "keep-en",
+  "article": "der",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/data-factory/introduction",
+    "quote": "Azure Data Factory ist ein spezieller verwalteter Clouddienst für diese komplexen Hybridprojekte für Extrahieren, Transformieren, Laden (ETL), Extrahieren, Laden, Transformieren (ELT) und Datenintegration.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/3-data-ingestion-pipelines",
+    "quote": "Azure Data Factory",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "Azure Data Factory → Azure Data Factory (no gender)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "azure-databricks",
+  "en": "Azure Databricks",
+  "de": "Azure Databricks",
+  "kind": "product",
+  "rule": "keep-en",
+  "article": null,
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Beschreiben Microsoft Cloud Services für umfangreiche Analysen, einschließlich Azure Databricks und Microsoft Fabric",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/databricks/introduction/",
+    "quote": "Azure Databricks ist eine einheitliche, offene Analyseplattform zum Erstellen, Bereitstellung, Teilen und Verwalten von Daten, Analysen und KI-Lösungen der Unternehmensklasse in großem Maßstab.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "Azure Databricks → Azure Databricks (no gender)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "azure-synapse-analytics",
+  "en": "Azure Synapse Analytics",
+  "de": "Azure Synapse Analytics",
+  "kind": "product",
+  "rule": "keep-en",
+  "article": null,
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Azure Synapse Analytics",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/synapse-analytics/overview-what-is",
+    "quote": "Azure Synapse ist ein integrierter Unternehmensanalysedienst zur schnelleren Gewinnung von Erkenntnissen aus Data Warehouses und Big Data-Systemen.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "Azure Synapse Analytics → Azure Synapse Analytics (no gender)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "microsoft-purview",
+  "en": "Microsoft Purview",
+  "de": "Microsoft Purview",
+  "kind": "product",
+  "rule": "keep-en",
+  "article": null,
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/purview/purview",
+    "quote": "Microsoft Purview ist ein umfassender Satz von Lösungen, mit denen Ihre organization Daten im Ki-Zeitalter unabhängig davon steuern, schützen und verwalten können, wo sich Ihre Daten befinden.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "Purview → Purview (no gender)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "microsoft-fabric",
+  "en": "Microsoft Fabric",
+  "de": "Microsoft Fabric",
+  "kind": "product",
+  "rule": "keep-en",
+  "article": null,
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Beschreiben Microsoft Cloud Services für umfangreiche Analysen, einschließlich Azure Databricks und Microsoft Fabric",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/fabric/fundamentals/microsoft-fabric-overview",
+    "quote": "Microsoft Fabric ist eine Analyseplattform, die End-to-End-Datenworkflows unterstützt, einschließlich Datenaufnahme, Transformation, Echtzeitdatenstromverarbeitung, Analyse und Berichterstellung.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "Fabric → Fabric (Neuter)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "onelake",
+  "en": "OneLake",
+  "de": "OneLake",
+  "kind": "product",
+  "rule": "keep-en",
+  "article": null,
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/fabric/onelake/onelake-overview",
+    "quote": "Microsoft OneLake ist ein einheitlicher Datensee für Ihre gesamte Organisation.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/2-describe-warehousing",
+    "quote": "Speicher wird von OneLake bereitgestellt – einem mandantenweiten Datensee, den jeder Fabric Workload teilt.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "OneLake → OneLake (no gender)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "azure-stream-analytics",
+  "en": "Azure Stream Analytics",
+  "de": "Azure Stream Analytics",
+  "kind": "product",
+  "rule": "keep-en",
+  "article": null,
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/stream-analytics/stream-analytics-introduction",
+    "quote": "Azure Stream Analytics ist ein vollständig verwaltetes Datenstromverarbeitungsmodul, das große Mengen von Streamingdaten mit Submillisekundenlatenz analysiert und verarbeitet.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/3-explore-common-elements",
+    "quote": "Azure Stream Analytics: Eine Plattform-as-a-Service-Lösung (PaaS), mit der Sie Streamingaufträge definieren",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "Azure Stream Analytics → Stream Analytics (no gender)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "azure-event-hubs",
+  "en": "Azure Event Hubs",
+  "de": "Azure Event Hubs",
+  "kind": "product",
+  "rule": "keep-en",
+  "article": null,
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/event-hubs/event-hubs-about",
+    "quote": "Azure Event Hubs ist eine vollständig verwaltete Echtzeit-Datenstreamingplattform, die Millionen von Ereignissen pro Sekunde mit geringer Latenz aufnehmen kann.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/3-explore-common-elements",
+    "quote": "Azure Event Hubs: Ein Datenaufnahmedienst, den Sie verwenden können, um große Mengen von Ereignisdaten aufzunehmen.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "Azure Event Hubs → Event Hubs (no gender)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "azure-iot-hub",
+  "en": "Azure IoT Hub",
+  "de": "Azure IoT Hub",
+  "kind": "product",
+  "rule": "keep-en",
+  "article": null,
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/iot-hub/iot-concepts-and-iot-hub",
+    "quote": "Azure IoT Hub ist ein verwalteter Dienst, der als zentraler Nachrichtenhub in einer cloudbasierten IoT-Lösung fungiert.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/3-explore-common-elements",
+    "quote": "Azure IoT Hub: Ein Dienst zur Datenerfassung, der Azure Event Hubs ähnelt, aber für die Verwaltung von Ereignisdaten von IoT-Geräten (Internet of Things) optimiert ist.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "Azure IoT Hub → IoT Hub (no gender)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "power-bi",
+  "en": "Power BI",
+  "de": "Power BI",
+  "kind": "product",
+  "rule": "keep-en",
+  "article": null,
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Beschreiben Sie die Datenvisualisierung in Microsoft Power BI",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/power-bi/fundamentals/power-bi-overview",
+    "quote": "Power BI ist eine Kernkomponente von Microsoft Fabric, die Analyse- und Visualisierungsfunktionen bereitstellt.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "Power BI → Power BI (no gender)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "power-bi-desktop",
+  "en": "Power BI Desktop",
+  "de": "Power BI Desktop",
+  "kind": "product",
+  "rule": "keep-en",
+  "article": null,
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/power-bi/fundamentals/desktop-getting-started",
+    "quote": "Power BI Desktop ist eine kostenlose Windows-Anwendung, mit der Sie eine Verbindung mit Daten herstellen, sie transformieren und interaktive visuelle Berichte erstellen können.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/power-bi/fundamentals/power-bi-overview",
+    "quote": "Power BI Desktop im Vergleich zum Power BI-Dienst",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "Power BI Desktop → Power BI Desktop (no gender)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "fabric-eventstream",
+  "en": "Eventstream",
+  "de": "Eventstream",
+  "kind": "product",
+  "rule": "keep-en",
+  "article": "der",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/event-streams/overview",
+    "quote": "Nutzen Sie die Eventstreams-Funktion in Microsoft Fabric Real-Time Intelligence, um Echtzeit-Ereignisse in Fabric zu bringen, sie zu transformieren und dann an verschiedene Ziele zu senden, ohne Code zu schreiben.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/3-data-ingestion-pipelines",
+    "quote": "Für die Echtzeit-Streamingerfassung verbindet sich Fabric Eventstream mit Ereignisquellen wie Azure Event Hubs, Apache Kafka, Azure IoT Hub und benutzerdefinierten Endpunkten.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "Eventstream → Eventstream (no gender)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "fabric-eventhouse",
+  "en": "Eventhouse",
+  "de": "Eventhouse",
+  "kind": "product",
+  "rule": "keep-en",
+  "article": null,
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/eventhouse",
+    "quote": "Eventhouses sind Datenbanken zum Speichern und Analysieren von Streamingdaten, sodass Sie Milliarden von Ereignissen in Sekunden abfragen können.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/3-explore-common-elements",
+    "quote": "Eventhouse (eine Datenbank, die für Zeitreihen- und Ereignisdaten optimiert ist",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "fabric-data-factory",
+  "en": "Data Factory in Microsoft Fabric",
+  "de": "Data Factory in Microsoft Fabric",
+  "kind": "product",
+  "rule": "keep-en",
+  "article": null,
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/fabric/data-factory/data-factory-overview",
+    "quote": "Data Factory in Microsoft Fabric hilft Ihnen bei der Lösung einer der schwierigsten Herausforderungen des Unternehmens: Das Umwandeln von verstreuten Daten in nützliche Erkenntnisse.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "azure-data-explorer",
+  "en": "Azure Data Explorer",
+  "de": "Azure Data Explorer",
+  "kind": "product",
+  "rule": "keep-en",
+  "article": null,
+  "avoid": [],
+  "variants": [
+   "Azure-Daten-Explorer"
+  ],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/data-explorer/data-explorer-overview",
+    "quote": "Azure Data Explorer ist eine vollständig verwaltete, leistungsstarke Big Data-Analyseplattform, die das Analysieren großer Datenmengen nahezu in Echtzeit vereinfacht.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "Azure Data Explorer → Azure Data Explorer (no gender)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [
+   "products-b-8"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "fabric-lakehouse",
+  "en": "Lakehouse",
+  "de": "Lakehouse",
+  "kind": "product",
+  "rule": "keep-en",
+  "article": "das",
+  "avoid": [
+   "Seehaus",
+   "Seehäuser"
+  ],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/fabric/data-engineering/lakehouse-overview",
+    "quote": "Ein Lakehouse in Fabric kombiniert die Skalierbarkeit eines Data Lake mit den Abfragefunktionen eines Warehouses.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/4-analytical-data-stores",
+    "quote": "Fabric Lakehouse: Speichert Daten im Delta Lake-Format auf OneLake, unterstützt Notizbücher und Spark für Data Science-Workloads",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "Lakehouse → Data Lakehouse (Neuter)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": "Gender from Terminology collection (Neuter).",
+  "concerns": [
+   "products-b-7"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "fabric-warehouse",
+  "en": "Warehouse",
+  "de": "Warehouse",
+  "kind": "product",
+  "rule": "keep-en",
+  "article": "das",
+  "avoid": [
+   "Lagerhaus",
+   "Lagerhäuser"
+  ],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/fabric/data-warehouse/data-warehousing",
+    "quote": "Fabric Data Warehouse ist ein relationales Enterprise-Warehouse auf einer Data Lake-Basis.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/4-analytical-data-stores",
+    "quote": "Fabric Warehouse: ein vollständig verwaltetes relationales Data Warehouse, das Sie mit T-SQL abfragen und das ebenfalls von OneLake unterstützt wird.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "decided",
+  "note": null,
+  "decision": "Item name English everywhere except MT slips; das by analogy with das Data Warehouse.",
+  "concerns": [
+   "products-b-7"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "fabric-mirroring",
+  "en": "Mirroring",
+  "de": "Spiegelung",
+  "kind": "feature",
+  "rule": "both",
+  "article": "die",
+  "avoid": [],
+  "variants": [
+   "Fabric Mirroring"
+  ],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/fabric/mirroring/overview",
+    "quote": "Spiegelung in Fabric ist eine kostengünstige und latenzarme Lösung, die Daten aus verschiedenen Systemen in einer einzigen Analyseplattform zusammenführt.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "Microsoft uses both \"Spiegelung\" and \"Mirroring\".",
+  "decision": "Docs and Terminology say Spiegelung; DP-900 modules say Fabric Mirroring. Show both.",
+  "concerns": [
+   "products-b-1"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "onelake-shortcuts",
+  "en": "OneLake shortcuts",
+  "de": "OneLake-Verknüpfungen",
+  "kind": "feature",
+  "rule": "both",
+  "article": "die",
+  "avoid": [
+   "OneLake-Tastenkombinationen",
+   "Tastenkombination"
+  ],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/fabric/onelake/onelake-shortcuts",
+    "quote": "Verknüpfungen sind Objekte in OneLake, die auf andere Speicherorte verweisen.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/3-data-ingestion-pipelines",
+    "quote": "Eine Verknüpfung ist ein Liveverweis auf externen Speicher – ADLS Gen2, Amazon S3, Google Cloud Storage oder einen anderen OneLake-Speicherort.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "\"Tastenkombinationen\" on some German pages is a translation error (keyboard shortcuts).",
+  "decision": null,
+  "concerns": [
+   "products-b-2"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "fabric-real-time-intelligence",
+  "en": "Real-Time Intelligence",
+  "de": "Real-Time Intelligence",
+  "kind": "product",
+  "rule": "keep-en",
+  "article": null,
+  "avoid": [],
+  "variants": [
+   "Echtzeitintelligenz"
+  ],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/overview",
+    "quote": "Real-Time Intelligence ist ein leistungsstarker Dienst, der es jedem in Ihrer Organisation ermöglicht, Insights zu extrahieren und seine Daten in Bewegung zu visualisieren.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/3-explore-common-elements",
+    "quote": "Microsoft Fabric Real-Time Intelligence: Eine integrierte Sammlung von Tools für Echtzeitdaten, die in Microsoft Fabric integriert sind.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "decided",
+  "note": "Training module titles translate it as \"Echtzeitintelligenz\".",
+  "decision": "Product docs keep the English name; module titles are lower authority.",
+  "concerns": [
+   "products-b-3",
+   "concepts-2-18"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "fabric-real-time-hub",
+  "en": "Real-Time hub",
+  "de": "Echtzeit-Hub",
+  "kind": "product",
+  "rule": "both",
+  "article": "der",
+  "avoid": [],
+  "variants": [
+   "Real-Time Hub",
+   "Real-Time-Hub",
+   "Echtzeithub"
+  ],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/fabric/real-time-hub/real-time-hub-overview",
+    "quote": "Einführung in den Fabric Echtzeit-Hub",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/4-fabric-real-time-intelligence",
+    "quote": "Der Microsoft Fabric-Echtzeit-Hub fungiert als zentraler Katalog für Ihre Organisation.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "Real-Time hub → Echtzeit-Hub (no gender)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": "Terminology collection (rank 2) gives Echtzeit-Hub; English shown alongside.",
+  "concerns": [
+   "products-b-4"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "fabric-activator",
+  "en": "Activator",
+  "de": "Activator",
+  "kind": "product",
+  "rule": "both",
+  "article": null,
+  "avoid": [
+   "Aktivierer"
+  ],
+  "variants": [
+   "Fabric Activator",
+   "Aktivator"
+  ],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/data-activator/activator-introduction",
+    "quote": "Fabric Aktivator ist ein Ereigniserkennungsmodul ohne Code, das Datenströme in automatisierte Aktionen transformiert.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "decided",
+  "note": "German pages also call it \"Aktivator\".",
+  "decision": "Name is translated on its own page but English on the hub; keep English, show Aktivator.",
+  "concerns": [
+   "products-b-5"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "fabric-real-time-dashboards",
+  "en": "Real-Time Dashboard",
+  "de": "Echtzeitdashboard",
+  "kind": "feature",
+  "rule": "both",
+  "article": "das",
+  "avoid": [],
+  "variants": [
+   "Echtzeit-Dashboard",
+   "Real-Time Dashboard"
+  ],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/dashboard-real-time-create",
+    "quote": "Real-Time Dashboards helfen Ihnen, Streaming- und historische Daten durch eine interaktive Sammlung visueller Kacheln zu überwachen, zu analysieren und freizugeben.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/4-fabric-real-time-intelligence",
+    "quote": "Echtzeitdashboards vereinfachen das Verständnis von Daten, die über visuelle Tools, natürliche Sprache und Copilot für alle zugänglich sind.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "decided",
+  "note": null,
+  "decision": "Mixed spellings; choose the joined German form plus English.",
+  "concerns": [
+   "products-b-6"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "power-bi-service",
+  "en": "Power BI service",
+  "de": "Power BI-Dienst",
+  "kind": "product",
+  "rule": "official",
+  "article": "der",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/power-bi/fundamentals/power-bi-overview",
+    "quote": "Power BI Desktop im Vergleich zum Power BI-Dienst",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/power-bi/fundamentals/desktop-getting-started",
+    "quote": "Es ist Teil der Power BI-Suite, die auch den Power BI-Dienst (online) enthält",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "Power BI service → Power BI-Dienst (Masculine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [
+   "products-b-9"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "structured-data",
+  "en": "structured data",
+  "de": "strukturierte Daten",
+  "kind": "concept",
+  "rule": "official",
+  "article": null,
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Beschreiben Sie die Features halbstrukturierter Daten",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/2-data-formats/",
+    "quote": "Strukturierte Daten sind Daten, die einem festen Schema folgen, sodass alle Daten die gleichen Felder oder Eigenschaften aufweisen.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "data → Daten (Neuter)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "semi-structured-data",
+  "en": "semi-structured data",
+  "de": "halbstrukturierte Daten",
+  "kind": "concept",
+  "rule": "official",
+  "article": null,
+  "avoid": [],
+  "variants": [
+   "teilweise strukturierte Daten"
+  ],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Beschreiben Sie die Features halbstrukturierter Daten",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": "Study guide (rank 1) wins over module.",
+  "concerns": [
+   "concepts-1-2"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "unstructured-data",
+  "en": "unstructured data",
+  "de": "unstrukturierte Daten",
+  "kind": "concept",
+  "rule": "official",
+  "article": null,
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Beschreiben Sie die Merkmale unstrukturierter Daten",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/2-data-formats/",
+    "quote": "Unstrukturierte Daten",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "file-format",
+  "en": "file format",
+  "de": "Dateiformat",
+  "kind": "concept",
+  "rule": "official",
+  "article": "das",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/3-file-storage/",
+    "quote": "Das zum Speichern von Daten verwendete spezifische Dateiformat hängt von vielen Faktoren ab, darunter:",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "file format → Format (Neuter)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "delimited-text-file",
+  "en": "delimited text file",
+  "de": "durch Trennzeichen getrennte Textdatei",
+  "kind": "concept",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [
+   "Textdatei mit Trennzeichen"
+  ],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/3-file-storage/",
+    "quote": "Textdateien mit Trennzeichen",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "delimited text file → durch Trennzeichen getrennte Textdatei (Feminine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "data-store",
+  "en": "data store",
+  "de": "Datenspeicher",
+  "kind": "concept",
+  "rule": "official",
+  "article": "der",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Beschreiben Sie Features allgemeiner Datenspeicher, einschließlich Datenbanken",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/2-data-formats/",
+    "quote": "Die beiden gängigsten Kategorien für Datenspeicher sind:",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "data store → Datenspeicher (Masculine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "database",
+  "en": "database",
+  "de": "Datenbank",
+  "kind": "concept",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Beschreiben Sie Features allgemeiner Datenspeicher, einschließlich Datenbanken",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql/",
+    "quote": "Sie erstellen einen verwalteten Datenbankserver in der Cloud und stellen dann die Datenbanken auf diesem Server bereit.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "database → Datenbank (Feminine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "relational-database",
+  "en": "relational database",
+  "de": "relationale Datenbank",
+  "kind": "concept",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/4-databases/",
+    "quote": "Relationale Datenbanken werden häufig zum Speichern und Abfragen strukturierter Daten verwendet.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "relational database → relationale Datenbank (no gender)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "non-relational-database",
+  "en": "non-relational database",
+  "de": "nicht relationale Datenbank",
+  "kind": "concept",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [
+   "nichtrelationale Datenbank"
+  ],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/4-databases/",
+    "quote": "Nichtrelationale Datenbanken sind Datenverwaltungssysteme, die kein relationales Schema auf die Daten anwenden.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/7-knowledge-check/",
+    "quote": "Eine nicht relationale Datenbank, die für Lese- und Schreibvorgänge optimiert ist",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [
+   "concepts-1-7"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "transactional-workload",
+  "en": "transactional workload",
+  "de": "Transaktionsworkload",
+  "kind": "concept",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Merkmale von Transaktionsworkloads beschreiben",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/5-transactional-data-processing/",
+    "quote": "um Transaktionsworkloads zu unterstützen, in denen Datensätze erstellt, abgerufen, aktualisiert und gelöscht werden",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "analytical-workload",
+  "en": "analytical workload",
+  "de": "Analyseworkload",
+  "kind": "concept",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [
+   "analytische Workload"
+  ],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Beschreiben Sie die Merkmale von Analyseworkloads",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/6-analytical-processing/",
+    "quote": "Ein OLAP-Modell (oder semantisches Modell) ist ein aggregierter Datenspeichertyp, der für analytische Workloads optimiert ist.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [
+   "concepts-1-6"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "oltp",
+  "en": "online transaction processing (OLTP)",
+  "de": "Onlinetransaktionsverarbeitung (OLTP)",
+  "kind": "concept",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/5-transactional-data-processing/",
+    "quote": "Die von transaktionalen Systemen ausgeführte Arbeit wird oft als Onlinetransaktionsverarbeitung (OLTP, Online T",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "OLTP → OLTP (Neuter)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "olap",
+  "en": "online analytical processing (OLAP)",
+  "de": "analytische Onlineverarbeitung (OLAP)",
+  "kind": "concept",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [
+   "OLAP (Online Analytical Processing)"
+  ],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/6-analytical-processing/",
+    "quote": "Daten im Data Warehouse können aggregiert und in ein OLAP-Modell (Online Analytical Processing) geladen werden",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "OLAP → OLAP (Neuter)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": "Terminology collection form, symmetric with OLTP.",
+  "concerns": [
+   "concepts-1-12"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "acid",
+  "en": "ACID (atomicity, consistency, isolation, durability)",
+  "de": "ACID (Atomarität, Konsistenz, Isolation, Dauerhaftigkeit)",
+  "kind": "concept",
+  "rule": "official",
+  "article": null,
+  "avoid": [
+   "Atomität"
+  ],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/5-transactional-data-processing/",
+    "quote": "Konsistenz – Transaktionen können nur die Daten in der Datenbank von einem gültigen Zustand in einen anderen übernehmen.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "ACID → Atomarität, Konsistenz, Isolation, Dauerhaftigkeit (Masculine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": "Terminology collection \"Atomarität\"; module \"Atomität\" is a typo.",
+  "concerns": [
+   "concepts-1-10"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "database-administrator",
+  "en": "database administrator",
+  "de": "Datenbankadministrator",
+  "kind": "role",
+  "rule": "official",
+  "article": "der",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Beschreiben Sie die Zuständigkeiten für Datenbankadministrator*innen",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-roles-responsibilities-world-of-data/2-explore-job-roles/",
+    "quote": "Ein Datenbankadministrator ist für den Entwurf, die Implementierung, Wartung und den Betrieb von lokalen und cloudbasierten Datenbanksystemen verantwortlich.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "database administrator → Datenbankadministrator (Masculine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "In this app, Brightspoke staff are introduced with their English role title.",
+  "decision": "Exam term from the study guide; staff references use English titles (Markus, 2026-12-09).",
+  "concerns": [
+   "concepts-1-4"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "data-engineer",
+  "en": "data engineer",
+  "de": "Data Engineer",
+  "kind": "role",
+  "rule": "keep-en",
+  "article": null,
+  "avoid": [
+   "Dateningenieur",
+   "Datentechniker"
+  ],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Beschreiben Sie die Verantwortlichkeiten von Data Engineers",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-roles-responsibilities-world-of-data/3-data-services/",
+    "quote": "Data Engineers können Azure SQL-Datenbanksysteme als Quellen für Datenpipelines verwenden, die ETL-Vorgänge (Extrahieren, Transformieren und Laden) ausführen",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "The German study guide keeps the English title.",
+  "decision": "Study guide (rank 1) keeps English; module forms are MT.",
+  "concerns": [
+   "concepts-1-1"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "data-analyst",
+  "en": "data analyst",
+  "de": "Datenanalyst",
+  "kind": "role",
+  "rule": "official",
+  "article": "der",
+  "avoid": [],
+  "variants": [
+   "Data Analyst"
+  ],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Beschreiben Sie die Zuständigkeiten von Datenanalysten",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-roles-responsibilities-world-of-data/2-explore-job-roles/",
+    "quote": "Ein Datenanalyst ermöglicht Es Unternehmen, den Wert ihrer Datenressourcen zu maximieren.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "In this app, Brightspoke staff are introduced with their English role title.",
+  "decision": "Study guide says Datenanalysten; exam likely the same.",
+  "concerns": [
+   "concepts-1-3"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "normalization",
+  "en": "normalization",
+  "de": "Normalisierung",
+  "kind": "concept",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Normalisierung beschreiben und erklären, warum sie verwendet wird",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-relational-data-offerings/3-normalization/",
+    "quote": "Normalisierung ist ein Begriff, der von Datenbankexperten für einen Schemaentwurfsprozess verwendet wird, der die Datenduplizierung minimiert und die Datenintegrität erzwingt.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "normalization → Normalisierung (Feminine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "table",
+  "en": "table",
+  "de": "Tabelle",
+  "kind": "concept",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/2-data-formats/",
+    "quote": "Dabei werden die Daten in einer oder mehreren Tabellen dargestellt, die aus Z",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "table → Tabelle (Feminine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "row",
+  "en": "row",
+  "de": "Zeile",
+  "kind": "concept",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-relational-data-offerings/3-normalization/",
+    "quote": "Identifizieren Sie jede Entitätsinstanz (Zeile) eindeutig mithilfe eines Primärschlüssels.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/7-knowledge-check/",
+    "quote": "Zeilen und Spalten",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "row → Zeile (Feminine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "column",
+  "en": "column",
+  "de": "Spalte",
+  "kind": "concept",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-relational-data-offerings/4-query-with-sql/",
+    "quote": "einschließlich des Namens, des Datentyps, ob die Spalte immer einen Wert (NOT NULL) enthalten muss",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/7-knowledge-check/",
+    "quote": "Zeilen und Spalten",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "column → Spalte (Feminine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "primary-key",
+  "en": "primary key",
+  "de": "Primärschlüssel",
+  "kind": "concept",
+  "rule": "official",
+  "article": "der",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-relational-data-offerings/3-normalization/",
+    "quote": "Identifizieren Sie jede Entitätsinstanz (Zeile) eindeutig mithilfe eines Primärschlüssels.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "primary key → Primärschlüssel (Masculine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "foreign-key",
+  "en": "foreign key",
+  "de": "Fremdschlüssel",
+  "kind": "concept",
+  "rule": "official",
+  "article": "der",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-relational-data-offerings/3-normalization/",
+    "quote": "Verwenden Sie die Fremdschlüsselspalten, um verwandte Entitäten zu verknüpfen.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "foreign key → Fremdschlüssel (Masculine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "index",
+  "en": "index",
+  "de": "Index",
+  "kind": "concept",
+  "rule": "official",
+  "article": "der",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-relational-data-offerings/5-database-objects/",
+    "quote": "Ein Index unterstützt Sie bei der Suche nach Daten in einer Tabelle.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "index → Index (Masculine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "stored-procedure",
+  "en": "stored procedure",
+  "de": "gespeicherte Prozedur",
+  "kind": "concept",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-relational-data-offerings/5-database-objects/",
+    "quote": "Eine gespeicherte Prozedur definiert SQL-Anweisungen, die für den Befehl ausgeführt werden können.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "stored procedure → gespeicherte Prozedur (Feminine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "query",
+  "en": "query",
+  "de": "Abfrage",
+  "kind": "concept",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-relational-data-offerings/5-database-objects/",
+    "quote": "Eine Ansicht ist eine virtuelle Tabelle, die auf den Ergebnissen einer SELECT-Abfrage basiert.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/6-analytical-processing/",
+    "quote": "in erster Linie Abfragen zur Unterstützung der Berichterstellung und Datenvisualisierung.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "query → abfragen (no gender)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "sql-statement",
+  "en": "statement",
+  "de": "SQL-Anweisung",
+  "kind": "concept",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-relational-data-offerings/4-query-with-sql/",
+    "quote": "Mithilfe von SQL-Anweisungen werden Aufgaben wie das Aktualisieren von Daten in einer Datenbank oder das Abrufen",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "SQL statement → SQL-Anweisung (Feminine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "high-availability",
+  "en": "high availability",
+  "de": "Hochverfügbarkeit",
+  "kind": "concept",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/1-introduction/",
+    "quote": "Dank der Leistung auf Unternehmensniveau und der integrierten Hochverfügbarkeit können Sie schnell skalieren",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "high availability → Hochverfügbarkeit (Feminine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "open-source-database",
+  "en": "open-source database",
+  "de": "Open-Source-Datenbank",
+  "kind": "concept",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/3-azure-database-open-source/",
+    "quote": "Beschreiben von Azure-Diensten für Open-Source-Datenbanken",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "view",
+  "en": "view",
+  "de": "Ansicht",
+  "kind": "concept",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [
+   "Sicht"
+  ],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-relational-data-offerings/5-database-objects/",
+    "quote": "Eine Ansicht ist eine virtuelle Tabelle, die auf den Ergebnissen einer SELECT-Abfrage basiert.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "view → Ansicht (Feminine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [
+   "concepts-1-5"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "sql",
+  "en": "Structured Query Language (SQL)",
+  "de": "SQL (Structured Query Language)",
+  "kind": "concept",
+  "rule": "keep-en",
+  "article": null,
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-relational-data-offerings/4-query-with-sql/",
+    "quote": "SQL steht für Structured Query Language und wird für die Kommunikation mit einer relationalen Datenbank verwendet.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "SQL → SQL (Neuter)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": "Training keeps the English expansion; German gloss from the Terminology collection added for understanding.",
+  "concerns": [
+   "concepts-1-12"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "ddl",
+  "en": "Data Definition Language (DDL)",
+  "de": "DDL (Data Definition Language, Datendefinitionssprache)",
+  "kind": "concept",
+  "rule": "keep-en",
+  "article": null,
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-relational-data-offerings/4-query-with-sql/",
+    "quote": "Data Definition Language (DDL)",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "DDL → Datendefinitionssprache (Feminine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": "Training keeps the English expansion; German gloss from the Terminology collection added for understanding.",
+  "concerns": [
+   "concepts-1-12"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "dml",
+  "en": "Data Manipulation Language (DML)",
+  "de": "DML (Data Manipulation Language, Datenbearbeitungssprache)",
+  "kind": "concept",
+  "rule": "keep-en",
+  "article": null,
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-relational-data-offerings/4-query-with-sql/",
+    "quote": "Data Manipulation Language (DML, Datenbearbeitungssprache)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": "Training keeps the English expansion; German gloss from the Terminology collection added for understanding.",
+  "concerns": [
+   "concepts-1-12"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "dcl",
+  "en": "Data Control Language (DCL)",
+  "de": "DCL (Data Control Language, Datenkontrollsprache)",
+  "kind": "concept",
+  "rule": "keep-en",
+  "article": null,
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-relational-data-offerings/4-query-with-sql/",
+    "quote": "Data Control Language (DCL)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": "Training keeps the English expansion; German gloss from the Terminology collection added for understanding.",
+  "concerns": [
+   "concepts-1-12"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "iaas",
+  "en": "Infrastructure as a service (IaaS)",
+  "de": "IaaS (Infrastructure-as-a-Service)",
+  "kind": "concept",
+  "rule": "keep-en",
+  "article": null,
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql/",
+    "quote": "Durch die Verwendung einer VM stellt diese Option eine IaaS-Lösung (Infrastructure-as-a-Service) dar",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "IaaS → IaaS (no gender)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "paas",
+  "en": "Platform as a service (PaaS)",
+  "de": "PaaS (Platform-as-a-Service)",
+  "kind": "concept",
+  "rule": "keep-en",
+  "article": null,
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql/",
+    "quote": "Azure SQL Managed Instance: Eine PaaS-Option (Platform-as-a-Service), die eine Kompatibilität von nahezu 100 % mit lokalen SQL Server-Instanzen bietet",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "PaaS → PaaS (Feminine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "saas",
+  "en": "Software as a service (SaaS)",
+  "de": "SaaS (Software-as-a-Service)",
+  "kind": "concept",
+  "rule": "keep-en",
+  "article": null,
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/6-analytical-processing/",
+    "quote": "Microsoft Fabric ist eine einheitliche Software as a Service (SaaS)-Analyseplattform",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-roles-responsibilities-world-of-data/3-data-services/",
+    "quote": "In dieser Einheit treffen Sie auf die Begriffe PaaS (Platform-as-a-Service) und SaaS (Software-as-a-Service).",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "SaaS → SaaS (no gender)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "managed-instance",
+  "en": "managed instance",
+  "de": "verwaltete Instanz",
+  "kind": "concept",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql/",
+    "quote": "Verwaltete Instanzen hängen von anderen Azure-Diensten ab, z. B. von Azure Storage für Sicherungen",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "managed instance → verwaltete Instanz (Feminine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "elastic-pool",
+  "en": "elastic pool",
+  "de": "Pool für elastische Datenbanken",
+  "kind": "concept",
+  "rule": "official",
+  "article": "der",
+  "avoid": [],
+  "variants": [
+   "elastischer Pool"
+  ],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql/",
+    "quote": "Azure SQL-Datenbank ist als Einzeldatenbank oder als Pool für elastische Datenbanken verfügbar.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "elastic pool → Pool für elastische Datenbanken (Masculine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [
+   "concepts-1-8"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "serverless",
+  "en": "serverless",
+  "de": "serverlos",
+  "kind": "concept",
+  "rule": "both",
+  "article": null,
+  "avoid": [],
+  "variants": [
+   "Serverless"
+  ],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/serverless-tier-overview",
+    "quote": "Serverless ist eine Berechnungsebene für einzelne Datenbanken in Azure SQL-Datenbank, die die Berechnungsressourcen automatisch basierend auf der Arbeitslastnachfrage skaliert",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "serverless → serverlos (no gender)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "decided",
+  "note": null,
+  "decision": "Docs mix Serverless/serverlos; Terminology gives serverlos. Show English.",
+  "concerns": [
+   "concepts-1-9"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "backup",
+  "en": "backup",
+  "de": "Sicherung",
+  "kind": "concept",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [
+   "Backup"
+  ],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql/",
+    "quote": "Vollständig automatisierte Updates, Sicherungen und Wiederherstellung.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "backup → Sicherung (Feminine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "point-in-time-restore",
+  "en": "point-in-time restore",
+  "de": "Zeitpunktwiederherstellung",
+  "kind": "concept",
+  "rule": "both",
+  "article": "die",
+  "avoid": [],
+  "variants": [
+   "Point-in-Time-Wiederherstellung",
+   "Wiederherstellung zu einem bestimmten Zeitpunkt"
+  ],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/business-continuity-high-availability-disaster-recover-hadr-overview",
+    "quote": "Wenn der maximal unterstützte Aufbewahrungszeitraum für die Wiederherstellung zu einem bestimmten Zeitpunkt für Ihre Anwendung nicht ausreicht",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql/",
+    "quote": "Azure SQL-Datenbank unterstützt Point-in-Time-Wiederherstellung, sodass Sie eine Datenbank in dem Zustand wiederherstellen können",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "point-in-time restore → Zeitpunktwiederherstellung (Feminine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": "Terminology collection (rank 2) over module; English shown because three German forms circulate.",
+  "concerns": [
+   "concepts-1-11"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "key-value-store",
+  "en": "key-value store",
+  "de": "Schlüssel-Wert-Speicher",
+  "kind": "concept",
+  "rule": "both",
+  "article": "der",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/3-cosmos-db-apis",
+    "quote": "Azure Cosmos DB für \"Table speichert Daten als Schlüsselwertpaare in Tabellen, wobei dasselbe Programmiermodell wie Azure Table Storage verwendet wird.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/5-azure-tables",
+    "quote": "einen neueren Dienst, der Daten im selben Schlüssel-Wert-Format speichert und höhere Leistung und Verfügbarkeit, globale Verteilung und automatische sekundäre Indizes bietet.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "decided",
+  "note": "No official German term found; the English term is shown alongside.",
+  "decision": "No rank 1-3 source names the store type; built from attested parts (Schlüssel-Wert, Dokument, Spaltenfamilie).",
+  "concerns": [
+   "concepts-2-1",
+   "concepts-2-2",
+   "concepts-2-3"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "document-database",
+  "en": "document database",
+  "de": "Dokumentdatenbank",
+  "kind": "concept",
+  "rule": "both",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/3-cosmos-db-apis",
+    "quote": "Es speichert Daten als JSON-Dokumente und ermöglicht es Ihnen, eine SQL-ähnliche Syntax zu abfragen.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/2-describe-azure-cosmos-db",
+    "quote": "Je nachdem, welche API Sie verwenden, werden Elemente möglicherweise als Dokumente, Zeilen, Knoten oder Kanten bezeichnet.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "decided",
+  "note": "No official German term found; the English term is shown alongside.",
+  "decision": "No rank 1-3 source names the store type; built from attested parts (Schlüssel-Wert, Dokument, Spaltenfamilie).",
+  "concerns": [
+   "concepts-2-1",
+   "concepts-2-2",
+   "concepts-2-3"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "column-family-database",
+  "en": "column-family database",
+  "de": "Spaltenfamiliendatenbank",
+  "kind": "concept",
+  "rule": "both",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/3-cosmos-db-apis",
+    "quote": "Apache Cassandra, einer Open-Source-Datenbank, die ein Speichermodell der Spaltenfamilie verwendet.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "decided",
+  "note": "No official German term found; the English term is shown alongside.",
+  "decision": "No rank 1-3 source names the store type; built from attested parts (Schlüssel-Wert, Dokument, Spaltenfamilie).",
+  "concerns": [
+   "concepts-2-1",
+   "concepts-2-2",
+   "concepts-2-3"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "graph-database",
+  "en": "graph database",
+  "de": "Graphdatenbank",
+  "kind": "concept",
+  "rule": "official",
+  "article": "die",
+  "avoid": [
+   "Diagrammdatenbank"
+  ],
+  "variants": [
+   "Graph-Datenbank"
+  ],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/3-cosmos-db-apis",
+    "quote": "Graph-Datenbanken sind nützlich, wenn die Verbindungen zwischen Ihren Daten ebenso wichtig sind wie die Daten selbst",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "graph database → Graphdatenbank (Feminine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [
+   "concepts-2-4"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "nosql",
+  "en": "NoSQL",
+  "de": "NoSQL",
+  "kind": "concept",
+  "rule": "keep-en",
+  "article": null,
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/2-describe-azure-cosmos-db",
+    "quote": "Azure Cosmos DB ist ein vollständig verwalteter NoSQL-Datenbankdienst auf Azure – einem PaaS-Angebot (Platform-as-a-Service).",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/3-cosmos-db-apis",
+    "quote": "**Azure Cosmos DB für NoSQL** ist die systemeigene Cosmos DB-API.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "NoSQL → NoSQL (no gender)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "blob",
+  "en": "blob",
+  "de": "Blob",
+  "kind": "concept",
+  "rule": "keep-en",
+  "article": "das",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage",
+    "quote": "Azure Blob Storage ist ein Dienst, mit dem Sie massive Mengen unstrukturierter Daten als binäre große Objekte oder *Blobs* in der Cloud speichern können.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "blob → Blob (Neuter)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "block-blob",
+  "en": "block blob",
+  "de": "Blockblob",
+  "kind": "concept",
+  "rule": "both",
+  "article": "das",
+  "avoid": [
+   "Blockieren von Blobs",
+   "Blobs anfügen"
+  ],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage",
+    "quote": "Ein Blockblob wird als Gruppe von Blöcken behandelt.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "block blob → Blockblob (Neuter)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": "Terminology collection forms; English shown because headings have MT errors.",
+  "concerns": [
+   "concepts-2-5"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "page-blob",
+  "en": "page blob",
+  "de": "Seitenblob",
+  "kind": "concept",
+  "rule": "both",
+  "article": "das",
+  "avoid": [
+   "Blockieren von Blobs",
+   "Blobs anfügen"
+  ],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage",
+    "quote": "**Seitenblobs**. Seitenblobs werden als Sammlungen von Seiten mit einer festen Größe von 512 Bytes organisiert.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "page blob → Seitenblob (Neuter)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": "Terminology collection forms; English shown because headings have MT errors.",
+  "concerns": [
+   "concepts-2-5"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "append-blob",
+  "en": "append blob",
+  "de": "Anfügeblob",
+  "kind": "concept",
+  "rule": "both",
+  "article": "das",
+  "avoid": [
+   "Blockieren von Blobs",
+   "Blobs anfügen"
+  ],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage",
+    "quote": "Anfügeblobs sind Blockblobs, die zur Unterstützung von Anfügevorgängen optimiert sind.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "append blob → Anfügeblob (Neuter)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": "Terminology collection forms; English shown because headings have MT errors.",
+  "concerns": [
+   "concepts-2-5"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "container",
+  "en": "container",
+  "de": "Container",
+  "kind": "concept",
+  "rule": "keep-en",
+  "article": "der",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage",
+    "quote": "In einem Azure-Speicherkonto speichern Sie Blobs in *Containern*. Ein Container bietet eine praktische Möglichkeit zum Gruppieren verwandter Blobs.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/2-describe-azure-cosmos-db",
+    "quote": "**Container**: Die primäre Speicher- und Skalierungseinheit.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "container → Container (Masculine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "storage-account",
+  "en": "storage account",
+  "de": "Speicherkonto",
+  "kind": "concept",
+  "rule": "official",
+  "article": "das",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage",
+    "quote": "In einem Azure-Speicherkonto speichern Sie Blobs in *Containern*.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/4-azure-files",
+    "quote": "Sie erstellen Azure File Storage in einem Speicherkonto.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "storage account → Speicherkonto (Neuter)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [
+   "concepts-2-6"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "access-tier-hot",
+  "en": "hot access tier",
+  "de": "heiße Zugriffsebene",
+  "kind": "concept",
+  "rule": "both",
+  "article": "die",
+  "avoid": [
+   "Kaltleiste"
+  ],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage",
+    "quote": "Die **heiße** Ebene ist die Standardeinstellung.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "hot → heiße Zugriffsebene (Feminine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "Always read the English tier name: German \"kalt\" means Cool, and Cold keeps its English name.",
+  "decision": "Docs use kalt = Cool and leave Cold English; Terminology agrees for heiß/kalt/Archiv. Always show the English name.",
+  "concerns": [
+   "concepts-2-7"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "access-tier-cool",
+  "en": "cool access tier",
+  "de": "kalte Zugriffsebene",
+  "kind": "concept",
+  "rule": "both",
+  "article": "die",
+  "avoid": [
+   "Kaltleiste"
+  ],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage",
+    "quote": "Verwenden Sie die kalte Zugriffsebene für Daten, auf die nur selten zugegriffen wird.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/access-tiers-overview",
+    "quote": "Die kalte Ebene oder die Ebene „Cold“ sind ideal für Daten, auf die seltener zugegriffen wird, die aber dennoch für Lese- und Schreibvorgänge verfügbar sein müssen.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "cool → kalte Zugriffsebene (Feminine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "Always read the English tier name: German \"kalt\" means Cool, and Cold keeps its English name.",
+  "decision": "Docs use kalt = Cool and leave Cold English; Terminology agrees for heiß/kalt/Archiv. Always show the English name.",
+  "concerns": [
+   "concepts-2-7"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "access-tier-cold",
+  "en": "cold access tier",
+  "de": "Zugriffsebene „Cold“",
+  "kind": "concept",
+  "rule": "both",
+  "article": "die",
+  "avoid": [
+   "Kaltleiste"
+  ],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/access-tiers-overview",
+    "quote": "**Hot Tier** – Eine Online-Stufe, die für das Speichern von Daten optimiert ist, auf die häufig zugegriffen oder die häufig geändert wird.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "cold → Cold (no gender)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "Always read the English tier name: German \"kalt\" means Cool, and Cold keeps its English name.",
+  "decision": "Docs use kalt = Cool and leave Cold English; Terminology agrees for heiß/kalt/Archiv. Always show the English name.",
+  "concerns": [
+   "concepts-2-7"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "access-tier-archive",
+  "en": "archive access tier",
+  "de": "Archivzugriffsebene",
+  "kind": "concept",
+  "rule": "both",
+  "article": "die",
+  "avoid": [
+   "Kaltleiste"
+  ],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage",
+    "quote": "Die **Archivebene** bietet die niedrigsten Speicherkosten, aber mit erhöhter Latenz.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/access-tiers-overview",
+    "quote": "**Hot Tier** – Eine Online-Stufe, die für das Speichern von Daten optimiert ist, auf die häufig zugegriffen oder die häufig geändert wird.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "archive → archivieren (no gender)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "Always read the English tier name: German \"kalt\" means Cool, and Cold keeps its English name.",
+  "decision": "Docs use kalt = Cool and leave Cold English; Terminology agrees for heiß/kalt/Archiv. Always show the English name.",
+  "concerns": [
+   "concepts-2-7"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "hierarchical-namespace",
+  "en": "hierarchical namespace",
+  "de": "hierarchischer Namespace",
+  "kind": "concept",
+  "rule": "official",
+  "article": "der",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/3-azure-data-lake-gen2",
+    "quote": "Zum Erstellen eines Azure Data Lake Storage Gen2-Dateisystems müssen Sie die **Einstellung „Hierarchischer Namespace“** eines Azure Storage-Kontos aktivieren.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "hierarchical namespace → hierarchischer Namespace (Masculine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "file-share",
+  "en": "file share",
+  "de": "Dateifreigabe",
+  "kind": "concept",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/4-azure-files",
+    "quote": "Mit einer Dateifreigabe können Sie eine Datei auf einem Computer speichern und Benutzern und Anwendungen, die auf anderen Computern ausgeführt werden, Zugriff auf diese Datei gewähren.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "file share → Dateifreigabe (Feminine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "smb-nfs",
+  "en": "Server Message Block (SMB) / Network File System (NFS)",
+  "de": "Server Message Block (SMB) / Network File System (NFS)",
+  "kind": "concept",
+  "rule": "keep-en",
+  "article": null,
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/4-azure-files",
+    "quote": "Die Dateifreigabe über **Server Message Block (SMB)** wird häufig unter mehreren Betriebssystemen (Windows, Linux, macOS) verwendet.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "SMB → Server Message Block (Masculine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "partition-key",
+  "en": "partition key",
+  "de": "Partitionsschlüssel",
+  "kind": "concept",
+  "rule": "official",
+  "article": "der",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/5-azure-tables",
+    "quote": "Alle Zeilen in einer Tabelle müssen über einen eindeutigen Schlüssel verfügen (bestehend aus einem **Partitionsschlüssel** und **einem Zeilenschlüssel**)",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/2-describe-azure-cosmos-db",
+    "quote": "Der **Partitionsschlüssel** ist eine Eigenschaft, die Sie auswählen, um Daten über logische Partitionen zu verteilen.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "row-key",
+  "en": "row key",
+  "de": "Zeilenschlüssel",
+  "kind": "concept",
+  "rule": "official",
+  "article": "der",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/5-azure-tables",
+    "quote": "bestehend aus einem **Partitionsschlüssel** und **einem Zeilenschlüssel**",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "entity",
+  "en": "entity",
+  "de": "Entität",
+  "kind": "concept",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/5-azure-tables",
+    "quote": "wobei jede Zeile die gesamten Daten für eine logische Entität enthält.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "entity → Entität (Feminine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "request-unit",
+  "en": "request unit (RU)",
+  "de": "Anforderungseinheit (RU)",
+  "kind": "concept",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/2-describe-azure-cosmos-db",
+    "quote": "Eine Anforderungseinheit (RU) entspricht ungefähr den Kosten für das Lesen eines einzelnen 1-KB-Elements anhand der ID und des Partitionsschlüssels.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/request-units",
+    "quote": "Eine Anforderungseinheit ist eine Leistungseinheit, die Systemressourcen wie Verarbeitung (CPU), Ein-/Ausgabevorgänge pro Sekunde (IOPS) und Arbeitsspeicher abstrahiert",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "RU → RU (no gender)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "consistency-level",
+  "en": "consistency level",
+  "de": "Konsistenzebene",
+  "kind": "concept",
+  "rule": "both",
+  "article": "die",
+  "avoid": [
+   "Konsistenzgrad",
+   "Konsistenzniveau"
+  ],
+  "variants": [
+   "Konsistenzstufe"
+  ],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/2-describe-azure-cosmos-db",
+    "quote": "Cosmos DB bietet fünf **Konsistenzstufen** , sodass Sie diesen Kompromiss optimieren können:",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/consistency-levels",
+    "quote": "Azure Cosmos DB bietet fünf klar definierte Ebenen.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "decided",
+  "note": "Level names: Stark (Strong), Begrenzte Veraltung (Bounded Staleness), Sitzung (Session), Konsistentes Präfix (Consistent Prefix), Letztlich (Eventual). Always read the English names.",
+  "decision": "Four words for \"level\" and varying level names across module and docs. Pick the most frequent German forms and always show English.",
+  "concerns": [
+   "concepts-2-9"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "multi-region-writes",
+  "en": "multi-region writes",
+  "de": "Schreibvorgänge in mehreren Regionen",
+  "kind": "concept",
+  "rule": "official",
+  "article": null,
+  "avoid": [
+   "Schreibbereiche"
+  ],
+  "variants": [
+   "Multi-Region-Schreibvorgänge"
+  ],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/distribute-data-globally",
+    "quote": "Mit dem neuen Replikationsprotokoll für Schreibvorgänge in mehreren Regionen unterstützt jetzt jede Region sowohl Schreib- als auch Lesevorgänge.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "decided",
+  "note": null,
+  "decision": null,
+  "concerns": [
+   "concepts-2-10"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "global-distribution",
+  "en": "global distribution",
+  "de": "globale Verteilung",
+  "kind": "concept",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/2-describe-azure-cosmos-db",
+    "quote": "## Globale Verteilung und Leistung",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/distribute-data-globally",
+    "quote": "Azure Cosmos DB ist ein global verteiltes Datenbanksystem, mit dem Sie Daten aus den lokalen Replikaten Ihrer Datenbank lesen und schreiben können.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "api",
+  "en": "API",
+  "de": "API",
+  "kind": "concept",
+  "rule": "keep-en",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/3-cosmos-db-apis",
+    "quote": "**Azure Cosmos DB für NoSQL** ist die systemeigene Cosmos DB-API.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/consistency-levels",
+    "quote": "Für die API für Gremlin oder Table verwendet Azure Cosmos DB die auf dem Konto konfigurierte Standardkonsistenzstufe.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "API → API (Feminine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [
+   "concepts-2-11"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "data-ingestion",
+  "en": "data ingestion",
+  "de": "Datenerfassung",
+  "kind": "concept",
+  "rule": "official",
+  "article": "die",
+  "avoid": [
+   "Dateningestion"
+  ],
+  "variants": [
+   "Datenaufnahme"
+  ],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Überlegungen zur Datenerfassung und -verarbeitung beschreiben",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/2-describe-warehousing",
+    "quote": "Die Datenerfassung umfasst sowohl die Batchverarbeitung statischer Daten als auch die Echtzeitverarbeitung von Streamingdaten.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "data ingestion → Erfassung (Feminine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": "Study guide and Terminology say Datenerfassung.",
+  "concerns": [
+   "concepts-2-12"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "data-processing",
+  "en": "data processing",
+  "de": "Datenverarbeitung",
+  "kind": "concept",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/2-batch-stream",
+    "quote": "Datenverarbeitung bedeutet, dass Rohdaten durch einen Prozess in sinnvolle Informationen konvertiert werden.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "data processing → Datenverarbeitung (Feminine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "etl",
+  "en": "extract, transform, load (ETL)",
+  "de": "Extrahieren, Transformieren und Laden (ETL)",
+  "kind": "concept",
+  "rule": "official",
+  "article": null,
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/2-describe-warehousing",
+    "quote": "Der Ladevorgang umfasst in der Regel einen ETL-Prozess (*Extrahieren, Transformieren und Laden*) oder einen ELT-Prozess (*Extrahieren, Laden und Transformieren*)",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "ETL → Extrahieren, Transformieren und Laden (no gender)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "elt",
+  "en": "extract, load, transform (ELT)",
+  "de": "Extrahieren, Laden und Transformieren (ELT)",
+  "kind": "concept",
+  "rule": "official",
+  "article": null,
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/2-describe-warehousing",
+    "quote": "Der Ladevorgang umfasst in der Regel einen ETL-Prozess (*Extrahieren, Transformieren und Laden*) oder einen ELT-Prozess (*Extrahieren, Laden und Transformieren*)",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "ETL → Extrahieren, Transformieren und Laden (no gender)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "decided",
+  "note": null,
+  "decision": "By symmetry with the attested ETL form.",
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "pipeline",
+  "en": "pipeline",
+  "de": "Pipeline",
+  "kind": "concept",
+  "rule": "keep-en",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/3-data-ingestion-pipelines",
+    "quote": "**Pipelines**: orchestrieren mehrstufige Workflows zur Datenverschiebung und -transformation, die Aktivitäten verketten, die nacheinander oder parallel ausgeführt werden.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/",
+    "quote": "Beschreiben wesentlicher Features von Datenerfassungspipelines",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "pipeline → Vertriebspipeline (no gender)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "activity",
+  "en": "activity",
+  "de": "Aktivität",
+  "kind": "concept",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/3-data-ingestion-pipelines",
+    "quote": "Pipelines bestehen aus einer oder mehreren *Aktivitäten* , die mit Daten arbeiten.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "activity → Aktivität (Feminine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "data-warehouse",
+  "en": "data warehouse",
+  "de": "Data Warehouse",
+  "kind": "concept",
+  "rule": "keep-en",
+  "article": "das",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/4-analytical-data-stores",
+    "quote": "Ein *Data Warehouse* ist eine relationale Datenbank, in der die Daten in einem Schema gespeichert werden, das für Datenanalysen und nicht für transaktionsbezogene Workloads optimiert ist.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/2-describe-warehousing",
+    "quote": "in einen Data Lake oder ein relationales Data Warehouse geladen.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "data warehouse → Data Warehouse-Datenbank (Feminine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "data-lake",
+  "en": "data lake",
+  "de": "Data Lake",
+  "kind": "concept",
+  "rule": "keep-en",
+  "article": "der",
+  "avoid": [
+   "Datensee",
+   "Datenseen"
+  ],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/4-analytical-data-stores",
+    "quote": "Ein **Data Lake** ist ein Dateispeicher, in der Regel auf einem verteilten Dateisystem für einen leistungsfähigen Datenzugriff.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "data lake → Data Lake (Masculine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": "Study guide and Terminology keep Data Lake (masculine); \"Datensee\" is MT.",
+  "concerns": [
+   "concepts-2-13"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "data-lakehouse",
+  "en": "data lakehouse",
+  "de": "Data Lakehouse",
+  "kind": "concept",
+  "rule": "keep-en",
+  "article": "das",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/4-analytical-data-stores",
+    "quote": "Sie können einen Hybridansatz verwenden, der Features von Datenseen und Data Warehouses in einem **Data Lakehouse** kombiniert.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/2-describe-warehousing",
+    "quote": "(manchmal als *Data Lakehouses* oder *Lake-Datenbanken* bezeichnet)",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "data lakehouse → Data Lakehouse (Neuter)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "star-schema",
+  "en": "star schema",
+  "de": "Sternschema",
+  "kind": "concept",
+  "rule": "official",
+  "article": "das",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/4-analytical-data-stores",
+    "quote": "Diese Art von Schema aus Fakten- und Dimensionstabellen wird als **Sternschema** bezeichnet;",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/3-data-modeling",
+    "quote": "Wenn sich eine Faktentabelle auf eine oder mehrere Dimensionstabellen bezieht, wird das Design als **Sternschema** bezeichnet.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "star schema → Sternschema (Neuter)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "fact-table",
+  "en": "fact table",
+  "de": "Faktentabelle",
+  "kind": "concept",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/4-analytical-data-stores",
+    "quote": "in zentralen **Faktentabellen** gespeichert werden, die mit einer oder mehreren **Dimensionstabellen** zusammenhängen",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/3-data-modeling",
+    "quote": "**Faktentabellen** enthalten die numerischen Kennzahlen, die Sie analysieren möchten.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "fact table → Faktentabelle (Feminine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "dimension-table",
+  "en": "dimension table",
+  "de": "Dimensionstabelle",
+  "kind": "concept",
+  "rule": "official",
+  "article": "die",
+  "avoid": [
+   "Bemaßungstabelle"
+  ],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/3-data-modeling",
+    "quote": "**Dimensionstabellen** stellen die Entitäten dar, nach denen Sie gruppieren oder filtern möchten, z. B. Produkt oder Kunde.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "dimension table → Dimensionstabelle (Feminine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [
+   "concepts-2-14"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "apache-spark",
+  "en": "Apache Spark",
+  "de": "Apache Spark",
+  "kind": "product",
+  "rule": "keep-en",
+  "article": null,
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/4-analytical-data-stores",
+    "quote": "Cloud-native verteilte Verarbeitungsmodule wie **Apache Spark** werden verwendet, um Abfragen zu den gespeicherten Dateien zu verarbeiten",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/",
+    "quote": "Beschreiben der Features und Funktionen des strukturierten Apache Spark-Streamings in Azure",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "notebook",
+  "en": "notebook",
+  "de": "Notebook",
+  "kind": "concept",
+  "rule": "keep-en",
+  "article": "das",
+  "avoid": [],
+  "variants": [
+   "Notizbuch"
+  ],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/3-data-ingestion-pipelines",
+    "quote": "**Fabric Notebooks** (unterstützt von Apache Spark) sind eine Code-first-Option für die Datenaufnahme",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/4-analytical-data-stores",
+    "quote": "ein in Azure Databricks ausgeführtes Notebook verwenden, um große Datenmengen zu verarbeiten",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "notebook → Notebook (Neuter)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "decided",
+  "note": null,
+  "decision": "Product UI and body text use Notebook; headings with Notizbuch are MT.",
+  "concerns": [
+   "concepts-2-15"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "batch-processing",
+  "en": "batch processing",
+  "de": "Batchverarbeitung",
+  "kind": "concept",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [
+   "Stapelverarbeitung"
+  ],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/2-batch-stream",
+    "quote": "Die **Batchverarbeitung**, bei der mehrere Datensätze erfasst und gespeichert werden, bevor sie in einem einzigen Vorgang gemeinsam verarbeitet werden",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "batch processing → Batchverarbeitung (Feminine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [
+   "concepts-2-16"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "stream-processing",
+  "en": "stream processing",
+  "de": "Streamverarbeitung",
+  "kind": "concept",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [
+   "Datenstromverarbeitung"
+  ],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/2-batch-stream",
+    "quote": "Die **Streamverarbeitung**, bei der eine Datenquelle fortlaufend überwacht und in Echtzeit verarbeitet wird, sobald neue Datenereignisse auftreten.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "decided",
+  "note": null,
+  "decision": "Most frequent form in the module; study guide keeps \"Streaming-\".",
+  "concerns": [
+   "concepts-2-17"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "streaming-data",
+  "en": "streaming data",
+  "de": "Streamingdaten",
+  "kind": "concept",
+  "rule": "official",
+  "article": null,
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/2-batch-stream",
+    "quote": "Die Streamingdatenverarbeitung ist in Szenarios nützlich, in denen kontinuierlich neue, dynamische Daten generiert werden.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Beschreiben Sie den Unterschied zwischen Batch- und Streamingdaten",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "real-time-analytics",
+  "en": "real-time analytics",
+  "de": "Echtzeitanalysen",
+  "kind": "concept",
+  "rule": "official",
+  "article": null,
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Beschreiben Sie Überlegungen zu Echtzeitdatenanalysen",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/",
+    "quote": "Lernen Sie die Grundlagen der Streamverarbeitung und die Dienste in Microsoft Azure kennen, die Sie zur Implementierung von Lösungen für Echtzeitanalysen nutzen können.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [
+   "concepts-2-18"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "event",
+  "en": "event",
+  "de": "Ereignis",
+  "kind": "concept",
+  "rule": "official",
+  "article": "das",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/3-explore-common-elements",
+    "quote": "Ein Ereignis generiert einige Daten.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/2-batch-stream",
+    "quote": "Datenereignisse aus einer Streamingdatenquelle werden in Echtzeit erfasst.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "event → Ereignis (Neuter)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "tumbling-window",
+  "en": "tumbling window",
+  "de": "rollierendes Fenster",
+  "kind": "concept",
+  "rule": "both",
+  "article": "das",
+  "avoid": [
+   "Sturzfenster",
+   "kippendes Fenster"
+  ],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/2-batch-stream",
+    "quote": "oder innerhalb eines rollierenden Zeitfensters (z. B. die letzten 30 Sekunden) empfangenen Daten.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/stream-analytics/stream-analytics-window-functions",
+    "quote": "## Rollierendes Fenster",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": "Heading forms (and Terminology); English shown because prose switches to English.",
+  "concerns": [
+   "concepts-2-19"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "hopping-window",
+  "en": "hopping window",
+  "de": "springendes Fenster",
+  "kind": "concept",
+  "rule": "both",
+  "article": "das",
+  "avoid": [
+   "Sturzfenster",
+   "kippendes Fenster"
+  ],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/stream-analytics/stream-analytics-window-functions",
+    "quote": "Gleitende Fenster, im Gegensatz zu kippenden oder springenden Fenstern, geben Ereignisse nur zu Zeitpunkten aus",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": "Heading forms (and Terminology); English shown because prose switches to English.",
+  "concerns": [
+   "concepts-2-19"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "sliding-window",
+  "en": "sliding window",
+  "de": "gleitendes Fenster",
+  "kind": "concept",
+  "rule": "both",
+  "article": "das",
+  "avoid": [
+   "Sturzfenster",
+   "kippendes Fenster"
+  ],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/stream-analytics/stream-analytics-window-functions",
+    "quote": "Gleitende Fenster, im Gegensatz zu kippenden oder springenden Fenstern, geben Ereignisse nur zu Zeitpunkten aus",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": "Heading forms (and Terminology); English shown because prose switches to English.",
+  "concerns": [
+   "concepts-2-19"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "session-window",
+  "en": "session window",
+  "de": "Sitzungsfenster",
+  "kind": "concept",
+  "rule": "both",
+  "article": "das",
+  "avoid": [
+   "Sturzfenster",
+   "kippendes Fenster"
+  ],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/stream-analytics/stream-analytics-window-functions",
+    "quote": "## Sitzungsfenster",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": "Heading forms (and Terminology); English shown because prose switches to English.",
+  "concerns": [
+   "concepts-2-19"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "data-model",
+  "en": "data model",
+  "de": "Datenmodell",
+  "kind": "concept",
+  "rule": "official",
+  "article": "das",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Beschreiben Sie die Merkmale von Datenmodellen in Power BI",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/2-describe-warehousing",
+    "quote": "**Analytisches Datenmodell**: Während Datenanalysten und Data Scientists direkt im analytischen Datenspeicher mit den Daten arbeiten können",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "data model → Datenmodell (Masculine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [
+   "concepts-2-20"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "measure",
+  "en": "measure",
+  "de": "Measure",
+  "kind": "concept",
+  "rule": "both",
+  "article": "das",
+  "avoid": [
+   "Maßnahme"
+  ],
+  "variants": [
+   "Kennzahl"
+  ],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/3-data-modeling",
+    "quote": "Es definiert die numerischen Werte, die Sie analysieren oder melden möchten, die als **Measures** bezeichnet werden, und die Entitäten, mit denen Sie sie aggregieren, die als **Dimensionen** bezeichnet werden.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/power-bi/transform-model/desktop-measures",
+    "quote": "Measures werden in einigen der am häufigsten verwendeten Datenanalysen verwendet.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "measure → Measure (no gender)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "decided",
+  "note": "Power BI shows \"Measure\"; some pages say \"Kennzahl\".",
+  "decision": "Body text and Terminology keep Measure; Kennzahl listed. Maßnahme is MT.",
+  "concerns": [
+   "concepts-2-21"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "calculated-column",
+  "en": "calculated column",
+  "de": "berechnete Spalte",
+  "kind": "concept",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/power-bi/transform-model/desktop-calculated-columns",
+    "quote": "Mit berechneten Spalten können Sie einer Tabelle, die bereits im Modell enthalten ist, neue Daten hinzufügen.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "calculated column → berechnete Spalte (Feminine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "hierarchy",
+  "en": "hierarchy",
+  "de": "Hierarchie",
+  "kind": "concept",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/3-data-modeling",
+    "quote": "**Hierarchien** ermöglichen es Ihnen, auf verschiedenen Ebenen einer Dimension durch aggregierte Werte nach oben oder unten zu navigieren.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "hierarchy → Hierarchie (Feminine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "relationship",
+  "en": "relationship",
+  "de": "Beziehung",
+  "kind": "concept",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/3-data-modeling",
+    "quote": "Verwenden Sie die **Model-Ansicht** in Power BI Desktop, um Beziehungen zwischen Fakten- und Dimensionstabellen zu erstellen",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/2-describe-warehousing",
+    "quote": "Ein semantisches Modell definiert Tabellen, Beziehungen, Hierarchien und Measures, die in DAX geschrieben wurden",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "relationship → Beziehung (Feminine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "report",
+  "en": "report",
+  "de": "Bericht",
+  "kind": "concept",
+  "rule": "official",
+  "article": "der",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/2-power-bi",
+    "quote": "Benutzer*innen können Berichte, Dashboards und Apps im Power BI-Dienst über einen Webbrowser oder auf mobilen Geräten mithilfe der **Power BI-App für Smartphones** nutzen.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/4-data-visualizations",
+    "quote": "Nachdem Sie ein Modell erstellt haben, können Sie damit Datenvisualisierungen generieren, die in einen Bericht einbezogen werden können.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "report → Bericht (Masculine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "dashboard",
+  "en": "dashboard",
+  "de": "Dashboard",
+  "kind": "concept",
+  "rule": "keep-en",
+  "article": "das",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/2-power-bi",
+    "quote": "Sie können auch Dashboards und Apps definieren, die verwandte Berichte an einem einzigen Ort bündeln, der einfach zu finden ist.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/2-batch-stream",
+    "quote": "sie in Form von Echtzeitdashboards und -visualisierungen darzustellen",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "dashboard → Dashboard (Neuter)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "visualization",
+  "en": "visualization",
+  "de": "Visualisierung",
+  "kind": "concept",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/4-data-visualizations",
+    "quote": "Power BI enthält ein umfangreiches Satz integrierter Visualisierungen, die mit benutzerdefinierten Visualisierungen und Visualisierungen von Drittanbietern erweitert werden können.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/power-bi/visuals/power-bi-visualizations-overview",
+    "quote": "Visualisierungen, auch als visuelle Elemente bezeichnet, sind die Bausteine von Power BI-Berichten.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "visual → Visualisierung (Feminine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [
+   "concepts-2-22"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "visual",
+  "en": "visual",
+  "de": "Visual",
+  "kind": "concept",
+  "rule": "keep-en",
+  "article": "das",
+  "avoid": [],
+  "variants": [
+   "visuelles Element",
+   "visuelles Objekt"
+  ],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/4-data-visualizations",
+    "quote": "Power BI enthält ein umfangreiches Satz integrierter Visualisierungen, die mit benutzerdefinierten Visualisierungen und Visualisierungen von Drittanbietern erweitert werden können.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/power-bi/visuals/power-bi-visualizations-overview",
+    "quote": "Visualisierungen, auch als visuelle Elemente bezeichnet, sind die Bausteine von Power BI-Berichten.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "visual → Visualisierung (Feminine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [
+   "concepts-2-22"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "bar-chart",
+  "en": "bar chart",
+  "de": "Balkendiagramm",
+  "kind": "concept",
+  "rule": "official",
+  "article": "das",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "bar chart → Balkendiagramm (Neuter)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "column-chart",
+  "en": "column chart",
+  "de": "Säulendiagramm",
+  "kind": "concept",
+  "rule": "official",
+  "article": "das",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/4-data-visualizations",
+    "quote": "Balken- und Säulendiagramme sind eine gute Möglichkeit, numerische Werte für diskrete Kategorien visuell zu vergleichen.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "column chart → Säulendiagramm (Neuter)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "line-chart",
+  "en": "line chart",
+  "de": "Liniendiagramm",
+  "kind": "concept",
+  "rule": "official",
+  "article": "das",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/4-data-visualizations",
+    "quote": "Liniendiagramme können auch verwendet werden, um kategorisierte Werte zu vergleichen",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "line chart → Liniendiagramm (Neuter)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "pie-chart",
+  "en": "pie chart",
+  "de": "Kreisdiagramm",
+  "kind": "concept",
+  "rule": "official",
+  "article": "das",
+  "avoid": [],
+  "variants": [
+   "Tortendiagramm"
+  ],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/4-data-visualizations",
+    "quote": "Kreisdiagramme werden häufig in Geschäftsberichten verwendet, um kategorische Werte als Anteile eines Gesamtwerts visuell zu vergleichen.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "pie chart → Kreisdiagramm (Neuter)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "scatter-plot",
+  "en": "scatter plot",
+  "de": "Punktdiagramm",
+  "kind": "concept",
+  "rule": "both",
+  "article": "das",
+  "avoid": [],
+  "variants": [
+   "Streudiagramm"
+  ],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/4-data-visualizations",
+    "quote": "## Punktdiagramme",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/power-bi/visuals/power-bi-visualizations-overview",
+    "quote": "### Streu-, Blasen- und Punktdiagramme",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": "Ambiguous German; always show English.",
+  "concerns": [
+   "concepts-2-23"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "map-visual",
+  "en": "map",
+  "de": "Karte",
+  "kind": "concept",
+  "rule": "both",
+  "article": "die",
+  "avoid": [],
+  "variants": [
+   "Kartendarstellung"
+  ],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/4-data-visualizations",
+    "quote": "Karten sind eine gute Möglichkeit, Werte für verschiedene geografische Gebiete oder Standorte visuell zu vergleichen.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "decided",
+  "note": "\"Karte\" means both the map and the card visual; the English name settles it.",
+  "decision": "Ambiguous German; always show English.",
+  "concerns": [
+   "concepts-2-23"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "card-visual",
+  "en": "card",
+  "de": "Karte",
+  "kind": "concept",
+  "rule": "both",
+  "article": "die",
+  "avoid": [],
+  "variants": [
+   "Kartenvisual"
+  ],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/4-data-visualizations",
+    "quote": "einzelne Textwerte in Karten können ein nützliches Mittel sein, um wichtige Zahlen oder Metriken darzustellen.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "card → Karte (Feminine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "decided",
+  "note": "\"Karte\" means both the map and the card visual; the English name settles it.",
+  "decision": "Ambiguous German; always show English.",
+  "concerns": [
+   "concepts-2-23"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "matrix-visual",
+  "en": "matrix",
+  "de": "Matrix",
+  "kind": "concept",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/power-bi/visuals/power-bi-visualizations-overview",
+    "quote": "### Matrixvisuals",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "matrix → Matrix (Feminine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "table-visual",
+  "en": "table visual",
+  "de": "Tabelle",
+  "kind": "concept",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/power-bi/visuals/power-bi-visualizations-overview",
+    "quote": "## Tabellen und Matrizen",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/4-data-visualizations",
+    "quote": "Tabellen sind nützlich, wenn zahlreiche zusammenhängende Werte angezeigt werden müssen",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "semantic-model",
+  "en": "semantic model",
+  "de": "Semantikmodell",
+  "kind": "concept",
+  "rule": "both",
+  "article": "das",
+  "avoid": [
+   "semantic-Modell"
+  ],
+  "variants": [
+   "semantisches Modell",
+   "Power BI-Semantikmodell"
+  ],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/2-power-bi",
+    "quote": "**Semantische Modelle**: Ein Semantikmodell definiert die Measures, Beziehungen und Hierarchien, auf denen Berichte basieren",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/power-bi/visuals/power-bi-visualizations-overview",
+    "quote": "aus Ihrem [Power BI-Semantikmodell](../connect-data/service-datasets-understand) in aussagekräftige Erkenntnisse",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "decided",
+  "note": null,
+  "decision": "Two German compounds in use; Semantikmodell matches the product compound form.",
+  "concerns": [
+   "concepts-2-24"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "workspace",
+  "en": "workspace",
+  "de": "Arbeitsbereich",
+  "kind": "concept",
+  "rule": "official",
+  "article": "der",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/2-describe-warehousing",
+    "quote": "Microsoft Fabric organisiert alle diese Ebenen in einem einzigen einheitlichen SaaS-Arbeitsbereich.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/2-power-bi",
+    "quote": "**Arbeitsbereiche**: freigegebene Umgebungen, in denen Teams an Berichten und **semantischen Modellen** in einem Browser zusammenarbeiten",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "workspace → Arbeitsbereich (Masculine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "tenant",
+  "en": "tenant",
+  "de": "Mandant",
+  "kind": "concept",
+  "rule": "official",
+  "article": "der",
+  "avoid": [
+   "Mieter"
+  ],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/fabric/admin/capacity-settings",
+    "quote": "Auf der Seite „Kapazitätseinstellungen“ wird eine Liste aller Kapazitäten in Ihrem [Mandanten](../enterprise/licenses#tenant) angezeigt.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/2-describe-warehousing",
+    "quote": "Speicher wird von **OneLake** bereitgestellt – OneLake – einem mandantenweiten Datensee, den jeder Fabric Workload teilt.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "tenant → Mandant (Masculine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [
+   "concepts-2-25"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "capacity",
+  "en": "capacity",
+  "de": "Kapazität",
+  "kind": "concept",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/fabric/admin/capacity-settings",
+    "quote": "# Verwalten Ihrer Fabric-Kapazität - Microsoft Fabric",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/2-power-bi",
+    "quote": "Copilot Funktionen erfordern einen Arbeitsbereich für eine kostenpflichtige Fabric Kapazität (F2 oder höher)",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "capacity → Kapazität (Feminine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "exam",
+  "en": "exam",
+  "de": "Prüfung",
+  "kind": "exam-term",
+  "rule": "official",
+  "article": "die",
+  "avoid": [
+   "Examen"
+  ],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Studienleitfaden für Prüfung DP-900: Datengrundlagen von Microsoft Azure",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/online-exams",
+    "quote": "Online-Prüfungen sind in den meisten Ländern/Regionen verfügbar.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": "Study guide uses Prüfung.",
+  "concerns": [
+   "exam-phrases-4"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "study-guide",
+  "en": "study guide",
+  "de": "Studienleitfaden",
+  "kind": "exam-term",
+  "rule": "official",
+  "article": "der",
+  "avoid": [
+   "Kursleitfaden"
+  ],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Studienleitfaden für Prüfung DP-900: Datengrundlagen von Microsoft Azure",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [
+   "exam-phrases-5"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "skills-measured",
+  "en": "skills measured",
+  "de": "gemessene Fähigkeiten",
+  "kind": "exam-term",
+  "rule": "official",
+  "article": null,
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "## Ab dem 21. Juli 2026 gemessene Fähigkeiten",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": "Heading wording of the German study guide.",
+  "concerns": [
+   "exam-phrases-6"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "practice-assessment",
+  "en": "practice assessment",
+  "de": "Übungsbewertung",
+  "kind": "exam-term",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Eine neue Funktion zur Übungsbewertung ist im AI Skills Navigator verfügbar",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/support/exam-duration-exam-experience",
+    "quote": "## Eine Übungsprüfung ablegen ... Übungsbewertungen auf Learn",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [
+   "exam-phrases-8"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "passing-score",
+  "en": "passing score",
+  "de": "Mindestpunktzahl",
+  "kind": "exam-term",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Zum Bestehen ist eine Mindestpunktzahl von 700 erforderlich.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "certification",
+  "en": "certification",
+  "de": "Zertifizierung",
+  "kind": "exam-term",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/azure-data-fundamentals/",
+    "quote": "Mit dieser Zertifizierung können Sie Ihr Wissen über die wichtigsten Datenkonzepte ... unter Beweis stellen.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "certification → Zertifizierung (Feminine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "case-study",
+  "en": "case study",
+  "de": "Fallstudie",
+  "kind": "exam-term",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/support/exam-duration-exam-experience",
+    "quote": "### Fallstudien (1:13)",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "case study → Fallstudie (Feminine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "drag-and-drop",
+  "en": "drag and drop",
+  "de": "Drag & Drop",
+  "kind": "exam-term",
+  "rule": "keep-en",
+  "article": "das",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/support/exam-duration-exam-experience",
+    "quote": "### Drag and Drop (Ziehen und Ablegen) (0:37)",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "drag and drop → Drag & Drop (no gender)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "certification-name",
+  "en": "Microsoft Certified: Azure Data Fundamentals",
+  "de": "Microsoft Certified: Azure Data Fundamentals",
+  "kind": "exam-term",
+  "rule": "keep-en",
+  "article": null,
+  "avoid": [],
+  "variants": [
+   "Microsoft zertifiziert: Grundlagen zu Azure-Daten"
+  ],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/azure-data-fundamentals/",
+    "quote": "Mit dieser Zertifizierung können Sie Ihr Wissen über die wichtigsten Datenkonzepte ... unter Beweis stellen.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "certification → Zertifizierung (Feminine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "decided",
+  "note": "The credential keeps its English name; the German certification page translates it.",
+  "decision": "German pages give three different names; the credential itself is issued in English.",
+  "concerns": [
+   "exam-phrases-11"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "exam-title",
+  "en": "Exam DP-900: Microsoft Azure Data Fundamentals",
+  "de": "Prüfung DP-900: Datengrundlagen von Microsoft Azure",
+  "kind": "exam-term",
+  "rule": "both",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/azure-data-fundamentals/",
+    "quote": "Mit dieser Zertifizierung können Sie Ihr Wissen über die wichtigsten Datenkonzepte ... unter Beweis stellen.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "Microsoft Terminology Collection, GERMAN.tbx (download.microsoft.com, retrieved 2026-12-09)",
+    "quote": "certification → Zertifizierung (Feminine)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "decided",
+  "note": null,
+  "decision": "Title from the German study guide H1 (quoted in STATUS.md, step 0).",
+  "concerns": [
+   "exam-phrases-11"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "hot-area",
+  "en": "hot area",
+  "de": "Heißer Bereich",
+  "kind": "exam-term",
+  "rule": "both",
+  "article": null,
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/support/exam-duration-exam-experience",
+    "quote": "### Heißer Bereich (0:17)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "decided",
+  "note": null,
+  "decision": "Only source is a machine-translated video heading; kept because it is the only German name, English shown.",
+  "concerns": [
+   "exam-phrases-2"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "build-list",
+  "en": "build list",
+  "de": "Buildliste",
+  "kind": "exam-term",
+  "rule": "both",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/support/exam-duration-exam-experience",
+    "quote": "### Buildliste (0:45)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "decided",
+  "note": null,
+  "decision": "Only German source (video heading); English shown.",
+  "concerns": [
+   "exam-phrases-3"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "mark-for-review",
+  "en": "Mark for review",
+  "de": "zur Überprüfung markieren",
+  "kind": "exam-term",
+  "rule": "both",
+  "article": null,
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/support/exam-duration-exam-experience",
+    "quote": "Sie erfahren, wie Sie zwischen den Seiten navigieren ... wie Sie Fragen zur Überprüfung markieren und wie Sie Kommentare hinterlassen.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "decided",
+  "note": null,
+  "decision": "The German exam UI is not publicly viewable; the exam demo exists only in English.",
+  "concerns": [
+   "exam-phrases-9"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "multiple-choice",
+  "en": "multiple choice",
+  "de": "Multiple Choice",
+  "kind": "exam-term",
+  "rule": "keep-en",
+  "article": null,
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/support/exam-duration-exam-experience",
+    "quote": "### Mehrfachauswahl (0:37)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "decided",
+  "note": null,
+  "decision": "Common German usage; \"Mehrfachauswahl\" means multi-select, see multi-select.",
+  "concerns": [
+   "exam-phrases-10"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "multi-select",
+  "en": "multiple selection",
+  "de": "Mehrfachauswahl",
+  "kind": "exam-term",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/support/exam-duration-exam-experience",
+    "quote": "### Mehrfachauswahl (0:37)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "decided",
+  "note": null,
+  "decision": "Attested on the German exam-experience page as a question-type heading.",
+  "concerns": [
+   "exam-phrases-10"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "select-two",
+  "en": "(Select TWO.)",
+  "de": "(Wähle ZWEI aus.)",
+  "kind": "exam-phrase",
+  "rule": "official",
+  "article": null,
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [],
+  "status": "decided",
+  "note": null,
+  "decision": "The German exam UI is not publicly viewable; the exam demo exists only in English. Own wording in du form; the schema test builds its German pattern from these.",
+  "concerns": [
+   "exam-phrases-1"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "select-three",
+  "en": "(Select THREE.)",
+  "de": "(Wähle DREI aus.)",
+  "kind": "exam-phrase",
+  "rule": "official",
+  "article": null,
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [],
+  "status": "decided",
+  "note": null,
+  "decision": "The German exam UI is not publicly viewable; the exam demo exists only in English. Own wording in du form; the schema test builds its German pattern from these.",
+  "concerns": [
+   "exam-phrases-1"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "each-correct-selection",
+  "en": "Each correct selection is worth one point.",
+  "de": "Jede richtige Auswahl ist einen Punkt wert.",
+  "kind": "exam-phrase",
+  "rule": "official",
+  "article": null,
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [],
+  "status": "decided",
+  "note": null,
+  "decision": "The German exam UI is not publicly viewable; the exam demo exists only in English. Own wording in du form; the schema test builds its German pattern from these.",
+  "concerns": [
+   "exam-phrases-1"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "each-correct-match",
+  "en": "Each correct match is worth one point.",
+  "de": "Jede richtige Zuordnung ist einen Punkt wert.",
+  "kind": "exam-phrase",
+  "rule": "official",
+  "article": null,
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [],
+  "status": "decided",
+  "note": null,
+  "decision": "The German exam UI is not publicly viewable; the exam demo exists only in English. Own wording in du form; the schema test builds its German pattern from these.",
+  "concerns": [
+   "exam-phrases-1"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "complete-the-sentence",
+  "en": "Select the answer that correctly completes the sentence.",
+  "de": "Wähle die Antwort, die den Satz richtig vervollständigt.",
+  "kind": "exam-phrase",
+  "rule": "official",
+  "article": null,
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [],
+  "status": "decided",
+  "note": null,
+  "decision": "The German exam UI is not publicly viewable; the exam demo exists only in English. Own wording in du form; the schema test builds its German pattern from these.",
+  "concerns": [
+   "exam-phrases-1"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "yes-no",
+  "en": "Yes / No",
+  "de": "Ja / Nein",
+  "kind": "exam-phrase",
+  "rule": "official",
+  "article": null,
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [],
+  "status": "decided",
+  "note": null,
+  "decision": "The German exam UI is not publicly viewable; the exam demo exists only in English. Own wording in du form; the schema test builds its German pattern from these.",
+  "concerns": [
+   "exam-phrases-1"
+  ],
+  "updated": "2026-12-09"
+ }
+]

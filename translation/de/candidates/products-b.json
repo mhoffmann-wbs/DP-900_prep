@@ -1,0 +1,122 @@
+[
+ {
+  "id": "azure-data-factory",
+  "en": "Azure Data Factory",
+  "url": "https://learn.microsoft.com/de-de/azure/data-factory/introduction"
+ },
+ {
+  "id": "azure-databricks",
+  "en": "Azure Databricks",
+  "url": "https://learn.microsoft.com/de-de/azure/databricks/introduction/"
+ },
+ {
+  "id": "azure-synapse-analytics",
+  "en": "Azure Synapse Analytics",
+  "url": "https://learn.microsoft.com/de-de/azure/synapse-analytics/overview-what-is"
+ },
+ {
+  "id": "azure-data-explorer",
+  "en": "Azure Data Explorer",
+  "url": "https://learn.microsoft.com/de-de/azure/data-explorer/data-explorer-overview"
+ },
+ {
+  "id": "microsoft-purview",
+  "en": "Microsoft Purview",
+  "url": "https://learn.microsoft.com/de-de/purview/purview"
+ },
+ {
+  "id": "microsoft-fabric",
+  "en": "Microsoft Fabric",
+  "url": "https://learn.microsoft.com/de-de/fabric/fundamentals/microsoft-fabric-overview"
+ },
+ {
+  "id": "onelake",
+  "en": "OneLake",
+  "url": "https://learn.microsoft.com/de-de/fabric/onelake/onelake-overview"
+ },
+ {
+  "id": "fabric-lakehouse",
+  "en": "Fabric Lakehouse",
+  "url": "https://learn.microsoft.com/de-de/fabric/data-engineering/lakehouse-overview"
+ },
+ {
+  "id": "fabric-warehouse",
+  "en": "Fabric Warehouse",
+  "url": "https://learn.microsoft.com/de-de/fabric/data-warehouse/data-warehousing"
+ },
+ {
+  "id": "fabric-data-factory",
+  "en": "Data Factory in Microsoft Fabric",
+  "url": "https://learn.microsoft.com/de-de/fabric/data-factory/data-factory-overview"
+ },
+ {
+  "id": "fabric-mirroring",
+  "en": "Mirroring in Microsoft Fabric",
+  "url": "https://learn.microsoft.com/de-de/fabric/mirroring/overview"
+ },
+ {
+  "id": "onelake-shortcuts",
+  "en": "OneLake shortcuts",
+  "url": "https://learn.microsoft.com/de-de/fabric/onelake/onelake-shortcuts"
+ },
+ {
+  "id": "fabric-real-time-intelligence",
+  "en": "Real-Time Intelligence",
+  "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/overview"
+ },
+ {
+  "id": "fabric-eventstream",
+  "en": "Eventstream",
+  "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/event-streams/overview"
+ },
+ {
+  "id": "fabric-eventhouse",
+  "en": "Eventhouse",
+  "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/eventhouse"
+ },
+ {
+  "id": "fabric-real-time-hub",
+  "en": "Real-Time hub",
+  "url": "https://learn.microsoft.com/de-de/fabric/real-time-hub/real-time-hub-overview"
+ },
+ {
+  "id": "fabric-activator",
+  "en": "Activator",
+  "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/data-activator/activator-introduction"
+ },
+ {
+  "id": "fabric-real-time-dashboards",
+  "en": "Real-Time Dashboards",
+  "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/dashboard-real-time-create"
+ },
+ {
+  "id": "azure-stream-analytics",
+  "en": "Azure Stream Analytics",
+  "url": "https://learn.microsoft.com/de-de/azure/stream-analytics/stream-analytics-introduction"
+ },
+ {
+  "id": "azure-event-hubs",
+  "en": "Azure Event Hubs",
+  "url": "https://learn.microsoft.com/de-de/azure/event-hubs/event-hubs-about"
+ },
+ {
+  "id": "azure-iot-hub",
+  "en": "Azure IoT Hub",
+  "url": "https://learn.microsoft.com/de-de/azure/iot-hub/iot-concepts-and-iot-hub"
+ },
+ {
+  "id": "power-bi",
+  "en": "Power BI",
+  "url": "https://learn.microsoft.com/de-de/power-bi/fundamentals/power-bi-overview"
+ },
+ {
+  "id": "power-bi-desktop",
+  "en": "Power BI Desktop",
+  "url": "https://learn.microsoft.com/de-de/power-bi/fundamentals/desktop-getting-started"
+ },
+ {
+  "id": "power-bi-service",
+  "en": "Power BI service",
+  "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/2-power-bi"
+ }
+]

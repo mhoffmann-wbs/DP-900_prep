@@ -15,7 +15,9 @@
     "content:status": "node scripts/content-status.ts",
     "content:quality": "node scripts/content-quality.ts",
     "content:links": "node scripts/content-links.ts",
-    "content:sql": "node scripts/content-sql.ts"
+    "content:sql": "node scripts/content-sql.ts",
+    "i18n:check": "node scripts/i18n-check.ts",
+    "i18n:glossary": "python3 scripts/i18n/build-glossary-de.py"
   },
   "dependencies": {
     "@electric-sql/pglite": "0.5.16",

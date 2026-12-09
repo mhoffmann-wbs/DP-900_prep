@@ -1,0 +1,508 @@
+[
+ {
+  "en": "Each correct selection is worth one point.",
+  "id": "each-correct-selection",
+  "findings": [
+   {
+    "de": "Wenn für eine Frage mehr als ein Punkt vergeben wird, wird dies in der Frage angegeben.",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/exam-scoring-reports",
+    "quote": "Wenn für eine Frage mehr als ein Punkt vergeben wird, wird dies in der Frage angegeben.",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "unclear",
+  "article": null,
+  "plural": null,
+  "suggested": null,
+  "confidence": "low",
+  "note": "No German source found: instruction text only appears inside the exam UI (sandbox mscertdemo.starttest.com is JavaScript, not readable by fetch; AI Skills Navigator practice assessment also a JS app, de-de Learn practice page returned only a title). Only descriptive scoring prose found; not the exam wording."
+ },
+ {
+  "en": "(Select TWO.) / (Choose two.)",
+  "id": "select-two",
+  "findings": [],
+  "rule": "unclear",
+  "article": null,
+  "plural": null,
+  "suggested": null,
+  "confidence": "low",
+  "note": "No German source found: instruction text only appears inside the exam UI (sandbox mscertdemo.starttest.com is JavaScript, not readable by fetch; AI Skills Navigator practice assessment also a JS app, de-de Learn practice page returned only a title). TBX has 'select' -> Auswählen/markieren and 'choose' -> auswählen, no instruction sentence."
+ },
+ {
+  "en": "Yes / No (statement series)",
+  "id": "yes-no",
+  "findings": [
+   {
+    "de": "Ja / Nein",
+    "url": "TBX",
+    "quote": "TBX: yes -> Ja, no -> Nein; statement -> Anweisung (Feminine) / Auszug",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "official",
+  "article": null,
+  "plural": null,
+  "suggested": "Ja / Nein",
+  "confidence": "low",
+  "note": "Only single words from TBX; no exam-UI wording found. 'Anweisung' in TBX is the SQL/code sense."
+ },
+ {
+  "en": "NOTE: Each correct match is worth one point.",
+  "id": "note-each-correct-match",
+  "findings": [],
+  "rule": "unclear",
+  "article": null,
+  "plural": null,
+  "suggested": null,
+  "confidence": "low",
+  "note": "No German source found: instruction text only appears inside the exam UI (sandbox mscertdemo.starttest.com is JavaScript, not readable by fetch; AI Skills Navigator practice assessment also a JS app, de-de Learn practice page returned only a title)."
+ },
+ {
+  "en": "Select the answer that correctly completes the sentence.",
+  "id": "select-answer-completes-sentence",
+  "findings": [],
+  "rule": "unclear",
+  "article": null,
+  "plural": null,
+  "suggested": null,
+  "confidence": "low",
+  "note": "No German source found: instruction text only appears inside the exam UI (sandbox mscertdemo.starttest.com is JavaScript, not readable by fetch; AI Skills Navigator practice assessment also a JS app, de-de Learn practice page returned only a title)."
+ },
+ {
+  "en": "drag and drop",
+  "id": "drag-and-drop",
+  "findings": [
+   {
+    "de": "Drag and Drop (Ziehen und Ablegen)",
+    "url": "https://learn.microsoft.com/de-de/credentials/support/exam-duration-exam-experience",
+    "quote": "### Drag and Drop (Ziehen und Ablegen) (0:37)",
+    "sourceRank": 3
+   },
+   {
+    "de": "Drag & Drop",
+    "url": "TBX GERMAN.tbx",
+    "quote": "TBX: drag and drop -> 'Drag &amp; Drop' (no gender noted)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "keep-en",
+  "article": "das",
+  "plural": null,
+  "suggested": "Drag and Drop",
+  "confidence": "high",
+  "note": "Heading keeps English with German gloss in brackets; TBX keeps English too. Verbs: ziehen / ablegen (TBX)."
+ },
+ {
+  "en": "hot area",
+  "id": "hot-area",
+  "findings": [
+   {
+    "de": "Heißer Bereich",
+    "url": "https://learn.microsoft.com/de-de/credentials/support/exam-duration-exam-experience",
+    "quote": "### Heißer Bereich (0:17)",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "official",
+  "article": null,
+  "plural": null,
+  "suggested": "Heißer Bereich",
+  "confidence": "low",
+  "note": "Machine-translation looking (Step 0 flagged). Not in TBX. Only a video heading, no prose use."
+ },
+ {
+  "en": "build list",
+  "id": "build-list",
+  "findings": [
+   {
+    "de": "Buildliste",
+    "url": "https://learn.microsoft.com/de-de/credentials/support/exam-duration-exam-experience",
+    "quote": "### Buildliste (0:45)",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "official",
+  "article": null,
+  "plural": null,
+  "suggested": "Buildliste",
+  "confidence": "low",
+  "note": "Looks machine-translated ('Build' left, 'Liste' added). Video heading only. Not in TBX."
+ },
+ {
+  "en": "case study",
+  "id": "case-study",
+  "findings": [
+   {
+    "de": "Fallstudien",
+    "url": "https://learn.microsoft.com/de-de/credentials/support/exam-duration-exam-experience",
+    "quote": "### Fallstudien (1:13)",
+    "sourceRank": 3
+   },
+   {
+    "de": "Fallstudie",
+    "url": "https://learn.microsoft.com/de-de/credentials/support/exam-duration-exam-experience",
+    "quote": "Sie können während Fallstudien Pausen machen, können aber dann nicht zu den Fragen zurückkehren, die vor der Pause gestellt wurden.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Fallstudie",
+    "url": "https://download.microsoft.com/download/b/2/d/b2db7a7c-8d33-47f3-b2c1-ee5e6445cf45/MicrosoftTermCollection.zip (GERMAN.tbx)",
+    "quote": "TBX: case study -> Fallstudie (Feminine)",
+    "sourceRank": 2
+   },
+   {
+    "de": "Fallstudien",
+    "url": "https://learn.microsoft.com/de-de/credentials/support/exam-duration-exam-experience",
+    "quote": "Das Examen kann beispielsweise andere Fragestellungen, mehrere Fallstudien und Labs beinhalten.",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": "Fallstudien",
+  "suggested": "Fallstudie",
+  "confidence": "high",
+  "note": "Consistent across sources and TBX."
+ },
+ {
+  "en": "multiple choice",
+  "id": "multiple-choice",
+  "findings": [
+   {
+    "de": "Mehrfachauswahl",
+    "url": "https://learn.microsoft.com/de-de/credentials/support/exam-duration-exam-experience",
+    "quote": "### Mehrfachauswahl (0:37)",
+    "sourceRank": 3
+   },
+   {
+    "de": "Mehrfachauswahl",
+    "url": "https://download.microsoft.com/download/b/2/d/b2db7a7c-8d33-47f3-b2c1-ee5e6445cf45/MicrosoftTermCollection.zip (GERMAN.tbx)",
+    "quote": "TBX has 'Mehrfachauswahl' as a German term (list box for multiple selection / entry); no exact 'multiple choice' entry",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": null,
+  "suggested": "Mehrfachauswahl",
+  "confidence": "medium",
+  "note": "Heading in exam-experience page. 'Mehrfachauswahl' literally means multiple selection, so it may name the multi-select type rather than 'multiple choice' generally; unconfirmed."
+ },
+ {
+  "en": "review screen",
+  "id": "review-screen",
+  "findings": [
+   {
+    "de": "Überprüfungsbildschirm",
+    "url": "https://learn.microsoft.com/de-de/credentials/support/exam-duration-exam-experience",
+    "quote": "### Überprüfungsbildschirm (1:36)",
+    "sourceRank": 3
+   },
+   {
+    "de": "Aktiver Bildschirm",
+    "url": "https://learn.microsoft.com/de-de/credentials/support/exam-duration-exam-experience",
+    "quote": "### Aktiver Bildschirm (0:44)",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "official",
+  "article": "der",
+  "plural": null,
+  "suggested": "Überprüfungsbildschirm",
+  "confidence": "medium",
+  "note": "Heading only. The page also lists 'Aktiver Bildschirm' (likely 'active screen' type, not the review screen)."
+ },
+ {
+  "en": "Mark for review",
+  "id": "mark-for-review",
+  "findings": [
+   {
+    "de": "zur Überprüfung markieren",
+    "url": "https://learn.microsoft.com/de-de/credentials/support/exam-duration-exam-experience",
+    "quote": "Sie erfahren, wie Sie zwischen den Seiten navigieren ... wie Sie Fragen zur Überprüfung markieren und wie Sie Kommentare hinterlassen.",
+    "sourceRank": 3
+   },
+   {
+    "de": "zur Überprüfung gekennzeichnet",
+    "url": "https://learn.microsoft.com/de-de/credentials/support/exam-duration-exam-experience",
+    "quote": "auch wenn sie nicht beantwortet oder zur Überprüfung gekennzeichnet sind.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Mark review",
+    "url": "https://learn.microsoft.com/de-de/credentials/support/exam-duration-exam-experience",
+    "quote": "### Mark review (0:33)",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "official",
+  "article": null,
+  "plural": null,
+  "suggested": "zur Überprüfung markieren",
+  "confidence": "medium",
+  "note": "Verb phrase in prose; heading left in English ('Mark review'). 'markieren' vs 'kennzeichnen' vary. Button label in German exam UI not seen."
+ },
+ {
+  "en": "exam",
+  "id": "exam",
+  "findings": [
+   {
+    "de": "Prüfung",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/online-exams",
+    "quote": "Online-Prüfungen sind in den meisten Ländern/Regionen verfügbar.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Examen",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Stellen Sie Ihr Wissen mit Übungsfragen auf die Probe, um sich auf das Examen vorzubereiten.",
+    "sourceRank": 1
+   },
+   {
+    "de": "Examen",
+    "url": "https://learn.microsoft.com/de-de/credentials/support/exam-duration-exam-experience",
+    "quote": "Wenn Sie die Prüfung nicht in der vorgesehenen Zeit ... Das Examen kann beispielsweise andere Fragestellungen, mehrere Fallstudien und Labs beinhalten.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Prüfung",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Studienleitfaden für Prüfung DP-900: Datengrundlagen von Microsoft Azure",
+    "sourceRank": 1
+   },
+   {
+    "de": "Prüfungsdauer / Examenszeit",
+    "url": "https://learn.microsoft.com/de-de/credentials/support/exam-duration-exam-experience",
+    "quote": "Die Prüfungszeit variiert ... die Examensuhr während Ihrer Pausen weiterläuft",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": "Prüfungen",
+  "suggested": "Prüfung",
+  "confidence": "medium",
+  "note": "Both 'Prüfung' and 'Examen' used, often in the same paragraph. Prüfung dominates (titles, headings, scoring page). Not a conflict of meaning, an inconsistency."
+ },
+ {
+  "en": "study guide",
+  "id": "study-guide",
+  "findings": [
+   {
+    "de": "Studienleitfaden",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Studienleitfaden für Prüfung DP-900: Datengrundlagen von Microsoft Azure",
+    "sourceRank": 1
+   },
+   {
+    "de": "Kursleitfaden",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Dieser Kursleitfaden soll Ihnen helfen zu verstehen, was Sie bei der Prüfung erwartet.",
+    "sourceRank": 1
+   },
+   {
+    "de": "Kursleitfaden",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/azure-data-fundamentals/",
+    "quote": "[Kursleitfaden zum Examen DP-900]",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "official",
+  "article": "der",
+  "plural": null,
+  "suggested": "Studienleitfaden",
+  "confidence": "medium",
+  "note": "Title says Studienleitfaden, body and cert page say Kursleitfaden."
+ },
+ {
+  "en": "skills measured",
+  "id": "skills-measured",
+  "findings": [
+   {
+    "de": "Ab dem 21. Juli 2026 gemessene Fähigkeiten",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "## Ab dem 21. Juli 2026 gemessene Fähigkeiten",
+    "sourceRank": 1
+   },
+   {
+    "de": "bewerteten Fertigkeiten",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Die Aufzählungspunkte die den bewerteten Fertigkeiten folgen, sollen veranschaulichen, wie wir die jeweilige Fähigkeit bewerten.",
+    "sourceRank": 1
+   },
+   {
+    "de": "Qualifikationen auf einen Blick",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "### Qualifikationen auf einen Blick",
+    "sourceRank": 1
+   },
+   {
+    "de": "Qualifikationsbereich",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/exam-scoring-reports",
+    "quote": "Balkendiagramm zur Veranschaulichung der Leistung in den einzelnen Qualifikationsbereichen",
+    "sourceRank": 3
+   },
+   {
+    "de": "Bewertet für diese Prüfung",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/azure-data-fundamentals/",
+    "quote": "Bewertet für diese Prüfung",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "official",
+  "article": null,
+  "plural": null,
+  "suggested": null,
+  "confidence": "low",
+  "note": "Four wordings (Fähigkeiten, Fertigkeiten, Qualifikationen, Qualifikationsbereiche) in one guide. TBX has skill -> Fähigkeit, Fertigkeit, Qualifikation. Do not pick; concern."
+ },
+ {
+  "en": "objective / skill area",
+  "id": "objective-skill-area",
+  "findings": [
+   {
+    "de": "Qualifikationsbereich",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "| Qualifikationsbereich vor dem 21. Juli 2026 | Qualifikationsbereich ab dem 21. Juli 2026 | Change |",
+    "sourceRank": 1
+   },
+   {
+    "de": "Ziele",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Danach folgen die Ziele innerhalb jeder Gruppe.",
+    "sourceRank": 1
+   },
+   {
+    "de": "Ziel",
+    "url": "https://download.microsoft.com/download/b/2/d/b2db7a7c-8d33-47f3-b2c1-ee5e6445cf45/MicrosoftTermCollection.zip (GERMAN.tbx)",
+    "quote": "TBX: objective -> Ziel (Feminine/Neuter listed), Thema, Objective",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "official",
+  "article": null,
+  "plural": null,
+  "suggested": null,
+  "confidence": "low",
+  "note": "Guide uses 'Ziele' for bullets, 'Qualifikationsbereich' for the tables; group headings are plain sentences. The English 'objective' (group) has no stable German label."
+ },
+ {
+  "en": "passing score",
+  "id": "passing-score",
+  "findings": [
+   {
+    "de": "Mindestpunktzahl von 700",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Zum Bestehen ist eine Mindestpunktzahl von 700 erforderlich.",
+    "sourceRank": 1
+   },
+   {
+    "de": "Ab einer Punktzahl von 700 ist eine Prüfung bestanden",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/exam-scoring-reports",
+    "quote": "Ab einer Punktzahl von 700 ist eine Prüfung bestanden.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Erforderliche Ergebnisse zum Bestehen von Prüfungen",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/exam-scoring-reports",
+    "quote": "## Erforderliche Ergebnisse zum Bestehen von Prüfungen",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": null,
+  "suggested": "Mindestpunktzahl (zum Bestehen)",
+  "confidence": "medium",
+  "note": "No fixed noun; 'Mindestpunktzahl' (study guide) and 'Punktzahl' used. 'Bestehensergebnis' not found."
+ },
+ {
+  "en": "practice assessment",
+  "id": "practice-assessment",
+  "findings": [
+   {
+    "de": "Übungsbewertung",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Eine neue Funktion zur Übungsbewertung ist im AI Skills Navigator verfügbar",
+    "sourceRank": 1
+   },
+   {
+    "de": "Kostenlose Trainingsbewertung",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "[Kostenlose Trainingsbewertung]",
+    "sourceRank": 1
+   },
+   {
+    "de": "Praxisbewertung",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Praxisbewertung starten",
+    "sourceRank": 1
+   },
+   {
+    "de": "Legacy Practice Assessment",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Sie können auch das Legacy Practice Assessment auf Microsoft Learn ... nutzen.",
+    "sourceRank": 1
+   },
+   {
+    "de": "Übungsprüfung / Übungsassessment",
+    "url": "https://learn.microsoft.com/de-de/credentials/support/exam-duration-exam-experience",
+    "quote": "## Eine Übungsprüfung ablegen ... Übungsbewertungen auf Learn",
+    "sourceRank": 3
+   },
+   {
+    "de": "Praxistests",
+    "url": "https://learn.microsoft.com/de-de/credentials/support/exam-duration-exam-experience",
+    "quote": "Praxistests für MOS-Prüfungen",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": null,
+  "suggested": "Übungsbewertung",
+  "confidence": "medium",
+  "note": "Many variants even on one page; 'Übungsbewertung' is the page title of the de-de assessment page."
+ },
+ {
+  "en": "certification",
+  "id": "certification",
+  "findings": [
+   {
+    "de": "Zertifizierung",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/azure-data-fundamentals/",
+    "quote": "Mit dieser Zertifizierung können Sie Ihr Wissen über die wichtigsten Datenkonzepte ... unter Beweis stellen.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Zertifizierung",
+    "url": "https://download.microsoft.com/download/b/2/d/b2db7a7c-8d33-47f3-b2c1-ee5e6445cf45/MicrosoftTermCollection.zip (GERMAN.tbx)",
+    "quote": "TBX: certification -> Zertifizierung (Feminine)",
+    "sourceRank": 2
+   },
+   {
+    "de": "Leistungsnachweis",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/azure-data-fundamentals/",
+    "quote": "Sie haben diesen Leistungsnachweis erworben.",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": "Zertifizierungen",
+  "suggested": "Zertifizierung",
+  "confidence": "high",
+  "note": "'Leistungsnachweis' = credential (umbrella term), not certification. Cert name varies: 'Microsoft zertifiziert: Grundlagen zu Azure-Daten' (page title) vs. 'Microsoft Certified: Azure Data Fundamentals' (study guide link)."
+ },
+ {
+  "en": "__microsoft-terminology-collection__",
+  "id": "microsoft-terminology-collection",
+  "findings": [],
+  "rule": "unclear",
+  "article": null,
+  "plural": null,
+  "suggested": null,
+  "confidence": "high",
+  "note": "EXISTS. Page https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology (updated 2024-05-02): says terminology for ~100 languages can be searched via a Power BI report (msit.powerbi.com, link in page) and downloaded as .tbx (TBX, industry-standard exchange format) from Microsoft Download Center: https://download.microsoft.com/download/b/2/d/b2db7a7c-8d33-47f3-b2c1-ee5e6445cf45/MicrosoftTermCollection.zip . No sign-in needed: curl returned HTTP 200, 176,156,561 bytes, Last-Modified 2025-02-06; zip holds 111 per-language .tbx files incl. GERMAN.tbx (46 MB, header says 'Microsoft Terminology Collection Export', file dates 2024-06-11), no licence/readme file inside the zip and the Learn page states no licence terms (check the Download Center page before redistributing; do not copy the file into the repo). German is available: 57,982 entries; each has en-US term, definition, German term with grammaticalGender (Masculine/Feminine/Neuter), number, geographicalUsage (DEU etc.). Coverage is generic UI/IT terms, NOT exam phrases: found Fallstudie, Zertifizierung, Drag & Drop, Ja/Nein; absent: hot area, build list, review screen, passing score, study guide, exam. Local copy kept outside repo in scratchpad: /private/tmp/claude-501/s/568657995920/scratchpad/tc/GERMAN.tbx (lookup script ../q.py). Recommend the other verifier batches grep it for gender and standard terms. Python -I with regex over the single-line XML works."
+ }
+]

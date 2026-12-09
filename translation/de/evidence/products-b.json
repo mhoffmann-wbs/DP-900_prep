@@ -1,0 +1,746 @@
+[
+ {
+  "en": "Azure Data Factory",
+  "id": "azure-data-factory",
+  "findings": [
+   {
+    "de": "Azure Data Factory",
+    "url": "https://learn.microsoft.com/de-de/azure/data-factory/introduction",
+    "quote": "Azure Data Factory ist ein spezieller verwalteter Clouddienst für diese komplexen Hybridprojekte für Extrahieren, Transformieren, Laden (ETL), Extrahieren, Laden, Transformieren (ELT) und Datenintegration.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Azure Data Factory",
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/3-data-ingestion-pipelines",
+    "quote": "Azure Data Factory",
+    "sourceRank": 4
+   }
+  ],
+  "rule": "keep-en",
+  "article": "der",
+  "plural": null,
+  "suggested": "Azure Data Factory",
+  "confidence": "high",
+  "note": "Name kept in English everywhere. Article not visible in a clear sentence; 'der Dienst' is implied, not shown."
+ },
+ {
+  "en": "Azure Databricks",
+  "id": "azure-databricks",
+  "findings": [
+   {
+    "de": "Azure Databricks",
+    "url": "https://learn.microsoft.com/de-de/azure/databricks/introduction/",
+    "quote": "Azure Databricks ist eine einheitliche, offene Analyseplattform zum Erstellen, Bereitstellung, Teilen und Verwalten von Daten, Analysen und KI-Lösungen der Unternehmensklasse in großem Maßstab.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Azure Databricks",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Beschreiben Microsoft Cloud Services für umfangreiche Analysen, einschließlich Azure Databricks und Microsoft Fabric",
+    "sourceRank": 1
+   }
+  ],
+  "rule": "keep-en",
+  "article": null,
+  "plural": null,
+  "suggested": "Azure Databricks",
+  "confidence": "high",
+  "note": "Kept in English, also in study guide."
+ },
+ {
+  "en": "Azure Synapse Analytics",
+  "id": "azure-synapse-analytics",
+  "findings": [
+   {
+    "de": "Azure Synapse Analytics",
+    "url": "https://learn.microsoft.com/de-de/azure/synapse-analytics/overview-what-is",
+    "quote": "Azure Synapse ist ein integrierter Unternehmensanalysedienst zur schnelleren Gewinnung von Erkenntnissen aus Data Warehouses und Big Data-Systemen.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Azure Synapse Analytics",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Azure Synapse Analytics",
+    "sourceRank": 1
+   }
+  ],
+  "rule": "keep-en",
+  "article": null,
+  "plural": null,
+  "suggested": "Azure Synapse Analytics",
+  "confidence": "high",
+  "note": "Kept in English; page uses short form 'Azure Synapse'. Study guide lists it only under learning resources. Not in the current module prose."
+ },
+ {
+  "en": "Azure Data Explorer",
+  "id": "azure-data-explorer",
+  "findings": [
+   {
+    "de": "Azure Data Explorer",
+    "url": "https://learn.microsoft.com/de-de/azure/data-explorer/data-explorer-overview",
+    "quote": "Azure Data Explorer ist eine vollständig verwaltete, leistungsstarke Big Data-Analyseplattform, die das Analysieren großer Datenmengen nahezu in Echtzeit vereinfacht.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Azure-Daten-Explorer",
+    "url": "https://learn.microsoft.com/de-de/azure/data-explorer/data-explorer-overview",
+    "quote": "Was ist der Azure-Daten-Explorer?",
+    "sourceRank": 3
+   },
+   {
+    "de": "Daten-Explorer",
+    "url": "https://learn.microsoft.com/de-de/azure/event-hubs/event-hubs-about",
+    "quote": "Integrieren Sie Event Hubs in den Daten-Explorer für nahezu Echtzeitanalysen und -erkundungen.",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "keep-en",
+  "article": null,
+  "plural": null,
+  "suggested": "Azure Data Explorer",
+  "confidence": "medium",
+  "note": "Prose keeps English; page title (and Event Hubs page) machine-translate it as 'Azure-Daten-Explorer' / 'Daten-Explorer'. Inconsistent."
+ },
+ {
+  "en": "Microsoft Purview",
+  "id": "microsoft-purview",
+  "findings": [
+   {
+    "de": "Microsoft Purview",
+    "url": "https://learn.microsoft.com/de-de/purview/purview",
+    "quote": "Microsoft Purview ist ein umfassender Satz von Lösungen, mit denen Ihre organization Daten im Ki-Zeitalter unabhängig davon steuern, schützen und verwalten können, wo sich Ihre Daten befinden.",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "keep-en",
+  "article": null,
+  "plural": null,
+  "suggested": "Microsoft Purview",
+  "confidence": "high",
+  "note": "Kept in English. Not in the German study guide or training modules checked."
+ },
+ {
+  "en": "Microsoft Fabric",
+  "id": "microsoft-fabric",
+  "findings": [
+   {
+    "de": "Microsoft Fabric",
+    "url": "https://learn.microsoft.com/de-de/fabric/fundamentals/microsoft-fabric-overview",
+    "quote": "Microsoft Fabric ist eine Analyseplattform, die End-to-End-Datenworkflows unterstützt, einschließlich Datenaufnahme, Transformation, Echtzeitdatenstromverarbeitung, Analyse und Berichterstellung.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Microsoft Fabric",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Beschreiben Microsoft Cloud Services für umfangreiche Analysen, einschließlich Azure Databricks und Microsoft Fabric",
+    "sourceRank": 1
+   },
+   {
+    "de": "Microsoft Fabric",
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/2-describe-warehousing",
+    "quote": "Microsoft Fabric organisiert alle diese Ebenen in einem einzigen einheitlichen SaaS-Arbeitsbereich.",
+    "sourceRank": 4
+   }
+  ],
+  "rule": "keep-en",
+  "article": null,
+  "plural": null,
+  "suggested": "Microsoft Fabric",
+  "confidence": "high",
+  "note": "Kept in English. Workspace = 'Arbeitsbereich'; tenant = 'Mandant'."
+ },
+ {
+  "en": "OneLake",
+  "id": "onelake",
+  "findings": [
+   {
+    "de": "OneLake",
+    "url": "https://learn.microsoft.com/de-de/fabric/onelake/onelake-overview",
+    "quote": "Microsoft OneLake ist ein einheitlicher Datensee für Ihre gesamte Organisation.",
+    "sourceRank": 3
+   },
+   {
+    "de": "OneLake",
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/2-describe-warehousing",
+    "quote": "Speicher wird von OneLake bereitgestellt – einem mandantenweiten Datensee, den jeder Fabric Workload teilt.",
+    "sourceRank": 4
+   },
+   {
+    "de": "Data Lake",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "data lake -> Data Lake (Masculine); tenant -> Mandant (Masculine)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "keep-en",
+  "article": null,
+  "plural": null,
+  "suggested": "OneLake",
+  "confidence": "high",
+  "note": "Product name kept; described as 'Datensee' (generic Data Lake term). Terminology: Data Lake masculine."
+ },
+ {
+  "en": "Fabric Lakehouse",
+  "id": "fabric-lakehouse",
+  "findings": [
+   {
+    "de": "Lakehouse",
+    "url": "https://learn.microsoft.com/de-de/fabric/data-engineering/lakehouse-overview",
+    "quote": "Ein Lakehouse in Fabric kombiniert die Skalierbarkeit eines Data Lake mit den Abfragefunktionen eines Warehouses.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Fabric Lakehouse",
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/4-analytical-data-stores",
+    "quote": "Fabric Lakehouse: Speichert Daten im Delta Lake-Format auf OneLake, unterstützt Notizbücher und Spark für Data Science-Workloads",
+    "sourceRank": 4
+   },
+   {
+    "de": "Seehäuser",
+    "url": "https://learn.microsoft.com/de-de/fabric/onelake/onelake-overview",
+    "quote": "Arbeitsbereiche enthalten Datenelemente wie Seehäuser, Lagerhäuser, Eventhouses und KQL-Datenbanken.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Data Lakehouses",
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/4-analytical-data-stores",
+    "quote": "Sie können einen Hybridansatz verwenden, der Features von Datenseen und Data Warehouses in einem Data Lakehouse kombiniert.",
+    "sourceRank": 4
+   }
+  ],
+  "rule": "keep-en",
+  "article": null,
+  "plural": "Lakehouses",
+  "suggested": "Lakehouse",
+  "confidence": "medium",
+  "note": "Kept in English in titles, module and lakehouse page. Machine-translation outliers: 'Seehäuser' (OneLake page). Article: 'Ein/Ihr Lakehouse' does not show gender (m or n); module also has 'eine Fabric Lakehouse' (die, MT)."
+ },
+ {
+  "en": "Fabric Warehouse",
+  "id": "fabric-warehouse",
+  "findings": [
+   {
+    "de": "Fabric Data Warehouse",
+    "url": "https://learn.microsoft.com/de-de/fabric/data-warehouse/data-warehousing",
+    "quote": "Fabric Data Warehouse ist ein relationales Enterprise-Warehouse auf einer Data Lake-Basis.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Fabric Warehouse",
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/4-analytical-data-stores",
+    "quote": "Fabric Warehouse: ein vollständig verwaltetes relationales Data Warehouse, das Sie mit T-SQL abfragen und das ebenfalls von OneLake unterstützt wird.",
+    "sourceRank": 4
+   },
+   {
+    "de": "Lagerhaus",
+    "url": "https://learn.microsoft.com/de-de/fabric/data-engineering/lakehouse-overview",
+    "quote": "Die Hauptunterschiede zwischen einem Lakehouse und einem Lagerhaus in Fabric liegen in Ihren bevorzugten Entwicklungstools, Datentypen und Workloadmustern.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Lagerhäuser",
+    "url": "https://learn.microsoft.com/de-de/fabric/onelake/onelake-overview",
+    "quote": "Arbeitsbereiche enthalten Datenelemente wie Seehäuser, Lagerhäuser, Eventhouses und KQL-Datenbanken.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Data Warehouse",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "data warehouse -> Data Warehouse (Neuter); 'warehouse' alone -> Lagerort (general term, not the Fabric item)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "keep-en",
+  "article": null,
+  "plural": "Warehouses",
+  "suggested": "Fabric Warehouse",
+  "confidence": "medium",
+  "note": "English in titles and module ('Fabric Warehouse', 'Fabric Data Warehouse'); MT mistranslation 'Lagerhaus' on lakehouse and OneLake pages. Official item name is 'Warehouse', page title uses 'Fabric Data Warehouse'. Terminology: 'Data Warehouse' neuter (das)."
+ },
+ {
+  "en": "Data Factory in Microsoft Fabric",
+  "id": "fabric-data-factory",
+  "findings": [
+   {
+    "de": "Data Factory in Microsoft Fabric",
+    "url": "https://learn.microsoft.com/de-de/fabric/data-factory/data-factory-overview",
+    "quote": "Data Factory in Microsoft Fabric hilft Ihnen bei der Lösung einer der schwierigsten Herausforderungen des Unternehmens: Das Umwandeln von verstreuten Daten in nützliche Erkenntnisse.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Fabric Data Factory",
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/2-describe-warehousing",
+    "quote": "Fabric Data Factory: Erstellt und plant Pipelines und Transformationen mit geringem Code für die Erfassung und Bewegung von Daten.",
+    "sourceRank": 4
+   }
+  ],
+  "rule": "keep-en",
+  "article": null,
+  "plural": null,
+  "suggested": "Data Factory in Microsoft Fabric",
+  "confidence": "high",
+  "note": "Both 'Data Factory in Microsoft Fabric' and 'Fabric Data Factory' appear, English."
+ },
+ {
+  "en": "Mirroring in Microsoft Fabric",
+  "id": "fabric-mirroring",
+  "findings": [
+   {
+    "de": "Spiegelung",
+    "url": "https://learn.microsoft.com/de-de/fabric/mirroring/overview",
+    "quote": "Spiegelung in Fabric ist eine kostengünstige und latenzarme Lösung, die Daten aus verschiedenen Systemen in einer einzigen Analyseplattform zusammenführt.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Mirroring",
+    "url": "https://learn.microsoft.com/de-de/fabric/mirroring/overview",
+    "quote": "Mithilfe von Mirroring in Fabric erhalten Sie ein hochgradig integriertes, end-to-End- und benutzerfreundliches Produkt, das Ihre Analyseanforderungen vereinfacht.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Fabric Mirroring",
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/3-data-ingestion-pipelines",
+    "quote": "Fabric Mirroring repliziert kontinuierlich eine externe Datenbank – Azure SQL-Datenbank, Snowflake, Azure Cosmos DB und andere – direkt in OneLake in Nahezu-Echtzeit.",
+    "sourceRank": 4
+   },
+   {
+    "de": "Fabric Mirroring",
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/4-analytical-data-stores",
+    "quote": "mit Fabric Mirroring können Sie daten aus betriebstechnischen Systemen , einschließlich Azure Cosmos DB, Azure SQL-Datenbank und Snow",
+    "sourceRank": 4
+   },
+   {
+    "de": "Spiegelung",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "mirroring -> Spiegelung (Feminine)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "unclear",
+  "article": "die",
+  "plural": null,
+  "suggested": "Mirroring (Fabric Mirroring)",
+  "confidence": "medium",
+  "note": "MIXED. Page title 'Spiegelung - Microsoft Fabric' and some prose 'Spiegelung', but same page also 'Mirroring in Fabric'; the DP-900 modules consistently use English 'Fabric Mirroring'. Terminology Collection gives 'Spiegelung' (feminine) for mirroring."
+ },
+ {
+  "en": "OneLake shortcuts",
+  "id": "onelake-shortcuts",
+  "findings": [
+   {
+    "de": "OneLake-Verknüpfungen",
+    "url": "https://learn.microsoft.com/de-de/fabric/onelake/onelake-shortcuts",
+    "quote": "Verknüpfungen sind Objekte in OneLake, die auf andere Speicherorte verweisen.",
+    "sourceRank": 3
+   },
+   {
+    "de": "OneLake-Verknüpfungen",
+    "url": "https://learn.microsoft.com/de-de/fabric/onelake/onelake-shortcuts",
+    "quote": "Datenquellen mit OneLake-Verknüpfungen vereinheitlichen",
+    "sourceRank": 3
+   },
+   {
+    "de": "Verknüpfung",
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/3-data-ingestion-pipelines",
+    "quote": "Eine Verknüpfung ist ein Liveverweis auf externen Speicher – ADLS Gen2, Amazon S3, Google Cloud Storage oder einen anderen OneLake-Speicherort.",
+    "sourceRank": 4
+   },
+   {
+    "de": "OneLake-Tastenkombinationen",
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/3-data-ingestion-pipelines",
+    "quote": "OneLake-Tastenkombinationen",
+    "sourceRank": 4
+   },
+   {
+    "de": "Verknüpfung",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "shortcut -> Verknüpfung (Feminine); a second entry gives Tastenkombination (Feminine) for keyboard shortcuts",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": "Verknüpfungen",
+  "suggested": "OneLake-Verknüpfungen",
+  "confidence": "medium",
+  "note": "Translated: 'Verknüpfung(en)' (the product docs, consistently). Module unit heading mistranslates 'shortcuts' as 'Tastenkombinationen' (keyboard shortcuts) - MT error, though its body says 'Verknüpfung'. 'die Verknüpfung' per feminine noun. Terminology Collection confirms 'Verknüpfung' (feminine); 'Tastenkombination' there is the keyboard sense."
+ },
+ {
+  "en": "Real-Time Intelligence",
+  "id": "fabric-real-time-intelligence",
+  "findings": [
+   {
+    "de": "Real-Time Intelligence",
+    "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/overview",
+    "quote": "Real-Time Intelligence ist ein leistungsstarker Dienst, der es jedem in Ihrer Organisation ermöglicht, Insights zu extrahieren und seine Daten in Bewegung zu visualisieren.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Microsoft Fabric Real-Time Intelligence",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/3-explore-common-elements",
+    "quote": "Microsoft Fabric Real-Time Intelligence: Eine integrierte Sammlung von Tools für Echtzeitdaten, die in Microsoft Fabric integriert sind.",
+    "sourceRank": 4
+   },
+   {
+    "de": "Echtzeitintelligenz",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/4-fabric-real-time-intelligence",
+    "quote": "Untersuchen der Echtzeitintelligenz von Microsoft Fabric",
+    "sourceRank": 4
+   },
+   {
+    "de": "Echtzeitintelligenz",
+    "url": "https://learn.microsoft.com/de-de/fabric/fundamentals/microsoft-fabric-overview",
+    "quote": "Oben im Diagramm befinden sich die wichtigsten Fabric Workloads wie Data Factory, Analytics, Datenbanken, Echtzeitintelligenz, IQ und Power BI.",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "unclear",
+  "article": null,
+  "plural": null,
+  "suggested": "Real-Time Intelligence",
+  "confidence": "medium",
+  "note": "MIXED: English in the product docs and module prose; 'Echtzeitintelligenz' in module title/headings and Fabric overview diagram text."
+ },
+ {
+  "en": "Eventstream",
+  "id": "fabric-eventstream",
+  "findings": [
+   {
+    "de": "Eventstream",
+    "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/event-streams/overview",
+    "quote": "Nutzen Sie die Eventstreams-Funktion in Microsoft Fabric Real-Time Intelligence, um Echtzeit-Ereignisse in Fabric zu bringen, sie zu transformieren und dann an verschiedene Ziele zu senden, ohne Code zu schreiben.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Eventstream",
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/3-data-ingestion-pipelines",
+    "quote": "Für die Echtzeit-Streamingerfassung verbindet sich Fabric Eventstream mit Ereignisquellen wie Azure Event Hubs, Apache Kafka, Azure IoT Hub und benutzerdefinierten Endpunkten.",
+    "sourceRank": 4
+   },
+   {
+    "de": "Eventstreams",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/3-explore-common-elements",
+    "quote": "Es umfasst Eventstreams (zum Aufnehmen, Weiterleiten und Transformieren von Streamingdaten)",
+    "sourceRank": 4
+   }
+  ],
+  "rule": "keep-en",
+  "article": "der",
+  "plural": "Eventstreams",
+  "suggested": "Eventstream",
+  "confidence": "high",
+  "note": "Kept in English everywhere. Gender: 'Ein Eventstream ist ein bestimmter Elementtyp' (m/n ambiguous); no clear sentence."
+ },
+ {
+  "en": "Eventhouse",
+  "id": "fabric-eventhouse",
+  "findings": [
+   {
+    "de": "Eventhouse",
+    "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/eventhouse",
+    "quote": "Eventhouses sind Datenbanken zum Speichern und Analysieren von Streamingdaten, sodass Sie Milliarden von Ereignissen in Sekunden abfragen können.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Eventhouse",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/3-explore-common-elements",
+    "quote": "Eventhouse (eine Datenbank, die für Zeitreihen- und Ereignisdaten optimiert ist",
+    "sourceRank": 4
+   },
+   {
+    "de": "Eventhouse",
+    "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/eventhouse",
+    "quote": "Eventhouse-Übersicht",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "keep-en",
+  "article": null,
+  "plural": "Eventhouses",
+  "suggested": "Eventhouse",
+  "confidence": "high",
+  "note": "Kept in English; plural 'Eventhouses'. Gender not visible ('Ein Eventhouse ist ein Container')."
+ },
+ {
+  "en": "Real-Time hub",
+  "id": "fabric-real-time-hub",
+  "findings": [
+   {
+    "de": "Real-Time Hub",
+    "url": "https://learn.microsoft.com/de-de/fabric/real-time-hub/real-time-hub-overview",
+    "quote": "Real-Time Hub ist der zentrale Ort für alle Streamingdaten in Ihrer gesamten Organisation.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Real-Time-Hub",
+    "url": "https://learn.microsoft.com/de-de/fabric/real-time-hub/real-time-hub-overview",
+    "quote": "Einführung in den Microsoft Fabric Real-Time-Hub",
+    "sourceRank": 3
+   },
+   {
+    "de": "Echtzeit-Hub",
+    "url": "https://learn.microsoft.com/de-de/fabric/real-time-hub/real-time-hub-overview",
+    "quote": "Einführung in den Fabric Echtzeit-Hub",
+    "sourceRank": 3
+   },
+   {
+    "de": "Echtzeithub",
+    "url": "https://learn.microsoft.com/de-de/fabric/real-time-hub/real-time-hub-overview",
+    "quote": "Der Echtzeithub listet alle Streaming-Ressourcen aus Microsoft-Dienste auf.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Echtzeit-Hub",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/4-fabric-real-time-intelligence",
+    "quote": "Der Microsoft Fabric-Echtzeit-Hub fungiert als zentraler Katalog für Ihre Organisation.",
+    "sourceRank": 4
+   },
+   {
+    "de": "Real-Time Hub",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/4-fabric-real-time-intelligence",
+    "quote": "Echtzeit-Hub",
+    "sourceRank": 4
+   },
+   {
+    "de": "Hub",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "hub -> Hub (Masculine); event hub -> Event Hub (Masculine)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "unclear",
+  "article": "der",
+  "plural": null,
+  "suggested": "Real-Time Hub",
+  "confidence": "low",
+  "note": "FOUR spellings: Real-Time Hub / Real-Time-Hub / Echtzeit-Hub / Echtzeithub, within one page and the module. Gender der ('Der Real-Time Hub erleichtert das Auffinden...' on the same page)."
+ },
+ {
+  "en": "Activator",
+  "id": "fabric-activator",
+  "findings": [
+   {
+    "de": "Fabric Aktivator",
+    "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/data-activator/activator-introduction",
+    "quote": "Fabric Aktivator ist ein Ereigniserkennungsmodul ohne Code, das Datenströme in automatisierte Aktionen transformiert.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Aktivator",
+    "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/data-activator/activator-introduction",
+    "quote": "Aktivator ist das Ereigniserkennungs- und Regelmodul im Mittelpunkt des Fabric Real-Time Intelligence-Stapels.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Fabric Activator",
+    "url": "https://learn.microsoft.com/de-de/fabric/real-time-hub/real-time-hub-overview",
+    "quote": "Nutzen Sie Real-Time Hub, um diese Quellen mit Komponenten wie Eventstream, KQL-Datenbank und Fabric Activator zu verbinden.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Aktiviererwarnungen",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/4-fabric-real-time-intelligence",
+    "quote": "Anschließend können Sie die Einblicke in Aktionen umwandeln, indem Sie Aktiviererwarnungen einrichten, um in Echtzeit zu reagieren.",
+    "sourceRank": 4
+   }
+  ],
+  "rule": "unclear",
+  "article": null,
+  "plural": null,
+  "suggested": "Fabric Activator",
+  "confidence": "low",
+  "note": "MIXED: 'Fabric Aktivator' (own page, title and prose), 'Fabric Activator' (hub page), 'Aktiviererwarnungen' (module, MT). The Activator page uses 'sie' for it (feminine) in one sentence ('Sie überwacht...') and 'Aktivator trifft' (masculine)."
+ },
+ {
+  "en": "Real-Time Dashboards",
+  "id": "fabric-real-time-dashboards",
+  "findings": [
+   {
+    "de": "Real-Time Dashboards",
+    "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/dashboard-real-time-create",
+    "quote": "Real-Time Dashboards helfen Ihnen, Streaming- und historische Daten durch eine interaktive Sammlung visueller Kacheln zu überwachen, zu analysieren und freizugeben.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Echtzeit-Dashboard",
+    "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/dashboard-real-time-create",
+    "quote": "Erstellen Sie ein Echtzeit-Dashboard",
+    "sourceRank": 3
+   },
+   {
+    "de": "Echtzeitdashboards",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/4-fabric-real-time-intelligence",
+    "quote": "Echtzeitdashboards vereinfachen das Verständnis von Daten, die über visuelle Tools, natürliche Sprache und Copilot für alle zugänglich sind.",
+    "sourceRank": 4
+   },
+   {
+    "de": "Dashboard",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "dashboard -> Dashboard (Neuter)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "unclear",
+  "article": "das",
+  "plural": "Dashboards",
+  "suggested": "Real-Time Dashboard",
+  "confidence": "low",
+  "note": "MIXED: 'Real-Time Dashboard(s)', 'Echtzeit-Dashboard', 'Echtzeitdashboards'. Dashboard is a neuter loanword. Terminology: 'Dashboard' neuter."
+ },
+ {
+  "en": "Azure Stream Analytics",
+  "id": "azure-stream-analytics",
+  "findings": [
+   {
+    "de": "Azure Stream Analytics",
+    "url": "https://learn.microsoft.com/de-de/azure/stream-analytics/stream-analytics-introduction",
+    "quote": "Azure Stream Analytics ist ein vollständig verwaltetes Datenstromverarbeitungsmodul, das große Mengen von Streamingdaten mit Submillisekundenlatenz analysiert und verarbeitet.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Azure Stream Analytics",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/3-explore-common-elements",
+    "quote": "Azure Stream Analytics: Eine Plattform-as-a-Service-Lösung (PaaS), mit der Sie Streamingaufträge definieren",
+    "sourceRank": 4
+   }
+  ],
+  "rule": "keep-en",
+  "article": null,
+  "plural": null,
+  "suggested": "Azure Stream Analytics",
+  "confidence": "high",
+  "note": "Kept in English. 'Stream Analytics' alone is used as short form."
+ },
+ {
+  "en": "Azure Event Hubs",
+  "id": "azure-event-hubs",
+  "findings": [
+   {
+    "de": "Azure Event Hubs",
+    "url": "https://learn.microsoft.com/de-de/azure/event-hubs/event-hubs-about",
+    "quote": "Azure Event Hubs ist eine vollständig verwaltete Echtzeit-Datenstreamingplattform, die Millionen von Ereignissen pro Sekunde mit geringer Latenz aufnehmen kann.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Azure Event Hubs",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/3-explore-common-elements",
+    "quote": "Azure Event Hubs: Ein Datenaufnahmedienst, den Sie verwenden können, um große Mengen von Ereignisdaten aufzunehmen.",
+    "sourceRank": 4
+   },
+   {
+    "de": "Event Hub",
+    "url": "Microsoft Terminology Collection (GERMAN.tbx, download.microsoft.com)",
+    "quote": "event hub -> Event Hub (Masculine)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "keep-en",
+  "article": null,
+  "plural": null,
+  "suggested": "Azure Event Hubs",
+  "confidence": "high",
+  "note": "Kept in English. Terminology: 'Event Hub' masculine (der Event Hub)."
+ },
+ {
+  "en": "Azure IoT Hub",
+  "id": "azure-iot-hub",
+  "findings": [
+   {
+    "de": "Azure IoT Hub",
+    "url": "https://learn.microsoft.com/de-de/azure/iot-hub/iot-concepts-and-iot-hub",
+    "quote": "Azure IoT Hub ist ein verwalteter Dienst, der als zentraler Nachrichtenhub in einer cloudbasierten IoT-Lösung fungiert.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Azure IoT Hub",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/3-explore-common-elements",
+    "quote": "Azure IoT Hub: Ein Dienst zur Datenerfassung, der Azure Event Hubs ähnelt, aber für die Verwaltung von Ereignisdaten von IoT-Geräten (Internet of Things) optimiert ist.",
+    "sourceRank": 4
+   }
+  ],
+  "rule": "keep-en",
+  "article": null,
+  "plural": null,
+  "suggested": "Azure IoT Hub",
+  "confidence": "high",
+  "note": "Kept in English."
+ },
+ {
+  "en": "Power BI",
+  "id": "power-bi",
+  "findings": [
+   {
+    "de": "Power BI",
+    "url": "https://learn.microsoft.com/de-de/power-bi/fundamentals/power-bi-overview",
+    "quote": "Power BI ist eine Kernkomponente von Microsoft Fabric, die Analyse- und Visualisierungsfunktionen bereitstellt.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Power BI",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Beschreiben Sie die Datenvisualisierung in Microsoft Power BI",
+    "sourceRank": 1
+   }
+  ],
+  "rule": "keep-en",
+  "article": null,
+  "plural": null,
+  "suggested": "Power BI",
+  "confidence": "high",
+  "note": "Kept in English, also in the study guide."
+ },
+ {
+  "en": "Power BI Desktop",
+  "id": "power-bi-desktop",
+  "findings": [
+   {
+    "de": "Power BI Desktop",
+    "url": "https://learn.microsoft.com/de-de/power-bi/fundamentals/desktop-getting-started",
+    "quote": "Power BI Desktop ist eine kostenlose Windows-Anwendung, mit der Sie eine Verbindung mit Daten herstellen, sie transformieren und interaktive visuelle Berichte erstellen können.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Power BI Desktop",
+    "url": "https://learn.microsoft.com/de-de/power-bi/fundamentals/power-bi-overview",
+    "quote": "Power BI Desktop im Vergleich zum Power BI-Dienst",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "keep-en",
+  "article": null,
+  "plural": null,
+  "suggested": "Power BI Desktop",
+  "confidence": "high",
+  "note": "Kept in English."
+ },
+ {
+  "en": "Power BI service",
+  "id": "power-bi-service",
+  "findings": [
+   {
+    "de": "Power BI-Dienst",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/2-power-bi",
+    "quote": "Nachdem Sie Datenmodelle und Berichte erstellt haben, können Sie sie im Power BI-Dienst veröffentlichen.",
+    "sourceRank": 4
+   },
+   {
+    "de": "Power BI-Dienst",
+    "url": "https://learn.microsoft.com/de-de/power-bi/fundamentals/power-bi-overview",
+    "quote": "Power BI Desktop im Vergleich zum Power BI-Dienst",
+    "sourceRank": 3
+   },
+   {
+    "de": "Power BI-Dienst",
+    "url": "https://learn.microsoft.com/de-de/power-bi/fundamentals/desktop-getting-started",
+    "quote": "Es ist Teil der Power BI-Suite, die auch den Power BI-Dienst (online) enthält",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "official",
+  "article": "der",
+  "plural": "Power BI-Dienste",
+  "suggested": "Power BI-Dienst",
+  "confidence": "high",
+  "note": "Translated consistently as 'Power BI-Dienst' (hyphen before Dienst; masculine: 'im/den/dem Power BI-Dienst'). Capital D. No English 'Power BI service' seen in prose."
+ }
+]

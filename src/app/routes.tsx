@@ -1,6 +1,6 @@
 import { lazy } from 'react'
 import type { RouteObject } from 'react-router'
-import { Layout } from './Layout'
+import { Layout, NotFound } from './Layout'
 import { RouteError } from './RouteError'
 
 // Every page is code-split, so the shell loads fast and each page loads on first
@@ -21,6 +21,7 @@ const FlashcardReviewPage = lazy(() => import('../pages/FlashcardReviewPage'))
 const FlashcardDeckPage = lazy(() => import('../pages/FlashcardDeckPage'))
 const GuidePage = lazy(() => import('../pages/GuidePage'))
 const WalkthroughPage = lazy(() => import('../pages/WalkthroughPage'))
+const GlossaryPage = lazy(() => import('../pages/GlossaryPage'))
 
 export const routes: RouteObject[] = [
   {
@@ -48,8 +49,9 @@ export const routes: RouteObject[] = [
       { path: 'explore/walkthroughs', element: <WalkthroughPage /> },
       { path: 'explore/walkthroughs/:walkthroughId', element: <WalkthroughPage /> },
       { path: 'guides/:slug', element: <GuidePage /> },
+      { path: 'glossary', element: <GlossaryPage /> },
       { path: 'progress', element: <ProgressPage /> },
-      { path: '*', element: <h1 className="text-2xl font-semibold">Page not found</h1> },
+      { path: '*', element: <NotFound /> },
     ],
   },
 ]

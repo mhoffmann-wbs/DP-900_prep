@@ -5,7 +5,7 @@ import { z } from 'zod'
 // migration in `load()` and `importProgress()` whenever the shape changes, and
 // keep ProgressSchema in step; never read localStorage elsewhere.
 const STORAGE_KEY = 'dp900:progress'
-const VERSION = 4
+const VERSION = 5
 
 export interface ItemStat {
   attempts: number
@@ -92,6 +92,9 @@ export interface DrillRound {
   hit: string[]
 }
 
+/** The app's languages. English is the source; German is a translation of it. */
+export type Lang = 'en' | 'de'
+
 export interface Progress {
   version: typeof VERSION
   /** Include matching, build-list and case-study items in practice and the question bank. */
@@ -114,10 +117,14 @@ export interface Progress {
   exercises: Record<string, ExerciseStat>
   /** Per walkthrough id: the indices of the steps the learner ticked off. */
   walkthroughs: Record<string, number[]>
+  /** The language the learner chose. */
+  lang: Lang
+  /** The learner closed the note about the German translation. */
+  deNoticeDismissed: boolean
 }
 
 function empty(): Progress {
-  return { version: VERSION, extendedInPractice: true, extendedInMock: true, items: {}, mockResults: [], lessonsRead: [], drills: {}, drillMisses: [], cards: {}, decks: [], myCards: [], exercises: {}, walkthroughs: {} }
+  return { version: VERSION, extendedInPractice: true, extendedInMock: true, items: {}, mockResults: [], lessonsRead: [], drills: {}, drillMisses: [], cards: {}, decks: [], myCards: [], exercises: {}, walkthroughs: {}, lang: 'en', deNoticeDismissed: false }
 }
 
 function load(): Progress {
@@ -125,7 +132,7 @@ function load(): Progress {
     const raw = localStorage.getItem(STORAGE_KEY)
     if (!raw) return empty()
     const parsed = JSON.parse(raw) as { version?: number }
-    // Version 1 had no drills or flashcards, version 2 no exercises and version 3 no walkthroughs; the defaults from empty() fill them in.
+    // Version 1 had no drills or flashcards, version 2 no exercises, version 3 no walkthroughs and version 4 no language; the defaults from empty() fill them in.
     if (typeof parsed.version !== 'number' || parsed.version < 1 || parsed.version > VERSION) return empty()
     return { ...empty(), ...parsed, version: VERSION } as Progress
   } catch {
@@ -234,6 +241,15 @@ export function resetWalkthrough(walkthroughId: string) {
   commit({ ...state, walkthroughs })
 }
 
+export function setLang(lang: Lang) {
+  if (state.lang !== lang) commit({ ...state, lang })
+}
+
+/** Hides (true) or shows again (false) the note about the German translation. */
+export function setDeNoticeDismissed(dismissed: boolean) {
+  commit({ ...state, deNoticeDismissed: dismissed })
+}
+
 export function recordCardReview(cardId: string, stat: CardStat) {
   commit({ ...state, cards: { ...state.cards, [cardId]: stat } })
 }
@@ -314,6 +330,8 @@ const ProgressSchema = z.object({
   ),
   exercises: z.record(z.string(), z.object({ attempts: count, solvedAt: z.number().nullable(), code: z.string().nullable() })),
   walkthroughs: z.record(z.string(), z.array(count)),
+  lang: z.enum(['en', 'de']),
+  deNoticeDismissed: z.boolean(),
 })
 
 const EXPORT_APP = 'dp-900-prep'

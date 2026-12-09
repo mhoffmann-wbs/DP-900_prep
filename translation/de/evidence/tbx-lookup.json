@@ -1,0 +1,3155 @@
+[
+ {
+  "batch": "concepts-1",
+  "en": "data (structured / semi-structured / unstructured data)",
+  "tbx": {
+   "data": [
+    {
+     "de": "Daten",
+     "gender": "Neuter"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-1",
+  "en": "data file / file format",
+  "tbx": {
+   "data file": [
+    {
+     "de": "Datendatei",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Datendatei",
+     "gender": "Feminine"
+    }
+   ],
+   "file format": [
+    {
+     "de": "Format",
+     "gender": "Neuter"
+    },
+    {
+     "de": "Dateiformat",
+     "gender": "Neuter"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-1",
+  "en": "delimited text file",
+  "tbx": {
+   "delimited text file": [
+    {
+     "de": "durch Trennzeichen getrennte Textdatei",
+     "gender": "Feminine"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-1",
+  "en": "data store",
+  "tbx": {
+   "data store": [
+    {
+     "de": "Datenspeicher",
+     "gender": "Masculine"
+    },
+    {
+     "de": "Datenspeicher",
+     "gender": "NotSelected"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-1",
+  "en": "database",
+  "tbx": {
+   "database": [
+    {
+     "de": "Datenbank",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Datenbanken",
+     "gender": "NotSelected"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-1",
+  "en": "relational database",
+  "tbx": {
+   "relational database": [
+    {
+     "de": "relationale Datenbank",
+     "gender": "NotSelected"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-1",
+  "en": "non-relational database",
+  "tbx": {}
+ },
+ {
+  "batch": "concepts-1",
+  "en": "transactional workload",
+  "tbx": {}
+ },
+ {
+  "batch": "concepts-1",
+  "en": "online transaction processing (OLTP)",
+  "tbx": {
+   "OLTP": [
+    {
+     "de": "OLTP",
+     "gender": "Neuter"
+    },
+    {
+     "de": "Onlinetransaktionsverarbeitung",
+     "gender": "Feminine"
+    }
+   ],
+   "online transaction processing": [
+    {
+     "de": "OLTP",
+     "gender": "Neuter"
+    },
+    {
+     "de": "Onlinetransaktionsverarbeitung",
+     "gender": "Feminine"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-1",
+  "en": "analytical workload",
+  "tbx": {}
+ },
+ {
+  "batch": "concepts-1",
+  "en": "online analytical processing (OLAP)",
+  "tbx": {
+   "OLAP": [
+    {
+     "de": "OLAP",
+     "gender": "Neuter"
+    },
+    {
+     "de": "analytische Onlineverarbeitung",
+     "gender": "Feminine"
+    }
+   ],
+   "online analytical processing": [
+    {
+     "de": "OLAP",
+     "gender": "Neuter"
+    },
+    {
+     "de": "analytische Onlineverarbeitung",
+     "gender": "Feminine"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-1",
+  "en": "ACID (atomicity, consistency, isolation, durability)",
+  "tbx": {
+   "ACID": [
+    {
+     "de": "ACID",
+     "gender": "Masculine"
+    },
+    {
+     "de": "Atomarität, Konsistenz, Isolation, Dauerhaftigkeit",
+     "gender": "Masculine"
+    },
+    {
+     "de": "Acid",
+     "gender": "Neuter"
+    }
+   ],
+   "atomicity": [
+    {
+     "de": "Unteilbarkeit",
+     "gender": "Feminine"
+    }
+   ],
+   "consistency": [
+    {
+     "de": "Konsistenz",
+     "gender": "NotSelected"
+    }
+   ],
+   "durability": [
+    {
+     "de": "Dauerhaftigkeit",
+     "gender": "Feminine"
+    }
+   ],
+   "isolation": [
+    {
+     "de": "Isolation",
+     "gender": "Feminine"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-1",
+  "en": "database administrator",
+  "tbx": {
+   "database administrator": [
+    {
+     "de": "Datenbankadministrator",
+     "gender": "Masculine"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-1",
+  "en": "data engineer",
+  "tbx": {}
+ },
+ {
+  "batch": "concepts-1",
+  "en": "data analyst",
+  "tbx": {}
+ },
+ {
+  "batch": "concepts-1",
+  "en": "normalization",
+  "tbx": {
+   "normalization": [
+    {
+     "de": "Normalisierung",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Normalisierung",
+     "gender": "Feminine"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-1",
+  "en": "table",
+  "tbx": {
+   "table": [
+    {
+     "de": "Tabelle",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Tabelle",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Tabelle",
+     "gender": "Feminine"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-1",
+  "en": "row",
+  "tbx": {
+   "row": [
+    {
+     "de": "Zeile",
+     "gender": "Feminine"
+    },
+    {
+     "de": "ZEILE",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "Zeile",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Datensatz",
+     "gender": "Masculine"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-1",
+  "en": "column",
+  "tbx": {
+   "column": [
+    {
+     "de": "Spalte",
+     "gender": "Feminine"
+    },
+    {
+     "de": "SPALTE",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "Spalte",
+     "gender": "Feminine"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-1",
+  "en": "primary key",
+  "tbx": {
+   "primary key": [
+    {
+     "de": "Primärschlüssel",
+     "gender": "Masculine"
+    },
+    {
+     "de": "Primärschlüssel",
+     "gender": "Masculine"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-1",
+  "en": "foreign key",
+  "tbx": {
+   "foreign key": [
+    {
+     "de": "FS",
+     "gender": "Masculine"
+    },
+    {
+     "de": "Fremdschlüssel",
+     "gender": "Masculine"
+    },
+    {
+     "de": "Referenzschlüssel",
+     "gender": "Masculine"
+    },
+    {
+     "de": "Fremdschlüssel",
+     "gender": "Masculine"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-1",
+  "en": "view",
+  "tbx": {
+   "view": [
+    {
+     "de": "Ansicht",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Darstellung",
+     "gender": "Feminine"
+    },
+    {
+     "de": "anzeigen",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "Anzeigen",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "Sicht",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Ansicht",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "Ansicht",
+     "gender": "NotSelected"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-1",
+  "en": "index",
+  "tbx": {
+   "index": [
+    {
+     "de": "Index",
+     "gender": "Masculine"
+    },
+    {
+     "de": "Index",
+     "gender": "Masculine"
+    },
+    {
+     "de": "indizieren",
+     "gender": "Other"
+    },
+    {
+     "de": "Suchindex",
+     "gender": "Masculine"
+    },
+    {
+     "de": "Index",
+     "gender": "Masculine"
+    },
+    {
+     "de": "Index",
+     "gender": "Masculine"
+    },
+    {
+     "de": "CRM-Indexalphabet",
+     "gender": "Neuter"
+    },
+    {
+     "de": "alphabetische Indexleiste",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Index",
+     "gender": "Masculine"
+    },
+    {
+     "de": "indizieren",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "indizieren",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "INDEX",
+     "gender": "NotSelected"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-1",
+  "en": "stored procedure",
+  "tbx": {
+   "stored procedure": [
+    {
+     "de": "gespeicherte Prozedur",
+     "gender": "Feminine"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-1",
+  "en": "query",
+  "tbx": {
+   "query": [
+    {
+     "de": "abfragen",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "Abfrage",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Abfrage",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Abfrage",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Abfrage",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Abfrage",
+     "gender": "Feminine"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-1",
+  "en": "Structured Query Language (SQL)",
+  "tbx": {
+   "SQL": [
+    {
+     "de": "SQL",
+     "gender": "Neuter"
+    },
+    {
+     "de": "strukturierte Abfragesprache",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Structured Query Language",
+     "gender": "NotSelected"
+    }
+   ],
+   "Structured Query Language": [
+    {
+     "de": "SQL",
+     "gender": "Neuter"
+    },
+    {
+     "de": "strukturierte Abfragesprache",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Structured Query Language",
+     "gender": "NotSelected"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-1",
+  "en": "Data Definition Language (DDL)",
+  "tbx": {
+   "DDL": [
+    {
+     "de": "DDL",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Datenbeschreibungssprache",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Datendefinitionssprache",
+     "gender": "Feminine"
+    }
+   ],
+   "Data Definition Language": [
+    {
+     "de": "DDL",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Datenbeschreibungssprache",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Datendefinitionssprache",
+     "gender": "Feminine"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-1",
+  "en": "Data Manipulation Language (DML)",
+  "tbx": {
+   "DML": [
+    {
+     "de": "DML",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Datenbearbeitungssprache",
+     "gender": "Feminine"
+    }
+   ],
+   "Data Manipulation Language": [
+    {
+     "de": "DML",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Datenbearbeitungssprache",
+     "gender": "Feminine"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-1",
+  "en": "Data Control Language (DCL)",
+  "tbx": {
+   "Data Control Language": [
+    {
+     "de": "Datenkontrollsprache",
+     "gender": "Feminine"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-1",
+  "en": "statement (SQL statement)",
+  "tbx": {
+   "SQL statement": [
+    {
+     "de": "SQL-Anweisung",
+     "gender": "Feminine"
+    }
+   ],
+   "statement": [
+    {
+     "de": "Anweisung",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Auszug",
+     "gender": "Masculine"
+    },
+    {
+     "de": "Anweisung",
+     "gender": "Feminine"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-1",
+  "en": "Infrastructure as a service (IaaS)",
+  "tbx": {
+   "IaaS": [
+    {
+     "de": "IaaS",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "Infrastructure-as-a-Service",
+     "gender": "NotSelected"
+    }
+   ],
+   "Infrastructure as a service": [
+    {
+     "de": "IaaS",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "Infrastructure-as-a-Service",
+     "gender": "NotSelected"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-1",
+  "en": "Platform as a service (PaaS)",
+  "tbx": {
+   "PaaS": [
+    {
+     "de": "PaaS",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Platform-as-a-Service",
+     "gender": "NotSelected"
+    }
+   ],
+   "Platform as a service": [
+    {
+     "de": "PaaS",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Platform-as-a-Service",
+     "gender": "NotSelected"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-1",
+  "en": "Software as a service (SaaS)",
+  "tbx": {
+   "SaaS": [
+    {
+     "de": "SaaS",
+     "gender": "NotSelected"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-1",
+  "en": "open-source database",
+  "tbx": {}
+ },
+ {
+  "batch": "concepts-1",
+  "en": "managed instance",
+  "tbx": {
+   "managed instance": [
+    {
+     "de": "verwaltete Instanz",
+     "gender": "Feminine"
+    },
+    {
+     "de": "verwaltete Azure SQL-Datenbank-Instanz",
+     "gender": "Feminine"
+    },
+    {
+     "de": "verwaltete SQL-Datenbank-Instanz",
+     "gender": "Feminine"
+    },
+    {
+     "de": "verwaltete Instanz",
+     "gender": "Feminine"
+    },
+    {
+     "de": "MI",
+     "gender": "Other"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-1",
+  "en": "elastic pool",
+  "tbx": {
+   "elastic pool": [
+    {
+     "de": "Pool für elastische Datenbanken",
+     "gender": "Masculine"
+    },
+    {
+     "de": "Pool für elastische Datenbanken",
+     "gender": "Masculine"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-1",
+  "en": "serverless (compute tier)",
+  "tbx": {
+   "serverless": [
+    {
+     "de": "serverlos",
+     "gender": "NotSelected"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-1",
+  "en": "high availability",
+  "tbx": {
+   "high availability": [
+    {
+     "de": "hohe Verfügbarkeit",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "Hochverfügbarkeit",
+     "gender": "Feminine"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-1",
+  "en": "backup / point-in-time restore",
+  "tbx": {
+   "backup": [
+    {
+     "de": "Backup",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Microsoft Azure Backup",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Azure Backup",
+     "gender": "Other"
+    },
+    {
+     "de": "Sicherung",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Sicherungskopie",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Backup",
+     "gender": "Neuter"
+    },
+    {
+     "de": "Sicherungsdatei",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Datensicherung",
+     "gender": "Feminine"
+    }
+   ],
+   "point-in-time restore": [
+    {
+     "de": "Zeitpunktwiederherstellung",
+     "gender": "Feminine"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-2",
+  "en": "key-value store",
+  "tbx": {}
+ },
+ {
+  "batch": "concepts-2",
+  "en": "document database",
+  "tbx": {}
+ },
+ {
+  "batch": "concepts-2",
+  "en": "column-family database",
+  "tbx": {}
+ },
+ {
+  "batch": "concepts-2",
+  "en": "graph database",
+  "tbx": {
+   "graph database": [
+    {
+     "de": "Graphdatenbank",
+     "gender": "Feminine"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-2",
+  "en": "NoSQL",
+  "tbx": {
+   "NoSQL": [
+    {
+     "de": "NoSQL",
+     "gender": "NotSelected"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-2",
+  "en": "blob",
+  "tbx": {
+   "blob": [
+    {
+     "de": "formloses Objekt",
+     "gender": "Neuter"
+    },
+    {
+     "de": "Binary Large Object",
+     "gender": "Neuter"
+    },
+    {
+     "de": "Blob",
+     "gender": "Neuter"
+    },
+    {
+     "de": "BLOb",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "BLOB",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "Binary Large Object",
+     "gender": "Neuter"
+    },
+    {
+     "de": "Blob",
+     "gender": "Neuter"
+    },
+    {
+     "de": "BLOb",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "BLOB",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "Binary Large Object",
+     "gender": "Neuter"
+    },
+    {
+     "de": "Blob",
+     "gender": "Neuter"
+    },
+    {
+     "de": "BLOb",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "BLOB",
+     "gender": "NotSelected"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-2",
+  "en": "block blob / page blob / append blob",
+  "tbx": {
+   "append blob": [
+    {
+     "de": "Anfügeblob",
+     "gender": "Neuter"
+    }
+   ],
+   "block blob": [
+    {
+     "de": "Blockblob",
+     "gender": "Neuter"
+    }
+   ],
+   "page blob": [
+    {
+     "de": "Seitenblob",
+     "gender": "Neuter"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-2",
+  "en": "container (blob container)",
+  "tbx": {
+   "container": [
+    {
+     "de": "Container",
+     "gender": "Masculine"
+    },
+    {
+     "de": "Containeranwendung",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Container",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "Container",
+     "gender": "Masculine"
+    },
+    {
+     "de": "Container",
+     "gender": "Masculine"
+    },
+    {
+     "de": "Containerelement",
+     "gender": "Neuter"
+    },
+    {
+     "de": "Container",
+     "gender": "Masculine"
+    },
+    {
+     "de": "Container",
+     "gender": "Masculine"
+    },
+    {
+     "de": "Container",
+     "gender": "Masculine"
+    },
+    {
+     "de": "Container",
+     "gender": "Masculine"
+    },
+    {
+     "de": "Container",
+     "gender": "Masculine"
+    },
+    {
+     "de": "Container",
+     "gender": "Masculine"
+    },
+    {
+     "de": "Container",
+     "gender": "Masculine"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-2",
+  "en": "storage account",
+  "tbx": {
+   "storage account": [
+    {
+     "de": "Speicherkonto",
+     "gender": "Neuter"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-2",
+  "en": "access tier (hot / cool / cold / archive)",
+  "tbx": {
+   "access tier": [
+    {
+     "de": "Speicherebene",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Zugriffsebene",
+     "gender": "Feminine"
+    }
+   ],
+   "archive": [
+    {
+     "de": "archivieren",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "archivieren",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "archivieren",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "Archiv",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "Archivzugriffsebene",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Archivspeicherebene",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Archiv",
+     "gender": "Neuter"
+    },
+    {
+     "de": "Archivebene",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Archiv",
+     "gender": "Neuter"
+    },
+    {
+     "de": "Archiv",
+     "gender": "Neuter"
+    }
+   ],
+   "cold": [
+    {
+     "de": "wenig aussichtsreich",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "Wenig aussichtsreich",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "Cold",
+     "gender": "NotSelected"
+    }
+   ],
+   "cool": [
+    {
+     "de": "Cool",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "kalte Zugriffsebene",
+     "gender": "Feminine"
+    },
+    {
+     "de": "kalte Speicherebene",
+     "gender": "Feminine"
+    },
+    {
+     "de": "kalte Ebene",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Cool",
+     "gender": "NotSelected"
+    }
+   ],
+   "hot": [
+    {
+     "de": "sehr aussichtsreich",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "heiße Zugriffsebene",
+     "gender": "Feminine"
+    },
+    {
+     "de": "heiße Speicherebene",
+     "gender": "Feminine"
+    },
+    {
+     "de": "heiße Ebene",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Sehr aussichtsreich",
+     "gender": "NotSelected"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-2",
+  "en": "hierarchical namespace",
+  "tbx": {
+   "hierarchical namespace": [
+    {
+     "de": "hierarchischer Namespace",
+     "gender": "Masculine"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-2",
+  "en": "file share",
+  "tbx": {
+   "file share": [
+    {
+     "de": "Dateifreigabe",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Freigabe",
+     "gender": "Feminine"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-2",
+  "en": "Server Message Block (SMB) / Network File System (NFS)",
+  "tbx": {
+   "NFS": [
+    {
+     "de": "Network File System",
+     "gender": "Neuter"
+    },
+    {
+     "de": "NFS",
+     "gender": "Neuter"
+    }
+   ],
+   "Network File System": [
+    {
+     "de": "Network File System",
+     "gender": "Neuter"
+    },
+    {
+     "de": "NFS",
+     "gender": "Neuter"
+    }
+   ],
+   "SMB": [
+    {
+     "de": "Server Message Block",
+     "gender": "Masculine"
+    },
+    {
+     "de": "SMB",
+     "gender": "Masculine"
+    },
+    {
+     "de": "SMB",
+     "gender": "NotSelected"
+    }
+   ],
+   "Server Message Block": [
+    {
+     "de": "Server Message Block",
+     "gender": "Masculine"
+    },
+    {
+     "de": "SMB",
+     "gender": "Masculine"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-2",
+  "en": "partition key",
+  "tbx": {}
+ },
+ {
+  "batch": "concepts-2",
+  "en": "row key",
+  "tbx": {}
+ },
+ {
+  "batch": "concepts-2",
+  "en": "entity (Table storage)",
+  "tbx": {
+   "Table storage": [
+    {
+     "de": "Table Storage",
+     "gender": "NotSelected"
+    }
+   ],
+   "entity": [
+    {
+     "de": "externer Inhaltstyp",
+     "gender": "Masculine"
+    },
+    {
+     "de": "Entität",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Entität",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Entität",
+     "gender": "Feminine"
+    },
+    {
+     "de": "jede natürliche oder juristische Person",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "juristische Person",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "Entität",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Datensatztyp",
+     "gender": "Masculine"
+    },
+    {
+     "de": "Entität",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Entität",
+     "gender": "Feminine"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-2",
+  "en": "request unit (RU)",
+  "tbx": {
+   "RU": [
+    {
+     "de": "RU",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "Anforderungseinheit",
+     "gender": "Feminine"
+    },
+    {
+     "de": "RU",
+     "gender": "Feminine"
+    }
+   ],
+   "request unit": [
+    {
+     "de": "Anforderungseinheit",
+     "gender": "Feminine"
+    },
+    {
+     "de": "RU",
+     "gender": "Feminine"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-2",
+  "en": "consistency level",
+  "tbx": {}
+ },
+ {
+  "batch": "concepts-2",
+  "en": "multi-region writes / global distribution",
+  "tbx": {}
+ },
+ {
+  "batch": "concepts-2",
+  "en": "API (Cosmos DB API)",
+  "tbx": {
+   "API": [
+    {
+     "de": "Anwendungsprogrammierschnittstelle",
+     "gender": "Feminine"
+    },
+    {
+     "de": "API",
+     "gender": "Feminine"
+    },
+    {
+     "de": "API",
+     "gender": "Feminine"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-2",
+  "en": "data ingestion",
+  "tbx": {
+   "data ingestion": [
+    {
+     "de": "Erfassung",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Datenerfassung",
+     "gender": "Feminine"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-2",
+  "en": "data processing",
+  "tbx": {
+   "data processing": [
+    {
+     "de": "Datenverarbeitung",
+     "gender": "Feminine"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-2",
+  "en": "extract, transform, load (ETL) / extract, load, transform (ELT)",
+  "tbx": {
+   "ETL": [
+    {
+     "de": "ETL",
+     "gender": "Neuter"
+    },
+    {
+     "de": "Extrahieren, Transformieren und Laden",
+     "gender": "NotSelected"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-2",
+  "en": "pipeline",
+  "tbx": {
+   "pipeline": [
+    {
+     "de": "Vertriebspipeline",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "Verkaufspipeline",
+     "gender": "Masculine"
+    },
+    {
+     "de": "Pipeline",
+     "gender": "Masculine"
+    },
+    {
+     "de": "Pipeline",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "Pipeline",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Pipeline",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "Pipeline",
+     "gender": "Feminine"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-2",
+  "en": "activity (pipeline activity)",
+  "tbx": {
+   "activity": [
+    {
+     "de": "Aktivität",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Aktivität",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Geschäftsaktivität",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Aktivität",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Aktivität",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Windows Workflow Foundation-Aktivität",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Workflowaktivität",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Aktivität",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "Aktivität",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Aktivität",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Aktivität",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Aktivitäten",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "Aktivität",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Aktivität",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Aktivität",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Aktivität",
+     "gender": "Feminine"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-2",
+  "en": "data warehouse",
+  "tbx": {
+   "data warehouse": [
+    {
+     "de": "Data Warehouse-Datenbank",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Data Warehouse",
+     "gender": "Neuter"
+    },
+    {
+     "de": "Data Warehouse-Datenbank",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Data Warehouse",
+     "gender": "Neuter"
+    },
+    {
+     "de": "Data Warehouse",
+     "gender": "Other"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-2",
+  "en": "data lake",
+  "tbx": {
+   "data lake": [
+    {
+     "de": "Data Lake",
+     "gender": "Masculine"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-2",
+  "en": "data lakehouse",
+  "tbx": {
+   "data lakehouse": [
+    {
+     "de": "Data Lakehouse",
+     "gender": "Neuter"
+    },
+    {
+     "de": "Lakehouse",
+     "gender": "Neuter"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-2",
+  "en": "star schema",
+  "tbx": {
+   "star schema": [
+    {
+     "de": "Sternschema",
+     "gender": "Neuter"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-2",
+  "en": "fact table",
+  "tbx": {
+   "fact table": [
+    {
+     "de": "Faktentabelle",
+     "gender": "Feminine"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-2",
+  "en": "dimension table",
+  "tbx": {
+   "dimension table": [
+    {
+     "de": "Dimensionstabelle",
+     "gender": "Feminine"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-2",
+  "en": "Apache Spark",
+  "tbx": {}
+ },
+ {
+  "batch": "concepts-2",
+  "en": "notebook",
+  "tbx": {
+   "notebook": [
+    {
+     "de": "Cortanas Notizbuch",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "Notizbuch",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "Notizbuch",
+     "gender": "Neuter"
+    },
+    {
+     "de": "Notebook",
+     "gender": "Neuter"
+    },
+    {
+     "de": "Notizbuch",
+     "gender": "Neuter"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-2",
+  "en": "batch processing",
+  "tbx": {
+   "batch processing": [
+    {
+     "de": "Batchverarbeitung",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Stapelverarbeitung",
+     "gender": "Feminine"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-2",
+  "en": "stream processing / streaming data",
+  "tbx": {}
+ },
+ {
+  "batch": "concepts-2",
+  "en": "real-time analytics",
+  "tbx": {}
+ },
+ {
+  "batch": "concepts-2",
+  "en": "event",
+  "tbx": {
+   "event": [
+    {
+     "de": "Ereignis",
+     "gender": "Neuter"
+    },
+    {
+     "de": "Ereignis",
+     "gender": "Neuter"
+    },
+    {
+     "de": "Ereignis",
+     "gender": "Neuter"
+    },
+    {
+     "de": "Ereignis",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "Programmereignis",
+     "gender": "Neuter"
+    },
+    {
+     "de": "Ereignis",
+     "gender": "Neuter"
+    },
+    {
+     "de": "Event",
+     "gender": "Neuter"
+    },
+    {
+     "de": "Ereignis",
+     "gender": "Neuter"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-2",
+  "en": "window (tumbling / hopping / sliding / session window)",
+  "tbx": {
+   "window": [
+    {
+     "de": "Fenster",
+     "gender": "Neuter"
+    },
+    {
+     "de": "Fenster",
+     "gender": "Neuter"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-2",
+  "en": "data model (Power BI)",
+  "tbx": {
+   "Power BI": [
+    {
+     "de": "Power BI",
+     "gender": "NotSelected"
+    }
+   ],
+   "data model": [
+    {
+     "de": "Datenmodell",
+     "gender": "Masculine"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-2",
+  "en": "measure",
+  "tbx": {
+   "measure": [
+    {
+     "de": "Kennzahl",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Measure",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "Key Result",
+     "gender": "Neuter"
+    },
+    {
+     "de": "KR",
+     "gender": "Neuter"
+    },
+    {
+     "de": "Resultat",
+     "gender": "Neuter"
+    },
+    {
+     "de": "Metrik",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Ergebnis",
+     "gender": "Neuter"
+    },
+    {
+     "de": "Maß",
+     "gender": "Neuter"
+    },
+    {
+     "de": "Measure",
+     "gender": "Neuter"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-2",
+  "en": "calculated column",
+  "tbx": {
+   "calculated column": [
+    {
+     "de": "berechnete Spalte",
+     "gender": "Feminine"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-2",
+  "en": "hierarchy",
+  "tbx": {
+   "hierarchy": [
+    {
+     "de": "Hierarchie",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Hierarchie",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Hierarchie",
+     "gender": "Feminine"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-2",
+  "en": "relationship (table relationship)",
+  "tbx": {
+   "relationship": [
+    {
+     "de": "Beziehung",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Beziehung",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Beziehung",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Beziehung",
+     "gender": "Feminine"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-2",
+  "en": "report",
+  "tbx": {
+   "report": [
+    {
+     "de": "Bericht",
+     "gender": "Masculine"
+    },
+    {
+     "de": "Bericht",
+     "gender": "Masculine"
+    },
+    {
+     "de": "Berichtsansicht",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Bericht",
+     "gender": "Masculine"
+    },
+    {
+     "de": "Bericht",
+     "gender": "Masculine"
+    },
+    {
+     "de": "melden",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "Bericht",
+     "gender": "Masculine"
+    },
+    {
+     "de": "Bericht",
+     "gender": "Masculine"
+    },
+    {
+     "de": "Sicherheitsbericht",
+     "gender": "Masculine"
+    },
+    {
+     "de": "melden",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "Bericht",
+     "gender": "Masculine"
+    },
+    {
+     "de": "Bericht",
+     "gender": "NotSelected"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-2",
+  "en": "dashboard",
+  "tbx": {
+   "dashboard": [
+    {
+     "de": "Dashboard",
+     "gender": "Neuter"
+    },
+    {
+     "de": "Dashboard",
+     "gender": "Neuter"
+    },
+    {
+     "de": "Dashboard",
+     "gender": "Neuter"
+    },
+    {
+     "de": "Dashboard",
+     "gender": "Neuter"
+    },
+    {
+     "de": "Dashboard",
+     "gender": "Neuter"
+    },
+    {
+     "de": "Windows Store-Dashboard",
+     "gender": "Neuter"
+    },
+    {
+     "de": "Dashboard",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "Dashboard",
+     "gender": "Neuter"
+    },
+    {
+     "de": "Dashboard",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "Dashboard",
+     "gender": "Neuter"
+    },
+    {
+     "de": "Windows Dev Center-Dashboard",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "Dashboard",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "Dashboard",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "Dashboard",
+     "gender": "Neuter"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-2",
+  "en": "visualization / visual",
+  "tbx": {
+   "visual": [
+    {
+     "de": "visuelles Objekt",
+     "gender": "Neuter"
+    },
+    {
+     "de": "Visualisierung",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Visual",
+     "gender": "Neuter"
+    },
+    {
+     "de": "Datenvisualisierung",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Visuelles Element",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "Steuerelement",
+     "gender": "Neuter"
+    }
+   ],
+   "visualization": [
+    {
+     "de": "Visualisierung",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Visualisierung",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Visual",
+     "gender": "Neuter"
+    },
+    {
+     "de": "Datenvisualisierung",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Visualisierung",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Visualisierung",
+     "gender": "Feminine"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-2",
+  "en": "bar chart / column chart / line chart / pie chart / scatter plot / map / matrix / card / table visual",
+  "tbx": {
+   "bar chart": [
+    {
+     "de": "Balkendiagramm",
+     "gender": "Neuter"
+    },
+    {
+     "de": "Balkendiagramm",
+     "gender": "NotSelected"
+    }
+   ],
+   "card": [
+    {
+     "de": "Karte",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Infokarte",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Smartcard",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Karte",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Karte",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Karte",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "Karte",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Karte",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Karte",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Karte",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Karte",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Karte",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "Karte",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Karte",
+     "gender": "Feminine"
+    }
+   ],
+   "column chart": [
+    {
+     "de": "Säulendiagramm",
+     "gender": "Neuter"
+    }
+   ],
+   "line chart": [
+    {
+     "de": "Liniendiagramm",
+     "gender": "Neuter"
+    }
+   ],
+   "map": [
+    {
+     "de": "Struktur",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Karte",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Zuordnung",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Zuordnung",
+     "gender": "Feminine"
+    },
+    {
+     "de": "MAP",
+     "gender": "Neuter"
+    },
+    {
+     "de": "Microsoft Assessment and Planning Toolkit",
+     "gender": "Neuter"
+    },
+    {
+     "de": "zuordnen",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "zuordnen",
+     "gender": "Other"
+    },
+    {
+     "de": "ZUORDNEN",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "zuordnen",
+     "gender": "NotSelected"
+    }
+   ],
+   "matrix": [
+    {
+     "de": "Matrix",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Matrix",
+     "gender": "Feminine"
+    }
+   ],
+   "pie chart": [
+    {
+     "de": "Kreisdiagramm",
+     "gender": "Neuter"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-2",
+  "en": "semantic model",
+  "tbx": {}
+ },
+ {
+  "batch": "concepts-2",
+  "en": "workspace",
+  "tbx": {
+   "workspace": [
+    {
+     "de": "Arbeitsbereich",
+     "gender": "Masculine"
+    },
+    {
+     "de": "Arbeitsbereich",
+     "gender": "Masculine"
+    },
+    {
+     "de": "Arbeitsbereich",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "Arbeitsbereich",
+     "gender": "Masculine"
+    },
+    {
+     "de": "Arbeitsbereich",
+     "gender": "Masculine"
+    },
+    {
+     "de": "Arbeitsbereich",
+     "gender": "Masculine"
+    },
+    {
+     "de": "Arbeitsbereich",
+     "gender": "Masculine"
+    },
+    {
+     "de": "Loop-Arbeitsbereich",
+     "gender": "Masculine"
+    },
+    {
+     "de": "Arbeitsbereich",
+     "gender": "Masculine"
+    },
+    {
+     "de": "Arbeitsbereich",
+     "gender": "Masculine"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-2",
+  "en": "tenant",
+  "tbx": {
+   "tenant": [
+    {
+     "de": "Mandant",
+     "gender": "Masculine"
+    },
+    {
+     "de": "Tenant",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "Mandant",
+     "gender": "Masculine"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "concepts-2",
+  "en": "capacity",
+  "tbx": {
+   "capacity": [
+    {
+     "de": "Kapazität",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Kapazität",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Kapazität",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Kapazität",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Kapazität",
+     "gender": "Feminine"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "exam-phrases",
+  "en": "Each correct selection is worth one point.",
+  "tbx": {}
+ },
+ {
+  "batch": "exam-phrases",
+  "en": "(Select TWO.) / (Choose two.)",
+  "tbx": {}
+ },
+ {
+  "batch": "exam-phrases",
+  "en": "Yes / No (statement series)",
+  "tbx": {
+   "No": [
+    {
+     "de": "Nein",
+     "gender": "NotSelected"
+    }
+   ],
+   "Yes": [
+    {
+     "de": "Ja",
+     "gender": "NotSelected"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "exam-phrases",
+  "en": "NOTE: Each correct match is worth one point.",
+  "tbx": {}
+ },
+ {
+  "batch": "exam-phrases",
+  "en": "Select the answer that correctly completes the sentence.",
+  "tbx": {}
+ },
+ {
+  "batch": "exam-phrases",
+  "en": "drag and drop",
+  "tbx": {
+   "drag and drop": [
+    {
+     "de": "Drag & Drop",
+     "gender": "NotSelected"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "exam-phrases",
+  "en": "hot area",
+  "tbx": {}
+ },
+ {
+  "batch": "exam-phrases",
+  "en": "build list",
+  "tbx": {}
+ },
+ {
+  "batch": "exam-phrases",
+  "en": "case study",
+  "tbx": {
+   "case study": [
+    {
+     "de": "Fallstudie",
+     "gender": "Feminine"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "exam-phrases",
+  "en": "multiple choice",
+  "tbx": {}
+ },
+ {
+  "batch": "exam-phrases",
+  "en": "review screen",
+  "tbx": {}
+ },
+ {
+  "batch": "exam-phrases",
+  "en": "Mark for review",
+  "tbx": {}
+ },
+ {
+  "batch": "exam-phrases",
+  "en": "exam",
+  "tbx": {}
+ },
+ {
+  "batch": "exam-phrases",
+  "en": "study guide",
+  "tbx": {}
+ },
+ {
+  "batch": "exam-phrases",
+  "en": "skills measured",
+  "tbx": {}
+ },
+ {
+  "batch": "exam-phrases",
+  "en": "objective / skill area",
+  "tbx": {
+   "objective": [
+    {
+     "de": "Ziel",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Objective",
+     "gender": "Neuter"
+    },
+    {
+     "de": "Ziel",
+     "gender": "Neuter"
+    },
+    {
+     "de": "Thema",
+     "gender": "Neuter"
+    },
+    {
+     "de": "Big Rock",
+     "gender": "Masculine"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "exam-phrases",
+  "en": "passing score",
+  "tbx": {}
+ },
+ {
+  "batch": "exam-phrases",
+  "en": "practice assessment",
+  "tbx": {}
+ },
+ {
+  "batch": "exam-phrases",
+  "en": "certification",
+  "tbx": {
+   "certification": [
+    {
+     "de": "Zertifizierung",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Zertifizierung",
+     "gender": "Feminine"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "products-a",
+  "en": "Azure SQL Database",
+  "tbx": {
+   "Azure SQL Database": [
+    {
+     "de": "SQL Azure",
+     "gender": "Neuter"
+    },
+    {
+     "de": "SQL-Datenbank",
+     "gender": "Other"
+    },
+    {
+     "de": "Microsoft Azure SQL-Datenbank",
+     "gender": "Other"
+    },
+    {
+     "de": "Azure SQL-Datenbank",
+     "gender": "Other"
+    },
+    {
+     "de": "Azure SQL-Datenbank",
+     "gender": "Feminine"
+    }
+   ],
+   "SQL Database": [
+    {
+     "de": "SQL-Datenbank",
+     "gender": "Feminine"
+    },
+    {
+     "de": "SQL Azure",
+     "gender": "Neuter"
+    },
+    {
+     "de": "SQL-Datenbank",
+     "gender": "Other"
+    },
+    {
+     "de": "Microsoft Azure SQL-Datenbank",
+     "gender": "Other"
+    },
+    {
+     "de": "Azure SQL-Datenbank",
+     "gender": "Other"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "products-a",
+  "en": "Azure SQL Managed Instance",
+  "tbx": {
+   "Azure SQL Managed Instance": [
+    {
+     "de": "Azure SQL Managed Instance",
+     "gender": "Other"
+    },
+    {
+     "de": "SQL Managed Instance",
+     "gender": "Other"
+    }
+   ],
+   "SQL Managed Instance": [
+    {
+     "de": "Azure SQL Managed Instance",
+     "gender": "Other"
+    },
+    {
+     "de": "SQL Managed Instance",
+     "gender": "Other"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "products-a",
+  "en": "SQL Server on Azure Virtual Machines",
+  "tbx": {}
+ },
+ {
+  "batch": "products-a",
+  "en": "Azure Database for PostgreSQL",
+  "tbx": {}
+ },
+ {
+  "batch": "products-a",
+  "en": "Azure Database for MySQL",
+  "tbx": {}
+ },
+ {
+  "batch": "products-a",
+  "en": "Azure Database Migration Service",
+  "tbx": {
+   "Azure Database Migration Service": [
+    {
+     "de": "Azure Database Migration Service",
+     "gender": "Other"
+    },
+    {
+     "de": "Database Migration Service",
+     "gender": "Other"
+    },
+    {
+     "de": "DB Migration Service",
+     "gender": "Other"
+    },
+    {
+     "de": "DMS",
+     "gender": "Other"
+    }
+   ],
+   "Database Migration Service": [
+    {
+     "de": "Azure Database Migration Service",
+     "gender": "Other"
+    },
+    {
+     "de": "Database Migration Service",
+     "gender": "Other"
+    },
+    {
+     "de": "DB Migration Service",
+     "gender": "Other"
+    },
+    {
+     "de": "DMS",
+     "gender": "Other"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "products-a",
+  "en": "Azure Storage",
+  "tbx": {
+   "Azure Storage": [
+    {
+     "de": "Storage",
+     "gender": "Masculine"
+    },
+    {
+     "de": "Microsoft Azure Storage",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "Azure Storage",
+     "gender": "Other"
+    }
+   ],
+   "Storage": [
+    {
+     "de": "Speicher",
+     "gender": "Masculine"
+    },
+    {
+     "de": "Handyspeicher",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "Speicheroptimierung",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "Speicher",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "Storage",
+     "gender": "Masculine"
+    },
+    {
+     "de": "Microsoft Azure Storage",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "Azure Storage",
+     "gender": "Other"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "products-a",
+  "en": "Azure Blob Storage",
+  "tbx": {
+   "Azure Blob Storage": [
+    {
+     "de": "Blob Storage",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "Azure Blob Storage",
+     "gender": "Masculine"
+    }
+   ],
+   "Blob Storage": [
+    {
+     "de": "Blob Storage",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "Azure Blob Storage",
+     "gender": "Masculine"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "products-a",
+  "en": "Azure Data Lake Storage Gen2",
+  "tbx": {
+   "Azure Data Lake Storage Gen2": [
+    {
+     "de": "ADLS Gen2",
+     "gender": "Other"
+    },
+    {
+     "de": "Azure Data Lake Storage Gen2",
+     "gender": "Other"
+    },
+    {
+     "de": "Data Lake Storage Gen2",
+     "gender": "Other"
+    }
+   ],
+   "Data Lake Storage Gen2": [
+    {
+     "de": "ADLS Gen2",
+     "gender": "Other"
+    },
+    {
+     "de": "Azure Data Lake Storage Gen2",
+     "gender": "Other"
+    },
+    {
+     "de": "Data Lake Storage Gen2",
+     "gender": "Other"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "products-a",
+  "en": "Azure Files",
+  "tbx": {
+   "Azure Files": [
+    {
+     "de": "File Storage",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "Azure Files",
+     "gender": "Other"
+    },
+    {
+     "de": "Files",
+     "gender": "Other"
+    }
+   ],
+   "Files": [
+    {
+     "de": "Dateien",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "File Storage",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "Azure Files",
+     "gender": "Other"
+    },
+    {
+     "de": "Files",
+     "gender": "Other"
+    },
+    {
+     "de": "Dateien",
+     "gender": "NotSelected"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "products-a",
+  "en": "Azure Table storage",
+  "tbx": {
+   "Table storage": [
+    {
+     "de": "Table Storage",
+     "gender": "NotSelected"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "products-a",
+  "en": "Azure File Sync",
+  "tbx": {
+   "Azure File Sync": [
+    {
+     "de": "Dateisynchronisierung",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Azure-Dateisynchronisierung",
+     "gender": "Feminine"
+    }
+   ],
+   "File Sync": [
+    {
+     "de": "Dateisynchronisierung",
+     "gender": "Feminine"
+    },
+    {
+     "de": "Azure-Dateisynchronisierung",
+     "gender": "Feminine"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "products-a",
+  "en": "Azure Cosmos DB",
+  "tbx": {
+   "Azure Cosmos DB": [
+    {
+     "de": "Azure Cosmos DB",
+     "gender": "Other"
+    },
+    {
+     "de": "Cosmos DB",
+     "gender": "Other"
+    },
+    {
+     "de": "Microsoft Azure Cosmos DB",
+     "gender": "Other"
+    }
+   ],
+   "Cosmos DB": [
+    {
+     "de": "Azure Cosmos DB",
+     "gender": "Other"
+    },
+    {
+     "de": "Cosmos DB",
+     "gender": "Other"
+    },
+    {
+     "de": "Microsoft Azure Cosmos DB",
+     "gender": "Other"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "products-a",
+  "en": "Azure Cosmos DB for NoSQL",
+  "tbx": {
+   "Azure Cosmos DB for NoSQL": [
+    {
+     "de": "Azure Cosmos DB for NoSQL",
+     "gender": "NotSelected"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "products-a",
+  "en": "Azure Cosmos DB for MongoDB",
+  "tbx": {}
+ },
+ {
+  "batch": "products-a",
+  "en": "Azure Cosmos DB for Table",
+  "tbx": {
+   "Azure Cosmos DB for Table": [
+    {
+     "de": "Azure Cosmos DB for Table",
+     "gender": "NotSelected"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "products-a",
+  "en": "Azure Cosmos DB for Apache Cassandra",
+  "tbx": {}
+ },
+ {
+  "batch": "products-a",
+  "en": "Azure Cosmos DB for Apache Gremlin",
+  "tbx": {}
+ },
+ {
+  "batch": "products-a",
+  "en": "Azure Cosmos DB for PostgreSQL",
+  "tbx": {}
+ },
+ {
+  "batch": "products-b",
+  "en": "Azure Data Factory",
+  "tbx": {
+   "Azure Data Factory": [
+    {
+     "de": "Azure Data Factory",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "Data Factory",
+     "gender": "Other"
+    },
+    {
+     "de": "ADF",
+     "gender": "Other"
+    }
+   ],
+   "Data Factory": [
+    {
+     "de": "Azure Data Factory",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "Data Factory",
+     "gender": "Other"
+    },
+    {
+     "de": "ADF",
+     "gender": "Other"
+    },
+    {
+     "de": "Data Factory",
+     "gender": "Feminine"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "products-b",
+  "en": "Azure Databricks",
+  "tbx": {
+   "Azure Databricks": [
+    {
+     "de": "Azure Databricks",
+     "gender": "NotSelected"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "products-b",
+  "en": "Azure Synapse Analytics",
+  "tbx": {
+   "Azure Synapse Analytics": [
+    {
+     "de": "Azure Synapse Analytics",
+     "gender": "Other"
+    },
+    {
+     "de": "Azure Synapse",
+     "gender": "Other"
+    },
+    {
+     "de": "Synapse Analytics",
+     "gender": "Other"
+    }
+   ],
+   "Synapse Analytics": [
+    {
+     "de": "Azure Synapse Analytics",
+     "gender": "Other"
+    },
+    {
+     "de": "Azure Synapse",
+     "gender": "Other"
+    },
+    {
+     "de": "Synapse Analytics",
+     "gender": "Other"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "products-b",
+  "en": "Azure Data Explorer",
+  "tbx": {
+   "Azure Data Explorer": [
+    {
+     "de": "Azure Data Explorer",
+     "gender": "Other"
+    },
+    {
+     "de": "Data Explorer",
+     "gender": "Other"
+    }
+   ],
+   "Data Explorer": [
+    {
+     "de": "Daten-Explorer",
+     "gender": "Masculine"
+    },
+    {
+     "de": "Azure Data Explorer",
+     "gender": "Other"
+    },
+    {
+     "de": "Data Explorer",
+     "gender": "Other"
+    },
+    {
+     "de": "Daten-Explorer",
+     "gender": "Masculine"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "products-b",
+  "en": "Microsoft Purview",
+  "tbx": {
+   "Purview": [
+    {
+     "de": "Azure Purview",
+     "gender": "Other"
+    },
+    {
+     "de": "Purview",
+     "gender": "Other"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "products-b",
+  "en": "Microsoft Fabric",
+  "tbx": {
+   "Fabric": [
+    {
+     "de": "Fabric",
+     "gender": "Neuter"
+    },
+    {
+     "de": "Fabric",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "Microsoft Azure-Fabric",
+     "gender": "Neuter"
+    }
+   ],
+   "Microsoft Fabric": [
+    {
+     "de": "Microsoft Fabric",
+     "gender": "NotSelected"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "products-b",
+  "en": "OneLake",
+  "tbx": {
+   "OneLake": [
+    {
+     "de": "OneLake",
+     "gender": "NotSelected"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "products-b",
+  "en": "Fabric Lakehouse",
+  "tbx": {
+   "Lakehouse": [
+    {
+     "de": "Data Lakehouse",
+     "gender": "Neuter"
+    },
+    {
+     "de": "Lakehouse",
+     "gender": "Neuter"
+    },
+    {
+     "de": "Lakehouse",
+     "gender": "Neuter"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "products-b",
+  "en": "Fabric Warehouse",
+  "tbx": {
+   "Warehouse": [
+    {
+     "de": "Lagerort",
+     "gender": "Neuter"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "products-b",
+  "en": "Data Factory in Microsoft Fabric",
+  "tbx": {}
+ },
+ {
+  "batch": "products-b",
+  "en": "Mirroring in Microsoft Fabric",
+  "tbx": {}
+ },
+ {
+  "batch": "products-b",
+  "en": "OneLake shortcuts",
+  "tbx": {}
+ },
+ {
+  "batch": "products-b",
+  "en": "Real-Time Intelligence",
+  "tbx": {}
+ },
+ {
+  "batch": "products-b",
+  "en": "Eventstream",
+  "tbx": {
+   "Eventstream": [
+    {
+     "de": "Eventstream",
+     "gender": "NotSelected"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "products-b",
+  "en": "Eventhouse",
+  "tbx": {}
+ },
+ {
+  "batch": "products-b",
+  "en": "Real-Time hub",
+  "tbx": {
+   "Real-Time hub": [
+    {
+     "de": "Echtzeit-Hub",
+     "gender": "NotSelected"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "products-b",
+  "en": "Activator",
+  "tbx": {}
+ },
+ {
+  "batch": "products-b",
+  "en": "Real-Time Dashboards",
+  "tbx": {}
+ },
+ {
+  "batch": "products-b",
+  "en": "Azure Stream Analytics",
+  "tbx": {
+   "Azure Stream Analytics": [
+    {
+     "de": "Stream Analytics",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "Azure Stream Analytics",
+     "gender": "Other"
+    }
+   ],
+   "Stream Analytics": [
+    {
+     "de": "Stream Analytics",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "Azure Stream Analytics",
+     "gender": "Other"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "products-b",
+  "en": "Azure Event Hubs",
+  "tbx": {
+   "Azure Event Hubs": [
+    {
+     "de": "Event Hubs",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "Azure Event Hubs",
+     "gender": "Other"
+    }
+   ],
+   "Event Hubs": [
+    {
+     "de": "Event Hubs",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "Azure Event Hubs",
+     "gender": "Other"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "products-b",
+  "en": "Azure IoT Hub",
+  "tbx": {
+   "Azure IoT Hub": [
+    {
+     "de": "IoT Hub",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "Azure IoT Hub",
+     "gender": "Other"
+    }
+   ],
+   "IoT Hub": [
+    {
+     "de": "IoT Hub",
+     "gender": "NotSelected"
+    },
+    {
+     "de": "Azure IoT Hub",
+     "gender": "Other"
+    },
+    {
+     "de": "IoT-Hub",
+     "gender": "Masculine"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "products-b",
+  "en": "Power BI",
+  "tbx": {
+   "Power BI": [
+    {
+     "de": "Power BI",
+     "gender": "NotSelected"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "products-b",
+  "en": "Power BI Desktop",
+  "tbx": {
+   "Power BI Desktop": [
+    {
+     "de": "Power BI Desktop",
+     "gender": "NotSelected"
+    }
+   ]
+  }
+ },
+ {
+  "batch": "products-b",
+  "en": "Power BI service",
+  "tbx": {
+   "Power BI service": [
+    {
+     "de": "Power BI-Dienst",
+     "gender": "Masculine"
+    }
+   ]
+  }
+ }
+]
