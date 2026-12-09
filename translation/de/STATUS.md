@@ -33,7 +33,7 @@ Consequences:
 | Step | State |
 |---|---|
 | 0 Exam language | done 2026-12-09 |
-| 1 Plumbing | not started |
+| 1 Plumbing | part 1 done 2026-12-09 (branch `german-foundation`, commit 9098972, not pushed): switch, note, /glossary, overlay loader, i18n:check. Part 2 open: move remaining page UI text into src/i18n/ui.ts |
 | 2 Term mining | first pass 2026-12-09: 152 key terms (products, blueprint concepts, exam vocabulary); full mining of content files still to do |
 | 3 Term verification | first pass 2026-12-09: 5 Sonnet batches + Terminology Collection lookup by script; 67 concerns |
 | 4 Glossary | first version 2026-12-09: `src/content/i18n/de/glossary.json`, 177 entries (143 verified, 34 decided, 0 proposed), built by `scripts/i18n/build-glossary-de.py`; rulings in the script and `decisions.jsonl` |
@@ -42,3 +42,13 @@ Consequences:
 ## Exam UI wording
 
 The exam demo (https://aka.ms/examdemo) exists only in English (Markus, 2026-12-09), and the practice assessment can't be read by fetch. No German exam instruction wording is publicly available, so those entries are `decided` (own wording, "du"), with English alongside where useful.
+
+## Next steps (as of 2026-12-09)
+
+1. Decide how `german-foundation` reaches `main` (push + PR, or local merge). Pushing to `main` deploys.
+2. Plumbing part 2: move every page's hard-coded English UI text into `src/i18n/ui.ts` (en + de), page by page.
+3. Wire `applyOverlay()` into the content loaders (bank, flashcards, drills, …) and German MDX for lessons.
+4. Pilot translation of one objective (lesson + questions + flashcards) with Sonnet translator + separate Sonnet reviewer, Opus adjudication; judge quality before scaling.
+5. Later: full term mining over all content files (only the 152 key terms are done).
+
+Note: the Microsoft Terminology Collection (GERMAN.tbx) was only in a temporary folder. Re-download it (see the skill) before the next verification round.
