@@ -8,10 +8,11 @@ import * as quiz from './strings/quiz'
 import * as check from './strings/check'
 import * as cards from './strings/cards'
 import * as sql from './strings/sql'
+import * as sims from './strings/sims'
 
-export const MODULES = { core, learn, quiz, check, cards, sql } as const
+export const MODULES = { core, learn, quiz, check, cards, sql, sims } as const
 
-export const en = { ...core.en, ...learn.en, ...quiz.en, ...check.en, ...cards.en, ...sql.en } as const
+export const en = { ...core.en, ...learn.en, ...quiz.en, ...check.en, ...cards.en, ...sql.en, ...sims.en } as const
 
 export type UiKey = keyof typeof en
 
@@ -22,6 +23,7 @@ export const de = {
   ...check.de,
   ...cards.de,
   ...sql.de,
+  ...sims.de,
 } as const satisfies Record<UiKey, string>
 
 export const UI = { en, de } as const
