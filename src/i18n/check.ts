@@ -172,7 +172,7 @@ export function checkTranslation(contentDir: string): CheckReport {
         const en = readFileSync(join(dir, f), 'utf8')
         const de = readFileSync(join(deDir, f), 'utf8')
         errors.push(...mdxProblems(en, de).map((p) => `${where}: ${p}`))
-        lintText(where, de)
+        lintText(where, mdxProse(de))
         translated++
       }
     }
@@ -182,10 +182,20 @@ export function checkTranslation(contentDir: string): CheckReport {
   return { errors, warnings, coverage }
 }
 
-/** SQL cells, in order: a German lesson may translate comments, never the SQL. */
+/** `<SqlCell …/>` elements, whatever the order of their props. */
+const SQL_CELL = /<SqlCell\b((?:\s+\w+="[^"]*")*)\s+sql=\{`([\s\S]*?)`\}/g
+
+/** SQL cells, in order, with their `error` prop: a German lesson may translate comments, never the SQL or the expected error. */
 function sqlCells(mdx: string): string[] {
-  return [...mdx.matchAll(/<SqlCell\s+sql=\{`([\s\S]*?)`\}/g)].map((m) => (m[1] ?? '').replace(/--.*$/gm, '').replace(/\s+/g, ' ').trim())
+  return [...mdx.matchAll(SQL_CELL)].map((m) => {
+    const sql = (m[2] ?? '').replace(/--.*$/gm, '').replace(/\s+/g, ' ').trim()
+    const error = /\berror="([^"]*)"/.exec(m[1] ?? '')?.[1]
+    return error === undefined ? sql : `${sql} [error: ${error}]`
+  })
 }
+
+/** The prose of an MDX file: SQL cells (code and the Postgres error text they expect) are left out. */
+const mdxProse = (mdx: string) => mdx.replace(SQL_CELL, '')
 
 /** Structure a whole-file translation must keep: the number of sections and subsections, and the SQL. */
 export function mdxProblems(en: string, de: string): string[] {

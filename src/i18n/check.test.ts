@@ -23,4 +23,11 @@ describe('German translation check', () => {
       'SQL cell 1 differs from English',
     ])
   })
+
+  it('finds SQL cells whose error prop comes first, and keeps that prop English', () => {
+    const en = '<SqlCell error="null value" sql={`INSERT INTO t VALUES (NULL)`} />'
+    expect(mdxProblems(en, en)).toEqual([])
+    expect(mdxProblems(en, '<SqlCell error="violates" sql={`INSERT INTO t VALUES (NULL)`} />')).toEqual(['SQL cell 1 differs from English'])
+    expect(mdxProblems(en, '<SqlCell error="null value" sql={`INSERT INTO t VALUES (1)`} />')).toEqual(['SQL cell 1 differs from English'])
+  })
 })

@@ -1,0 +1,226 @@
+[
+  {
+    "en": "Lakehouse",
+    "de": "Lakehouse",
+    "rule": "keep-en",
+    "article": "das",
+    "avoid": [
+      "Seehaus",
+      "Seehäuser"
+    ],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Warehouse",
+    "de": "Warehouse",
+    "rule": "keep-en",
+    "article": "das",
+    "avoid": [
+      "Lagerhaus",
+      "Lagerhäuser"
+    ],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "database",
+    "de": "Datenbank",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "online transaction processing (OLTP)",
+    "de": "Onlinetransaktionsverarbeitung (OLTP)",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "online analytical processing (OLAP)",
+    "de": "analytische Onlineverarbeitung (OLAP)",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "ACID (atomicity, consistency, isolation, durability)",
+    "de": "ACID (Atomarität, Konsistenz, Isolation, Dauerhaftigkeit)",
+    "rule": "official",
+    "article": null,
+    "avoid": [
+      "Atomität"
+    ],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "table",
+    "de": "Tabelle",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "statement",
+    "de": "SQL-Anweisung",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "Structured Query Language (SQL)",
+    "de": "SQL (Structured Query Language)",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "extract, transform, load (ETL)",
+    "de": "Extrahieren, Transformieren und Laden (ETL)",
+    "rule": "official",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "extract, load, transform (ELT)",
+    "de": "Extrahieren, Laden und Transformieren (ELT)",
+    "rule": "official",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "fact table",
+    "de": "Faktentabelle",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "dimension table",
+    "de": "Dimensionstabelle",
+    "rule": "official",
+    "article": "die",
+    "avoid": [
+      "Bemaßungstabelle"
+    ],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "event",
+    "de": "Ereignis",
+    "rule": "official",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "measure",
+    "de": "Measure",
+    "rule": "both",
+    "article": "das",
+    "avoid": [
+      "Maßnahme"
+    ],
+    "note": "Power BI shows \"Measure\"; some pages say \"Kennzahl\".",
+    "kind": "concept"
+  },
+  {
+    "en": "report",
+    "de": "Bericht",
+    "rule": "official",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "dashboard",
+    "de": "Dashboard",
+    "rule": "keep-en",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "visualization",
+    "de": "Visualisierung",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "visual",
+    "de": "Visual",
+    "rule": "keep-en",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "semantic model",
+    "de": "Semantikmodell",
+    "rule": "both",
+    "article": "das",
+    "avoid": [
+      "semantic-Modell"
+    ],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "objective",
+    "de": "Ziel",
+    "rule": "official",
+    "article": "das",
+    "avoid": [],
+    "note": "The study guide's word for the items inside each group. The app's objectives 1.1 to 4.3 are these.",
+    "kind": "exam-term"
+  },
+  {
+    "en": "rider (Brightspoke customer)",
+    "de": "Kunde",
+    "rule": "official",
+    "article": "der",
+    "avoid": [
+      "Rider",
+      "Ridern",
+      "Riders",
+      "Ridernummer",
+      "Ridernummern",
+      "Fahrende",
+      "Fahrenden",
+      "Fahrender",
+      "Fahrer",
+      "Fahrern",
+      "Fahrers"
+    ],
+    "note": "Brightspoke riders are its customers: \"Kunde\", \"Kundinnen und Kunden\", \"Kundschaft\". The table name `riders` stays.",
+    "kind": "ui"
+  }
+]

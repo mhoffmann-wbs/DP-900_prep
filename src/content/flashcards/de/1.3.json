@@ -1,0 +1,62 @@
+[
+  {
+    "front": "OLTP oder OLAP: Fahrt 61 und ihre Zahlung speichern, während tausende andere Kundinnen und Kunden dasselbe tun?",
+    "back": "OLTP. Es erfasst viele kleine, schnelle, sichere Lese- und Schreibvorgänge für Branchenanwendungen im Live-Betrieb. OLAP dient dazu, Historie auszuwerten: Es liest große Datenmengen und ändert nichts.",
+    "id": "1.3-c01",
+    "srcHash": "32afd1c3"
+  },
+  {
+    "front": "Wofür steht ACID, und wie lautet die Eselsbrücke?",
+    "back": "Atomarität, Konsistenz, Isolation, Dauerhaftigkeit. Die Eselsbrücke aus dem Englischen: All or nothing (alles oder nichts), Correct state (korrekter Zustand), Independent of others (unabhängig von anderen), Doesn't get lost (geht nicht verloren). Diese Regeln schützen die Integrität von OLTP-Transaktionen.",
+    "id": "1.3-c02",
+    "srcHash": "eb33e9c5"
+  },
+  {
+    "front": "Eine Fahrt wird gespeichert, ihre Zahlung schlägt fehl, daher wird auch die Fahrt entfernt. Welche ACID-Eigenschaft ist das?",
+    "back": "Atomarität. Eine Transaktion gelingt vollständig oder scheitert vollständig: Entweder werden Fahrt und Zahlung beide gespeichert, oder keins von beiden. Die zwei Einfügungen gehören zusammen.",
+    "id": "1.3-c03",
+    "srcHash": "17375f72"
+  },
+  {
+    "front": "Isolation oder Dauerhaftigkeit: Der Server wird eine Sekunde nach dem Bestätigen einer Zahlung ausgeschaltet, und beim Neustart ist die Zahlung noch da?",
+    "back": "Dauerhaftigkeit. Was bestätigt (committed) ist, bleibt bestätigt. Isolation ist etwas anderes: Transaktionen, die gleichzeitig laufen, dürfen sich nicht gegenseitig stören.",
+    "id": "1.3-c04",
+    "srcHash": "24146ecd"
+  },
+  {
+    "front": "Welche SQL-Anweisungen entsprechen CRUD?",
+    "back": "Create ist `INSERT`, Read ist `SELECT`, Update ist `UPDATE` und Delete ist `DELETE`. OLTP-Datenbanken wenden diese Operationen transaktional an, um die Integrität der gespeicherten Daten zu schützen.",
+    "id": "1.3-c05",
+    "srcHash": "7c100643"
+  },
+  {
+    "front": "Warum führt Brightspoke seine aufwendigen Berichte nicht auf der operativen Datenbank aus?",
+    "back": "Ein Bericht, der jede Fahrt durchsucht, könnte die App ausbremsen, während Kundinnen und Kunden bezahlen. Das Kopieren der Daten auf eine getrennte Analyseplattform hält beides schnell, denn Ereignisse zu erfassen und große Historien zu lesen ziehen in entgegengesetzte Richtungen.",
+    "id": "1.3-c06",
+    "srcHash": "986d3a92"
+  },
+  {
+    "front": "Faktentabelle oder Dimensionstabelle: `fact_ride` und `dim_station`?",
+    "back": "`fact_ride` ist die Faktentabelle und enthält messbare Ereignisse wie jede einzelne Fahrt. `dim_station` ist eine Dimensionstabelle, die sie beschreibt. Zahlen, die du addierst, sind Measures; Beschreibungen, nach denen du aufteilst, sind Dimensionen.",
+    "id": "1.3-c07",
+    "srcHash": "abbd8a0f"
+  },
+  {
+    "front": "Measure oder Dimension: der Gesamtumsatz? Und der Bezirk?",
+    "back": "Der Gesamtumsatz ist ein Measure, ein Zahlenwert, den du addierst. Der Bezirk ist eine Dimension, eine Beschreibung, nach der du die Measures aufteilst. Ein Semantikmodell summiert Measures für Schnittpunkte von Dimensionen.",
+    "id": "1.3-c08",
+    "srcHash": "921aba79"
+  },
+  {
+    "front": "Was ist ein Semantikmodell (semantic model), und wie hieß es früher?",
+    "back": "Es ist eine aggregierte Art von Speicher, die für Analysen optimiert ist, und hieß historisch OLAP-Modell oder Cube. Measures sind nach Dimensionen vorab aggregiert, sodass man nach oben und unten navigieren kann und Abfragen für Zusammenfassungen schnell Ergebnisse liefern.",
+    "id": "1.3-c09",
+    "srcHash": "0aa0ac9b"
+  },
+  {
+    "front": "Nenne die vier Schritte einer üblichen Architektur für Analysen in großem Maßstab.",
+    "back": "Operative Daten mit ETL oder ELT in einen Data Lake erfassen, als Tabellen in einem Lakehouse oder Data Warehouse speichern, als Semantikmodell modellieren und dann in Berichten, Visualisierungen und Dashboards nutzen.",
+    "id": "1.3-c10",
+    "srcHash": "ce05d9aa"
+  }
+]

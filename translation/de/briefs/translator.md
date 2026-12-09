@@ -122,3 +122,10 @@ Report: files written, items translated, concerns by severity, the final checker
 - Product + German noun takes a hyphen after the product name: "Power BI-Bericht", "SQL Server-Instanz" (Microsoft style).
 - Anonymous groups of people: pair forms or neutral words ("Analystinnen und Analysten", "die Verantwortlichen"). A single
   unnamed person: neutral ("jemand aus der Werkstatt"). Named staff: no pronouns (see Style).
+
+## Rulings from wave 1.3, binding
+
+- district → "Bezirk"; history → "Historie" (not "Verlauf"); data into a lake → "aufnehmen" (noun: Datenerfassung).
+- CRUD delete → "löschen"; the playground is the "SQL-Spielwiese".
+- Medallion layers: Bronze-, Silber-, Gold-Schicht; "Medallion-Architektur".
+- Never change a `<SqlCell>` prop such as `error="…"`: it is Postgres's English error text. The checker ignores SQL cells.

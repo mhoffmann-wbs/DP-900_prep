@@ -1,0 +1,2484 @@
+[
+  {
+    "english": {
+      "id": "1.3-001",
+      "groupId": "1.3",
+      "kind": "multi",
+      "objectives": [
+        "1.3.1"
+      ],
+      "stem": "Brightspoke's booking system records every ride start, ride end and payment as riders use the app. Which two characteristics describe this transactional workload? Each correct answer presents a complete solution. (Select TWO.)",
+      "select": 2,
+      "options": [
+        {
+          "text": "Many small reads and writes, each touching a few rows",
+          "correct": true,
+          "rationale": "Online transaction processing (OLTP) handles large numbers of small, quick operations like a single ride or payment."
+        },
+        {
+          "text": "Each payment either completes fully or not at all",
+          "correct": true,
+          "rationale": "Transactions are atomic, part of the ACID guarantees that transactional systems give."
+        },
+        {
+          "text": "Queries that aggregate several years of ride history",
+          "correct": false,
+          "rationale": "Large aggregations over historical data are typical of analytical workloads, not of the system riders book with."
+        },
+        {
+          "text": "Data loaded in periodic batches for reporting",
+          "correct": false,
+          "rationale": "Batch loads for reporting feed analytical stores such as a data warehouse."
+        },
+        {
+          "text": "Data that is read-only once it has been loaded",
+          "correct": false,
+          "rationale": "A transactional system constantly inserts and updates rows; read-mostly data describes an analytical store."
+        }
+      ],
+      "explanation": "Transactional (OLTP) workloads record business events as they happen: many small operations, each protected by ACID transactions. Analytical workloads read large amounts of historical data instead."
+    },
+    "german": {
+      "id": "1.3-001",
+      "groupId": "1.3",
+      "kind": "multi",
+      "objectives": [
+        "1.3.1"
+      ],
+      "stem": "Das Buchungssystem von Brightspoke erfasst jeden Fahrtbeginn, jedes Fahrtende und jede Zahlung, während Kundinnen und Kunden die App nutzen. Welche zwei Merkmale beschreiben diesen Transaktionsworkload? Jede richtige Antwort ist eine vollständige Lösung. (Wähle ZWEI aus.)",
+      "select": 2,
+      "options": [
+        {
+          "text": "Viele kleine Lese- und Schreibvorgänge, die jeweils nur wenige Zeilen betreffen",
+          "correct": true,
+          "rationale": "Die Onlinetransaktionsverarbeitung (OLTP) bewältigt sehr viele kleine, schnelle Vorgänge, etwa eine einzelne Fahrt oder Zahlung."
+        },
+        {
+          "text": "Jede Zahlung wird entweder vollständig oder gar nicht abgeschlossen",
+          "correct": true,
+          "rationale": "Transaktionen sind atomar. Das gehört zu den ACID-Garantien, die transaktionale Systeme bieten."
+        },
+        {
+          "text": "Abfragen, die mehrere Jahre Fahrtverlauf zusammenfassen",
+          "correct": false,
+          "rationale": "Große Aggregationen über historische Daten sind typisch für Analyseworkloads, nicht für das System, über das Kundinnen und Kunden buchen."
+        },
+        {
+          "text": "Daten, die für Berichte in regelmäßigen Batches geladen werden",
+          "correct": false,
+          "rationale": "Batchladevorgänge für Berichte füllen analytische Speicher wie ein Data Warehouse."
+        },
+        {
+          "text": "Daten, die nach dem Laden nur noch gelesen werden",
+          "correct": false,
+          "rationale": "Ein transaktionales System fügt ständig Zeilen ein und aktualisiert sie. Überwiegend gelesene Daten kennzeichnen einen analytischen Speicher."
+        }
+      ],
+      "explanation": "Transaktionale Workloads (OLTP) erfassen Geschäftsereignisse, sobald sie passieren: viele kleine Vorgänge, jeder durch ACID-Transaktionen geschützt. Analyseworkloads lesen dagegen große Mengen historischer Daten."
+    }
+  },
+  {
+    "english": {
+      "id": "1.3-002",
+      "groupId": "1.3",
+      "kind": "single",
+      "objectives": [
+        "1.3.1"
+      ],
+      "stem": "Brightspoke needs a way to describe the work its booking system does when it records each ride start, ride end and payment as riders use the app. Which term describes this workload?",
+      "options": [
+        {
+          "text": "Online analytical processing (OLAP)",
+          "correct": false,
+          "rationale": "OLAP is about summarizing large amounts of historical data, not recording events as they happen."
+        },
+        {
+          "text": "Extract, transform, load (ETL)",
+          "correct": false,
+          "rationale": "ETL is a way of copying and reshaping data between systems, not a type of workload that records events."
+        },
+        {
+          "text": "Online transactional processing (OLTP)",
+          "correct": true,
+          "rationale": "OLTP handles large numbers of small, fast operations that record business events as they happen."
+        },
+        {
+          "text": "Batch reporting",
+          "correct": false,
+          "rationale": "Batch reporting reads data that was already stored; it does not record new ride events."
+        }
+      ],
+      "explanation": "Recording each ride and payment as it happens is the classic transactional (OLTP) workload. Analytical (OLAP) work studies history, and ETL moves data between systems."
+    },
+    "german": {
+      "id": "1.3-002",
+      "groupId": "1.3",
+      "kind": "single",
+      "objectives": [
+        "1.3.1"
+      ],
+      "stem": "Brightspoke braucht einen Begriff für die Arbeit, die das Buchungssystem leistet, wenn es jeden Fahrtbeginn, jedes Fahrtende und jede Zahlung erfasst, während Kundinnen und Kunden die App nutzen. Welcher Begriff beschreibt diesen Workload?",
+      "options": [
+        {
+          "text": "Analytische Onlineverarbeitung (OLAP)",
+          "correct": false,
+          "rationale": "OLAP fasst große Mengen historischer Daten zusammen. Ereignisse erfasst es nicht, während sie passieren."
+        },
+        {
+          "text": "Extrahieren, Transformieren und Laden (ETL)",
+          "correct": false,
+          "rationale": "ETL kopiert und formt Daten zwischen Systemen um. Es ist keine Workload-Art, die Ereignisse erfasst."
+        },
+        {
+          "text": "Onlinetransaktionsverarbeitung (OLTP)",
+          "correct": true,
+          "rationale": "OLTP bewältigt sehr viele kleine, schnelle Vorgänge, die Geschäftsereignisse erfassen, sobald sie passieren."
+        },
+        {
+          "text": "Batchberichte",
+          "correct": false,
+          "rationale": "Batchberichte lesen Daten, die bereits gespeichert sind. Neue Fahrtereignisse erfassen sie nicht."
+        }
+      ],
+      "explanation": "Jede Fahrt und jede Zahlung im Moment des Geschehens zu erfassen, ist der klassische transaktionale Workload (OLTP). Analytische Arbeit (OLAP) untersucht den Verlauf, und ETL bewegt Daten zwischen Systemen."
+    }
+  },
+  {
+    "english": {
+      "id": "1.3-003",
+      "groupId": "1.3",
+      "kind": "single",
+      "objectives": [
+        "1.3.1"
+      ],
+      "stem": "A rider finishes a ride and the Brightspoke app saves the ride and then its payment. The payment cannot be saved, so the ride must not stay in the database either. Which ACID property guarantees this?",
+      "options": [
+        {
+          "text": "Atomicity",
+          "correct": true,
+          "rationale": "Atomicity treats the ride and payment as one unit: both are saved, or neither is."
+        },
+        {
+          "text": "Durability",
+          "correct": false,
+          "rationale": "Durability is about committed data surviving a crash, not about undoing a half-finished transaction."
+        },
+        {
+          "text": "Isolation",
+          "correct": false,
+          "rationale": "Isolation is about concurrent transactions not seeing each other's unfinished work, not about undoing a failed one."
+        },
+        {
+          "text": "Consistency",
+          "correct": false,
+          "rationale": "Consistency is about moving from one valid state to another; the all-or-nothing behavior described here is atomicity."
+        }
+      ],
+      "explanation": "Atomicity means all or nothing. If any part of the transaction fails, everything is undone, so no half-finished ride is left behind."
+    },
+    "german": {
+      "id": "1.3-003",
+      "groupId": "1.3",
+      "kind": "single",
+      "objectives": [
+        "1.3.1"
+      ],
+      "stem": "Eine Kundin oder ein Kunde beendet eine Fahrt, und die Brightspoke-App speichert die Fahrt und danach die Zahlung. Die Zahlung lässt sich nicht speichern, deshalb darf auch die Fahrt nicht in der Datenbank bleiben. Welche ACID-Eigenschaft garantiert das?",
+      "options": [
+        {
+          "text": "Atomarität",
+          "correct": true,
+          "rationale": "Atomarität behandelt Fahrt und Zahlung als eine Einheit: Entweder werden beide gespeichert, oder keine von beiden."
+        },
+        {
+          "text": "Dauerhaftigkeit",
+          "correct": false,
+          "rationale": "Dauerhaftigkeit sorgt dafür, dass bestätigte Daten einen Absturz überstehen. Eine halb fertige Transaktion macht sie nicht rückgängig."
+        },
+        {
+          "text": "Isolation",
+          "correct": false,
+          "rationale": "Isolation sorgt dafür, dass gleichzeitige Transaktionen die unfertige Arbeit der anderen nicht sehen. Eine fehlgeschlagene Transaktion macht sie nicht rückgängig."
+        },
+        {
+          "text": "Konsistenz",
+          "correct": false,
+          "rationale": "Konsistenz bedeutet den Übergang von einem gültigen Zustand in den nächsten. Das hier beschriebene Alles-oder-nichts-Verhalten ist Atomarität."
+        }
+      ],
+      "explanation": "Atomarität bedeutet alles oder nichts. Scheitert irgendein Teil der Transaktion, wird alles rückgängig gemacht, sodass keine halb fertige Fahrt zurückbleibt."
+    }
+  },
+  {
+    "english": {
+      "id": "1.3-004",
+      "groupId": "1.3",
+      "kind": "single",
+      "objectives": [
+        "1.3.1"
+      ],
+      "stem": "A payment has been committed in the rides database. A second later the server loses power. When the server restarts, the payment is still there. Which ACID property does this describe?",
+      "options": [
+        {
+          "text": "Atomicity",
+          "correct": false,
+          "rationale": "Atomicity is about all-or-nothing behavior within a transaction, not about surviving a power loss."
+        },
+        {
+          "text": "Isolation",
+          "correct": false,
+          "rationale": "Isolation concerns transactions running at the same time, which the scenario does not mention."
+        },
+        {
+          "text": "Consistency",
+          "correct": false,
+          "rationale": "Consistency is about keeping data valid according to the rules; it does not describe surviving a restart."
+        },
+        {
+          "text": "Durability",
+          "correct": true,
+          "rationale": "Once a transaction is committed it stays committed, even after the server is switched off."
+        }
+      ],
+      "explanation": "Durability means that committed changes are not lost. Atomicity, consistency and isolation describe what happens while the transaction runs."
+    },
+    "german": {
+      "id": "1.3-004",
+      "groupId": "1.3",
+      "kind": "single",
+      "objectives": [
+        "1.3.1"
+      ],
+      "stem": "Eine Zahlung wurde in der Fahrtendatenbank bestätigt. Eine Sekunde später fällt der Strom des Servers aus. Nach dem Neustart ist die Zahlung noch vorhanden. Welche ACID-Eigenschaft beschreibt das?",
+      "options": [
+        {
+          "text": "Atomarität",
+          "correct": false,
+          "rationale": "Atomarität betrifft das Alles-oder-nichts-Verhalten innerhalb einer Transaktion, nicht das Überstehen eines Stromausfalls."
+        },
+        {
+          "text": "Isolation",
+          "correct": false,
+          "rationale": "Isolation betrifft Transaktionen, die gleichzeitig laufen. Davon ist im Szenario keine Rede."
+        },
+        {
+          "text": "Konsistenz",
+          "correct": false,
+          "rationale": "Konsistenz sorgt dafür, dass Daten den Regeln entsprechen. Das Überstehen eines Neustarts beschreibt sie nicht."
+        },
+        {
+          "text": "Dauerhaftigkeit",
+          "correct": true,
+          "rationale": "Eine bestätigte Transaktion bleibt bestätigt, selbst wenn der Server ausgeschaltet wird."
+        }
+      ],
+      "explanation": "Dauerhaftigkeit bedeutet, dass bestätigte Änderungen nicht verloren gehen. Atomarität, Konsistenz und Isolation beschreiben, was passiert, während die Transaktion läuft."
+    }
+  },
+  {
+    "english": {
+      "id": "1.3-005",
+      "groupId": "1.3",
+      "kind": "single",
+      "objectives": [
+        "1.3.1"
+      ],
+      "stem": "While a payment is still being saved, a finance report reads the totals. The report must not see the ride counted but its payment missing. Which ACID property prevents this?",
+      "options": [
+        {
+          "text": "Durability",
+          "correct": false,
+          "rationale": "Durability keeps committed data after a failure; it does not control what a concurrent report can see."
+        },
+        {
+          "text": "Isolation",
+          "correct": true,
+          "rationale": "Transactions that run at the same time cannot interfere with each other, so the report never sees a half-saved state."
+        },
+        {
+          "text": "Atomicity",
+          "correct": false,
+          "rationale": "Atomicity makes the transaction all or nothing, but the concern here is another process reading in the middle of it."
+        },
+        {
+          "text": "Consistency",
+          "correct": false,
+          "rationale": "Consistency keeps rules such as \"a payment needs a ride\" true; it is not about what concurrent readers see."
+        }
+      ],
+      "explanation": "Isolation keeps simultaneous transactions from interfering with each other, so a reader never sees a mixed picture."
+    },
+    "german": {
+      "id": "1.3-005",
+      "groupId": "1.3",
+      "kind": "single",
+      "objectives": [
+        "1.3.1"
+      ],
+      "stem": "Während eine Zahlung noch gespeichert wird, liest ein Finanzbericht die Summen. Der Bericht darf nicht die gezählte Fahrt sehen, wenn die zugehörige Zahlung fehlt. Welche ACID-Eigenschaft verhindert das?",
+      "options": [
+        {
+          "text": "Dauerhaftigkeit",
+          "correct": false,
+          "rationale": "Dauerhaftigkeit bewahrt bestätigte Daten nach einem Ausfall. Was ein gleichzeitiger Bericht sehen darf, steuert sie nicht."
+        },
+        {
+          "text": "Isolation",
+          "correct": true,
+          "rationale": "Transaktionen, die gleichzeitig laufen, können sich nicht gegenseitig stören. Der Bericht sieht deshalb nie einen halb gespeicherten Zustand."
+        },
+        {
+          "text": "Atomarität",
+          "correct": false,
+          "rationale": "Atomarität macht die Transaktion zu einem Alles-oder-nichts-Vorgang. Hier geht es aber um einen anderen Prozess, der mittendrin liest."
+        },
+        {
+          "text": "Konsistenz",
+          "correct": false,
+          "rationale": "Konsistenz hält Regeln wie „Eine Zahlung braucht eine Fahrt“ ein. Was gleichzeitige Leser sehen, betrifft sie nicht."
+        }
+      ],
+      "explanation": "Isolation verhindert, dass sich gleichzeitige Transaktionen gegenseitig stören. So sieht ein Leser nie ein gemischtes Bild."
+    }
+  },
+  {
+    "english": {
+      "id": "1.3-006",
+      "groupId": "1.3",
+      "kind": "single",
+      "objectives": [
+        "1.3.1"
+      ],
+      "stem": "The rides database refuses to save a payment that points to a ride that does not exist, so the data always follows its rules. Which ACID property is this?",
+      "options": [
+        {
+          "text": "Isolation",
+          "correct": false,
+          "rationale": "Isolation is about concurrent transactions, not about keeping data valid against rules."
+        },
+        {
+          "text": "Durability",
+          "correct": false,
+          "rationale": "Durability is about committed data surviving failures, not about enforcing rules."
+        },
+        {
+          "text": "Atomicity",
+          "correct": false,
+          "rationale": "Atomicity is about whole transactions succeeding or failing together, not about validating the data against rules."
+        },
+        {
+          "text": "Consistency",
+          "correct": true,
+          "rationale": "A transaction may only move the data from one valid state to another, so rules such as \"a payment needs an existing ride\" always hold."
+        }
+      ],
+      "explanation": "Consistency means the data goes from one valid state to another valid state. Rules such as the payment needing an existing ride must still hold after every transaction."
+    },
+    "german": {
+      "id": "1.3-006",
+      "groupId": "1.3",
+      "kind": "single",
+      "objectives": [
+        "1.3.1"
+      ],
+      "stem": "Die Fahrtendatenbank weigert sich, eine Zahlung zu speichern, die auf eine nicht vorhandene Fahrt verweist, sodass die Daten immer ihren Regeln folgen. Welche ACID-Eigenschaft ist das?",
+      "options": [
+        {
+          "text": "Isolation",
+          "correct": false,
+          "rationale": "Isolation betrifft gleichzeitige Transaktionen, nicht die Einhaltung von Regeln durch die Daten."
+        },
+        {
+          "text": "Dauerhaftigkeit",
+          "correct": false,
+          "rationale": "Dauerhaftigkeit sorgt dafür, dass bestätigte Daten Ausfälle überstehen. Regeln setzt sie nicht durch."
+        },
+        {
+          "text": "Atomarität",
+          "correct": false,
+          "rationale": "Atomarität sorgt dafür, dass ganze Transaktionen gemeinsam gelingen oder scheitern. Die Daten prüft sie nicht anhand von Regeln."
+        },
+        {
+          "text": "Konsistenz",
+          "correct": true,
+          "rationale": "Eine Transaktion darf die Daten nur von einem gültigen Zustand in einen anderen überführen. Regeln wie „Eine Zahlung braucht eine vorhandene Fahrt“ gelten deshalb immer."
+        }
+      ],
+      "explanation": "Konsistenz bedeutet, dass die Daten von einem gültigen Zustand in einen anderen gültigen Zustand übergehen. Regeln wie die, dass eine Zahlung eine vorhandene Fahrt braucht, müssen nach jeder Transaktion weiterhin gelten."
+    }
+  },
+  {
+    "english": {
+      "id": "1.3-007",
+      "groupId": "1.3",
+      "kind": "single",
+      "objectives": [
+        "1.3.1"
+      ],
+      "stem": "In the Brightspoke app, the status of bike 3 changes to \"in repair\". Which SQL statement performs this change?",
+      "options": [
+        {
+          "text": "INSERT",
+          "correct": false,
+          "rationale": "INSERT adds a new row, which is Create."
+        },
+        {
+          "text": "UPDATE",
+          "correct": true,
+          "rationale": "UPDATE changes values in an existing row, which is the U in CRUD."
+        },
+        {
+          "text": "SELECT",
+          "correct": false,
+          "rationale": "SELECT only retrieves rows, which is Read."
+        },
+        {
+          "text": "DELETE",
+          "correct": false,
+          "rationale": "DELETE removes a row, which is Delete."
+        }
+      ],
+      "explanation": "CRUD maps to INSERT (create), SELECT (read), UPDATE (update) and DELETE (delete). Changing an existing bike row is an UPDATE."
+    },
+    "german": {
+      "id": "1.3-007",
+      "groupId": "1.3",
+      "kind": "single",
+      "objectives": [
+        "1.3.1"
+      ],
+      "stem": "In der Brightspoke-App ändert sich der Status von E-Bike 3 auf „in Reparatur“. Welche SQL-Anweisung führt diese Änderung aus?",
+      "options": [
+        {
+          "text": "INSERT",
+          "correct": false,
+          "rationale": "INSERT fügt eine neue Zeile hinzu. Das ist Create."
+        },
+        {
+          "text": "UPDATE",
+          "correct": true,
+          "rationale": "UPDATE ändert Werte in einer vorhandenen Zeile. Das ist das U in CRUD."
+        },
+        {
+          "text": "SELECT",
+          "correct": false,
+          "rationale": "SELECT ruft Zeilen nur ab. Das ist Read."
+        },
+        {
+          "text": "DELETE",
+          "correct": false,
+          "rationale": "DELETE löscht eine Zeile. Das ist Delete."
+        }
+      ],
+      "explanation": "CRUD entspricht INSERT (Create), SELECT (Read), UPDATE (Update) und DELETE (Delete). Eine vorhandene E-Bike-Zeile zu ändern, ist ein UPDATE."
+    }
+  },
+  {
+    "english": {
+      "id": "1.3-008",
+      "groupId": "1.3",
+      "kind": "single",
+      "objectives": [
+        "1.3.1"
+      ],
+      "stem": "Why do the tables of an operational (OLTP) database such as the Brightspoke rides database usually follow a normalized design?",
+      "options": [
+        {
+          "text": "So that each fact is stored only once, keeping writes small and safe",
+          "correct": true,
+          "rationale": "Normalization avoids duplication, which suits systems that constantly create and update records."
+        },
+        {
+          "text": "So that every report can be answered without any joins at all",
+          "correct": false,
+          "rationale": "Avoiding joins is a reason to denormalize, which is more typical of analytical tables."
+        },
+        {
+          "text": "So that data is pre-aggregated into totals by district and day",
+          "correct": false,
+          "rationale": "Pre-aggregated totals belong in a semantic model, not in the operational tables."
+        },
+        {
+          "text": "So that historical ride data can be stored as raw files in a lake",
+          "correct": false,
+          "rationale": "Raw files in a lake are an analytical storage choice; they are not what normalization does."
+        }
+      ],
+      "explanation": "OLTP tables are normalized so each fact is stored once. Analytical tables may deliberately duplicate data so that reports need fewer joins."
+    },
+    "german": {
+      "id": "1.3-008",
+      "groupId": "1.3",
+      "kind": "single",
+      "objectives": [
+        "1.3.1"
+      ],
+      "stem": "Warum folgen die Tabellen einer operativen Datenbank (OLTP) wie der Brightspoke-Fahrtendatenbank meist einem normalisierten Entwurf?",
+      "options": [
+        {
+          "text": "Damit jede Tatsache nur einmal gespeichert wird und Schreibvorgänge klein und sicher bleiben",
+          "correct": true,
+          "rationale": "Die Normalisierung vermeidet Duplikate. Das passt zu Systemen, die ständig Datensätze anlegen und aktualisieren."
+        },
+        {
+          "text": "Damit sich jeder Bericht ganz ohne Verknüpfungen beantworten lässt",
+          "correct": false,
+          "rationale": "Verknüpfungen zu vermeiden ist ein Grund für die Denormalisierung, die eher bei analytischen Tabellen vorkommt."
+        },
+        {
+          "text": "Damit Daten schon als Summen nach Bezirk und Tag vorberechnet sind",
+          "correct": false,
+          "rationale": "Vorberechnete Summen gehören in ein Semantikmodell, nicht in die operativen Tabellen."
+        },
+        {
+          "text": "Damit historische Fahrtdaten als Rohdateien in einem Lake liegen können",
+          "correct": false,
+          "rationale": "Rohdateien in einem Lake sind eine analytische Speicherwahl. Das ist nicht, was die Normalisierung bewirkt."
+        }
+      ],
+      "explanation": "OLTP-Tabellen sind normalisiert, damit jede Tatsache nur einmal gespeichert wird. Analytische Tabellen dürfen Daten bewusst duplizieren, damit Berichte weniger Verknüpfungen brauchen."
+    }
+  },
+  {
+    "english": {
+      "id": "1.3-009",
+      "groupId": "1.3",
+      "kind": "single",
+      "objectives": [
+        "1.3.1"
+      ],
+      "stem": "Which of the following statements is typical of a transactional workload on the Brightspoke rides database?",
+      "options": [
+        {
+          "text": "SELECT s.district, SUM(f.amount) FROM fact_ride AS f JOIN dim_station AS s ON s.station_key = f.start_station_key GROUP BY s.district;",
+          "correct": false,
+          "rationale": "Summing every ride by district reads a lot of history and changes nothing, which is analytical."
+        },
+        {
+          "text": "SELECT AVG(duration_min) FROM fact_ride;",
+          "correct": false,
+          "rationale": "An average over every ride in the star schema is an analytical query."
+        },
+        {
+          "text": "INSERT INTO payments (payment_id, ride_id, amount, method, paid_at) VALUES (61, 61, 3.50, 'card', '2026-09-20 08:21');",
+          "correct": true,
+          "rationale": "A single small write that records one business event is typical of OLTP."
+        },
+        {
+          "text": "SELECT year, COUNT(*) FROM fact_ride JOIN dim_date USING (date_key) GROUP BY year;",
+          "correct": false,
+          "rationale": "Counting rides per year across the whole history is an analytical, read-only query."
+        }
+      ],
+      "explanation": "Transactional statements touch a few rows and change data. Statements that group and summarize many rows, such as those over the star schema, are analytical."
+    },
+    "german": {
+      "id": "1.3-009",
+      "groupId": "1.3",
+      "kind": "single",
+      "objectives": [
+        "1.3.1"
+      ],
+      "stem": "Welche der folgenden SQL-Anweisungen ist typisch für einen transaktionalen Workload auf der Brightspoke-Fahrtendatenbank?",
+      "options": [
+        {
+          "text": "SELECT s.district, SUM(f.amount) FROM fact_ride AS f JOIN dim_station AS s ON s.station_key = f.start_station_key GROUP BY s.district;",
+          "correct": false,
+          "rationale": "Alle Fahrten nach Bezirk zu summieren liest viel Verlauf und ändert nichts. Das ist analytisch."
+        },
+        {
+          "text": "SELECT AVG(duration_min) FROM fact_ride;",
+          "correct": false,
+          "rationale": "Ein Durchschnitt über alle Fahrten im Sternschema ist eine analytische Abfrage."
+        },
+        {
+          "text": "INSERT INTO payments (payment_id, ride_id, amount, method, paid_at) VALUES (61, 61, 3.50, 'card', '2026-09-20 08:21');",
+          "correct": true,
+          "rationale": "Ein einzelner kleiner Schreibvorgang, der ein Geschäftsereignis erfasst, ist typisch für OLTP."
+        },
+        {
+          "text": "SELECT year, COUNT(*) FROM fact_ride JOIN dim_date USING (date_key) GROUP BY year;",
+          "correct": false,
+          "rationale": "Fahrten pro Jahr über den gesamten Verlauf zu zählen ist eine analytische, rein lesende Abfrage."
+        }
+      ],
+      "explanation": "Transaktionale Anweisungen betreffen wenige Zeilen und ändern Daten. Anweisungen, die viele Zeilen gruppieren und zusammenfassen, etwa über das Sternschema, sind analytisch."
+    }
+  },
+  {
+    "english": {
+      "id": "1.3-010",
+      "groupId": "1.3",
+      "kind": "single",
+      "objectives": [
+        "1.3.2"
+      ],
+      "stem": "Which statement describes an analytical workload?",
+      "options": [
+        {
+          "text": "It records each business event the moment it happens, one small change at a time",
+          "correct": false,
+          "rationale": "Recording events one at a time is the transactional pattern."
+        },
+        {
+          "text": "It reads large volumes of historical data, usually without changing it, to find patterns",
+          "correct": true,
+          "rationale": "Analytical systems are read-only or read-mostly and hold history or business metrics."
+        },
+        {
+          "text": "It protects every small update with atomicity, consistency, isolation and durability as its main job",
+          "correct": false,
+          "rationale": "ACID protection is the defining need of transactional systems, not analytical ones."
+        },
+        {
+          "text": "It stores only the current state of each record so it can be edited quickly",
+          "correct": false,
+          "rationale": "Analytical data is historical and mostly read, not edited record by record."
+        }
+      ],
+      "explanation": "Analytical processing typically uses read-only or read-mostly systems that hold large volumes of historical data, and it summarizes that data to answer big questions."
+    },
+    "german": {
+      "id": "1.3-010",
+      "groupId": "1.3",
+      "kind": "single",
+      "objectives": [
+        "1.3.2"
+      ],
+      "stem": "Welche Aussage beschreibt einen Analyseworkload?",
+      "options": [
+        {
+          "text": "Er erfasst jedes Geschäftsereignis in dem Moment, in dem es passiert, Änderung für Änderung",
+          "correct": false,
+          "rationale": "Ereignisse einzeln zu erfassen ist das transaktionale Muster."
+        },
+        {
+          "text": "Er liest große Mengen historischer Daten, meist ohne sie zu ändern, um Muster zu finden",
+          "correct": true,
+          "rationale": "Analytische Systeme sind schreibgeschützt oder überwiegend lesend und enthalten Verlaufsdaten oder Geschäftskennzahlen."
+        },
+        {
+          "text": "Er schützt jede kleine Aktualisierung mit Atomarität, Konsistenz, Isolation und Dauerhaftigkeit als Hauptaufgabe",
+          "correct": false,
+          "rationale": "ACID-Schutz ist das bestimmende Bedürfnis transaktionaler Systeme, nicht analytischer."
+        },
+        {
+          "text": "Er speichert nur den aktuellen Zustand jedes Datensatzes, damit sich dieser schnell bearbeiten lässt",
+          "correct": false,
+          "rationale": "Analytische Daten sind historisch und werden überwiegend gelesen, nicht Datensatz für Datensatz bearbeitet."
+        }
+      ],
+      "explanation": "Die analytische Verarbeitung nutzt in der Regel schreibgeschützte oder überwiegend lesende Systeme mit großen Mengen historischer Daten und fasst diese zusammen, um große Fragen zu beantworten."
+    }
+  },
+  {
+    "english": {
+      "id": "1.3-011",
+      "groupId": "1.3",
+      "kind": "single",
+      "objectives": [
+        "1.3.2"
+      ],
+      "stem": "Tomás Herrera's pipeline copies raw ride files into the data lake first, and only afterwards cleans and reshapes them inside the lakehouse. Which pattern is this?",
+      "options": [
+        {
+          "text": "Extract, transform, load (ETL)",
+          "correct": false,
+          "rationale": "ETL transforms the data before loading it, which is the opposite order."
+        },
+        {
+          "text": "Online transactional processing (OLTP)",
+          "correct": false,
+          "rationale": "OLTP is a workload type for recording events, not a way of moving data into a lake."
+        },
+        {
+          "text": "Online analytical processing (OLAP)",
+          "correct": false,
+          "rationale": "OLAP describes analysis of pre-aggregated data, not the order in which data is loaded and transformed."
+        },
+        {
+          "text": "Extract, load, transform (ELT)",
+          "correct": true,
+          "rationale": "ELT loads the data first and transforms it afterward, which is common in modern lakehouses."
+        }
+      ],
+      "explanation": "The letters show the order. ELT loads first and transforms afterward; ETL transforms before loading."
+    },
+    "german": {
+      "id": "1.3-011",
+      "groupId": "1.3",
+      "kind": "single",
+      "objectives": [
+        "1.3.2"
+      ],
+      "stem": "Die Pipeline von Tomás Herrera kopiert rohe Fahrtdateien zuerst in den Data Lake und bereinigt und formt sie erst danach im Lakehouse um. Um welches Muster handelt es sich?",
+      "options": [
+        {
+          "text": "Extrahieren, Transformieren und Laden (ETL)",
+          "correct": false,
+          "rationale": "ETL transformiert die Daten vor dem Laden. Das ist die umgekehrte Reihenfolge."
+        },
+        {
+          "text": "Onlinetransaktionsverarbeitung (OLTP)",
+          "correct": false,
+          "rationale": "OLTP ist eine Workload-Art zum Erfassen von Ereignissen, kein Weg, Daten in einen Lake zu bringen."
+        },
+        {
+          "text": "Analytische Onlineverarbeitung (OLAP)",
+          "correct": false,
+          "rationale": "OLAP beschreibt die Analyse vorberechneter Daten, nicht die Reihenfolge, in der Daten geladen und transformiert werden."
+        },
+        {
+          "text": "Extrahieren, Laden und Transformieren (ELT)",
+          "correct": true,
+          "rationale": "ELT lädt die Daten zuerst und transformiert sie danach. Das ist in modernen Lakehouses üblich."
+        }
+      ],
+      "explanation": "Die Buchstaben zeigen die Reihenfolge. ELT lädt zuerst und transformiert danach, ETL transformiert vor dem Laden."
+    }
+  },
+  {
+    "english": {
+      "id": "1.3-012",
+      "groupId": "1.3",
+      "kind": "single",
+      "objectives": [
+        "1.3.2"
+      ],
+      "stem": "Brightspoke collects CSV and Parquet exports of rides and bike telemetry as files, so that large volumes of data are kept together for analysis. What is this kind of storage called?",
+      "options": [
+        {
+          "text": "A data lake",
+          "correct": true,
+          "rationale": "A data lake holds large volumes of file-based data collected for analysis."
+        },
+        {
+          "text": "A data warehouse",
+          "correct": false,
+          "rationale": "A warehouse stores data in a relational schema built for read-heavy reporting, not as loose files."
+        },
+        {
+          "text": "A semantic model",
+          "correct": false,
+          "rationale": "A semantic model is a pre-aggregated structure of measures and dimensions, not a place to keep raw files."
+        },
+        {
+          "text": "A transaction log",
+          "correct": false,
+          "rationale": "A transaction log records changes made inside an operational database; it does not hold analysis files."
+        }
+      ],
+      "explanation": "A data lake is storage for large volumes of file-based data. A warehouse is relational, and a semantic model is built on top of data for analysis."
+    },
+    "german": {
+      "id": "1.3-012",
+      "groupId": "1.3",
+      "kind": "single",
+      "objectives": [
+        "1.3.2"
+      ],
+      "stem": "Brightspoke sammelt CSV- und Parquet-Exporte von Fahrten und E-Bike-Telemetrie als Dateien, damit große Datenmengen für Analysen zusammenliegen. Wie heißt diese Art von Speicher?",
+      "options": [
+        {
+          "text": "Ein Data Lake",
+          "correct": true,
+          "rationale": "Ein Data Lake enthält große Mengen dateibasierter Daten, die für Analysen gesammelt werden."
+        },
+        {
+          "text": "Ein Data Warehouse",
+          "correct": false,
+          "rationale": "Ein Warehouse speichert Daten in einem relationalen Schema für leseintensive Berichte, nicht als lose Dateien."
+        },
+        {
+          "text": "Ein Semantikmodell",
+          "correct": false,
+          "rationale": "Ein Semantikmodell ist eine vorberechnete Struktur aus Measures und Dimensionen, kein Ort für Rohdateien."
+        },
+        {
+          "text": "Ein Transaktionsprotokoll",
+          "correct": false,
+          "rationale": "Ein Transaktionsprotokoll hält Änderungen in einer operativen Datenbank fest. Analysedateien enthält es nicht."
+        }
+      ],
+      "explanation": "Ein Data Lake ist Speicher für große Mengen dateibasierter Daten. Ein Warehouse ist relational, und ein Semantikmodell wird für die Analyse auf Daten aufgebaut."
+    }
+  },
+  {
+    "english": {
+      "id": "1.3-013",
+      "groupId": "1.3",
+      "kind": "single",
+      "objectives": [
+        "1.3.2"
+      ],
+      "stem": "Mei Lin wants to query ride data with SQL tables while the underlying data stays as flexible, scalable files in the lake. Which approach combines the two?",
+      "options": [
+        {
+          "text": "A data warehouse",
+          "correct": false,
+          "rationale": "A warehouse stores data in a relational schema; it is not defined by keeping the data as files in a lake."
+        },
+        {
+          "text": "A normalized operational database",
+          "correct": false,
+          "rationale": "An operational database is built for transactions, not for large-scale analytics over lake files."
+        },
+        {
+          "text": "A data lakehouse",
+          "correct": true,
+          "rationale": "A lakehouse puts relational tables on top of lake files, combining lake storage with warehouse-style querying."
+        },
+        {
+          "text": "A plain data lake",
+          "correct": false,
+          "rationale": "A lake alone holds files; it has no relational tables unless a lakehouse is built on top."
+        }
+      ],
+      "explanation": "A lakehouse is a newer approach that combines the flexible, scalable storage of a lake with the relational querying of a warehouse."
+    },
+    "german": {
+      "id": "1.3-013",
+      "groupId": "1.3",
+      "kind": "single",
+      "objectives": [
+        "1.3.2"
+      ],
+      "stem": "Mei Lin möchte Fahrtdaten mit SQL-Tabellen abfragen, während die zugrunde liegenden Daten als flexible, skalierbare Dateien im Lake bleiben. Welcher Ansatz verbindet beides?",
+      "options": [
+        {
+          "text": "Ein Data Warehouse",
+          "correct": false,
+          "rationale": "Ein Warehouse speichert Daten in einem relationalen Schema. Dass die Daten als Dateien im Lake bleiben, ist nicht sein Merkmal."
+        },
+        {
+          "text": "Eine normalisierte operative Datenbank",
+          "correct": false,
+          "rationale": "Eine operative Datenbank ist für Transaktionen gebaut, nicht für Analysen im großen Stil über Lake-Dateien."
+        },
+        {
+          "text": "Ein Data Lakehouse",
+          "correct": true,
+          "rationale": "Ein Lakehouse legt relationale Tabellen über Lake-Dateien und verbindet so Lake-Speicher mit Abfragen wie in einem Warehouse."
+        },
+        {
+          "text": "Ein einfacher Data Lake",
+          "correct": false,
+          "rationale": "Ein Lake allein enthält Dateien. Relationale Tabellen gibt es erst, wenn ein Lakehouse darauf aufgebaut wird."
+        }
+      ],
+      "explanation": "Ein Lakehouse ist ein neuerer Ansatz, der den flexiblen, skalierbaren Speicher eines Lakes mit dem relationalen Abfragen eines Warehouses verbindet."
+    }
+  },
+  {
+    "english": {
+      "id": "1.3-014",
+      "groupId": "1.3",
+      "kind": "single",
+      "objectives": [
+        "1.3.2"
+      ],
+      "stem": "Brightspoke's analysts want a store that keeps data in a relational schema optimized for read operations such as reporting queries, with a fully relational SQL engine. Which term describes it?",
+      "options": [
+        {
+          "text": "A data lake",
+          "correct": false,
+          "rationale": "A lake collects files in bulk and is not itself a relational schema."
+        },
+        {
+          "text": "A line of business application",
+          "correct": false,
+          "rationale": "This is an app used to run daily operations, not a store optimized for reporting."
+        },
+        {
+          "text": "A data warehouse",
+          "correct": true,
+          "rationale": "A warehouse is an established way to store data in a relational schema optimized for reading and reporting."
+        },
+        {
+          "text": "A write-ahead log",
+          "correct": false,
+          "rationale": "A log records changes for recovery; it is not a reporting store."
+        }
+      ],
+      "explanation": "A data warehouse stores data in a relational schema optimized for read operations, mainly queries for reporting and visualization."
+    },
+    "german": {
+      "id": "1.3-014",
+      "groupId": "1.3",
+      "kind": "single",
+      "objectives": [
+        "1.3.2"
+      ],
+      "stem": "Die Analystinnen und Analysten von Brightspoke wollen einen Speicher, der Daten in einem relationalen Schema hält, das für Lesevorgänge wie Berichtsabfragen optimiert ist, mit einer vollständig relationalen SQL-Engine. Welcher Begriff beschreibt ihn?",
+      "options": [
+        {
+          "text": "Ein Data Lake",
+          "correct": false,
+          "rationale": "Ein Lake sammelt Dateien in großen Mengen und ist selbst kein relationales Schema."
+        },
+        {
+          "text": "Eine Branchenanwendung",
+          "correct": false,
+          "rationale": "Das ist eine App für den täglichen Betrieb, kein für Berichte optimierter Speicher."
+        },
+        {
+          "text": "Ein Data Warehouse",
+          "correct": true,
+          "rationale": "Ein Warehouse ist ein bewährter Weg, Daten in einem relationalen Schema zu speichern, das für Lesen und Berichte optimiert ist."
+        },
+        {
+          "text": "Ein Write-Ahead-Protokoll",
+          "correct": false,
+          "rationale": "Ein Protokoll hält Änderungen für die Wiederherstellung fest. Es ist kein Berichtsspeicher."
+        }
+      ],
+      "explanation": "Ein Data Warehouse speichert Daten in einem relationalen Schema, das für Lesevorgänge optimiert ist, vor allem für Abfragen für Berichte und Visualisierungen."
+    }
+  },
+  {
+    "english": {
+      "id": "1.3-015",
+      "groupId": "1.3",
+      "kind": "single",
+      "objectives": [
+        "1.3.2"
+      ],
+      "stem": "Power BI reports for the city council sit on pre-aggregated data that is organized into measures and dimensions, so a viewer can drill from a district total down to one station. What is this structure called?",
+      "options": [
+        {
+          "text": "A semantic model",
+          "correct": true,
+          "rationale": "A semantic model (an OLAP model, historically a cube) stores aggregated measures at the intersections of dimensions."
+        },
+        {
+          "text": "A normalized table set",
+          "correct": false,
+          "rationale": "Normalized tables store each fact once for transactions; they are not pre-aggregated for drilling."
+        },
+        {
+          "text": "A raw bronze layer",
+          "correct": false,
+          "rationale": "The bronze layer holds data exactly as it arrived, with no aggregation."
+        },
+        {
+          "text": "An ACID transaction",
+          "correct": false,
+          "rationale": "A transaction is a unit of work in an operational database, not an analytical structure."
+        }
+      ],
+      "explanation": "A semantic model, also called an OLAP model or cube, is aggregated storage optimized for analysis, with measures calculated across dimensions."
+    },
+    "german": {
+      "id": "1.3-015",
+      "groupId": "1.3",
+      "kind": "single",
+      "objectives": [
+        "1.3.2"
+      ],
+      "stem": "Power BI-Berichte für den Stadtrat basieren auf vorberechneten Daten, die in Measures und Dimensionen organisiert sind, sodass sich ein Betrachter von einer Bezirkssumme bis zu einer einzelnen Station aufschlüsseln kann. Wie heißt diese Struktur?",
+      "options": [
+        {
+          "text": "Ein Semantikmodell",
+          "correct": true,
+          "rationale": "Ein Semantikmodell (ein OLAP-Modell, früher ein Cube) speichert aggregierte Measures an den Schnittpunkten von Dimensionen."
+        },
+        {
+          "text": "Ein normalisierter Tabellensatz",
+          "correct": false,
+          "rationale": "Normalisierte Tabellen speichern jede Tatsache einmal für Transaktionen. Für das Aufschlüsseln sind sie nicht vorberechnet."
+        },
+        {
+          "text": "Eine rohe Bronze-Schicht",
+          "correct": false,
+          "rationale": "Die Bronze-Schicht enthält Daten genau so, wie sie angekommen sind, ohne Aggregation."
+        },
+        {
+          "text": "Eine ACID-Transaktion",
+          "correct": false,
+          "rationale": "Eine Transaktion ist eine Arbeitseinheit in einer operativen Datenbank, keine analytische Struktur."
+        }
+      ],
+      "explanation": "Ein Semantikmodell, auch OLAP-Modell oder Cube genannt, ist aggregierter Speicher, der für die Analyse optimiert ist, mit Measures, die über Dimensionen hinweg berechnet werden."
+    }
+  },
+  {
+    "english": {
+      "id": "1.3-016",
+      "groupId": "1.3",
+      "kind": "single",
+      "objectives": [
+        "1.3.2"
+      ],
+      "stem": "In Brightspoke's star schema, which kind of table is fact_ride, with one row per ride holding measures such as duration and amount?",
+      "options": [
+        {
+          "text": "A dimension table",
+          "correct": false,
+          "rationale": "Dimension tables such as dim_station and dim_date describe the facts instead of recording them."
+        },
+        {
+          "text": "A fact table",
+          "correct": true,
+          "rationale": "A fact table holds the measurable events at the center of a star schema."
+        },
+        {
+          "text": "A lookup index",
+          "correct": false,
+          "rationale": "An index speeds up searches on a table; it is not a table of events."
+        },
+        {
+          "text": "A view",
+          "correct": false,
+          "rationale": "A view is a saved query, whereas fact_ride is a table that stores the events."
+        }
+      ],
+      "explanation": "In a star schema, the central fact table records events with measures, and the surrounding dimension tables describe them."
+    },
+    "german": {
+      "id": "1.3-016",
+      "groupId": "1.3",
+      "kind": "single",
+      "objectives": [
+        "1.3.2"
+      ],
+      "stem": "Um welche Art von Tabelle handelt es sich bei fact_ride im Sternschema von Brightspoke, mit einer Zeile pro Fahrt und Measures wie Dauer und Betrag?",
+      "options": [
+        {
+          "text": "Eine Dimensionstabelle",
+          "correct": false,
+          "rationale": "Dimensionstabellen wie dim_station und dim_date beschreiben die Fakten, statt sie festzuhalten."
+        },
+        {
+          "text": "Eine Faktentabelle",
+          "correct": true,
+          "rationale": "Eine Faktentabelle enthält die messbaren Ereignisse im Zentrum eines Sternschemas."
+        },
+        {
+          "text": "Ein Nachschlageindex",
+          "correct": false,
+          "rationale": "Ein Index beschleunigt Suchen in einer Tabelle. Er ist keine Tabelle mit Ereignissen."
+        },
+        {
+          "text": "Eine Ansicht",
+          "correct": false,
+          "rationale": "Eine Ansicht ist eine gespeicherte Abfrage, während fact_ride eine Tabelle ist, die die Ereignisse speichert."
+        }
+      ],
+      "explanation": "In einem Sternschema hält die zentrale Faktentabelle Ereignisse mit Measures fest, und die umgebenden Dimensionstabellen beschreiben sie."
+    }
+  },
+  {
+    "english": {
+      "id": "1.3-017",
+      "groupId": "1.3",
+      "kind": "single",
+      "objectives": [
+        "1.3.2"
+      ],
+      "stem": "Why might the analytical lakehouse table for rides deliberately repeat the station name and district on every ride row?",
+      "options": [
+        {
+          "text": "Repeating data guarantees that every transaction is isolated",
+          "correct": false,
+          "rationale": "Isolation is an ACID property of transactions and has nothing to do with duplicating columns."
+        },
+        {
+          "text": "The operational database cannot store station names",
+          "correct": false,
+          "rationale": "The operational database has a stations table, so the reason is not a storage limitation."
+        },
+        {
+          "text": "Normalized tables cannot be copied into a data lake",
+          "correct": false,
+          "rationale": "Normalized data can be copied; denormalizing is a choice made to speed up queries."
+        },
+        {
+          "text": "Duplicating data means reports need fewer joins and run faster",
+          "correct": true,
+          "rationale": "Denormalization trades some duplication for speed, which suits data that is read rather than edited."
+        }
+      ],
+      "explanation": "Analytical data is read, not edited, so deliberate duplication (denormalization) is a good trade for faster queries."
+    },
+    "german": {
+      "id": "1.3-017",
+      "groupId": "1.3",
+      "kind": "single",
+      "objectives": [
+        "1.3.2"
+      ],
+      "stem": "Warum könnte die analytische Lakehouse-Tabelle für Fahrten Stationsname und Bezirk bewusst in jeder Fahrtzeile wiederholen?",
+      "options": [
+        {
+          "text": "Das Wiederholen garantiert, dass jede Transaktion isoliert ist",
+          "correct": false,
+          "rationale": "Isolation ist eine ACID-Eigenschaft von Transaktionen und hat mit dem Duplizieren von Spalten nichts zu tun."
+        },
+        {
+          "text": "Die operative Datenbank kann keine Stationsnamen speichern",
+          "correct": false,
+          "rationale": "Die operative Datenbank hat eine Tabelle stations, der Grund ist also keine Speichergrenze."
+        },
+        {
+          "text": "Normalisierte Tabellen lassen sich nicht in einen Data Lake kopieren",
+          "correct": false,
+          "rationale": "Normalisierte Daten lassen sich kopieren. Das Denormalisieren ist eine Entscheidung, um Abfragen zu beschleunigen."
+        },
+        {
+          "text": "Doppelte Daten bedeuten, dass Berichte weniger Verknüpfungen brauchen und schneller laufen",
+          "correct": true,
+          "rationale": "Die Denormalisierung tauscht etwas Duplikation gegen Geschwindigkeit. Das passt zu Daten, die gelesen und nicht bearbeitet werden."
+        }
+      ],
+      "explanation": "Analytische Daten werden gelesen, nicht bearbeitet. Bewusste Duplikation (Denormalisierung) ist daher ein guter Tausch für schnellere Abfragen."
+    }
+  },
+  {
+    "english": {
+      "id": "1.3-018",
+      "groupId": "1.3",
+      "kind": "single",
+      "objectives": [
+        "1.3.2"
+      ],
+      "stem": "Mei Lin runs a query that counts rides per district in the star schema, ordered by the highest count first. Which district comes first, and how many rides does it have?",
+      "options": [
+        {
+          "text": "Harbourside, with 22 rides",
+          "correct": true,
+          "rationale": "Harbourside has the most rides in the seed data, 22 of them."
+        },
+        {
+          "text": "Harbourside, with 14 rides",
+          "correct": false,
+          "rationale": "Harbourside does come first, but its count is 22, not 14."
+        },
+        {
+          "text": "Northfield, with 16 rides",
+          "correct": false,
+          "rationale": "Northfield has 16 rides, which is fewer than Harbourside."
+        },
+        {
+          "text": "City Centre, with 14 rides",
+          "correct": false,
+          "rationale": "City Centre has 14 rides, which is fewer than Harbourside."
+        }
+      ],
+      "explanation": "GROUP BY gathers the rides into one group per district and COUNT(*) totals each group, which is an analytical, read-only query.",
+      "sql": {
+        "query": "SELECT s.district, COUNT(*) AS rides FROM fact_ride AS f JOIN dim_station AS s ON s.station_key = f.start_station_key GROUP BY s.district ORDER BY rides DESC, s.district",
+        "ordered": true,
+        "columns": [
+          "district",
+          "rides"
+        ],
+        "rows": [
+          [
+            "Harbourside",
+            "22"
+          ],
+          [
+            "Northfield",
+            "16"
+          ],
+          [
+            "City Centre",
+            "14"
+          ],
+          [
+            "Millbrook",
+            "8"
+          ]
+        ]
+      }
+    },
+    "german": {
+      "id": "1.3-018",
+      "groupId": "1.3",
+      "kind": "single",
+      "objectives": [
+        "1.3.2"
+      ],
+      "stem": "Mei Lin führt eine Abfrage aus, die im Sternschema die Fahrten pro Bezirk zählt, absteigend nach der höchsten Anzahl sortiert. Welcher Bezirk steht an erster Stelle, und wie viele Fahrten hat er?",
+      "options": [
+        {
+          "text": "Harbourside mit 22 Fahrten",
+          "correct": true,
+          "rationale": "Harbourside hat in den Seed-Daten die meisten Fahrten, nämlich 22."
+        },
+        {
+          "text": "Harbourside mit 14 Fahrten",
+          "correct": false,
+          "rationale": "Harbourside steht zwar an erster Stelle, hat aber 22 Fahrten, nicht 14."
+        },
+        {
+          "text": "Northfield mit 16 Fahrten",
+          "correct": false,
+          "rationale": "Northfield hat 16 Fahrten, also weniger als Harbourside."
+        },
+        {
+          "text": "City Centre mit 14 Fahrten",
+          "correct": false,
+          "rationale": "City Centre hat 14 Fahrten, also weniger als Harbourside."
+        }
+      ],
+      "explanation": "GROUP BY fasst die Fahrten zu je einer Gruppe pro Bezirk zusammen, und COUNT(*) zählt jede Gruppe. Das ist eine analytische, rein lesende Abfrage.",
+      "sql": {
+        "query": "SELECT s.district, COUNT(*) AS rides FROM fact_ride AS f JOIN dim_station AS s ON s.station_key = f.start_station_key GROUP BY s.district ORDER BY rides DESC, s.district",
+        "ordered": true,
+        "columns": [
+          "district",
+          "rides"
+        ],
+        "rows": [
+          [
+            "Harbourside",
+            "22"
+          ],
+          [
+            "Northfield",
+            "16"
+          ],
+          [
+            "City Centre",
+            "14"
+          ],
+          [
+            "Millbrook",
+            "8"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "english": {
+      "id": "1.3-019",
+      "groupId": "1.3",
+      "kind": "multi",
+      "objectives": [
+        "1.3.2"
+      ],
+      "stem": "Which two characteristics describe an analytical workload? Each correct answer presents a complete solution. (Select TWO.)",
+      "select": 2,
+      "options": [
+        {
+          "text": "Data is mostly read, with little or no editing of individual records",
+          "correct": true,
+          "rationale": "Analytical systems are read-only or read-mostly."
+        },
+        {
+          "text": "Large amounts of historical data are summarized to find patterns",
+          "correct": true,
+          "rationale": "Analysis reads lots of history and adds it up into answers such as revenue per district."
+        },
+        {
+          "text": "Each query typically changes one or two rows and must finish in milliseconds",
+          "correct": false,
+          "rationale": "Small, fast changes to a few rows describe a transactional workload."
+        },
+        {
+          "text": "Every query is wrapped in a transaction that can be undone",
+          "correct": false,
+          "rationale": "Undoable transactions are a transactional (ACID) feature, not a defining feature of analysis."
+        },
+        {
+          "text": "Data is always stored in normalized tables so that each fact appears once",
+          "correct": false,
+          "rationale": "Analytical tables are often denormalized; normalization is typical of operational databases."
+        }
+      ],
+      "explanation": "Analytical processing reads large volumes of historical data, mostly without changing it. Small, safe, row-by-row changes are the transactional pattern."
+    },
+    "german": {
+      "id": "1.3-019",
+      "groupId": "1.3",
+      "kind": "multi",
+      "objectives": [
+        "1.3.2"
+      ],
+      "stem": "Welche zwei Merkmale beschreiben einen Analyseworkload? Jede richtige Antwort ist eine vollständige Lösung. (Wähle ZWEI aus.)",
+      "select": 2,
+      "options": [
+        {
+          "text": "Daten werden überwiegend gelesen, einzelne Datensätze werden kaum oder gar nicht bearbeitet",
+          "correct": true,
+          "rationale": "Analytische Systeme sind schreibgeschützt oder überwiegend lesend."
+        },
+        {
+          "text": "Große Mengen historischer Daten werden zusammengefasst, um Muster zu finden",
+          "correct": true,
+          "rationale": "Die Analyse liest viel Verlauf und rechnet ihn zu Antworten zusammen, etwa dem Umsatz pro Bezirk."
+        },
+        {
+          "text": "Jede Abfrage ändert typischerweise eine oder zwei Zeilen und muss in Millisekunden fertig sein",
+          "correct": false,
+          "rationale": "Kleine, schnelle Änderungen an wenigen Zeilen beschreiben einen transaktionalen Workload."
+        },
+        {
+          "text": "Jede Abfrage ist in eine Transaktion eingebettet, die sich rückgängig machen lässt",
+          "correct": false,
+          "rationale": "Rückgängig zu machende Transaktionen sind ein transaktionales (ACID-)Merkmal, kein bestimmendes Merkmal der Analyse."
+        },
+        {
+          "text": "Daten liegen immer in normalisierten Tabellen, damit jede Tatsache nur einmal vorkommt",
+          "correct": false,
+          "rationale": "Analytische Tabellen sind oft denormalisiert. Die Normalisierung ist typisch für operative Datenbanken."
+        }
+      ],
+      "explanation": "Die analytische Verarbeitung liest große Mengen historischer Daten, meist ohne sie zu ändern. Kleine, sichere Änderungen Zeile für Zeile sind das transaktionale Muster."
+    }
+  },
+  {
+    "english": {
+      "id": "1.3-020",
+      "groupId": "1.3",
+      "kind": "multi",
+      "objectives": [
+        "1.3.1"
+      ],
+      "stem": "Which two statements correctly describe ACID properties of a transaction? Each correct answer presents a complete solution. (Select TWO.)",
+      "select": 2,
+      "options": [
+        {
+          "text": "Atomicity means a transaction either succeeds completely or fails completely",
+          "correct": true,
+          "rationale": "All of its steps are applied, or none of them are."
+        },
+        {
+          "text": "Durability means a committed transaction stays committed even if the server restarts",
+          "correct": true,
+          "rationale": "Committed changes are not lost after a failure."
+        },
+        {
+          "text": "Isolation means that only authorized users can see the data",
+          "correct": false,
+          "rationale": "Isolation is about concurrent transactions not interfering with each other, not about permissions."
+        },
+        {
+          "text": "Consistency means that every transaction is copied to a data lake straight away",
+          "correct": false,
+          "rationale": "Consistency means the data moves from one valid state to another; copying to a lake is unrelated."
+        },
+        {
+          "text": "Atomicity means that transactions are processed one row at a time by different servers",
+          "correct": false,
+          "rationale": "Atomicity is about all-or-nothing outcomes, not about how work is spread over servers."
+        }
+      ],
+      "explanation": "Atomicity is all or nothing and durability is \"stays committed\". Isolation concerns concurrent transactions, and consistency keeps the data valid."
+    },
+    "german": {
+      "id": "1.3-020",
+      "groupId": "1.3",
+      "kind": "multi",
+      "objectives": [
+        "1.3.1"
+      ],
+      "stem": "Welche zwei Aussagen beschreiben ACID-Eigenschaften einer Transaktion richtig? Jede richtige Antwort ist eine vollständige Lösung. (Wähle ZWEI aus.)",
+      "select": 2,
+      "options": [
+        {
+          "text": "Atomarität bedeutet, dass eine Transaktion entweder vollständig gelingt oder vollständig scheitert",
+          "correct": true,
+          "rationale": "Alle ihre Schritte werden angewendet, oder keiner."
+        },
+        {
+          "text": "Dauerhaftigkeit bedeutet, dass eine bestätigte Transaktion auch nach einem Neustart des Servers bestätigt bleibt",
+          "correct": true,
+          "rationale": "Bestätigte Änderungen gehen nach einem Ausfall nicht verloren."
+        },
+        {
+          "text": "Isolation bedeutet, dass nur berechtigte Benutzer die Daten sehen können",
+          "correct": false,
+          "rationale": "Isolation heißt, dass gleichzeitige Transaktionen einander nicht stören. Mit Berechtigungen hat das nichts zu tun."
+        },
+        {
+          "text": "Konsistenz bedeutet, dass jede Transaktion sofort in einen Data Lake kopiert wird",
+          "correct": false,
+          "rationale": "Konsistenz bedeutet, dass die Daten von einem gültigen Zustand in einen anderen übergehen. Das Kopieren in einen Lake ist etwas anderes."
+        },
+        {
+          "text": "Atomarität bedeutet, dass Transaktionen zeilenweise von verschiedenen Servern verarbeitet werden",
+          "correct": false,
+          "rationale": "Atomarität betrifft Alles-oder-nichts-Ergebnisse, nicht die Verteilung der Arbeit auf Server."
+        }
+      ],
+      "explanation": "Atomarität heißt alles oder nichts, und Dauerhaftigkeit heißt „bleibt bestätigt“. Isolation betrifft gleichzeitige Transaktionen, und Konsistenz hält die Daten gültig."
+    }
+  },
+  {
+    "english": {
+      "id": "1.3-021",
+      "groupId": "1.3",
+      "kind": "multi",
+      "objectives": [
+        "1.3.2"
+      ],
+      "stem": "Which three steps are part of a common large-scale analytics architecture? Each correct answer presents part of the solution. (Select THREE.)",
+      "select": 3,
+      "options": [
+        {
+          "text": "Copy operational data into a data lake with an ETL or ELT process",
+          "correct": true,
+          "rationale": "Ingesting the data into a lake is the first step."
+        },
+        {
+          "text": "Organize the data into tables in a lakehouse or a data warehouse",
+          "correct": true,
+          "rationale": "Storing the data as tables makes it queryable with SQL."
+        },
+        {
+          "text": "Query the data to produce reports, visualizations and dashboards",
+          "correct": true,
+          "rationale": "Consuming the data is what the analysis is for."
+        },
+        {
+          "text": "Run every report directly on the live rider app database",
+          "correct": false,
+          "rationale": "Heavy reports on the operational database can slow the app, which is why a separate analytical store is used."
+        },
+        {
+          "text": "Delete the source records once they have been copied",
+          "correct": false,
+          "rationale": "The operational system keeps running on its source records; analytics works on a copy."
+        },
+        {
+          "text": "Wrap each report in an ACID transaction that updates the source rows",
+          "correct": false,
+          "rationale": "Reports read data; they do not update the source rows."
+        }
+      ],
+      "explanation": "The common pattern is ingest into a lake, store as tables in a lakehouse or warehouse, optionally model, and consume with reports and dashboards."
+    },
+    "german": {
+      "id": "1.3-021",
+      "groupId": "1.3",
+      "kind": "multi",
+      "objectives": [
+        "1.3.2"
+      ],
+      "stem": "Welche drei Schritte gehören zu einer gängigen Architektur für Analysen im großen Stil? Jede richtige Antwort ist ein Teil der Lösung. (Wähle DREI aus.)",
+      "select": 3,
+      "options": [
+        {
+          "text": "Operative Daten mit einem ETL- oder ELT-Prozess in einen Data Lake kopieren",
+          "correct": true,
+          "rationale": "Die Daten in einen Lake aufzunehmen ist der erste Schritt."
+        },
+        {
+          "text": "Die Daten in Tabellen in einem Lakehouse oder Data Warehouse organisieren",
+          "correct": true,
+          "rationale": "Die Daten als Tabellen zu speichern macht sie mit SQL abfragbar."
+        },
+        {
+          "text": "Die Daten abfragen, um Berichte, Visualisierungen und Dashboards zu erstellen",
+          "correct": true,
+          "rationale": "Die Daten zu nutzen ist der Zweck der Analyse."
+        },
+        {
+          "text": "Jeden Bericht direkt auf der Live-Datenbank der Kunden-App ausführen",
+          "correct": false,
+          "rationale": "Aufwendige Berichte auf der operativen Datenbank können die App verlangsamen. Deshalb verwendet man einen separaten analytischen Speicher."
+        },
+        {
+          "text": "Die Quelldatensätze löschen, sobald sie kopiert wurden",
+          "correct": false,
+          "rationale": "Das operative System arbeitet weiter mit seinen Quelldatensätzen. Die Analyse arbeitet mit einer Kopie."
+        },
+        {
+          "text": "Jeden Bericht in eine ACID-Transaktion einbetten, die die Quellzeilen aktualisiert",
+          "correct": false,
+          "rationale": "Berichte lesen Daten. Sie aktualisieren die Quellzeilen nicht."
+        }
+      ],
+      "explanation": "Das übliche Muster lautet: in einen Lake aufnehmen, als Tabellen in einem Lakehouse oder Warehouse speichern, bei Bedarf modellieren und mit Berichten und Dashboards nutzen."
+    }
+  },
+  {
+    "english": {
+      "id": "1.3-022",
+      "groupId": "1.3",
+      "kind": "multi",
+      "objectives": [
+        "1.3.1",
+        "1.3.2"
+      ],
+      "stem": "Why does Brightspoke keep its operational database and its analytics platform separate? Each correct answer presents part of the solution. (Select TWO.)",
+      "select": 2,
+      "options": [
+        {
+          "text": "A heavy report scanning every ride could slow the app while riders are trying to pay",
+          "correct": true,
+          "rationale": "Separating the two keeps both fast."
+        },
+        {
+          "text": "Recording events and studying history favor different designs, so one system serves each job better",
+          "correct": true,
+          "rationale": "Many small, safe writes and fast reads over history pull in opposite directions."
+        },
+        {
+          "text": "Analytical stores are not allowed to contain data that came from an operational database",
+          "correct": false,
+          "rationale": "Analytical stores are normally filled with copies of operational data."
+        },
+        {
+          "text": "Operational databases cannot run a SELECT statement",
+          "correct": false,
+          "rationale": "Operational databases read data constantly, for example when showing a rider's last rides."
+        },
+        {
+          "text": "Power BI can only read data that is stored in the rider app",
+          "correct": false,
+          "rationale": "Power BI reports sit on analytical data such as a semantic model built from the warehouse."
+        }
+      ],
+      "explanation": "The two kinds of work pull in opposite directions, and heavy reports on the live database could slow it down, so Brightspoke copies data to a separate analytics platform."
+    },
+    "german": {
+      "id": "1.3-022",
+      "groupId": "1.3",
+      "kind": "multi",
+      "objectives": [
+        "1.3.1",
+        "1.3.2"
+      ],
+      "stem": "Warum hält Brightspoke seine operative Datenbank und seine Analyseplattform getrennt? Jede richtige Antwort ist ein Teil der Lösung. (Wähle ZWEI aus.)",
+      "select": 2,
+      "options": [
+        {
+          "text": "Ein aufwendiger Bericht, der jede Fahrt durchsucht, könnte die App verlangsamen, während Kundinnen und Kunden bezahlen wollen",
+          "correct": true,
+          "rationale": "Die Trennung hält beide Systeme schnell."
+        },
+        {
+          "text": "Ereignisse zu erfassen und den Verlauf zu untersuchen verlangt unterschiedliche Entwürfe, sodass ein eigenes System jede Aufgabe besser erfüllt",
+          "correct": true,
+          "rationale": "Viele kleine, sichere Schreibvorgänge und schnelle Lesevorgänge über den Verlauf ziehen in entgegengesetzte Richtungen."
+        },
+        {
+          "text": "Analytische Speicher dürfen keine Daten enthalten, die aus einer operativen Datenbank stammen",
+          "correct": false,
+          "rationale": "Analytische Speicher werden normalerweise mit Kopien operativer Daten gefüllt."
+        },
+        {
+          "text": "Operative Datenbanken können keine SELECT-Anweisung ausführen",
+          "correct": false,
+          "rationale": "Operative Datenbanken lesen ständig Daten, etwa wenn sie die letzten Fahrten einer Kundin oder eines Kunden anzeigen."
+        },
+        {
+          "text": "Power BI kann nur Daten lesen, die in der Kunden-App gespeichert sind",
+          "correct": false,
+          "rationale": "Power BI-Berichte basieren auf analytischen Daten wie einem Semantikmodell, das aus dem Warehouse aufgebaut wird."
+        }
+      ],
+      "explanation": "Die beiden Arten von Arbeit ziehen in entgegengesetzte Richtungen, und aufwendige Berichte auf der Live-Datenbank könnten sie verlangsamen. Deshalb kopiert Brightspoke Daten auf eine separate Analyseplattform."
+    }
+  },
+  {
+    "english": {
+      "id": "1.3-023",
+      "groupId": "1.3",
+      "kind": "yesno",
+      "objectives": [
+        "1.3.1"
+      ],
+      "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        {
+          "text": "SELECT corresponds to the Read operation in CRUD.",
+          "answer": true,
+          "rationale": "SELECT retrieves records, which is Read."
+        },
+        {
+          "text": "UPDATE corresponds to the Delete operation in CRUD.",
+          "answer": false,
+          "rationale": "UPDATE changes a record (Update); DELETE removes one."
+        },
+        {
+          "text": "An OLTP database is optimized for both reading and writing records.",
+          "answer": true,
+          "rationale": "OLTP creates, retrieves, updates and deletes records transactionally."
+        }
+      ],
+      "explanation": "CRUD stands for create, read, update and delete, mapped to INSERT, SELECT, UPDATE and DELETE. OLTP databases are optimized for both reading and writing."
+    },
+    "german": {
+      "id": "1.3-023",
+      "groupId": "1.3",
+      "kind": "yesno",
+      "objectives": [
+        "1.3.1"
+      ],
+      "stem": "Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“.",
+      "statements": [
+        {
+          "text": "SELECT entspricht der Operation Read in CRUD.",
+          "answer": true,
+          "rationale": "SELECT ruft Datensätze ab. Das ist Read."
+        },
+        {
+          "text": "UPDATE entspricht der Operation Delete in CRUD.",
+          "answer": false,
+          "rationale": "UPDATE ändert einen Datensatz (Update), DELETE löscht einen."
+        },
+        {
+          "text": "Eine OLTP-Datenbank ist sowohl für das Lesen als auch für das Schreiben von Datensätzen optimiert.",
+          "answer": true,
+          "rationale": "OLTP legt Datensätze transaktional an, ruft sie ab, aktualisiert und löscht sie."
+        }
+      ],
+      "explanation": "CRUD steht für Create, Read, Update und Delete, entsprechend INSERT, SELECT, UPDATE und DELETE. OLTP-Datenbanken sind sowohl für das Lesen als auch für das Schreiben optimiert."
+    }
+  },
+  {
+    "english": {
+      "id": "1.3-024",
+      "groupId": "1.3",
+      "kind": "yesno",
+      "objectives": [
+        "1.3.1"
+      ],
+      "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        {
+          "text": "Atomicity means that a transaction succeeds completely or fails completely.",
+          "answer": true,
+          "rationale": "It is the all-or-nothing rule."
+        },
+        {
+          "text": "Isolation means hiding data from users who do not have permission to see it.",
+          "answer": false,
+          "rationale": "Isolation is about concurrent transactions not interfering with each other; permissions are a different topic."
+        },
+        {
+          "text": "Durability means a committed transaction can be lost when the server restarts.",
+          "answer": false,
+          "rationale": "Durability guarantees the opposite: committed data survives a restart."
+        }
+      ],
+      "explanation": "Atomicity is all or nothing, isolation keeps simultaneous transactions apart, and durability keeps committed data safe."
+    },
+    "german": {
+      "id": "1.3-024",
+      "groupId": "1.3",
+      "kind": "yesno",
+      "objectives": [
+        "1.3.1"
+      ],
+      "stem": "Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“.",
+      "statements": [
+        {
+          "text": "Atomarität bedeutet, dass eine Transaktion vollständig gelingt oder vollständig scheitert.",
+          "answer": true,
+          "rationale": "Das ist die Alles-oder-nichts-Regel."
+        },
+        {
+          "text": "Isolation bedeutet, Daten vor Benutzern zu verbergen, die sie nicht sehen dürfen.",
+          "answer": false,
+          "rationale": "Isolation heißt, dass gleichzeitige Transaktionen einander nicht stören. Berechtigungen sind ein anderes Thema."
+        },
+        {
+          "text": "Dauerhaftigkeit bedeutet, dass eine bestätigte Transaktion beim Neustart des Servers verloren gehen kann.",
+          "answer": false,
+          "rationale": "Dauerhaftigkeit garantiert das Gegenteil: Bestätigte Daten überstehen einen Neustart."
+        }
+      ],
+      "explanation": "Atomarität heißt alles oder nichts, Isolation hält gleichzeitige Transaktionen auseinander, und Dauerhaftigkeit bewahrt bestätigte Daten."
+    }
+  },
+  {
+    "english": {
+      "id": "1.3-025",
+      "groupId": "1.3",
+      "kind": "yesno",
+      "objectives": [
+        "1.3.2"
+      ],
+      "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        {
+          "text": "Analytical systems are typically read-only or read-mostly.",
+          "answer": true,
+          "rationale": "Their job is to read lots of history, not to edit it."
+        },
+        {
+          "text": "A data warehouse stores data in a relational schema optimized for read operations.",
+          "answer": true,
+          "rationale": "That is what a warehouse is built for."
+        },
+        {
+          "text": "A data lakehouse is just a data lake that has been renamed and offers no relational querying.",
+          "answer": false,
+          "rationale": "A lakehouse combines lake storage with relational querying."
+        }
+      ],
+      "explanation": "Analytical systems are read-mostly, a warehouse is a relational store built for reading, and a lakehouse adds relational querying on top of lake storage."
+    },
+    "german": {
+      "id": "1.3-025",
+      "groupId": "1.3",
+      "kind": "yesno",
+      "objectives": [
+        "1.3.2"
+      ],
+      "stem": "Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“.",
+      "statements": [
+        {
+          "text": "Analytische Systeme sind typischerweise schreibgeschützt oder überwiegend lesend.",
+          "answer": true,
+          "rationale": "Ihre Aufgabe ist es, viel Verlauf zu lesen, nicht ihn zu bearbeiten."
+        },
+        {
+          "text": "Ein Data Warehouse speichert Daten in einem relationalen Schema, das für Lesevorgänge optimiert ist.",
+          "answer": true,
+          "rationale": "Dafür ist ein Warehouse gebaut."
+        },
+        {
+          "text": "Ein Data Lakehouse ist nur ein umbenannter Data Lake und bietet keine relationalen Abfragen.",
+          "answer": false,
+          "rationale": "Ein Lakehouse verbindet Lake-Speicher mit relationalen Abfragen."
+        }
+      ],
+      "explanation": "Analytische Systeme sind überwiegend lesend, ein Warehouse ist ein relationaler Speicher für das Lesen, und ein Lakehouse ergänzt Lake-Speicher um relationale Abfragen."
+    }
+  },
+  {
+    "english": {
+      "id": "1.3-026",
+      "groupId": "1.3",
+      "kind": "yesno",
+      "objectives": [
+        "1.3.2"
+      ],
+      "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        {
+          "text": "In a star schema, measures such as revenue are stored in the dimension tables.",
+          "answer": false,
+          "rationale": "Measures are in the fact table; dimensions describe the facts."
+        },
+        {
+          "text": "ELT transforms the data before it is loaded.",
+          "answer": false,
+          "rationale": "ELT loads first and transforms afterward; ETL transforms before loading."
+        },
+        {
+          "text": "A Power BI semantic model is an example of a pre-aggregated OLAP model.",
+          "answer": true,
+          "rationale": "Power BI semantic models are a common example of OLAP models."
+        }
+      ],
+      "explanation": "Measures live in fact tables, ELT loads before transforming, and a semantic model is a pre-aggregated structure of measures and dimensions."
+    },
+    "german": {
+      "id": "1.3-026",
+      "groupId": "1.3",
+      "kind": "yesno",
+      "objectives": [
+        "1.3.2"
+      ],
+      "stem": "Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“.",
+      "statements": [
+        {
+          "text": "In einem Sternschema werden Measures wie der Umsatz in den Dimensionstabellen gespeichert.",
+          "answer": false,
+          "rationale": "Measures stehen in der Faktentabelle, Dimensionen beschreiben die Fakten."
+        },
+        {
+          "text": "ELT transformiert die Daten, bevor sie geladen werden.",
+          "answer": false,
+          "rationale": "ELT lädt zuerst und transformiert danach, ETL transformiert vor dem Laden."
+        },
+        {
+          "text": "Ein Power BI-Semantikmodell ist ein Beispiel für ein vorberechnetes OLAP-Modell.",
+          "answer": true,
+          "rationale": "Power BI-Semantikmodelle sind ein verbreitetes Beispiel für OLAP-Modelle."
+        }
+      ],
+      "explanation": "Measures stehen in Faktentabellen, ELT lädt vor dem Transformieren, und ein Semantikmodell ist eine vorberechnete Struktur aus Measures und Dimensionen."
+    }
+  },
+  {
+    "english": {
+      "id": "1.3-027",
+      "groupId": "1.3",
+      "kind": "dropdown",
+      "objectives": [
+        "1.3.1"
+      ],
+      "stem": "Complete the sentence.",
+      "template": "Saving a ride and its payment as one all-or-nothing unit is an example of {{1}}, which is one of the {{2}} properties of a transaction.",
+      "blanks": [
+        {
+          "options": [
+            "atomicity",
+            "durability",
+            "isolation"
+          ],
+          "answer": "atomicity"
+        },
+        {
+          "options": [
+            "ACID",
+            "CRUD",
+            "ETL"
+          ],
+          "answer": "ACID"
+        }
+      ],
+      "explanation": "Atomicity is the all-or-nothing property. Atomicity, consistency, isolation and durability together are called ACID, while CRUD names the four record operations and ETL is a data movement pattern."
+    },
+    "german": {
+      "id": "1.3-027",
+      "groupId": "1.3",
+      "kind": "dropdown",
+      "objectives": [
+        "1.3.1"
+      ],
+      "stem": "Vervollständige den Satz.",
+      "template": "Eine Fahrt und ihre Zahlung als eine Alles-oder-nichts-Einheit zu speichern, ist ein Beispiel für {{1}}. Das ist eine der {{2}}-Eigenschaften einer Transaktion.",
+      "blanks": [
+        {
+          "options": [
+            "Atomarität",
+            "Dauerhaftigkeit",
+            "Isolation"
+          ],
+          "answer": "Atomarität"
+        },
+        {
+          "options": [
+            "ACID",
+            "CRUD",
+            "ETL"
+          ],
+          "answer": "ACID"
+        }
+      ],
+      "explanation": "Atomarität ist die Alles-oder-nichts-Eigenschaft. Atomarität, Konsistenz, Isolation und Dauerhaftigkeit zusammen heißen ACID, während CRUD die vier Datensatzoperationen bezeichnet und ETL ein Muster für Datenbewegung ist."
+    }
+  },
+  {
+    "english": {
+      "id": "1.3-028",
+      "groupId": "1.3",
+      "kind": "dropdown",
+      "objectives": [
+        "1.3.2"
+      ],
+      "stem": "Complete the query.",
+      "template": "SELECT s.district, {{1}} AS rides\nFROM fact_ride AS f\nJOIN dim_station AS s ON s.station_key = f.start_station_key\n{{2}} s.district\nORDER BY s.district;",
+      "code": true,
+      "blanks": [
+        {
+          "options": [
+            "COUNT(*)",
+            "DISTINCT(*)",
+            "MAX(*)",
+            "LIST(*)"
+          ],
+          "answer": "COUNT(*)"
+        },
+        {
+          "options": [
+            "GROUP BY",
+            "PARTITION BY",
+            "SORT BY",
+            "FILTER BY"
+          ],
+          "answer": "GROUP BY"
+        }
+      ],
+      "explanation": "COUNT(*) counts the rides in each group and GROUP BY gathers the rides into one group per district. This kind of read-only summary over many rows is typical of analytics.",
+      "sql": {
+        "ordered": true,
+        "columns": [
+          "district",
+          "rides"
+        ],
+        "rows": [
+          [
+            "City Centre",
+            "14"
+          ],
+          [
+            "Harbourside",
+            "22"
+          ],
+          [
+            "Millbrook",
+            "8"
+          ],
+          [
+            "Northfield",
+            "16"
+          ]
+        ]
+      }
+    },
+    "german": {
+      "id": "1.3-028",
+      "groupId": "1.3",
+      "kind": "dropdown",
+      "objectives": [
+        "1.3.2"
+      ],
+      "stem": "Vervollständige die Abfrage.",
+      "template": "SELECT s.district, {{1}} AS rides\nFROM fact_ride AS f\nJOIN dim_station AS s ON s.station_key = f.start_station_key\n{{2}} s.district\nORDER BY s.district;",
+      "code": true,
+      "blanks": [
+        {
+          "options": [
+            "COUNT(*)",
+            "DISTINCT(*)",
+            "MAX(*)",
+            "LIST(*)"
+          ],
+          "answer": "COUNT(*)"
+        },
+        {
+          "options": [
+            "GROUP BY",
+            "PARTITION BY",
+            "SORT BY",
+            "FILTER BY"
+          ],
+          "answer": "GROUP BY"
+        }
+      ],
+      "explanation": "COUNT(*) zählt die Fahrten in jeder Gruppe, und GROUP BY fasst die Fahrten zu je einer Gruppe pro Bezirk zusammen. Eine solche rein lesende Zusammenfassung über viele Zeilen ist typisch für Analysen.",
+      "sql": {
+        "ordered": true,
+        "columns": [
+          "district",
+          "rides"
+        ],
+        "rows": [
+          [
+            "City Centre",
+            "14"
+          ],
+          [
+            "Harbourside",
+            "22"
+          ],
+          [
+            "Millbrook",
+            "8"
+          ],
+          [
+            "Northfield",
+            "16"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "english": {
+      "id": "1.3-029",
+      "groupId": "1.3",
+      "kind": "dropdown",
+      "objectives": [
+        "1.3.2"
+      ],
+      "stem": "Complete the sentence.",
+      "template": "In a medallion architecture, the {{1}} layer keeps raw data exactly as it arrived, the {{2}} layer holds cleaned and standardized data, and the {{3}} layer holds aggregated, business-ready data.",
+      "blanks": [
+        {
+          "options": [
+            "Bronze",
+            "Silver",
+            "Gold"
+          ],
+          "answer": "Bronze"
+        },
+        {
+          "options": [
+            "Silver",
+            "Gold",
+            "Bronze"
+          ],
+          "answer": "Silver"
+        },
+        {
+          "options": [
+            "Gold",
+            "Bronze",
+            "Silver"
+          ],
+          "answer": "Gold"
+        }
+      ],
+      "explanation": "Data lands raw in bronze, is cleaned and standardized in silver, and is shaped for reports in gold. Bronze is kept so data can be reprocessed later."
+    },
+    "german": {
+      "id": "1.3-029",
+      "groupId": "1.3",
+      "kind": "dropdown",
+      "objectives": [
+        "1.3.2"
+      ],
+      "stem": "Vervollständige den Satz.",
+      "template": "In einer Medallion-Architektur bewahrt die {{1}}-Schicht Rohdaten genau so auf, wie sie angekommen sind, die {{2}}-Schicht enthält bereinigte und standardisierte Daten, und die {{3}}-Schicht enthält aggregierte, geschäftsfertige Daten.",
+      "blanks": [
+        {
+          "options": [
+            "Bronze",
+            "Silber",
+            "Gold"
+          ],
+          "answer": "Bronze"
+        },
+        {
+          "options": [
+            "Silber",
+            "Gold",
+            "Bronze"
+          ],
+          "answer": "Silber"
+        },
+        {
+          "options": [
+            "Gold",
+            "Bronze",
+            "Silber"
+          ],
+          "answer": "Gold"
+        }
+      ],
+      "explanation": "Die Daten landen roh in Bronze, werden in Silber bereinigt und standardisiert und in Gold für Berichte aufbereitet. Bronze bleibt erhalten, damit die Daten später erneut verarbeitet werden können."
+    }
+  },
+  {
+    "english": {
+      "id": "1.3-030",
+      "groupId": "1.3",
+      "kind": "match",
+      "objectives": [
+        "1.3.1",
+        "1.3.2"
+      ],
+      "reuseValues": true,
+      "stem": "Match each Brightspoke activity to the type of workload it represents. Each type may be used more than once.",
+      "pairs": [
+        {
+          "target": "Save a finished ride and its payment as one unit",
+          "value": "Transactional"
+        },
+        {
+          "target": "Total the revenue per district per day across the whole summer",
+          "value": "Analytical"
+        },
+        {
+          "target": "Change a bike's status to \"in repair\" in the app",
+          "value": "Transactional"
+        },
+        {
+          "target": "Compare ride counts for the last three summers on a dashboard",
+          "value": "Analytical"
+        },
+        {
+          "target": "Show a rider their last five rides in the app",
+          "value": "Transactional"
+        }
+      ],
+      "explanation": "Small, quick reads and writes that run the business are transactional. Large read-only queries that summarize history are analytical."
+    },
+    "german": {
+      "id": "1.3-030",
+      "groupId": "1.3",
+      "kind": "match",
+      "objectives": [
+        "1.3.1",
+        "1.3.2"
+      ],
+      "reuseValues": true,
+      "stem": "Ordne jeder Aktivität von Brightspoke den Workload-Typ zu, den sie darstellt. Jeder Typ kann mehrfach verwendet werden.",
+      "pairs": [
+        {
+          "target": "Eine beendete Fahrt und ihre Zahlung als eine Einheit speichern",
+          "value": "Transaktionsworkload"
+        },
+        {
+          "target": "Den Umsatz pro Bezirk und Tag über den gesamten Sommer summieren",
+          "value": "Analyseworkload"
+        },
+        {
+          "target": "Den Status eines E-Bikes in der App auf „in Reparatur“ ändern",
+          "value": "Transaktionsworkload"
+        },
+        {
+          "target": "Die Fahrtzahlen der letzten drei Sommer auf einem Dashboard vergleichen",
+          "value": "Analyseworkload"
+        },
+        {
+          "target": "Einer Kundin oder einem Kunden in der App die letzten fünf Fahrten anzeigen",
+          "value": "Transaktionsworkload"
+        }
+      ],
+      "explanation": "Kleine, schnelle Lese- und Schreibvorgänge, die das Geschäft am Laufen halten, sind transaktional. Große, rein lesende Abfragen, die den Verlauf zusammenfassen, sind analytisch."
+    }
+  },
+  {
+    "english": {
+      "id": "1.3-031",
+      "groupId": "1.3",
+      "kind": "match",
+      "objectives": [
+        "1.3.2"
+      ],
+      "stem": "Match each term to its description.",
+      "pairs": [
+        {
+          "target": "Data lake",
+          "value": "Storage for large volumes of file-based data, such as CSV and Parquet exports"
+        },
+        {
+          "target": "Data warehouse",
+          "value": "A relational schema optimized for read operations such as reporting queries"
+        },
+        {
+          "target": "Data lakehouse",
+          "value": "Relational tables built on top of flexible, scalable lake storage"
+        },
+        {
+          "target": "Semantic model",
+          "value": "Pre-aggregated measures and dimensions that let people drill up and down"
+        }
+      ],
+      "distractors": [
+        "A set of normalized tables that stores each fact once"
+      ],
+      "explanation": "A lake holds files, a warehouse is a relational store for reading, a lakehouse combines the two, and a semantic model pre-aggregates data for analysis. Normalized tables belong to operational databases."
+    },
+    "german": {
+      "id": "1.3-031",
+      "groupId": "1.3",
+      "kind": "match",
+      "objectives": [
+        "1.3.2"
+      ],
+      "stem": "Ordne jedem Begriff seine Beschreibung zu.",
+      "pairs": [
+        {
+          "target": "Data Lake",
+          "value": "Speicher für große Mengen dateibasierter Daten, etwa CSV- und Parquet-Exporte"
+        },
+        {
+          "target": "Data Warehouse",
+          "value": "Ein relationales Schema, das für Lesevorgänge wie Berichtsabfragen optimiert ist"
+        },
+        {
+          "target": "Data Lakehouse",
+          "value": "Relationale Tabellen auf Basis von flexiblem, skalierbarem Lake-Speicher"
+        },
+        {
+          "target": "Semantikmodell",
+          "value": "Vorberechnete Measures und Dimensionen, mit denen sich nach oben und unten aufschlüsseln lässt"
+        }
+      ],
+      "distractors": [
+        "Ein Satz normalisierter Tabellen, der jede Tatsache einmal speichert"
+      ],
+      "explanation": "Ein Lake enthält Dateien, ein Warehouse ist ein relationaler Speicher zum Lesen, ein Lakehouse verbindet beides, und ein Semantikmodell berechnet Daten für die Analyse vor. Normalisierte Tabellen gehören zu operativen Datenbanken."
+    }
+  },
+  {
+    "english": {
+      "id": "1.3-032",
+      "groupId": "1.3",
+      "kind": "order",
+      "objectives": [
+        "1.3.2"
+      ],
+      "stem": "Put the steps of Brightspoke's common large-scale analytics pattern in order.",
+      "steps": [
+        "Ingest operational data into a data lake",
+        "Store the data as tables in a lakehouse or warehouse",
+        "Summarize the data into a semantic model",
+        "Consume the data in reports, visualizations and dashboards"
+      ],
+      "distractors": [
+        "Run the reports on the live rider app database"
+      ],
+      "explanation": "Data is ingested into a lake, stored as tables, optionally summarized into a semantic model, and then consumed in reports and dashboards."
+    },
+    "german": {
+      "id": "1.3-032",
+      "groupId": "1.3",
+      "kind": "order",
+      "objectives": [
+        "1.3.2"
+      ],
+      "stem": "Bringe die Schritte des gängigen Analysemusters für große Datenmengen bei Brightspoke in die richtige Reihenfolge.",
+      "steps": [
+        "Operative Daten in einen Data Lake aufnehmen",
+        "Die Daten als Tabellen in einem Lakehouse oder Warehouse speichern",
+        "Die Daten zu einem Semantikmodell zusammenfassen",
+        "Die Daten in Berichten, Visualisierungen und Dashboards nutzen"
+      ],
+      "distractors": [
+        "Die Berichte auf der Live-Datenbank der Kunden-App ausführen"
+      ],
+      "explanation": "Die Daten werden in einen Lake aufgenommen, als Tabellen gespeichert, bei Bedarf zu einem Semantikmodell zusammengefasst und dann in Berichten und Dashboards genutzt."
+    }
+  },
+  {
+    "english": {
+      "id": "1.3-033",
+      "groupId": "1.3",
+      "kind": "order",
+      "objectives": [
+        "1.3.1"
+      ],
+      "stem": "Put the statements of this Brightspoke transaction in the order in which they must run so that ride 61 and its payment are saved together.",
+      "steps": [
+        "BEGIN",
+        "INSERT the ride into the rides table",
+        "INSERT the payment into the payments table",
+        "COMMIT"
+      ],
+      "distractors": [
+        "DROP TABLE rides"
+      ],
+      "explanation": "BEGIN starts the transaction, the ride is inserted before the payment that refers to it, and COMMIT makes both changes permanent."
+    },
+    "german": {
+      "id": "1.3-033",
+      "groupId": "1.3",
+      "kind": "order",
+      "objectives": [
+        "1.3.1"
+      ],
+      "stem": "Bringe die Anweisungen dieser Brightspoke-Transaktion in die Reihenfolge, in der sie laufen müssen, damit Fahrt 61 und ihre Zahlung gemeinsam gespeichert werden.",
+      "steps": [
+        "BEGIN",
+        "INSERT der Fahrt in die Tabelle rides",
+        "INSERT der Zahlung in die Tabelle payments",
+        "COMMIT"
+      ],
+      "distractors": [
+        "DROP TABLE rides"
+      ],
+      "explanation": "BEGIN startet die Transaktion, die Fahrt wird vor der Zahlung eingefügt, die sich auf sie bezieht, und COMMIT macht beide Änderungen dauerhaft."
+    }
+  },
+  {
+    "english": {
+      "id": "1.3-034",
+      "groupId": "1.3",
+      "kind": "case",
+      "scenario": [
+        {
+          "heading": "Overview",
+          "body": "Brightspoke is opening a new Northfield district. The council wants a quarterly report that compares ride numbers and revenue per district over several years."
+        },
+        {
+          "heading": "Existing environment",
+          "body": "The rider app writes every ride and payment to a relational database in Azure SQL Database. Each night, Tomás Herrera's pipelines copy rides, payments and telemetry into a data lake, where the raw files are kept unchanged. The data is then cleaned and loaded into a Fabric lakehouse and warehouse."
+        },
+        {
+          "heading": "Requirements",
+          "body": "The rider app must stay fast while riders pay. The council report needs years of history and is built by Mei Lin in Power BI."
+        }
+      ],
+      "parts": [
+        {
+          "kind": "single",
+          "objectives": [
+            "1.3.1"
+          ],
+          "stem": "A colleague suggests running the council's multi-year revenue report directly against the rider app database. What is the main concern?",
+          "options": [
+            {
+              "text": "The operational database cannot hold payment data in tables",
+              "correct": false,
+              "rationale": "It already stores payments in tables, so storage is not the problem."
+            },
+            {
+              "text": "Reports require the data to be edited as it is read",
+              "correct": false,
+              "rationale": "Reports only read data; they do not edit it."
+            },
+            {
+              "text": "Atomicity prevents any SELECT statement from running on the payments table",
+              "correct": false,
+              "rationale": "Atomicity applies to groups of changes and does not stop reads."
+            },
+            {
+              "text": "A heavy report scanning every ride could slow the app while riders are trying to pay",
+              "correct": true,
+              "rationale": "The operational database is built for many small, safe changes, so a large scan competes with them."
+            }
+          ],
+          "explanation": "Operational databases are tuned for many small reads and writes. Copying data to an analytics platform keeps both the app and the reports fast."
+        },
+        {
+          "kind": "single",
+          "objectives": [
+            "1.3.2"
+          ],
+          "stem": "Mei Lin needs a table of daily revenue per district, aggregated and shaped for the council report. In a medallion architecture, which layer holds this kind of data?",
+          "options": [
+            {
+              "text": "Bronze",
+              "correct": false,
+              "rationale": "Bronze keeps raw data exactly as it arrived."
+            },
+            {
+              "text": "Gold",
+              "correct": true,
+              "rationale": "The gold layer holds aggregated, business-ready data shaped for specific reports."
+            },
+            {
+              "text": "Silver",
+              "correct": false,
+              "rationale": "Silver holds cleaned and standardized data, but not yet aggregated for a report."
+            },
+            {
+              "text": "Platinum",
+              "correct": false,
+              "rationale": "The medallion architecture has bronze, silver and gold layers only."
+            }
+          ],
+          "explanation": "Raw data is bronze, cleaned data is silver, and aggregated, report-ready data is gold."
+        },
+        {
+          "kind": "yesno",
+          "objectives": [
+            "1.3.1",
+            "1.3.2"
+          ],
+          "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+          "statements": [
+            {
+              "text": "Saving a ride and its payment in the rider app is a transactional workload.",
+              "answer": true,
+              "rationale": "It records a business event as it happens."
+            },
+            {
+              "text": "Producing the multi-year council report mostly reads a large amount of historical data.",
+              "answer": true,
+              "rationale": "That is the analytical pattern."
+            },
+            {
+              "text": "Copying data into the lake means the operational database no longer needs to be normalized.",
+              "answer": false,
+              "rationale": "The operational database stays normalized for transactions; analytical copies may be denormalized."
+            }
+          ],
+          "explanation": "The app write is transactional, the report is analytical, and the operational design does not change because a copy exists."
+        }
+      ]
+    },
+    "german": {
+      "id": "1.3-034",
+      "groupId": "1.3",
+      "kind": "case",
+      "scenario": [
+        {
+          "heading": "Überblick",
+          "body": "Brightspoke eröffnet den neuen Bezirk Northfield. Der Stadtrat möchte einen vierteljährlichen Bericht, der Fahrtzahlen und Umsatz pro Bezirk über mehrere Jahre vergleicht."
+        },
+        {
+          "heading": "Bestehende Umgebung",
+          "body": "Die Kunden-App schreibt jede Fahrt und jede Zahlung in eine relationale Datenbank in Azure SQL-Datenbank. Jede Nacht kopieren die Pipelines von Tomás Herrera Fahrten, Zahlungen und Telemetrie in einen Data Lake, in dem die Rohdateien unverändert aufbewahrt werden. Danach werden die Daten bereinigt und in ein Fabric-Lakehouse und -Warehouse geladen."
+        },
+        {
+          "heading": "Anforderungen",
+          "body": "Die Kunden-App muss schnell bleiben, während Kundinnen und Kunden bezahlen. Der Ratsbericht braucht Daten über mehrere Jahre und wird von Mei Lin in Power BI erstellt."
+        }
+      ],
+      "parts": [
+        {
+          "kind": "single",
+          "objectives": [
+            "1.3.1"
+          ],
+          "stem": "Eine Kollegin oder ein Kollege schlägt vor, den mehrjährigen Umsatzbericht für den Stadtrat direkt auf der Datenbank der Kunden-App auszuführen. Was ist das Hauptproblem?",
+          "options": [
+            {
+              "text": "Die operative Datenbank kann Zahlungsdaten nicht in Tabellen speichern",
+              "correct": false,
+              "rationale": "Sie speichert Zahlungen bereits in Tabellen, das Problem liegt also nicht im Speichern."
+            },
+            {
+              "text": "Berichte verlangen, dass die Daten beim Lesen bearbeitet werden",
+              "correct": false,
+              "rationale": "Berichte lesen Daten nur. Sie bearbeiten sie nicht."
+            },
+            {
+              "text": "Atomarität verhindert, dass auf der Tabelle payments eine SELECT-Anweisung läuft",
+              "correct": false,
+              "rationale": "Atomarität gilt für Gruppen von Änderungen und verhindert keine Lesevorgänge."
+            },
+            {
+              "text": "Ein aufwendiger Bericht, der jede Fahrt durchsucht, könnte die App verlangsamen, während Kundinnen und Kunden bezahlen wollen",
+              "correct": true,
+              "rationale": "Die operative Datenbank ist für viele kleine, sichere Änderungen gebaut, deshalb konkurriert ein großer Scan mit ihnen."
+            }
+          ],
+          "explanation": "Operative Datenbanken sind auf viele kleine Lese- und Schreibvorgänge ausgelegt. Das Kopieren der Daten auf eine Analyseplattform hält die App und die Berichte schnell."
+        },
+        {
+          "kind": "single",
+          "objectives": [
+            "1.3.2"
+          ],
+          "stem": "Mei Lin braucht eine Tabelle mit dem Tagesumsatz pro Bezirk, aggregiert und für den Ratsbericht aufbereitet. Welche Schicht einer Medallion-Architektur enthält solche Daten?",
+          "options": [
+            {
+              "text": "Bronze",
+              "correct": false,
+              "rationale": "Bronze bewahrt Rohdaten genau so auf, wie sie angekommen sind."
+            },
+            {
+              "text": "Gold",
+              "correct": true,
+              "rationale": "Die Gold-Schicht enthält aggregierte, geschäftsfertige Daten, die für bestimmte Berichte aufbereitet sind."
+            },
+            {
+              "text": "Silber",
+              "correct": false,
+              "rationale": "Silber enthält bereinigte und standardisierte Daten, die aber noch nicht für einen Bericht aggregiert sind."
+            },
+            {
+              "text": "Platin",
+              "correct": false,
+              "rationale": "Die Medallion-Architektur kennt nur die Schichten Bronze, Silber und Gold."
+            }
+          ],
+          "explanation": "Rohdaten sind Bronze, bereinigte Daten sind Silber, aggregierte, berichtsfertige Daten sind Gold."
+        },
+        {
+          "kind": "yesno",
+          "objectives": [
+            "1.3.1",
+            "1.3.2"
+          ],
+          "stem": "Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“.",
+          "statements": [
+            {
+              "text": "Eine Fahrt und ihre Zahlung in der Kunden-App zu speichern ist ein transaktionaler Workload.",
+              "answer": true,
+              "rationale": "Er erfasst ein Geschäftsereignis, sobald es passiert."
+            },
+            {
+              "text": "Beim Erstellen des mehrjährigen Ratsberichts wird überwiegend eine große Menge historischer Daten gelesen.",
+              "answer": true,
+              "rationale": "Das ist das analytische Muster."
+            },
+            {
+              "text": "Weil die Daten in den Lake kopiert werden, muss die operative Datenbank nicht mehr normalisiert sein.",
+              "answer": false,
+              "rationale": "Die operative Datenbank bleibt für Transaktionen normalisiert, analytische Kopien dürfen denormalisiert sein."
+            }
+          ],
+          "explanation": "Der Schreibvorgang in der App ist transaktional, der Bericht ist analytisch, und der operative Entwurf ändert sich nicht, nur weil es eine Kopie gibt."
+        }
+      ]
+    }
+  }
+]

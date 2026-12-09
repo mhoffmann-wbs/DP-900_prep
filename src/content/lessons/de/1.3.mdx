@@ -1,0 +1,172 @@
+export const meta = {
+  groupId: '1.3',
+  updated: '2026-11-27',
+  tldr: 'Transaktionale Systeme (OLTP) erfassen kleine Geschäftsereignisse, etwa eine Fahrt samt Zahlung, schnell und sicher. Ihre Änderungen folgen den ACID-Regeln, damit die Daten korrekt bleiben. Analytische Systeme kopieren diese Historie in einen Data Lake, ein Lakehouse oder ein Data Warehouse, formen sie oft zu einem Semantikmodell und beantworten große Fragen mit Berichten und Dashboards.',
+  objectivesCovered: ['1.3.1', '1.3.2'],
+  links: [
+    { title: 'Learn: Transaktionale Datenverarbeitung kennenlernen', url: 'https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/5-transactional-data-processing' },
+    { title: 'Learn: Analytische Datenverarbeitung kennenlernen', url: 'https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/6-analytical-processing' },
+    { title: 'Learn: Zusammenfassung (Grundlagen von Daten erkunden)', url: 'https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/8-summary' },
+  ],
+}
+
+## Das Wichtigste in Kürze
+
+Unternehmen nutzen ihre Daten auf zwei sehr verschiedene Arten, und in der Prüfung musst du beide auseinanderhalten.
+
+1. **Das Geschäft betreiben.** Eine Kundin oder ein Kunde entsperrt ein E-Bike, beendet die Fahrt und bezahlt. Das System muss dieses einzelne Ereignis sofort und korrekt erfassen, auch wenn tausende andere Kundinnen und Kunden gleichzeitig dasselbe tun. Das ist ein **Transaktionsworkload**.
+2. **Das Geschäft verstehen.** Die Betriebsleitung fragt, in welchen Bezirken am meisten Umsatz entsteht, oder der Stadtrat fragt, wie sich die Fahrtzahlen im Sommer verändert haben. Solche Fragen lesen eine riesige Menge Historie und addieren sie. Das ist ein **Analyseworkload**.
+
+Die beiden Ziele ziehen in entgegengesetzte Richtungen. Das Erfassen von Ereignissen braucht viele winzige, schnelle, sichere Änderungen. Große Fragen zu beantworten braucht schnelles Lesen über viel Historie. Deshalb betreiben Organisationen meist **zwei Arten von Systemen**: operative Datenbanken für die erste Aufgabe und eine getrennte Analyseplattform, die für die zweite Aufgabe eine Kopie der Daten erhält.
+
+| Aspekt | Transaktional (OLTP) | Analytisch (OLAP) |
+|---|---|---|
+| Hauptaufgabe | Ereignisse erfassen, während sie passieren | Historie auswerten, um Muster zu finden |
+| Typische Arbeit | Viele kleine Lese- und Schreibvorgänge | Weniger, größere Abfragen, die nur lesen |
+| Daten | Aktuelle, detaillierte Datensätze | Historisch, oft zusammengefasst |
+| Entwurf | Normalisiert, damit jede Tatsache nur einmal gespeichert wird | Oft denormalisiert, damit Berichte weniger Verknüpfungen brauchen |
+| Beispiel bei Brightspoke | Fahrt 61 und ihre Zahlung speichern | Gesamtumsatz pro Bezirk und Tag |
+
+## Wichtige Konzepte
+
+### Merkmale von Transaktionsworkloads
+
+Eine **Transaktion** ist eine kleine, abgeschlossene Arbeitseinheit, die ein bestimmtes Ereignis erfasst, das für die Organisation wichtig ist. In einer Bank ist das eine Überweisung. In einem Geschäft ist es die Zahlung für Waren. Bei Brightspoke ist es eine beendete Fahrt zusammen mit ihrer Zahlung.
+
+Transaktionale Systeme verarbeiten oft **große Mengen**: Manche bearbeiten an einem einzigen Tag Millionen von Transaktionen, und die Daten müssen schnell verfügbar sein. Diese Art von Arbeit heißt **Onlinetransaktionsverarbeitung (OLTP, Online Transactional Processing)**. OLTP-Systeme betreiben häufig **Branchenanwendungen (LOB-Anwendungen, line of business)**, also die Apps, mit denen ein Unternehmen seinen Tagesbetrieb abwickelt, etwa die Kunden-App von Brightspoke und der Zahlungsbildschirm.
+
+Eine OLTP-Datenbank ist sowohl fürs Lesen als auch fürs Schreiben optimiert. Datensätze werden erstellt, abgerufen, aktualisiert und gelöscht. Diese vier Operationen werden oft als **CRUD** abgekürzt:
+
+| CRUD | Bedeutung | SQL-Anweisung | Beispiel bei Brightspoke |
+|---|---|---|---|
+| **C**reate | Einen neuen Datensatz hinzufügen | `INSERT` | Eine neue Fahrt beginnt |
+| **R**ead | Datensätze abrufen | `SELECT` | Die App zeigt die letzten Fahrten einer Kundin oder eines Kunden |
+| **U**pdate | Einen Datensatz ändern | `UPDATE` | Der Status eines E-Bikes wechselt auf „in Reparatur“ |
+| **D**elete | Einen Datensatz löschen | `DELETE` | Eine stornierte Buchung wird gelöscht |
+
+(Diese SQL-Anweisungen kennst du aus Ziel 2.1.) Entscheidend ist, dass die Operationen *transaktional* angewendet werden, also so, dass die Integrität der gespeicherten Daten geschützt bleibt. Die Regeln, die das garantieren, fasst man als **ACID (Atomarität, Konsistenz, Isolation, Dauerhaftigkeit)** zusammen:
+
+- **Atomarität.** Eine Transaktion gilt als eine Einheit: Sie gelingt ganz oder scheitert ganz. Wenn Brightspoke eine Fahrt speichert, die Zahlung aber nicht gespeichert werden kann, darf die Fahrt nicht halb fertig zurückbleiben. Entweder passiert beides, oder keins von beiden.
+- **Konsistenz.** Eine Transaktion kann die Daten nur von einem gültigen Zustand in einen anderen gültigen Zustand überführen. Nach einer abgeschlossenen Zahlung müssen die Daten diese Zahlung widerspiegeln, und Regeln wie „eine Zahlung braucht eine vorhandene Fahrt“ gelten weiterhin.
+- **Isolation.** Transaktionen, die gleichzeitig laufen, dürfen sich nicht gegenseitig stören. Wenn ein Finanzbericht die Summen liest, während eine Zahlung gespeichert wird, darf er kein gemischtes Bild sehen, etwa die Fahrt mitgezählt, aber ihre Zahlung fehlt.
+- **Dauerhaftigkeit.** Eine Transaktion bleibt bestehen, sobald sie bestätigt (committed) ist. Selbst wenn der Server eine Sekunde später ausgeschaltet wird, ist die Zahlung beim Neustart noch da.
+
+Eine praktische Eselsbrücke aus dem Englischen: **A**ll or nothing (alles oder nichts), **C**orrect state (korrekter Zustand), **I**ndependent of others (unabhängig von anderen), **D**oesn't get lost (geht nicht verloren).
+
+Hier ist eine Transaktion auf den operativen Tabellen von Brightspoke. Sie erfasst Fahrt 61 und ihre Zahlung zusammen. `BEGIN` startet die Transaktion, und `COMMIT` macht sie dauerhaft. Klicke auf **Run**:
+
+<SqlCell sql={`BEGIN;
+
+INSERT INTO rides (ride_id, rider_id, bike_id, start_station_id, end_station_id, started_at, ended_at, distance_km)
+VALUES (61, 2, 4, 1, 3, '2026-09-20 08:00', '2026-09-20 08:20', 4.2);
+
+INSERT INTO payments (payment_id, ride_id, amount, method, paid_at)
+VALUES (61, 61, 3.50, 'card', '2026-09-20 08:21');
+
+COMMIT;
+
+SELECT r.ride_id, r.distance_km, p.amount
+FROM rides AS r
+JOIN payments AS p ON p.ride_id = r.ride_id
+WHERE r.ride_id = 61;`} />
+
+Jetzt dieselbe Idee, wenn etwas schiefgeht. Die Zahlung unten hat keinen Betrag, was die Datenbank ablehnt. Weil die beiden Einfügungen zusammengehören, wird der gesamte Stapel rückgängig gemacht, und auch die Fahrt wird nicht gespeichert:
+
+<SqlCell error="null value" sql={`INSERT INTO rides (ride_id, rider_id, bike_id, start_station_id, end_station_id, started_at, ended_at, distance_km)
+VALUES (62, 2, 4, 1, 3, '2026-09-20 09:00', '2026-09-20 09:10', 2.0);
+
+INSERT INTO payments (payment_id, ride_id, amount, method, paid_at)
+VALUES (62, 62, NULL, 'card', '2026-09-20 09:11');`} />
+
+Das ist Atomarität in Aktion: Die fehlgeschlagene Zahlung macht auch die Fahrt ungültig.
+
+### Merkmale von Analyseworkloads
+
+**Analytische Datenverarbeitung** nutzt in der Regel Systeme, die **nur lesen** (oder überwiegend lesen) und große Mengen **historischer Daten** oder Geschäftskennzahlen enthalten. Die Analyse kann auf einem Abbild der Daten zu einem Zeitpunkt laufen oder auf einer Reihe solcher Abbilder. Niemand bearbeitet bei der Auswertung eine Zahlung vom letzten Juni; es geht darum, viele Zeilen zu lesen und zusammenzufassen.
+
+Die Einzelheiten unterscheiden sich je nach Lösung, aber eine übliche Architektur für Analysen in großem Maßstab besteht aus vier Schritten:
+
+1. **Erfassen.** Operative Daten werden aus den Quellsystemen in einen **Data Lake** kopiert. Das geschieht mit **Extrahieren, Transformieren und Laden (ETL)**, also die Daten herausziehen, bereinigen und umformen und dann laden, oder mit **Extrahieren, Laden und Transformieren (ELT)**, also erst extrahieren und laden und danach transformieren, ein Muster, das in modernen Lakehouses verbreitet ist.
+2. **Als Tabellen speichern.** Die Daten werden in einem Schema aus Tabellen organisiert, entweder in einem **Data Lakehouse** oder in einem **Data Warehouse**.
+3. **Modellieren.** Die Daten können zu einem **OLAP-Modell** zusammengefasst werden, das heute häufiger **Semantikmodell (semantic model)** heißt.
+4. **Nutzen.** Die Daten im Lake, im Warehouse und im Modell werden abgefragt, um **Berichte, Visualisierungen und Dashboards** zu erstellen.
+
+Drei Speicherbegriffe sind hier wichtig:
+
+| Begriff | Was es ist | Beispiel bei Brightspoke |
+|---|---|---|
+| **Data Lake** | Speicher für große Mengen dateibasierter Daten, die für Analysen gesammelt werden | CSV- und Parquet-Exporte von Fahrten und Telemetrie |
+| **Data Warehouse** | Eine etablierte Art, Daten in einem **relationalen Schema zu speichern, das für Lesevorgänge optimiert ist**, vor allem für Abfragen für Berichte und Visualisierungen, mit einer vollständig relationalen SQL-Engine | Das Fahrtanalyse-Warehouse mit `fact_ride` und seinen Dimensionstabellen |
+| **Data Lakehouse** | Ein neuerer Ansatz, der den flexiblen, skalierbaren Speicher eines Lakes mit dem relationalen Abfragen eines Warehouse verbindet: Tabellen auf Lake-Dateien | Fahrttabellen, die Mei Lin mit SQL abfragt, während die Dateien im Lake bleiben |
+
+Eine Lakehouse-Tabelle kann eine gewisse **Denormalisierung** der OLTP-Daten erfordern. Das bedeutet, bewusst etwas Duplikation einzuführen, damit Abfragen schneller laufen. Das ist das Gegenteil der Normalisierung, die du in Ziel 2.1 kennengelernt hast, und hier ein guter Kompromiss, weil analytische Daten gelesen und nicht bearbeitet werden.
+
+Das Warehouse von Brightspoke verwendet ein **Sternschema**: eine zentrale **Faktentabelle** mit messbaren Ereignissen (`fact_ride`), umgeben von **Dimensionstabellen**, die sie beschreiben (`dim_date`, `dim_station`, `dim_rider`). Die Zahlen, die du addierst, etwa die Minuten oder der Umsatz einer Fahrt, sind **Measures**. Die Beschreibungen, nach denen du sie aufteilst, etwa Tag oder Bezirk, sind **Dimensionen**. Diese Abfrage addiert Fahrten nach Bezirk und Wochentag und nutzt dafür die Dimensionen:
+
+<SqlCell sql={`SELECT s.district, d.day_name,
+       COUNT(*)            AS rides,
+       SUM(f.amount)       AS revenue,
+       AVG(f.duration_min) AS avg_minutes
+FROM fact_ride AS f
+JOIN dim_date    AS d ON d.date_key    = f.date_key
+JOIN dim_station AS s ON s.station_key = f.start_station_key
+GROUP BY s.district, d.day_name
+ORDER BY s.district, d.day_name;`} />
+
+Vergleiche sie mit der Transaktion oben. Die Transaktion berührte zwei Zeilen und musste absolut sicher sein. Diese Abfrage liest jede Fahrt und ändert nichts. Beachte `GROUP BY`: Es fasst Zeilen zu Gruppen zusammen, und `SUM`, `COUNT` und `AVG` fassen jede Gruppe zusammen. Das ist der Kern von Analysen.
+
+**Semantikmodelle (OLAP).** Ein OLAP-Modell oder Semantikmodell (historisch **Cube** genannt) ist eine aggregierte Art von Speicher, die für Analysen optimiert ist. Aggregierte Zahlenwerte (**Measures**) aus Faktentabellen werden für Schnittpunkte von **Dimensionen** aus den Dimensionstabellen berechnet. So kann etwa der Umsatz nach Datum, Station und Tarif der Kundschaft summiert werden. Weil die Aggregation auf mehreren Ebenen erfolgt, kann man **nach oben und unten navigieren (drill up and down)**, zum Beispiel von der Summe für einen Bezirk zu einer einzelnen Station. Und weil die Daten **vorab aggregiert** sind, liefern Abfragen, die die Zusammenfassungen zurückgeben, schnell Ergebnisse. Power BI-Semantikmodelle sind ein verbreitetes Beispiel.
+
+**Wer wo arbeitet.** Verschiedene Personen nutzen verschiedene Stufen der Pipeline. Data Scientists arbeiten möglicherweise direkt mit Dateien im Lake, um Daten zu erkunden und zu modellieren. Datenanalystinnen und Datenanalysten fragen möglicherweise Warehouse-Tabellen ab, um komplexe Berichte zu erstellen. Fachanwenderinnen und Fachanwender nutzen vorab aggregierte Daten in Form von Berichten und Dashboards.
+
+**Die Medallion-Architektur.** Lakehouse-Teams organisieren Daten oft in drei Schichten, die als **Medallion-Architektur** bezeichnet werden:
+
+| Schicht | Inhalt |
+|---|---|
+| **Bronze** | Rohdaten genau so, wie sie angekommen sind, ohne Änderungen, damit sie später erneut verarbeitet werden können |
+| **Silber** | Bereinigte und vereinheitlichte Daten: Duplikate entfernt, Datentypen angeglichen |
+| **Gold** | Aggregierte, geschäftsfertige Daten, die für bestimmte Berichte aufbereitet sind |
+
+Jede Schicht ist eine klare Qualitätsgrenze, und wenn sich Anforderungen ändern, kannst du jederzeit aus der Bronze-Schicht neu aufbauen.
+
+## Bei Brightspoke
+
+Brightspoke betreibt beide Arten von Workloads, bewusst getrennt.
+
+**Transaktionale Seite.** Die Tabellen für Fahrten, Zahlungen und Mitgliedschaften aus Ziel 2.1 liegen in einer relationalen Datenbank hinter der Kunden-App. Wenn eine Fahrt endet, schreibt die App die Fahrt und ihre Zahlung in einer ACID-Transaktion. Das Volumen ist hoch, die einzelnen Vorgänge sind klein, und das System ist immer in Betrieb. Auch die Kundenprofile in Cosmos DB bedienen die Live-App und gehören deshalb ebenfalls zur operativen Seite.
+
+**Analytische Seite.** Jede Nacht kopieren die Pipelines von Tomás Herrera Fahrten und Zahlungen samt IoT-Telemetrie in einen Data Lake, wo die Rohdateien als Bronze-Schicht aufbewahrt werden. Sie werden bereinigt und in Tabellen eines **Microsoft Fabric-Lakehouse** und -**Warehouse** umgeformt, mit dem Sternschema `fact_ride`, das du oben abgefragt hast. **Power BI**-Berichte setzen auf einem Semantikmodell auf: Mei Lin baut daraus das Betriebs-Dashboard und den Bericht für den Stadtrat.
+
+Warum nicht einfach diese Berichte auf der operativen Datenbank ausführen? Ein umfangreicher Bericht, der jede Fahrt durchsucht, könnte die App ausbremsen, während Kundinnen und Kunden gerade bezahlen wollen. Die Trennung hält beide schnell. Die Live-Tabellen und das Sternschema kannst du selbst im [SQL-Spielwiese](/explore/sql) erkunden. Verwandte Lektionen sind [relationale Konzepte](/learn/2.1) und später Analysen in Azure.
+
+## Azure-Dienste
+
+Lektion 1.4 zeigt, welche Rollen diese Dienste nutzen. Die folgenden Katalogeinträge sind die, auf die sich die Ideen dieser Lektion abbilden lassen: eine relationale Datenbank für OLTP, Cosmos DB für operative Dokumente sowie Fabric, ein Lake und Power BI für Analysen.
+
+<Services ids={['azure-sql-database', 'azure-database-for-postgresql', 'azure-cosmos-db', 'azure-data-lake-storage', 'azure-data-factory', 'fabric-data-factory', 'microsoft-fabric', 'fabric-lakehouse', 'fabric-warehouse', 'power-bi', 'azure-databricks']} />
+
+## Prüfungsfallen
+
+<Callout title="OLTP ist nicht einfach „eine Datenbank“">
+OLTP beschreibt den *Workload*: viele kleine, schnelle, sichere Lese- und Schreibvorgänge. Auch Analysen können auf einer relationalen Datenbank laufen, etwa auf einem Data Warehouse. Entscheide danach, was die Arbeit tut, nicht nach der Technik.
+</Callout>
+
+<Callout title="ACID gehört zu Transaktionen">
+Atomarität, Konsistenz, Isolation und Dauerhaftigkeit beschreiben, wie sich OLTP-Transaktionen verhalten. Atomarität heißt „alles oder nichts“, Dauerhaftigkeit heißt „bleibt bestätigt“. Wirf sie nicht durcheinander: Bei der Isolation geht es darum, dass gleichzeitige Transaktionen sich nicht stören, nicht darum, Daten vor Unbefugten zu verbergen.
+</Callout>
+
+<Callout title="ETL gegenüber ELT">
+ETL transformiert die Daten *vor* dem Laden. ELT lädt sie zuerst und transformiert sie danach, was in modernen Lakehouses üblich ist. Die Buchstaben zeigen die Reihenfolge.
+</Callout>
+
+<Callout title="Warehouse, Lake und Lakehouse">
+Ein Lake speichert dateibasierte Daten in großen Mengen. Ein Warehouse speichert Daten in einem relationalen Schema, das für leseintensive Berichte gebaut ist. Ein Lakehouse verbindet den flexiblen Lake-Speicher mit relationalen Abfragen. Ein Lakehouse ist kein umbenannter Lake.
+</Callout>
+
+<Callout title="OLAP-Modell = Semantikmodell = (historisch) Cube">
+Diese Begriffe meinen dasselbe: vorab aggregierte Daten, nach Measures und Dimensionen organisiert. Verwechsle OLAP (Analyse) nicht mit OLTP (Transaktionen); sie unterscheiden sich nur um einen Buchstaben.
+</Callout>
+
+<Callout title="Normalisiert für OLTP, denormalisiert für Analysen">
+OLTP-Datenbanken vermeiden Duplikation, damit jede Tatsache nur einmal gespeichert wird. Analytische Tabellen dürfen bewusst einige Daten duplizieren, damit Abfragen schneller laufen.
+</Callout>
