@@ -1,0 +1,62 @@
+[
+  {
+    "front": "Cosmos DB oder Azure SQL-Datenbank: App-Profile von Kundinnen und Kunden, deren Form von Person zu Person unterschiedlich ist?",
+    "back": "Cosmos DB. Sie ist schemaunabhängig, daher können Elemente in einem Container unterschiedliche Eigenschaften haben, und die App liest das ganze Profil einer Kundin oder eines Kunden als ein Dokument. Azure SQL-Datenbank passt zu eng verknüpften Tabellen.",
+    "id": "3.2-c01",
+    "srcHash": "1ce07ec2"
+  },
+  {
+    "front": "Welche Arbeitslast gehört nicht in Cosmos DB, und was passt stattdessen?",
+    "back": "Komplexe Verknüpfungen (Joins) über viele Tabellen passen zu Azure SQL-Datenbank. Analytische Berichte in großem Umfang über eine riesige Historie passen zu Microsoft Fabric. Cosmos DB bedient operative Apps, die flexible Daten und niedrige Latenz brauchen.",
+    "id": "3.2-c02",
+    "srcHash": "85bd2d7a"
+  },
+  {
+    "front": "Nenne drei Eigenschaften von Cosmos DB, die ihre Anwendungsfälle erklären.",
+    "back": "Sie ist schemaunabhängig, Elemente müssen also keine gemeinsame Struktur haben. Sie ist für globale Verteilung gebaut und kopiert Daten in Regionen, die du hinzufügst. Konsistenz und Kapazität lassen sich abstimmen. Typische Einsatzbereiche sind IoT, Spiele, Einzelhandel sowie Web- und Mobile-Apps.",
+    "id": "3.2-c03",
+    "srcHash": "c1c04d8c"
+  },
+  {
+    "front": "Welche Konsistenzebene wird in Cosmos DB am häufigsten verwendet, und was garantiert sie?",
+    "back": "Sitzungskonsistenz (Session). Die Konsistenz gilt innerhalb einer einzelnen Clientsitzung, sodass eine Kundin oder ein Kunde eine geänderte Einstellung sofort sieht. Die fünf Ebenen reichen von starker Konsistenz (Strong, genau) bis zu letztlicher Konsistenz (Eventual, am schnellsten, am lockersten).",
+    "id": "3.2-c04",
+    "srcHash": "68bbcf95"
+  },
+  {
+    "front": "Anforderungseinheiten: Was misst eine RU/s in Cosmos DB?",
+    "back": "Kapazität, als eine einzige Zahl für Leistung und Preis. Eine RU entspricht ungefähr dem Aufwand, ein 1-KB-Element über ID und Partitionsschlüssel zu lesen. Der serverlose Modus (serverless) rechnet die RUs ab, die deine Anforderungen verbrauchen, statt sie bereitzustellen.",
+    "id": "3.2-c05",
+    "srcHash": "eedd1fa2"
+  },
+  {
+    "front": "Welche Cosmos DB-API passt zu einer bestehenden MongoDB-App?",
+    "back": "Cosmos DB for MongoDB, das Dokumente als BSON speichert und die MongoDB Query Language nutzt. Das Team behält Kenntnisse und Code mit minimalen Änderungen. Cosmos DB for NoSQL ist die native API für neue JSON-Dokument-Apps.",
+    "id": "3.2-c06",
+    "srcHash": "3500a0ed"
+  },
+  {
+    "front": "Cosmos DB for NoSQL: Was ist das, und wie hieß es früher?",
+    "back": "Die native API, die JSON-Dokumente speichert und mit SQL-ähnlicher Syntax abgefragt wird. Früher hieß sie SQL-API. Sie ist trotzdem keine relationale Datenbank und nicht die Wahl für komplexe Verknüpfungen über mehrere Tabellen.",
+    "id": "3.2-c07",
+    "srcHash": "43aa3fd9"
+  },
+  {
+    "front": "Brightspoke will „welche Kundinnen und Kunden teilen Lieblingsstationen“ als Knoten und Kanten abbilden. Welche Cosmos DB-API?",
+    "back": "Cosmos DB for Apache Gremlin, eine Graph-API, in der Knoten (vertices) durch Kanten (edges) verbunden sind und Gremlin sie durchläuft. Wähle sie, wenn die Verbindungen zwischen Elementen genauso wichtig sind wie die Elemente.",
+    "id": "3.2-c08",
+    "srcHash": "b6c52ccb"
+  },
+  {
+    "front": "Cassandra- oder Table-API: eine bestehende Apache Cassandra-Arbeitslast nach Cosmos DB umziehen?",
+    "back": "Cosmos DB for Apache Cassandra, das Tabellen mit Spaltenfamilien und die Cassandra Query Language (CQL) nutzt. Die Table-API ist für Schlüssel-Wert-Apps gedacht, etwa eine, die für Azure Table Storage gebaut wurde.",
+    "id": "3.2-c09",
+    "srcHash": "ea0a99f8"
+  },
+  {
+    "front": "Ist Cosmos DB for PostgreSQL eine der fünf Cosmos DB-APIs?",
+    "back": "Nein. Die fünf sind NoSQL, MongoDB, Table, Apache Cassandra und Apache Gremlin. Cosmos DB for PostgreSQL ist ein eigenes Angebot auf dem Weg zur Einstellung. Für PostgreSQL in Azure nimm Azure Database for PostgreSQL.",
+    "id": "3.2-c10",
+    "srcHash": "33dd60e2"
+  }
+]

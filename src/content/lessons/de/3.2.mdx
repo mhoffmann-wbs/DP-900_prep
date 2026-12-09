@@ -1,0 +1,178 @@
+export const meta = {
+  groupId: '3.2',
+  updated: '2026-11-27',
+  tldr: 'Azure Cosmos DB ist eine vollständig verwaltete NoSQL-Datenbank für flexible, global verteilte Apps mit niedriger Latenz, etwa für Profile, Kataloge und Telemetrie. Beim Erstellen des Kontos wählst du eine von fünf APIs (NoSQL, MongoDB, Table, Apache Cassandra oder Apache Gremlin). Für komplexe Verknüpfungen über viele Tabellen ist sie nicht das richtige Werkzeug (nimm Azure SQL-Datenbank), ebenso wenig für Analysen in großem Umfang (nimm Microsoft Fabric).',
+  objectivesCovered: ['3.2.1', '3.2.2'],
+  links: [
+    { title: 'Learn: Grundlagen von Azure Cosmos DB kennenlernen (Einführung)', url: 'https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/1-introduction' },
+    { title: 'Learn: Azure Cosmos DB beschreiben', url: 'https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/2-describe-azure-cosmos-db' },
+    { title: 'Learn: Azure Cosmos DB-APIs identifizieren', url: 'https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/3-cosmos-db-apis' },
+    { title: 'Learn: Zusammenfassung (Cosmos DB-Modul)', url: 'https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/6-summary' },
+  ],
+}
+
+## Das Wichtigste in Kürze
+
+Relationale Datenbanken (Lektion 2.1) sind großartig, wenn deine Daten sauber in Tabellen passen. Manchmal tun sie das nicht. Die Struktur kann dann zu starr wirken, und für gute Leistung ist womöglich viel Feinabstimmung nötig. Datenbanken, die Daten in anderen Formen speichern, heißen zusammenfassend **NoSQL**-Datenbanken. Zu den Formen gehören **Dokumente**, **Graphen**, **Schlüssel-Wert-Paare** und **Spaltenfamilien**. (NoSQL bedeutet „nicht nur relational“, nicht „nie wieder SQL“.)
+
+**Azure Cosmos DB** ist der hoch skalierbare Clouddienst von Microsoft für NoSQL-Daten. Dieses Ziel hat zwei Teile:
+
+1. **Anwendungsfälle**: wann Cosmos DB eine gute Wahl ist und wann nicht.
+2. **APIs**: die fünf Möglichkeiten, ein Cosmos DB-Konto anzusprechen, dazu die paar Modellideen, die es ausmachen (Container, Partitionsschlüssel, Konsistenzebenen und Anforderungseinheiten).
+
+Die Prüfung bleibt auf der Ebene „wofür ist das gedacht“. Du musst keine Abfragen schreiben, aber du solltest erkennen, welche API zu welcher Situation passt.
+
+## Wichtige Konzepte
+
+### Anwendungsfälle für Azure Cosmos DB
+
+Cosmos DB ist eine **vollständig verwaltete** NoSQL-Datenbank. Das ist ein Angebot nach dem Servicemodell **Platform as a Service (PaaS)**: Microsoft betreibt die Server, patcht sie, spielt Updates ein und erstellt Sicherungen. Dein Team konzentriert sich auf die Anwendung.
+
+Drei Eigenschaften erklären die meisten Anwendungsfälle.
+
+**1. Sie ist schemaunabhängig (schema-agnostic).** In einer relationalen Tabelle hat jede Zeile dieselben Spalten. In Cosmos DB müssen Elemente, die zusammen gespeichert sind, keine gemeinsame Struktur haben: Ein Element kann fünf Eigenschaften haben und das danebenliegende fünfzehn andere. Das passt zu Daten, deren Form sich mit der Zeit ändert oder von Datensatz zu Datensatz abweicht. Standardmäßig indiziert Cosmos DB außerdem jede Eigenschaft automatisch, sodass du weder vorab ein Schema festlegen noch Indizes von Hand verwalten musst.
+
+**2. Sie ist für globale Verteilung gebaut.** Du kannst einem Konto jederzeit Azure-Regionen hinzufügen, und der Dienst kopiert deine Daten in jede davon. Nutzende lesen aus der nächstgelegenen Kopie. Sind Schreibvorgänge in mehreren Regionen eingeschaltet, schreiben sie auch in die nächstgelegene Region, was die Antwortzeiten überall niedrig hält. Das Learn-Modul nennt für Konten mit Schreibvorgängen in mehreren Regionen eine Verfügbarkeits-SLA von 99,999 % und Lese- und Schreibvorgänge, die beim 99. Perzentil in unter 10 Millisekunden abgeschlossen sind.
+
+**3. Du kannst Konsistenz und Kapazität abstimmen.** Beides wird weiter unten behandelt.
+
+Das Microsoft-Modul nennt diese typischen Einsatzbereiche:
+
+| Arbeitslast | Warum Cosmos DB passt | Beispiel bei Brightspoke |
+|---|---|---|
+| **IoT und Telemetrie** | Schnelle Aufnahme hochfrequenter Gerätedaten | E-Bikes, die ihren Standort und Akkustand melden |
+| **Spiele** | Profile, Bestenlisten und Statistiken mit niedriger Latenz | (Kein Bedarf bei Brightspoke) |
+| **Einzelhandel und E-Commerce** | Kataloge, Warenkörbe und Bestellabläufe in jedem Umfang | Ein Shop, der Helme und Schlösser verkauft |
+| **Web- und Mobile-Apps** | Personalisierte Erlebnisse, soziale Funktionen, Integrationen | Die Kunden-App: Profile, Einstellungen, gespeicherte Strecken |
+
+So nutzt Brightspoke es. Das App-Profil einer Kundin oder eines Kunden ist ein **JSON-Dokument** (JSON ist ein Textformat aus benannten Eigenschaften und das Format, das Cosmos DB for NoSQL speichert):
+
+```json
+{
+  "id": "rider-0007",
+  "displayName": "Amara",
+  "homeStation": "University Gate",
+  "preferences": { "unit": "km", "notifications": true },
+  "savedRoutes": [
+    { "name": "To work", "from": "University Gate", "to": "Market Hall" }
+  ]
+}
+```
+
+Das Dokument einer anderen Person könnte zusätzlich eine Eigenschaft `helmetSize` enthalten oder gar keine gespeicherten Strecken. Niemand muss dafür eine Tabellendefinition ändern. Die App liest ein Dokument über seine ID und erhält alles zur Kundin oder zum Kunden auf einmal, genau das, was eine Handy-App braucht.
+
+**Wann Cosmos DB nicht die beste Wahl ist.** Das Modul nennt zwei Fälle ausdrücklich:
+
+| Wenn deine Arbeitslast Folgendes braucht ... | Bessere Wahl |
+|---|---|
+| Komplexe Verknüpfungen (Joins) über viele Tabellen | **Azure SQL-Datenbank** (relational) |
+| Analysen in großem Umfang (Berichte über riesige Historien) | **Microsoft Fabric** (Lektion 4.1) |
+
+Fahrten, Zahlungen und Mitgliedschaften von Brightspoke bleiben aus dem ersten Grund in einer relationalen Datenbank: Es sind eng verknüpfte Tabellen, und Priya Nair braucht Verknüpfungen und Transaktionen über sie hinweg. Die Fahrtenanalysen von Mei Lin liegen aus dem zweiten Grund in Fabric.
+
+### Wie Cosmos DB Daten organisiert
+
+Das Modul beschreibt eine Hierarchie mit vier Ebenen. Lerne diese Namen.
+
+| Ebene | Was es ist |
+|---|---|
+| **Konto** | Die Azure-Ressource auf oberster Ebene. Ein Konto kann beliebig viele Daten und beliebig viel bereitgestellten Durchsatz verwalten. |
+| **Datenbank** | Ein logischer Namespace, der zusammengehörige Container gruppiert. |
+| **Container** | Die wichtigste Einheit für Speicherung und Skalierung. Hier werden Partitionsschlüssel, Durchsatz, Indizierungsrichtlinie und eine optionale Gültigkeitsdauer (Time to Live, TTL, ein automatischer Ablauf) festgelegt. |
+| **Elemente** | Die einzelnen Datenstücke in einem Container. Je nach API heißen sie Dokumente, Zeilen, Knoten oder Kanten. |
+
+Stell dir ein Brightspoke-Konto vor, das nach der Kunden-App benannt ist und eine Datenbank enthält, die wiederum einen Container namens `riders` enthält, in dem ein Element pro Kundin oder Kunde liegt.
+
+**Partitionsschlüssel.** Um Daten auf die Computer zu verteilen, die sie speichern, wählst du eine Eigenschaft, den **Partitionsschlüssel**. Elemente mit demselben Schlüsselwert bilden eine **logische Partition**, und jede logische Partition kann bis zu 20 GB fassen. Ein guter Schlüssel hat viele verschiedene Werte und verteilt die Daten gleichmäßig, damit keine einzelne Partition überlastet wird, wenn die Datenbank wächst. Für die Kundenprofile bietet sich die Kundennummer an: Jede Kundin und jeder Kunde ist ein eigener Wert, und die Last verteilt sich gleichmäßig.
+
+**Konsistenzebenen (consistency levels).** Weil deine Daten in mehrere Regionen kopiert werden, musst du entscheiden, wie aktuell jede Kopie sein muss, wenn jemand liest. Cosmos DB bietet fünf Ebenen:
+
+| Ebene | Was sie bedeutet |
+|---|---|
+| **Starke Konsistenz (Strong)** | Jeder Lesevorgang spiegelt den neuesten Schreibvorgang wider. |
+| **Begrenzte Veraltung (Bounded Staleness)** | Lesevorgänge dürfen hinter Schreibvorgängen zurückliegen, aber nur um eine Grenze, die du festlegst (Zeit oder Anzahl der Versionen). |
+| **Sitzungskonsistenz (Session)** | Konsistent innerhalb einer einzelnen Clientsitzung. Die am häufigsten verwendete Ebene. |
+| **Konsistentes Präfix (Consistent Prefix)** | Lesevorgänge sehen Schreibvorgänge nie in falscher Reihenfolge, können aber veraltet sein. |
+| **Letztliche Konsistenz (Eventual)** | Die Kopien holen mit der Zeit auf. Die schwächste Garantie, die höchste Verfügbarkeit. |
+
+Ein nützliches Bild ist ein Schieberegler von „immer genau aktuell“ (stark) bis „schnell und immer verfügbar, aber manchmal kurz im Rückstand“ (letztlich). Wer eine Einstellung ändert und sie sofort in der App sieht, ist mit der Sitzungskonsistenz (Session) gut bedient, weil die Garantie die eigene Sitzung abdeckt.
+
+**Anforderungseinheiten (RUs).** Cosmos DB misst Kapazität in **Anforderungseinheiten pro Sekunde (RU/s)**. Eine RU entspricht ungefähr dem Aufwand, ein 1-KB-Element über seine ID und seinen Partitionsschlüssel zu lesen. Jeder Vorgang (Lesen, Schreiben, Abfragen, Löschen) kostet eine bestimmte Zahl von RUs, sodass eine einzige Zahl Leistung und Preis abdeckt. Den Durchsatz kannst du auf diese Arten festlegen:
+
+| Option | So funktioniert sie |
+|---|---|
+| **Dediziert** | Bereitgestellter Durchsatz, der für einen Container reserviert ist. |
+| **Gemeinsam genutzt** | Auf Datenbankebene bereitgestellt und von bis zu 25 Containern gemeinsam genutzt. |
+| **Serverlos (serverless)** | Nichts wird vorab bereitgestellt; du zahlst für die RUs, die deine Anforderungen verbrauchen. Am besten für gelegentlichen, unvorhersehbaren Datenverkehr. Auf eine Azure-Region beschränkt. |
+| **Autoskalierung** | Du legst eine maximale RU/s fest, und Cosmos DB passt sich innerhalb dieses Bereichs an den Bedarf an. |
+
+### Cosmos DB-APIs
+
+Wenn du ein Cosmos DB-Konto erstellst, wählst du eine **API**. Die Wahl bestimmt, welches Datenformat deine Anwendung sendet, welche Abfragesprache sie nutzt und welche Clientbibliotheken funktionieren. Intern speichert Cosmos DB die Daten in einem eigenen Format, und die API ist eine Schicht darüber.
+
+Der große Vorteil ist die **Portabilität**. Ein Team, das bereits eine App für MongoDB oder Apache Cassandra hat, kann sie mit minimalen Codeänderungen auf Cosmos DB richten und gewinnt globale Verteilung, verwalteten Durchsatz und eine Verfügbarkeits-SLA. Es gibt fünf APIs:
+
+| API | Datenmodell | Abfragesprache oder -stil | Wähle sie, wenn ... |
+|---|---|---|---|
+| **Cosmos DB for NoSQL** | JSON-Dokumente | SQL-ähnliche Syntax | Du eine neue App baust oder die native API willst. Microsoft empfiehlt sie für Szenarien mit hoher Skalierung, die eine Verfügbarkeits-SLA von 99,999 %, sofortige Autoskalierung und automatisches Failover über mehrere Regionen brauchen. |
+| **Cosmos DB for MongoDB** | Dokumente, gespeichert als BSON (Binary JSON) | MongoDB Query Language (MQL) | Dein Team MongoDB-Kenntnisse oder eine bestehende MongoDB-App hat. |
+| **Cosmos DB for Table** | Schlüssel-Wert-Paare, Zeilen identifiziert über PartitionKey plus RowKey | Zugriff im REST-Stil, wie bei Azure Table Storage | Du eine Azure Table Storage-App hast, die mehr Skalierung, globale Verteilung oder automatische Indizierung braucht. |
+| **Cosmos DB for Apache Cassandra** | Tabellen mit Spaltenfamilien (Zeilen müssen nicht dieselben Spalten haben) | Cassandra Query Language (CQL), ähnlich wie SQL | Du eine Apache Cassandra-Arbeitslast in eine verwaltete Datenbank in der Cloud umziehst. |
+| **Cosmos DB for Apache Gremlin** | Graph: Knoten (vertices), die durch Kanten (edges) verbunden sind | Gremlin, eine Sprache zum Durchlaufen des Graphen | Die Verbindungen zwischen Elementen genauso wichtig sind wie die Elemente. |
+
+Ein paar Einzelheiten, die du kennen solltest:
+
+- **NoSQL** hieß früher **SQL-API**. Wenn ein älterer Artikel „SQL-API“ sagt, ist es derselbe Dienst. Eine NoSQL-Abfrage liest sich ähnlich wie eine relationale (`SELECT * FROM riders r WHERE r.id = "rider-0007"`), liefert aber JSON-Dokumente zurück.
+- **MongoDB.** Für die Migration einer bestehenden MongoDB-Anwendung oder wenn du den vollen Umfang der MongoDB-Abfragefunktionen brauchst, verweist das Modul auf **Azure DocumentDB**, einen eigenen Dienst mit Kompatibilität zum MongoDB-Wire-Protokoll.
+- **Table.** Azure Table Storage bleibt verfügbar. Die Cosmos DB-Version bietet höhere Leistung und Verfügbarkeit, globale Verteilung und automatische sekundäre Indizes.
+- **Gremlin.** Graphen eignen sich für soziale Netzwerke, Empfehlungen, Betrugserkennung und Organisationshierarchien. Bei Brightspoke ist „wer fährt mit wem“ oder „welche Stationen sind verbunden“ eine Graphfrage: Stationen oder Kundinnen und Kunden sind Knoten (vertices), und Fahrten zwischen ihnen sind Kanten (edges).
+- **Fabric-Spiegelung (Mirroring).** Das Modul weist darauf hin, dass Cosmos DB for NoSQL die Fabric-Spiegelung unterstützt. Sie repliziert operative Daten nach Microsoft Fabric, ohne dass du eine Pipeline bauen musst und ohne Anforderungseinheiten zu verbrauchen. Lektion 4.1 erklärt die Spiegelung.
+
+Azure Cosmos DB for PostgreSQL ist **nicht** eine der fünf APIs. Das Modul beschreibt es als eigenes Angebot auf dem Weg zur Einstellung, nicht empfohlen für neue Projekte. Zu PostgreSQL in Azure siehe Lektion 2.2.
+
+## Bei Brightspoke
+
+| Bedarf bei Brightspoke | Zuhause | Warum |
+|---|---|---|
+| Fahrten, Zahlungen, Mitgliedschaften | Relationale Datenbank (in der Produktion Azure SQL-Datenbank) | Verknüpfte Tabellen, Verknüpfungen (Joins), Transaktionen |
+| App-Profile, Einstellungen und gespeicherte Strecken der Kundschaft | **Cosmos DB for NoSQL** | Flexibles JSON, schnelle Abfragen über die Kundennummer, niedrige Latenz aus jeder Stadt |
+| „Wer fährt mit wem“, Verbindungen zwischen Stationen | Könnte zu **Cosmos DB for Apache Gremlin** passen | Die Beziehungen sind der Kern |
+| Analysen und Berichte zur Fahrtenhistorie | Microsoft Fabric | Analysen in großem Umfang (Lektion 4.1) |
+
+Tomás Herrera, Data Engineer bei Brightspoke, kann die Fabric-Spiegelung einschalten, damit die Profildaten auch in OneLake für die Analysen von Mei Lin landen, ohne eine Pipeline zu schreiben und ohne die Anforderungseinheiten der App zu verbrauchen.
+
+Cosmos DB kannst du nicht in der SQL-Spielwiese ausführen, weil es keine relationale SQL-Engine ist. Gerade der Kontrast ist der Punkt: In der Spielwiese verteilt sich eine Fahrt über verknüpfte Tabellen, in Cosmos DB dagegen ist das ganze Profil einer Kundin oder eines Kunden ein in sich geschlossenes Dokument.
+
+## Azure-Dienste
+
+<Services ids={['azure-cosmos-db', 'cosmos-db-nosql', 'cosmos-db-mongodb', 'cosmos-db-table', 'cosmos-db-cassandra', 'cosmos-db-gremlin', 'cosmos-db-postgresql', 'azure-table-storage', 'azure-sql-database', 'microsoft-fabric']} />
+
+## Prüfungsfallen
+
+<Callout title="Welche API für welche bestehende App?">
+Bestehende MongoDB-App: Cosmos DB for MongoDB. Bestehende Apache Cassandra-Arbeitslast: Cosmos DB for Apache Cassandra. Bestehende Azure Table Storage-App: Cosmos DB for Table. Graph aus Knoten und Kanten: Gremlin. Neue App mit JSON-Dokumenten oder die native API: Cosmos DB for NoSQL.
+</Callout>
+
+<Callout title="Cosmos DB for Table ist nicht Azure Table Storage">
+Beide haben dasselbe Programmiermodell, sodass eine bestehende Table Storage-App mit minimalen Codeänderungen umziehen kann. Cosmos DB for Table bietet zusätzlich höhere Leistung und Verfügbarkeit, globale Verteilung und automatische sekundäre Indizes. Table Storage bleibt als eigener Dienst verfügbar.
+</Callout>
+
+<Callout title="NoSQL-API = die frühere SQL-API, aber nicht relational">
+Cosmos DB for NoSQL nutzt eine SQL-ähnliche Abfragesyntax über JSON-Dokumente. Es ist keine relationale Datenbank und nicht die Wahl für komplexe Verknüpfungen über mehrere Tabellen.
+</Callout>
+
+<Callout title="Cosmos DB für Analysen? Nein: Fabric">
+Cosmos DB bedient operative Apps. Für Analysearbeitslasten in großem Umfang verweist das Modul auf Microsoft Fabric. Die Spiegelung (Mirroring) kopiert Cosmos DB-Daten dafür nach Fabric.
+</Callout>
+
+<Callout title="Konsistenz: stark ist exakt, letztlich ist am schnellsten und am lockersten">
+Fünf Ebenen in dieser Reihenfolge: starke Konsistenz (Strong), begrenzte Veraltung (Bounded Staleness), Sitzungskonsistenz (Session), konsistentes Präfix (Consistent Prefix), letztliche Konsistenz (Eventual). Die Sitzungskonsistenz ist die am häufigsten verwendete.
+</Callout>
+
+<Callout title="Partitionsschlüssel, Anforderungseinheit und Container sind nicht dasselbe">
+Der Container ist die Einheit für Speicherung und Skalierung. Der Partitionsschlüssel verteilt Elemente auf logische Partitionen. Eine Anforderungseinheit ist das Kostenmaß für einen Vorgang.
+</Callout>
+
+<Callout title="PostgreSQL ist keine Cosmos DB-API">
+Die fünf APIs sind NoSQL, MongoDB, Table, Apache Cassandra und Apache Gremlin. Cosmos DB for PostgreSQL ist ein eigenes Angebot auf dem Weg zur Einstellung.
+</Callout>

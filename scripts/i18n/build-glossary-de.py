@@ -394,7 +394,7 @@ for id, c, en, de, m, avoid, cs in [
 e('throughput', 'Throughput (RU/s)', 'throughput', 'Durchsatz', 'concept', 'official', 'verified', 'der', note='RU/s = "Anforderungseinheiten pro Sekunde (RU/s)".')
 e('provisioned-throughput', 'Provisioned throughput', 'provisioned throughput', 'bereitgestellter Durchsatz', 'concept', 'official', 'verified', 'der', m='bereitgestellt')
 e('autoscale', 'Autoscale throughput', 'autoscale', 'Autoskalierung', 'concept', 'official', 'verified', 'die', m='autoskal', note='"automatisch skalierter Durchsatz" for autoscale throughput.')
-e('item', 'Item (Cosmos DB)', 'item (Cosmos DB)', 'Element', 'concept', 'official', 'verified', 'das', avoid=['Artikel', 'Gegenstand'], note='Plural "Elemente".', concerns=K(7))
+e('item', 'Item (Cosmos DB)', 'item (Cosmos DB)', 'Element', 'concept', 'official', 'verified', 'das', note='Plural "Elemente". Not "Artikel" or "Gegenstand" for a Cosmos DB item.', concerns=K(7))
 e('ttl', 'Time to live (TTL)', 'time to live (TTL)', 'Gültigkeitsdauer (TTL)', 'feature', 'both', 'verified', 'die', m='Gültigkeitsdauer',
   avoid=['Zeit bis Live', 'Zeit zum Leben'], note='de-de pages also say "Lebensdauer"; write "Gültigkeitsdauer (Time to Live, TTL)" on first use.', concerns=K(4))
 e('replica', 'Replica', 'replica', 'Replikat', 'concept', 'official', 'verified', 'das')

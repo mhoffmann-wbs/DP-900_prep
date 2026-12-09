@@ -1,0 +1,574 @@
+[
+  {
+    "stem": "Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“.",
+    "statements": [
+      {
+        "text": "Azure Cosmos DB for NoSQL speichert Daten als JSON-Dokumente.",
+        "rationale": "Die NoSQL-API, die native API von Cosmos DB, speichert JSON-Dokumente und fragt sie mit einer SQL-ähnlichen Sprache ab."
+      },
+      {
+        "text": "Azure Cosmos DB for Apache Gremlin speichert Daten als Knoten und Kanten.",
+        "rationale": "Die Gremlin-API ist eine Graphdatenbank: Entitäten sind Knoten (vertices), und die Beziehungen zwischen ihnen sind Kanten (edges)."
+      },
+      {
+        "text": "Azure Cosmos DB for Table wird mit der Cassandra Query Language (CQL) abgefragt.",
+        "rationale": "CQL gehört zu Azure Cosmos DB for Apache Cassandra. Die Table-API speichert Schlüssel-Wert-Zeilen (key-value), die über Partitionsschlüssel und Zeilenschlüssel angesprochen werden."
+      }
+    ],
+    "explanation": "Jede Cosmos DB-API behält ein vertrautes Datenmodell und eine vertraute Abfragesprache: JSON-Dokumente bei NoSQL, Graphen bei Gremlin, Schlüssel-Wert-Tabellen bei Table und Spaltenfamilien mit CQL bei Cassandra.",
+    "id": "3.2-001",
+    "srcHash": "5f0c357d"
+  },
+  {
+    "stem": "Die Kunden-App von Brightspoke speichert Profil und Einstellungen jedes Kunden, und verschiedene Kunden haben unterschiedliche Felder. Die App braucht schnelle Abfragen für Kundinnen und Kunden in vielen Städten. Welchen Azure-Dienst sollte Brightspoke verwenden?",
+    "options": [
+      {
+        "text": "Azure SQL Managed Instance",
+        "rationale": "Sie ist relational, daher muss jede Zeile zu den Spalten der Tabelle passen, und sie ist nicht dafür gebaut, Daten für nahe Lesezugriffe in viele Regionen zu kopieren."
+      },
+      {
+        "text": "Azure Files",
+        "rationale": "Er stellt Dateifreigaben bereit, die Computer einbinden, aber keine Datenbank für schnelle Profilabfragen."
+      },
+      {
+        "text": "Azure Cosmos DB",
+        "rationale": "Sie ist eine vollständig verwaltete NoSQL-Datenbank, deren Elemente keine gemeinsame Struktur brauchen, und sie kann Daten in Regionen in der Nähe der Kundschaft kopieren."
+      },
+      {
+        "text": "Azure Blob Storage",
+        "rationale": "Er speichert unstrukturierte Dateien als Blobs, keine abfragbaren Profilelemente, die die App per ID liest."
+      }
+    ],
+    "explanation": "Cosmos DB passt zu Web- und Mobile-Apps mit flexiblen, personalisierten Daten und weltweit niedriger Latenz.",
+    "id": "3.2-002",
+    "srcHash": "19e7309e"
+  },
+  {
+    "stem": "Für welche Arbeitslast ist Azure Cosmos DB NICHT die beste Wahl?",
+    "options": [
+      {
+        "text": "Monatsberichte, die Fahrten, Zahlungen und Mitgliedschaften über viele verknüpfte Tabellen hinweg verbinden, mit Transaktionen",
+        "rationale": "Komplexe Verknüpfungen (Joins) über viele Tabellen sind eine Aufgabe für eine relationale Datenbank wie Azure SQL-Datenbank."
+      },
+      {
+        "text": "E-Bikes, die alle paar Sekunden ihren Standort und Akkustand an ein Back-End melden",
+        "rationale": "Hochfrequente Gerätedaten sind ein typischer Anwendungsfall für Cosmos DB, weil sie schnell aufgenommen werden."
+      },
+      {
+        "text": "Eine Kunden-App, die personalisierte Startbildschirme zeigt und gespeicherte Strecken merkt",
+        "rationale": "Personalisierte Web- und Mobile-Erlebnisse sind ein typischer Anwendungsfall für Cosmos DB."
+      },
+      {
+        "text": "Ein Webshop-Katalog für Helme und Schlösser, dessen Produktdetails ihre Form mit der Zeit ändern",
+        "rationale": "Einzelhandelskataloge sind ein typischer Anwendungsfall, weil Elemente keine gemeinsame Struktur haben müssen."
+      }
+    ],
+    "explanation": "Das Modul nennt zwei schlecht passende Fälle: komplexe Verknüpfungen über mehrere Tabellen und Analysen in großem Umfang.",
+    "id": "3.2-003",
+    "srcHash": "b7ae42a5"
+  },
+  {
+    "stem": "Mei Lin muss mehrere Jahre Fahrtenhistorie in großem Umfang für Berichte an den Stadtrat analysieren. Auf welches Azure-Angebot verweist das Learn-Modul für große analytische Arbeit anstelle von Azure Cosmos DB?",
+    "options": [
+      {
+        "text": "Azure Cosmos DB for NoSQL",
+        "rationale": "Es ist für operative Apps mit schnellen Abfragen gebaut, nicht für große analytische Scans von Jahren an Historie."
+      },
+      {
+        "text": "Azure Table Storage",
+        "rationale": "Er ist ein Schlüssel-Wert-Speicher (key-value store) für einfache Abfragen, keine Analyseplattform."
+      },
+      {
+        "text": "Azure Files",
+        "rationale": "Er bietet freigegebene Dateiordner, aber keine Analyse-Engine für große Berichte."
+      },
+      {
+        "text": "Microsoft Fabric",
+        "rationale": "Fabric ist die Analyseplattform, um große Historien zu durchsuchen, während Cosmos DB operative Apps bedient."
+      }
+    ],
+    "explanation": "Cosmos DB bedient Live-Apps. Für große analytische Arbeitslasten verwendest du Microsoft Fabric, optional mit Spiegelung (Mirroring), um Cosmos DB-Daten dorthin zu bringen.",
+    "id": "3.2-004",
+    "srcHash": "27a25480"
+  },
+  {
+    "stem": "Priya Nair fragt, was „vollständig verwaltet“ bei Azure Cosmos DB bedeutet. Welche Aussage ist richtig?",
+    "options": [
+      {
+        "text": "Brightspoke muss das Betriebssystem jedes Cosmos DB-Servers patchen und Wartungsfenster planen",
+        "rationale": "Das beschreibt Infrastruktur, die du selbst verwaltest, etwa einen virtuellen Computer."
+      },
+      {
+        "text": "Microsoft betreibt die Server und übernimmt Patches, Updates und Sicherungen, damit sich das Team auf die App konzentrieren kann",
+        "rationale": "Das ist das Servicemodell PaaS (Platform-as-a-Service): Der Anbieter betreibt die Infrastruktur."
+      },
+      {
+        "text": "Brightspoke muss eigene Sicherungen auf einem separaten Server planen und jeden Monat Wiederherstellungen testen",
+        "rationale": "Sicherungen werden in einem verwalteten Dienst für dich erstellt."
+      },
+      {
+        "text": "Brightspoke installiert die Cosmos DB-Software auf eigenen Computern im Serverraum des Depots",
+        "rationale": "Cosmos DB ist ein Clouddienst, keine Software, die du installierst."
+      }
+    ],
+    "explanation": "Cosmos DB ist ein PaaS-Angebot, daher betreibt Microsoft die Server.",
+    "id": "3.2-005",
+    "srcHash": "5fa073b1"
+  },
+  {
+    "stem": "Bei einigen Brightspoke-Kunden steht die Eigenschaft helmetSize im Profil, bei den meisten nicht. Was müssen die Entwicklungsteams in Azure Cosmos DB tun?",
+    "options": [
+      {
+        "text": "Die Tabellendefinition des Containers ändern und für alle Kunden eine Spalte helmetSize hinzufügen",
+        "rationale": "Cosmos DB hat keine Tabellendefinition mit festen Spalten, die sich ändern ließe."
+      },
+      {
+        "text": "Nichts Besonderes, weil Elemente im selben Container keine gemeinsame Struktur haben müssen",
+        "rationale": "Cosmos DB ist schemaunabhängig (schema-agnostic), daher kann ein Element Eigenschaften enthalten, die seinen Nachbarn fehlen."
+      },
+      {
+        "text": "Zuerst jedes vorhandene Profil so aktualisieren, dass es einen leeren Wert für helmetSize enthält",
+        "rationale": "Elemente dürfen sich unterscheiden, deshalb bleiben vorhandene Profile unverändert."
+      },
+      {
+        "text": "Für jede neu auftauchende Profilform einen zweiten Container anlegen",
+        "rationale": "Verschiedene Formen können nebeneinander in einem Container liegen."
+      }
+    ],
+    "explanation": "Die flexible Form ist einer der Hauptgründe, Cosmos DB für profilartige Daten zu wählen.",
+    "id": "3.2-006",
+    "srcHash": "fd97484b"
+  },
+  {
+    "stem": "Brightspoke startet in einer Stadt auf einem anderen Kontinent. Priya Nair möchte, dass Kundinnen und Kunden dort Profildaten von einer Kopie in ihrer Nähe lesen. Was sollte Priya Nair tun?",
+    "options": [
+      {
+        "text": "Das Konto auf serverlosen Durchsatz (serverless) umstellen, um in der neuen Stadt Kosten zu sparen",
+        "rationale": "Serverlos ist auf eine Azure-Region beschränkt, es würde dies also verhindern."
+      },
+      {
+        "text": "Die Profile in ein Fabric-Lakehouse verschieben und von dort abfragen",
+        "rationale": "Ein Lakehouse dient der Analyse und ist nicht der Weg, wie eine App nahe Lesezugriffe mit niedriger Latenz bekommt."
+      },
+      {
+        "text": "Die Konsistenzebene (consistency level) für jeden Lesevorgang auf letztliche Konsistenz (Eventual) ändern",
+        "rationale": "Die Konsistenz steuert, wie aktuell Lesevorgänge sind, erzeugt aber keine Kopien in neuen Regionen."
+      },
+      {
+        "text": "Die neue Azure-Region zum Cosmos DB-Konto hinzufügen, damit die Daten dorthin kopiert werden",
+        "rationale": "Regionen lassen sich jederzeit zu einem Konto hinzufügen, und der Dienst repliziert die Daten in jede davon."
+      }
+    ],
+    "explanation": "Die globale Verteilung ist eingebaut: Du fügst dem Konto Regionen hinzu, und Benutzende lesen von der nächstgelegenen Kopie.",
+    "id": "3.2-007",
+    "srcHash": "64325cae"
+  },
+  {
+    "stem": "E-Bikes senden alle paar Sekunden ihren Standort und Akkustand, und Brightspoke möchte einen operativen Speicher, der diese hochfrequenten Daten aufnehmen kann. Welcher Dienst passt typischerweise?",
+    "options": [
+      {
+        "text": "Azure Cosmos DB",
+        "rationale": "IoT und Telemetrie gehören zu den genannten Arbeitslasten, dank der schnellen Aufnahme von Gerätedaten."
+      },
+      {
+        "text": "Azure Database for MySQL",
+        "rationale": "Sie ist eine relationale Datenbank, braucht also feste Tabellen und ist nicht das Beispiel des Moduls für IoT-Aufnahme."
+      },
+      {
+        "text": "Azure Files",
+        "rationale": "Er stellt Dateifreigaben bereit, keine Datenbank, die einen Strom kleiner Gerätedatensätze annimmt."
+      },
+      {
+        "text": "Power BI Desktop",
+        "rationale": "Es erstellt Berichte aus Daten und ist kein Speicher, der Gerätedaten empfängt."
+      }
+    ],
+    "explanation": "IoT und Telemetrie stehen neben Gaming, Einzelhandel und Web- oder Mobile-Apps in der Liste typischer Cosmos DB-Arbeitslasten des Moduls.",
+    "id": "3.2-008",
+    "srcHash": "d6e8a1f9"
+  },
+  {
+    "stem": "Ein Kunde ändert in der Brightspoke-App eine Einstellung und muss die Änderung sofort sehen. Andere Kundinnen und Kunden müssen sie nicht sofort sehen, und Priya Nair möchte eine Ebene, die weniger anspruchsvoll ist als starke Konsistenz (Strong). Welche Cosmos DB-Konsistenzebene (consistency level) sollte Priya Nair wählen?",
+    "options": [
+      {
+        "text": "Letztliche Konsistenz (Eventual)",
+        "rationale": "Die Kopien holen mit der Zeit auf, daher könnte sogar der Kunde, der die Änderung gemacht hat, kurz noch die alte Einstellung sehen."
+      },
+      {
+        "text": "Konsistentes Präfix (Consistent Prefix)",
+        "rationale": "Lesevorgänge sehen Schreibvorgänge nie in falscher Reihenfolge, können aber trotzdem hinterherhinken, sodass der Kunde die Änderung womöglich noch nicht sieht."
+      },
+      {
+        "text": "Sitzungskonsistenz (Session)",
+        "rationale": "Sitzungskonsistenz garantiert, dass Lesevorgänge innerhalb einer Sitzung die eigenen Schreibvorgänge dieses Clients sehen, und genau das braucht der Kunde, ohne dass überall jeder Lesende aktuell sein muss. Sie ist außerdem die am häufigsten verwendete Ebene."
+      },
+      {
+        "text": "Starke Konsistenz (Strong)",
+        "rationale": "Starke Konsistenz würde dem Kunden die Änderung ebenfalls zeigen, macht aber jeden Lesevorgang überall aktuell, ist die anspruchsvollste Ebene und geht über die Anforderung hinaus."
+      }
+    ],
+    "explanation": "Die Anforderung betrifft einen Kunden, der die eigene Änderung sieht. Genau das deckt die Sitzungskonsistenz (Session) ab: Innerhalb der Sitzung eines Clients spiegeln Lesevorgänge dessen Schreibvorgänge wider. Starke Konsistenz (Strong) geht weiter als nötig, und letztliche Konsistenz (Eventual) und konsistentes Präfix (Consistent Prefix) können beide noch den alten Wert zeigen.",
+    "id": "3.2-009",
+    "srcHash": "6b15b33b"
+  },
+  {
+    "stem": "Was misst eine Anforderungseinheit (RU, request unit) in Azure Cosmos DB?",
+    "options": [
+      {
+        "text": "Die Anzahl der Azure-Regionen, die eine Kopie der Daten des Kontos halten",
+        "rationale": "Regionen werden separat hinzugefügt und nicht in RUs gezählt."
+      },
+      {
+        "text": "Den Speicherplatz, den ein Container belegt, in Gigabyte",
+        "rationale": "Speicher wird in Bytes gemessen. RUs messen die Kosten von Vorgängen."
+      },
+      {
+        "text": "Die Anzahl der Elemente, die sich einen Partitionsschlüsselwert teilen",
+        "rationale": "Das ist die Größe einer logischen Partition, keine Anforderungskosten."
+      },
+      {
+        "text": "Die Kosten eines Datenbankvorgangs wie Lesen, Schreiben oder Abfragen",
+        "rationale": "Eine einzige Zahl deckt Leistung und Preis ab, und etwa eine RU kostet das Lesen eines 1-KB-Elements per ID."
+      }
+    ],
+    "explanation": "Die Kapazität wird in Anforderungseinheiten pro Sekunde (RU/s) gemessen.",
+    "id": "3.2-010",
+    "srcHash": "2b5c12f4"
+  },
+  {
+    "stem": "Brightspoke betreibt eine Test-App, die nur gelegentlich mit unvorhersehbaren Spitzen genutzt wird. Priya Nair möchte nichts im Voraus bereitstellen und nur für die Anforderungseinheiten bezahlen, die die Anfragen verbrauchen. Welche Durchsatzoption passt?",
+    "options": [
+      {
+        "text": "Dedizierter Durchsatz",
+        "rationale": "Er reserviert bereitgestellten Durchsatz für einen Container, der bezahlt wird, ob genutzt oder nicht."
+      },
+      {
+        "text": "Serverlos",
+        "rationale": "Nichts wird im Voraus bereitgestellt, und du zahlst für die verbrauchten RUs, was zu unregelmäßigem Datenverkehr passt."
+      },
+      {
+        "text": "Gemeinsam genutzter Durchsatz",
+        "rationale": "Er wird auf Datenbankebene bereitgestellt und von bis zu 25 Containern geteilt."
+      },
+      {
+        "text": "Autoskalierung",
+        "rationale": "Du legst eine maximale RU/s fest, innerhalb der der Dienst anpasst, der Durchsatz ist also weiterhin bereitgestellt."
+      }
+    ],
+    "explanation": "Serverlos (serverless) wird nach Nutzung abgerechnet und ist auf eine Azure-Region beschränkt.",
+    "id": "3.2-011",
+    "srcHash": "30e73764"
+  },
+  {
+    "stem": "Tomás Herrera legt einen Container für die Kunden an. Welche Eigenschaft wäre der beste Partitionsschlüssel, damit sich die Daten mit dem Wachstum der App gleichmäßig verteilen?",
+    "options": [
+      {
+        "text": "Eine Ja/Nein-Einstellung, die angibt, ob Benachrichtigungen aktiviert sind",
+        "rationale": "Es gibt nur zwei Werte, daher landen fast alle Daten in zwei Partitionen."
+      },
+      {
+        "text": "Die Heimatstadt, wenn die meisten Kunden in einer Stadt wohnen",
+        "rationale": "Ein Wert würde die meisten Daten halten und eine Partition überlasten."
+      },
+      {
+        "text": "Die Kundennummer, weil jeder Kunde einen anderen Wert hat",
+        "rationale": "Viele verschiedene Werte verteilen die Elemente gleichmäßig auf Partitionen, sodass keine überlastet wird."
+      },
+      {
+        "text": "Eine Zeichenfolge mit der App-Version, die in fast jedem Profil gleich ist",
+        "rationale": "Ein nahezu konstanter Wert legt fast alles in eine logische Partition."
+      }
+    ],
+    "explanation": "Ein guter Partitionsschlüssel hat viele verschiedene Werte und verteilt die Last. Für Kundenprofile ist die Kundennummer ein naheliegender Kandidat.",
+    "id": "3.2-012",
+    "srcHash": "7cb4d9b3"
+  },
+  {
+    "stem": "Auf welcher Ebene eines Azure Cosmos DB-Kontos werden Partitionsschlüssel, Durchsatz, Indizierungsrichtlinie und Gültigkeitsdauer (Time to Live, TTL) festgelegt?",
+    "options": [
+      {
+        "text": "Dem Container",
+        "rationale": "Der Container ist die zentrale Einheit für Speicher und Skalierung, und diese Einstellungen liegen dort."
+      },
+      {
+        "text": "Dem Konto",
+        "rationale": "Das Konto ist die oberste Ressource, die Datenbanken enthält."
+      },
+      {
+        "text": "Der Datenbank",
+        "rationale": "Eine Datenbank ist ein logischer Namespace, der Container gruppiert."
+      },
+      {
+        "text": "Dem Element",
+        "rationale": "Ein Element ist ein einzelnes Datenstück in einem Container."
+      }
+    ],
+    "explanation": "Die vier Ebenen von oben nach unten sind Konto, Datenbank, Container und Elemente.",
+    "id": "3.2-013",
+    "srcHash": "f0d8dd72"
+  },
+  {
+    "stem": "Brightspoke übernimmt ein Partnerunternehmen, dessen App auf MongoDB-Treibern aufbaut. Das Team möchte sie mit möglichst wenigen Codeänderungen nach Azure verschieben. Welche Azure Cosmos DB-API sollte gewählt werden?",
+    "options": [
+      {
+        "text": "Azure Cosmos DB for MongoDB",
+        "rationale": "Sie akzeptiert MongoDB-Treiber und die MongoDB Query Language, sodass die App kaum geändert werden muss."
+      },
+      {
+        "text": "Azure Cosmos DB for NoSQL",
+        "rationale": "Sie verwendet eine eigene SQL-ähnliche Abfragesyntax, daher müsste der Code der MongoDB-App neu geschrieben werden."
+      },
+      {
+        "text": "Azure Cosmos DB for Table",
+        "rationale": "Sie ist Schlüssel-Wert-Speicher (key-value), der über Partitions- und Zeilenschlüssel angesprochen wird, kein Dokumentspeicher, der mit MQL abgefragt wird."
+      },
+      {
+        "text": "Azure Cosmos DB for Apache Gremlin",
+        "rationale": "Sie ist eine Graph-API, kein Dokumentspeicher für MongoDB-Apps."
+      }
+    ],
+    "explanation": "Wähle die API, die zum vorhandenen Datenmodell und zur Abfragesprache der App passt.",
+    "id": "3.2-014",
+    "srcHash": "d7c93c28"
+  },
+  {
+    "stem": "Eine Depot-App nutzt bereits Azure Table Storage, braucht aber mehr Skalierung, globale Verteilung und automatische sekundäre Indizes. Welcher Dienst sollte das Back-End mit möglichst wenigen Codeänderungen ersetzen?",
+    "options": [
+      {
+        "text": "Azure Cosmos DB for Apache Cassandra",
+        "rationale": "Ihr Datenmodell sind Tabellen mit Spaltenfamilien, die mit CQL abgefragt werden, daher müsste die App neu geschrieben werden."
+      },
+      {
+        "text": "Azure Cosmos DB for Apache Gremlin",
+        "rationale": "Sie speichert Graphen aus Knoten und Kanten, keine Schlüssel-Wert-Zeilen."
+      },
+      {
+        "text": "Azure Cosmos DB for Table",
+        "rationale": "Sie teilt das Programmiermodell von Table Storage und ergänzt globale Verteilung und automatische Indizes."
+      },
+      {
+        "text": "Azure SQL-Datenbank",
+        "rationale": "Sie ist relational, mit Verknüpfungen und festem Schema, eine größere Änderung, als die App braucht."
+      }
+    ],
+    "explanation": "Cosmos DB for Table ist der neuere Dienst mit denselben Konzepten, während Azure Table Storage weiterhin verfügbar bleibt.",
+    "id": "3.2-015",
+    "srcHash": "ebeb98a0"
+  },
+  {
+    "stem": "Brightspoke verlegt eine bestehende Apache Cassandra-Arbeitslast, die mit der Cassandra Query Language (CQL) abfragt, in eine verwaltete Clouddatenbank. Welche API sollte verwendet werden?",
+    "options": [
+      {
+        "text": "Azure Cosmos DB for MongoDB",
+        "rationale": "Ihre Apps nutzen MongoDB-Treiber und MQL, nicht CQL."
+      },
+      {
+        "text": "Azure Cosmos DB for Apache Cassandra",
+        "rationale": "Sie behält Tabellen mit Spaltenfamilien und CQL bei, sodass die bestehende Arbeitslast übernommen werden kann."
+      },
+      {
+        "text": "Azure Cosmos DB for NoSQL",
+        "rationale": "Sie speichert JSON-Dokumente und nutzt eine SQL-ähnliche Syntax, nicht CQL."
+      },
+      {
+        "text": "Azure Cosmos DB for Table",
+        "rationale": "Sie speichert Schlüssel-Wert-Zeilen mit Partitions- und Zeilenschlüsseln, keine mit CQL abgefragten Spaltenfamilien."
+      }
+    ],
+    "explanation": "Die Wahl der API bestimmt das Datenformat, die Abfragesprache und die Clientbibliotheken deiner Anwendung.",
+    "id": "3.2-016",
+    "srcHash": "b2862e4e"
+  },
+  {
+    "stem": "Brightspoke möchte Stationen als Knoten und die Fahrten dazwischen als Kanten speichern und fragen, welche Stationen miteinander verbunden sind. Welche API passt?",
+    "options": [
+      {
+        "text": "Azure Cosmos DB for Table",
+        "rationale": "Sie speichert Zeilen nach Partitionsschlüssel und Zeilenschlüssel, ohne Beziehungen zwischen ihnen."
+      },
+      {
+        "text": "Azure Cosmos DB for Apache Cassandra",
+        "rationale": "Sie speichert Tabellen mit Spaltenfamilien, keine Graphkanten."
+      },
+      {
+        "text": "Azure Cosmos DB for MongoDB",
+        "rationale": "Sie speichert BSON-Dokumente, keinen Graphen."
+      },
+      {
+        "text": "Azure Cosmos DB for Apache Gremlin",
+        "rationale": "Sie ist die Graph-API, mit Knoten, die durch Kanten verbunden sind und mit Gremlin durchlaufen werden."
+      }
+    ],
+    "explanation": "Wähle Gremlin, wenn die Verbindungen zwischen Elementen ebenso wichtig sind wie die Elemente selbst.",
+    "id": "3.2-017",
+    "srcHash": "dcf63c89"
+  },
+  {
+    "stem": "Das Brightspoke-Team baut eine ganz neue Kunden-App und möchte die native Azure Cosmos DB-API, die JSON-Dokumente speichert und mit SQL-ähnlicher Syntax abfragt. Welche API sollte verwendet werden?",
+    "options": [
+      {
+        "text": "Azure Cosmos DB for Table",
+        "rationale": "Sie speichert Schlüssel-Wert-Zeilen, keine JSON-Dokumente mit SQL-ähnlichen Abfragen."
+      },
+      {
+        "text": "Azure Cosmos DB for NoSQL",
+        "rationale": "Sie ist die native API für JSON-Dokumente und wird für neue Apps mit hoher Skalierung empfohlen."
+      },
+      {
+        "text": "Azure Cosmos DB for Apache Cassandra",
+        "rationale": "Sie ist für bereits bestehende CQL-Arbeitslasten gedacht."
+      },
+      {
+        "text": "Azure Cosmos DB for Apache Gremlin",
+        "rationale": "Sie ist eine Graph-API und fragt keine JSON-Dokumente mit SQL-ähnlicher Syntax ab."
+      }
+    ],
+    "explanation": "NoSQL ist die richtige Wahl für neue Apps, die JSON-Dokumente und die native API wollen.",
+    "id": "3.2-018",
+    "srcHash": "3137008f"
+  },
+  {
+    "stem": "Ein älterer Beitrag spricht von der „SQL-API“ für Azure Cosmos DB. Welche aktuelle API ist das?",
+    "options": [
+      {
+        "text": "Azure Cosmos DB for Table",
+        "rationale": "Table hieß nie SQL-API. Sie speichert Schlüssel-Wert-Zeilen."
+      },
+      {
+        "text": "Azure SQL-Datenbank",
+        "rationale": "Sie ist ein eigener relationaler Dienst, keine Cosmos DB-API."
+      },
+      {
+        "text": "Azure Cosmos DB for NoSQL",
+        "rationale": "NoSQL hieß früher SQL-API."
+      },
+      {
+        "text": "Azure Cosmos DB for PostgreSQL",
+        "rationale": "Es ist ein eigenes Angebot auf dem Weg zur Einstellung, keine Cosmos DB-API."
+      }
+    ],
+    "explanation": "Der Name hat sich geändert, die API ist aber derselbe Dienst, mit einer SQL-ähnlichen Syntax über JSON-Dokumenten.",
+    "id": "3.2-019",
+    "srcHash": "4a88ac11"
+  },
+  {
+    "stem": "Welche Azure Cosmos DB-API speichert Daten in Tabellen mit Spaltenfamilien (column-family), deren Zeilen nicht dieselben Spalten haben müssen?",
+    "options": [
+      {
+        "text": "Azure Cosmos DB for NoSQL (JSON-Dokumente mit SQL-ähnlichen Abfragen)",
+        "rationale": "Sie speichert JSON-Dokumente."
+      },
+      {
+        "text": "Azure Cosmos DB for Apache Gremlin (Graph aus Knoten und Kanten)",
+        "rationale": "Sie speichert Knoten und Kanten."
+      },
+      {
+        "text": "Azure Cosmos DB for Table (Schlüssel-Wert-Paare)",
+        "rationale": "Sie speichert Schlüssel-Wert-Paare, die durch PartitionKey und RowKey identifiziert werden."
+      },
+      {
+        "text": "Azure Cosmos DB for Apache Cassandra (Tabellen mit Spaltenfamilien, abgefragt mit CQL)",
+        "rationale": "Sie nutzt Tabellen mit Spaltenfamilien und CQL, das SQL ähnelt."
+      }
+    ],
+    "explanation": "Jede API hat ihr eigenes Datenmodell: Dokumente, Schlüssel-Wert, Spaltenfamilien oder Graph.",
+    "id": "3.2-020",
+    "srcHash": "da0aee88"
+  },
+  {
+    "stem": "Welche der folgenden ist KEINE der fünf APIs, die du beim Erstellen eines Azure Cosmos DB-Kontos wählen kannst?",
+    "options": [
+      {
+        "text": "Azure Cosmos DB for PostgreSQL",
+        "rationale": "Es ist ein eigenes Angebot auf dem Weg zur Einstellung und für neue Projekte nicht empfohlen."
+      },
+      {
+        "text": "Azure Cosmos DB for Table",
+        "rationale": "Sie ist eine der fünf APIs."
+      },
+      {
+        "text": "Azure Cosmos DB for Apache Gremlin",
+        "rationale": "Sie ist eine der fünf APIs."
+      },
+      {
+        "text": "Azure Cosmos DB for Apache Cassandra",
+        "rationale": "Sie ist eine der fünf APIs."
+      }
+    ],
+    "explanation": "Die fünf sind NoSQL, MongoDB, Table, Apache Cassandra und Apache Gremlin.",
+    "id": "3.2-021",
+    "srcHash": "3b989eb6"
+  },
+  {
+    "stem": "Was legt die API fest, die du beim Erstellen eines Cosmos DB-Kontos wählst?",
+    "options": [
+      {
+        "text": "In welchen Azure-Regionen Kopien der Daten liegen können und wie viele Kopien es gibt",
+        "rationale": "Regionen lassen sich jedem Konto hinzufügen, egal welche API es nutzt."
+      },
+      {
+        "text": "Ob Microsoft oder Brightspoke die Server hinter dem Konto patcht und aktualisiert",
+        "rationale": "Cosmos DB ist bei jeder API vollständig verwaltet."
+      },
+      {
+        "text": "Das Datenformat, das deine Anwendung sendet, die Abfragesprache, die sie nutzt, und welche Clientbibliotheken damit funktionieren",
+        "rationale": "Die API ist eine Schicht obendrauf, die bestimmt, wie Apps mit dem Konto sprechen."
+      },
+      {
+        "text": "Wie viele Datenbanken und Container das Konto insgesamt enthalten kann",
+        "rationale": "Die API legt keine Containergrenze fest."
+      }
+    ],
+    "explanation": "Intern speichert Cosmos DB Daten in einem eigenen Format. Die API ändert, wie Apps sich verbinden.",
+    "id": "3.2-022",
+    "srcHash": "52845a21"
+  },
+  {
+    "stem": "Brightspoke möchte eine Empfehlungsfunktion, die darauf beruht, welche Kundinnen und Kunden dieselben Strecken fahren, sodass die Beziehungen zwischen Kundschaft und Strecken der Kern der Daten sind. Für welche Art von Arbeitslast ist Azure Cosmos DB for Apache Gremlin gedacht?",
+    "options": [
+      {
+        "text": "Graph-Arbeitslasten wie soziale Netzwerke, Empfehlungen und Betrugserkennung",
+        "rationale": "Gremlin ist für Daten, bei denen Verbindungen ebenso wichtig sind wie die Elemente."
+      },
+      {
+        "text": "Rechnungen und Belege als PDF-Dateien in Ordnern für das Finanzteam speichern",
+        "rationale": "Dateien gehören in Blob Storage."
+      },
+      {
+        "text": "Relationale Transaktionen mit Fremdschlüsseln über viele verknüpfte Tabellen ausführen",
+        "rationale": "Das ist eine Aufgabe für eine relationale Datenbank."
+      },
+      {
+        "text": "Einen Schlüssel-Wert-Speicher (key-value store) für bestehende Azure Table Storage-Apps in den Depots betreiben",
+        "rationale": "Das ist der Zweck der Table-API."
+      }
+    ],
+    "explanation": "Gremlin passt zu sozialen Netzwerken, Empfehlungen, Betrugserkennung und Organisationshierarchien.",
+    "id": "3.2-023",
+    "srcHash": "55682a03"
+  },
+  {
+    "stem": "Tomás Herrera möchte Kundenprofildaten aus Cosmos DB for NoSQL in Fabric für Analysen verfügbar machen, ohne eine Pipeline zu bauen und ohne die Anforderungseinheiten der App zu verbrauchen. Welche Funktion nennt das Learn-Modul?",
+    "options": [
+      {
+        "text": "Eine OneLake-Verknüpfung (shortcut)",
+        "rationale": "Sie verweist auf Daten dort, wo sie liegen, und repliziert kein Cosmos DB-Konto."
+      },
+      {
+        "text": "Azure Cosmos DB for PostgreSQL",
+        "rationale": "Es ist ein eigenes Angebot auf dem Weg zur Einstellung."
+      },
+      {
+        "text": "Die Gremlin-API",
+        "rationale": "Sie ist eine Graph-API und kopiert keine Daten nach Fabric."
+      },
+      {
+        "text": "Die Fabric-Spiegelung",
+        "rationale": "Sie repliziert operative Daten ohne Pipeline und ohne RUs zu verbrauchen nach Microsoft Fabric."
+      }
+    ],
+    "explanation": "Die Spiegelung (Mirroring) hält ein Replikat in OneLake für Analysen vor, während die App ihren Durchsatz behält.",
+    "id": "3.2-024",
+    "srcHash": "4555cb1f"
+  }
+]

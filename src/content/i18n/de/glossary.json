@@ -7020,10 +7020,7 @@
   "kind": "concept",
   "rule": "official",
   "article": "das",
-  "avoid": [
-   "Artikel",
-   "Gegenstand"
-  ],
+  "avoid": [],
   "variants": [],
   "objectives": [],
   "sources": [
@@ -7039,7 +7036,7 @@
    }
   ],
   "status": "verified",
-  "note": "Plural \"Elemente\".",
+  "note": "Plural \"Elemente\". Not \"Artikel\" or \"Gegenstand\" for a Cosmos DB item.",
   "decision": null,
   "concerns": [
    "terms-w3.2-7"
