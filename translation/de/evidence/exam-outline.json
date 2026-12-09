@@ -1,0 +1,182 @@
+[
+  {
+    "en": "objective",
+    "id": "objective",
+    "findings": [
+      {
+        "de": "Ziel",
+        "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+        "quote": "die Ziele innerhalb jeder Gruppe",
+        "sourceRank": 1
+      }
+    ],
+    "rule": "official",
+    "article": null,
+    "plural": null,
+    "suggested": "Ziel",
+    "confidence": "high",
+    "note": "EN: \"the objectives within each group\". Lernziel/Prüfungsziel not on the page."
+  },
+  {
+    "en": "functional group",
+    "id": "functional-group",
+    "findings": [
+      {
+        "de": "funktionale Gruppe",
+        "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+        "quote": "Die funktionalen Gruppen sind fett formatiert.",
+        "sourceRank": 1
+      }
+    ],
+    "rule": "official",
+    "article": null,
+    "plural": null,
+    "suggested": "funktionale Gruppe",
+    "confidence": "high",
+    "note": "EN: \"The functional groups are in bold typeface\". Domäne not used for the outline."
+  },
+  {
+    "en": "skills at a glance",
+    "id": "skills-at-a-glance",
+    "findings": [
+      {
+        "de": "Qualifikationen auf einen Blick",
+        "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+        "quote": "Qualifikationen auf einen Blick",
+        "sourceRank": 1
+      }
+    ],
+    "rule": "official",
+    "article": null,
+    "plural": null,
+    "suggested": "Qualifikationen auf einen Blick",
+    "confidence": "high",
+    "note": ""
+  },
+  {
+    "en": "audience profile",
+    "id": "audience-profile",
+    "findings": [
+      {
+        "de": "Zielgruppenprofil",
+        "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+        "quote": "Zielgruppenprofil",
+        "sourceRank": 1
+      }
+    ],
+    "rule": "official",
+    "article": null,
+    "plural": null,
+    "suggested": "Zielgruppenprofil",
+    "confidence": "high",
+    "note": ""
+  },
+  {
+    "en": "learning path",
+    "id": "learning-path",
+    "findings": [
+      {
+        "de": "Lernpfad",
+        "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+        "quote": "selbstgesteuerten Lernpfaden und Modulen",
+        "sourceRank": 1
+      }
+    ],
+    "rule": "official",
+    "article": null,
+    "plural": null,
+    "suggested": "Lernpfad",
+    "confidence": "high",
+    "note": ""
+  },
+  {
+    "en": "module",
+    "id": "module",
+    "findings": [
+      {
+        "de": "Modul",
+        "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+        "quote": "selbstgesteuerten Lernpfaden und Modulen",
+        "sourceRank": 1
+      }
+    ],
+    "rule": "official",
+    "article": null,
+    "plural": null,
+    "suggested": "Modul",
+    "confidence": "high",
+    "note": ""
+  },
+  {
+    "en": "review screen",
+    "id": "review-screen",
+    "findings": [
+      {
+        "de": "Überprüfungsbildschirm",
+        "url": "https://learn.microsoft.com/de-de/credentials/support/exam-duration-exam-experience",
+        "quote": "Überprüfungsbildschirm (1:36)",
+        "sourceRank": 3
+      }
+    ],
+    "rule": "official",
+    "article": null,
+    "plural": null,
+    "suggested": "Überprüfungsbildschirm",
+    "confidence": "high",
+    "note": ""
+  },
+  {
+    "en": "score report",
+    "id": "score-report",
+    "findings": [
+      {
+        "de": "Ergebnisbericht",
+        "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+        "quote": "Prüfungsbewertung und Ergebnisberichte",
+        "sourceRank": 1
+      }
+    ],
+    "rule": "official",
+    "article": null,
+    "plural": null,
+    "suggested": "Ergebnisbericht",
+    "confidence": "high",
+    "note": ""
+  },
+  {
+    "en": "time remaining",
+    "id": "time-remaining",
+    "findings": [
+      {
+        "de": "verbleibende Zeit",
+        "url": "https://learn.microsoft.com/de-de/credentials/support/exam-duration-exam-experience",
+        "quote": "wo Informationen zur Prüfung finden (verbleibende Zeit, verbleibende Fragen usw.)",
+        "sourceRank": 3
+      }
+    ],
+    "rule": "official",
+    "article": null,
+    "plural": null,
+    "suggested": "verbleibende Zeit",
+    "confidence": "high",
+    "note": ""
+  },
+  {
+    "en": "question",
+    "id": "question",
+    "findings": [
+      {
+        "de": "Frage",
+        "url": "https://learn.microsoft.com/de-de/credentials/support/exam-duration-exam-experience",
+        "quote": "Arten der Fragen in Prüfungen",
+        "sourceRank": 3
+      }
+    ],
+    "rule": "official",
+    "article": null,
+    "plural": null,
+    "suggested": "Frage",
+    "confidence": "high",
+    "note": ""
+  }
+]

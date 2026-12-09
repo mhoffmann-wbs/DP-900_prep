@@ -1,0 +1,55 @@
+import { describe, expect, it } from 'vitest'
+import { GLOSSARY } from '../content/glossary'
+import { containsTerm } from './check'
+import { formatNumber } from './lang'
+import { MODULES, de, en } from './ui'
+
+const placeholders = (text: string) => [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort()
+
+describe('UI strings', () => {
+  it('has no key in two modules (a later module would silently win)', () => {
+    const seen = new Map<string, string>()
+    const clashes: string[] = []
+    for (const [name, mod] of Object.entries(MODULES)) {
+      for (const key of Object.keys(mod.en)) {
+        if (seen.has(key)) clashes.push(`${key}: ${seen.get(key)} and ${name}`)
+        seen.set(key, name)
+      }
+    }
+    expect(clashes).toEqual([])
+  })
+
+  it('prefixes every area key with its module name', () => {
+    const wrong = Object.entries(MODULES)
+      .filter(([name]) => name !== 'core')
+      .flatMap(([name, mod]) => Object.keys(mod.en).filter((key) => !key.startsWith(`${name}.`)))
+    expect(wrong).toEqual([])
+  })
+
+  it('uses the same placeholders in German and English', () => {
+    const wrong = Object.keys(en).filter(
+      (key) => placeholders(en[key as keyof typeof en]).join() !== placeholders(de[key as keyof typeof de]).join(),
+    )
+    expect(wrong).toEqual([])
+  })
+
+  it('uses no word the glossary bans', () => {
+    const hits = Object.entries(de).flatMap(([key, text]) =>
+      GLOSSARY.flatMap((entry) => entry.avoid.filter((bad) => containsTerm(text, bad)).map((bad) => `${key}: ${bad} (use ${entry.de})`)),
+    )
+    expect(hits).toEqual([])
+  })
+
+  it('addresses the learner as du, never Sie', () => {
+    const formal = Object.entries(de).filter(([, text]) => /\b(Ihnen|Ihre[mnrs]?|Ihr)\b|[^.!?:]\s+Sie\b/.test(text)).map(([key]) => key)
+    expect(formal).toEqual([])
+  })
+})
+
+describe('formatNumber', () => {
+  it('formats in the learner’s language', () => {
+    expect(formatNumber('en', 1000)).toBe('1,000')
+    expect(formatNumber('de', 1000)).toBe('1.000')
+    expect(formatNumber('de', 19.9, { minimumFractionDigits: 2 })).toBe('19,90')
+  })
+})

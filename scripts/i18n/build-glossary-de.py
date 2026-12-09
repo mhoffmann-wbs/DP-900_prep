@@ -253,6 +253,22 @@ e('certification-name', 'certification', 'Microsoft Certified: Azure Data Fundam
   d='German pages give three different names; the credential itself is issued in English.', concerns=['exam-phrases-11'])
 e('exam-title', 'certification', 'Exam DP-900: Microsoft Azure Data Fundamentals', 'Prüfung DP-900: Datengrundlagen von Microsoft Azure', 'exam-term', 'both', 'decided', 'die',
   m='Zertifizierung', d='Title from the German study guide H1 (quoted in STATUS.md, step 0).', concerns=['exam-phrases-11'])
+# Exam outline and exam experience (evidence/exam-outline.json, fetched 2026-12-09 from the de-de study guide and
+# exam-experience page). The app's English UI says "domain" for Microsoft's "functional group".
+e('objective', 'objective', 'objective', 'Ziel', 'exam-term', 'official', 'verified', 'das', m='Ziele',
+  note="The study guide's word for the items inside each group. The app's objectives 1.1 to 4.3 are these.",
+  d='"Lernziel" and "Prüfungsziel" do not occur on the de-de study guide.')
+e('functional-group', 'functional group', 'domain (functional group)', 'funktionale Gruppe', 'exam-term', 'official', 'verified', 'die', m='funktionalen Gruppen',
+  avoid=['Domäne'], note="The study guide's top level (1 to 4), which the app calls a domain in English.",
+  d='Only German name for the outline level; Domäne appears on the pages only for internet domains.')
+e('skills-at-a-glance', 'skills at a glance', 'skills at a glance', 'Qualifikationen auf einen Blick', 'exam-term', 'official', 'verified', None)
+e('audience-profile', 'audience profile', 'audience profile', 'Zielgruppenprofil', 'exam-term', 'official', 'verified', 'das')
+e('learning-path', 'learning path', 'learning path', 'Lernpfad', 'exam-term', 'official', 'verified', 'der', m='Lernpfaden')
+e('module', 'module', 'module', 'Modul', 'exam-term', 'official', 'verified', 'das', m='Modulen')
+e('review-screen', 'review screen', 'review screen', 'Überprüfungsbildschirm', 'exam-term', 'official', 'verified', 'der')
+e('score-report', 'score report', 'score report', 'Ergebnisbericht', 'exam-term', 'official', 'verified', 'der', m='Ergebnisberichte')
+e('time-remaining', 'time remaining', 'time remaining', 'verbleibende Zeit', 'exam-term', 'official', 'verified', None)
+e('question', 'question', 'question', 'Frage', 'exam-term', 'official', 'verified', 'die', m='Fragen')
 # Exam UI and instructions: no German source exists (exam demo is English-only, practice assessment is a
 # JS app, checked 2026-12-09), so these are decided, in "du" form, with English shown alongside.
 D_UI = 'The German exam UI is not publicly viewable; the exam demo exists only in English.'

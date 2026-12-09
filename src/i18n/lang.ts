@@ -10,6 +10,11 @@ export function format(text: string, values: Record<string, string | number> = {
   return text.replace(/\{(\w+)\}/g, (whole, name: string) => (name in values ? String(values[name]) : whole))
 }
 
+/** Numbers in prose: 1,000 in English, 1.000 in German. Database values are never passed through this. */
+export function formatNumber(lang: Lang, value: number, options?: Intl.NumberFormatOptions): string {
+  return new Intl.NumberFormat(lang === 'de' ? 'de-DE' : 'en-US', options).format(value)
+}
+
 export function translate(lang: Lang, key: UiKey, values?: Record<string, string | number>): string {
   return format(UI[lang][key], values)
 }

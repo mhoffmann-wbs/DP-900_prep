@@ -5202,6 +5202,238 @@
   "updated": "2026-12-09"
  },
  {
+  "id": "objective",
+  "en": "objective",
+  "de": "Ziel",
+  "kind": "exam-term",
+  "rule": "official",
+  "article": "das",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "die Ziele innerhalb jeder Gruppe",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "The study guide's word for the items inside each group. The app's objectives 1.1 to 4.3 are these.",
+  "decision": "\"Lernziel\" and \"Prüfungsziel\" do not occur on the de-de study guide.",
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "functional-group",
+  "en": "domain (functional group)",
+  "de": "funktionale Gruppe",
+  "kind": "exam-term",
+  "rule": "official",
+  "article": "die",
+  "avoid": [
+   "Domäne"
+  ],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Die funktionalen Gruppen sind fett formatiert.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "The study guide's top level (1 to 4), which the app calls a domain in English.",
+  "decision": "Only German name for the outline level; Domäne appears on the pages only for internet domains.",
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "skills-at-a-glance",
+  "en": "skills at a glance",
+  "de": "Qualifikationen auf einen Blick",
+  "kind": "exam-term",
+  "rule": "official",
+  "article": null,
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Qualifikationen auf einen Blick",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "audience-profile",
+  "en": "audience profile",
+  "de": "Zielgruppenprofil",
+  "kind": "exam-term",
+  "rule": "official",
+  "article": "das",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Zielgruppenprofil",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "learning-path",
+  "en": "learning path",
+  "de": "Lernpfad",
+  "kind": "exam-term",
+  "rule": "official",
+  "article": "der",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "selbstgesteuerten Lernpfaden und Modulen",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "module",
+  "en": "module",
+  "de": "Modul",
+  "kind": "exam-term",
+  "rule": "official",
+  "article": "das",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "selbstgesteuerten Lernpfaden und Modulen",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "review-screen",
+  "en": "review screen",
+  "de": "Überprüfungsbildschirm",
+  "kind": "exam-term",
+  "rule": "official",
+  "article": "der",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/support/exam-duration-exam-experience",
+    "quote": "Überprüfungsbildschirm (1:36)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "score-report",
+  "en": "score report",
+  "de": "Ergebnisbericht",
+  "kind": "exam-term",
+  "rule": "official",
+  "article": "der",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900",
+    "quote": "Prüfungsbewertung und Ergebnisberichte",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "time-remaining",
+  "en": "time remaining",
+  "de": "verbleibende Zeit",
+  "kind": "exam-term",
+  "rule": "official",
+  "article": null,
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/support/exam-duration-exam-experience",
+    "quote": "wo Informationen zur Prüfung finden (verbleibende Zeit, verbleibende Fragen usw.)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "question",
+  "en": "question",
+  "de": "Frage",
+  "kind": "exam-term",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/support/exam-duration-exam-experience",
+    "quote": "Arten der Fragen in Prüfungen",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
   "id": "hot-area",
   "en": "hot area",
   "de": "Heißer Bereich",
