@@ -1,0 +1,543 @@
+[
+  {
+    "en": "Azure SQL Database",
+    "de": "Azure SQL-Datenbank",
+    "rule": "official",
+    "article": "die",
+    "avoid": [
+      "Azure SQL Datenbank",
+      "Azure-SQL-Datenbank"
+    ],
+    "note": "Microsoft translates this product name. Note the hyphen.",
+    "kind": "product"
+  },
+  {
+    "en": "Azure Table storage",
+    "de": "Azure Table Storage",
+    "rule": "keep-en",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Azure Cosmos DB",
+    "de": "Azure Cosmos DB",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Azure Cosmos DB for PostgreSQL",
+    "de": "Azure Cosmos DB for PostgreSQL",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": "German pages also write \"für\" instead of \"for\"; both mean the same API.",
+    "kind": "product"
+  },
+  {
+    "en": "Microsoft Fabric",
+    "de": "Microsoft Fabric",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "OneLake",
+    "de": "OneLake",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Mirroring",
+    "de": "Spiegelung",
+    "rule": "both",
+    "article": "die",
+    "avoid": [],
+    "note": "Microsoft uses both \"Spiegelung\" and \"Mirroring\".",
+    "kind": "feature"
+  },
+  {
+    "en": "database",
+    "de": "Datenbank",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "relational database",
+    "de": "relationale Datenbank",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "analytical workload",
+    "de": "Analyseworkload",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "data engineer",
+    "de": "Data Engineer",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [
+      "Dateningenieur",
+      "Datentechniker"
+    ],
+    "note": "The German study guide keeps the English title.",
+    "kind": "role"
+  },
+  {
+    "en": "table",
+    "de": "Tabelle",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "row",
+    "de": "Zeile",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "column",
+    "de": "Spalte",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "index",
+    "de": "Index",
+    "rule": "official",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "query",
+    "de": "Abfrage",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "Structured Query Language (SQL)",
+    "de": "SQL (Structured Query Language)",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "Platform as a service (PaaS)",
+    "de": "PaaS (Platform-as-a-Service)",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "serverless",
+    "de": "serverlos",
+    "rule": "both",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "backup",
+    "de": "Sicherung",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "join",
+    "de": "Verknüpfung",
+    "rule": "both",
+    "article": null,
+    "avoid": [],
+    "note": "The DP-900 module says \"Verknüpfungen\" and \"JOIN-Klausel\"; the keyword JOIN stays. First use \"Verknüpfung (Join)\".",
+    "kind": "concept"
+  },
+  {
+    "en": "NoSQL",
+    "de": "NoSQL",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "container",
+    "de": "Container",
+    "rule": "keep-en",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "partition key",
+    "de": "Partitionsschlüssel",
+    "rule": "official",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "request unit (RU)",
+    "de": "Anforderungseinheit (RU)",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "consistency level",
+    "de": "Konsistenzebene",
+    "rule": "both",
+    "article": "die",
+    "avoid": [
+      "Konsistenzgrad",
+      "Konsistenzniveau"
+    ],
+    "note": "Level names: Stark (Strong), Begrenzte Veraltung (Bounded Staleness), Sitzung (Session), Konsistentes Präfix (Consistent Prefix), Letztlich (Eventual). Always read the English names.",
+    "kind": "concept"
+  },
+  {
+    "en": "multi-region writes",
+    "de": "Schreibvorgänge in mehreren Regionen",
+    "rule": "official",
+    "article": null,
+    "avoid": [
+      "Schreibbereiche"
+    ],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "global distribution",
+    "de": "globale Verteilung",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "API",
+    "de": "API",
+    "rule": "keep-en",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "pipeline",
+    "de": "Pipeline",
+    "rule": "keep-en",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "event",
+    "de": "Ereignis",
+    "rule": "official",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "data model",
+    "de": "Datenmodell",
+    "rule": "official",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "measure",
+    "de": "Measure",
+    "rule": "both",
+    "article": "das",
+    "avoid": [
+      "Maßnahme"
+    ],
+    "note": "Power BI shows \"Measure\"; some pages say \"Kennzahl\".",
+    "kind": "concept"
+  },
+  {
+    "en": "hierarchy",
+    "de": "Hierarchie",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "relationship",
+    "de": "Beziehung",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "report",
+    "de": "Bericht",
+    "rule": "official",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "capacity",
+    "de": "Kapazität",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "exam",
+    "de": "Prüfung",
+    "rule": "official",
+    "article": "die",
+    "avoid": [
+      "Examen"
+    ],
+    "note": null,
+    "kind": "exam-term"
+  },
+  {
+    "en": "objective",
+    "de": "Ziel",
+    "rule": "official",
+    "article": "das",
+    "avoid": [],
+    "note": "The study guide's word for the items inside each group. The app's objectives 1.1 to 4.3 are these.",
+    "kind": "exam-term"
+  },
+  {
+    "en": "module",
+    "de": "Modul",
+    "rule": "official",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "exam-term"
+  },
+  {
+    "en": "question",
+    "de": "Frage",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "exam-term"
+  },
+  {
+    "en": "rider (Brightspoke customer)",
+    "de": "Kunde",
+    "rule": "official",
+    "article": "der",
+    "avoid": [
+      "Rider",
+      "Ridern",
+      "Riders",
+      "Ridernummer",
+      "Ridernummern",
+      "Fahrende",
+      "Fahrenden",
+      "Fahrender",
+      "Fahrer",
+      "Fahrern",
+      "Fahrers"
+    ],
+    "note": "Brightspoke riders are its customers: \"Kunde\", \"Kundinnen und Kunden\", \"Kundschaft\". The table name `riders` stays.",
+    "kind": "ui"
+  },
+  {
+    "en": "bike (Brightspoke e-bike)",
+    "de": "E-Bike",
+    "rule": "official",
+    "article": "das",
+    "avoid": [],
+    "note": "Brightspoke rents e-bikes: \"E-Bike\", plural \"E-Bikes\"; \"Rad\" where it reads better. Not \"Bike\" alone. The table name `bikes` stays.",
+    "kind": "ui"
+  },
+  {
+    "en": "Strong (consistency level)",
+    "de": "starke Konsistenz",
+    "rule": "both",
+    "article": "die",
+    "avoid": [],
+    "note": "The de-de pages name the consistency levels several ways; write \"German (English level name)\" so the English exam name is always visible.",
+    "kind": "feature"
+  },
+  {
+    "en": "Bounded Staleness (consistency level)",
+    "de": "begrenzte Veraltung",
+    "rule": "both",
+    "article": "die",
+    "avoid": [],
+    "note": "The de-de pages name the consistency levels several ways; write \"German (English level name)\" so the English exam name is always visible.",
+    "kind": "feature"
+  },
+  {
+    "en": "Session (consistency level)",
+    "de": "Sitzungskonsistenz",
+    "rule": "both",
+    "article": "das",
+    "avoid": [],
+    "note": "The de-de pages name the consistency levels several ways; write \"German (English level name)\" so the English exam name is always visible.",
+    "kind": "feature"
+  },
+  {
+    "en": "Consistent Prefix (consistency level)",
+    "de": "konsistentes Präfix",
+    "rule": "both",
+    "article": "das",
+    "avoid": [
+      "Einheitliches Präfix"
+    ],
+    "note": "The de-de pages name the consistency levels several ways; write \"German (English level name)\" so the English exam name is always visible.",
+    "kind": "feature"
+  },
+  {
+    "en": "Eventual (consistency level)",
+    "de": "letztliche Konsistenz",
+    "rule": "both",
+    "article": "die",
+    "avoid": [
+      "eventuelle Konsistenz"
+    ],
+    "note": "The de-de pages name the consistency levels several ways; write \"German (English level name)\" so the English exam name is always visible.",
+    "kind": "feature"
+  },
+  {
+    "en": "throughput",
+    "de": "Durchsatz",
+    "rule": "official",
+    "article": "der",
+    "avoid": [],
+    "note": "RU/s = \"Anforderungseinheiten pro Sekunde (RU/s)\".",
+    "kind": "concept"
+  },
+  {
+    "en": "provisioned throughput",
+    "de": "bereitgestellter Durchsatz",
+    "rule": "official",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "autoscale",
+    "de": "Autoskalierung",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": "\"automatisch skalierter Durchsatz\" for autoscale throughput.",
+    "kind": "concept"
+  },
+  {
+    "en": "item (Cosmos DB)",
+    "de": "Element",
+    "rule": "official",
+    "article": "das",
+    "avoid": [
+      "Artikel",
+      "Gegenstand"
+    ],
+    "note": "Plural \"Elemente\".",
+    "kind": "concept"
+  },
+  {
+    "en": "time to live (TTL)",
+    "de": "Gültigkeitsdauer (TTL)",
+    "rule": "both",
+    "article": "die",
+    "avoid": [
+      "Zeit bis Live",
+      "Zeit zum Leben"
+    ],
+    "note": "de-de pages also say \"Lebensdauer\"; write \"Gültigkeitsdauer (Time to Live, TTL)\" on first use.",
+    "kind": "feature"
+  },
+  {
+    "en": "replica",
+    "de": "Replikat",
+    "rule": "official",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "failover",
+    "de": "Failover",
+    "rule": "keep-en",
+    "article": "das",
+    "avoid": [],
+    "note": "\"serviceverwaltetes Failover\".",
+    "kind": "concept"
+  },
+  {
+    "en": "latency",
+    "de": "Latenz",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": "\"im einstelligen Millisekundenbereich\" for single-digit millisecond.",
+    "kind": "concept"
+  }
+]

@@ -6788,5 +6788,369 @@
   "decision": null,
   "concerns": [],
   "updated": "2026-12-09"
+ },
+ {
+  "id": "consistency-strong",
+  "en": "Strong (consistency level)",
+  "de": "starke Konsistenz",
+  "kind": "feature",
+  "rule": "both",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/consistency-levels",
+    "quote": "### Starke Konsistenz / Starke Konsistenz bietet garantierte Linearisierbarkeit.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/2-describe-azure-cosmos-db",
+    "quote": "| **Stark** | Jeder Lesevorgang spiegelt den letzten Schreibvorgang wider. |",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "The de-de pages name the consistency levels several ways; write \"German (English level name)\" so the English exam name is always visible.",
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "consistency-bounded-staleness",
+  "en": "Bounded Staleness (consistency level)",
+  "de": "begrenzte Veraltung",
+  "kind": "feature",
+  "rule": "both",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/consistency-levels",
+    "quote": "### Konsistenzebene „Begrenzte Veraltung“",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/2-describe-azure-cosmos-db",
+    "quote": "| **Begrenzte Veraltung** | Lesevorgänge liegen um ein konfigurierbares Intervall (Zeit oder Anzahl von Versionen) hinter Schreibvorgängen zurück. |",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "The de-de pages name the consistency levels several ways; write \"German (English level name)\" so the English exam name is always visible.",
+  "decision": null,
+  "concerns": [
+   "terms-w3.2-2"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "consistency-session",
+  "en": "Session (consistency level)",
+  "de": "Sitzungskonsistenz",
+  "kind": "feature",
+  "rule": "both",
+  "article": "das",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/consistency-levels",
+    "quote": "### Sitzungskonsistenz",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/2-describe-azure-cosmos-db",
+    "quote": "| **Sitzung** | Konsistenz wird innerhalb einer einzelnen Clientsitzung garantiert. Dies ist die am häufigsten verwendete Ebene. |",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "The de-de pages name the consistency levels several ways; write \"German (English level name)\" so the English exam name is always visible.",
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "consistency-consistent-prefix",
+  "en": "Consistent Prefix (consistency level)",
+  "de": "konsistentes Präfix",
+  "kind": "feature",
+  "rule": "both",
+  "article": "das",
+  "avoid": [
+   "Einheitliches Präfix"
+  ],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/consistency-levels",
+    "quote": "### Präfixkonsistenz",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/2-describe-azure-cosmos-db",
+    "quote": "| **Einheitliches Präfix** | Leseoperationen beobachten niemals Schreibvorgänge in falscher Reihenfolge, können aber veraltete Daten sehen. |",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "The de-de pages name the consistency levels several ways; write \"German (English level name)\" so the English exam name is always visible.",
+  "decision": null,
+  "concerns": [
+   "terms-w3.2-1"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "consistency-eventual",
+  "en": "Eventual (consistency level)",
+  "de": "letztliche Konsistenz",
+  "kind": "feature",
+  "rule": "both",
+  "article": "die",
+  "avoid": [
+   "eventuelle Konsistenz"
+  ],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/consistency-levels",
+    "quote": "### Letztliche Konsistenz",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "The de-de pages name the consistency levels several ways; write \"German (English level name)\" so the English exam name is always visible.",
+  "decision": null,
+  "concerns": [
+   "terms-w3.2-3"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "throughput",
+  "en": "throughput",
+  "de": "Durchsatz",
+  "kind": "concept",
+  "rule": "official",
+  "article": "der",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/request-units",
+    "quote": "misst kosten basierend auf dem Durchsatz (Anforderungseinheiten pro Sekunde, RU/s).",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "RU/s = \"Anforderungseinheiten pro Sekunde (RU/s)\".",
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "provisioned-throughput",
+  "en": "provisioned throughput",
+  "de": "bereitgestellter Durchsatz",
+  "kind": "concept",
+  "rule": "official",
+  "article": "der",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/set-throughput",
+    "quote": "Mit Azure Cosmos DB können Sie bereitgestellten Durchsatz für Ihre Datenbanken und Container festlegen.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/request-units",
+    "quote": "1. **Modus „Bereitgestellter Durchsatz“**: In diesem Modus wird die Anzahl von Anforderungseinheiten (RUs) für Ihre Anwendung auf Sekundenbasis",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "autoscale",
+  "en": "autoscale",
+  "de": "Autoskalierung",
+  "kind": "concept",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/provision-throughput-autoscale",
+    "quote": "Die Autoskalierung passt den Durchsatz (RU/s) an Ihre Workload an und gewährleistet so hohe Leistung und Kosteneffizienz.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/2-describe-azure-cosmos-db",
+    "quote": "Mit der Option **\"AutoScale** \" können Sie ein maximales RU/s festlegen, und Cosmos DB passt die Kapazität automatisch innerhalb dieses Bereichs",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "\"automatisch skalierter Durchsatz\" for autoscale throughput.",
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "item",
+  "en": "item (Cosmos DB)",
+  "de": "Element",
+  "kind": "concept",
+  "rule": "official",
+  "article": "das",
+  "avoid": [
+   "Artikel",
+   "Gegenstand"
+  ],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/resource-model",
+    "quote": "## Azure Cosmos DB-Elemente",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/2-describe-azure-cosmos-db",
+    "quote": "**Elemente**: Einzelne Datenentitäten, die in einem Container gespeichert sind. Je nachdem, welche API Sie verwenden, werden Elemente möglicherweise als Dokumente, Zeilen, Knoten oder Kanten bezeichnet.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "Plural \"Elemente\".",
+  "decision": null,
+  "concerns": [
+   "terms-w3.2-7"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "ttl",
+  "en": "time to live (TTL)",
+  "de": "Gültigkeitsdauer (TTL)",
+  "kind": "feature",
+  "rule": "both",
+  "article": "die",
+  "avoid": [
+   "Zeit bis Live",
+   "Zeit zum Leben"
+  ],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/resource-model",
+    "quote": "Sie können eine [Gültigkeitsdauer (Time To Live, TTL)](time-to-live) für ausgewählte Elemente in einem Container oder für den gesamten Container festlegen",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "de-de pages also say \"Lebensdauer\"; write \"Gültigkeitsdauer (Time to Live, TTL)\" on first use.",
+  "decision": null,
+  "concerns": [
+   "terms-w3.2-4"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "replica",
+  "en": "replica",
+  "de": "Replikat",
+  "kind": "concept",
+  "rule": "official",
+  "article": "das",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/consistency-levels",
+    "quote": "Wenn das Replikat, für das der Lesevorgang ausgestellt wird, Daten für das angegebene Token (oder ein neueres Token) enthält",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/2-describe-azure-cosmos-db",
+    "quote": "Benutzer an unterschiedlichen Standorten lesen aus dem nächstgelegenen regionalen Replikat",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "failover",
+  "en": "failover",
+  "de": "Failover",
+  "kind": "concept",
+  "rule": "keep-en",
+  "article": "das",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/distribute-data-globally",
+    "quote": "Azure Cosmos DB unterstützt [serviceverwaltete Failover](how-to-manage-database-account#enable-service-managed-failover-for-your-azure-cosmos-db-account) während eines regionalen Ausfalls.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/overview",
+    "quote": "Schlüsselfertige globale Verteilung und Multi-Region-Schreibvorgänge (99,999% SLA) mit automatischem Failover",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "\"serviceverwaltetes Failover\".",
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "latency",
+  "en": "latency",
+  "de": "Latenz",
+  "kind": "concept",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/distribute-data-globally",
+    "quote": "Um eine geringe Latenz und Hochverfügbarkeit zu erreichen, müssen Instanzen dieser Anwendungen in Rechenzentren eingesetzt werden",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "\"im einstelligen Millisekundenbereich\" for single-digit millisecond.",
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
  }
 ]

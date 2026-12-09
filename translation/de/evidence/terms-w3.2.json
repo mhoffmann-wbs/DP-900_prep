@@ -1,0 +1,584 @@
+[
+ {
+  "en": "Strong consistency",
+  "id": "consistency-strong",
+  "findings": [
+   {
+    "de": "Starke Konsistenz",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/consistency-levels",
+    "quote": "### Starke Konsistenz / Starke Konsistenz bietet garantierte Linearisierbarkeit.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Stark",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/2-describe-azure-cosmos-db",
+    "quote": "| **Stark** | Jeder Lesevorgang spiegelt den letzten Schreibvorgang wider. |",
+    "sourceRank": 4
+   },
+   {
+    "de": "STARK (Strong)",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/consistency-levels",
+    "quote": "| >1 | Eine Schreibregion | STARK (Strong) | 0 |",
+    "sourceRank": 3
+   },
+   {
+    "de": "Strong",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/consistency-levels",
+    "quote": "Wie alle Konsistenzebenen, die schwächer als „Strong“ sind, werden Schreibvorgänge in mindestens drei Replikaten",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": null,
+  "suggested": "Starke Konsistenz (Ebene: „Stark“)",
+  "confidence": "high",
+  "note": "Prose German; English 'Strong' also appears in quotes. Microsoft says Konsistenzebene/-stufe interchangeably."
+ },
+ {
+  "en": "Bounded staleness",
+  "id": "consistency-bounded-staleness",
+  "findings": [
+   {
+    "de": "Begrenzte Veraltung",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/consistency-levels",
+    "quote": "### Konsistenzebene „Begrenzte Veraltung“",
+    "sourceRank": 3
+   },
+   {
+    "de": "Begrenzte Stalität",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/consistency-levels",
+    "quote": "- *Begrenzte Stalität*",
+    "sourceRank": 3
+   },
+   {
+    "de": "begrenzte Veralterung / gebundene Stetigkeit / eingeschränkte Stetigkeit / Begrenzter Staleness",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/consistency-levels",
+    "quote": "Bei der begrenzten Veralterungskonsistenz ist die Datenverzögerung zwischen zwei beliebigen Regionen immer unter einem angegebenen Wert.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Begrenzte Veraltung",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/2-describe-azure-cosmos-db",
+    "quote": "| **Begrenzte Veraltung** | Lesevorgänge liegen um ein konfigurierbares Intervall (Zeit oder Anzahl von Versionen) hinter Schreibvorgängen zurück. |",
+    "sourceRank": 4
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": null,
+  "suggested": "Begrenzte Veraltung",
+  "confidence": "medium",
+  "note": "Dominant form 'Begrenzte Veraltung' (heading, table, DP-900 module, request-units page); same page also has Stalität, Veralterung, Staleness, gebundene Stetigkeit, eingeschränkte Stetigkeit."
+ },
+ {
+  "en": "Session consistency",
+  "id": "consistency-session",
+  "findings": [
+   {
+    "de": "Sitzungskonsistenz",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/consistency-levels",
+    "quote": "### Sitzungskonsistenz",
+    "sourceRank": 3
+   },
+   {
+    "de": "Sitzung",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/consistency-levels",
+    "quote": "- *Sitzung*",
+    "sourceRank": 3
+   },
+   {
+    "de": "Sitzung",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/2-describe-azure-cosmos-db",
+    "quote": "| **Sitzung** | Konsistenz wird innerhalb einer einzelnen Clientsitzung garantiert. Dies ist die am häufigsten verwendete Ebene. |",
+    "sourceRank": 4
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": null,
+  "suggested": "Sitzungskonsistenz (Ebene: „Sitzung“)",
+  "confidence": "high",
+  "note": "Consistent across sources."
+ },
+ {
+  "en": "Consistent prefix",
+  "id": "consistency-consistent-prefix",
+  "findings": [
+   {
+    "de": "Präfixkonsistenz",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/consistency-levels",
+    "quote": "### Präfixkonsistenz",
+    "sourceRank": 3
+   },
+   {
+    "de": "Konsistentes Präfix",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/consistency-levels",
+    "quote": "- *Konsistentes Präfix*",
+    "sourceRank": 3
+   },
+   {
+    "de": "Einheitliches Präfix",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/2-describe-azure-cosmos-db",
+    "quote": "| **Einheitliches Präfix** | Leseoperationen beobachten niemals Schreibvorgänge in falscher Reihenfolge, können aber veraltete Daten sehen. |",
+    "sourceRank": 4
+   },
+   {
+    "de": "Einheitliches Präfix",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/consistency-levels",
+    "quote": "| **Einheitliches Präfix** | Einzelnes Replikat | Lokale Mehrheit |",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "unclear",
+  "article": "das",
+  "plural": null,
+  "suggested": "Konsistentes Präfix",
+  "confidence": "medium",
+  "note": "Three wordings: Konsistentes Präfix (list+text 'bei einem konsistenten Präfix'), Präfixkonsistenz (heading), Einheitliches Präfix (table + training module). Concern raised."
+ },
+ {
+  "en": "Eventual consistency",
+  "id": "consistency-eventual",
+  "findings": [
+   {
+    "de": "Letztliche Konsistenz",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/consistency-levels",
+    "quote": "### Letztliche Konsistenz",
+    "sourceRank": 3
+   },
+   {
+    "de": "Eventual",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/consistency-levels",
+    "quote": "- *Eventual*",
+    "sourceRank": 3
+   },
+   {
+    "de": "Letztendliche Konsistenz / Eventuelle Konsistenz",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/consistency-levels",
+    "quote": "Letztendlich ist die Konsistenz die schwächste Form der Konsistenz, da ein Client möglicherweise Werte liest",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": null,
+  "suggested": "Letztliche Konsistenz",
+  "confidence": "medium",
+  "note": "Heading, table and training module use 'Letztliche Konsistenz'; same page also 'letztendliche', 'eventuelle', 'Eventual'."
+ },
+ {
+  "en": "Throughput (RU/s)",
+  "id": "throughput",
+  "findings": [
+   {
+    "de": "Durchsatz",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/request-units",
+    "quote": "misst kosten basierend auf dem Durchsatz (Anforderungseinheiten pro Sekunde, RU/s).",
+    "sourceRank": 3
+   },
+   {
+    "de": "Anforderungseinheiten pro Sekunde (RU/s)",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/2-describe-azure-cosmos-db",
+    "quote": "Cosmos DB misst die Kapazität in **Anforderungseinheiten pro Sekunde (RU/s).**",
+    "sourceRank": 4
+   }
+  ],
+  "rule": "official",
+  "article": "der",
+  "plural": null,
+  "suggested": "Durchsatz (Anforderungseinheiten pro Sekunde, RU/s)",
+  "confidence": "high",
+  "note": "RU = Anforderungseinheit (RU abbreviation kept); RU/s kept."
+ },
+ {
+  "en": "Provisioned throughput",
+  "id": "provisioned-throughput",
+  "findings": [
+   {
+    "de": "Bereitgestellter Durchsatz",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/set-throughput",
+    "quote": "Mit Azure Cosmos DB können Sie bereitgestellten Durchsatz für Ihre Datenbanken und Container festlegen.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Modus „Bereitgestellter Durchsatz“",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/request-units",
+    "quote": "1. **Modus „Bereitgestellter Durchsatz“**: In diesem Modus wird die Anzahl von Anforderungseinheiten (RUs) für Ihre Anwendung auf Sekundenbasis",
+    "sourceRank": 3
+   },
+   {
+    "de": "Standarddurchsatz (manuell)",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/set-throughput",
+    "quote": "Es gibt zwei Arten von bereitgestelltem Durchsatz: Standard (manuell) und Autoskalierung.",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "official",
+  "article": "der",
+  "plural": null,
+  "suggested": "bereitgestellter Durchsatz",
+  "confidence": "high",
+  "note": "'Standarddurchsatz (manuell)' = manual provisioned."
+ },
+ {
+  "en": "Autoscale throughput",
+  "id": "autoscale",
+  "findings": [
+   {
+    "de": "Autoskalierung",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/provision-throughput-autoscale",
+    "quote": "Die Autoskalierung passt den Durchsatz (RU/s) an Ihre Workload an und gewährleistet so hohe Leistung und Kosteneffizienz.",
+    "sourceRank": 3
+   },
+   {
+    "de": "automatisch skalierter Durchsatz",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/provision-throughput-autoscale",
+    "quote": "# Erstellen von Containern und Datenbanken mit automatisch skaliertem Durchsatz - Azure Cosmos DB",
+    "sourceRank": 3
+   },
+   {
+    "de": "Durchsatz mit Autoskalierung / Autoscale / AutoScale",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/2-describe-azure-cosmos-db",
+    "quote": "Mit der Option **\"AutoScale** \" können Sie ein maximales RU/s festlegen, und Cosmos DB passt die Kapazität automatisch innerhalb dieses Bereichs",
+    "sourceRank": 4
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": null,
+  "suggested": "Autoskalierung (automatisch skalierter Durchsatz)",
+  "confidence": "high",
+  "note": "Also 'Autoskalendurchsatz', 'Dynamische Skalierung' for dynamic autoscale."
+ },
+ {
+  "en": "Item (Cosmos DB)",
+  "id": "cosmos-item",
+  "findings": [
+   {
+    "de": "Element",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/resource-model",
+    "quote": "## Azure Cosmos DB-Elemente",
+    "sourceRank": 3
+   },
+   {
+    "de": "Element",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/resource-model",
+    "quote": "| Azure Cosmos DB-Element | Element | Zeile | Dokument | Knoten oder Edge | Element |",
+    "sourceRank": 3
+   },
+   {
+    "de": "Elemente",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/2-describe-azure-cosmos-db",
+    "quote": "**Elemente**: Einzelne Datenentitäten, die in einem Container gespeichert sind. Je nachdem, welche API Sie verwenden, werden Elemente möglicherweise als Dokumente, Zeilen, Knoten oder Kanten bezeichnet.",
+    "sourceRank": 4
+   },
+   {
+    "de": "Artikel / Gegenstände (MT errors)",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/time-to-live",
+    "quote": "Der Artikel läuft nie ab.",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "official",
+  "article": "das",
+  "plural": "Elemente",
+  "suggested": "Element",
+  "confidence": "high",
+  "note": "Sporadic MT errors 'Artikel'/'Gegenstände' on the TTL page; Element is the standard."
+ },
+ {
+  "en": "Time to live (TTL)",
+  "id": "ttl",
+  "findings": [
+   {
+    "de": "Gültigkeitsdauer (TTL)",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/resource-model",
+    "quote": "Sie können eine [Gültigkeitsdauer (Time To Live, TTL)](time-to-live) für ausgewählte Elemente in einem Container oder für den gesamten Container festlegen",
+    "sourceRank": 3
+   },
+   {
+    "de": "Zeit zum Leben (TTL)",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/time-to-live",
+    "quote": "Mithilfe von *Zeit zum Leben (TTL)* löscht Azure Cosmos DB Elemente nach einem bestimmten Zeitraum automatisch aus einem Container.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Zeit bis Live / Lebensdauer",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/time-to-live",
+    "quote": "# Ablaufen von Daten mit Zeit bis Live - Azure Cosmos DB",
+    "sourceRank": 3
+   },
+   {
+    "de": "TTL (Time-to-Live)",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/2-describe-azure-cosmos-db",
+    "quote": "Sie konfigurieren den Partitionsschlüssel, den Durchsatz, die Indizierungsrichtlinie und eine optionale TTL (Time-to-Live) auf Containerebene.",
+    "sourceRank": 4
+   }
+  ],
+  "rule": "unclear",
+  "article": "die",
+  "plural": null,
+  "suggested": "Gültigkeitsdauer (TTL)",
+  "confidence": "medium",
+  "note": "Machine-translation chaos on TTL page; 'Gültigkeitsdauer (TTL)' used most often and also in resource-model; abbreviation TTL always kept. Concern raised."
+ },
+ {
+  "en": "Replica",
+  "id": "replica",
+  "findings": [
+   {
+    "de": "Replikat",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/consistency-levels",
+    "quote": "Wenn das Replikat, für das der Lesevorgang ausgestellt wird, Daten für das angegebene Token (oder ein neueres Token) enthält",
+    "sourceRank": 3
+   },
+   {
+    "de": "Replikate",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/consistency-levels",
+    "quote": "Bei Begrenzter Staleness werden Daten in einer lokalen Mehrheit der Replikate (drei von vier Replikaten) innerhalb der einzelnen Region repliziert.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Replikat",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/2-describe-azure-cosmos-db",
+    "quote": "Benutzer an unterschiedlichen Standorten lesen aus dem nächstgelegenen regionalen Replikat",
+    "sourceRank": 4
+   }
+  ],
+  "rule": "official",
+  "article": "das",
+  "plural": "Replikate",
+  "suggested": "Replikat",
+  "confidence": "high",
+  "note": "Rare MT variants 'Replikas', 'Repliken'."
+ },
+ {
+  "en": "Service-managed failover",
+  "id": "service-managed-failover",
+  "findings": [
+   {
+    "de": "serviceverwaltete Failover",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/distribute-data-globally",
+    "quote": "Azure Cosmos DB unterstützt [serviceverwaltete Failover](how-to-manage-database-account#enable-service-managed-failover-for-your-azure-cosmos-db-account) während eines regionalen Ausfalls.",
+    "sourceRank": 3
+   },
+   {
+    "de": "automatisches Failover",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/distribute-data-globally",
+    "quote": "bietet Azure Cosmos DB eine manuelle Failover-API, um einen regionalen Ausfall zu simulieren.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Failover",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/overview",
+    "quote": "Schlüsselfertige globale Verteilung und Multi-Region-Schreibvorgänge (99,999% SLA) mit automatischem Failover",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "keep-en",
+  "article": "das",
+  "plural": null,
+  "suggested": "Failover (serviceverwaltetes Failover; automatisches Failover)",
+  "confidence": "high",
+  "note": "Failover kept English as neuter noun; 'Dienst' vs 'service' prefix: 'serviceverwaltet'."
+ },
+ {
+  "en": "Latency",
+  "id": "latency",
+  "findings": [
+   {
+    "de": "Latenz",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/distribute-data-globally",
+    "quote": "Um eine geringe Latenz und Hochverfügbarkeit zu erreichen, müssen Instanzen dieser Anwendungen in Rechenzentren eingesetzt werden",
+    "sourceRank": 3
+   },
+   {
+    "de": "Reaktionszeiten im einstelligen Millisekundenbereich",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/overview",
+    "quote": "Es bietet Reaktionszeiten im einstelligen Millisekundenbereich, automatische und sofortige Skalierbarkeit sowie garantierte Geschwindigkeit in jeder Größenordnung.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Einstellige Millisekundenantwortzeiten",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/",
+    "quote": "**Einstellige Millisekundenantwortzeiten** mit automatischer und sofortiger Skalierbarkeit",
+    "sourceRank": 3
+   },
+   {
+    "de": "Wartezeit / Schreibwartezeiten",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/request-units",
+    "quote": "Dieser Skalierungsvorgang wirkt sich nicht auf Verfügbarkeit, Wartezeit, Durchsatz oder Leistung der Workload aus.",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": null,
+  "suggested": "Latenz; einstellige Millisekunden-Antwortzeiten",
+  "confidence": "medium",
+  "note": "Latenz main; Wartezeit occasionally. 'single-digit millisecond' has no fixed term (Reaktionszeiten/Antwortzeiten im einstelligen Millisekundenbereich)."
+ },
+ {
+  "en": "Azure Cosmos DB for NoSQL",
+  "id": "api-nosql",
+  "findings": [
+   {
+    "de": "Azure Cosmos DB für NoSQL",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/3-cosmos-db-apis",
+    "quote": "**Azure Cosmos DB für NoSQL** ist die systemeigene Cosmos DB-API.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Azure Cosmos DB for NoSQL",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/",
+    "quote": "- [Erstellen eines Azure Cosmos DB for NoSQL-Kontos](nosql/quickstart-portal)",
+    "sourceRank": 3
+   },
+   {
+    "de": "API für NoSQL",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/resource-model",
+    "quote": "| Azure Cosmos DB-Entität | API für NoSQL | API für Apache Cassandra | API für MongoDB | API für Apache Gremlin | API für Table |",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "unclear",
+  "article": null,
+  "plural": null,
+  "suggested": "Azure Cosmos DB for NoSQL (API für NoSQL)",
+  "confidence": "low",
+  "note": "DP-900 module translates 'für'; docs pages mix 'for' and 'für'; resource-model uses 'API für X' pattern. Concern raised."
+ },
+ {
+  "en": "Azure Cosmos DB for MongoDB",
+  "id": "api-mongodb",
+  "findings": [
+   {
+    "de": "Azure Cosmos DB für MongoDB",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/3-cosmos-db-apis",
+    "quote": "**Azure Cosmos DB für MongoDB** ist mit MongoDB-Treibern und Clientbibliotheken kompatibel",
+    "sourceRank": 3
+   },
+   {
+    "de": "API für MongoDB",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/resource-model",
+    "quote": "| API für NoSQL | API für Apache Cassandra | API für MongoDB |",
+    "sourceRank": 3
+   },
+   {
+    "de": "Azure Cosmos DB-Konto für MongoDB erstellen",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/",
+    "quote": "- [Azure Cosmos DB-Konto für MongoDB erstellen](mongodb/quickstart-nodejs)",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "unclear",
+  "article": null,
+  "plural": null,
+  "suggested": "Azure Cosmos DB for MongoDB (API für MongoDB)",
+  "confidence": "low",
+  "note": "See NoSQL."
+ },
+ {
+  "en": "Azure Cosmos DB for Apache Cassandra",
+  "id": "api-cassandra",
+  "findings": [
+   {
+    "de": "Azure Cosmos DB für Apache Cassandra",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/3-cosmos-db-apis",
+    "quote": "**Azure Cosmos DB für Apache Cassandra** ist kompatibel mit Apache Cassandra, einer Open-Source-Datenbank",
+    "sourceRank": 3
+   },
+   {
+    "de": "API für Apache Cassandra / API für Cassandra",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/resource-model",
+    "quote": "| Azure Cosmos DB-Entität | API für NoSQL | API für Apache Cassandra | API für MongoDB |",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "unclear",
+  "article": null,
+  "plural": null,
+  "suggested": "Azure Cosmos DB for Apache Cassandra (API für Apache Cassandra)",
+  "confidence": "low",
+  "note": "See NoSQL."
+ },
+ {
+  "en": "Azure Cosmos DB for Apache Gremlin",
+  "id": "api-gremlin",
+  "findings": [
+   {
+    "de": "Azure Cosmos DB für Apache Gremlin",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/3-cosmos-db-apis",
+    "quote": "**Azure Cosmos DB für Apache Gremlin** ist für **graph data** konzipiert",
+    "sourceRank": 3
+   },
+   {
+    "de": "API für Apache Gremlin / API für Gremlin",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/resource-model",
+    "quote": "| API für NoSQL | API für Apache Cassandra | API für MongoDB | API für Apache Gremlin | API für Table |",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "unclear",
+  "article": null,
+  "plural": null,
+  "suggested": "Azure Cosmos DB for Apache Gremlin (API für Apache Gremlin)",
+  "confidence": "low",
+  "note": "See NoSQL. Module leaves 'graph data', 'vertices', 'edges' untranslated in bold (MT artefact)."
+ },
+ {
+  "en": "Azure Cosmos DB for Table",
+  "id": "api-table",
+  "findings": [
+   {
+    "de": "Azure Cosmos DB für \"Table",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/3-cosmos-db-apis",
+    "quote": "**Azure Cosmos DB für \"Table** speichert Daten als Schlüsselwertpaare in Tabellen",
+    "sourceRank": 3
+   },
+   {
+    "de": "Cosmos DB für Tabellen",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/3-cosmos-db-apis",
+    "quote": "## Cosmos DB für Tabellen",
+    "sourceRank": 3
+   },
+   {
+    "de": "API für Table",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/resource-model",
+    "quote": "Mit Konten vom Typ „API für Table“ werden in Azure Cosmos DB Tabellen auf Kontoebene erstellt",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "unclear",
+  "article": null,
+  "plural": null,
+  "suggested": "Azure Cosmos DB for Table (API für Table)",
+  "confidence": "low",
+  "note": "Module heading translates 'Table' to 'Tabellen'; docs keep 'Table'. Concern raised."
+ },
+ {
+  "en": "Azure Cosmos DB for PostgreSQL",
+  "id": "api-postgresql",
+  "findings": [
+   {
+    "de": "Azure Cosmos DB für PostgreSQL",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/3-cosmos-db-apis",
+    "quote": "Azure Cosmos DB für PostgreSQL ist ein separates Angebot auf dem Weg zur Einstellung und wird für neue Projekte nicht empfohlen.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Azure Cosmos DB for PostgreSQL",
+    "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/",
+    "quote": "- [Erstellen eines Azure Cosmos DB for PostgreSQL-Kontos](postgresql/quickstart-create-portal)",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "unclear",
+  "article": null,
+  "plural": null,
+  "suggested": "Azure Cosmos DB for PostgreSQL",
+  "confidence": "low",
+  "note": "Same for/für split; module calls it a separate retiring offering, not one of the five APIs."
+ }
+]

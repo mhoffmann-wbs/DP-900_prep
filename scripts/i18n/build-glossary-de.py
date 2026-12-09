@@ -381,6 +381,26 @@ e('private-endpoint', 'private endpoint', 'private endpoint', 'privater Endpunkt
 e('azure-rbac', 'Azure role-based access control (Azure RBAC)', 'Azure role-based access control (Azure RBAC)', 'rollenbasierte Zugriffssteuerung (RBAC)', 'concept', 'official', 'verified', 'die', m='rollenbasierte Zugriffssteuerung')
 e('media-tier', 'media tier (Azure Files SSD/HDD)', 'media tier (Azure Files)', 'Medienebene', 'concept', 'official', 'verified', 'die', avoid=['Medienstufe'], note='"Medienebene SSD", "Medienebene HDD".')
 
+# ---------- wave 3.2 terms (evidence/terms-w3.2.json) ----------
+K = lambda n: [f'terms-w3.2-{n}']
+CL = 'The de-de pages name the consistency levels several ways; write "German (English level name)" so the English exam name is always visible.'
+for id, c, en, de, m, avoid, cs in [
+    ('consistency-strong', 'Strong consistency', 'Strong (consistency level)', 'starke Konsistenz', 'stark', [], []),
+    ('consistency-bounded-staleness', 'Bounded staleness', 'Bounded Staleness (consistency level)', 'begrenzte Veraltung', 'begrenzte veraltung', [], K(2)),
+    ('consistency-session', 'Session consistency', 'Session (consistency level)', 'Sitzungskonsistenz', 'sitzung', [], []),
+    ('consistency-consistent-prefix', 'Consistent prefix', 'Consistent Prefix (consistency level)', 'konsistentes Präfix', 'präfix', ['Einheitliches Präfix'], K(1)),
+    ('consistency-eventual', 'Eventual consistency', 'Eventual (consistency level)', 'letztliche Konsistenz', 'letztlich', ['eventuelle Konsistenz'], K(3))]:
+    e(id, c, en, de, 'feature', 'both', 'verified', 'die' if 'Konsistenz' in de or 'Veraltung' in de else 'das', m=m, avoid=avoid, note=CL, concerns=cs)
+e('throughput', 'Throughput (RU/s)', 'throughput', 'Durchsatz', 'concept', 'official', 'verified', 'der', note='RU/s = "Anforderungseinheiten pro Sekunde (RU/s)".')
+e('provisioned-throughput', 'Provisioned throughput', 'provisioned throughput', 'bereitgestellter Durchsatz', 'concept', 'official', 'verified', 'der', m='bereitgestellt')
+e('autoscale', 'Autoscale throughput', 'autoscale', 'Autoskalierung', 'concept', 'official', 'verified', 'die', m='autoskal', note='"automatisch skalierter Durchsatz" for autoscale throughput.')
+e('item', 'Item (Cosmos DB)', 'item (Cosmos DB)', 'Element', 'concept', 'official', 'verified', 'das', avoid=['Artikel', 'Gegenstand'], note='Plural "Elemente".', concerns=K(7))
+e('ttl', 'Time to live (TTL)', 'time to live (TTL)', 'Gültigkeitsdauer (TTL)', 'feature', 'both', 'verified', 'die', m='Gültigkeitsdauer',
+  avoid=['Zeit bis Live', 'Zeit zum Leben'], note='de-de pages also say "Lebensdauer"; write "Gültigkeitsdauer (Time to Live, TTL)" on first use.', concerns=K(4))
+e('replica', 'Replica', 'replica', 'Replikat', 'concept', 'official', 'verified', 'das')
+e('failover', 'Service-managed failover', 'failover', 'Failover', 'concept', 'keep-en', 'verified', 'das', note='"serviceverwaltetes Failover".')
+e('latency', 'Latency', 'latency', 'Latenz', 'concept', 'official', 'verified', 'die', note='"im einstelligen Millisekundenbereich" for single-digit millisecond.')
+
 # ---------- assemble ----------
 def sources(row):
     ev = evidence.get(row['c'], {})
