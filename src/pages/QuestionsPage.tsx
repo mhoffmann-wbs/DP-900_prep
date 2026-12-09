@@ -10,7 +10,7 @@ import { type Progress, recordAnswer, useProgress } from '../progress/store'
 import { freshResponse } from '../quiz/answer'
 import { grade, isAnswered } from '../quiz/grade'
 import { useT } from '../i18n/lang'
-import { ItemView, KIND_LABELS } from '../quiz/ItemView'
+import { ItemView, KIND_KEYS, KIND_LABELS } from '../quiz/ItemView'
 import { practicePool } from '../quiz/pools'
 import { ShortcutHint } from '../quiz/ShortcutHint'
 import { useShortcuts } from '../quiz/shortcuts'
@@ -106,7 +106,7 @@ function ItemIndex() {
               <option value="">{t('check.questions.allFormats')}</option>
               {kinds.map((k) => (
                 <option key={k} value={k}>
-                  {t(`check.kind.${k}`)}
+                  {t(KIND_KEYS[k])}
                 </option>
               ))}
             </select>
@@ -146,7 +146,7 @@ function ItemIndex() {
                 <li key={i.id}>
                   <Link to={`/questions/${i.id}${search ? `?${search}` : ''}`} className="flex items-start justify-between gap-3 py-2 text-sm hover:text-brand-dark">
                     <span className="line-clamp-2">
-                      <span className="text-slate-500">{t(`check.kind.${i.kind}`)} · </span>
+                      <span className="text-slate-500">{t(KIND_KEYS[i.kind])} · </span>
                       <Inline text={itemSummary(i)} />
                     </span>
                     <MasteryBadge mastery={masteryOf(progress.items[i.id])} />

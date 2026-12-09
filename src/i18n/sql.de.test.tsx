@@ -53,6 +53,6 @@ describe('SQL area in German', () => {
   it('describes check problems in both languages', () => {
     const p = { kind: 'rowCount', change: false, actual: 8, expected: 1 } as const
     expect(describeProblem('en', p)).toBe('Your result has 8 rows, but 1 is expected.')
-    expect(describeProblem('de', p)).toBe('Dein Ergebnis hat 8 Zeilen, erwartet 1.')
+    expect(describeProblem('de', p)).toBe('Dein Ergebnis hat 8 Zeilen, aber erwartet wird 1.')
   })
 })

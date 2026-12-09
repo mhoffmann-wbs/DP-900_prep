@@ -33,10 +33,10 @@ Consequences:
 | Step | State |
 |---|---|
 | 0 Exam language | done 2026-12-09 |
-| 1 Plumbing | part 1 done 2026-12-09 (branch `german-foundation`, commit 9098972, not pushed): switch, note, /glossary, overlay loader, i18n:check. Part 2 open: move remaining page UI text into src/i18n/ui.ts |
+| 1 Plumbing | part 1 done 2026-12-09: switch, note, /glossary, overlay loader, i18n:check. Part 2 done 2026-12-09: all pages' UI text in `src/i18n/strings/<area>.ts` (learn, quiz, check, cards, sql; about 550 keys, German reviewed by Opus, rulings ui-terms-1…4). Open: the 10 `src/sims/<id>/Sim.tsx` files and `pct()` in `src/sims/ui.tsx` |
 | 2 Term mining | first pass 2026-12-09: 152 key terms (products, blueprint concepts, exam vocabulary); full mining of content files still to do |
 | 3 Term verification | first pass 2026-12-09: 5 Sonnet batches + Terminology Collection lookup by script; 67 concerns |
-| 4 Glossary | first version 2026-12-09: `src/content/i18n/de/glossary.json`, 177 entries (143 verified, 34 decided, 0 proposed), built by `scripts/i18n/build-glossary-de.py`; rulings in the script and `decisions.jsonl` |
+| 4 Glossary | first version 2026-12-09: `src/content/i18n/de/glossary.json`, 187 entries (153 verified, 34 decided, 0 proposed; +10 exam-outline terms such as Ziel and funktionale Gruppe from `evidence/exam-outline.json`), built by `scripts/i18n/build-glossary-de.py`; rulings in the script and `decisions.jsonl` |
 | 5–8 Translation, checks, review, adjudication | not started |
 
 ## Exam UI wording
@@ -46,7 +46,7 @@ The exam demo (https://aka.ms/examdemo) exists only in English (Markus, 2026-12-
 ## Next steps (as of 2026-12-09)
 
 1. Branch: decided (Markus, 2026-12-09). All German work stays on `german-foundation` and is merged into `main` in one go once the translation is complete.
-2. Plumbing part 2: move every page's hard-coded English UI text into `src/i18n/ui.ts` (en + de), page by page.
+2. Plumbing part 2 rest: the simulator components (`src/sims/<id>/Sim.tsx`), same brief (`ui-brief.md`), new area `sims`.
 3. Wire `applyOverlay()` into the content loaders (bank, flashcards, drills, …) and German MDX for lessons.
 4. Pilot translation of one objective (lesson + questions + flashcards) with Sonnet translator + separate Sonnet reviewer, Opus adjudication; judge quality before scaling.
 5. Later: full term mining over all content files (only the 152 key terms are done).

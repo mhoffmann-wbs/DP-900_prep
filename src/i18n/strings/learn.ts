@@ -177,13 +177,13 @@ export const de = {
     'Eine echte PostgreSQL-Datenbank in deinem Browser mit den Fahrten, Fahrern, Stationen und Zahlungen von Brightspoke. Abfragen, ändern, zurücksetzen.',
   'learn.explore.exercises.title': 'SQL-Übungen',
   'learn.explore.exercises.text':
-    'Aufgaben auf derselben Datenbank, automatisch geprüft: abfragen, ändern, Tabellen und Sichten anlegen und das Sternschema zusammenfassen.',
+    'Aufgaben auf derselben Datenbank, automatisch geprüft: abfragen, ändern, Tabellen und Ansichten anlegen und das Sternschema zusammenfassen.',
   'learn.explore.sims.title': 'Konzept-Simulatoren',
   'learn.explore.sims.text':
     'Datenformen sortieren, eine Tabelle normalisieren, die passende Azure-SQL-Option oder Cosmos-DB-API wählen, eine Pipeline bauen und Streaming-Fenster sich füllen sehen.',
   'learn.explore.drills.title': 'Dienst-Drills',
   'learn.explore.drills.text':
-    'Schnelle Runden, die Anforderungen von Brightspoke Azure-Diensten zuordnen, und Sortierspiele zu Datenformen, Workloads, Rollen, SQL-Anweisungen und mehr.',
+    'Schnelle Runden, die Anforderungen von Brightspoke Azure-Diensten zuordnen, und Sortierer für Datenformen, Workloads, Rollen, SQL-Anweisungen und mehr.',
   'learn.explore.walkthroughs.title': 'Anleitungen für Azure und Fabric',
   'learn.explore.walkthroughs.text':
     'Optionale Checklisten, um die echten Dienste in deinem eigenen Azure-Abonnement oder Fabric-Konto auszuprobieren, jeweils mit Kosten und Aufräumen.',

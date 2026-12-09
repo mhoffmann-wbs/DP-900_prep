@@ -4,13 +4,6 @@
 
 export const en = {
   'check.pct': '{n}%',
-  'check.kind.single': 'Multiple choice',
-  'check.kind.multi': 'Multiple answer',
-  'check.kind.yesno': 'Yes or no',
-  'check.kind.dropdown': 'Complete the sentence',
-  'check.kind.match': 'Drag and drop',
-  'check.kind.order': 'Build list',
-  'check.kind.case': 'Case study',
   'check.mastery.recentError': 'Recent error',
   'check.mastery.reviewed': 'Past error, since correct',
   'check.mastery.untested': 'Not tested',
@@ -113,13 +106,6 @@ export const en = {
 
 export const de = {
   'check.pct': '{n} %',
-  'check.kind.single': 'Einfachauswahl',
-  'check.kind.multi': 'Mehrfachauswahl',
-  'check.kind.yesno': 'Ja/Nein',
-  'check.kind.dropdown': 'Dropdown',
-  'check.kind.match': 'Zuordnen',
-  'check.kind.order': 'Reihenfolge (Buildliste)',
-  'check.kind.case': 'Fallstudie',
   'check.mastery.recentError': 'Kürzlich falsch',
   'check.mastery.reviewed': 'Früher falsch, inzwischen richtig',
   'check.mastery.untested': 'Noch nicht getestet',
@@ -207,7 +193,7 @@ export const de = {
   'check.progress.sqlSolved': 'Gelöste SQL-Übungen',
   'check.progress.byDomain': 'Nach funktionaler Gruppe',
   'check.progress.weakest': 'Schwächste Ziele',
-  'check.progress.weakDrill': 'Schwächen-Training starten',
+  'check.progress.weakDrill': 'Schwachstellen-Drill starten',
   'check.progress.noQuestions': 'Noch keine Fragen.',
   'check.progress.seenRight': '{seen} gesehen · {right} richtig',
   'check.progress.formats': 'Fragenformate',

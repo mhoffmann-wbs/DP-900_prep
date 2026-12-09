@@ -96,7 +96,7 @@ function YourData() {
     const url = URL.createObjectURL(new Blob([exportProgress()], { type: 'application/json' }))
     const link = document.createElement('a')
     link.href = url
-    link.download = `aif-c01-progress-${new Date().toISOString().slice(0, 10)}.json`
+    link.download = `dp-900-progress-${new Date().toISOString().slice(0, 10)}.json`
     link.click()
     URL.revokeObjectURL(url)
   }

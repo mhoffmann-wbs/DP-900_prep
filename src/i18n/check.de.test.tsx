@@ -24,7 +24,7 @@ describe('check pages in German', () => {
     await renderAt('/questions')
     expect(await screen.findByRole('heading', { level: 1, name: 'Fragenpool' })).toBeInTheDocument()
     expect(screen.getByRole('group', { name: 'Filter nach Beherrschungsgrad' })).toBeInTheDocument()
-    expect(screen.getByRole('option', { name: 'Einfachauswahl' })).toBeInTheDocument()
+    expect(screen.getByRole('option', { name: 'Multiple Choice' })).toBeInTheDocument()
     expect(screen.getByRole('option', { name: 'Alle Formate' })).toBeInTheDocument()
   })
 

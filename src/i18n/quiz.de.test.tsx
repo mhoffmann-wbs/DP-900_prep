@@ -23,7 +23,7 @@ describe('quiz in German', () => {
     render(<RouterProvider router={createMemoryRouter(routes, { initialEntries: ['/practice'] })} />)
     expect(await screen.findByRole('heading', { level: 1, name: 'Üben' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Am wenigsten beherrscht' })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Fragensammlung' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Fragenpool' })).toBeInTheDocument()
     expect(screen.getAllByText(/^Funktionale Gruppe \d:/)).toHaveLength(4)
   })
 
@@ -52,7 +52,7 @@ describe('quiz in German', () => {
     expect(screen.getByRole('combobox', { name: 'Lücke 1' })).toBeInTheDocument()
     cleanup()
     view(MATCH)
-    expect(screen.getAllByRole('option', { name: 'Auswählen…' }).length).toBeGreaterThan(0)
+    expect(screen.getAllByRole('option', { name: 'Auswählen …' }).length).toBeGreaterThan(0)
     cleanup()
     view(ORDER, true)
     expect(screen.getByText('Richtige Reihenfolge:')).toBeInTheDocument()
