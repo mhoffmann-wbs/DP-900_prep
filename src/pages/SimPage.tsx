@@ -3,11 +3,12 @@ import { Link, useParams } from 'react-router'
 import { EnglishOnly } from '../components/EnglishOnly'
 import { useLocalize } from '../i18n/content'
 import { useLang, useT } from '../i18n/lang'
-import { GROUP_BY_ID, OBJECTIVE_BY_ID } from '../content/blueprint'
+import { GROUP_BY_ID } from '../content/blueprint'
 import { SIMS, SIM_BY_ID, simGroups } from '../content/sims'
 import type { Sim } from '../content/schema'
 import { SIM_REGISTRY } from '../sims/registry'
 import { TryItems } from '../sims/TryItems'
+import { useCatalog } from '../i18n/catalog'
 
 export default function SimPage() {
   const t = useT()
@@ -52,6 +53,7 @@ function SimList() {
 
 function SimView({ sim }: { sim: Sim }) {
   const t = useT()
+  const cat = useCatalog()
   const entry = SIM_REGISTRY.get(sim.id)!
   const params = entry.params.safeParse(sim.params)
   const Component = entry.Component
@@ -90,7 +92,7 @@ function SimView({ sim }: { sim: Sim }) {
           <ul className="mt-1 space-y-1">
             {sim.objectives.map((id) => (
               <li key={id}>
-                <span className="font-mono text-slate-500">{id}</span> {OBJECTIVE_BY_ID.get(id)?.text}
+                <span className="font-mono text-slate-500">{id}</span> {cat.title(id)}
               </li>
             ))}
           </ul>

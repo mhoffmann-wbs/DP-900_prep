@@ -12,6 +12,7 @@ import { recordExerciseCheck, setExerciseCode, useProgress } from '../progress/s
 import { freshDatabase } from '../sql/engine'
 import { type SqlOutcome, runSql } from '../sql/run'
 import { ResultTable, SqlEditor, SqlResults } from '../sql/SqlViews'
+import { useCatalog } from '../i18n/catalog'
 
 export default function ExercisesPage() {
   const t = useT()
@@ -41,6 +42,7 @@ const KIND_KEY = { query: 'sql.ex.kind.query', change: 'sql.ex.kind.change' } as
 
 function ExerciseIndex() {
   const t = useT()
+  const cat = useCatalog()
   const loc = useLocalize('exercises')
   const { exercises } = useProgress()
   const solved = EXERCISES.filter((e) => exercises[e.id]?.solvedAt).length
@@ -59,7 +61,7 @@ function ExerciseIndex() {
         return (
           <section key={g.id} className="rounded-lg border border-slate-200 bg-white p-4">
             <h2 className="font-semibold">
-              {g.id} {g.title}
+              {g.id} {cat.group(g).title}
             </h2>
             <ul className="mt-2 space-y-1">
               {list.map((e) => (
@@ -120,6 +122,7 @@ function Prompt({ text }: { text: string }) {
 
 function ExerciseView({ exercise: ex }: { exercise: Exercise }) {
   const t = useT()
+  const cat = useCatalog()
   const { exercises } = useProgress()
   const stat = exercises[ex.id]
   const group = GROUP_BY_ID.get(ex.groupId)!
@@ -185,7 +188,7 @@ function ExerciseView({ exercise: ex }: { exercise: Exercise }) {
           </Link>{' '}
           /{' '}
           <Link to={`/learn/${group.id}`} className="hover:underline">
-            {group.id} {group.title}
+            {group.id} {cat.group(group).title}
           </Link>
         </p>
         <h1 className="text-3xl font-bold">{ex.title}</h1>

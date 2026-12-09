@@ -1,0 +1,279 @@
+[
+  {
+    "id": "domain:1",
+    "title": "Wichtige Datenkonzepte beschreiben",
+    "srcHash": "56011bc3"
+  },
+  {
+    "id": "domain:2",
+    "title": "Überlegungen zu relationalen Daten in Azure identifizieren",
+    "srcHash": "d464f085"
+  },
+  {
+    "id": "domain:3",
+    "title": "Überlegungen zur Arbeit mit nicht relationalen Daten in Azure beschreiben",
+    "srcHash": "f3434e31"
+  },
+  {
+    "id": "domain:4",
+    "title": "Eine Analyseworkload beschreiben",
+    "glanceTitle": "Eine Analyseworkload in Azure beschreiben",
+    "srcHash": "e98129ab"
+  },
+  {
+    "id": "group:1.1",
+    "title": "Möglichkeiten zur Darstellung von Daten beschreiben",
+    "srcHash": "fd8fd768"
+  },
+  {
+    "id": "objective:1.1.1",
+    "text": "Merkmale strukturierter Daten beschreiben",
+    "srcHash": "cb15b2f0"
+  },
+  {
+    "id": "objective:1.1.2",
+    "text": "Merkmale halbstrukturierter Daten beschreiben",
+    "srcHash": "923c5d1d"
+  },
+  {
+    "id": "objective:1.1.3",
+    "text": "Merkmale unstrukturierter Daten beschreiben",
+    "srcHash": "03112ea7"
+  },
+  {
+    "id": "group:1.2",
+    "title": "Optionen für die Datenspeicherung identifizieren",
+    "srcHash": "830d9f56"
+  },
+  {
+    "id": "objective:1.2.1",
+    "text": "Gängige Formate von Datendateien beschreiben",
+    "srcHash": "143d9395"
+  },
+  {
+    "id": "objective:1.2.2",
+    "text": "Merkmale gängiger Datenspeicher einschließlich Datenbanken beschreiben",
+    "srcHash": "72491d7e"
+  },
+  {
+    "id": "objective:1.2.3",
+    "text": "Azure-Datenspeicher für häufige Anwendungsfälle identifizieren",
+    "srcHash": "0127571c"
+  },
+  {
+    "id": "group:1.3",
+    "title": "Gängige Datenworkloads beschreiben",
+    "srcHash": "b697a682"
+  },
+  {
+    "id": "objective:1.3.1",
+    "text": "Merkmale von Transaktionsworkloads beschreiben",
+    "srcHash": "75b1e86b"
+  },
+  {
+    "id": "objective:1.3.2",
+    "text": "Merkmale von Analyseworkloads beschreiben",
+    "srcHash": "7e9a32f0"
+  },
+  {
+    "id": "group:1.4",
+    "title": "Rollen und Zuständigkeiten für Datenworkloads identifizieren",
+    "srcHash": "d56c6761"
+  },
+  {
+    "id": "objective:1.4.1",
+    "text": "Zuständigkeiten von Datenbankadministratoren beschreiben",
+    "srcHash": "44313ff4"
+  },
+  {
+    "id": "objective:1.4.2",
+    "text": "Zuständigkeiten von Data Engineers beschreiben",
+    "srcHash": "a8293e51"
+  },
+  {
+    "id": "objective:1.4.3",
+    "text": "Zuständigkeiten von Datenanalysten beschreiben",
+    "srcHash": "7a789f0a"
+  },
+  {
+    "id": "group:2.1",
+    "title": "Relationale Konzepte beschreiben",
+    "srcHash": "faea743b"
+  },
+  {
+    "id": "objective:2.1.1",
+    "text": "Merkmale relationaler Daten identifizieren",
+    "srcHash": "5aae1680"
+  },
+  {
+    "id": "objective:2.1.2",
+    "text": "Normalisierung beschreiben und erklären, warum sie verwendet wird",
+    "srcHash": "7f9ab4ea"
+  },
+  {
+    "id": "objective:2.1.3",
+    "text": "Gängige SQL-Anweisungen (Structured Query Language) identifizieren",
+    "srcHash": "3cc9130e"
+  },
+  {
+    "id": "objective:2.1.4",
+    "text": "Gängige Datenbankobjekte identifizieren",
+    "srcHash": "9482654b"
+  },
+  {
+    "id": "group:2.2",
+    "title": "Relationale Azure-Datendienste beschreiben",
+    "srcHash": "5ee25063"
+  },
+  {
+    "id": "objective:2.2.1",
+    "text": "Die Azure SQL-Produktfamilie beschreiben, einschließlich Azure SQL-Datenbank, Azure SQL Managed Instance und SQL Server auf virtuellen Azure-Computern",
+    "srcHash": "90592512"
+  },
+  {
+    "id": "objective:2.2.2",
+    "text": "Azure-Datenbankdienste für Open-Source-Datenbanksysteme identifizieren",
+    "srcHash": "e408960d"
+  },
+  {
+    "id": "group:3.1",
+    "title": "Funktionen von Azure Storage beschreiben",
+    "srcHash": "2a43b37f"
+  },
+  {
+    "id": "objective:3.1.1",
+    "text": "Features von Azure Blob Storage beschreiben",
+    "srcHash": "7146dc7d"
+  },
+  {
+    "id": "objective:3.1.2",
+    "text": "Features von Azure Files beschreiben",
+    "srcHash": "358ae87e"
+  },
+  {
+    "id": "objective:3.1.3",
+    "text": "Features von Azure Table Storage beschreiben",
+    "srcHash": "1b149540"
+  },
+  {
+    "id": "group:3.2",
+    "title": "Funktionen und Features von Azure Cosmos DB beschreiben",
+    "srcHash": "a892a2d4"
+  },
+  {
+    "id": "objective:3.2.1",
+    "text": "Anwendungsfälle für Azure Cosmos DB identifizieren",
+    "srcHash": "3f9f22fd"
+  },
+  {
+    "id": "objective:3.2.2",
+    "text": "Azure Cosmos DB-APIs beschreiben",
+    "srcHash": "46406ad6"
+  },
+  {
+    "id": "group:4.1",
+    "title": "Allgemeine Elemente umfangreicher Analysen beschreiben",
+    "srcHash": "71c4ea3c"
+  },
+  {
+    "id": "objective:4.1.1",
+    "text": "Überlegungen zur Datenerfassung und -verarbeitung beschreiben",
+    "srcHash": "66fd3730"
+  },
+  {
+    "id": "objective:4.1.2",
+    "text": "Optionen für analytische Datenspeicher beschreiben",
+    "srcHash": "9797468d"
+  },
+  {
+    "id": "objective:4.1.3",
+    "text": "Microsoft Cloud Services für umfangreiche Analysen beschreiben, einschließlich Azure Databricks und Microsoft Fabric",
+    "srcHash": "14ba8f8e"
+  },
+  {
+    "id": "group:4.2",
+    "title": "Überlegungen zu Echtzeitdatenanalysen beschreiben",
+    "srcHash": "7c51cce1"
+  },
+  {
+    "id": "objective:4.2.1",
+    "text": "Den Unterschied zwischen Batch- und Streamingdaten beschreiben",
+    "srcHash": "d1870dd9"
+  },
+  {
+    "id": "objective:4.2.2",
+    "text": "Microsoft Cloud Services für Echtzeitanalysen identifizieren",
+    "srcHash": "b6a13daf"
+  },
+  {
+    "id": "group:4.3",
+    "title": "Datenvisualisierung in Microsoft Power BI beschreiben",
+    "srcHash": "c9245258"
+  },
+  {
+    "id": "objective:4.3.1",
+    "text": "Möglichkeiten von Power BI identifizieren",
+    "srcHash": "bc305863"
+  },
+  {
+    "id": "objective:4.3.2",
+    "text": "Merkmale von Datenmodellen in Power BI beschreiben",
+    "srcHash": "a8370a8d"
+  },
+  {
+    "id": "objective:4.3.3",
+    "text": "Geeignete Visualisierungen für Daten identifizieren",
+    "srcHash": "0b6e38c6"
+  },
+  {
+    "id": "module:1",
+    "title": "Erkunde grundlegende Datenkonzepte",
+    "srcHash": "08c2bf53"
+  },
+  {
+    "id": "module:2",
+    "title": "Untersuchen von Datenrollen und -diensten",
+    "srcHash": "c8ddc4cd"
+  },
+  {
+    "id": "module:3",
+    "title": "Grundlegende Konzepte relationaler Daten",
+    "srcHash": "502d9cca"
+  },
+  {
+    "id": "module:4",
+    "title": "Erkunden von Diensten für relationale Datenbanken in Azure",
+    "exercise": "Ein Azure-Abonnement mit Administratorzugriff",
+    "srcHash": "53890367"
+  },
+  {
+    "id": "module:5",
+    "title": "Erkunden von Azure Storage für nichtrelationale Daten",
+    "exercise": "Ein Azure-Abonnement mit Administratorzugriff",
+    "srcHash": "2dd9713a"
+  },
+  {
+    "id": "module:6",
+    "title": "Grundlagen von Azure Cosmos DB",
+    "exercise": "Ein Azure-Abonnement mit Administratorzugriff",
+    "srcHash": "facee395"
+  },
+  {
+    "id": "module:7",
+    "title": "Grundlegendes zu umfangreichen Analysen",
+    "exercise": "Ein Microsoft Fabric-Konto oder eine kostenlose Testversion",
+    "srcHash": "47e4163d"
+  },
+  {
+    "id": "module:8",
+    "title": "Erkunden der Grundlagen von Echtzeitanalysen",
+    "exercise": "Ein Microsoft Fabric-Konto oder eine kostenlose Testversion",
+    "srcHash": "e0d05b87"
+  },
+  {
+    "id": "module:9",
+    "title": "Grundlagen der Datenvisualisierung",
+    "exercise": "Ein Computer, auf dem Microsoft Windows läuft",
+    "srcHash": "0a0e7b05"
+  }
+]

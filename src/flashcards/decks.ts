@@ -1,9 +1,10 @@
 // Built-in, service and own flashcards behind one shape. Built-in cards form one
 // deck per domain; the service deck is generated from the catalog (every
 // product with its one-liner); own decks come from progress.
-import { DOMAINS } from '../content/blueprint'
+import { DOMAINS, DOMAIN_BY_ID } from '../content/blueprint'
 import { CARDS } from '../content/flashcards'
-import { SERVICES } from '../content/services'
+import { SERVICES, SERVICE_BY_ID, type Service } from '../content/services'
+import type { Catalog } from '../i18n/catalog'
 import type { Progress, UserCard } from '../progress/store'
 import type { UiKey } from '../i18n/ui'
 
@@ -14,7 +15,6 @@ export interface StudyCard {
   /** Built-in cards only. */
   groupId: string | null
   /** Service deck only: lets the card face build the question in the learner's language. */
-  serviceName?: string
 }
 
 export interface Deck {
@@ -29,13 +29,15 @@ type Settings = Pick<Progress, 'decks' | 'myCards'>
 
 export const BUILT_IN_CARDS: StudyCard[] = CARDS.map((c) => ({ id: c.id, front: c.front, back: c.back, groupId: c.id.split('-')[0]! }))
 
+/** The answer side of a service card. */
+export const serviceBack = (s: Service) => (s.status ? `${s.oneLiner} ${s.status.text}` : s.oneLiner)
+
 /** Ids are `svc-<serviceId>`, so they stay stable while the catalog keeps its ids. */
 export const SERVICE_CARDS: StudyCard[] = SERVICES.map((s) => ({
   id: `svc-${s.id}`,
   front: `What is ${s.name} for?`,
-  back: s.status ? `${s.oneLiner} ${s.status.text}` : s.oneLiner,
+  back: serviceBack(s),
   groupId: null,
-  serviceName: s.name,
 }))
 
 export const fromOwn = (c: UserCard): StudyCard => ({ id: c.id, front: c.front, back: c.back, groupId: null })
@@ -50,10 +52,16 @@ export const BUILT_IN_DECKS: Deck[] = [
   { id: 'services', name: 'Azure and Microsoft services', own: false, cards: SERVICE_CARDS },
 ]
 
-/** A deck's name as shown: the generated services deck is translated, everything else is shown as stored. */
-export function deckName(deck: Deck, t: (key: UiKey) => string): string {
-  return deck.id === 'services' && !deck.own ? t('cards.deck.services') : deck.name
+/** A deck's name as shown: built-in decks are translated, the learner's own are shown as stored. */
+export function deckName(deck: Deck, t: (key: UiKey) => string, cat: Catalog): string {
+  if (deck.own) return deck.name
+  if (deck.id === 'services') return t('cards.deck.services')
+  const domain = DOMAIN_BY_ID.get(deck.id.slice(1))
+  return domain ? `${domain.id}. ${cat.domain(domain).title}` : deck.name
 }
+
+/** The catalog entry behind a generated service card (`svc-<serviceId>`), if it is one. */
+export const serviceOfCard = (card: StudyCard) => (card.id.startsWith('svc-') ? SERVICE_BY_ID.get(card.id.slice(4)) : undefined)
 
 export function ownDecks({ decks, myCards }: Settings): Deck[] {
   return decks.map((d) => ({ id: d.id, name: d.name, own: true, cards: myCards.filter((c) => c.deckId === d.id).map(fromOwn) }))

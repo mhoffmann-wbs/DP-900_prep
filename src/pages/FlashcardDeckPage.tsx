@@ -5,6 +5,7 @@ import { type StudyCard, allDecks, deckName } from '../flashcards/decks'
 import { LIMITS } from '../flashcards/share'
 import { useT } from '../i18n/lang'
 import { addCards, deleteCard, renameDeck, updateCard, useProgress } from '../progress/store'
+import { useCatalog } from '../i18n/catalog'
 
 type Fields = { front: string; back: string }
 
@@ -54,6 +55,7 @@ const fromFields = (f: Fields) => ({ front: f.front.trim(), back: f.back.trim() 
 
 export default function FlashcardDeckPage() {
   const t = useT()
+  const cat = useCatalog()
   const { deckId = '' } = useParams()
   const progress = useProgress()
   const deck = allDecks(progress).find((d) => d.id === deckId)
@@ -100,7 +102,7 @@ export default function FlashcardDeckPage() {
           </form>
         ) : (
           <h1 className="mt-1 text-2xl font-semibold">
-            {deckName(deck, t)}
+            {deckName(deck, t, cat)}
             {deck.own && (
               <button type="button" onClick={() => setRenaming(true)} className="ml-3 align-middle text-sm font-normal text-brand-dark underline">
                 {t('cards.deck.rename')}

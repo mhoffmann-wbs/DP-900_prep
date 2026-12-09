@@ -2,6 +2,7 @@ import { Link } from 'react-router'
 import { DOMAINS, EXAM_FORMAT, MOCK, SOURCES, allocateItems, groupsOf } from '../content/blueprint'
 import { formatNumber, useLang, useT } from '../i18n/lang'
 import type { UiKey } from '../i18n/ui'
+import { useCatalog } from '../i18n/catalog'
 
 const PILLARS: { to: string; title: UiKey; text: UiKey }[] = [
   { to: '/learn', title: 'learn.home.pillar.learn.title', text: 'learn.home.pillar.learn.text' },
@@ -11,6 +12,7 @@ const PILLARS: { to: string; title: UiKey; text: UiKey }[] = [
 
 export default function HomePage() {
   const t = useT()
+  const cat = useCatalog()
   const lang = useLang()
   const mockItems = allocateItems()
   return (
@@ -48,7 +50,7 @@ export default function HomePage() {
           <details key={d.id} className="rounded-lg border border-slate-200 bg-white p-4">
             <summary className="flex cursor-pointer justify-between gap-4 font-semibold">
               <span>
-                {t('learn.home.domain', { id: d.id, title: d.title })}
+                {t('learn.home.domain', { id: d.id, title: cat.domain(d).title })}
               </span>
               <span className="shrink-0 font-normal text-slate-500">
                 {t('learn.home.domainWeight', { min: d.weight.min, max: d.weight.max, count: mockItems.get(d.id) ?? 0 })}
@@ -58,10 +60,10 @@ export default function HomePage() {
               {groupsOf(d.id).map((g) => (
                 <li key={g.id}>
                   <Link to={`/learn/${g.id}`} className="font-medium text-brand-dark hover:underline">
-                    {g.id} {g.title}
+                    {g.id} {cat.group(g).title}
                   </Link>
                   <ul className="ml-4 list-disc text-slate-600">
-                    {g.objectives.map((o) => (
+                    {cat.group(g).objectives.map((o) => (
                       <li key={o.id}>{o.text}</li>
                     ))}
                   </ul>

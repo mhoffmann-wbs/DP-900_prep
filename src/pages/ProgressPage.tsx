@@ -1,16 +1,18 @@
 import { type ChangeEvent, useState } from 'react'
 import { Link } from 'react-router'
 import { ExtendedKindsToggle } from '../components/ExtendedKindsToggle'
-import { DOMAINS, EXAM_FORMAT, GROUPS, GROUP_BY_ID } from '../content/blueprint'
+import { DOMAINS, EXAM_FORMAT, GROUPS } from '../content/blueprint'
 import { ITEMS } from '../content/bank'
 import { EXERCISES } from '../content/exercises'
 import { groupReadiness, weightedReadiness } from '../progress/readiness'
 import { exportProgress, importProgress, useProgress } from '../progress/store'
 import { useT } from '../i18n/lang'
 import { practicePool, groupWeights } from '../quiz/pools'
+import { useCatalog } from '../i18n/catalog'
 
 export default function ProgressPage() {
   const t = useT()
+  const cat = useCatalog()
   const pct = (n: number) => t('check.pct', { n: Math.round(n * 100) })
   const progress = useProgress()
   const pool = practicePool(ITEMS, progress.extendedInPractice)
@@ -42,7 +44,7 @@ export default function ProgressPage() {
             <li key={d.id}>
               <div className="flex justify-between gap-4 text-sm">
                 <span>
-                  {d.id}. {d.title}
+                  {d.id}. {cat.domain(d).title}
                 </span>
                 <span className="font-mono">{pct(d.readiness)}</span>
               </div>
@@ -66,7 +68,7 @@ export default function ProgressPage() {
           {weakest.map((r) => (
             <li key={r.groupId} className="flex justify-between gap-4">
               <Link to={`/practice?objective=${r.groupId}`} className="text-brand-dark hover:underline">
-                {r.groupId} {GROUP_BY_ID.get(r.groupId)!.title}
+                {r.groupId} {cat.title(r.groupId)}
               </Link>
               <span className="shrink-0 text-slate-500">
                 {t('check.progress.seenRight', { seen: pct(r.coverage), right: pct(r.accuracy) })}

@@ -25,7 +25,7 @@ const byGroup = (mods: Record<string, LessonModule>): Map<string, Lesson> =>
 
 export const LESSONS: Map<string, Lesson> = byGroup(modules)
 
-/** German lessons: whole-file translations in ./de/, same file name; lessons.test.ts checks they match. */
+/** German lessons: whole-file translations in ./de/, same file name; i18n/mdx.de.test.ts checks they match. */
 export const LESSONS_DE: Map<string, Lesson> = byGroup(import.meta.glob<LessonModule>('./de/*.mdx', { eager: true }))
 
 /** The lesson in `lang`, falling back to English; `translated` is false when German has none yet. */

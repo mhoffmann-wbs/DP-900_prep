@@ -3,7 +3,8 @@ import { Inline } from '../components/Inline'
 import { CARDS } from '../content/flashcards'
 import { useEnglishOnly, useLocalize } from '../i18n/content'
 import { useT } from '../i18n/lang'
-import type { StudyCard } from './decks'
+import { useCatalog } from '../i18n/catalog'
+import { type StudyCard, serviceBack, serviceOfCard } from './decks'
 
 /** Text with `backtick` code spans; blank lines separate paragraphs. */
 export function CardText({ text }: { text: string }) {
@@ -31,7 +32,12 @@ export function CardFace({ card: study, revealed }: { card: StudyCard; revealed:
   const raw = BUILT_IN.get(study.id)
   const card = raw ? loc(raw) : study
   const englishOnly = useEnglishOnly(card) && raw !== undefined
-  const front = study.serviceName ? t('cards.serviceFront', { name: study.serviceName }) : card.front
+  // Generated service cards come from the catalog, which has its own German text.
+  const cat = useCatalog()
+  const found = serviceOfCard(study)
+  const service = found && cat.service(found)
+  const front = service ? t('cards.serviceFront', { name: service.name }) : card.front
+  const back = service ? serviceBack(service) : card.back
   return (
     <div className="space-y-4" lang={englishOnly ? 'en' : undefined}>
       {englishOnly && (
@@ -44,7 +50,7 @@ export function CardFace({ card: study, revealed }: { card: StudyCard; revealed:
       </div>
       {revealed && (
         <section aria-label={t('cards.answer')} className="space-y-2 border-t border-slate-200 pt-4">
-          <CardText text={card.back} />
+          <CardText text={back} />
         </section>
       )}
     </div>

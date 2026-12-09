@@ -10,6 +10,7 @@ import { interpolate, useLang, useT } from '../i18n/lang'
 import { getProgress, recordDrillRound, useProgress } from '../progress/store'
 import { ShortcutHint } from '../quiz/ShortcutHint'
 import { useShortcuts } from '../quiz/shortcuts'
+import { type Catalog, useCatalog } from '../i18n/catalog'
 
 export default function DrillsPage() {
   const t = useT()
@@ -98,12 +99,19 @@ const clock = (ms: number) => {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 }
 
-function choiceLabel(deck: DrillDeck, id: string): string {
-  return deck.kind === 'which' ? (SERVICE_BY_ID.get(id)?.name ?? id) : (deck.buckets.find((b) => b.id === id)?.label ?? id)
+/** A catalog service in the learner's language. */
+function serviceOf(id: string, cat: Catalog) {
+  const service = SERVICE_BY_ID.get(id)
+  return service && cat.service(service)
+}
+
+function choiceLabel(deck: DrillDeck, id: string, cat: Catalog): string {
+  return deck.kind === 'which' ? (serviceOf(id, cat)?.name ?? id) : (deck.buckets.find((b) => b.id === id)?.label ?? id)
 }
 
 function DrillRunner({ deck, misses, onAgain }: { deck: DrillDeck; misses: boolean; onAgain: () => void }) {
   const t = useT()
+  const cat = useCatalog()
   const [questions] = useState<DrillQuestion[]>(() =>
     buildRound(deck, misses ? { only: new Set(missesOf(deck, getProgress().drillMisses)) } : {}),
   )
@@ -187,8 +195,8 @@ function DrillRunner({ deck, misses, onAgain }: { deck: DrillDeck; misses: boole
               <div key={x.id} className="rounded border border-slate-200 bg-white p-3 text-sm">
                 <p>{x.prompt}</p>
                 <p className="mt-1">
-                  <span className="text-red-600">{t('cards.drills.youPicked', { name: choiceLabel(deck, picks[questions.indexOf(x)]!) })}</span> ·{' '}
-                  <span className="text-green-700">{t('cards.drills.answerIs', { name: choiceLabel(deck, x.answer) })}</span>
+                  <span className="text-red-600">{t('cards.drills.youPicked', { name: choiceLabel(deck, picks[questions.indexOf(x)]!, cat) })}</span> ·{' '}
+                  <span className="text-green-700">{t('cards.drills.answerIs', { name: choiceLabel(deck, x.answer, cat) })}</span>
                 </p>
               </div>
             ))}
@@ -230,7 +238,7 @@ function DrillRunner({ deck, misses, onAgain }: { deck: DrillDeck; misses: boole
               } ${revealed ? '' : 'hover:border-brand'}`}
             >
               <span className="mr-2 font-mono text-xs text-slate-500">{i + 1}</span>
-              {choiceLabel(deck, id)}
+              {choiceLabel(deck, id, cat)}
             </button>
           )
         })}
@@ -238,15 +246,15 @@ function DrillRunner({ deck, misses, onAgain }: { deck: DrillDeck; misses: boole
       {revealed && (
         <div className="space-y-2">
           <p role="status" className={`text-lg font-semibold ${right ? 'text-green-600' : 'text-red-600'}`}>
-            {right ? t('cards.drills.correct') : t('cards.drills.itsAnswer', { name: choiceLabel(deck, q!.answer) })}
+            {right ? t('cards.drills.correct') : t('cards.drills.itsAnswer', { name: choiceLabel(deck, q!.answer, cat) })}
           </p>
           {q!.why && <p className="text-slate-700">{q!.why}</p>}
           {deck.kind === 'which' && (
             <dl className="space-y-1 text-sm">
               {[...new Set([q!.answer, picked])].map((id) => (
                 <div key={id}>
-                  <dt className="inline font-medium">{choiceLabel(deck, id)}: </dt>
-                  <dd className="inline text-slate-600">{SERVICE_BY_ID.get(id)?.oneLiner}</dd>
+                  <dt className="inline font-medium">{choiceLabel(deck, id, cat)}: </dt>
+                  <dd className="inline text-slate-600">{serviceOf(id, cat)?.oneLiner}</dd>
                 </div>
               ))}
             </dl>

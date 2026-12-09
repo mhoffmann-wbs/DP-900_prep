@@ -2,15 +2,18 @@ import type { MDXComponents } from 'mdx/types'
 import type { ComponentProps, ReactNode } from 'react'
 import { Link } from 'react-router'
 import { SERVICE_BY_ID } from '../content/services'
+import { useCatalog } from '../i18n/catalog'
 import { SqlCell } from '../sql/SqlCell'
 
 /** Catalog cards for the products a lesson covers: name, one-liner, status note and link. */
 export function Services({ ids }: { ids: string[] }) {
+  const cat = useCatalog()
   return (
     <ul className="not-prose my-4 grid gap-3 sm:grid-cols-2">
       {ids.map((id) => {
-        const s = SERVICE_BY_ID.get(id)
-        if (!s) throw new Error(`Unknown service id "${id}"`)
+        const found = SERVICE_BY_ID.get(id)
+        if (!found) throw new Error(`Unknown service id "${id}"`)
+        const s = cat.service(found)
         return (
           <li key={id} className="rounded-lg border border-slate-200 bg-white p-3">
             <a href={s.url} target="_blank" rel="noreferrer" className="font-semibold text-brand-dark hover:underline">

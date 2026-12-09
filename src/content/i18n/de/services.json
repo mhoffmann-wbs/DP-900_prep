@@ -1,0 +1,266 @@
+[
+  {
+    "id": "azure-sql-database",
+    "name": "Azure SQL-Datenbank",
+    "oneLiner": "Eine vollständig verwaltete relationale Datenbank (PaaS) auf Basis von SQL Server.",
+    "srcHash": "81dd51c4"
+  },
+  {
+    "id": "azure-sql-managed-instance",
+    "name": "Azure SQL Managed Instance",
+    "oneLiner": "Eine verwaltete SQL Server-Instanz (PaaS) mit nahezu vollständiger SQL Server-Kompatibilität, um bestehende Datenbanken zu verlagern.",
+    "srcHash": "86280bfc"
+  },
+  {
+    "id": "sql-server-on-azure-vms",
+    "name": "SQL Server auf virtuellen Azure-Computern",
+    "oneLiner": "Vollständiger SQL Server auf einem virtuellen Computer, den du selbst verwaltest (IaaS), für Lift-and-Shift und Kontrolle über das Betriebssystem.",
+    "srcHash": "01562a14"
+  },
+  {
+    "id": "azure-database-for-postgresql",
+    "name": "Azure Database for PostgreSQL",
+    "oneLiner": "Ein verwalteter Dienst (PaaS) für die Open-Source-Datenbank PostgreSQL.",
+    "srcHash": "25a346ef"
+  },
+  {
+    "id": "azure-database-for-mysql",
+    "name": "Azure Database for MySQL",
+    "oneLiner": "Ein verwalteter Dienst (PaaS) für die Open-Source-Datenbank MySQL, basierend auf der MySQL Community Edition.",
+    "srcHash": "9fcc9a7a"
+  },
+  {
+    "id": "azure-database-migration-service",
+    "name": "Azure Database Migration Service",
+    "oneLiner": "Verlagert bestehende Datenbanken nach Azure, zum Beispiel von SQL Server zu Azure SQL Managed Instance.",
+    "srcHash": "abf46a1e"
+  },
+  {
+    "id": "azure-storage",
+    "name": "Azure Storage",
+    "oneLiner": "Der Speicherkontodienst, der Blobcontainer, Dateifreigaben und Tabellen enthält.",
+    "srcHash": "fa5c4ccc"
+  },
+  {
+    "id": "azure-blob-storage",
+    "name": "Azure Blob Storage",
+    "oneLiner": "Speichert große Mengen unstrukturierter Daten, etwa Bilder und Dateien, als Blobs in Containern.",
+    "srcHash": "ddc95dea"
+  },
+  {
+    "id": "azure-data-lake-storage",
+    "name": "Azure Data Lake Storage Gen2",
+    "oneLiner": "Blobspeicher mit hierarchischem Namespace, genutzt als Data Lake für umfangreiche Analysen.",
+    "status": "Die Module schreiben „Gen2“; die Dokumentation nennt den Dienst inzwischen Azure Data Lake Storage.",
+    "srcHash": "93923b83"
+  },
+  {
+    "id": "azure-files",
+    "name": "Azure Files",
+    "oneLiner": "Dateifreigaben in der Cloud, die Computer über SMB oder NFS einbinden können.",
+    "srcHash": "6887d411"
+  },
+  {
+    "id": "azure-table-storage",
+    "name": "Azure Table Storage",
+    "oneLiner": "NoSQL-Schlüssel-Wert-Speicher: Zeilen werden über einen Partitionsschlüssel und einen Zeilenschlüssel identifiziert, ohne Beziehungen zwischen Tabellen.",
+    "status": "Microsoft nennt Azure Cosmos DB for Table den neueren Dienst mit denselben Konzepten; Azure Table Storage bleibt verfügbar.",
+    "srcHash": "92d60471"
+  },
+  {
+    "id": "azure-file-sync",
+    "name": "Azure-Dateisynchronisierung",
+    "oneLiner": "Hält zwischengespeicherte Kopien von Azure Files-Freigaben auf lokalen Servern mit der Cloud synchron.",
+    "srcHash": "0c6243ba"
+  },
+  {
+    "id": "azure-cosmos-db",
+    "name": "Azure Cosmos DB",
+    "oneLiner": "Eine vollständig verwaltete, global verteilte NoSQL-Datenbank mit mehreren APIs.",
+    "srcHash": "6b965d4d"
+  },
+  {
+    "id": "cosmos-db-nosql",
+    "name": "Azure Cosmos DB for NoSQL",
+    "oneLiner": "Die native API: JSON-Dokumente, abgefragt mit einer SQL-ähnlichen Sprache.",
+    "status": "Hieß früher SQL-API.",
+    "srcHash": "3f62a0b4"
+  },
+  {
+    "id": "cosmos-db-mongodb",
+    "name": "Azure Cosmos DB for MongoDB",
+    "oneLiner": "Lässt Apps, die für MongoDB geschrieben sind, ihre Treiber und Abfragesprache (MQL) weiter nutzen.",
+    "srcHash": "298c2e23"
+  },
+  {
+    "id": "cosmos-db-table",
+    "name": "Azure Cosmos DB for Table",
+    "oneLiner": "Schlüssel-Wert-Tabellen mit Partitions- und Zeilenschlüsseln, kompatibel mit Azure Table Storage.",
+    "srcHash": "90d235f9"
+  },
+  {
+    "id": "cosmos-db-cassandra",
+    "name": "Azure Cosmos DB for Apache Cassandra",
+    "oneLiner": "Eine Spaltenfamiliendatenbank für Apps, die für Apache Cassandra geschrieben sind, abgefragt mit CQL.",
+    "srcHash": "359518ed"
+  },
+  {
+    "id": "cosmos-db-gremlin",
+    "name": "Azure Cosmos DB for Apache Gremlin",
+    "oneLiner": "Eine Graphdatenbank aus Knoten und Kanten, abgefragt mit Gremlin.",
+    "srcHash": "affbc1ea"
+  },
+  {
+    "id": "cosmos-db-postgresql",
+    "name": "Azure Cosmos DB for PostgreSQL",
+    "oneLiner": "Verteiltes PostgreSQL, ein eigenes Angebot neben den NoSQL-APIs.",
+    "status": "Soll eingestellt werden und für neue Projekte nicht mehr empfohlen; Microsoft verweist auf Azure Database for PostgreSQL oder Azure Cosmos DB for NoSQL.",
+    "srcHash": "d469f739"
+  },
+  {
+    "id": "azure-data-factory",
+    "name": "Azure Data Factory",
+    "oneLiner": "Definiert und plant Pipelines, die Daten verschieben und transformieren (ETL und ELT).",
+    "status": "Microsoft bezeichnet Data Factory in Microsoft Fabric als die nächste Generation.",
+    "srcHash": "99e09019"
+  },
+  {
+    "id": "azure-databricks",
+    "name": "Azure Databricks",
+    "oneLiner": "Eine Cloud-Analyseplattform auf Basis von Apache Spark für Data Engineering und Data Science.",
+    "srcHash": "4bcdaebf"
+  },
+  {
+    "id": "azure-synapse-analytics",
+    "name": "Azure Synapse Analytics",
+    "oneLiner": "Ein Analysedienst, der Data Warehousing und Big-Data-Verarbeitung verbindet.",
+    "status": "Steht in den Dokumentationslinks des Studienleitfadens; die aktuellen DP-900T00-Module nennen den Dienst nicht.",
+    "srcHash": "046f610e"
+  },
+  {
+    "id": "azure-data-explorer",
+    "name": "Azure Data Explorer",
+    "oneLiner": "Eine vollständig verwaltete Analyseplattform für Protokoll- und Telemetriedaten.",
+    "srcHash": "4de15b06"
+  },
+  {
+    "id": "microsoft-purview",
+    "name": "Microsoft Purview",
+    "oneLiner": "Data Governance, Sicherheit und Compliance über Datenquellen hinweg, mit Data Map und Datenherkunft (Lineage).",
+    "srcHash": "0fa213f0"
+  },
+  {
+    "id": "microsoft-fabric",
+    "name": "Microsoft Fabric",
+    "oneLiner": "Eine einheitliche SaaS-Analyseplattform: Datenerfassung, Data Engineering, Data Warehousing, Echtzeitanalysen und Power BI in einem Arbeitsbereich.",
+    "srcHash": "e8a2bc6d"
+  },
+  {
+    "id": "onelake",
+    "name": "OneLake",
+    "oneLiner": "Der eine Data Lake, den jeder Fabric-Mandant bekommt und den alle Fabric-Workloads gemeinsam nutzen.",
+    "srcHash": "67604d7c"
+  },
+  {
+    "id": "fabric-lakehouse",
+    "name": "Fabric Lakehouse",
+    "oneLiner": "Dateien und Delta Lake-Tabellen in OneLake, abfragbar über einen SQL-Analyseendpunkt.",
+    "srcHash": "1a6f72e1"
+  },
+  {
+    "id": "fabric-warehouse",
+    "name": "Fabric Warehouse",
+    "oneLiner": "Ein verwaltetes relationales Data Warehouse in Fabric, abgefragt mit T-SQL.",
+    "srcHash": "d56dcd66"
+  },
+  {
+    "id": "fabric-data-factory",
+    "name": "Data Factory in Microsoft Fabric",
+    "oneLiner": "Die Pipelines und Dataflows von Fabric, um Daten zu erfassen und zu transformieren.",
+    "srcHash": "1281ea18"
+  },
+  {
+    "id": "fabric-mirroring",
+    "name": "Spiegelung (Mirroring) in Microsoft Fabric",
+    "oneLiner": "Hält eine aktuelle Kopie einer operativen Datenbank, etwa Azure SQL-Datenbank oder Azure Cosmos DB, in OneLake.",
+    "srcHash": "a561ccf5"
+  },
+  {
+    "id": "onelake-shortcuts",
+    "name": "OneLake-Verknüpfungen (OneLake shortcuts)",
+    "oneLiner": "Live-Verweise auf Daten, die anderswo gespeichert sind, etwa in Azure Data Lake Storage Gen2 oder Amazon S3, ohne sie zu kopieren.",
+    "srcHash": "20ff3e1d"
+  },
+  {
+    "id": "fabric-real-time-intelligence",
+    "name": "Real-Time Intelligence",
+    "oneLiner": "Die Fabric-Workload zum Erfassen, Speichern, Analysieren von Streamingdaten und zum Reagieren darauf.",
+    "srcHash": "f686cde3"
+  },
+  {
+    "id": "fabric-eventstream",
+    "name": "Eventstream",
+    "oneLiner": "Erfasst, leitet und transformiert Streamingereignisse in Fabric.",
+    "srcHash": "88453748"
+  },
+  {
+    "id": "fabric-eventhouse",
+    "name": "Eventhouse",
+    "oneLiner": "Ein Speicher für Zeitreihen- und Ereignisdaten mit KQL-Datenbanken, abgefragt mit Kusto Query Language.",
+    "srcHash": "29c7b6fb"
+  },
+  {
+    "id": "fabric-real-time-hub",
+    "name": "Echtzeit-Hub (Real-Time hub)",
+    "oneLiner": "Ein zentraler Katalog der Streamingdatenquellen in einem Fabric-Mandanten.",
+    "srcHash": "356413c3"
+  },
+  {
+    "id": "fabric-activator",
+    "name": "Activator",
+    "oneLiner": "Überwacht Daten und löst Aktionen aus, etwa Warnungen, wenn Bedingungen erfüllt sind.",
+    "srcHash": "884dffc5"
+  },
+  {
+    "id": "fabric-real-time-dashboards",
+    "name": "Echtzeitdashboards (Real-Time Dashboards)",
+    "oneLiner": "Dashboards in Fabric, die Streamingdaten anzeigen, sobald sie eintreffen.",
+    "srcHash": "08c73769"
+  },
+  {
+    "id": "azure-stream-analytics",
+    "name": "Azure Stream Analytics",
+    "oneLiner": "Ein PaaS-Dienst, der Streamverarbeitungsaufträge über Daten ausführt, sobald sie eintreffen.",
+    "srcHash": "2ef5352c"
+  },
+  {
+    "id": "azure-event-hubs",
+    "name": "Azure Event Hubs",
+    "oneLiner": "Nimmt große Ereignisströme auf, etwa Telemetrie, für die Verarbeitung in Echtzeit.",
+    "srcHash": "1863dbb8"
+  },
+  {
+    "id": "azure-iot-hub",
+    "name": "Azure IoT Hub",
+    "oneLiner": "Empfängt Nachrichten von verbundenen Geräten wie Sensoren und ist eine häufige Quelle für Streamingpipelines.",
+    "srcHash": "692f18fa"
+  },
+  {
+    "id": "power-bi",
+    "name": "Power BI",
+    "oneLiner": "Die Business-Intelligence-Tools von Microsoft, um Daten zu modellieren und interaktive Berichte und Dashboards zu erstellen.",
+    "srcHash": "ab62a820"
+  },
+  {
+    "id": "power-bi-desktop",
+    "name": "Power BI Desktop",
+    "oneLiner": "Eine kostenlose Windows-Anwendung, um eine Verbindung zu Daten herzustellen, sie zu modellieren und Berichte zu erstellen.",
+    "srcHash": "c08952fa"
+  },
+  {
+    "id": "power-bi-service",
+    "name": "Power BI-Dienst",
+    "oneLiner": "Der Clouddienst zum Veröffentlichen, Teilen und Aktualisieren von Power BI-Berichten und -Dashboards.",
+    "srcHash": "19bbf873"
+  }
+]

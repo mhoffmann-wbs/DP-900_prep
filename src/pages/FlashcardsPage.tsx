@@ -5,6 +5,7 @@ import { NEW_PER_SESSION, buildQueue, countCards } from '../flashcards/schedule'
 import { LIMITS, deckFileName, exportDecks, importDeckFile } from '../flashcards/share'
 import { useLang, useT } from '../i18n/lang'
 import { createDeck, deleteDeck, getProgress, useProgress } from '../progress/store'
+import { useCatalog } from '../i18n/catalog'
 
 /** Saves text as a file the learner downloads. */
 export function download(text: string, name: string) {
@@ -18,6 +19,7 @@ export function download(text: string, name: string) {
 
 function DeckRow({ deck, now }: { deck: Deck; now: number }) {
   const t = useT()
+  const cat = useCatalog()
   const { cards } = useProgress()
   const ids = deck.cards.map((c) => c.id)
   const counts = countCards(ids, cards, now)
@@ -30,7 +32,7 @@ function DeckRow({ deck, now }: { deck: Deck; now: number }) {
     <li className="flex flex-wrap items-center gap-x-4 gap-y-2 py-3">
       <div className="min-w-48 flex-1">
         <Link to={`/flashcards/deck/${deck.id}`} className="font-medium text-brand-dark hover:underline">
-          {deckName(deck, t)}
+          {deckName(deck, t, cat)}
         </Link>
         <p className="text-sm text-slate-600">
           {t('cards.row.counts', { total: counts.total, fresh: counts.fresh, due: counts.due, learned: counts.learned })}

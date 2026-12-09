@@ -26,7 +26,7 @@ export const WALKTHROUGH_BY_ID = new Map(WALKTHROUGHS.map((w) => [w.meta.id, w])
 
 /**
  * German walkthroughs: whole-file translations in ./de/, same file name. Ticked steps are stored
- * by index, so a German file must have the same steps in the same order (walkthroughs.test.ts).
+ * by index, so a German file must have the same steps in the same order (i18n/mdx.de.test.ts).
  */
 export const WALKTHROUGHS_DE = new Map(
   Object.values(import.meta.glob<WalkthroughModule>('./de/*.mdx', { eager: true })).map((mod) => {

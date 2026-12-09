@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router'
 import { interpolate, useT } from '../i18n/lang'
 import type { UiKey } from '../i18n/ui'
 import { ExtendedKindsToggle } from '../components/ExtendedKindsToggle'
-import { DOMAINS, DOMAIN_BY_ID, MOCK, GROUPS, GROUP_BY_ID, groupsOf } from '../content/blueprint'
+import { DOMAINS, DOMAIN_BY_ID, MOCK, GROUPS, groupsOf } from '../content/blueprint'
 import { ITEMS } from '../content/bank'
 import { useLocalize } from '../i18n/content'
 import type { Item } from '../content/schema'
@@ -19,6 +19,7 @@ import { ScoreTable } from '../quiz/ScoreTable'
 import { SessionReview } from '../quiz/SessionReview'
 import { ShortcutHint } from '../quiz/ShortcutHint'
 import { useShortcuts } from '../quiz/shortcuts'
+import { useCatalog } from '../i18n/catalog'
 
 /** Sizes offered for a mixed set; the last one matches the real exam length. */
 const MIX_SIZES = [10, 25, MOCK.items]
@@ -30,6 +31,7 @@ const MODES: { focus: boolean; label: UiKey; hint: UiKey }[] = [
 
 export default function PracticePage() {
   const t = useT()
+  const cat = useCatalog()
   const [params] = useSearchParams()
   const groupId = params.get('objective')
   const domainId = params.get('domain')
@@ -58,7 +60,7 @@ export default function PracticePage() {
 
   const items = pool.filter((i) => (groupId ? i.groupId === groupId : i.groupId.startsWith(`${domainId}.`)))
   const label = groupId
-    ? t('quiz.practice.objectiveLabel', { id: groupId, title: GROUP_BY_ID.get(groupId)?.title ?? '' })
+    ? t('quiz.practice.objectiveLabel', { id: groupId, title: cat.title(groupId) ?? '' })
     : t('quiz.practice.domainLabel', { id: domainId!, title: DOMAIN_BY_ID.get(domainId!)?.title ?? '' })
   // Keying on the selection resets the session when the learner picks something else.
   return (
@@ -73,6 +75,7 @@ export default function PracticePage() {
 
 function PracticePicker() {
   const t = useT()
+  const cat = useCatalog()
   const progress = useProgress()
   const pool = practicePool(ITEMS, progress.extendedInPractice)
   const [focus, setFocus] = useState(false)
@@ -123,14 +126,14 @@ function PracticePicker() {
         <section key={d.id} className="rounded-lg border border-slate-200 bg-white p-4">
           <h2 className="font-semibold">
             <PracticeLink to={withMode(`?domain=${d.id}`, focus)} count={count(d.id)}>
-              {t('quiz.practice.domainHeading', { id: d.id, title: d.title })}
+              {t('quiz.practice.domainHeading', { id: d.id, title: cat.domain(d).title })}
             </PracticeLink>
           </h2>
           <ul className="mt-2 grid gap-1 sm:grid-cols-2">
             {groupsOf(d.id).map((g) => (
               <li key={g.id} className="text-sm">
                 <PracticeLink to={withMode(`?objective=${g.id}`, focus)} count={count(g.id)}>
-                  {g.id} {g.title}
+                  {g.id} {cat.group(g).title}
                 </PracticeLink>
               </li>
             ))}
@@ -164,6 +167,7 @@ function PracticeLink({ to, count, children }: { to: string; count: number; chil
 /** Runs `items` in the order given; callers decide how they are sampled and ordered. */
 function PracticeSession({ items: initial, label, onAgain }: { items: Item[]; label: string; onAgain: () => void }) {
   const t = useT()
+  const cat = useCatalog()
   // The session keeps the language it started in: responses hold option text, so they must be graded on the item shown.
   const loc = useLocalize('questions')
   const [items] = useState(() => initial.map((i) => loc(i)))
@@ -200,7 +204,7 @@ function PracticeSession({ items: initial, label, onAgain }: { items: Item[]; la
   if (!item || !response) {
     const groupIds = [...new Set(answered.map((i) => i.groupId))].sort()
     const rows = groupIds.map((id) => {
-      return { id, label: GROUP_BY_ID.get(id)!.title, ...pointsOf(answered.filter((i) => i.groupId === id)) }
+      return { id, label: cat.title(id)!, ...pointsOf(answered.filter((i) => i.groupId === id)) }
     })
     const points = pointsOf(answered)
     return (

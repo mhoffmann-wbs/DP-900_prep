@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
-import { GROUP_BY_ID } from '../content/blueprint'
 import { CardFace } from '../flashcards/CardFace'
 import { allDecks, cardsFor, deckName } from '../flashcards/decks'
 import { type Rating, buildQueue, intervalLabel, rate } from '../flashcards/schedule'
@@ -8,6 +7,7 @@ import { useLang, useT } from '../i18n/lang'
 import { getProgress, recordCardReview, useProgress } from '../progress/store'
 import { ShortcutHint } from '../quiz/ShortcutHint'
 import { useShortcuts } from '../quiz/shortcuts'
+import { useCatalog } from '../i18n/catalog'
 
 const RATINGS = [
   { rating: 'again', label: 'cards.rating.again', key: '1', style: 'border-red-300 bg-red-50' },
@@ -17,6 +17,7 @@ const RATINGS = [
 
 export default function FlashcardReviewPage() {
   const t = useT()
+  const cat = useCatalog()
   const lang = useLang()
   const [params] = useSearchParams()
   const query = { deck: params.get('deck'), objective: params.get('objective') }
@@ -41,11 +42,11 @@ export default function FlashcardReviewPage() {
   const [tally, setTally] = useState<Record<Rating, number>>({ again: 0, good: 0, easy: 0 })
 
   const title = query.objective
-    ? `${query.objective} ${GROUP_BY_ID.get(query.objective)?.title ?? ''}`
+    ? `${query.objective} ${cat.title(query.objective) ?? ''}`
     : query.deck
       ? (() => {
           const found = allDecks(progress).find((d) => d.id === query.deck)
-          return found ? deckName(found, t) : t('cards.review.notFound')
+          return found ? deckName(found, t, cat) : t('cards.review.notFound')
         })()
       : t('cards.review.allDecks')
   const id = queue[pos]

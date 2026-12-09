@@ -13,6 +13,7 @@ import { lessonComponents } from '../lessons/components'
 import { EnglishOnly } from '../components/EnglishOnly'
 import { useLang, useT } from '../i18n/lang'
 import { setLessonRead, useProgress } from '../progress/store'
+import { useCatalog } from '../i18n/catalog'
 
 export default function LearnPage() {
   const { groupId } = useParams()
@@ -22,6 +23,7 @@ export default function LearnPage() {
 function LessonIndex() {
   const { lessonsRead } = useProgress()
   const t = useT()
+  const cat = useCatalog()
   return (
     <div className="space-y-6">
       <h1 className="text-3xl font-bold">{t('learn.index.title')}</h1>
@@ -31,7 +33,7 @@ function LessonIndex() {
       {DOMAINS.map((d) => (
         <section key={d.id} className="rounded-lg border border-slate-200 bg-white p-4">
           <h2 className="font-semibold">
-            {t('learn.index.domain', { id: d.id, title: d.title })}{' '}
+            {t('learn.index.domain', { id: d.id, title: cat.domain(d).title })}{' '}
             <span className="font-normal text-slate-500">{t('learn.index.weight', { min: d.weight.min, max: d.weight.max })}</span>
           </h2>
           <ul className="mt-2 space-y-1">
@@ -42,11 +44,11 @@ function LessonIndex() {
                 </span>
                 {LESSONS.has(g.id) ? (
                   <Link to={`/learn/${g.id}`} className="text-brand-dark hover:underline">
-                    {g.id} {g.title}
+                    {g.id} {cat.group(g).title}
                   </Link>
                 ) : (
                   <span className="text-slate-500">
-                    {g.id} {g.title} {t('learn.index.comingSoon')}
+                    {g.id} {cat.group(g).title} {t('learn.index.comingSoon')}
                   </span>
                 )}
               </li>
@@ -61,6 +63,7 @@ function LessonIndex() {
 function LessonView({ groupId }: { groupId: string }) {
   const { lessonsRead, exercises: exercisesDone } = useProgress()
   const t = useT()
+  const cat = useCatalog()
   const group = GROUP_BY_ID.get(groupId)
   const found = lessonIn(useLang(), groupId)
   const lesson = found?.lesson
@@ -80,7 +83,7 @@ function LessonView({ groupId }: { groupId: string }) {
       </p>
     )
   }
-  const domain = DOMAIN_BY_ID.get(group.domainId)!
+  const domain = cat.domain(DOMAIN_BY_ID.get(group.domainId)!)
   const read = lessonsRead.includes(groupId)
   const practiceCount = ITEMS.filter((i) => i.groupId === groupId).length
   const cardCount = CARDS.filter((c) => c.id.startsWith(`${groupId}-`)).length
@@ -97,7 +100,7 @@ function LessonView({ groupId }: { groupId: string }) {
           {t('learn.lesson.crumbDomain', { id: domain.id, title: domain.title })}
         </p>
         <h1 className="text-3xl font-bold">
-          {group.id} {group.title}
+          {group.id} {cat.group(group).title}
         </h1>
         {lesson && (
           <p className="text-sm text-slate-600">
@@ -127,14 +130,14 @@ function LessonView({ groupId }: { groupId: string }) {
         <div className="rounded-lg border border-slate-200 bg-white p-4">
           <h2 className="font-semibold">{t('learn.lesson.studyGuide')}</h2>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
-            {group.objectives.map((o) => (
+            {cat.group(group).objectives.map((o) => (
               <li key={o.id}>{o.text}</li>
             ))}
           </ul>
           <h2 className="mt-4 font-semibold">{t('learn.lesson.modules')}</h2>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
             {group.modules.map((id) => {
-              const m = MODULE_BY_ID.get(id)!
+              const m = cat.module(MODULE_BY_ID.get(id)!)
               return (
                 <li key={id}>
                   <a href={m.url} target="_blank" rel="noreferrer" className="text-brand-dark underline">
@@ -225,6 +228,7 @@ function LessonView({ groupId }: { groupId: string }) {
 /** Previous and next lesson in study-guide order, skipping groups without a lesson yet. */
 function LessonNav({ groupId }: { groupId: string }) {
   const t = useT()
+  const cat = useCatalog()
   const order = GROUPS.map((g) => g.id).filter((id) => LESSONS.has(id) || id === groupId)
   const index = order.indexOf(groupId)
   const prev = order[index - 1]
@@ -233,7 +237,7 @@ function LessonNav({ groupId }: { groupId: string }) {
     <Link to={`/learn/${id}`} className={`flex-1 rounded-lg border border-slate-200 bg-white p-4 hover:border-brand ${align}`}>
       <span className="block text-xs text-slate-500">{label}</span>
       <span className="font-medium text-brand-dark">
-        {id} {GROUP_BY_ID.get(id)!.title}
+        {id} {cat.title(id)}
       </span>
     </Link>
   )

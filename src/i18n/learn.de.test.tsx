@@ -36,6 +36,9 @@ describe('learn area in German', () => {
     renderAt('/learn/2.1', [{ path: '/learn/:groupId', element: <LearnPage /> }])
     expect(await screen.findByRole('button', { name: /Als gelesen markieren/ })).toBeInTheDocument()
     expect(screen.getByRole('navigation', { name: 'Lektionsnavigation' })).toBeInTheDocument()
+    // Blueprint text and module links come from the German catalog.
+    expect(screen.getByText('Normalisierung beschreiben und erklären, warum sie verwendet wird')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Grundlegende Konzepte relationaler Daten' })).toHaveAttribute('href', expect.stringContaining('/de-de/'))
   })
 
   it('shows the walkthrough list', () => {

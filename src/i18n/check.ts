@@ -6,6 +6,7 @@
 // other MDX are whole-file translations (lessons/de/2.1.mdx).
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
+import { CATALOG_FILES } from './catalog-items.ts'
 import { applyOverlay, overlayProblems, textLeaves, type Overlay } from './overlay.ts'
 
 export interface GlossaryTerm {
@@ -64,6 +65,8 @@ export function checkTranslation(contentDir: string): CheckReport {
   const glossary = readJson(glossaryPath) as GlossaryTerm[]
   const unsettled = new Set(glossary.filter((g) => g.status === 'proposed' || g.status === 'disputed').map((g) => g.de))
   const banned = glossary.flatMap((g) => g.avoid.map((word) => ({ word, entry: g })))
+  /** Terms the glossary keeps in English: identical text is right for them, not a miss. */
+  const keptEnglish = new Set(glossary.filter((g) => g.de === g.en).map((g) => g.de))
 
   /** Glossary rules that apply to any German text. */
   const lintText = (where: string, text: string) => {
@@ -73,6 +76,40 @@ export function checkTranslation(contentDir: string): CheckReport {
     for (const term of unsettled) {
       if (containsTerm(text, term)) errors.push(`${where}: "${term}" is not settled in the glossary yet`)
     }
+  }
+
+  /** Checks one overlay against its English item; true when it is clean and current. */
+  const checkOverlay = (at: string, base: { id: string } | undefined, overlay: Overlay): 'translated' | 'stale' | 'bad' => {
+    if (!base) {
+      errors.push(`${at}: no English item with this id`)
+      return 'bad'
+    }
+    const problems = overlayProblems(base, overlay)
+    if (problems.length) {
+      errors.push(...problems.map((p) => `${at}: ${p}`))
+      return 'bad'
+    }
+    const result = applyOverlay(base, overlay)
+    if (result.status === 'stale') {
+      warnings.push(`${at}: the English text changed since translation (stale)`)
+      return 'stale'
+    }
+    const en = new Map(textLeaves(base))
+    for (const [path, text] of textLeaves(result.value)) {
+      lintText(`${at} ${path}`, text)
+      if (!keptEnglish.has(text) && looksUntranslated(en.get(path) ?? '', text)) warnings.push(`${at} ${path}: still in English`)
+    }
+    return 'translated'
+  }
+
+  // Blueprint and service catalog: TypeScript in English, projected onto overlay items (catalog-items.ts).
+  for (const [file, items] of Object.entries(CATALOG_FILES)) {
+    const english = new Map(items.map((item) => [item.id, item]))
+    const path = join(contentDir, file)
+    const overlays = existsSync(path) ? (readJson(path) as Overlay[]) : []
+    const counts = { translated: 0, stale: 0, bad: 0 }
+    for (const overlay of overlays) counts[checkOverlay(`${file} ${overlay.id}`, english.get(overlay.id), overlay)]++
+    coverage.push({ area: file.replace(/^i18n\/de\/|\.json$/g, ''), total: items.length, translated: counts.translated, stale: counts.stale })
   }
 
   for (const area of AREAS) {
@@ -92,29 +129,9 @@ export function checkTranslation(contentDir: string): CheckReport {
           continue
         }
         for (const overlay of asList(readJson(join(deDir, f)) as Overlay)) {
-          const base = english.get(overlay.id)
-          const at = `${where} ${overlay.id}`
-          if (!base) {
-            errors.push(`${at}: no English item with this id`)
-            continue
-          }
-          const problems = overlayProblems(base, overlay)
-          if (problems.length) {
-            errors.push(...problems.map((p) => `${at}: ${p}`))
-            continue
-          }
-          const result = applyOverlay(base, overlay)
-          if (result.status === 'stale') {
-            stale++
-            warnings.push(`${at}: the English text changed since translation (stale)`)
-            continue
-          }
-          translated++
-          const en = new Map(textLeaves(base))
-          for (const [path, text] of textLeaves(result.value)) {
-            lintText(`${at} ${path}`, text)
-            if (looksUntranslated(en.get(path) ?? '', text)) warnings.push(`${at} ${path}: still in English`)
-          }
+          const status = checkOverlay(`${where} ${overlay.id}`, english.get(overlay.id), overlay)
+          if (status === 'translated') translated++
+          if (status === 'stale') stale++
         }
       }
     }

@@ -15,6 +15,7 @@ import { ItemView, KIND_KEYS, KIND_LABELS } from '../quiz/ItemView'
 import { practicePool } from '../quiz/pools'
 import { ShortcutHint } from '../quiz/ShortcutHint'
 import { useShortcuts } from '../quiz/shortcuts'
+import { useCatalog } from '../i18n/catalog'
 
 export default function QuestionsPage() {
   const { itemId } = useParams()
@@ -48,6 +49,7 @@ function MasteryBadge({ mastery }: { mastery: Mastery }) {
 
 function ItemIndex() {
   const t = useT()
+  const cat = useCatalog()
   const progress = useProgress()
   const [params, setParams] = useSearchParams()
   const pool = topicPool(params, progress)
@@ -88,11 +90,11 @@ function ItemIndex() {
             <select value={topic} onChange={(e) => setTopic(e.target.value)} className="w-full min-w-0 rounded border border-slate-300 bg-white px-2 py-1 sm:w-auto sm:max-w-md">
               <option value="">{t('check.questions.allTopics', { count: all.length })}</option>
               {DOMAINS.map((d) => (
-                <optgroup key={d.id} label={t('check.questions.domainGroup', { id: d.id, title: d.title })}>
+                <optgroup key={d.id} label={t('check.questions.domainGroup', { id: d.id, title: cat.domain(d).title })}>
                   <option value={`domain=${d.id}`}>{t('check.questions.allOfDomain', { id: d.id })}</option>
                   {groupsOf(d.id).map((g) => (
                     <option key={g.id} value={`objective=${g.id}`}>
-                      {g.id} {g.title}
+                      {g.id} {cat.group(g).title}
                     </option>
                   ))}
                 </optgroup>
@@ -142,7 +144,7 @@ function ItemIndex() {
         return (
           <section key={g.id} className="rounded-lg border border-slate-200 bg-white p-4">
             <h2 className="font-semibold">
-              {g.id} {g.title}
+              {g.id} {cat.group(g).title}
             </h2>
             <ul className="mt-2 divide-y divide-slate-100">
               {items.map((i) => (

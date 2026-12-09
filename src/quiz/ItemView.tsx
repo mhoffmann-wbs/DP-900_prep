@@ -8,6 +8,7 @@ import { type PartResponse, type Points, type Response, orderCandidates, partPoi
 import { type ShortcutMap, useShortcuts } from './shortcuts'
 import { useT } from '../i18n/lang'
 import type { UiKey } from '../i18n/ui'
+import { useCatalog } from '../i18n/catalog'
 
 const LETTERS = 'ABCDEF'
 
@@ -50,12 +51,13 @@ type PartOf<K extends CasePart['kind']> = Extract<CasePart, { kind: K }>
 
 export function ItemView({ item, response, onChange, revealed = false, keyboard = false }: Props) {
   const t = useT()
+  const cat = useCatalog()
   const group = GROUP_BY_ID.get(item.groupId)!
   const englishOnly = useEnglishOnly(item)
   return (
     <article className="space-y-4" data-item-id={item.id} lang={englishOnly ? 'en' : undefined}>
       <p className="text-xs uppercase tracking-wide text-slate-500" lang={englishOnly ? 'de' : undefined}>
-        {t('quiz.item.objective', { id: group.id, title: group.title })}
+        {t('quiz.item.objective', { id: group.id, title: cat.group(group).title })}
         <span className="normal-case">{t(KIND_KEYS[item.kind])}</span>
         {englishOnly && <EnglishOnly />}
       </p>
