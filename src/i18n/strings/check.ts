@@ -142,8 +142,8 @@ export const de = {
     'Die echte Prüfung dauert {minutes} Minuten, und laut Microsoft haben Fundamentals-Prüfungen in der Regel {min}–{max} Fragen; diese Probeprüfung hat {items}. Einige echte Fragen werden nicht gewertet, und du erkennst nicht, welche; hier zählt jede Frage. Das Ergebnis ist eine skalierte Punktzahl von {scaleMin} bis {scaleMax}, und zum Bestehen brauchst du {pass}. Die Fragen werden nach den Gewichten der gemessenen Fähigkeiten gezogen.',
   'check.mock.intro2':
     'Bis zur Abgabe gibt es kein Feedback, und du kannst Fragen zur Überprüfung markieren (Mark for review) und vor der Abgabe noch einmal ansehen. Bei Fragen mit mehreren Teilen bekommst du für jeden richtigen Teil einen Punkt. Unbeantwortete Fragen bringen nichts, und Raten wird nicht bestraft.',
-  'check.mock.practiceHint': 'Lieber eine gemischte Runde ohne Uhr und mit Feedback nach jeder Frage? Starte auf der Seite „Üben“ eine {link}.',
-  'check.mock.mixedSet': 'gemischte Runde',
+  'check.mock.practiceHint': 'Lieber einen Fragenmix ohne Uhr und mit Feedback nach jeder Frage? Starte auf der Seite „Üben“ einen {link}.',
+  'check.mock.mixedSet': 'Fragenmix',
   'check.mock.shortfall':
     'Der Fragenpool wächst noch. Diese Probeprüfung hat {questions} Fragen, und das Zeitlimit ist an das Tempo der echten Prüfung angepasst: {time}.',
   'check.mock.minutes': '{n} Min.',

@@ -174,18 +174,18 @@ export const de = {
   'quiz.extended.note':
     'Microsoft nennt diese Fragetypen, sagt aber nicht, welche davon DP-900 verwendet. Bei Drag & Drop gibt es einen Punkt pro richtiger Zuordnung, eine Buildliste (build list) zählt ganz oder gar nicht, und jede Frage einer Fallstudie zählt einzeln.',
   'quiz.practice.weak': 'Schwachstellen-Drill',
-  'quiz.practice.mixed': 'Gemischte Runde',
+  'quiz.practice.mixed': 'Fragenmix',
   'quiz.practice.leastSuffix': ': am wenigsten beherrscht',
   'quiz.practice.objectiveLabel': 'Ziel {id}: {title}',
   'quiz.practice.domainLabel': 'Funktionale Gruppe {id}: {title}',
   'quiz.practice.modeAny': 'Beliebige Frage',
-  'quiz.practice.modeAnyHint': 'Zufällige Reihenfolge. Gemischte Runden sind nach dem Prüfungsplan gewichtet.',
+  'quiz.practice.modeAnyHint': 'Zufällige Reihenfolge. Ein Fragenmix ist nach dem Prüfungsplan gewichtet.',
   'quiz.practice.modeLeast': 'Am wenigsten beherrscht',
   'quiz.practice.modeLeastHint':
-    'Innerhalb jedes Ziels kommen zuerst die Fragen mit der kürzesten Serie richtiger Antworten (eine falsche Antwort setzt die Serie zurück). Gemischte Runden behalten die Themenmischung des Prüfungsplans.',
+    'Innerhalb jedes Ziels kommen zuerst die Fragen mit der kürzesten Serie richtiger Antworten (eine falsche Antwort setzt die Serie zurück). Ein Fragenmix behält die Themenmischung des Prüfungsplans.',
   'quiz.practice.title': 'Üben',
   'quiz.practice.intro':
-    'Wähle eine funktionale Gruppe oder ein einzelnes Ziel, oder starte eine gemischte Runde über die ganze Prüfung. Du bekommst direkt nach jeder Frage Feedback, mit einer Erklärung zu jeder Option. Wenn du einzelne Fragen nach Thema und Beherrschung auswählen willst, öffne den {link}.',
+    'Wähle eine funktionale Gruppe oder ein einzelnes Ziel, oder starte einen Fragenmix über die ganze Prüfung. Du bekommst direkt nach jeder Frage Feedback, mit einer Erklärung zu jeder Option. Wenn du einzelne Fragen nach Thema und Beherrschung auswählen willst, öffne den {link}.',
   'quiz.practice.bankLink': 'Fragenpool',
   'quiz.practice.selection': 'Fragenauswahl',
   'quiz.practice.mixedIntro':
