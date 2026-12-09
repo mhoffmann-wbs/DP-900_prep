@@ -1,0 +1,1780 @@
+[
+  {
+    "english": {
+      "id": "1.4-001",
+      "groupId": "1.4",
+      "kind": "match",
+      "objectives": [
+        "1.4.1",
+        "1.4.2",
+        "1.4.3"
+      ],
+      "stem": "Match each Brightspoke task to the role responsible for it.",
+      "pairs": [
+        {
+          "target": "Back up the rides database and control who can sign in to it",
+          "value": "Database administrator"
+        },
+        {
+          "target": "Build the pipelines that load ride data into the analytics store",
+          "value": "Data engineer"
+        },
+        {
+          "target": "Build the report that shows rides per station each week",
+          "value": "Data analyst"
+        }
+      ],
+      "explanation": "Database administrators look after operational databases: availability, backups and security. Data engineers build the pipelines that move and prepare data. Data analysts explore data and build reports and visualizations from it."
+    },
+    "german": {
+      "id": "1.4-001",
+      "groupId": "1.4",
+      "kind": "match",
+      "objectives": [
+        "1.4.1",
+        "1.4.2",
+        "1.4.3"
+      ],
+      "stem": "Ordne jeder Brightspoke-Aufgabe die Rolle zu, die dafür zuständig ist.",
+      "pairs": [
+        {
+          "target": "Die Fahrtendatenbank sichern und steuern, wer sich anmelden darf",
+          "value": "Datenbankadministrator"
+        },
+        {
+          "target": "Die Pipelines bauen, die Fahrtdaten in den Analysespeicher laden",
+          "value": "Data Engineer"
+        },
+        {
+          "target": "Den Bericht erstellen, der die Fahrten pro Station und Woche zeigt",
+          "value": "Datenanalyst"
+        }
+      ],
+      "explanation": "Datenbankadministratoren (database administrators) betreuen operative Datenbanken: Verfügbarkeit, Sicherungen und Sicherheit. Data Engineers bauen die Pipelines, die Daten bewegen und aufbereiten. Datenanalysten (data analysts) untersuchen Daten und erstellen daraus Berichte und Visualisierungen."
+    }
+  },
+  {
+    "english": {
+      "id": "1.4-002",
+      "groupId": "1.4",
+      "kind": "single",
+      "objectives": [
+        "1.4.1"
+      ],
+      "stem": "A failed update has damaged the rides database behind the Brightspoke rider app, and it must be restored from a backup. Which role is responsible for this?",
+      "options": [
+        {
+          "text": "Data engineer",
+          "correct": false,
+          "rationale": "A data engineer builds and monitors pipelines that move data for analysis, not restoring the operational database."
+        },
+        {
+          "text": "Database administrator",
+          "correct": true,
+          "rationale": "Restoring a database after a failure is part of keeping data safe and available, which the database administrator owns."
+        },
+        {
+          "text": "Data analyst",
+          "correct": false,
+          "rationale": "A data analyst explores data and builds reports; restoring databases is not part of that work."
+        },
+        {
+          "text": "AI engineer",
+          "correct": false,
+          "rationale": "An AI engineer builds AI-powered features, not backup and recovery plans for databases."
+        }
+      ],
+      "explanation": "The database administrator keeps databases available and works out backup and recovery so data can be restored after a disaster or a human mistake."
+    },
+    "german": {
+      "id": "1.4-002",
+      "groupId": "1.4",
+      "kind": "single",
+      "objectives": [
+        "1.4.1"
+      ],
+      "stem": "Ein fehlgeschlagenes Update hat die Fahrtendatenbank hinter der Kunden-App von Brightspoke beschädigt, und sie muss aus einer Sicherung wiederhergestellt werden. Welche Rolle ist dafür zuständig?",
+      "options": [
+        {
+          "text": "Data Engineer",
+          "correct": false,
+          "rationale": "Ein Data Engineer baut und überwacht Pipelines, die Daten für die Analyse bewegen. Die operative Datenbank stellt er nicht wieder her."
+        },
+        {
+          "text": "Datenbankadministrator",
+          "correct": true,
+          "rationale": "Eine Datenbank nach einem Ausfall wiederherzustellen gehört dazu, Daten sicher und verfügbar zu halten. Dafür ist der Datenbankadministrator zuständig."
+        },
+        {
+          "text": "Datenanalyst",
+          "correct": false,
+          "rationale": "Ein Datenanalyst untersucht Daten und erstellt Berichte. Datenbanken wiederherzustellen gehört nicht zu dieser Arbeit."
+        },
+        {
+          "text": "AI Engineer",
+          "correct": false,
+          "rationale": "Ein AI Engineer baut KI-gestützte Funktionen, aber keine Sicherungs- und Wiederherstellungspläne für Datenbanken."
+        }
+      ],
+      "explanation": "Der Datenbankadministrator (database administrator) hält Datenbanken verfügbar und plant Sicherung und Wiederherstellung, damit sich Daten nach einer Katastrophe oder einem menschlichen Fehler wiederherstellen lassen."
+    }
+  },
+  {
+    "english": {
+      "id": "1.4-003",
+      "groupId": "1.4",
+      "kind": "single",
+      "objectives": [
+        "1.4.1"
+      ],
+      "stem": "Brightspoke's support app account may read and add rows in the rides table, but a contractor's account must be blocked from reading the payments table. Who manages these permissions on the database?",
+      "options": [
+        {
+          "text": "Data analyst",
+          "correct": false,
+          "rationale": "Analysts use data that is made available to them; they do not set who may access a transactional database."
+        },
+        {
+          "text": "AI engineer",
+          "correct": false,
+          "rationale": "AI engineers build AI-powered features and are not the role that manages database permissions."
+        },
+        {
+          "text": "Data engineer",
+          "correct": false,
+          "rationale": "Data engineers build pipelines and analytical stores rather than managing who can access the operational database."
+        },
+        {
+          "text": "Database administrator",
+          "correct": true,
+          "rationale": "Granting or denying users access to the data is part of managing database security, which belongs to the database administrator."
+        }
+      ],
+      "explanation": "Managing security and granting or denying access to the data is a core database administrator responsibility (GRANT, DENY and REVOKE)."
+    },
+    "german": {
+      "id": "1.4-003",
+      "groupId": "1.4",
+      "kind": "single",
+      "objectives": [
+        "1.4.1"
+      ],
+      "stem": "Das Konto der Support-App von Brightspoke darf Zeilen in der Tabelle rides lesen und hinzufügen, das Konto eines externen Dienstleisters darf die Tabelle payments aber nicht lesen. Wer verwaltet diese Berechtigungen in der Datenbank?",
+      "options": [
+        {
+          "text": "Datenanalyst",
+          "correct": false,
+          "rationale": "Analysten nutzen Daten, die ihnen bereitgestellt werden. Wer auf eine Transaktionsdatenbank zugreifen darf, legen sie nicht fest."
+        },
+        {
+          "text": "AI Engineer",
+          "correct": false,
+          "rationale": "AI Engineers bauen KI-gestützte Funktionen. Berechtigungen in Datenbanken verwalten sie nicht."
+        },
+        {
+          "text": "Data Engineer",
+          "correct": false,
+          "rationale": "Data Engineers bauen Pipelines und analytische Speicher. Wer auf die operative Datenbank zugreifen darf, verwalten sie nicht."
+        },
+        {
+          "text": "Datenbankadministrator",
+          "correct": true,
+          "rationale": "Benutzern den Zugriff auf Daten zu erlauben oder zu verweigern gehört zur Verwaltung der Datenbanksicherheit, und die liegt beim Datenbankadministrator."
+        }
+      ],
+      "explanation": "Die Sicherheit zu verwalten und den Zugriff auf Daten zu erlauben oder zu verweigern ist eine Kernaufgabe des Datenbankadministrators (database administrator), mit GRANT, DENY und REVOKE."
+    }
+  },
+  {
+    "english": {
+      "id": "1.4-004",
+      "groupId": "1.4",
+      "kind": "single",
+      "objectives": [
+        "1.4.1"
+      ],
+      "stem": "Riders complain that the Brightspoke app slows down at rush hour because a query on the rides database is slow. Which role is expected to tune the database so performance stays consistent?",
+      "options": [
+        {
+          "text": "Database administrator",
+          "correct": true,
+          "rationale": "Keeping databases up and running with consistent performance, and tuning them, is a database administrator duty."
+        },
+        {
+          "text": "Data analyst",
+          "correct": false,
+          "rationale": "Analysts build reports from data; tuning an operational database is not their job."
+        },
+        {
+          "text": "AI engineer",
+          "correct": false,
+          "rationale": "AI engineers build AI-powered features rather than tuning operational databases."
+        },
+        {
+          "text": "Data engineer",
+          "correct": false,
+          "rationale": "Data engineers focus on pipelines and analytical stores, not tuning the app's operational database."
+        }
+      ],
+      "explanation": "The database administrator is responsible for availability and performance of the database systems and tunes them to stay fast."
+    },
+    "german": {
+      "id": "1.4-004",
+      "groupId": "1.4",
+      "kind": "single",
+      "objectives": [
+        "1.4.1"
+      ],
+      "stem": "Kundinnen und Kunden beschweren sich, dass die Brightspoke-App zur Stoßzeit langsamer wird, weil eine Abfrage an die Fahrtendatenbank lange dauert. Welche Rolle soll die Datenbank so abstimmen, dass die Leistung gleichmäßig bleibt?",
+      "options": [
+        {
+          "text": "Datenbankadministrator",
+          "correct": true,
+          "rationale": "Datenbanken am Laufen zu halten, mit gleichmäßiger Leistung, und sie abzustimmen ist eine Aufgabe des Datenbankadministrators."
+        },
+        {
+          "text": "Datenanalyst",
+          "correct": false,
+          "rationale": "Analysten erstellen Berichte aus Daten. Eine operative Datenbank abzustimmen gehört nicht zu ihren Aufgaben."
+        },
+        {
+          "text": "AI Engineer",
+          "correct": false,
+          "rationale": "AI Engineers bauen KI-gestützte Funktionen, statt operative Datenbanken abzustimmen."
+        },
+        {
+          "text": "Data Engineer",
+          "correct": false,
+          "rationale": "Data Engineers befassen sich mit Pipelines und analytischen Speichern, nicht mit der Abstimmung der operativen Datenbank der App."
+        }
+      ],
+      "explanation": "Der Datenbankadministrator (database administrator) ist für Verfügbarkeit und Leistung der Datenbanksysteme zuständig und stimmt sie ab, damit sie schnell bleiben."
+    }
+  },
+  {
+    "english": {
+      "id": "1.4-005",
+      "groupId": "1.4",
+      "kind": "single",
+      "objectives": [
+        "1.4.1"
+      ],
+      "stem": "Priya Nair needs to provision a managed relational database to hold the transactional data of a line of business application. According to Microsoft's module, which Azure service does a database administrator typically manage for this?",
+      "options": [
+        {
+          "text": "Azure Data Factory",
+          "correct": false,
+          "rationale": "This service defines and schedules data pipelines, which is data engineer work, and it is not a transactional database."
+        },
+        {
+          "text": "Azure Stream Analytics",
+          "correct": false,
+          "rationale": "This captures streaming data for analytical stores or live visualization; it does not store transactional data."
+        },
+        {
+          "text": "Azure SQL Database",
+          "correct": true,
+          "rationale": "Database administrators typically provision Azure SQL services to support line of business applications that store transactional data."
+        },
+        {
+          "text": "Power BI",
+          "correct": false,
+          "rationale": "This is a reporting tool for analysts, not a database for transactional data."
+        }
+      ],
+      "explanation": "Database administrators typically provision Azure SQL services (Azure SQL Database, Azure SQL Managed Instance, SQL Server on a virtual machine) for transactional line of business applications.",
+      "services": [
+        "azure-sql-database"
+      ]
+    },
+    "german": {
+      "id": "1.4-005",
+      "groupId": "1.4",
+      "kind": "single",
+      "objectives": [
+        "1.4.1"
+      ],
+      "stem": "Priya Nair soll eine verwaltete relationale Datenbank bereitstellen, die die Transaktionsdaten einer Branchenanwendung aufnimmt. Welchen Azure-Dienst verwaltet ein Datenbankadministrator (database administrator) laut Microsoft-Modul dafür typischerweise?",
+      "options": [
+        {
+          "text": "Azure Data Factory",
+          "correct": false,
+          "rationale": "Dieser Dienst definiert und plant Pipelines. Das ist Aufgabe eines Data Engineers, und es ist keine Transaktionsdatenbank."
+        },
+        {
+          "text": "Azure Stream Analytics",
+          "correct": false,
+          "rationale": "Damit werden Streamingdaten für analytische Speicher oder Live-Visualisierungen erfasst. Transaktionsdaten speichert er nicht."
+        },
+        {
+          "text": "Azure SQL-Datenbank",
+          "correct": true,
+          "rationale": "Datenbankadministratoren stellen typischerweise Azure SQL-Dienste bereit, die Branchenanwendungen mit Transaktionsdaten unterstützen."
+        },
+        {
+          "text": "Power BI",
+          "correct": false,
+          "rationale": "Das ist ein Berichtswerkzeug für Analysten, keine Datenbank für Transaktionsdaten."
+        }
+      ],
+      "explanation": "Datenbankadministratoren stellen typischerweise Azure SQL-Dienste (Azure SQL-Datenbank, Azure SQL Managed Instance, SQL Server auf einem virtuellen Computer) für transaktionale Branchenanwendungen bereit.",
+      "services": [
+        "azure-sql-database"
+      ]
+    }
+  },
+  {
+    "english": {
+      "id": "1.4-006",
+      "groupId": "1.4",
+      "kind": "single",
+      "objectives": [
+        "1.4.1"
+      ],
+      "stem": "Which of the following responsibilities belongs to a database administrator?",
+      "options": [
+        {
+          "text": "Designing a dashboard that shows weekly rides per station",
+          "correct": false,
+          "rationale": "Designing reports and dashboards is data analyst work."
+        },
+        {
+          "text": "Defining and scheduling a pipeline that loads the lakehouse each night",
+          "correct": false,
+          "rationale": "Building and scheduling pipelines is data engineer work."
+        },
+        {
+          "text": "Working with stakeholders to define backup and recovery policies",
+          "correct": true,
+          "rationale": "Setting up policies, tools and processes for backup and recovery is a database administrator responsibility."
+        },
+        {
+          "text": "Enforcing data governance rules across every data store in the company",
+          "correct": false,
+          "rationale": "The module links enforcing data governance across the organization to data engineers, with Microsoft Purview."
+        }
+      ],
+      "explanation": "Database administrators handle availability, performance, backup and recovery, and security of databases."
+    },
+    "german": {
+      "id": "1.4-006",
+      "groupId": "1.4",
+      "kind": "single",
+      "objectives": [
+        "1.4.1"
+      ],
+      "stem": "Welche der folgenden Aufgaben gehört zu einem Datenbankadministrator (database administrator)?",
+      "options": [
+        {
+          "text": "Ein Dashboard gestalten, das die Fahrten pro Station und Woche zeigt",
+          "correct": false,
+          "rationale": "Berichte und Dashboards zu gestalten ist Arbeit eines Datenanalysten."
+        },
+        {
+          "text": "Eine Pipeline definieren und planen, die das Lakehouse jede Nacht lädt",
+          "correct": false,
+          "rationale": "Pipelines zu bauen und zu planen ist Arbeit eines Data Engineers."
+        },
+        {
+          "text": "Mit den Beteiligten Richtlinien für Sicherung und Wiederherstellung festlegen",
+          "correct": true,
+          "rationale": "Richtlinien, Werkzeuge und Abläufe für Sicherung und Wiederherstellung einzurichten ist Aufgabe eines Datenbankadministrators."
+        },
+        {
+          "text": "Regeln zur Data Governance für jeden Datenspeicher im Unternehmen durchsetzen",
+          "correct": false,
+          "rationale": "Das Modul ordnet die Durchsetzung der Data Governance im ganzen Unternehmen den Data Engineers zu, mit Microsoft Purview."
+        }
+      ],
+      "explanation": "Datenbankadministratoren kümmern sich um Verfügbarkeit, Leistung, Sicherung und Wiederherstellung sowie die Sicherheit von Datenbanken."
+    }
+  },
+  {
+    "english": {
+      "id": "1.4-007",
+      "groupId": "1.4",
+      "kind": "single",
+      "objectives": [
+        "1.4.1"
+      ],
+      "stem": "The Brightspoke route planner uses Azure Database for PostgreSQL to store transactional data. Which role typically provisions and manages this service?",
+      "options": [
+        {
+          "text": "Database administrator",
+          "correct": true,
+          "rationale": "Database administrators manage open-source relational databases such as Azure Database for PostgreSQL for transactional applications."
+        },
+        {
+          "text": "Data analyst",
+          "correct": false,
+          "rationale": "Analysts query data to produce insights; they do not typically provision the databases that run applications."
+        },
+        {
+          "text": "Data engineer",
+          "correct": false,
+          "rationale": "Data engineers may read from the database as a source for pipelines but do not usually provision it."
+        },
+        {
+          "text": "AI engineer",
+          "correct": false,
+          "rationale": "AI engineers build AI-powered features and do not usually provision application databases."
+        }
+      ],
+      "explanation": "Database administrators manage Azure SQL and also the open-source relational services, Azure Database for MySQL and Azure Database for PostgreSQL.",
+      "services": [
+        "azure-database-for-postgresql"
+      ]
+    },
+    "german": {
+      "id": "1.4-007",
+      "groupId": "1.4",
+      "kind": "single",
+      "objectives": [
+        "1.4.1"
+      ],
+      "stem": "Die Routenplanung von Brightspoke speichert ihre Transaktionsdaten in Azure Database for PostgreSQL. Welche Rolle stellt diesen Dienst typischerweise bereit und verwaltet ihn?",
+      "options": [
+        {
+          "text": "Datenbankadministrator",
+          "correct": true,
+          "rationale": "Datenbankadministratoren verwalten relationale Open-Source-Datenbanken wie Azure Database for PostgreSQL für transaktionale Anwendungen."
+        },
+        {
+          "text": "Datenanalyst",
+          "correct": false,
+          "rationale": "Analysten fragen Daten ab, um Erkenntnisse zu gewinnen. Die Datenbanken, in denen Anwendungen laufen, stellen sie typischerweise nicht bereit."
+        },
+        {
+          "text": "Data Engineer",
+          "correct": false,
+          "rationale": "Data Engineers lesen aus der Datenbank vielleicht als Quelle für Pipelines, stellen sie aber meist nicht bereit."
+        },
+        {
+          "text": "AI Engineer",
+          "correct": false,
+          "rationale": "AI Engineers bauen KI-gestützte Funktionen und stellen Anwendungsdatenbanken meist nicht bereit."
+        }
+      ],
+      "explanation": "Datenbankadministratoren (database administrators) verwalten Azure SQL und auch die relationalen Open-Source-Dienste Azure Database for MySQL und Azure Database for PostgreSQL.",
+      "services": [
+        "azure-database-for-postgresql"
+      ]
+    }
+  },
+  {
+    "english": {
+      "id": "1.4-008",
+      "groupId": "1.4",
+      "kind": "single",
+      "objectives": [
+        "1.4.1"
+      ],
+      "stem": "According to the Microsoft module, how do AI tools affect the work of a database administrator?",
+      "options": [
+        {
+          "text": "They take over the role entirely, so no administrator is needed",
+          "correct": false,
+          "rationale": "The module says the role still depends on the administrator's judgment and expertise."
+        },
+        {
+          "text": "They are used only by data analysts and never by administrators",
+          "correct": false,
+          "rationale": "The module describes AI tools helping administrators as well."
+        },
+        {
+          "text": "They replace backups, because an AI tool can always reconstruct lost data",
+          "correct": false,
+          "rationale": "Backup and recovery plans remain an administrator responsibility; AI tools do not replace them."
+        },
+        {
+          "text": "They can help troubleshoot performance problems and draft queries, but the role still relies on the administrator's judgment and expertise",
+          "correct": true,
+          "rationale": "The module says AI tools help, but the role still depends on the administrator's judgment."
+        }
+      ],
+      "explanation": "AI tools help database administrators troubleshoot performance issues and draft queries from plain-language requests, while judgment and expertise stay with the person."
+    },
+    "german": {
+      "id": "1.4-008",
+      "groupId": "1.4",
+      "kind": "single",
+      "objectives": [
+        "1.4.1"
+      ],
+      "stem": "Wie wirken sich KI-Werkzeuge laut Microsoft-Modul auf die Arbeit eines Datenbankadministrators (database administrator) aus?",
+      "options": [
+        {
+          "text": "Sie übernehmen die Rolle vollständig, sodass kein Administrator mehr nötig ist",
+          "correct": false,
+          "rationale": "Laut Modul hängt die Rolle weiterhin vom Urteilsvermögen und der Erfahrung des Administrators ab."
+        },
+        {
+          "text": "Nur Datenanalysten nutzen sie, Administratoren nie",
+          "correct": false,
+          "rationale": "Laut Modul unterstützen KI-Werkzeuge auch Administratoren."
+        },
+        {
+          "text": "Sie ersetzen Sicherungen, weil ein KI-Werkzeug verlorene Daten immer rekonstruieren kann",
+          "correct": false,
+          "rationale": "Sicherungs- und Wiederherstellungspläne bleiben Aufgabe des Administrators. KI-Werkzeuge ersetzen sie nicht."
+        },
+        {
+          "text": "Sie helfen bei der Fehlersuche bei Leistungsproblemen und beim Entwurf von Abfragen, doch die Rolle braucht weiter das Urteilsvermögen und die Erfahrung des Administrators",
+          "correct": true,
+          "rationale": "Laut Modul helfen KI-Werkzeuge, aber die Rolle hängt weiterhin vom Urteilsvermögen des Administrators ab."
+        }
+      ],
+      "explanation": "KI-Werkzeuge helfen Datenbankadministratoren, Leistungsprobleme zu untersuchen und aus Anfragen in einfacher Sprache Abfragen zu entwerfen. Urteilsvermögen und Erfahrung bleiben bei der Person."
+    }
+  },
+  {
+    "english": {
+      "id": "1.4-009",
+      "groupId": "1.4",
+      "kind": "single",
+      "objectives": [
+        "1.4.2"
+      ],
+      "stem": "Brightspoke needs a nightly process that copies rides and payments out of the operational database, cleans the data and loads it into the lakehouse. Which role designs and builds this?",
+      "options": [
+        {
+          "text": "Database administrator",
+          "correct": false,
+          "rationale": "Database administrators keep the operational database running and safe; they do not typically build the pipelines that copy its data."
+        },
+        {
+          "text": "Data engineer",
+          "correct": true,
+          "rationale": "Data engineers design and implement data ingestion pipelines and the cleansing and transformation activities."
+        },
+        {
+          "text": "Data analyst",
+          "correct": false,
+          "rationale": "Data analysts use the prepared data to build reports rather than building the ingestion pipelines."
+        },
+        {
+          "text": "AI engineer",
+          "correct": false,
+          "rationale": "An AI engineer builds AI-powered features, not the ingestion pipelines."
+        }
+      ],
+      "explanation": "Data engineers build data ingestion pipelines, cleansing and transformation steps, and the stores that analytics uses."
+    },
+    "german": {
+      "id": "1.4-009",
+      "groupId": "1.4",
+      "kind": "single",
+      "objectives": [
+        "1.4.2"
+      ],
+      "stem": "Brightspoke braucht einen nächtlichen Ablauf, der Fahrten und Zahlungen aus der operativen Datenbank kopiert, die Daten bereinigt und in das Lakehouse lädt. Welche Rolle entwirft und baut ihn?",
+      "options": [
+        {
+          "text": "Datenbankadministrator",
+          "correct": false,
+          "rationale": "Datenbankadministratoren halten die operative Datenbank am Laufen und sicher. Die Pipelines, die ihre Daten kopieren, bauen sie typischerweise nicht."
+        },
+        {
+          "text": "Data Engineer",
+          "correct": true,
+          "rationale": "Data Engineers entwerfen und implementieren Pipelines zur Datenerfassung sowie die Aktivitäten zum Bereinigen und Transformieren."
+        },
+        {
+          "text": "Datenanalyst",
+          "correct": false,
+          "rationale": "Datenanalysten nutzen die aufbereiteten Daten für Berichte, statt die Pipelines zur Datenerfassung zu bauen."
+        },
+        {
+          "text": "AI Engineer",
+          "correct": false,
+          "rationale": "Ein AI Engineer baut KI-gestützte Funktionen, aber keine Pipelines zur Datenerfassung."
+        }
+      ],
+      "explanation": "Data Engineers bauen Pipelines zur Datenerfassung, Schritte zum Bereinigen und Transformieren und die Speicher, die die Analyse nutzt. Auf Englisch heißt die Rolle data engineer."
+    }
+  },
+  {
+    "english": {
+      "id": "1.4-010",
+      "groupId": "1.4",
+      "kind": "single",
+      "objectives": [
+        "1.4.2"
+      ],
+      "stem": "The morning load of ride data into Brightspoke's warehouse sometimes finishes late. Which role owns the management and monitoring of the pipelines so loads perform as expected?",
+      "options": [
+        {
+          "text": "Data engineer",
+          "correct": true,
+          "rationale": "Managing and monitoring pipelines so data loads perform as expected is a data engineer responsibility."
+        },
+        {
+          "text": "Database administrator",
+          "correct": false,
+          "rationale": "Database administrators look after the operational databases, not the pipelines that load analytical stores."
+        },
+        {
+          "text": "Data analyst",
+          "correct": false,
+          "rationale": "Data analysts consume the loaded data; they do not normally manage the pipelines."
+        },
+        {
+          "text": "AI engineer",
+          "correct": false,
+          "rationale": "AI engineers focus on AI-powered features, not on operating data pipelines."
+        }
+      ],
+      "explanation": "Data engineers also own the management and monitoring of the pipelines."
+    },
+    "german": {
+      "id": "1.4-010",
+      "groupId": "1.4",
+      "kind": "single",
+      "objectives": [
+        "1.4.2"
+      ],
+      "stem": "Das morgendliche Laden der Fahrtdaten in das Warehouse von Brightspoke wird manchmal erst spät fertig. Welche Rolle verantwortet die Verwaltung und Überwachung der Pipelines, damit Ladevorgänge wie erwartet laufen?",
+      "options": [
+        {
+          "text": "Data Engineer",
+          "correct": true,
+          "rationale": "Pipelines so zu verwalten und zu überwachen, dass Ladevorgänge wie erwartet laufen, ist Aufgabe eines Data Engineers."
+        },
+        {
+          "text": "Datenbankadministrator",
+          "correct": false,
+          "rationale": "Datenbankadministratoren betreuen die operativen Datenbanken, nicht die Pipelines, die analytische Speicher laden."
+        },
+        {
+          "text": "Datenanalyst",
+          "correct": false,
+          "rationale": "Datenanalysten nutzen die geladenen Daten. Die Pipelines verwalten sie normalerweise nicht."
+        },
+        {
+          "text": "AI Engineer",
+          "correct": false,
+          "rationale": "AI Engineers befassen sich mit KI-gestützten Funktionen, nicht mit dem Betrieb von Pipelines."
+        }
+      ],
+      "explanation": "Data Engineers (auf Englisch data engineers) verantworten auch die Verwaltung und Überwachung der Pipelines."
+    }
+  },
+  {
+    "english": {
+      "id": "1.4-011",
+      "groupId": "1.4",
+      "kind": "single",
+      "objectives": [
+        "1.4.2"
+      ],
+      "stem": "Tomás Herrera needs to define and schedule pipelines that transfer and transform data, such as an ETL solution that fills an analytical store from transactional systems. Which service does the module link to this task?",
+      "options": [
+        {
+          "text": "Power BI",
+          "correct": false,
+          "rationale": "This is used to build interactive reports and dashboards, not to schedule data pipelines."
+        },
+        {
+          "text": "Azure SQL Database",
+          "correct": false,
+          "rationale": "This stores transactional data; it is a source for pipelines rather than a pipeline service."
+        },
+        {
+          "text": "Azure Data Factory",
+          "correct": true,
+          "rationale": "Data engineers use it to define and schedule pipelines that transfer and transform data."
+        },
+        {
+          "text": "Azure Data Explorer",
+          "correct": false,
+          "rationale": "This is used to query timestamped data such as logs and telemetry, not to define data pipelines."
+        }
+      ],
+      "explanation": "Azure Data Factory defines and schedules pipelines. The same capability is built into Fabric as Fabric Data Factory.",
+      "services": [
+        "azure-data-factory"
+      ]
+    },
+    "german": {
+      "id": "1.4-011",
+      "groupId": "1.4",
+      "kind": "single",
+      "objectives": [
+        "1.4.2"
+      ],
+      "stem": "Tomás Herrera soll Pipelines definieren und planen, die Daten übertragen und transformieren, etwa eine ETL-Lösung, die einen analytischen Speicher aus transaktionalen Systemen füllt. Welchen Dienst ordnet das Modul dieser Aufgabe zu?",
+      "options": [
+        {
+          "text": "Power BI",
+          "correct": false,
+          "rationale": "Damit werden interaktive Berichte und Dashboards erstellt, keine Pipelines geplant."
+        },
+        {
+          "text": "Azure SQL-Datenbank",
+          "correct": false,
+          "rationale": "Sie speichert Transaktionsdaten und ist eher eine Quelle für Pipelines als ein Pipeline-Dienst."
+        },
+        {
+          "text": "Azure Data Factory",
+          "correct": true,
+          "rationale": "Data Engineers definieren und planen damit Pipelines, die Daten übertragen und transformieren."
+        },
+        {
+          "text": "Azure Data Explorer",
+          "correct": false,
+          "rationale": "Damit werden Daten mit Zeitstempel wie Protokolle und Telemetrie abgefragt, keine Datenpipelines definiert."
+        }
+      ],
+      "explanation": "Azure Data Factory definiert und plant Pipelines. Dieselbe Funktion ist in Fabric als Fabric Data Factory enthalten.",
+      "services": [
+        "azure-data-factory"
+      ]
+    }
+  },
+  {
+    "english": {
+      "id": "1.4-012",
+      "groupId": "1.4",
+      "kind": "single",
+      "objectives": [
+        "1.4.2"
+      ],
+      "stem": "Brightspoke wants a data lake in which files can be organized in folders. According to the module, which Azure service do data engineers use to host data lakes, using blob storage with a hierarchical namespace?",
+      "options": [
+        {
+          "text": "Azure SQL Managed Instance",
+          "correct": false,
+          "rationale": "This is a relational database service for transactional data, not a host for file-based data lakes."
+        },
+        {
+          "text": "Azure Storage",
+          "correct": true,
+          "rationale": "Azure Storage hosts data lakes, using blob storage with a hierarchical namespace so files can be organized in folders."
+        },
+        {
+          "text": "Power BI",
+          "correct": false,
+          "rationale": "This builds reports and dashboards; it does not host data lakes."
+        },
+        {
+          "text": "Azure Database for MySQL",
+          "correct": false,
+          "rationale": "This is a relational database for transactional applications, not storage for lake files."
+        }
+      ],
+      "explanation": "Data engineers use Azure Storage (blob storage with a hierarchical namespace) to host data lakes.",
+      "services": [
+        "azure-storage",
+        "azure-data-lake-storage"
+      ]
+    },
+    "german": {
+      "id": "1.4-012",
+      "groupId": "1.4",
+      "kind": "single",
+      "objectives": [
+        "1.4.2"
+      ],
+      "stem": "Brightspoke möchte einen Data Lake, in dem sich Dateien in Ordnern ordnen lassen. Welchen Azure-Dienst nutzen Data Engineers laut Modul, um Data Lakes mit Blob Storage und einem hierarchischen Namespace zu hosten?",
+      "options": [
+        {
+          "text": "Azure SQL Managed Instance",
+          "correct": false,
+          "rationale": "Das ist ein relationaler Datenbankdienst für Transaktionsdaten, kein Host für dateibasierte Data Lakes."
+        },
+        {
+          "text": "Azure Storage",
+          "correct": true,
+          "rationale": "Azure Storage hostet Data Lakes mit Blob Storage und einem hierarchischen Namespace, sodass sich Dateien in Ordnern ordnen lassen."
+        },
+        {
+          "text": "Power BI",
+          "correct": false,
+          "rationale": "Damit werden Berichte und Dashboards erstellt, Data Lakes hostet es nicht."
+        },
+        {
+          "text": "Azure Database for MySQL",
+          "correct": false,
+          "rationale": "Das ist eine relationale Datenbank für transaktionale Anwendungen, kein Speicher für Lake-Dateien."
+        }
+      ],
+      "explanation": "Data Engineers nutzen Azure Storage (Blob Storage mit hierarchischem Namespace), um Data Lakes zu hosten.",
+      "services": [
+        "azure-storage",
+        "azure-data-lake-storage"
+      ]
+    }
+  },
+  {
+    "english": {
+      "id": "1.4-013",
+      "groupId": "1.4",
+      "kind": "single",
+      "objectives": [
+        "1.4.2"
+      ],
+      "stem": "Brightspoke must enforce data governance across the organization and protect the integrity of the data used for analytics. Which service does the module link to data engineers for this?",
+      "options": [
+        {
+          "text": "Azure Stream Analytics",
+          "correct": false,
+          "rationale": "This captures streaming data for analytics; it is not a governance tool."
+        },
+        {
+          "text": "Azure Databricks",
+          "correct": false,
+          "rationale": "This is used for Spark-based analytical stores and notebooks, not to enforce data governance."
+        },
+        {
+          "text": "Power BI",
+          "correct": false,
+          "rationale": "This is for building reports and dashboards, not for governing data."
+        },
+        {
+          "text": "Microsoft Purview",
+          "correct": true,
+          "rationale": "Data engineers use Purview to enforce data governance across the organization."
+        }
+      ],
+      "explanation": "Microsoft Purview enforces data governance across the organization and protects the integrity of data used for analytics.",
+      "services": [
+        "microsoft-purview"
+      ]
+    },
+    "german": {
+      "id": "1.4-013",
+      "groupId": "1.4",
+      "kind": "single",
+      "objectives": [
+        "1.4.2"
+      ],
+      "stem": "Brightspoke muss die Data Governance im ganzen Unternehmen durchsetzen und die Integrität der Daten schützen, die für Analysen verwendet werden. Welchen Dienst ordnet das Modul dafür den Data Engineers zu?",
+      "options": [
+        {
+          "text": "Azure Stream Analytics",
+          "correct": false,
+          "rationale": "Damit werden Streamingdaten für Analysen erfasst. Es ist kein Governance-Werkzeug."
+        },
+        {
+          "text": "Azure Databricks",
+          "correct": false,
+          "rationale": "Es dient für Spark-basierte analytische Speicher und Notebooks, nicht zur Durchsetzung von Data Governance."
+        },
+        {
+          "text": "Power BI",
+          "correct": false,
+          "rationale": "Damit werden Berichte und Dashboards erstellt, Daten werden damit nicht gesteuert."
+        },
+        {
+          "text": "Microsoft Purview",
+          "correct": true,
+          "rationale": "Data Engineers setzen mit Purview die Data Governance im ganzen Unternehmen durch."
+        }
+      ],
+      "explanation": "Microsoft Purview setzt die Data Governance im ganzen Unternehmen durch und schützt die Integrität der Daten, die für Analysen verwendet werden.",
+      "services": [
+        "microsoft-purview"
+      ]
+    }
+  },
+  {
+    "english": {
+      "id": "1.4-014",
+      "groupId": "1.4",
+      "kind": "single",
+      "objectives": [
+        "1.4.2"
+      ],
+      "stem": "Bike and dock sensors send telemetry as a stream. Tomás Herrera needs a service to capture this streaming data for an analytical store or live visualization. Which service does the module link to data engineers for this?",
+      "options": [
+        {
+          "text": "Azure Files",
+          "correct": false,
+          "rationale": "This provides file shares for shared documents; it does not process streams."
+        },
+        {
+          "text": "Azure Database for PostgreSQL",
+          "correct": false,
+          "rationale": "This is a transactional relational database, not a service for capturing streams."
+        },
+        {
+          "text": "Microsoft Purview",
+          "correct": false,
+          "rationale": "This enforces governance and does not capture streaming data."
+        },
+        {
+          "text": "Azure Stream Analytics",
+          "correct": true,
+          "rationale": "It captures streaming data for an analytical store or live visualization."
+        }
+      ],
+      "explanation": "Azure Stream Analytics is how data engineers capture streaming data for an analytical store or for live visualization.",
+      "services": [
+        "azure-stream-analytics"
+      ]
+    },
+    "german": {
+      "id": "1.4-014",
+      "groupId": "1.4",
+      "kind": "single",
+      "objectives": [
+        "1.4.2"
+      ],
+      "stem": "E-Bikes und Docks von Brightspoke senden Telemetrie als Datenstrom. Tomás Herrera braucht einen Dienst, der diese Streamingdaten für einen analytischen Speicher oder eine Live-Visualisierung erfasst. Welchen Dienst ordnet das Modul dafür den Data Engineers zu?",
+      "options": [
+        {
+          "text": "Azure Files",
+          "correct": false,
+          "rationale": "Er stellt Dateifreigaben für gemeinsam genutzte Dokumente bereit und verarbeitet keine Datenströme."
+        },
+        {
+          "text": "Azure Database for PostgreSQL",
+          "correct": false,
+          "rationale": "Das ist eine relationale Transaktionsdatenbank, kein Dienst zum Erfassen von Datenströmen."
+        },
+        {
+          "text": "Microsoft Purview",
+          "correct": false,
+          "rationale": "Er setzt Governance durch und erfasst keine Streamingdaten."
+        },
+        {
+          "text": "Azure Stream Analytics",
+          "correct": true,
+          "rationale": "Er erfasst Streamingdaten für einen analytischen Speicher oder eine Live-Visualisierung."
+        }
+      ],
+      "explanation": "Mit Azure Stream Analytics erfassen Data Engineers Streamingdaten für einen analytischen Speicher oder für eine Live-Visualisierung.",
+      "services": [
+        "azure-stream-analytics"
+      ]
+    }
+  },
+  {
+    "english": {
+      "id": "1.4-015",
+      "groupId": "1.4",
+      "kind": "single",
+      "objectives": [
+        "1.4.2"
+      ],
+      "stem": "Tomás Herrera's team already has strong Apache Spark skills and wants to reuse them to create analytical data stores. Which Azure service does the module link to this?",
+      "options": [
+        {
+          "text": "Azure Table storage",
+          "correct": false,
+          "rationale": "This is a NoSQL key-value store and does not provide Spark for building analytical stores."
+        },
+        {
+          "text": "Azure Databricks",
+          "correct": true,
+          "rationale": "Data engineers use Azure Databricks to reuse their Spark skills to create analytical data stores."
+        },
+        {
+          "text": "Azure SQL Database",
+          "correct": false,
+          "rationale": "This is a transactional relational database, not a Spark platform."
+        },
+        {
+          "text": "Power BI",
+          "correct": false,
+          "rationale": "This is a reporting tool, not a Spark platform for building data stores."
+        }
+      ],
+      "explanation": "Azure Databricks lets data engineers reuse Spark skills to create analytical data stores.",
+      "services": [
+        "azure-databricks"
+      ]
+    },
+    "german": {
+      "id": "1.4-015",
+      "groupId": "1.4",
+      "kind": "single",
+      "objectives": [
+        "1.4.2"
+      ],
+      "stem": "Das Team von Tomás Herrera hat bereits fundierte Apache Spark-Kenntnisse und möchte sie nutzen, um analytische Datenspeicher zu erstellen. Welchen Azure-Dienst ordnet das Modul dafür zu?",
+      "options": [
+        {
+          "text": "Azure Table Storage",
+          "correct": false,
+          "rationale": "Das ist ein NoSQL-Schlüssel-Wert-Speicher (key-value store) und bietet kein Spark, um analytische Speicher zu bauen."
+        },
+        {
+          "text": "Azure Databricks",
+          "correct": true,
+          "rationale": "Data Engineers nutzen Azure Databricks, um ihre Spark-Kenntnisse für analytische Datenspeicher einzusetzen."
+        },
+        {
+          "text": "Azure SQL-Datenbank",
+          "correct": false,
+          "rationale": "Das ist eine relationale Transaktionsdatenbank und keine Spark-Plattform."
+        },
+        {
+          "text": "Power BI",
+          "correct": false,
+          "rationale": "Das ist ein Berichtswerkzeug und keine Spark-Plattform, um Datenspeicher zu bauen."
+        }
+      ],
+      "explanation": "Mit Azure Databricks können Data Engineers ihre Spark-Kenntnisse nutzen, um analytische Datenspeicher zu erstellen.",
+      "services": [
+        "azure-databricks"
+      ]
+    }
+  },
+  {
+    "english": {
+      "id": "1.4-016",
+      "groupId": "1.4",
+      "kind": "single",
+      "objectives": [
+        "1.4.2"
+      ],
+      "stem": "Brightspoke wants one platform that provides ingestion pipelines, warehouses, real-time analytics and BI, with all data stored in OneLake. Which service fits this description of a data engineer's work?",
+      "options": [
+        {
+          "text": "Azure Files",
+          "correct": false,
+          "rationale": "This offers shared file shares and has no pipelines, warehouses or OneLake storage."
+        },
+        {
+          "text": "Azure SQL Managed Instance",
+          "correct": false,
+          "rationale": "This is a relational database service, not a unified analytics platform stored in OneLake."
+        },
+        {
+          "text": "Microsoft Fabric",
+          "correct": true,
+          "rationale": "Fabric offers a unified analytics solution with pipelines, warehouses, real-time analytics and BI stored in OneLake."
+        },
+        {
+          "text": "Azure Cosmos DB",
+          "correct": false,
+          "rationale": "This is an operational NoSQL database service and does not store data in OneLake."
+        }
+      ],
+      "explanation": "Microsoft Fabric lets data engineers build a unified analytics solution with ingestion pipelines, warehouses, real-time analytics and BI, all stored in OneLake.",
+      "services": [
+        "microsoft-fabric",
+        "onelake"
+      ]
+    },
+    "german": {
+      "id": "1.4-016",
+      "groupId": "1.4",
+      "kind": "single",
+      "objectives": [
+        "1.4.2"
+      ],
+      "stem": "Brightspoke wünscht sich eine Plattform mit Pipelines zur Datenerfassung, Warehouses, Echtzeitanalysen und BI, bei der alle Daten in OneLake liegen. Welcher Dienst passt zu dieser Beschreibung der Arbeit eines Data Engineers?",
+      "options": [
+        {
+          "text": "Azure Files",
+          "correct": false,
+          "rationale": "Er bietet Dateifreigaben, aber keine Pipelines, Warehouses oder Speicherung in OneLake."
+        },
+        {
+          "text": "Azure SQL Managed Instance",
+          "correct": false,
+          "rationale": "Das ist ein relationaler Datenbankdienst und keine einheitliche Analyseplattform mit Speicherung in OneLake."
+        },
+        {
+          "text": "Microsoft Fabric",
+          "correct": true,
+          "rationale": "Fabric bietet eine einheitliche Analyselösung mit Pipelines, Warehouses, Echtzeitanalysen und BI, gespeichert in OneLake."
+        },
+        {
+          "text": "Azure Cosmos DB",
+          "correct": false,
+          "rationale": "Das ist ein operativer NoSQL-Datenbankdienst, der Daten nicht in OneLake speichert."
+        }
+      ],
+      "explanation": "Mit Microsoft Fabric bauen Data Engineers eine einheitliche Analyselösung mit Pipelines zur Datenerfassung, Warehouses, Echtzeitanalysen und BI, alles in OneLake gespeichert.",
+      "services": [
+        "microsoft-fabric",
+        "onelake"
+      ]
+    }
+  },
+  {
+    "english": {
+      "id": "1.4-017",
+      "groupId": "1.4",
+      "kind": "single",
+      "objectives": [
+        "1.4.2"
+      ],
+      "stem": "Brightspoke needs someone to identify data governance rules and to make sure data privacy is maintained across stores that span on-premises systems and the cloud. Which role does the module give this responsibility to?",
+      "options": [
+        {
+          "text": "Data engineer",
+          "correct": true,
+          "rationale": "Data engineers integrate data across the organization, identify governance rules and keep data privacy maintained."
+        },
+        {
+          "text": "Data analyst",
+          "correct": false,
+          "rationale": "Analysts use data to find insights; they do not own governance and privacy across data stores."
+        },
+        {
+          "text": "Database administrator",
+          "correct": false,
+          "rationale": "Database administrators secure their databases, but the module gives cross-organization integration, governance and privacy to data engineers."
+        },
+        {
+          "text": "AI engineer",
+          "correct": false,
+          "rationale": "AI engineers build AI-powered features and are not the role the module names for data governance."
+        }
+      ],
+      "explanation": "Data engineers handle integration across the organization, including identifying data governance rules, and maintain data privacy in the cloud and across hybrid stores."
+    },
+    "german": {
+      "id": "1.4-017",
+      "groupId": "1.4",
+      "kind": "single",
+      "objectives": [
+        "1.4.2"
+      ],
+      "stem": "Brightspoke braucht jemanden, der Regeln zur Data Governance festlegt und dafür sorgt, dass der Datenschutz in Speichern gewahrt bleibt, die lokale Systeme und die Cloud umfassen. Welcher Rolle weist das Modul diese Verantwortung zu?",
+      "options": [
+        {
+          "text": "Data Engineer",
+          "correct": true,
+          "rationale": "Data Engineers integrieren Daten im ganzen Unternehmen, legen Governance-Regeln fest und sorgen dafür, dass der Datenschutz gewahrt bleibt."
+        },
+        {
+          "text": "Datenanalyst",
+          "correct": false,
+          "rationale": "Analysten nutzen Daten, um Erkenntnisse zu gewinnen. Governance und Datenschutz über Datenspeicher hinweg verantworten sie nicht."
+        },
+        {
+          "text": "Datenbankadministrator",
+          "correct": false,
+          "rationale": "Datenbankadministratoren sichern ihre Datenbanken, aber Integration im ganzen Unternehmen, Governance und Datenschutz weist das Modul den Data Engineers zu."
+        },
+        {
+          "text": "AI Engineer",
+          "correct": false,
+          "rationale": "AI Engineers bauen KI-gestützte Funktionen. Für Data Governance nennt das Modul sie nicht."
+        }
+      ],
+      "explanation": "Data Engineers kümmern sich um die Integration im ganzen Unternehmen, auch darum, Regeln zur Data Governance festzulegen, und wahren den Datenschutz in der Cloud und über Hybridspeicher hinweg."
+    }
+  },
+  {
+    "english": {
+      "id": "1.4-018",
+      "groupId": "1.4",
+      "kind": "single",
+      "objectives": [
+        "1.4.3"
+      ],
+      "stem": "The operations manager asks whether rain affects weekday ridership. Which role explores the ride data to find trends and relationships like this?",
+      "options": [
+        {
+          "text": "Database administrator",
+          "correct": false,
+          "rationale": "Database administrators keep databases available and secure; they are not the role that explores data for trends."
+        },
+        {
+          "text": "Data engineer",
+          "correct": false,
+          "rationale": "Data engineers prepare and move data; the exploration for insight belongs to analysts."
+        },
+        {
+          "text": "Data analyst",
+          "correct": true,
+          "rationale": "Data analysts explore data to find trends and relationships and turn them into insights."
+        },
+        {
+          "text": "AI engineer",
+          "correct": false,
+          "rationale": "An AI engineer builds AI-powered features rather than exploring business data for trends."
+        }
+      ],
+      "explanation": "Data analysts explore data to find trends and relationships, then deliver the insights through reports and visualizations."
+    },
+    "german": {
+      "id": "1.4-018",
+      "groupId": "1.4",
+      "kind": "single",
+      "objectives": [
+        "1.4.3"
+      ],
+      "stem": "Die Betriebsleitung fragt, ob Regen die Fahrten an Werktagen beeinflusst. Welche Rolle untersucht die Fahrtdaten, um Trends und Zusammenhänge wie diesen zu finden?",
+      "options": [
+        {
+          "text": "Datenbankadministrator",
+          "correct": false,
+          "rationale": "Datenbankadministratoren halten Datenbanken verfügbar und sicher. Daten auf Trends zu untersuchen gehört nicht zu ihrer Rolle."
+        },
+        {
+          "text": "Data Engineer",
+          "correct": false,
+          "rationale": "Data Engineers bereiten Daten auf und bewegen sie. Die Untersuchung auf Erkenntnisse ist Sache der Analysten."
+        },
+        {
+          "text": "Datenanalyst",
+          "correct": true,
+          "rationale": "Datenanalysten untersuchen Daten, um Trends und Zusammenhänge zu finden, und machen daraus Erkenntnisse."
+        },
+        {
+          "text": "AI Engineer",
+          "correct": false,
+          "rationale": "Ein AI Engineer baut KI-gestützte Funktionen, statt Geschäftsdaten auf Trends zu untersuchen."
+        }
+      ],
+      "explanation": "Datenanalysten (data analysts) untersuchen Daten, um Trends und Zusammenhänge zu finden, und liefern die Erkenntnisse dann über Berichte und Visualisierungen."
+    }
+  },
+  {
+    "english": {
+      "id": "1.4-019",
+      "groupId": "1.4",
+      "kind": "single",
+      "objectives": [
+        "1.4.3"
+      ],
+      "stem": "The city council wants a report that shows ride numbers per district over the summer. Who designs and builds the report from the prepared warehouse data?",
+      "options": [
+        {
+          "text": "Data analyst",
+          "correct": true,
+          "rationale": "Delivering insights through reports and visualizations is the data analyst's job."
+        },
+        {
+          "text": "Data engineer",
+          "correct": false,
+          "rationale": "The data engineer prepares the tables the report is built on, but does not typically design the report."
+        },
+        {
+          "text": "AI engineer",
+          "correct": false,
+          "rationale": "An AI engineer builds AI-powered features and is not the role that builds business reports."
+        },
+        {
+          "text": "Database administrator",
+          "correct": false,
+          "rationale": "A database administrator runs the operational database rather than building reports from the warehouse."
+        }
+      ],
+      "explanation": "Data analysts build the analytical models, reports and dashboards that turn data into business insights."
+    },
+    "german": {
+      "id": "1.4-019",
+      "groupId": "1.4",
+      "kind": "single",
+      "objectives": [
+        "1.4.3"
+      ],
+      "stem": "Der Stadtrat möchte einen Bericht, der die Fahrtzahlen pro Bezirk über den Sommer zeigt. Wer entwirft und erstellt den Bericht aus den aufbereiteten Warehouse-Daten?",
+      "options": [
+        {
+          "text": "Datenanalyst",
+          "correct": true,
+          "rationale": "Erkenntnisse über Berichte und Visualisierungen zu liefern ist Aufgabe des Datenanalysten."
+        },
+        {
+          "text": "Data Engineer",
+          "correct": false,
+          "rationale": "Der Data Engineer bereitet die Tabellen vor, auf denen der Bericht aufbaut, entwirft den Bericht aber typischerweise nicht."
+        },
+        {
+          "text": "AI Engineer",
+          "correct": false,
+          "rationale": "Ein AI Engineer baut KI-gestützte Funktionen und erstellt keine Geschäftsberichte."
+        },
+        {
+          "text": "Datenbankadministrator",
+          "correct": false,
+          "rationale": "Ein Datenbankadministrator betreut die operative Datenbank, statt Berichte aus dem Warehouse zu erstellen."
+        }
+      ],
+      "explanation": "Datenanalysten (data analysts) bauen die analytischen Modelle, Berichte und Dashboards, die Daten in Geschäftserkenntnisse verwandeln."
+    }
+  },
+  {
+    "english": {
+      "id": "1.4-020",
+      "groupId": "1.4",
+      "kind": "single",
+      "objectives": [
+        "1.4.3"
+      ],
+      "stem": "Mei Lin needs a service to connect to the ride data sources, build interactive reports and dashboards, and share the insights. Which service does the module link to data analysts for this?",
+      "options": [
+        {
+          "text": "Azure Data Factory",
+          "correct": false,
+          "rationale": "This is used to define and schedule data pipelines, not to build reports."
+        },
+        {
+          "text": "Power BI",
+          "correct": true,
+          "rationale": "Power BI connects to data sources, builds interactive reports and dashboards, and shares insights."
+        },
+        {
+          "text": "Azure Storage",
+          "correct": false,
+          "rationale": "This hosts data lakes and other storage; it does not build reports and dashboards."
+        },
+        {
+          "text": "Microsoft Purview",
+          "correct": false,
+          "rationale": "This enforces data governance rather than building reports and dashboards."
+        }
+      ],
+      "explanation": "Power BI works through semantic models, is built into Fabric, and is the data analyst's main service for reports and dashboards.",
+      "services": [
+        "power-bi"
+      ]
+    },
+    "german": {
+      "id": "1.4-020",
+      "groupId": "1.4",
+      "kind": "single",
+      "objectives": [
+        "1.4.3"
+      ],
+      "stem": "Mei Lin braucht einen Dienst, der sich mit den Fahrtdatenquellen verbindet, interaktive Berichte und Dashboards erstellt und die Erkenntnisse teilt. Welchen Dienst ordnet das Modul dafür den Datenanalysten zu?",
+      "options": [
+        {
+          "text": "Azure Data Factory",
+          "correct": false,
+          "rationale": "Damit werden Datenpipelines definiert und geplant, keine Berichte erstellt."
+        },
+        {
+          "text": "Power BI",
+          "correct": true,
+          "rationale": "Power BI verbindet sich mit Datenquellen, erstellt interaktive Berichte und Dashboards und teilt Erkenntnisse."
+        },
+        {
+          "text": "Azure Storage",
+          "correct": false,
+          "rationale": "Er hostet Data Lakes und anderen Speicher, erstellt aber keine Berichte und Dashboards."
+        },
+        {
+          "text": "Microsoft Purview",
+          "correct": false,
+          "rationale": "Er setzt Data Governance durch, statt Berichte und Dashboards zu erstellen."
+        }
+      ],
+      "explanation": "Power BI arbeitet mit Semantikmodellen (semantic models), ist in Fabric integriert und der wichtigste Dienst des Datenanalysten (data analyst) für Berichte und Dashboards.",
+      "services": [
+        "power-bi"
+      ]
+    }
+  },
+  {
+    "english": {
+      "id": "1.4-021",
+      "groupId": "1.4",
+      "kind": "single",
+      "objectives": [
+        "1.4.3"
+      ],
+      "stem": "Mei Lin prefers to query and visualize data in notebooks through a web interface. According to the module, which service offers native notebook support for data analysts?",
+      "options": [
+        {
+          "text": "Azure Stream Analytics",
+          "correct": false,
+          "rationale": "This captures streaming data for analytical stores or live visualization; it is not a notebook service."
+        },
+        {
+          "text": "Microsoft Purview",
+          "correct": false,
+          "rationale": "This is a governance service and does not provide notebooks."
+        },
+        {
+          "text": "Azure Database for MySQL",
+          "correct": false,
+          "rationale": "This is a relational database for transactional applications, not a notebook environment."
+        },
+        {
+          "text": "Azure Databricks",
+          "correct": true,
+          "rationale": "Data analysts use its native notebook support to query and visualize data in a web interface."
+        }
+      ],
+      "explanation": "Azure Databricks provides native notebook support for querying and visualizing data in a web interface.",
+      "services": [
+        "azure-databricks"
+      ]
+    },
+    "german": {
+      "id": "1.4-021",
+      "groupId": "1.4",
+      "kind": "single",
+      "objectives": [
+        "1.4.3"
+      ],
+      "stem": "Mei Lin fragt Daten lieber in Notebooks über eine Weboberfläche ab und visualisiert sie dort. Welcher Dienst bietet laut Modul native Notebook-Unterstützung für Datenanalysten?",
+      "options": [
+        {
+          "text": "Azure Stream Analytics",
+          "correct": false,
+          "rationale": "Damit werden Streamingdaten für analytische Speicher oder Live-Visualisierungen erfasst. Es ist kein Notebook-Dienst."
+        },
+        {
+          "text": "Microsoft Purview",
+          "correct": false,
+          "rationale": "Das ist ein Governance-Dienst und bietet keine Notebooks."
+        },
+        {
+          "text": "Azure Database for MySQL",
+          "correct": false,
+          "rationale": "Das ist eine relationale Datenbank für transaktionale Anwendungen, keine Notebook-Umgebung."
+        },
+        {
+          "text": "Azure Databricks",
+          "correct": true,
+          "rationale": "Datenanalysten nutzen die native Notebook-Unterstützung, um Daten in einer Weboberfläche abzufragen und zu visualisieren."
+        }
+      ],
+      "explanation": "Azure Databricks bietet native Notebook-Unterstützung, um Daten in einer Weboberfläche abzufragen und zu visualisieren.",
+      "services": [
+        "azure-databricks"
+      ]
+    }
+  },
+  {
+    "english": {
+      "id": "1.4-022",
+      "groupId": "1.4",
+      "kind": "single",
+      "objectives": [
+        "1.4.3"
+      ],
+      "stem": "Mei Lin wants to analyze timestamped data such as bike telemetry and logs. Which service does the module link to data analysts for querying data that has a timestamp?",
+      "options": [
+        {
+          "text": "Azure Data Factory",
+          "correct": false,
+          "rationale": "This defines pipelines for data engineers and is not a service for querying timestamped data."
+        },
+        {
+          "text": "Azure Data Explorer",
+          "correct": true,
+          "rationale": "Analysts use it to query data with a timestamp, such as logs and IoT telemetry."
+        },
+        {
+          "text": "Azure Files",
+          "correct": false,
+          "rationale": "This provides file shares and is not an analytics query service."
+        },
+        {
+          "text": "Azure Table storage",
+          "correct": false,
+          "rationale": "This stores NoSQL key-value data and is not the service the module names for querying telemetry."
+        }
+      ],
+      "explanation": "Azure Data Explorer is the service the module links to data analysts for querying timestamped data such as logs and IoT telemetry.",
+      "services": [
+        "azure-data-explorer"
+      ]
+    },
+    "german": {
+      "id": "1.4-022",
+      "groupId": "1.4",
+      "kind": "single",
+      "objectives": [
+        "1.4.3"
+      ],
+      "stem": "Mei Lin möchte Daten mit Zeitstempel analysieren, etwa die Telemetrie der E-Bikes und Protokolldaten. Welchen Dienst ordnet das Modul den Datenanalysten zu, um Daten mit Zeitstempel abzufragen?",
+      "options": [
+        {
+          "text": "Azure Data Factory",
+          "correct": false,
+          "rationale": "Er definiert Pipelines für Data Engineers und ist kein Dienst, um Daten mit Zeitstempel abzufragen."
+        },
+        {
+          "text": "Azure Data Explorer",
+          "correct": true,
+          "rationale": "Analysten nutzen ihn, um Daten mit Zeitstempel wie Protokolle und IoT-Telemetrie abzufragen."
+        },
+        {
+          "text": "Azure Files",
+          "correct": false,
+          "rationale": "Er stellt Dateifreigaben bereit und ist kein Analysedienst zum Abfragen."
+        },
+        {
+          "text": "Azure Table Storage",
+          "correct": false,
+          "rationale": "Er speichert NoSQL-Schlüssel-Wert-Daten und ist nicht der Dienst, den das Modul zum Abfragen von Telemetrie nennt."
+        }
+      ],
+      "explanation": "Azure Data Explorer ist der Dienst, den das Modul den Datenanalysten (data analysts) zum Abfragen von Daten mit Zeitstempel wie Protokollen und IoT-Telemetrie zuordnet.",
+      "services": [
+        "azure-data-explorer"
+      ]
+    }
+  },
+  {
+    "english": {
+      "id": "1.4-023",
+      "groupId": "1.4",
+      "kind": "single",
+      "objectives": [
+        "1.4.3"
+      ],
+      "stem": "Which task belongs to a data analyst rather than to a database administrator or a data engineer?",
+      "options": [
+        {
+          "text": "Granting a user access to the rides database",
+          "correct": false,
+          "rationale": "Granting or denying access is a database administrator duty."
+        },
+        {
+          "text": "Monitoring the nightly pipelines so loads finish on time",
+          "correct": false,
+          "rationale": "Monitoring pipelines is a data engineer duty."
+        },
+        {
+          "text": "Provisioning Azure SQL Database for the rider app",
+          "correct": false,
+          "rationale": "Provisioning transactional databases is a database administrator duty."
+        },
+        {
+          "text": "Designing and building analytical models that support business decisions",
+          "correct": true,
+          "rationale": "Building analytical models and delivering insights is the data analyst's responsibility."
+        }
+      ],
+      "explanation": "Data analysts explore data, design and build analytical models, and deliver insights through reports and visualizations."
+    },
+    "german": {
+      "id": "1.4-023",
+      "groupId": "1.4",
+      "kind": "single",
+      "objectives": [
+        "1.4.3"
+      ],
+      "stem": "Welche Aufgabe gehört zu einem Datenanalysten (data analyst) und nicht zu einem Datenbankadministrator oder einem Data Engineer?",
+      "options": [
+        {
+          "text": "Einem Benutzer Zugriff auf die Fahrtendatenbank geben",
+          "correct": false,
+          "rationale": "Zugriff zu erlauben oder zu verweigern ist Aufgabe eines Datenbankadministrators."
+        },
+        {
+          "text": "Die nächtlichen Pipelines überwachen, damit Ladevorgänge pünktlich fertig werden",
+          "correct": false,
+          "rationale": "Pipelines zu überwachen ist Aufgabe eines Data Engineers."
+        },
+        {
+          "text": "Azure SQL-Datenbank für die Kunden-App bereitstellen",
+          "correct": false,
+          "rationale": "Transaktionsdatenbanken bereitzustellen ist Aufgabe eines Datenbankadministrators."
+        },
+        {
+          "text": "Analytische Modelle entwerfen und bauen, die Geschäftsentscheidungen unterstützen",
+          "correct": true,
+          "rationale": "Analytische Modelle zu bauen und Erkenntnisse zu liefern liegt in der Verantwortung des Datenanalysten."
+        }
+      ],
+      "explanation": "Datenanalysten untersuchen Daten, entwerfen und bauen analytische Modelle und liefern Erkenntnisse über Berichte und Visualisierungen."
+    }
+  },
+  {
+    "english": {
+      "id": "1.4-024",
+      "groupId": "1.4",
+      "kind": "single",
+      "objectives": [
+        "1.4.3"
+      ],
+      "stem": "According to the Microsoft module, what do AI tools do for data analysts?",
+      "options": [
+        {
+          "text": "They can summarize reports and suggest visuals, while business understanding and communication remain the analyst's job",
+          "correct": true,
+          "rationale": "The module says AI tools help with summaries and visuals, while the human skills stay with the analyst."
+        },
+        {
+          "text": "They remove the need for analysts to understand the business",
+          "correct": false,
+          "rationale": "The module says business understanding remains the analyst's job."
+        },
+        {
+          "text": "They build the nightly ingestion pipelines on behalf of analysts",
+          "correct": false,
+          "rationale": "Pipelines are data engineer work, and the module links AI tools to summaries and suggested visuals for analysts."
+        },
+        {
+          "text": "They decide which users may read the rides database",
+          "correct": false,
+          "rationale": "Granting access is a database administrator task, not something AI tools do for analysts."
+        }
+      ],
+      "explanation": "AI tools can help summarize reports and suggest visuals, but business understanding and communication remain with the analyst."
+    },
+    "german": {
+      "id": "1.4-024",
+      "groupId": "1.4",
+      "kind": "single",
+      "objectives": [
+        "1.4.3"
+      ],
+      "stem": "Was leisten KI-Werkzeuge laut Microsoft-Modul für Datenanalysten (data analysts)?",
+      "options": [
+        {
+          "text": "Sie können Berichte zusammenfassen und Visuals vorschlagen, während Geschäftsverständnis und Kommunikation Aufgabe des Analysten bleiben",
+          "correct": true,
+          "rationale": "Laut Modul helfen KI-Werkzeuge bei Zusammenfassungen und Visuals, während die menschlichen Fähigkeiten beim Analysten bleiben."
+        },
+        {
+          "text": "Sie machen es überflüssig, dass Analysten das Geschäft verstehen",
+          "correct": false,
+          "rationale": "Laut Modul bleibt das Geschäftsverständnis Aufgabe des Analysten."
+        },
+        {
+          "text": "Sie bauen für Analysten die nächtlichen Pipelines zur Datenerfassung",
+          "correct": false,
+          "rationale": "Pipelines sind Arbeit eines Data Engineers, und das Modul verbindet KI-Werkzeuge bei Analysten mit Zusammenfassungen und vorgeschlagenen Visuals."
+        },
+        {
+          "text": "Sie entscheiden, welche Benutzer die Fahrtendatenbank lesen dürfen",
+          "correct": false,
+          "rationale": "Zugriff zu erlauben ist Aufgabe eines Datenbankadministrators, nichts, was KI-Werkzeuge für Analysten übernehmen."
+        }
+      ],
+      "explanation": "KI-Werkzeuge können helfen, Berichte zusammenzufassen und Visuals vorzuschlagen, doch Geschäftsverständnis und Kommunikation bleiben beim Analysten."
+    }
+  },
+  {
+    "english": {
+      "id": "1.4-025",
+      "groupId": "1.4",
+      "kind": "single",
+      "objectives": [
+        "1.4.2",
+        "1.4.3"
+      ],
+      "stem": "Mei Lin answers \"which districts earn the most?\" on warehouse tables that were cleaned and loaded before the analysis began. Which role prepared those tables?",
+      "options": [
+        {
+          "text": "Data analyst",
+          "correct": false,
+          "rationale": "Mei Lin's own role queries and reports on the prepared tables, so it is not the role that prepared them."
+        },
+        {
+          "text": "Database administrator",
+          "correct": false,
+          "rationale": "Database administrators run the operational databases that feed the pipeline, but do not prepare the analytical tables."
+        },
+        {
+          "text": "Data engineer",
+          "correct": true,
+          "rationale": "Data engineers cleanse and transform data and build the stores that analysts then query."
+        },
+        {
+          "text": "AI engineer",
+          "correct": false,
+          "rationale": "An AI engineer builds AI-powered features rather than preparing warehouse tables for reports."
+        }
+      ],
+      "explanation": "The roles form a chain: the database administrator runs the source database, the data engineer prepares the analytical store, and the data analyst reports on it."
+    },
+    "german": {
+      "id": "1.4-025",
+      "groupId": "1.4",
+      "kind": "single",
+      "objectives": [
+        "1.4.2",
+        "1.4.3"
+      ],
+      "stem": "Mei Lin beantwortet die Frage „Welche Bezirke verdienen am meisten?“ mit Warehouse-Tabellen, die vor Beginn der Analyse bereinigt und geladen wurden. Welche Rolle hat diese Tabellen aufbereitet?",
+      "options": [
+        {
+          "text": "Datenanalyst",
+          "correct": false,
+          "rationale": "Die Rolle von Mei Lin selbst fragt die aufbereiteten Tabellen ab und erstellt Berichte, hat sie also nicht aufbereitet."
+        },
+        {
+          "text": "Datenbankadministrator",
+          "correct": false,
+          "rationale": "Datenbankadministratoren betreiben die operativen Datenbanken, die die Pipeline speisen, bereiten die analytischen Tabellen aber nicht auf."
+        },
+        {
+          "text": "Data Engineer",
+          "correct": true,
+          "rationale": "Data Engineers bereinigen und transformieren Daten und bauen die Speicher, die Analysten dann abfragen."
+        },
+        {
+          "text": "AI Engineer",
+          "correct": false,
+          "rationale": "Ein AI Engineer baut KI-gestützte Funktionen, statt Warehouse-Tabellen für Berichte aufzubereiten."
+        }
+      ],
+      "explanation": "Die Rollen bilden eine Kette: Der Datenbankadministrator (database administrator) betreibt die Quelldatenbank, der Data Engineer bereitet den analytischen Speicher auf, und der Datenanalyst (data analyst) erstellt Berichte darauf."
+    }
+  },
+  {
+    "english": {
+      "id": "1.4-026",
+      "groupId": "1.4",
+      "kind": "single",
+      "objectives": [
+        "1.4.1",
+        "1.4.2"
+      ],
+      "stem": "In a small team, Priya Nair, who normally administers the rides database, builds a pipeline that loads its data into the warehouse. In which role is Priya acting while building the pipeline?",
+      "options": [
+        {
+          "text": "Database administrator",
+          "correct": false,
+          "rationale": "Priya's usual role is administrator, but building a pipeline is not a database administrator task."
+        },
+        {
+          "text": "Data analyst",
+          "correct": false,
+          "rationale": "Building reports and models would be analyst work; the task here is building a pipeline."
+        },
+        {
+          "text": "AI engineer",
+          "correct": false,
+          "rationale": "Building a data pipeline is not building AI-powered features."
+        },
+        {
+          "text": "Data engineer",
+          "correct": true,
+          "rationale": "Building pipelines that load an analytical store is data engineer work, whoever does it."
+        }
+      ],
+      "explanation": "Roles describe tasks, not people. One person can act as database administrator for one task and as data engineer for another."
+    },
+    "german": {
+      "id": "1.4-026",
+      "groupId": "1.4",
+      "kind": "single",
+      "objectives": [
+        "1.4.1",
+        "1.4.2"
+      ],
+      "stem": "In einem kleinen Team verwaltet Priya Nair normalerweise die Fahrtendatenbank und baut nun eine Pipeline, die deren Daten in das Warehouse lädt. In welcher Rolle ist Priya beim Bauen der Pipeline tätig?",
+      "options": [
+        {
+          "text": "Datenbankadministrator",
+          "correct": false,
+          "rationale": "Priyas übliche Rolle ist die Administration, aber eine Pipeline zu bauen ist keine Aufgabe eines Datenbankadministrators."
+        },
+        {
+          "text": "Datenanalyst",
+          "correct": false,
+          "rationale": "Berichte und Modelle zu bauen wäre Arbeit eines Datenanalysten. Hier geht es darum, eine Pipeline zu bauen."
+        },
+        {
+          "text": "AI Engineer",
+          "correct": false,
+          "rationale": "Eine Datenpipeline zu bauen heißt nicht, KI-gestützte Funktionen zu bauen."
+        },
+        {
+          "text": "Data Engineer",
+          "correct": true,
+          "rationale": "Pipelines zu bauen, die einen analytischen Speicher laden, ist Arbeit eines Data Engineers, wer auch immer sie macht."
+        }
+      ],
+      "explanation": "Rollen beschreiben Aufgaben, nicht Personen. Dieselbe Person kann bei einer Aufgabe als Datenbankadministrator (database administrator) und bei einer anderen als Data Engineer arbeiten."
+    }
+  }
+]

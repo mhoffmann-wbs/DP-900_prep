@@ -1,0 +1,974 @@
+[
+  {
+    "id": "1.4-027",
+    "groupId": "1.4",
+    "kind": "multi",
+    "objectives": [
+      "1.4.1"
+    ],
+    "stem": "Which two tasks are responsibilities of a database administrator? Each correct answer presents part of the solution. (Select TWO.)",
+    "select": 2,
+    "options": [
+      {
+        "text": "Set up backup and recovery so data can be restored after a mistake or disaster",
+        "correct": true,
+        "rationale": "Backup and recovery plans are a core database administrator task."
+      },
+      {
+        "text": "Grant or deny users access to the data",
+        "correct": true,
+        "rationale": "Managing security and access is a database administrator task."
+      },
+      {
+        "text": "Build the ingestion pipeline that loads the warehouse each night",
+        "correct": false,
+        "rationale": "Ingestion pipelines are built by data engineers."
+      },
+      {
+        "text": "Design the Power BI dashboard for the city council",
+        "correct": false,
+        "rationale": "Dashboards and reports are built by data analysts."
+      },
+      {
+        "text": "Explore ride data to find relationships between weather and ridership",
+        "correct": false,
+        "rationale": "Exploring data for trends is data analyst work."
+      }
+    ],
+    "explanation": "Database administrators keep databases available, performing well, recoverable and secure. Pipelines belong to data engineers and reports to data analysts."
+  },
+  {
+    "id": "1.4-028",
+    "groupId": "1.4",
+    "kind": "multi",
+    "objectives": [
+      "1.4.2"
+    ],
+    "stem": "Which two tasks are responsibilities of a data engineer? Each correct answer presents part of the solution. (Select TWO.)",
+    "select": 2,
+    "options": [
+      {
+        "text": "Design and implement data stores for analytical workloads",
+        "correct": true,
+        "rationale": "Building stores for analytics is a data engineer responsibility."
+      },
+      {
+        "text": "Manage and monitor pipelines so data loads perform as expected",
+        "correct": true,
+        "rationale": "Operating pipelines is a data engineer responsibility."
+      },
+      {
+        "text": "Restore the rides database from a backup after a failure",
+        "correct": false,
+        "rationale": "Restoring databases is a database administrator task."
+      },
+      {
+        "text": "Design visuals that show the council which districts grew fastest",
+        "correct": false,
+        "rationale": "Designing reports and visuals is a data analyst task."
+      },
+      {
+        "text": "Decide which accounts may read the payments table",
+        "correct": false,
+        "rationale": "Granting access to the database is a database administrator task."
+      }
+    ],
+    "explanation": "Data engineers build ingestion pipelines, cleansing and transformation, and the analytical stores, and keep the pipelines running."
+  },
+  {
+    "id": "1.4-029",
+    "groupId": "1.4",
+    "kind": "multi",
+    "objectives": [
+      "1.4.3"
+    ],
+    "stem": "Which two tasks are responsibilities of a data analyst? Each correct answer presents part of the solution. (Select TWO.)",
+    "select": 2,
+    "options": [
+      {
+        "text": "Explore data to find trends and relationships",
+        "correct": true,
+        "rationale": "Exploring data for trends is a core data analyst task."
+      },
+      {
+        "text": "Deliver insights through reports and visualizations",
+        "correct": true,
+        "rationale": "Turning data into reports and dashboards is what analysts do."
+      },
+      {
+        "text": "Tune the transactional database so the app stays fast",
+        "correct": false,
+        "rationale": "Tuning performance is a database administrator task."
+      },
+      {
+        "text": "Define and schedule the pipeline that fills the lakehouse",
+        "correct": false,
+        "rationale": "Pipelines are data engineer work."
+      },
+      {
+        "text": "Set the backup schedule for the rides database",
+        "correct": false,
+        "rationale": "Backup schedules are a database administrator task."
+      }
+    ],
+    "explanation": "Data analysts explore data for insight and share it through reports and visualizations."
+  },
+  {
+    "id": "1.4-030",
+    "groupId": "1.4",
+    "kind": "multi",
+    "objectives": [
+      "1.4.1"
+    ],
+    "stem": "Which three Azure services does the Microsoft module say database administrators typically provision and manage for transactional applications? Each correct answer presents part of the solution. (Select THREE.)",
+    "select": 3,
+    "options": [
+      {
+        "text": "Azure SQL Managed Instance",
+        "correct": true,
+        "rationale": "It is one of the Azure SQL services database administrators manage."
+      },
+      {
+        "text": "SQL Server on Azure Virtual Machines",
+        "correct": true,
+        "rationale": "It is one of the Azure SQL options database administrators manage."
+      },
+      {
+        "text": "Azure Database for MySQL",
+        "correct": true,
+        "rationale": "Database administrators also manage open-source relational databases."
+      },
+      {
+        "text": "Azure Stream Analytics",
+        "correct": false,
+        "rationale": "This captures streaming data and is linked to data engineers."
+      },
+      {
+        "text": "Power BI",
+        "correct": false,
+        "rationale": "This is a reporting service used by data analysts."
+      },
+      {
+        "text": "Azure Data Factory",
+        "correct": false,
+        "rationale": "This defines data pipelines for data engineers."
+      }
+    ],
+    "explanation": "Database administrators manage the Azure SQL family and the open-source relational services for transactional applications.",
+    "services": [
+      "azure-sql-managed-instance",
+      "sql-server-on-azure-vms",
+      "azure-database-for-mysql"
+    ]
+  },
+  {
+    "id": "1.4-031",
+    "groupId": "1.4",
+    "kind": "multi",
+    "objectives": [
+      "1.4.2"
+    ],
+    "stem": "Which three Azure services does the Microsoft module link to data engineers? Each correct answer presents part of the solution. (Select THREE.)",
+    "select": 3,
+    "options": [
+      {
+        "text": "Azure Data Factory",
+        "correct": true,
+        "rationale": "Data engineers use it to define and schedule pipelines."
+      },
+      {
+        "text": "Microsoft Purview",
+        "correct": true,
+        "rationale": "Data engineers use it to enforce data governance."
+      },
+      {
+        "text": "Azure Stream Analytics",
+        "correct": true,
+        "rationale": "Data engineers use it to capture streaming data for analytics."
+      },
+      {
+        "text": "Azure SQL Managed Instance",
+        "correct": false,
+        "rationale": "This is a transactional database that a database administrator typically manages."
+      },
+      {
+        "text": "SQL Server on Azure Virtual Machines",
+        "correct": false,
+        "rationale": "This is a transactional database option that a database administrator typically manages."
+      },
+      {
+        "text": "Azure Database for MySQL",
+        "correct": false,
+        "rationale": "This is a transactional database that a database administrator typically manages."
+      }
+    ],
+    "explanation": "The module links Azure Data Factory, Azure Storage, Microsoft Fabric, Azure Databricks, Azure Stream Analytics and Microsoft Purview to data engineers.",
+    "services": [
+      "azure-data-factory",
+      "microsoft-purview",
+      "azure-stream-analytics"
+    ]
+  },
+  {
+    "id": "1.4-032",
+    "groupId": "1.4",
+    "kind": "multi",
+    "objectives": [
+      "1.4.3"
+    ],
+    "stem": "Which two services does the module link to data analysts? Each correct answer presents part of the solution. (Select TWO.)",
+    "select": 2,
+    "options": [
+      {
+        "text": "Power BI",
+        "correct": true,
+        "rationale": "Analysts use it to build interactive reports and dashboards."
+      },
+      {
+        "text": "Azure Data Explorer",
+        "correct": true,
+        "rationale": "Analysts use it to query timestamped data such as logs and IoT telemetry."
+      },
+      {
+        "text": "Azure Data Factory",
+        "correct": false,
+        "rationale": "This is used by data engineers to define pipelines."
+      },
+      {
+        "text": "Microsoft Purview",
+        "correct": false,
+        "rationale": "This is used by data engineers to enforce governance."
+      },
+      {
+        "text": "Azure Stream Analytics",
+        "correct": false,
+        "rationale": "This is used by data engineers to capture streaming data."
+      }
+    ],
+    "explanation": "Power BI and Azure Data Explorer are the analyst services in the module; Data Factory, Purview and Stream Analytics are data engineer services.",
+    "services": [
+      "power-bi",
+      "azure-data-explorer"
+    ]
+  },
+  {
+    "id": "1.4-033",
+    "groupId": "1.4",
+    "kind": "multi",
+    "objectives": [
+      "1.4.1",
+      "1.4.2",
+      "1.4.3"
+    ],
+    "stem": "Which two statements describe how the three data roles work together? Each correct answer presents part of the solution. (Select TWO.)",
+    "select": 2,
+    "options": [
+      {
+        "text": "The database administrator provisions and protects the transactional database that records the business",
+        "correct": true,
+        "rationale": "This is the first link in the chain."
+      },
+      {
+        "text": "The data engineer extracts data and builds the pipeline that loads an analytical store",
+        "correct": true,
+        "rationale": "This is the second link, between the database and the reports."
+      },
+      {
+        "text": "The data analyst builds the pipeline that loads the transactional database",
+        "correct": false,
+        "rationale": "Analysts build models and reports on the analytical store rather than loading a transactional database."
+      },
+      {
+        "text": "The data engineer restores the transactional database after a failure",
+        "correct": false,
+        "rationale": "Restoring the database belongs to the database administrator."
+      },
+      {
+        "text": "The database administrator designs the dashboards on the analytical store",
+        "correct": false,
+        "rationale": "Dashboards are built by data analysts."
+      }
+    ],
+    "explanation": "The roles form a chain: database administrator, then data engineer, then data analyst."
+  },
+  {
+    "id": "1.4-034",
+    "groupId": "1.4",
+    "kind": "multi",
+    "objectives": [
+      "1.4.1",
+      "1.4.2",
+      "1.4.3"
+    ],
+    "stem": "Which two statements about data roles are correct according to the Microsoft module? Each correct answer presents part of the solution. (Select TWO.)",
+    "select": 2,
+    "options": [
+      {
+        "text": "A role is a set of tasks and responsibilities, not necessarily a job title",
+        "correct": true,
+        "rationale": "Organizations may name roles differently."
+      },
+      {
+        "text": "In a small organization, one person may fill more than one role",
+        "correct": true,
+        "rationale": "The same person can act as database administrator for one task and data engineer for another."
+      },
+      {
+        "text": "Each role must be filled by a separate employee",
+        "correct": false,
+        "rationale": "The module says one person can fill several roles."
+      },
+      {
+        "text": "The database administrator role exists only for on-premises databases",
+        "correct": false,
+        "rationale": "The role covers databases on-premises and in the cloud."
+      },
+      {
+        "text": "A data analyst must hold the exact job title \"data analyst\"",
+        "correct": false,
+        "rationale": "Roles are defined by tasks, not by job titles."
+      }
+    ],
+    "explanation": "Roles describe tasks, and a single person can take on several of them."
+  },
+  {
+    "id": "1.4-035",
+    "groupId": "1.4",
+    "kind": "yesno",
+    "objectives": [
+      "1.4.1"
+    ],
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "statements": [
+      {
+        "text": "A database administrator sets up policies and processes for backup and recovery.",
+        "answer": true,
+        "rationale": "It is part of keeping the data safe and restorable."
+      },
+      {
+        "text": "A database administrator builds the pipelines that load the analytical warehouse.",
+        "answer": false,
+        "rationale": "Pipelines are built by data engineers."
+      },
+      {
+        "text": "A database administrator grants or denies users access to the data.",
+        "answer": true,
+        "rationale": "Managing security and access is part of the role."
+      }
+    ],
+    "explanation": "Backup, recovery and access control belong to the database administrator; pipelines belong to the data engineer."
+  },
+  {
+    "id": "1.4-036",
+    "groupId": "1.4",
+    "kind": "yesno",
+    "objectives": [
+      "1.4.2"
+    ],
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "statements": [
+      {
+        "text": "Data engineers manage and monitor the pipelines that load analytical stores.",
+        "answer": true,
+        "rationale": "Operating pipelines is part of the role."
+      },
+      {
+        "text": "Fabric Data Factory is described by Microsoft as the next generation of Azure Data Factory.",
+        "answer": true,
+        "rationale": "The same pipeline capability is built into Microsoft Fabric."
+      },
+      {
+        "text": "Data engineers design the Power BI dashboards for the city council.",
+        "answer": false,
+        "rationale": "Reports and dashboards are built by data analysts."
+      }
+    ],
+    "explanation": "Data engineers own pipelines and analytical stores; analysts build the dashboards on top of them.",
+    "services": [
+      "azure-data-factory",
+      "fabric-data-factory"
+    ]
+  },
+  {
+    "id": "1.4-037",
+    "groupId": "1.4",
+    "kind": "yesno",
+    "objectives": [
+      "1.4.3"
+    ],
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "statements": [
+      {
+        "text": "Data analysts explore data to find trends and relationships.",
+        "answer": true,
+        "rationale": "This is the core of the role."
+      },
+      {
+        "text": "Data analysts normally build the ingestion pipelines that load the data lake.",
+        "answer": false,
+        "rationale": "Analysts consume the data; data engineers build the pipelines."
+      },
+      {
+        "text": "Data analysts deliver insights through reports and visualizations.",
+        "answer": true,
+        "rationale": "Reports, dashboards and visuals are how analysts share findings."
+      }
+    ],
+    "explanation": "Analysts explore data and present insights; pipelines are a data engineer task."
+  },
+  {
+    "id": "1.4-038",
+    "groupId": "1.4",
+    "kind": "yesno",
+    "objectives": [
+      "1.4.1",
+      "1.4.2"
+    ],
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "statements": [
+      {
+        "text": "Azure SQL Managed Instance is a service a database administrator typically manages.",
+        "answer": true,
+        "rationale": "Administrators manage the Azure SQL family for transactional applications."
+      },
+      {
+        "text": "Azure Stream Analytics is a service a database administrator typically manages for transactional data.",
+        "answer": false,
+        "rationale": "It captures streaming data for analytics and is linked to data engineers."
+      },
+      {
+        "text": "Microsoft Purview is mainly used by database administrators to restore databases.",
+        "answer": false,
+        "rationale": "It enforces data governance and is linked to data engineers; restoring databases is not its job."
+      }
+    ],
+    "explanation": "Azure SQL services are database administrator territory; Stream Analytics and Purview are linked to data engineers.",
+    "services": [
+      "azure-sql-managed-instance",
+      "azure-stream-analytics",
+      "microsoft-purview"
+    ]
+  },
+  {
+    "id": "1.4-039",
+    "groupId": "1.4",
+    "kind": "yesno",
+    "objectives": [
+      "1.4.3"
+    ],
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "statements": [
+      {
+        "text": "Power BI works through semantic models and is also built into Microsoft Fabric.",
+        "answer": true,
+        "rationale": "Analysts use it to build reports and dashboards on semantic models."
+      },
+      {
+        "text": "Azure Databricks offers native notebook support for querying and visualizing data.",
+        "answer": true,
+        "rationale": "Analysts can use notebooks in a web interface."
+      },
+      {
+        "text": "Azure Data Explorer is used to query data that has a timestamp, such as logs and IoT telemetry.",
+        "answer": true,
+        "rationale": "That is the use the module names for analysts."
+      }
+    ],
+    "explanation": "All three services are named in the module as tools data analysts use.",
+    "services": [
+      "power-bi",
+      "azure-databricks",
+      "azure-data-explorer"
+    ]
+  },
+  {
+    "id": "1.4-040",
+    "groupId": "1.4",
+    "kind": "yesno",
+    "objectives": [
+      "1.4.1",
+      "1.4.2",
+      "1.4.3"
+    ],
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "statements": [
+      {
+        "text": "One person can fill more than one data role.",
+        "answer": true,
+        "rationale": "Roles describe tasks, so a person can take on several."
+      },
+      {
+        "text": "When Priya Nair builds a pipeline into the warehouse, Priya is acting as a data engineer.",
+        "answer": true,
+        "rationale": "Building the pipeline is data engineer work."
+      },
+      {
+        "text": "A person is only a data analyst if their job title says \"data analyst\".",
+        "answer": false,
+        "rationale": "A role is a set of tasks, not necessarily a job title."
+      }
+    ],
+    "explanation": "Roles are about the task being done, not about titles or people."
+  },
+  {
+    "id": "1.4-041",
+    "groupId": "1.4",
+    "kind": "dropdown",
+    "objectives": [
+      "1.4.1",
+      "1.4.2",
+      "1.4.3"
+    ],
+    "stem": "Complete the sentence.",
+    "template": "At Brightspoke, the {{1}} keeps databases available and backed up, the {{2}} builds the pipelines that move and clean data, and the {{3}} builds reports and dashboards.",
+    "blanks": [
+      {
+        "options": [
+          "Database administrator",
+          "Data engineer",
+          "Data analyst"
+        ],
+        "answer": "Database administrator"
+      },
+      {
+        "options": [
+          "Data engineer",
+          "Database administrator",
+          "Data analyst"
+        ],
+        "answer": "Data engineer"
+      },
+      {
+        "options": [
+          "Data analyst",
+          "Data engineer",
+          "Database administrator"
+        ],
+        "answer": "Data analyst"
+      }
+    ],
+    "explanation": "Database administrators protect the operational databases, data engineers move and prepare the data, and data analysts explain it with reports."
+  },
+  {
+    "id": "1.4-042",
+    "groupId": "1.4",
+    "kind": "dropdown",
+    "objectives": [
+      "1.4.1",
+      "1.4.2",
+      "1.4.3"
+    ],
+    "stem": "Complete the sentence.",
+    "template": "To define and schedule data pipelines a data engineer uses {{1}}, a data analyst builds interactive reports in {{2}}, and a database administrator typically provisions {{3}} for transactional applications.",
+    "blanks": [
+      {
+        "options": [
+          "Azure Data Factory",
+          "Power BI",
+          "Azure SQL Database",
+          "Azure Data Explorer"
+        ],
+        "answer": "Azure Data Factory"
+      },
+      {
+        "options": [
+          "Power BI",
+          "Azure Data Factory",
+          "Microsoft Purview"
+        ],
+        "answer": "Power BI"
+      },
+      {
+        "options": [
+          "Azure SQL Database",
+          "Azure Stream Analytics",
+          "Azure Storage"
+        ],
+        "answer": "Azure SQL Database"
+      }
+    ],
+    "explanation": "Azure Data Factory defines pipelines, Power BI builds reports, and Azure SQL Database is a transactional database a database administrator manages.",
+    "services": [
+      "azure-data-factory",
+      "power-bi",
+      "azure-sql-database"
+    ]
+  },
+  {
+    "id": "1.4-043",
+    "groupId": "1.4",
+    "kind": "dropdown",
+    "objectives": [
+      "1.4.2"
+    ],
+    "stem": "Complete the sentence.",
+    "template": "Data engineers host a data lake in {{1}}, using blob storage with a {{2}} namespace, and use {{3}} to enforce data governance across the organization.",
+    "blanks": [
+      {
+        "options": [
+          "Azure Storage",
+          "Azure SQL Database",
+          "Azure Cosmos DB"
+        ],
+        "answer": "Azure Storage"
+      },
+      {
+        "options": [
+          "hierarchical",
+          "flat",
+          "relational"
+        ],
+        "answer": "hierarchical"
+      },
+      {
+        "options": [
+          "Microsoft Purview",
+          "Azure Data Explorer",
+          "Power BI"
+        ],
+        "answer": "Microsoft Purview"
+      }
+    ],
+    "explanation": "A hierarchical namespace lets files be organized in folders, and Microsoft Purview enforces data governance.",
+    "services": [
+      "azure-storage",
+      "microsoft-purview"
+    ]
+  },
+  {
+    "id": "1.4-044",
+    "groupId": "1.4",
+    "kind": "dropdown",
+    "objectives": [
+      "1.4.1"
+    ],
+    "stem": "Complete the sentence.",
+    "template": "To give a user access to a table, a database administrator uses {{1}}; to take a granted permission away, {{2}}; and in T-SQL to forbid access explicitly, {{3}}.",
+    "blanks": [
+      {
+        "options": [
+          "GRANT",
+          "REVOKE",
+          "DENY"
+        ],
+        "answer": "GRANT"
+      },
+      {
+        "options": [
+          "REVOKE",
+          "GRANT",
+          "DROP"
+        ],
+        "answer": "REVOKE"
+      },
+      {
+        "options": [
+          "DENY",
+          "DELETE",
+          "INSERT"
+        ],
+        "answer": "DENY"
+      }
+    ],
+    "explanation": "GRANT, REVOKE and DENY are the statements for permissions, which are part of the database administrator's security responsibility."
+  },
+  {
+    "id": "1.4-045",
+    "groupId": "1.4",
+    "kind": "match",
+    "objectives": [
+      "1.4.1",
+      "1.4.2",
+      "1.4.3"
+    ],
+    "reuseValues": true,
+    "stem": "Match each Azure service to the role that the Microsoft module links it to. Each role may be used more than once.",
+    "pairs": [
+      {
+        "target": "Azure SQL Managed Instance",
+        "value": "Database administrator"
+      },
+      {
+        "target": "Azure Data Factory",
+        "value": "Data engineer"
+      },
+      {
+        "target": "Power BI",
+        "value": "Data analyst"
+      },
+      {
+        "target": "Microsoft Purview",
+        "value": "Data engineer"
+      },
+      {
+        "target": "Azure Database for PostgreSQL",
+        "value": "Database administrator"
+      }
+    ],
+    "explanation": "Database administrators manage transactional databases, data engineers build pipelines and enforce governance, and data analysts build reports.",
+    "services": [
+      "azure-sql-managed-instance",
+      "azure-data-factory",
+      "power-bi",
+      "microsoft-purview",
+      "azure-database-for-postgresql"
+    ]
+  },
+  {
+    "id": "1.4-046",
+    "groupId": "1.4",
+    "kind": "match",
+    "objectives": [
+      "1.4.1",
+      "1.4.2",
+      "1.4.3"
+    ],
+    "stem": "Match each Brightspoke team member to the task that belongs to their role.",
+    "pairs": [
+      {
+        "target": "Priya Nair, database administrator",
+        "value": "Decides which application accounts may SELECT or INSERT rides"
+      },
+      {
+        "target": "Tomás Herrera, data engineer",
+        "value": "Monitors the pipelines so the morning load finishes on time"
+      },
+      {
+        "target": "Mei Lin, data analyst",
+        "value": "Builds the Power BI operations dashboard"
+      }
+    ],
+    "distractors": [
+      "Builds AI features with language models"
+    ],
+    "explanation": "The database administrator controls access to the database, the data engineer runs the pipelines, and the data analyst builds the dashboards."
+  },
+  {
+    "id": "1.4-047",
+    "groupId": "1.4",
+    "kind": "match",
+    "objectives": [
+      "1.4.2"
+    ],
+    "stem": "Match each Azure service to what a data engineer uses it for, according to the Microsoft module.",
+    "pairs": [
+      {
+        "target": "Azure Data Factory",
+        "value": "Define and schedule pipelines that transfer and transform data"
+      },
+      {
+        "target": "Azure Storage",
+        "value": "Host data lakes with a hierarchical namespace"
+      },
+      {
+        "target": "Azure Stream Analytics",
+        "value": "Capture streaming data for an analytical store or live visualization"
+      },
+      {
+        "target": "Microsoft Purview",
+        "value": "Enforce data governance across the organization"
+      }
+    ],
+    "distractors": [
+      "Query timestamped data such as logs and IoT telemetry"
+    ],
+    "explanation": "Data Factory runs pipelines, Storage hosts lakes, Stream Analytics captures streams and Purview governs data. Querying timestamped data is what analysts use Azure Data Explorer for.",
+    "services": [
+      "azure-data-factory",
+      "azure-storage",
+      "azure-stream-analytics",
+      "microsoft-purview"
+    ]
+  },
+  {
+    "id": "1.4-048",
+    "groupId": "1.4",
+    "kind": "order",
+    "objectives": [
+      "1.4.1",
+      "1.4.2",
+      "1.4.3"
+    ],
+    "stem": "Put the roles in the order in which they work on Brightspoke's ride data as it travels from the app to a council report.",
+    "steps": [
+      "Database administrator provisions and protects the transactional database",
+      "Data engineer builds the pipeline that loads an analytical store",
+      "Data analyst builds the models, reports and dashboards"
+    ],
+    "explanation": "The roles form a chain: the database records the data, the pipeline moves and prepares it, and the analyst reports on it."
+  },
+  {
+    "id": "1.4-049",
+    "groupId": "1.4",
+    "kind": "order",
+    "objectives": [
+      "1.4.1",
+      "1.4.2",
+      "1.4.3"
+    ],
+    "stem": "Put the stages of Brightspoke's data flow in order, from the rider app to the council report.",
+    "steps": [
+      "A ride and its payment are saved in the operational database",
+      "A pipeline copies and cleans the data into the lakehouse and warehouse",
+      "Mei Lin queries the warehouse tables and builds a model",
+      "The council report is shared in Power BI"
+    ],
+    "explanation": "Data is recorded first, then moved and prepared, then explored and modeled, and finally shared as a report."
+  },
+  {
+    "id": "1.4-050",
+    "groupId": "1.4",
+    "kind": "order",
+    "objectives": [
+      "1.4.2"
+    ],
+    "stem": "Tomás Herrera builds an ETL pipeline for ride data. Put the steps in order.",
+    "steps": [
+      "Extract the ride data from the operational database",
+      "Transform the data by cleaning and reshaping it",
+      "Load the data into the analytical store"
+    ],
+    "distractors": [
+      "Restore the operational database from backup"
+    ],
+    "explanation": "ETL stands for extract, transform, load, in that order. Restoring a database is a database administrator task and not a step of the pipeline."
+  },
+  {
+    "id": "1.4-051",
+    "groupId": "1.4",
+    "kind": "case",
+    "scenario": [
+      {
+        "heading": "Overview",
+        "body": "Brightspoke is expanding to a new district and wants its data work split clearly between three people: Priya Nair, Tomás Herrera and Mei Lin."
+      },
+      {
+        "heading": "Existing environment",
+        "body": "Rides and payments live in Azure SQL Database. Each night, a pipeline copies rides, telemetry and rider profiles into a data lake, and the cleaned data is loaded into a Fabric warehouse. A Power BI dashboard is built on the warehouse."
+      },
+      {
+        "heading": "Requirements",
+        "body": "The rides database must be restorable after a failure, and only approved accounts may read it. The nightly load must finish on time. The city council needs a report on rides per district."
+      }
+    ],
+    "parts": [
+      {
+        "kind": "single",
+        "objectives": [
+          "1.4.1"
+        ],
+        "stem": "The rides database is damaged by a bad deployment and must be restored from a backup. Who is responsible?",
+        "options": [
+          {
+            "text": "Data engineer",
+            "correct": false,
+            "rationale": "Data engineers build and monitor pipelines; restoring the operational database is not their task."
+          },
+          {
+            "text": "Data analyst",
+            "correct": false,
+            "rationale": "Data analysts build reports and do not restore databases."
+          },
+          {
+            "text": "Database administrator",
+            "correct": true,
+            "rationale": "Restoring databases and managing backup and recovery is the database administrator's task."
+          },
+          {
+            "text": "AI engineer",
+            "correct": false,
+            "rationale": "An AI engineer builds AI-powered features and does not restore databases."
+          }
+        ],
+        "explanation": "The database administrator keeps the database recoverable and available."
+      },
+      {
+        "kind": "single",
+        "objectives": [
+          "1.4.2"
+        ],
+        "stem": "The nightly load into the warehouse is running late. Who should monitor and fix the pipeline?",
+        "options": [
+          {
+            "text": "Data engineer",
+            "correct": true,
+            "rationale": "Managing and monitoring pipelines so loads perform as expected is the data engineer's job."
+          },
+          {
+            "text": "Database administrator",
+            "correct": false,
+            "rationale": "The database administrator looks after the source database, not the pipeline that loads the warehouse."
+          },
+          {
+            "text": "Data analyst",
+            "correct": false,
+            "rationale": "The analyst uses the loaded data but does not normally operate the pipeline."
+          },
+          {
+            "text": "AI engineer",
+            "correct": false,
+            "rationale": "An AI engineer builds AI-powered features and does not operate data pipelines."
+          }
+        ],
+        "explanation": "Data engineers own the pipelines and keep loads on time."
+      },
+      {
+        "kind": "single",
+        "objectives": [
+          "1.4.3"
+        ],
+        "stem": "The council asks for a report on rides per district. Who builds the report in Power BI?",
+        "options": [
+          {
+            "text": "Data engineer",
+            "correct": false,
+            "rationale": "The data engineer prepares the warehouse the report is built on, but does not typically build the report."
+          },
+          {
+            "text": "Data analyst",
+            "correct": true,
+            "rationale": "Building reports and dashboards from analytical data is the data analyst's responsibility."
+          },
+          {
+            "text": "Database administrator",
+            "correct": false,
+            "rationale": "The database administrator runs the operational database rather than building reports from the warehouse."
+          },
+          {
+            "text": "AI engineer",
+            "correct": false,
+            "rationale": "An AI engineer builds AI-powered features, not business reports."
+          }
+        ],
+        "explanation": "Analysts explore data and deliver insights as reports and dashboards."
+      },
+      {
+        "kind": "yesno",
+        "objectives": [
+          "1.4.1",
+          "1.4.2",
+          "1.4.3"
+        ],
+        "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+        "statements": [
+          {
+            "text": "Priya Nair, as database administrator, manages which accounts may read the rides database.",
+            "answer": true,
+            "rationale": "Granting or denying access is a database administrator task."
+          },
+          {
+            "text": "Tomás Herrera, as data engineer, builds the council report.",
+            "answer": false,
+            "rationale": "The report is built by the data analyst."
+          },
+          {
+            "text": "If Tomás Herrera also grants database permissions on a busy week, Tomás is acting as database administrator for that task.",
+            "answer": true,
+            "rationale": "Roles describe tasks, so one person can act in more than one role."
+          }
+        ],
+        "explanation": "Each task belongs to a role, and one person can take on several roles."
+      }
+    ]
+  }
+]

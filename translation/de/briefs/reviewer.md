@@ -30,3 +30,7 @@ Be concrete and selective: a blocker must name the exact reading that breaks the
 report routine choices you would merely phrase differently.
 
 Report: items reviewed, concerns by severity, and the blockers in one line each.
+
+Every concern quotes the exact current German substring in `german` (as it reads, not JSON-escaped) and the
+exact replacement in `suggested`, with `item` and `field` set, so Opus can apply it with
+`scripts/i18n/apply-concerns.py`. Keep the substring short but unique within its field.

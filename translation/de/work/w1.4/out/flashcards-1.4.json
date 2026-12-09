@@ -1,0 +1,80 @@
+[
+  {
+    "front": "Die Datenbank nach einem Ausfall wiederherstellen: Welche Rolle ist zuständig?",
+    "back": "Der Datenbankadministrator (database administrator). Datenbankadministratoren legen Richtlinien für Sicherung und Wiederherstellung fest, damit sich Daten nach einer Katastrophe oder einem menschlichen Fehler wiederherstellen lassen. Bei Brightspoke ist das Priya Nair.",
+    "id": "1.4-c01",
+    "srcHash": "71528315"
+  },
+  {
+    "front": "Wer entscheidet, welche Anwendungskonten Fahrten mit `SELECT` oder `INSERT` lesen und hinzufügen dürfen, aber nie etwas mit `DROP` entfernen?",
+    "back": "Der Datenbankadministrator: Die Rolle verwaltet die Sicherheit, vergibt Berechtigungen und erlaubt oder verweigert den Zugriff. Die SQL-Anweisungen `GRANT`, `DENY` und `REVOKE` gehören zu dieser Arbeit.",
+    "id": "1.4-c02",
+    "srcHash": "eca961f5"
+  },
+  {
+    "front": "Nenne die drei Hauptaufgaben eines Datenbankadministrators.",
+    "back": "Datenbanken verfügbar halten und leistungsfähig betreiben, Sicherung und Wiederherstellung einrichten sowie Sicherheit und Zugriff verwalten. Die Arbeit kann lokal oder in der Cloud stattfinden.",
+    "id": "1.4-c03",
+    "srcHash": "0f97e431"
+  },
+  {
+    "front": "Welche Dienste stellt ein Datenbankadministrator typischerweise für Transaktionsanwendungen bereit und verwaltet sie?",
+    "back": "Azure SQL (SQL-Datenbank, SQL Managed Instance, SQL Server auf einem virtuellen Computer) sowie Azure Database for MySQL und PostgreSQL. Manche Datenbankadministratoren verwalten auch Cosmos DB, obwohl oft Softwareentwickler den NoSQL-Speicher übernehmen.",
+    "id": "1.4-c04",
+    "srcHash": "ba607036"
+  },
+  {
+    "front": "Tomás baut eine Pipeline, die Fahrtdaten bereinigt und in das Warehouse lädt. Welche Rolle ist das?",
+    "back": "Data Engineer. Data Engineers entwerfen und betreiben Pipelines zur Datenerfassung, die Bereinigung und Umwandlung sowie Datenspeicher für Analysen. Analysten nutzen das Ergebnis und bauen die Pipelines normalerweise nicht.",
+    "id": "1.4-c05",
+    "srcHash": "8d11828f"
+  },
+  {
+    "front": "Data Engineer oder Datenbankadministrator: die nächtliche Pipeline überwachen, damit das Laden am Morgen rechtzeitig fertig wird?",
+    "back": "Data Engineer. Sie verantworten Verwaltung und Überwachung der Pipelines. Der Datenbankadministrator betreut die operative Datenbank, aus der die Pipeline liest.",
+    "id": "1.4-c06",
+    "srcHash": "c4b6af5d"
+  },
+  {
+    "front": "Welcher Microsoft-Dienst setzt Data Governance im ganzen Unternehmen durch und schützt die Integrität von Daten, die für Analysen genutzt werden?",
+    "back": "Microsoft Purview. Data Engineers legen auch Regeln zur Data Governance fest, also wer Daten nutzen darf und wie sie vertrauenswürdig bleiben, und sie sorgen dafür, dass der Datenschutz in Cloud-Speichern und lokalen Speichern gewahrt bleibt.",
+    "id": "1.4-c07",
+    "srcHash": "9a4b3f0d"
+  },
+  {
+    "front": "Azure Data Factory oder Fabric Data Factory: Wie hängen sie für einen Data Engineer zusammen?",
+    "back": "Beide definieren Pipelines, die Daten bewegen und umwandeln. Fabric Data Factory ist in Microsoft Fabric integriert und wird als nächste Generation von Azure Data Factory beschrieben. Es sind keine voneinander unabhängigen Werkzeuge.",
+    "id": "1.4-c08",
+    "srcHash": "731b3380"
+  },
+  {
+    "front": "Wo betreiben Data Engineers in Azure typischerweise einen Data Lake?",
+    "back": "In Azure Storage, mit Blob-Speicher und hierarchischem Namespace, damit sich Dateien in Ordnern organisieren lassen. Fabric speichert die Daten von Lakehouse und Warehouse in OneLake.",
+    "id": "1.4-c09",
+    "srcHash": "fd1f1f04"
+  },
+  {
+    "front": "Mei untersucht Fahrtdaten auf stark genutzte Bezirke und erstellt einen Bericht für den Stadtrat. Welche Rolle ist das?",
+    "back": "Datenanalyst (data analyst). Datenanalysten untersuchen Daten auf Trends und Beziehungen, entwerfen Analysemodelle und liefern Erkenntnisse über Berichte und Visualisierungen, typischerweise in Power BI.",
+    "id": "1.4-c10",
+    "srcHash": "13e0bd6a"
+  },
+  {
+    "front": "Welchen Azure-Dienst nutzen Datenanalysten, um Protokolldaten und IoT-Telemetrie mit Zeitstempel abzufragen?",
+    "back": "Azure Data Explorer. Daneben nutzen sie Power BI für Berichte, Notebooks in Azure Databricks zum Abfragen und Visualisieren sowie relationale Datenbanken direkt, wobei große Unternehmen die Daten meist zuerst in einem Analysespeicher zusammenführen.",
+    "id": "1.4-c11",
+    "srcHash": "8f687ec1"
+  },
+  {
+    "front": "Jemand stellt montags eine Datenbank wieder her und baut freitags eine Warehouse-Pipeline. Ist das bei Fragen zu Rollen ein Problem?",
+    "back": "Nein. Rollen beschreiben Aufgaben, keine Personen oder Berufsbezeichnungen. Wähle die Rolle, die zur Aufgabe passt: montags Datenbankadministrator, freitags Data Engineer. Wenn Priya eine Pipeline baut, handelt Priya in der Rolle des Data Engineers.",
+    "id": "1.4-c12",
+    "srcHash": "6769bdb5"
+  },
+  {
+    "front": "Welche Rolle macht was auf dem Weg von der operativen Datenbank zum Dashboard?",
+    "back": "Der Datenbankadministrator schützt die operative Datenbank, der Data Engineer extrahiert die Daten und lädt sie in einen Analysespeicher, und der Datenanalyst baut darauf Modelle, Berichte und Dashboards.",
+    "id": "1.4-c13",
+    "srcHash": "259aa4ef"
+  }
+]

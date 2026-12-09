@@ -129,3 +129,9 @@ Report: files written, items translated, concerns by severity, the final checker
 - CRUD delete → "löschen"; the playground is the "SQL-Spielwiese".
 - Medallion layers: Bronze-, Silber-, Gold-Schicht; "Medallion-Architektur".
 - Never change a `<SqlCell>` prop such as `error="…"`: it is Postgres's English error text. The checker ignores SQL cells.
+
+## Rulings from wave 1.4, binding
+
+- Roles: "Datenbankadministrator (database administrator)", "Data Engineer", "Datenanalyst (data analyst)", "AI Engineer"
+  (English). A generic role in a sentence: "in der Rolle Datenbankadministrator". Never an English bracket on one option only.
+- Generic groups: "Entwicklungsteams" (not "Softwareentwickler"). Azure Blob Storage → "Blob Storage", not "Blob-Speicher".

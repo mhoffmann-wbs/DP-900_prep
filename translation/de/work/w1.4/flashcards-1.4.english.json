@@ -1,0 +1,80 @@
+[
+  {
+    "id": "1.4-c01",
+    "objectiveId": "1.4.1",
+    "front": "Restoring the database after a failure: which role?",
+    "back": "The database administrator. DBAs set up backup and recovery policies so data can be restored after a disaster or human mistake. At Brightspoke, that is Priya Nair."
+  },
+  {
+    "id": "1.4-c02",
+    "objectiveId": "1.4.1",
+    "front": "Who decides which application accounts may `SELECT` or `INSERT` rides but never `DROP` anything?",
+    "back": "The database administrator, who manages security by granting privileges and granting or denying access. The permission statements `GRANT`, `DENY` and `REVOKE` are part of that work."
+  },
+  {
+    "id": "1.4-c03",
+    "objectiveId": "1.4.1",
+    "front": "Name the three main duties of a database administrator.",
+    "back": "Keeping databases available and performing well, setting up backup and recovery, and managing security and access. DBAs may work on-premises or in the cloud."
+  },
+  {
+    "id": "1.4-c04",
+    "objectiveId": "1.4.1",
+    "front": "Which services does a DBA typically provision and manage for transactional apps?",
+    "back": "Azure SQL (SQL Database, SQL Managed Instance, SQL Server on a virtual machine) plus Azure Database for MySQL and PostgreSQL. Some DBAs also manage Cosmos DB, though developers often handle NoSQL storage."
+  },
+  {
+    "id": "1.4-c05",
+    "objectiveId": "1.4.2",
+    "front": "Tomás builds a pipeline that cleans ride data and loads the warehouse. Which role is this?",
+    "back": "Data engineer. They design and run ingestion pipelines, cleansing and transformation, and analytical data stores. Analysts consume the result and don't normally build the pipelines."
+  },
+  {
+    "id": "1.4-c06",
+    "objectiveId": "1.4.2",
+    "front": "Data engineer or DBA: monitoring the nightly pipeline so the morning load finishes on time?",
+    "back": "Data engineer. They own the management and monitoring of pipelines. The DBA looks after the transactional database that the pipeline reads from."
+  },
+  {
+    "id": "1.4-c07",
+    "objectiveId": "1.4.2",
+    "front": "Which Microsoft service enforces data governance across an organization and protects the integrity of data used for analytics?",
+    "back": "Microsoft Purview. Data engineers also identify governance rules, which cover who may use data and how it is kept trustworthy, and they keep data private across cloud and on-premises stores."
+  },
+  {
+    "id": "1.4-c08",
+    "objectiveId": "1.4.2",
+    "front": "Azure Data Factory or Fabric Data Factory: how do they relate for a data engineer?",
+    "back": "Both define pipelines that move and transform data. Fabric Data Factory is built into Microsoft Fabric and is described as the next generation of Azure Data Factory. They are not unrelated tools."
+  },
+  {
+    "id": "1.4-c09",
+    "objectiveId": "1.4.2",
+    "front": "Where do data engineers typically host a data lake in Azure?",
+    "back": "In Azure Storage, using blob storage with a hierarchical namespace so files can be organized in folders. Fabric stores its lakehouse and warehouse data in OneLake."
+  },
+  {
+    "id": "1.4-c10",
+    "objectiveId": "1.4.3",
+    "front": "Mei explores ride data for busy districts and builds a council report. Which role?",
+    "back": "Data analyst. They explore data for trends and relationships, build analytical models, and deliver insights through reports and visualizations, typically in Power BI."
+  },
+  {
+    "id": "1.4-c11",
+    "objectiveId": "1.4.3",
+    "front": "Which Azure service do analysts use to query timestamped logs and IoT telemetry?",
+    "back": "Azure Data Explorer. Analysts also use Power BI for reports, Azure Databricks notebooks to query and visualize, and relational databases directly, although large organizations usually combine data in an analytical store first."
+  },
+  {
+    "id": "1.4-c12",
+    "objectiveId": "1.4.3",
+    "front": "One person restores a database on Monday and builds a warehouse pipeline on Friday. Is that a problem for role questions?",
+    "back": "No. Roles describe tasks, not people or job titles. Choose the role that matches the task: DBA on Monday, data engineer on Friday. Priya building a pipeline is acting as a data engineer."
+  },
+  {
+    "id": "1.4-c13",
+    "objectiveId": "1.4.3",
+    "front": "Which role does what in the chain from the transactional database to a dashboard?",
+    "back": "The DBA protects the transactional database, the data engineer extracts and loads it into an analytical store, and the data analyst builds models, reports and dashboards on that store."
+  }
+]

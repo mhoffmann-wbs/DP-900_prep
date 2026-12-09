@@ -1,0 +1,331 @@
+[
+  {
+    "en": "Azure Database for MySQL",
+    "de": "Azure Database for MySQL",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [
+      "Azure-Datenbank für MySQL"
+    ],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Azure Storage",
+    "de": "Azure Storage",
+    "rule": "keep-en",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Azure Data Factory",
+    "de": "Azure Data Factory",
+    "rule": "keep-en",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Azure Databricks",
+    "de": "Azure Databricks",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Microsoft Purview",
+    "de": "Microsoft Purview",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Microsoft Fabric",
+    "de": "Microsoft Fabric",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "OneLake",
+    "de": "OneLake",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Power BI",
+    "de": "Power BI",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Azure Data Explorer",
+    "de": "Azure Data Explorer",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Lakehouse",
+    "de": "Lakehouse",
+    "rule": "keep-en",
+    "article": "das",
+    "avoid": [
+      "Seehaus",
+      "Seehäuser"
+    ],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Warehouse",
+    "de": "Warehouse",
+    "rule": "keep-en",
+    "article": "das",
+    "avoid": [
+      "Lagerhaus",
+      "Lagerhäuser"
+    ],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "data store",
+    "de": "Datenspeicher",
+    "rule": "official",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "database",
+    "de": "Datenbank",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "relational database",
+    "de": "relationale Datenbank",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "database administrator",
+    "de": "Datenbankadministrator",
+    "rule": "official",
+    "article": "der",
+    "avoid": [],
+    "note": "In this app, Brightspoke staff are introduced with their English role title.",
+    "kind": "role"
+  },
+  {
+    "en": "data engineer",
+    "de": "Data Engineer",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [
+      "Dateningenieur",
+      "Datentechniker"
+    ],
+    "note": "The German study guide keeps the English title.",
+    "kind": "role"
+  },
+  {
+    "en": "data analyst",
+    "de": "Datenanalyst",
+    "rule": "official",
+    "article": "der",
+    "avoid": [],
+    "note": "In this app, Brightspoke staff are introduced with their English role title.",
+    "kind": "role"
+  },
+  {
+    "en": "query",
+    "de": "Abfrage",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "statement",
+    "de": "SQL-Anweisung",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "Structured Query Language (SQL)",
+    "de": "SQL (Structured Query Language)",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "managed instance",
+    "de": "verwaltete Instanz",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "backup",
+    "de": "Sicherung",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "NoSQL",
+    "de": "NoSQL",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "blob",
+    "de": "Blob",
+    "rule": "keep-en",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "hierarchical namespace",
+    "de": "hierarchischer Namespace",
+    "rule": "official",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "pipeline",
+    "de": "Pipeline",
+    "rule": "keep-en",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "data lake",
+    "de": "Data Lake",
+    "rule": "keep-en",
+    "article": "der",
+    "avoid": [
+      "Datensee",
+      "Datenseen"
+    ],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "notebook",
+    "de": "Notebook",
+    "rule": "keep-en",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "relationship",
+    "de": "Beziehung",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "report",
+    "de": "Bericht",
+    "rule": "official",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "dashboard",
+    "de": "Dashboard",
+    "rule": "keep-en",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "visualization",
+    "de": "Visualisierung",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "visual",
+    "de": "Visual",
+    "rule": "keep-en",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "objective",
+    "de": "Ziel",
+    "rule": "official",
+    "article": "das",
+    "avoid": [],
+    "note": "The study guide's word for the items inside each group. The app's objectives 1.1 to 4.3 are these.",
+    "kind": "exam-term"
+  },
+  {
+    "en": "question",
+    "de": "Frage",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "exam-term"
+  }
+]

@@ -1,0 +1,694 @@
+[
+  {
+    "stem": "Welche zwei Aufgaben gehören zu einem Datenbankadministrator (database administrator)? Jede richtige Antwort ist ein Teil der Lösung. (Wähle ZWEI aus.)",
+    "options": [
+      {
+        "text": "Sicherung und Wiederherstellung einrichten, damit Daten nach einem Fehler oder einer Katastrophe zurückgeholt werden können",
+        "rationale": "Pläne für Sicherung und Wiederherstellung sind eine Kernaufgabe des Datenbankadministrators."
+      },
+      {
+        "text": "Benutzern den Zugriff auf die Daten erlauben oder verweigern",
+        "rationale": "Sicherheit und Zugriff zu verwalten ist eine Aufgabe des Datenbankadministrators."
+      },
+      {
+        "text": "Die Pipeline zur Datenerfassung bauen, die das Warehouse jede Nacht lädt",
+        "rationale": "Pipelines zur Datenerfassung werden von Data Engineers gebaut."
+      },
+      {
+        "text": "Das Power BI-Dashboard für den Stadtrat gestalten",
+        "rationale": "Dashboards und Berichte werden von Datenanalysten erstellt."
+      },
+      {
+        "text": "Fahrtdaten untersuchen, um Zusammenhänge zwischen Wetter und Nutzung zu finden",
+        "rationale": "Daten auf Trends zu untersuchen ist Arbeit von Datenanalysten."
+      }
+    ],
+    "explanation": "Datenbankadministratoren halten Datenbanken verfügbar, leistungsfähig, wiederherstellbar und sicher. Pipelines gehören zu den Data Engineers und Berichte zu den Datenanalysten (data analysts).",
+    "id": "1.4-027",
+    "srcHash": "061da5d9"
+  },
+  {
+    "stem": "Welche zwei Aufgaben gehören zu einem Data Engineer? Jede richtige Antwort ist ein Teil der Lösung. (Wähle ZWEI aus.)",
+    "options": [
+      {
+        "text": "Datenspeicher für Analyseworkloads entwerfen und umsetzen",
+        "rationale": "Speicher für Analysen aufzubauen gehört zu den Aufgaben eines Data Engineers."
+      },
+      {
+        "text": "Pipelines verwalten und überwachen, damit das Laden der Daten wie erwartet läuft",
+        "rationale": "Pipelines zu betreiben gehört zu den Aufgaben eines Data Engineers."
+      },
+      {
+        "text": "Die Fahrtendatenbank nach einem Ausfall aus einer Sicherung wiederherstellen",
+        "rationale": "Datenbanken wiederherzustellen ist Aufgabe des Datenbankadministrators (database administrator)."
+      },
+      {
+        "text": "Visuals entwerfen, die dem Stadtrat zeigen, welche Bezirke am schnellsten gewachsen sind",
+        "rationale": "Berichte und Visuals zu entwerfen ist Aufgabe eines Datenanalysten."
+      },
+      {
+        "text": "Entscheiden, welche Konten die Tabelle payments lesen dürfen",
+        "rationale": "Den Zugriff auf die Datenbank zu vergeben ist Aufgabe des Datenbankadministrators."
+      }
+    ],
+    "explanation": "Data Engineers bauen Pipelines zur Datenerfassung, bereinigen und transformieren Daten, bauen die analytischen Speicher auf und halten die Pipelines am Laufen.",
+    "id": "1.4-028",
+    "srcHash": "32603d55"
+  },
+  {
+    "stem": "Welche zwei Aufgaben gehören zu einem Datenanalysten (data analyst)? Jede richtige Antwort ist ein Teil der Lösung. (Wähle ZWEI aus.)",
+    "options": [
+      {
+        "text": "Daten untersuchen, um Trends und Beziehungen zu finden",
+        "rationale": "Daten auf Trends zu untersuchen ist eine Kernaufgabe von Datenanalysten."
+      },
+      {
+        "text": "Erkenntnisse über Berichte und Visualisierungen bereitstellen",
+        "rationale": "Aus Daten Berichte und Dashboards zu machen ist die Arbeit von Datenanalysten."
+      },
+      {
+        "text": "Die transaktionale Datenbank abstimmen, damit die App schnell bleibt",
+        "rationale": "Die Leistung abzustimmen ist Aufgabe des Datenbankadministrators."
+      },
+      {
+        "text": "Die Pipeline definieren und planen, die das Lakehouse füllt",
+        "rationale": "Pipelines sind Arbeit von Data Engineers."
+      },
+      {
+        "text": "Den Sicherungsplan für die Fahrtendatenbank festlegen",
+        "rationale": "Sicherungspläne gehören zu den Aufgaben des Datenbankadministrators."
+      }
+    ],
+    "explanation": "Datenanalysten untersuchen Daten, um Erkenntnisse zu gewinnen, und teilen sie über Berichte und Visualisierungen.",
+    "id": "1.4-029",
+    "srcHash": "a39acf0c"
+  },
+  {
+    "stem": "Welche drei Azure-Dienste stellen Datenbankadministratoren laut Microsoft-Modul typischerweise für transaktionale Anwendungen bereit und verwalten sie? Jede richtige Antwort ist ein Teil der Lösung. (Wähle DREI aus.)",
+    "options": [
+      {
+        "text": "Azure SQL Managed Instance",
+        "rationale": "Das ist einer der Azure SQL-Dienste, die Datenbankadministratoren verwalten."
+      },
+      {
+        "text": "SQL Server auf virtuellen Azure-Computern",
+        "rationale": "Das ist eine der Azure SQL-Optionen, die Datenbankadministratoren verwalten."
+      },
+      {
+        "text": "Azure Database for MySQL",
+        "rationale": "Datenbankadministratoren verwalten auch relationale Open-Source-Datenbanken."
+      },
+      {
+        "text": "Azure Stream Analytics",
+        "rationale": "Damit werden Streamingdaten erfasst, und der Dienst wird Data Engineers zugeordnet."
+      },
+      {
+        "text": "Power BI",
+        "rationale": "Das ist ein Berichtsdienst für Datenanalysten."
+      },
+      {
+        "text": "Azure Data Factory",
+        "rationale": "Damit definieren Data Engineers Datenpipelines."
+      }
+    ],
+    "explanation": "Datenbankadministratoren (database administrators) verwalten die Azure SQL-Familie und die relationalen Open-Source-Dienste für transaktionale Anwendungen.",
+    "id": "1.4-030",
+    "srcHash": "c8b37ffe"
+  },
+  {
+    "stem": "Welche drei Azure-Dienste ordnet das Microsoft-Modul Data Engineers zu? Jede richtige Antwort ist ein Teil der Lösung. (Wähle DREI aus.)",
+    "options": [
+      {
+        "text": "Azure Data Factory",
+        "rationale": "Data Engineers definieren und planen damit Pipelines."
+      },
+      {
+        "text": "Microsoft Purview",
+        "rationale": "Data Engineers setzen damit Data Governance durch."
+      },
+      {
+        "text": "Azure Stream Analytics",
+        "rationale": "Data Engineers erfassen damit Streamingdaten für Analysen."
+      },
+      {
+        "text": "Azure SQL Managed Instance",
+        "rationale": "Das ist eine transaktionale Datenbank, die typischerweise ein Datenbankadministrator (database administrator) verwaltet."
+      },
+      {
+        "text": "SQL Server auf virtuellen Azure-Computern",
+        "rationale": "Das ist eine Option für transaktionale Datenbanken, die typischerweise ein Datenbankadministrator verwaltet."
+      },
+      {
+        "text": "Azure Database for MySQL",
+        "rationale": "Das ist eine transaktionale Datenbank, die typischerweise ein Datenbankadministrator verwaltet."
+      }
+    ],
+    "explanation": "Das Modul ordnet Azure Data Factory, Azure Storage, Microsoft Fabric, Azure Databricks, Azure Stream Analytics und Microsoft Purview den Data Engineers zu.",
+    "id": "1.4-031",
+    "srcHash": "fd56cce4"
+  },
+  {
+    "stem": "Welche zwei Dienste ordnet das Modul Datenanalysten (data analysts) zu? Jede richtige Antwort ist ein Teil der Lösung. (Wähle ZWEI aus.)",
+    "options": [
+      {
+        "text": "Power BI",
+        "rationale": "Analysten erstellen damit interaktive Berichte und Dashboards."
+      },
+      {
+        "text": "Azure Data Explorer",
+        "rationale": "Analysten fragen damit Daten mit Zeitstempel ab, etwa Protokolldaten und IoT-Telemetrie."
+      },
+      {
+        "text": "Azure Data Factory",
+        "rationale": "Damit definieren Data Engineers Pipelines."
+      },
+      {
+        "text": "Microsoft Purview",
+        "rationale": "Damit setzen Data Engineers Governance durch."
+      },
+      {
+        "text": "Azure Stream Analytics",
+        "rationale": "Damit erfassen Data Engineers Streamingdaten."
+      }
+    ],
+    "explanation": "Power BI und Azure Data Explorer sind im Modul die Dienste der Analysten; Data Factory, Purview und Stream Analytics sind Dienste der Data Engineers.",
+    "id": "1.4-032",
+    "srcHash": "7db4e5c1"
+  },
+  {
+    "stem": "Welche zwei Aussagen beschreiben, wie die drei Datenrollen zusammenarbeiten? Jede richtige Antwort ist ein Teil der Lösung. (Wähle ZWEI aus.)",
+    "options": [
+      {
+        "text": "Der Datenbankadministrator (database administrator) stellt die transaktionale Datenbank bereit und schützt sie, die das Geschäft festhält",
+        "rationale": "Das ist das erste Glied der Kette."
+      },
+      {
+        "text": "Der Data Engineer extrahiert Daten und baut die Pipeline, die einen analytischen Speicher lädt",
+        "rationale": "Das ist das zweite Glied, zwischen Datenbank und Berichten."
+      },
+      {
+        "text": "Der Datenanalyst baut die Pipeline, die die transaktionale Datenbank lädt",
+        "rationale": "Analysten bauen Modelle und Berichte auf dem analytischen Speicher, statt eine transaktionale Datenbank zu laden."
+      },
+      {
+        "text": "Der Data Engineer stellt die transaktionale Datenbank nach einem Ausfall wieder her",
+        "rationale": "Die Datenbank wiederherzustellen gehört zum Datenbankadministrator."
+      },
+      {
+        "text": "Der Datenbankadministrator entwirft die Dashboards auf dem analytischen Speicher",
+        "rationale": "Dashboards werden von Datenanalysten erstellt."
+      }
+    ],
+    "explanation": "Die Rollen bilden eine Kette: Datenbankadministrator, dann Data Engineer, dann Datenanalyst (data analyst).",
+    "id": "1.4-033",
+    "srcHash": "45b4e03a"
+  },
+  {
+    "stem": "Welche zwei Aussagen über Datenrollen sind laut Microsoft-Modul richtig? Jede richtige Antwort ist ein Teil der Lösung. (Wähle ZWEI aus.)",
+    "options": [
+      {
+        "text": "Eine Rolle ist eine Reihe von Aufgaben und Verantwortlichkeiten, nicht unbedingt ein Jobtitel",
+        "rationale": "Organisationen können Rollen unterschiedlich benennen."
+      },
+      {
+        "text": "In einer kleinen Organisation kann eine Person mehr als eine Rolle ausfüllen",
+        "rationale": "Dieselbe Person kann für eine Aufgabe als Datenbankadministrator und für eine andere als Data Engineer handeln."
+      },
+      {
+        "text": "Jede Rolle muss von einer eigenen Person besetzt sein",
+        "rationale": "Laut Modul kann eine Person mehrere Rollen ausfüllen."
+      },
+      {
+        "text": "Die Rolle Datenbankadministrator gibt es nur für On-Premises-Datenbanken",
+        "rationale": "Die Rolle umfasst Datenbanken vor Ort (On-Premises) und in der Cloud."
+      },
+      {
+        "text": "Ein Datenanalyst muss genau den Jobtitel „Data Analyst“ tragen",
+        "rationale": "Rollen werden über Aufgaben definiert, nicht über Jobtitel."
+      }
+    ],
+    "explanation": "Rollen beschreiben Aufgaben, und eine einzelne Person kann mehrere davon übernehmen. Datenbankadministrator heißt auf Englisch database administrator, Datenanalyst data analyst.",
+    "id": "1.4-034",
+    "srcHash": "e4ce2bd8"
+  },
+  {
+    "stem": "Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“.",
+    "statements": [
+      {
+        "text": "Ein Datenbankadministrator (database administrator) legt Richtlinien und Abläufe für Sicherung und Wiederherstellung fest.",
+        "rationale": "Das gehört dazu, die Daten sicher und wiederherstellbar zu halten."
+      },
+      {
+        "text": "Ein Datenbankadministrator baut die Pipelines, die das analytische Warehouse laden.",
+        "rationale": "Pipelines werden von Data Engineers gebaut."
+      },
+      {
+        "text": "Ein Datenbankadministrator erlaubt oder verweigert Benutzern den Zugriff auf die Daten.",
+        "rationale": "Sicherheit und Zugriff zu verwalten gehört zur Rolle."
+      }
+    ],
+    "explanation": "Sicherung, Wiederherstellung und Zugriffskontrolle gehören zum Datenbankadministrator; Pipelines gehören zum Data Engineer.",
+    "id": "1.4-035",
+    "srcHash": "aa5bca7b"
+  },
+  {
+    "stem": "Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“.",
+    "statements": [
+      {
+        "text": "Data Engineers verwalten und überwachen die Pipelines, die analytische Speicher laden.",
+        "rationale": "Pipelines zu betreiben gehört zur Rolle."
+      },
+      {
+        "text": "Fabric Data Factory beschreibt Microsoft als die nächste Generation von Azure Data Factory.",
+        "rationale": "Dieselbe Pipeline-Funktion ist in Microsoft Fabric eingebaut."
+      },
+      {
+        "text": "Data Engineers gestalten die Power BI-Dashboards für den Stadtrat.",
+        "rationale": "Berichte und Dashboards werden von Datenanalysten (data analysts) erstellt."
+      }
+    ],
+    "explanation": "Data Engineers verantworten Pipelines und analytische Speicher; Analysten bauen darauf die Dashboards.",
+    "id": "1.4-036",
+    "srcHash": "b24374d8"
+  },
+  {
+    "stem": "Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“.",
+    "statements": [
+      {
+        "text": "Datenanalysten (data analysts) untersuchen Daten, um Trends und Beziehungen zu finden.",
+        "rationale": "Das ist der Kern der Rolle."
+      },
+      {
+        "text": "Datenanalysten bauen normalerweise die Pipelines zur Datenerfassung, die den Data Lake laden.",
+        "rationale": "Analysten nutzen die Daten; Data Engineers bauen die Pipelines."
+      },
+      {
+        "text": "Datenanalysten stellen Erkenntnisse über Berichte und Visualisierungen bereit.",
+        "rationale": "Berichte, Dashboards und Visuals sind der Weg, auf dem Analysten ihre Ergebnisse teilen."
+      }
+    ],
+    "explanation": "Analysten untersuchen Daten und präsentieren Erkenntnisse; Pipelines sind Aufgabe eines Data Engineers.",
+    "id": "1.4-037",
+    "srcHash": "fbd3d0bb"
+  },
+  {
+    "stem": "Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“.",
+    "statements": [
+      {
+        "text": "Azure SQL Managed Instance ist ein Dienst, den typischerweise ein Datenbankadministrator (database administrator) verwaltet.",
+        "rationale": "Administratoren verwalten die Azure SQL-Familie für transaktionale Anwendungen."
+      },
+      {
+        "text": "Azure Stream Analytics ist ein Dienst, den typischerweise ein Datenbankadministrator für transaktionale Daten verwaltet.",
+        "rationale": "Der Dienst erfasst Streamingdaten für Analysen und wird Data Engineers zugeordnet."
+      },
+      {
+        "text": "Microsoft Purview wird hauptsächlich von Datenbankadministratoren genutzt, um Datenbanken wiederherzustellen.",
+        "rationale": "Der Dienst setzt Data Governance durch und wird Data Engineers zugeordnet; Datenbanken wiederherzustellen gehört nicht zu seinen Aufgaben."
+      }
+    ],
+    "explanation": "Azure SQL-Dienste sind das Gebiet des Datenbankadministrators; Stream Analytics und Purview werden Data Engineers zugeordnet.",
+    "id": "1.4-038",
+    "srcHash": "95b3d821"
+  },
+  {
+    "stem": "Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“.",
+    "statements": [
+      {
+        "text": "Power BI arbeitet mit Semantikmodellen (semantic models) und ist auch in Microsoft Fabric eingebaut.",
+        "rationale": "Analysten erstellen damit Berichte und Dashboards auf Semantikmodellen."
+      },
+      {
+        "text": "Azure Databricks bietet native Notebook-Unterstützung, um Daten abzufragen und zu visualisieren.",
+        "rationale": "Analysten können Notebooks in einer Weboberfläche nutzen."
+      },
+      {
+        "text": "Azure Data Explorer dient dazu, Daten mit Zeitstempel abzufragen, etwa Protokolldaten und IoT-Telemetrie.",
+        "rationale": "Dafür nennt das Modul den Dienst bei den Analysten."
+      }
+    ],
+    "explanation": "Alle drei Dienste nennt das Modul als Werkzeuge, die Datenanalysten (data analysts) nutzen.",
+    "id": "1.4-039",
+    "srcHash": "0bdf47bf"
+  },
+  {
+    "stem": "Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“.",
+    "statements": [
+      {
+        "text": "Eine Person kann mehr als eine Datenrolle ausfüllen.",
+        "rationale": "Rollen beschreiben Aufgaben, daher kann eine Person mehrere übernehmen."
+      },
+      {
+        "text": "Wenn Priya Nair eine Pipeline ins Warehouse baut, handelt Priya dabei als Data Engineer.",
+        "rationale": "Die Pipeline zu bauen ist Arbeit eines Data Engineers."
+      },
+      {
+        "text": "Eine Person ist nur dann Datenanalyst (data analyst), wenn der Jobtitel „Data Analyst“ lautet.",
+        "rationale": "Eine Rolle ist eine Reihe von Aufgaben, nicht unbedingt ein Jobtitel."
+      }
+    ],
+    "explanation": "Bei Rollen zählt die Aufgabe, die gerade erledigt wird, nicht der Titel und nicht die Person.",
+    "id": "1.4-040",
+    "srcHash": "90fb97e9"
+  },
+  {
+    "stem": "Vervollständige den Satz.",
+    "template": "Bei Brightspoke hält {{1}} die Datenbanken verfügbar und gesichert, {{2}} baut die Pipelines, die Daten bewegen und bereinigen, und {{3}} erstellt Berichte und Dashboards.",
+    "blanks": [
+      {
+        "options": [
+          "der Datenbankadministrator",
+          "der Data Engineer",
+          "der Datenanalyst"
+        ]
+      },
+      {
+        "options": [
+          "der Data Engineer",
+          "der Datenbankadministrator",
+          "der Datenanalyst"
+        ]
+      },
+      {
+        "options": [
+          "der Datenanalyst",
+          "der Data Engineer",
+          "der Datenbankadministrator"
+        ]
+      }
+    ],
+    "explanation": "Datenbankadministratoren (database administrators) schützen die operativen Datenbanken, Data Engineers bewegen und bereiten die Daten auf, und Datenanalysten (data analysts) erklären sie mit Berichten.",
+    "id": "1.4-041",
+    "srcHash": "15e8204f"
+  },
+  {
+    "stem": "Vervollständige den Satz.",
+    "template": "Um Datenpipelines zu definieren und zu planen, nutzt ein Data Engineer {{1}}, ein Datenanalyst erstellt interaktive Berichte in {{2}}, und ein Datenbankadministrator stellt für transaktionale Anwendungen typischerweise {{3}} bereit.",
+    "blanks": [
+      {
+        "options": [
+          "Azure Data Factory",
+          "Power BI",
+          "Azure SQL-Datenbank",
+          "Azure Data Explorer"
+        ]
+      },
+      {
+        "options": [
+          "Power BI",
+          "Azure Data Factory",
+          "Microsoft Purview"
+        ]
+      },
+      {
+        "options": [
+          "Azure SQL-Datenbank",
+          "Azure Stream Analytics",
+          "Azure Storage"
+        ]
+      }
+    ],
+    "explanation": "Azure Data Factory definiert Pipelines, Power BI erstellt Berichte, und Azure SQL-Datenbank ist eine transaktionale Datenbank, die ein Datenbankadministrator (database administrator) verwaltet. Datenanalyst heißt auf Englisch data analyst.",
+    "id": "1.4-042",
+    "srcHash": "5115a569"
+  },
+  {
+    "stem": "Vervollständige den Satz.",
+    "template": "Data Engineers betreiben einen Data Lake in {{1}}, mit Blob-Speicher und einem {{2}} Namespace, und setzen {{3}} ein, um Data Governance im ganzen Unternehmen durchzusetzen.",
+    "blanks": [
+      {
+        "options": [
+          "Azure Storage",
+          "Azure SQL-Datenbank",
+          "Azure Cosmos DB"
+        ]
+      },
+      {
+        "options": [
+          "hierarchischen",
+          "flachen",
+          "relationalen"
+        ]
+      },
+      {
+        "options": [
+          "Microsoft Purview",
+          "Azure Data Explorer",
+          "Power BI"
+        ]
+      }
+    ],
+    "explanation": "Ein hierarchischer Namespace (hierarchical namespace) erlaubt es, Dateien in Ordnern zu organisieren, und Microsoft Purview setzt Data Governance durch.",
+    "id": "1.4-043",
+    "srcHash": "63836904"
+  },
+  {
+    "stem": "Vervollständige den Satz.",
+    "template": "Um einem Benutzer Zugriff auf eine Tabelle zu geben, verwendet ein Datenbankadministrator {{1}}; um eine erteilte Berechtigung wieder zu entziehen, {{2}}; und um in T-SQL den Zugriff ausdrücklich zu verbieten, {{3}}.",
+    "blanks": [
+      {
+        "options": [
+          "GRANT",
+          "REVOKE",
+          "DENY"
+        ]
+      },
+      {
+        "options": [
+          "REVOKE",
+          "GRANT",
+          "DROP"
+        ]
+      },
+      {
+        "options": [
+          "DENY",
+          "DELETE",
+          "INSERT"
+        ]
+      }
+    ],
+    "explanation": "GRANT, REVOKE und DENY sind die SQL-Anweisungen für Berechtigungen, die zur Sicherheitsverantwortung des Datenbankadministrators (database administrator) gehören.",
+    "id": "1.4-044",
+    "srcHash": "60584908"
+  },
+  {
+    "stem": "Ordne jedem Azure-Dienst die Rolle zu, der ihn das Microsoft-Modul zuordnet. Jede Rolle kann mehrfach verwendet werden.",
+    "pairs": [
+      {
+        "target": "Azure SQL Managed Instance",
+        "value": "Datenbankadministrator"
+      },
+      {
+        "target": "Azure Data Factory",
+        "value": "Data Engineer"
+      },
+      {
+        "target": "Power BI",
+        "value": "Datenanalyst"
+      },
+      {
+        "target": "Microsoft Purview",
+        "value": "Data Engineer"
+      },
+      {
+        "target": "Azure Database for PostgreSQL",
+        "value": "Datenbankadministrator"
+      }
+    ],
+    "explanation": "Datenbankadministratoren (database administrators) verwalten transaktionale Datenbanken, Data Engineers bauen Pipelines und setzen Governance durch, und Datenanalysten (data analysts) erstellen Berichte.",
+    "id": "1.4-045",
+    "srcHash": "94f0193c"
+  },
+  {
+    "stem": "Ordne jedem Teammitglied von Brightspoke die Aufgabe zu, die zu der jeweiligen Rolle gehört.",
+    "pairs": [
+      {
+        "target": "Priya Nair, Database Administrator",
+        "value": "Entscheidet, welche Anwendungskonten Fahrten per SELECT lesen oder per INSERT hinzufügen dürfen"
+      },
+      {
+        "target": "Tomás Herrera, Data Engineer",
+        "value": "Überwacht die Pipelines, damit das morgendliche Laden pünktlich fertig wird"
+      },
+      {
+        "target": "Mei Lin, Data Analyst",
+        "value": "Baut das Power BI-Dashboard für den Betrieb"
+      }
+    ],
+    "distractors": [
+      "Baut KI-Funktionen mit Sprachmodellen"
+    ],
+    "explanation": "Der Datenbankadministrator (database administrator) steuert den Zugriff auf die Datenbank, der Data Engineer betreibt die Pipelines, und der Datenanalyst (data analyst) baut die Dashboards.",
+    "id": "1.4-046",
+    "srcHash": "00bc7d87"
+  },
+  {
+    "stem": "Ordne jedem Azure-Dienst zu, wofür ein Data Engineer ihn laut Microsoft-Modul nutzt.",
+    "pairs": [
+      {
+        "target": "Azure Data Factory",
+        "value": "Pipelines definieren und planen, die Daten übertragen und transformieren"
+      },
+      {
+        "target": "Azure Storage",
+        "value": "Data Lakes mit hierarchischem Namespace betreiben"
+      },
+      {
+        "target": "Azure Stream Analytics",
+        "value": "Streamingdaten für einen analytischen Speicher oder eine Live-Visualisierung erfassen"
+      },
+      {
+        "target": "Microsoft Purview",
+        "value": "Data Governance im ganzen Unternehmen durchsetzen"
+      }
+    ],
+    "distractors": [
+      "Daten mit Zeitstempel abfragen, etwa Protokolldaten und IoT-Telemetrie"
+    ],
+    "explanation": "Data Factory führt Pipelines aus, Storage hostet Data Lakes, Stream Analytics erfasst Datenströme, und Purview steuert die Governance. Daten mit Zeitstempel abzufragen ist das, wofür Datenanalysten (data analysts) Azure Data Explorer nutzen.",
+    "id": "1.4-047",
+    "srcHash": "0330af53"
+  },
+  {
+    "stem": "Bringe die Rollen in die Reihenfolge, in der sie an den Fahrtdaten von Brightspoke arbeiten, während diese von der App zu einem Bericht für den Stadtrat gelangen.",
+    "steps": [
+      "Der Datenbankadministrator stellt die transaktionale Datenbank bereit und schützt sie",
+      "Der Data Engineer baut die Pipeline, die einen analytischen Speicher lädt",
+      "Der Datenanalyst baut die Modelle, Berichte und Dashboards"
+    ],
+    "explanation": "Die Rollen bilden eine Kette: Die Datenbank hält die Daten fest, die Pipeline bewegt und bereitet sie auf, und der Datenanalyst (data analyst) erstellt daraus Berichte. Der Datenbankadministrator heißt auf Englisch database administrator.",
+    "id": "1.4-048",
+    "srcHash": "51658111"
+  },
+  {
+    "stem": "Bringe die Stufen des Datenflusses von Brightspoke in die richtige Reihenfolge, von der Kunden-App bis zum Bericht für den Stadtrat.",
+    "steps": [
+      "Eine Fahrt und ihre Zahlung werden in der operativen Datenbank gespeichert",
+      "Eine Pipeline kopiert die Daten, bereinigt sie und legt sie im Lakehouse und im Warehouse ab",
+      "Mei Lin fragt die Tabellen im Warehouse ab und baut ein Modell",
+      "Der Bericht für den Stadtrat wird in Power BI geteilt"
+    ],
+    "explanation": "Zuerst werden die Daten festgehalten, dann bewegt und aufbereitet, dann untersucht und modelliert und schließlich als Bericht geteilt.",
+    "id": "1.4-049",
+    "srcHash": "7cf92415"
+  },
+  {
+    "stem": "Tomás Herrera baut eine ETL-Pipeline (Extrahieren, Transformieren und Laden) für Fahrtdaten. Bringe die Schritte in die richtige Reihenfolge.",
+    "steps": [
+      "Die Fahrtdaten aus der operativen Datenbank extrahieren",
+      "Die Daten transformieren, indem sie bereinigt und umgeformt werden",
+      "Die Daten in den analytischen Speicher laden"
+    ],
+    "distractors": [
+      "Die operative Datenbank aus einer Sicherung wiederherstellen"
+    ],
+    "explanation": "ETL steht für Extrahieren, Transformieren und Laden, genau in dieser Reihenfolge. Eine Datenbank wiederherzustellen ist Aufgabe des Datenbankadministrators (database administrator) und kein Schritt der Pipeline.",
+    "id": "1.4-050",
+    "srcHash": "cd6ee77f"
+  },
+  {
+    "scenario": [
+      {
+        "heading": "Überblick",
+        "body": "Brightspoke wächst in einen neuen Bezirk und möchte die Datenarbeit klar auf drei Personen aufteilen: Priya Nair, Tomás Herrera und Mei Lin."
+      },
+      {
+        "heading": "Bestehende Umgebung",
+        "body": "Fahrten und Zahlungen liegen in Azure SQL-Datenbank. Jede Nacht kopiert eine Pipeline Fahrten, Telemetrie und Kundenprofile in einen Data Lake, und die bereinigten Daten werden in ein Fabric-Warehouse geladen. Auf dem Warehouse ist ein Power BI-Dashboard aufgebaut."
+      },
+      {
+        "heading": "Anforderungen",
+        "body": "Die Fahrtendatenbank muss nach einem Ausfall wiederherstellbar sein, und nur freigegebene Konten dürfen sie lesen. Das nächtliche Laden muss pünktlich fertig werden. Der Stadtrat braucht einen Bericht über Fahrten pro Bezirk."
+      }
+    ],
+    "parts": [
+      {
+        "stem": "Die Fahrtendatenbank wird durch eine fehlerhafte Bereitstellung beschädigt und muss aus einer Sicherung wiederhergestellt werden. Wer ist dafür zuständig?",
+        "options": [
+          {
+            "text": "Data Engineer",
+            "rationale": "Data Engineers bauen und überwachen Pipelines; die operative Datenbank wiederherzustellen gehört nicht zu ihren Aufgaben."
+          },
+          {
+            "text": "Datenanalyst",
+            "rationale": "Datenanalysten erstellen Berichte und stellen keine Datenbanken wieder her."
+          },
+          {
+            "text": "Datenbankadministrator",
+            "rationale": "Datenbanken wiederherzustellen und Sicherung und Wiederherstellung zu verwalten ist Aufgabe des Datenbankadministrators."
+          },
+          {
+            "text": "AI Engineer",
+            "rationale": "Ein AI Engineer baut KI-gestützte Funktionen und stellt keine Datenbanken wieder her."
+          }
+        ],
+        "explanation": "Der Datenbankadministrator (database administrator) hält die Datenbank wiederherstellbar und verfügbar."
+      },
+      {
+        "stem": "Das nächtliche Laden ins Warehouse läuft zu spät. Wer soll die Pipeline überwachen und in Ordnung bringen?",
+        "options": [
+          {
+            "text": "Data Engineer",
+            "rationale": "Pipelines so zu verwalten und zu überwachen, dass das Laden wie erwartet läuft, ist die Aufgabe des Data Engineers."
+          },
+          {
+            "text": "Datenbankadministrator",
+            "rationale": "Der Datenbankadministrator betreut die Quelldatenbank, nicht die Pipeline, die das Warehouse lädt."
+          },
+          {
+            "text": "Datenanalyst",
+            "rationale": "Der Analyst nutzt die geladenen Daten, betreibt die Pipeline aber normalerweise nicht."
+          },
+          {
+            "text": "AI Engineer",
+            "rationale": "Ein AI Engineer baut KI-gestützte Funktionen und betreibt keine Datenpipelines."
+          }
+        ],
+        "explanation": "Data Engineers verantworten die Pipelines und sorgen dafür, dass das Laden pünktlich fertig wird."
+      },
+      {
+        "stem": "Der Stadtrat bittet um einen Bericht über Fahrten pro Bezirk. Wer erstellt den Bericht in Power BI?",
+        "options": [
+          {
+            "text": "Data Engineer",
+            "rationale": "Der Data Engineer bereitet das Warehouse auf, auf dem der Bericht aufbaut, erstellt den Bericht aber typischerweise nicht."
+          },
+          {
+            "text": "Datenanalyst",
+            "rationale": "Berichte und Dashboards aus analytischen Daten zu erstellen ist die Aufgabe des Datenanalysten."
+          },
+          {
+            "text": "Datenbankadministrator",
+            "rationale": "Der Datenbankadministrator betreibt die operative Datenbank, statt Berichte aus dem Warehouse zu erstellen."
+          },
+          {
+            "text": "AI Engineer",
+            "rationale": "Ein AI Engineer baut KI-gestützte Funktionen, keine Geschäftsberichte."
+          }
+        ],
+        "explanation": "Analysten untersuchen Daten und stellen Erkenntnisse als Berichte und Dashboards bereit."
+      },
+      {
+        "stem": "Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“.",
+        "statements": [
+          {
+            "text": "Priya Nair, Database Administrator, verwaltet, welche Konten die Fahrtendatenbank lesen dürfen.",
+            "rationale": "Zugriff zu erlauben oder zu verweigern ist Aufgabe des Datenbankadministrators."
+          },
+          {
+            "text": "Tomás Herrera, Data Engineer, erstellt den Bericht für den Stadtrat.",
+            "rationale": "Den Bericht erstellt der Datenanalyst."
+          },
+          {
+            "text": "Wenn Tomás Herrera in einer hektischen Woche auch Datenbankberechtigungen vergibt, handelt Tomás bei dieser Aufgabe als Database Administrator.",
+            "rationale": "Rollen beschreiben Aufgaben, daher kann eine Person in mehr als einer Rolle handeln."
+          }
+        ],
+        "explanation": "Jede Aufgabe gehört zu einer Rolle, und eine Person kann mehrere Rollen übernehmen."
+      }
+    ],
+    "id": "1.4-051",
+    "srcHash": "67e55fea"
+  }
+]

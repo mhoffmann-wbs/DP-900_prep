@@ -1,0 +1,147 @@
+export const meta = {
+  groupId: '1.4',
+  updated: '2026-11-27',
+  tldr: 'Datenbankadministratoren betreiben und schützen Datenbanken: Verfügbarkeit, Leistung, Sicherungen und Berechtigungen. Data Engineers bauen die Pipelines und Speicher, die Daten für Analysen bewegen und bereinigen. Datenanalysten untersuchen diese Daten und machen daraus Berichte und Visualisierungen. Eine Person kann mehrere Rollen ausfüllen, und jede Rolle bevorzugt bestimmte Azure-Dienste.',
+  objectivesCovered: ['1.4.1', '1.4.2', '1.4.3'],
+  links: [
+    { title: 'Learn: Einführung (Rollen und Dienste für Daten erkunden)', url: 'https://learn.microsoft.com/de-de/training/modules/explore-roles-responsibilities-world-of-data/1-introduction' },
+    { title: 'Learn: Berufsrollen in der Welt der Daten kennenlernen', url: 'https://learn.microsoft.com/de-de/training/modules/explore-roles-responsibilities-world-of-data/2-explore-job-roles' },
+    { title: 'Learn: Datendienste identifizieren', url: 'https://learn.microsoft.com/de-de/training/modules/explore-roles-responsibilities-world-of-data/3-data-services' },
+    { title: 'Learn: Zusammenfassung (Rollen und Dienste für Daten erkunden)', url: 'https://learn.microsoft.com/de-de/training/modules/explore-roles-responsibilities-world-of-data/5-summary' },
+  ],
+}
+
+## Das Wichtigste in Kürze
+
+Datenarbeit ist Teamarbeit. In den letzten zehn Jahren ist die Datenmenge, die Systeme und Geräte erzeugen, enorm gewachsen, und Organisationen verteilen die Arbeit auf mehrere **Rollen**. Eine Rolle ist ein Bündel von Aufgaben und Verantwortlichkeiten, nicht unbedingt eine Berufsbezeichnung: Dein Unternehmen nennt sie vielleicht anders, und in einer kleinen Firma übernimmt eine Person oft mehrere.
+
+Drei Rollen sind für diese Prüfung wichtig:
+
+| Rolle | Kurzbeschreibung |
+|---|---|
+| **Datenbankadministrator (database administrator, DBA)** | Hält Datenbanken verfügbar, schnell, gesichert und sicher |
+| **Data Engineer** | Baut die Pipelines und Speicher, die Daten für Analysen zusammenführen |
+| **Datenanalyst (data analyst)** | Untersucht Daten und macht daraus Berichte und Visualisierungen, die Entscheidungen stützen |
+
+Das Modul nennt außerdem die Rolle **AI Engineer**, die KI-gestützte Funktionen mit Sprachmodellen, Machine-Learning-Pipelines und Datenquellen baut, mit Microsoft Foundry als Plattform. Sie gehört nicht zu den Punkten dieses Ziels, du musst also nur wissen, dass es sie gibt. Das Modul weist auch darauf hin, dass es weitere Rollen gibt, etwa Data Scientists und Data Architects.
+
+So merkst du dir, wie die Rollen zusammenspielen: Der **Datenbankadministrator** betreut die Datenbanken, in denen Daten *erfasst* werden, der **Data Engineer** *bewegt und bereitet* sie *auf*, und der **Datenanalyst** *erklärt* sie.
+
+## Wichtige Konzepte
+
+### Aufgaben von Datenbankadministratoren
+
+Ein **Datenbankadministrator (database administrator)** ist verantwortlich für Entwurf, Einführung, Wartung und den täglichen Betrieb von Datenbanksystemen, egal ob sie lokal (in den eigenen Gebäuden des Unternehmens) oder in der Cloud laufen. Die wichtigsten Aufgaben:
+
+- **Verfügbarkeit und Leistung.** Datenbanken am Laufen halten, mit gleichmäßiger Leistung, und sie so abstimmen, dass sie schnell bleiben.
+- **Sicherung und Wiederherstellung.** Gemeinsam mit den Beteiligten (den Menschen, die auf die Daten angewiesen sind) Richtlinien, Werkzeuge und Abläufe für Sicherungen und Wiederherstellungspläne einrichten, damit sich Daten nach einer Naturkatastrophe oder einem menschlichen Fehler wiederherstellen lassen.
+- **Sicherheit und Zugriff.** Die Sicherheit der Daten verwalten, Berechtigungen dafür vergeben und Benutzern je nach Bedarf den Zugriff erlauben oder verweigern. (Das sind die Berechtigungsanweisungen `GRANT`, `DENY` und `REVOKE` aus Ziel 2.1.)
+
+Das Modul ergänzt, dass KI-Werkzeuge Datenbankadministratoren zunehmend dabei helfen, Leistungsprobleme zu untersuchen und aus Anfragen in normaler Sprache Abfragen zu entwerfen, die Rolle aber weiterhin auf Urteilsvermögen und Fachwissen angewiesen ist.
+
+**Dienste.** Laut Modul stellen Datenbankadministratoren typischerweise **Azure SQL**-Datenbanksysteme bereit und verwalten sie (Azure SQL-Datenbank, Azure SQL Managed Instance und SQL Server auf einem virtuellen Computer), um Branchenanwendungen (line of business) zu unterstützen, die Transaktionsdaten speichern. Sie verwalten auch relationale Open-Source-Datenbanken, **Azure Database for MySQL** und **Azure Database for PostgreSQL**, für Transaktionsanwendungen. In manchen Organisationen verwaltet ein Datenbankadministrator auch **Azure Cosmos DB**, obwohl oft Entwicklungsteams den NoSQL-Speicher als Teil der Anwendung übernehmen.
+
+### Aufgaben von Data Engineers
+
+Ein **Data Engineer** arbeitet mit den Beteiligten zusammen, um datenbezogene Workloads zu entwerfen und umzusetzen: **Pipelines zur Datenerfassung** (automatisierte Abläufe, die Daten hereinholen), **Bereinigung und Umwandlung** (Daten korrigieren und umformen) sowie **Datenspeicher für Analyseworkloads**. Dafür nutzen Data Engineers viele Technologien, darunter relationale und nicht relationale Datenbanken, Dateispeicher und Datenströme.
+
+Weitere Aufgaben:
+
+- **Integration im ganzen Unternehmen**, einschließlich der Regeln zur Data Governance (die Regeln darüber, wer Daten nutzen darf und wie sie vertrauenswürdig bleiben).
+- **Datenschutz.** Dafür sorgen, dass der Datenschutz in der Cloud und in Speichern gewahrt bleibt, die lokale Systeme und die Cloud umfassen.
+- **Pipelines betreiben.** Die Verwaltung und Überwachung der Pipelines verantworten, damit Datenladevorgänge wie erwartet laufen.
+
+Das Modul weist darauf hin, dass KI-Werkzeuge helfen können, Code für Umwandlungen zu erzeugen und Konfigurationen vorzuschlagen, während Architekturentscheidungen und die Beurteilung der Datenqualität bei Data Engineers bleiben.
+
+**Dienste.** Das Modul ordnet Data Engineers diese Dienste zu:
+
+| Dienst | So nutzen Data Engineers ihn |
+|---|---|
+| **Azure Data Factory** | Pipelines definieren und planen, die Daten übertragen und umwandeln, zum Beispiel ETL-Lösungen, die Analysespeicher aus Transaktionssystemen füllen. Dieselbe Funktion ist als **Fabric Data Factory** in Fabric eingebaut, die das Modul als nächste Generation von Azure Data Factory bezeichnet. |
+| **Azure Storage** | **Data Lakes** betreiben: Blob Storage mit hierarchischem Namespace, sodass sich Dateien in Ordnern organisieren lassen. |
+| **Microsoft Fabric** | Eine einheitliche Analyselösung mit Pipelines zur Datenerfassung, Warehouses, Echtzeitanalysen und BI aufbauen, alles gespeichert in **OneLake**. |
+| **Azure Databricks** | Spark-Kenntnisse wiederverwenden, um Datenspeicher für Analysen zu erstellen. |
+| **Azure Stream Analytics** | Streamingdaten für einen Analysespeicher oder eine Live-Visualisierung erfassen. |
+| **Microsoft Purview** | Data Governance im ganzen Unternehmen durchsetzen und die Integrität von Daten schützen, die für Analysen genutzt werden. |
+
+Data Engineers behandeln Transaktionsdatenbanken (Azure SQL, Open-Source-Datenbanken, Cosmos DB) außerdem als **Quellen** für ihre Pipelines.
+
+### Aufgaben von Datenanalysten
+
+Ein **Datenanalyst** (data analyst) hilft einem Unternehmen, den größtmöglichen Nutzen aus seinen Daten zu ziehen. Datenanalysten untersuchen Daten auf **Trends und Beziehungen**, entwerfen und bauen **Analysemodelle** und liefern Erkenntnisse über **Berichte und Visualisierungen**. In den Worten des Moduls verwandeln sie Rohdaten anhand der geschäftlichen Anforderungen in relevante Erkenntnisse. Das Modul ergänzt, dass KI-Werkzeuge helfen können, Berichte zusammenzufassen und Visuals vorzuschlagen, während Geschäftsverständnis und Kommunikation weiterhin Aufgabe der Datenanalysten bleiben.
+
+**Dienste.** Das Modul ordnet Datenanalysten zu:
+
+| Dienst | So nutzen Datenanalysten ihn |
+|---|---|
+| **Power BI** | Sich mit Datenquellen verbinden, interaktive Berichte und Dashboards bauen und Erkenntnisse teilen. Es arbeitet mit **Semantikmodellen (semantic models)** und ist auch in Fabric eingebaut. |
+| **Azure Databricks** | Mit der eingebauten Notebook-Unterstützung Daten in einer Weboberfläche abfragen und visualisieren. |
+| **Azure Data Explorer** | Daten mit Zeitstempel abfragen, etwa Protokolldaten und IoT-Telemetrie. |
+| **Azure SQL und andere relationale Datenbanken** | Sie direkt für Berichte abfragen, wobei in großen Organisationen die Daten meist zuerst mit anderen Quellen in einem Analysespeicher zusammengeführt werden. |
+
+### Wie die Rollen zusammenarbeiten
+
+Die Rollen bilden eine Kette. Dieselben Daten laufen durch alle drei:
+
+1. Der **Datenbankadministrator** stellt die Transaktionsdatenbank bereit, die das Geschäft erfasst, und schützt sie.
+2. Der **Data Engineer** extrahiert Daten daraus (und aus anderen Quellen) und baut die Pipeline, die einen Analysespeicher lädt.
+3. Der **Datenanalyst** baut auf diesem Speicher die Modelle, Berichte und Dashboards.
+
+Das Modul betont, dass Rollen Aufgaben beschreiben, keine Personen. Jemand stellt als Datenbankadministrator eine Transaktionsdatenbank bereit und baut dann in der Rolle des Data Engineers eine Pipeline von dort in ein Warehouse.
+
+Eine kurze Zuordnungshilfe:
+
+| Wenn die Aufgabe lautet … | ist die Rolle |
+|---|---|
+| Die Datenbank nach einem Ausfall wiederherstellen | Datenbankadministrator |
+| Einem Benutzer den Zugriff auf die Daten erlauben oder verweigern | Datenbankadministrator |
+| Eine Pipeline bauen, die Daten bereinigt und ein Warehouse lädt | Data Engineer |
+| Datenpipelines wie erwartet am Laufen halten | Data Engineer |
+| Einen Bericht entwerfen, der Trends zeigt | Datenanalyst |
+| Daten auf Beziehungen untersuchen | Datenanalyst |
+
+## Bei Brightspoke
+
+Drei Personen teilen sich die Arbeit:
+
+- **Priya Nair, Database Administrator.** Priya Nair betreut die relationale Datenbank hinter der Kunden-App. Priya Nair legt den Sicherungsplan fest, stimmt langsame Abfragen ab und entscheidet, welche Anwendungskonten Fahrten mit `SELECT` oder `INSERT` lesen und hinzufügen dürfen (und dass keines etwas mit `DROP` entfernen darf). Fällt die Datenbank aus, ist die Wiederherstellung Priyas Aufgabe.
+- **Tomás Herrera, Data Engineer.** Tomás Herrera baut die Pipelines, die Fahrten und Zahlungen aus der operativen Datenbank, die IoT-Telemetrie und die Cosmos DB-Profile in den Data Lake kopieren. Die Daten werden bereinigt und in das Fabric-Lakehouse und -Warehouse geladen, und Tomás Herrera überwacht die Pipelines, damit das Laden am Morgen pünktlich fertig wird.
+- **Mei Lin, Data Analyst.** Mei Lin untersucht die Fahrtdaten auf Muster, etwa welche Bezirke am stärksten ausgelastet sind, und baut dann das Power BI-Dashboard für den Betrieb und den Bericht für den Stadtrat.
+
+Meis Frage „In welchen Bezirken entsteht am meisten Umsatz?“ wird auf den Warehouse-Tabellen beantwortet, die Tomás vorbereitet hat und die wiederum aus der Datenbank gespeist wurden, die Priya betreut. Hier ein Vorgeschmack auf Meis Arbeit, eine Abfrage über das Sternschema:
+
+<SqlCell sql={`SELECT s.district, COUNT(*) AS rides, SUM(f.amount) AS revenue
+FROM fact_ride AS f
+JOIN dim_station AS s ON s.station_key = f.start_station_key
+GROUP BY s.district
+ORDER BY revenue DESC, s.district;`} />
+
+In kleinen Teams hindert nichts daran, dass Priya auch eine Pipeline baut. Dann handelt Priya in der Rolle des Data Engineers. Warum es zwei Arten von Systemen gibt, erfährst du unter [Datenworkloads](/learn/1.3).
+
+## Azure-Dienste
+
+Unten stehen die Dienste, die das Microsoft-Modul diesen Rollen zuordnet. Fabric IQ, das das Modul ebenfalls nennt, ist in der Vorschau und wird hier nicht behandelt.
+
+<Services ids={['azure-sql-database', 'azure-sql-managed-instance', 'sql-server-on-azure-vms', 'azure-database-for-mysql', 'azure-database-for-postgresql', 'azure-cosmos-db', 'azure-storage', 'azure-data-factory', 'fabric-data-factory', 'microsoft-fabric', 'power-bi', 'azure-databricks', 'azure-stream-analytics', 'azure-data-explorer', 'microsoft-purview']} />
+
+## Prüfungsfallen
+
+<Callout title="Sicherungen und Berechtigungen sind Sache des Datenbankadministrators">
+Geht es im Szenario darum, Daten nach einem Ausfall wiederherzustellen oder den Zugriff auf eine Datenbank zu erlauben und zu verweigern, lautet die Antwort Datenbankadministrator (database administrator), nicht Data Engineer.
+</Callout>
+
+<Callout title="Pipelines gehören zu Data Engineers">
+Pipelines zu bauen und zu überwachen, die Daten übertragen, bereinigen und umwandeln, deutet auf den Data Engineer. Datenanalysten nutzen das Ergebnis, die Pipelines bauen sie normalerweise nicht.
+</Callout>
+
+<Callout title="Datenanalysten erstellen die Berichte">
+Daten auf Trends zu untersuchen und Berichte, Dashboards und Visualisierungen zu bauen, typischerweise in Power BI, ist Sache des Datenanalysten. Wähle nicht den Datenbankadministrator, nur weil eine Datenbank erwähnt wird.
+</Callout>
+
+<Callout title="Rollen sind keine Personen">
+Eine Person kann mehrere Rollen ausfüllen. Fragen beschreiben die *Aufgabe*, wähle also die Rolle, die zur Aufgabe passt, egal wer sie erledigt.
+</Callout>
+
+<Callout title="Azure Data Factory gegenüber Fabric Data Factory">
+Beide bauen Datenpipelines für Data Engineers. Fabric Data Factory ist die in Microsoft Fabric eingebaute Version, die Microsoft als nächste Generation von Azure Data Factory beschreibt. Behandle sie nicht als voneinander unabhängige Werkzeuge.
+</Callout>
