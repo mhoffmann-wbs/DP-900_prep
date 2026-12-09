@@ -1,0 +1,314 @@
+[
+  {
+    "en": "Azure Storage",
+    "de": "Azure Storage",
+    "rule": "keep-en",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Azure Files",
+    "de": "Azure Files",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [
+      "Azure-Dateien",
+      "Azure Dateispeicher"
+    ],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Azure Table storage",
+    "de": "Azure Table Storage",
+    "rule": "keep-en",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Azure File Sync",
+    "de": "Azure-Dateisynchronisierung",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "database",
+    "de": "Datenbank",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "table",
+    "de": "Tabelle",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "row",
+    "de": "Zeile",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "column",
+    "de": "Spalte",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "foreign key",
+    "de": "Fremdschlüssel",
+    "rule": "official",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "index",
+    "de": "Index",
+    "rule": "official",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "stored procedure",
+    "de": "gespeicherte Prozedur",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "view",
+    "de": "Ansicht",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "backup",
+    "de": "Sicherung",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "join",
+    "de": "Verknüpfung",
+    "rule": "both",
+    "article": null,
+    "avoid": [],
+    "note": "The DP-900 module says \"Verknüpfungen\" and \"JOIN-Klausel\"; the keyword JOIN stays. First use \"Verknüpfung (Join)\".",
+    "kind": "concept"
+  },
+  {
+    "en": "blob",
+    "de": "Blob",
+    "rule": "keep-en",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "block blob",
+    "de": "Blockblob",
+    "rule": "both",
+    "article": "das",
+    "avoid": [
+      "Blockieren von Blobs",
+      "Blobs anfügen"
+    ],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "page blob",
+    "de": "Seitenblob",
+    "rule": "both",
+    "article": "das",
+    "avoid": [
+      "Blockieren von Blobs",
+      "Blobs anfügen"
+    ],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "append blob",
+    "de": "Anfügeblob",
+    "rule": "both",
+    "article": "das",
+    "avoid": [
+      "Blockieren von Blobs",
+      "Blobs anfügen"
+    ],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "container",
+    "de": "Container",
+    "rule": "keep-en",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "storage account",
+    "de": "Speicherkonto",
+    "rule": "official",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "hierarchical namespace",
+    "de": "hierarchischer Namespace",
+    "rule": "official",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "file share",
+    "de": "Dateifreigabe",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "Server Message Block (SMB) / Network File System (NFS)",
+    "de": "Server Message Block (SMB) / Network File System (NFS)",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "partition key",
+    "de": "Partitionsschlüssel",
+    "rule": "official",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "row key",
+    "de": "Zeilenschlüssel",
+    "rule": "official",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "entity",
+    "de": "Entität",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "global distribution",
+    "de": "globale Verteilung",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "API",
+    "de": "API",
+    "rule": "keep-en",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "data lake",
+    "de": "Data Lake",
+    "rule": "keep-en",
+    "article": "der",
+    "avoid": [
+      "Datensee",
+      "Datenseen"
+    ],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "objective",
+    "de": "Ziel",
+    "rule": "official",
+    "article": "das",
+    "avoid": [],
+    "note": "The study guide's word for the items inside each group. The app's objectives 1.1 to 4.3 are these.",
+    "kind": "exam-term"
+  },
+  {
+    "en": "bike (Brightspoke e-bike)",
+    "de": "E-Bike",
+    "rule": "official",
+    "article": "das",
+    "avoid": [],
+    "note": "Brightspoke rents e-bikes: \"E-Bike\", plural \"E-Bikes\"; \"Rad\" where it reads better. Not \"Bike\" alone. The table name `bikes` stays.",
+    "kind": "ui"
+  },
+  {
+    "en": "lifecycle management policy",
+    "de": "Richtlinie zur Lebenszyklusverwaltung",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": "Short form \"Lebenszyklusverwaltung\" (lifecycle management).",
+    "kind": "feature"
+  },
+  {
+    "en": "access control list (ACL)",
+    "de": "Zugriffssteuerungsliste (ACL)",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  }
+]

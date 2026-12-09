@@ -6388,5 +6388,265 @@
    "terms-w2.2-13"
   ],
   "updated": "2026-12-09"
+ },
+ {
+  "id": "lifecycle-management",
+  "en": "lifecycle management policy",
+  "de": "Richtlinie zur Lebenszyklusverwaltung",
+  "kind": "feature",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/lifecycle-management-overview",
+    "quote": "Eine Richtlinie zur Lebenszyklusverwaltung ist eine Sammlung von Regeln in einem JSON-Dokument.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "Short form \"Lebenszyklusverwaltung\" (lifecycle management).",
+  "decision": null,
+  "concerns": [
+   "terms-w3.1-5"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "rehydration",
+  "en": "rehydration (from the archive tier)",
+  "de": "Rehydrierung",
+  "kind": "concept",
+  "rule": "both",
+  "article": "die",
+  "avoid": [
+   "Rehydratisierung",
+   "Rehydration"
+  ],
+  "variants": [
+   "Aktivierung"
+  ],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/archive-rehydrate-overview",
+    "quote": "Du kannst einen archivierten Blob rehydrieren, indem du ihn mit der Copy Blob-Operation in einen neuen Blob in der heißen, kühlen oder kalten Stufe kopierst.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "Verb \"rehydrieren\". The de-de pages also say \"Aktivierung\"; write \"Rehydrierung (rehydration)\" on first use.",
+  "decision": null,
+  "concerns": [
+   "terms-w3.1-1"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "lrs",
+  "en": "locally redundant storage (LRS)",
+  "de": "lokal redundanter Speicher (LRS)",
+  "kind": "feature",
+  "rule": "official",
+  "article": "der",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/storage/common/storage-redundancy",
+    "quote": "Lokal redundanter Speicher (LRS) repliziert die Daten in Ihren Speicherkonten in ein einzelnes physisches Rechenzentrum in der primären Region Ihrer Wahl.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/storage/common/storage-account-overview",
+    "quote": "Lokal redundanter Speicher (LRS)/Georedundanter Speicher (GRS)/Georedundanter Speicher mit Lesezugriff (RA-GRS)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "zrs",
+  "en": "zone-redundant storage (ZRS)",
+  "de": "zonenredundanter Speicher (ZRS)",
+  "kind": "feature",
+  "rule": "official",
+  "article": "der",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/storage/common/storage-redundancy",
+    "quote": "Zonenredundanter Speicher (ZRS) repliziert die Daten in Ihren Speicherkonten in drei oder mehr Azure Verfügbarkeitszonen, die sich in der primären Region Ihrer Wahl befinden.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "grs",
+  "en": "geo-redundant storage (GRS)",
+  "de": "georedundanter Speicher (GRS)",
+  "kind": "feature",
+  "rule": "official",
+  "article": "der",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/storage/common/storage-redundancy",
+    "quote": "Georedundanter Speicher (GRS) kopiert Ihre Daten synchron innerhalb einer oder mehrerer Azure-Verfügbarkeitszonen in der primären Region mithilfe von LRS.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/storage/common/storage-account-overview",
+    "quote": "Lokal redundanter Speicher (LRS)/Georedundanter Speicher (GRS)/Georedundanter Speicher mit Lesezugriff (RA-GRS)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "RA-GRS: \"georedundanter Speicher mit Lesezugriff (RA-GRS)\".",
+  "decision": null,
+  "concerns": [
+   "terms-w3.1-5"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "redundancy",
+  "en": "redundancy",
+  "de": "Redundanz",
+  "kind": "concept",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/storage/common/storage-redundancy",
+    "quote": "Redundanz stellt sicher, dass Ihr Speicherkonto auch bei Ausfällen seine Verfügbarkeits- und Haltbarkeitsziele erreicht.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/access-tiers-overview",
+    "quote": "Die Ebenen „heiß“, „kalt“ oder „Cold“ unterstützten alle Redundanzkonfigurationen.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "\"Redundanzoption\" for the setting.",
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "acl",
+  "en": "access control list (ACL)",
+  "de": "Zugriffssteuerungsliste (ACL)",
+  "kind": "concept",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/data-lake-storage-access-control",
+    "quote": "Jede Zuordnung ist ein Eintrag in einer Zugriffssteuerungsliste (Access Control List, ACL).",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "azcopy",
+  "en": "AzCopy",
+  "de": "AzCopy",
+  "kind": "product",
+  "rule": "keep-en",
+  "article": null,
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/storage/common/storage-use-azcopy-v10",
+    "quote": "AzCopy ist ein Befehlszeilenhilfsprogramm, das Sie verwenden können, um Daten in ein oder aus einem Speicherkonto zu kopieren.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "No article: \"mit AzCopy\"; Microsoft calls it a Befehlszeilenhilfsprogramm.",
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "early-deletion",
+  "en": "early deletion fee",
+  "de": "Gebühr für frühzeitiges Löschen",
+  "kind": "concept",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/access-tiers-overview",
+    "quote": "Für Blobs fällt eine Gebühr für frühzeitiges Löschen an, wenn sie gelöscht, überschrieben oder auf eine andere Ebene verschoben werden, bevor die Mindestanzahl von Tagen vergangen ist.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [
+   "terms-w3.1-2"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "performance-tier",
+  "en": "performance tier (Standard, Premium)",
+  "de": "Leistungsstufe",
+  "kind": "concept",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/storage/common/storage-account-overview",
+    "quote": "Speicherkonten einer Premium-Leistungsstufe verwenden SSD-Datenträger (Solid State Drives, SSDs) für niedrige Latenz und hohen Durchsatz.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "decided",
+  "note": "\"Standard-Leistungsstufe\", \"Premium-Leistungsstufe\"; the tier names stay English.",
+  "decision": "Only \"Premium-Leistungsstufe\" is attested; Standard built the same way.",
+  "concerns": [
+   "terms-w3.1-4"
+  ],
+  "updated": "2026-12-09"
  }
 ]

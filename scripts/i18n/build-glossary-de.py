@@ -355,6 +355,24 @@ e('medallion-architecture', 'medallion architecture, bronze / silver / gold laye
   avoid=['Medaillon-Architektur', 'Medaillenarchitektur', 'Bronze-Schicht', 'Silber-Schicht', 'Gold-Schicht'],
   note='Layers: "Bronzeschicht", "Silberschicht", "Goldschicht" (closed compounds, as on the Fabric page).', concerns=W(11) + W(12) + W(13))
 
+# ---------- wave 3.1 terms (evidence/terms-w3.1.json) ----------
+T = lambda n: [f'terms-w3.1-{n}']
+e('lifecycle-management', 'lifecycle management policy', 'lifecycle management policy', 'Richtlinie zur Lebenszyklusverwaltung', 'feature', 'official', 'verified', 'die',
+  m='Lebenszyklusverwaltung', note='Short form "Lebenszyklusverwaltung" (lifecycle management).', concerns=T(5))
+e('rehydration', 'rehydration / rehydrate (from the archive tier)', 'rehydration (from the archive tier)', 'Rehydrierung', 'concept', 'both', 'verified', 'die',
+  m='Rehydrierung', avoid=['Rehydratisierung', 'Rehydration'], variants=['Aktivierung'],
+  note='Verb "rehydrieren". The de-de pages also say "Aktivierung"; write "Rehydrierung (rehydration)" on first use.', concerns=T(1))
+e('lrs', 'locally redundant storage (LRS)', 'locally redundant storage (LRS)', 'lokal redundanter Speicher (LRS)', 'feature', 'official', 'verified', 'der', m='lokal redundant')
+e('zrs', 'zone-redundant storage (ZRS)', 'zone-redundant storage (ZRS)', 'zonenredundanter Speicher (ZRS)', 'feature', 'official', 'verified', 'der', m='zonenredundant')
+e('grs', 'geo-redundant storage (GRS), read-access geo-redundant storage (RA-GRS)', 'geo-redundant storage (GRS)', 'georedundanter Speicher (GRS)', 'feature', 'official', 'verified', 'der',
+  m='georedundant', note='RA-GRS: "georedundanter Speicher mit Lesezugriff (RA-GRS)".', concerns=T(5))
+e('redundancy', 'redundancy (storage redundancy)', 'redundancy', 'Redundanz', 'concept', 'official', 'verified', 'die', note='"Redundanzoption" for the setting.')
+e('acl', 'access control list (ACL)', 'access control list (ACL)', 'Zugriffssteuerungsliste (ACL)', 'concept', 'official', 'verified', 'die', m='Zugriffssteuerungsliste')
+e('azcopy', 'AzCopy (tool)', 'AzCopy', 'AzCopy', 'product', 'keep-en', 'verified', None, note='No article: "mit AzCopy"; Microsoft calls it a Befehlszeilenhilfsprogramm.')
+e('early-deletion', 'early deletion (fee/penalty)', 'early deletion fee', 'Gebühr für frühzeitiges Löschen', 'concept', 'official', 'verified', 'die', m='frühzeitig', concerns=T(2))
+e('performance-tier', 'standard / premium performance tier (storage account)', 'performance tier (Standard, Premium)', 'Leistungsstufe', 'concept', 'official', 'decided', 'die',
+  note='"Standard-Leistungsstufe", "Premium-Leistungsstufe"; the tier names stay English.', d='Only "Premium-Leistungsstufe" is attested; Standard built the same way.', concerns=T(4))
+
 # ---------- assemble ----------
 def sources(row):
     ev = evidence.get(row['c'], {})

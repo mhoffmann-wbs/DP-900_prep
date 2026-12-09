@@ -1,0 +1,100 @@
+[
+  {"en": "lifecycle management policy", "id": "lifecycle-management-policy",
+   "findings": [
+     {"de": "Richtlinie zur Lebenszyklusverwaltung", "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/lifecycle-management-overview", "quote": "Eine Richtlinie zur Lebenszyklusverwaltung ist eine Sammlung von Regeln in einem JSON-Dokument.", "sourceRank": 3},
+     {"de": "Lebenszyklusverwaltungsrichtlinie", "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/lifecycle-management-overview", "quote": "Lebenszyklusverwaltungsrichtlinien werden für Blockblobs und Anfügeblobs in Konten vom Typ „Allgemein v2“, „Premium-Blockblob“ und „Blob Storage“ unterstützt.", "sourceRank": 3},
+     {"de": "Lebenszyklusmanagement-Richtlinie", "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/archive-rehydrate-overview", "quote": "Das Ausführen einer Kopieroperation erzeugt eine neue Instanz des Blobs mit einer aktualisierten letzten Änderungszeit, sodass die Lebenszyklus-Management-Richtlinie nicht ausgelöst wird.", "sourceRank": 3}
+   ],
+   "rule": "official", "article": "die", "plural": "Richtlinien zur Lebenszyklusverwaltung", "suggested": "Richtlinie zur Lebenszyklusverwaltung (Blob Storage-Lebenszyklusverwaltung)", "confidence": "medium",
+   "note": "Core term 'Lebenszyklusverwaltung' is stable; the policy is written as phrase, compound and 'Lebenszyklusmanagement-Richtlinie' in the same set of pages. Phrase form is dominant."},
+
+  {"en": "rehydration / rehydrate (from the archive tier)", "id": "rehydrate",
+   "findings": [
+     {"de": "Rehydrierung / rehydrieren", "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/archive-rehydrate-overview", "quote": "Du kannst einen archivierten Blob rehydrieren, indem du ihn mit der Copy Blob-Operation in einen neuen Blob in der heißen, kühlen oder kalten Stufe kopierst.", "sourceRank": 3},
+     {"de": "aktivieren / Aktivierung (Blobaktivierung)", "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/access-tiers-overview", "quote": "Um ein Blob, das sich auf der Archivebene befindet, lesen oder herunterladen zu können, müssen Sie es zunächst auf einer Onlineebene aktivieren, entweder „heiß“, „kalt“ oder „Cold“.", "sourceRank": 3},
+     {"de": "Rehydratisierung / rehydratisieren", "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/archive-rehydrate-overview", "quote": "Maximal 10 GiB pro Speicherkonto können pro Stunde mit Prioritätsabruf rehydratisiert werden.", "sourceRank": 3},
+     {"de": "Rehydration", "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/access-tiers-overview", "quote": "Da Rehydration-Vorgänge kostspielig sein und viel Zeit in Anspruch nehmen können, empfiehlt Microsoft, die Redundanzkonfiguration eines Speicherkontos mit archivierten Blobs nicht zu ändern.", "sourceRank": 3}
+   ],
+   "rule": "unclear", "article": null, "plural": null, "suggested": "Rehydrierung / rehydrieren (Aktivierung aus der Archivebene)", "confidence": "low",
+   "note": "Sources use four wordings, even within one page: Rehydrierung (page title, bulk of text), Aktivierung (also in access-tiers and subpage links), Rehydratisierung, Rehydration. Page title: 'Rehydrierung von Klecksen aus der Archivebene' (Blob = 'Klecks', machine error). Archive-rehydrate page is also in du-form in parts."},
+
+  {"en": "locally redundant storage (LRS)", "id": "lrs",
+   "findings": [
+     {"de": "Lokal redundanter Speicher (LRS)", "url": "https://learn.microsoft.com/de-de/azure/storage/common/storage-redundancy", "quote": "Lokal redundanter Speicher (LRS) repliziert die Daten in Ihren Speicherkonten in ein einzelnes physisches Rechenzentrum in der primären Region Ihrer Wahl.", "sourceRank": 3},
+     {"de": "Lokale redundanter Speicher (LRS)", "url": "https://learn.microsoft.com/de-de/azure/storage/common/storage-redundancy", "quote": "Lokaler redundanter Speicher (LRS) repliziert die Daten innerhalb Ihrer Speicherkonten auf ein einziges physisches Rechenzentrum in der primären Region Ihrer Wahl.", "sourceRank": 3},
+     {"de": "Lokal redundanter Speicher (LRS)", "url": "https://learn.microsoft.com/de-de/azure/storage/common/storage-account-overview", "quote": "Lokal redundanter Speicher (LRS)/Georedundanter Speicher (GRS)/Georedundanter Speicher mit Lesezugriff (RA-GRS)", "sourceRank": 3}
+   ],
+   "rule": "official", "article": "der", "plural": null, "suggested": "Lokal redundanter Speicher (LRS)", "confidence": "high",
+   "note": "Heading and storage-account-overview agree; the bullet list has a one-off 'Lokaler redundanter Speicher' (inflection error). Abbreviation LRS stays."},
+
+  {"en": "zone-redundant storage (ZRS)", "id": "zrs",
+   "findings": [
+     {"de": "Zonenredundanter Speicher (ZRS)", "url": "https://learn.microsoft.com/de-de/azure/storage/common/storage-redundancy", "quote": "Zonenredundanter Speicher (ZRS) repliziert die Daten in Ihren Speicherkonten in drei oder mehr Azure Verfügbarkeitszonen, die sich in der primären Region Ihrer Wahl befinden.", "sourceRank": 3},
+     {"de": "zone-redundanter Speicher", "url": "https://learn.microsoft.com/de-de/azure/storage/common/storage-redundancy", "quote": "Um diese Risiken zu verringern, empfiehlt Microsoft die Verwendung zone-redundanten Speichers (ZRS), geo-redundanten Speicher (GRS) oder geo-zone-redundanten Speicher (GZRS).", "sourceRank": 3}
+   ],
+   "rule": "official", "article": "der", "plural": null, "suggested": "Zonenredundanter Speicher (ZRS)", "confidence": "high",
+   "note": "Heading form 'Zonenredundanter Speicher' is dominant and also in the headings of the page; hyphenated variant is a one-off."},
+
+  {"en": "geo-redundant storage (GRS), read-access geo-redundant storage (RA-GRS)", "id": "grs",
+   "findings": [
+     {"de": "Georedundanter Speicher (GRS)", "url": "https://learn.microsoft.com/de-de/azure/storage/common/storage-redundancy", "quote": "Georedundanter Speicher (GRS) kopiert Ihre Daten synchron innerhalb einer oder mehrerer Azure-Verfügbarkeitszonen in der primären Region mithilfe von LRS.", "sourceRank": 3},
+     {"de": "Georedundanter Speicher mit Lesezugriff (RA-GRS)", "url": "https://learn.microsoft.com/de-de/azure/storage/common/storage-account-overview", "quote": "Lokal redundanter Speicher (LRS)/Georedundanter Speicher (GRS)/Georedundanter Speicher mit Lesezugriff (RA-GRS)", "sourceRank": 3},
+     {"de": "lesezugriffsfähiger georedundanter Speicher (RA-GRS)", "url": "https://learn.microsoft.com/de-de/azure/storage/common/storage-redundancy", "quote": "Für den Lesezugriff auf die sekundäre Region konfigurieren Sie Ihr Speicherkonto so, dass es lesezugriffsfähigen georedundanten Speicher (RA-GRS) oder lesezugriffsfähigen geozonenredundanten Speicher (RA-GZRS) verwendet.", "sourceRank": 3}
+   ],
+   "rule": "official", "article": "der", "plural": null, "suggested": "Georedundanter Speicher (GRS); Georedundanter Speicher mit Lesezugriff (RA-GRS)", "confidence": "medium",
+   "note": "GRS stable. RA-GRS: 'mit Lesezugriff' (account overview table) vs 'lesezugriffsfähig' (redundancy prose, 'lesezugriffsfähiger' machine-like) vs 'georedundanter Speicher mit Lesezugriff'. Also hyphenated 'geo-redundanter Speicher' once."},
+
+  {"en": "redundancy (storage redundancy)", "id": "redundancy",
+   "findings": [
+     {"de": "Redundanz / Datenredundanz", "url": "https://learn.microsoft.com/de-de/azure/storage/common/storage-redundancy", "quote": "Redundanz stellt sicher, dass Ihr Speicherkonto auch bei Ausfällen seine Verfügbarkeits- und Haltbarkeitsziele erreicht.", "sourceRank": 3},
+     {"de": "Redundanzoption", "url": "https://learn.microsoft.com/de-de/azure/storage/common/storage-redundancy", "quote": "Berücksichtigen Sie bei der Entscheidung, welche Redundanzoption für Ihr Szenario am besten geeignet ist, die Kompromisse zwischen geringeren Kosten und höherer Verfügbarkeit.", "sourceRank": 3},
+     {"de": "Redundanzkonfiguration", "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/access-tiers-overview", "quote": "Die Ebenen „heiß“, „kalt“ oder „Cold“ unterstützten alle Redundanzkonfigurationen.", "sourceRank": 3}
+   ],
+   "rule": "official", "article": "die", "plural": "Redundanzoptionen", "suggested": "Redundanz (Datenredundanz); Redundanzoption", "confidence": "high",
+   "note": "Page title 'Datenredundanz - Azure Storage'. Wording also 'Haltbarkeit' vs 'Dauerhaftigkeit' for durability on the same page (not part of this batch)."},
+
+  {"en": "access control list (ACL)", "id": "acl",
+   "findings": [
+     {"de": "Zugriffssteuerungsliste (ACL)", "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/data-lake-storage-access-control", "quote": "Jede Zuordnung ist ein Eintrag in einer Zugriffssteuerungsliste (Access Control List, ACL).", "sourceRank": 3},
+     {"de": "Zugriffssteuerungslisten (ACLs)", "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/data-lake-storage-access-control", "quote": "Zugriffssteuerungslisten (ACLs) in Azure Data Lake Storage", "sourceRank": 3}
+   ],
+   "rule": "official", "article": "die", "plural": "Zugriffssteuerungslisten", "suggested": "Zugriffssteuerungsliste (ACL)", "confidence": "high",
+   "note": "Consistent; abbreviation ACL used throughout. 'Zugriffs-ACL' / 'Standard-ACL' for access/default ACL."},
+
+  {"en": "AzCopy (tool)", "id": "azcopy",
+   "findings": [
+     {"de": "AzCopy (Befehlszeilenhilfsprogramm)", "url": "https://learn.microsoft.com/de-de/azure/storage/common/storage-use-azcopy-v10", "quote": "AzCopy ist ein Befehlszeilenhilfsprogramm, das Sie verwenden können, um Daten in ein oder aus einem Speicherkonto zu kopieren.", "sourceRank": 3},
+     {"de": "AzCopy (Version)", "url": "https://learn.microsoft.com/de-de/azure/storage/common/storage-use-azcopy-v10", "quote": "AzCopy v10 ist die derzeit unterstützte Version von AzCopy.", "sourceRank": 3}
+   ],
+   "rule": "keep-en", "article": null, "plural": null, "suggested": "AzCopy (Befehlszeilenhilfsprogramm)", "confidence": "high",
+   "note": "Product name kept in English; used without article as a name ('AzCopy ist ...'). Described as 'Befehlszeilenhilfsprogramm'; commands stay English."},
+
+  {"en": "early deletion (fee/penalty)", "id": "early-deletion",
+   "findings": [
+     {"de": "Gebühr für frühzeitiges Löschen", "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/access-tiers-overview", "quote": "Für Blobs fällt eine Gebühr für frühzeitiges Löschen an, wenn sie gelöscht, überschrieben oder auf eine andere Ebene verschoben werden, bevor die Mindestanzahl von Tagen vergangen ist.", "sourceRank": 3},
+     {"de": "Gebühr für vorzeitiges Löschen", "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/archive-rehydrate-overview", "quote": "Für das Löschen oder Ändern der Ebene eines archivierten Blobs vor Ablauf der 180-Tage-Frist wird eine Gebühr für vorzeitiges Löschen berechnet.", "sourceRank": 3},
+     {"de": "Gebühr für frühe Löschung / Löschstrafe", "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/access-tiers-overview", "quote": "Die Daten müssen sich mindestens 180 Tage lang auf der Archivspeicherebene befinden, sonst unterliegen sie einer Gebühr für frühe Löschung.", "sourceRank": 3}
+   ],
+   "rule": "unclear", "article": "die", "plural": "Gebühren für frühzeitiges Löschen", "suggested": "Gebühr für frühzeitiges Löschen", "confidence": "medium",
+   "note": "Four variants (frühzeitiges, vorzeitiges, frühe Löschung, Löschstrafe); 'frühzeitiges Löschen' is most frequent and on the main access-tiers page. 'Strafe' only once; it is a fee, not a penalty."},
+
+  {"en": "access tier", "id": "access-tier",
+   "findings": [
+     {"de": "Zugriffsebene (hot: heiße Ebene/Zugriffsebene)", "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/access-tiers-overview", "quote": "Die heiße Ebene hat die höchsten Speicherkosten, aber auch die niedrigsten Zugriffskosten.", "sourceRank": 3},
+     {"de": "Cool: kalte Ebene (but also kühl)", "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/access-tiers-overview", "quote": "Daten auf der kalten Ebene sollten für mindestens 30 Tage gespeichert werden.", "sourceRank": 3},
+     {"de": "Cold: Ebene „Cold“", "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/access-tiers-overview", "quote": "Daten auf der Ebene „Cold“ sollten für mindestens 90 Tage gespeichert werden.", "sourceRank": 3},
+     {"de": "Archivzugriffsebene / Archivebene", "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/access-tiers-overview", "quote": "Daten auf Archivzugriffsebene müssen mindestens 180 Tage lang gespeichert werden.", "sourceRank": 3},
+     {"de": "kühle (Cool)", "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/archive-rehydrate-overview", "quote": "Du kannst einen archivierten Blob rehydrieren, indem du ihn mit der Copy Blob-Operation in einen neuen Blob in der heißen, kühlen oder kalten Stufe kopierst.", "sourceRank": 3}
+   ],
+   "rule": "official", "article": "die", "plural": "Zugriffsebenen", "suggested": "Zugriffsebene; heiße / kalte (Cool) / „Cold“ / Archivzugriffsebene", "confidence": "medium",
+   "note": "Existing glossary wording still matches the access-tiers page, with caveats: (1) Cool is 'kalte Ebene' there but 'kühl' in the page description, rehydrate page and a table ('Cool-Tier', 'coole Ebene'); Cold is 'Cold' in quotes; so 'kalt' means Cool and Cold is English. (2) 'Zugriffsstufe', 'Stufe', 'Tier', 'Kategorie' also appear. (3) Archive: Archivierungsstufe, Archivzugriffsebene, Archivebene, Zugriffsebene „Archiv“. A table header even duplicates 'Zugriffsebene „Kalt“' twice. Hot/Cool/Cold are English names in the portal ('Hot (abgeleitet)')."},
+
+  {"en": "standard / premium performance tier (storage account)", "id": "performance-tier",
+   "findings": [
+     {"de": "Premium-Leistungsstufe", "url": "https://learn.microsoft.com/de-de/azure/storage/common/storage-account-overview", "quote": "Speicherkonten einer Premium-Leistungsstufe verwenden SSD-Datenträger (Solid State Drives, SSDs) für niedrige Latenz und hohen Durchsatz.", "sourceRank": 3},
+     {"de": "Leistung: Norm (column value, truncated)", "url": "https://learn.microsoft.com/de-de/azure/storage/common/storage-account-overview", "quote": "Arbeitslast | Kontotyp | Leistung | Redundanz | ... | Cloudbasiert | Universell V2 | Norm | ZRS, RA-GRS", "sourceRank": 3},
+     {"de": "Standard (Speicherkonto)", "url": "https://learn.microsoft.com/de-de/azure/storage/common/storage-account-overview", "quote": "Standardmäßig können Sie bis zu 250 Speicherkonten pro Region mit Standardendpunkten in einem Abonnement erstellen.", "sourceRank": 3}
+   ],
+   "rule": "unclear", "article": "die", "plural": "Leistungsstufen", "suggested": "Standard-Leistungsstufe / Premium-Leistungsstufe", "confidence": "low",
+   "note": "Only 'Premium-Leistungsstufe' is explicit. Standard performance is written 'Standard' (account type 'Standard, Universell V2') and 'Norm' (machine abbreviation, a bug). Column header 'Leistung' = performance. No explicit 'Standard-Leistungsstufe' found."}
+]

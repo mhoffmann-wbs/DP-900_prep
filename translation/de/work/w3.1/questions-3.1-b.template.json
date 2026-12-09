@@ -1,0 +1,578 @@
+[
+  {
+    "stem": "Tomás has a folder of spreadsheets on a depot server and wants to upload it to an Azure file share using a command-line utility. Which tool is named in the module?",
+    "options": [
+      {
+        "text": "PL/pgSQL",
+        "rationale": "This is a PostgreSQL procedural language."
+      },
+      {
+        "text": "T-SQL",
+        "rationale": "T-SQL is a query language for SQL Server, not a tool for uploading files."
+      },
+      {
+        "text": "AzCopy",
+        "rationale": "It is a command-line copy utility for uploading files."
+      },
+      {
+        "text": "Azure Data Explorer",
+        "rationale": "It analyzes telemetry; it is not an upload utility."
+      }
+    ],
+    "explanation": "AzCopy can copy files to Azure Storage.",
+    "id": "3.1-024",
+    "srcHash": "5076a5ef"
+  },
+  {
+    "stem": "What is the key difference between Azure Files and Blob storage?",
+    "options": [
+      {
+        "text": "Azure Files stores key-value rows with partition keys, while blobs store files in containers",
+        "rationale": "Key-value rows belong to Table storage."
+      },
+      {
+        "text": "Azure Files is a relational service with tables and keys, while blobs are not relational",
+        "rationale": "Neither service is relational, so this does not separate them."
+      },
+      {
+        "text": "Azure Files can only hold Parquet files for analytics, while blobs can hold files of any type but only inside containers that have real folders",
+        "rationale": "A share can hold files of any type; there is no Parquet-only rule."
+      },
+      {
+        "text": "Azure Files behaves like a normal drive with real folders, while blobs are accessed by applications through an API",
+        "rationale": "This is the main difference described in the lesson."
+      }
+    ],
+    "explanation": "Files for people and drives; blobs for applications and objects.",
+    "id": "3.1-025",
+    "srcHash": "202dec12"
+  },
+  {
+    "stem": "Which Azure Files media tier offers more throughput at a higher price?",
+    "options": [
+      {
+        "text": "HDD",
+        "rationale": "Hard disks are the lower-price option with less throughput."
+      },
+      {
+        "text": "Archive",
+        "rationale": "It is a blob access tier, not an Azure Files media tier."
+      },
+      {
+        "text": "SSD",
+        "rationale": "Solid-state disks give more throughput at higher cost."
+      },
+      {
+        "text": "Hot",
+        "rationale": "Hot is an access tier name for blobs, not a media tier of Azure Files."
+      }
+    ],
+    "explanation": "SSD is the higher-performance media tier.",
+    "id": "3.1-026",
+    "srcHash": "90bd4602"
+  },
+  {
+    "stem": "Brightspoke needs a simple \"dock status by station\" lookup with no joins or relationships, only fast lookups by key. Which Azure Storage service fits?",
+    "options": [
+      {
+        "text": "Azure Table storage",
+        "rationale": "It is a NoSQL key-value store that supports fast point and range queries by key."
+      },
+      {
+        "text": "Azure Blob storage",
+        "rationale": "Blob storage stores files, not key-value rows with partition and row keys."
+      },
+      {
+        "text": "Azure Files",
+        "rationale": "Azure Files offers shared folders for computers, not a key-value lookup table."
+      },
+      {
+        "text": "SQL Server on Azure Virtual Machines",
+        "rationale": "A relational server is more than a simple lookup needs."
+      }
+    ],
+    "explanation": "Key-value lookups are the Table storage use case.",
+    "id": "3.1-027",
+    "srcHash": "0984995e"
+  },
+  {
+    "stem": "In Azure Table storage, what does the partition key do?",
+    "options": [
+      {
+        "text": "It guarantees every row has the same columns, so that the table behaves like a relational table with a fixed schema",
+        "rationale": "Columns can vary from row to row, so nothing forces them to match."
+      },
+      {
+        "text": "It chooses the partition, a group of related rows stored together",
+        "rationale": "Including it in a search narrows what the system must examine."
+      },
+      {
+        "text": "It links a row to a row in another table",
+        "rationale": "There are no foreign keys or relationships, so a key cannot link rows across tables."
+      },
+      {
+        "text": "It encrypts the row",
+        "rationale": "Keys are for addressing and grouping."
+      }
+    ],
+    "explanation": "Partitions group related rows.",
+    "id": "3.1-028",
+    "srcHash": "3c7a975d"
+  },
+  {
+    "stem": "Which statement about the row key in Azure Table storage is correct?",
+    "options": [
+      {
+        "text": "It must be unique across the whole table, whatever partition the row is in, so two partitions can never reuse a row key",
+        "rationale": "It only has to be unique within the partition."
+      },
+      {
+        "text": "It is unique within its partition, and rows in a partition are stored in row key order",
+        "rationale": "Together with the partition key it identifies a row."
+      },
+      {
+        "text": "It is a foreign key that points to a row in another table of the account",
+        "rationale": "Table storage has no foreign keys, and the row key is only an identifier within a partition."
+      },
+      {
+        "text": "It is optional, because the partition key alone identifies a row",
+        "rationale": "Every row needs a unique key made of both parts, so the key is not optional."
+      }
+    ],
+    "explanation": "The pair partition key + row key identifies a row.",
+    "id": "3.1-029",
+    "srcHash": "d8851948"
+  },
+  {
+    "stem": "Which feature is NOT available in Azure Table storage?",
+    "options": [
+      {
+        "text": "Rows with different columns from one another inside the same partition of a single table",
+        "rationale": "Rows can have different columns, so this is available."
+      },
+      {
+        "text": "A timestamp on every row",
+        "rationale": "Every row gets a timestamp recording its last modification, so this is available."
+      },
+      {
+        "text": "Foreign keys and relationships between tables",
+        "rationale": "The module says there are none, along with views and stored procedures."
+      },
+      {
+        "text": "Point queries on a key",
+        "rationale": "Point queries for a single row are a core strength, so this is available."
+      }
+    ],
+    "explanation": "It is not a relational table.",
+    "id": "3.1-030",
+    "srcHash": "e6f77a53"
+  },
+  {
+    "stem": "A Table storage item for a rider holds all of that rider's phone numbers in one row instead of spreading them over several tables. What is this design approach called?",
+    "options": [
+      {
+        "text": "Denormalization",
+        "rationale": "One row holds everything about a logical entity."
+      },
+      {
+        "text": "Normalization",
+        "rationale": "That would split data across tables, the opposite."
+      },
+      {
+        "text": "Rehydration",
+        "rationale": "Rehydration is the move of an archived blob to a faster tier; it is not a data design approach."
+      },
+      {
+        "text": "Virtual folders",
+        "rationale": "This is a Blob storage naming idea."
+      }
+    ],
+    "explanation": "Table storage data is usually denormalized.",
+    "id": "3.1-031",
+    "srcHash": "916b1f3f"
+  },
+  {
+    "stem": "Brightspoke's Table storage rows for docks do not all have the same columns: one lacks a \"free docks\" value. Which data classification does this show?",
+    "options": [
+      {
+        "text": "Structured data with a fixed schema",
+        "rationale": "Rows would all share the same columns."
+      },
+      {
+        "text": "Unstructured data such as photos",
+        "rationale": "Photos are unstructured; these rows are organized with keys, though their columns vary."
+      },
+      {
+        "text": "Relational data with foreign keys",
+        "rationale": "Table storage has no foreign keys or other relationships."
+      },
+      {
+        "text": "Semi-structured data",
+        "rationale": "Each row has a key but columns can vary."
+      }
+    ],
+    "explanation": "Flexible columns point to semi-structured data.",
+    "id": "3.1-032",
+    "srcHash": "fc54d16a"
+  },
+  {
+    "stem": "Which Azure service is described as the newer service that uses the same key/value format as Table storage, with global distribution and automatic secondary indexes?",
+    "options": [
+      {
+        "text": "Azure Cosmos DB for Apache Gremlin",
+        "rationale": "The Gremlin API models graphs, not key-value data in the Table format."
+      },
+      {
+        "text": "Azure Cosmos DB for Table",
+        "rationale": "It is the newer service with higher performance and availability."
+      },
+      {
+        "text": "Azure SQL Database",
+        "rationale": "Azure SQL Database is relational with a fixed schema, not the Table key-value format."
+      },
+      {
+        "text": "Azure Files",
+        "rationale": "Azure Files provides file shares, not key-value tables."
+      }
+    ],
+    "explanation": "Same concepts, newer service.",
+    "id": "3.1-033",
+    "srcHash": "1e364550"
+  },
+  {
+    "stem": "What extra value does Azure Table storage record for each row automatically?",
+    "options": [
+      {
+        "text": "A foreign key to the parent row, so that riders and docks can be joined across tables",
+        "rationale": "Table storage has no foreign keys or other relationships."
+      },
+      {
+        "text": "A SQL view definition",
+        "rationale": "Table storage supports no views, so no view definition is recorded."
+      },
+      {
+        "text": "An access tier",
+        "rationale": "Access tiers apply to blobs, not to Table storage rows."
+      },
+      {
+        "text": "A timestamp of when the row was last modified",
+        "rationale": "Every row gets one besides its key."
+      }
+    ],
+    "explanation": "Rows have a key plus a timestamp.",
+    "id": "3.1-034",
+    "srcHash": "4792db1d"
+  },
+  {
+    "stem": "An app needs all dock rows for the Harbourside station quickly. In Azure Table storage, why is a query including the partition key efficient?",
+    "options": [
+      {
+        "text": "It joins the table to a second table",
+        "rationale": "Table storage has no joins, so the query cannot join tables."
+      },
+      {
+        "text": "It moves the rows into the hot tier",
+        "rationale": "Access tiers apply to blobs, not to Table storage rows."
+      },
+      {
+        "text": "It narrows what the system must examine to one partition",
+        "rationale": "Rows in a partition are stored together."
+      },
+      {
+        "text": "It converts the rows to JSON documents",
+        "rationale": "Rows are not converted; a query only reads them."
+      }
+    ],
+    "explanation": "Partitions are the unit that speeds queries up.",
+    "id": "3.1-035",
+    "srcHash": "5eab8427"
+  },
+  {
+    "stem": "Which two query styles do the partition key and row key allow Azure Table storage to run quickly?",
+    "options": [
+      {
+        "text": "Point queries for one row and range queries for a contiguous block of rows in a partition",
+        "rationale": "Rows are ordered by row key within a partition."
+      },
+      {
+        "text": "Joins and subqueries that combine rows from several different tables",
+        "rationale": "Table storage does not support this; it has no stored procedures or joins."
+      },
+      {
+        "text": "Stored procedure calls that run logic inside the storage service itself",
+        "rationale": "Table storage does not support this; it has no stored procedures or joins."
+      },
+      {
+        "text": "Full-text search of the content of uploaded maintenance photos",
+        "rationale": "Table storage does not search the content of photos; photos belong in Blob storage."
+      }
+    ],
+    "explanation": "Point and range queries are its sweet spot.",
+    "id": "3.1-036",
+    "srcHash": "d4e6d34b"
+  },
+  {
+    "stem": "Tomás Herrera is configuring a lifecycle management policy for Brightspoke's blobs. Which actions can the policy perform based on the days since a blob was last modified? Each correct answer presents part of the solution. (Select THREE.)",
+    "options": [
+      {
+        "text": "Convert block blobs into append blobs",
+        "rationale": "Blob types are chosen when a blob is created; a tier policy does not change them."
+      },
+      {
+        "text": "Move blobs from the hot tier to the cool tier",
+        "rationale": "Moving blobs down the tiers by age is the policy's main job."
+      },
+      {
+        "text": "Upgrade the storage account to a hierarchical namespace",
+        "rationale": "That is a manual, one-way account change, not something a policy does."
+      },
+      {
+        "text": "Move blobs to the archive tier",
+        "rationale": "It can continue through cold to archive as blobs age."
+      },
+      {
+        "text": "Delete blobs that are outdated",
+        "rationale": "Deleting outdated blobs is one of the actions it can take."
+      },
+      {
+        "text": "Copy the blobs into Table storage rows",
+        "rationale": "Policies work inside Blob storage and do not move data into other services."
+      }
+    ],
+    "explanation": "A lifecycle policy changes tiers or deletes blobs by age, and it does nothing else.",
+    "id": "3.1-037",
+    "srcHash": "c6f33e8c"
+  },
+  {
+    "stem": "Which Brightspoke workloads are a good fit for block blobs? Each correct answer presents a complete solution. (Select TWO.)",
+    "options": [
+      {
+        "text": "A lookup of dock status by station",
+        "rationale": "This is a key-value need that Table storage serves."
+      },
+      {
+        "text": "The disk of a virtual machine",
+        "rationale": "Azure uses page blobs for virtual machine disks."
+      },
+      {
+        "text": "A log file that only ever grows",
+        "rationale": "An append blob is optimized for adding to the end."
+      },
+      {
+        "text": "Invoice PDFs that are rarely edited",
+        "rationale": "Same pattern: whole files written once."
+      },
+      {
+        "text": "Maintenance photos uploaded once and viewed later",
+        "rationale": "They are discrete, large binary objects that change infrequently."
+      }
+    ],
+    "explanation": "Block blobs hold large objects that change infrequently, while disks, growing logs and key lookups each have a better-matched service or blob type.",
+    "id": "3.1-038",
+    "srcHash": "7673e98f"
+  },
+  {
+    "stem": "Priya enables the hierarchical namespace on a Brightspoke storage account. Which results does this provide? Each correct answer presents part of the solution. (Select TWO.)",
+    "options": [
+      {
+        "text": "The account can later be returned to a flat namespace",
+        "rationale": "The upgrade is one-way."
+      },
+      {
+        "text": "Folders become real objects that can be targeted directly",
+        "rationale": "Without the setting they are only part of a blob name."
+      },
+      {
+        "text": "Blobs are converted into rows in a table",
+        "rationale": "The setting changes the namespace, not the data model."
+      },
+      {
+        "text": "Access control lists can be set on individual files and folders",
+        "rationale": "ACLs give read, write and execute permissions below the container level."
+      },
+      {
+        "text": "Computers can mount the account as an SMB share",
+        "rationale": "Mounting shares is the job of Azure Files."
+      }
+    ],
+    "explanation": "Real folders and ACLs are what the hierarchical namespace adds, giving Data Lake Storage Gen2.",
+    "id": "3.1-039",
+    "srcHash": "838100b7"
+  },
+  {
+    "stem": "Tomás is setting up an NFS file share in Azure Files. Which statements are true? Each correct answer presents part of the solution. (Select THREE.)",
+    "options": [
+      {
+        "text": "The share can only be reached from the public internet",
+        "rationale": "Access is through a private or service endpoint."
+      },
+      {
+        "text": "The share needs the SSD tier",
+        "rationale": "The module lists the SSD tier as a requirement."
+      },
+      {
+        "text": "The share is meant for Linux clients",
+        "rationale": "NFS is supported for Linux and not for Windows."
+      },
+      {
+        "text": "Windows clients can mount the share over NFS",
+        "rationale": "Windows is not supported for NFS."
+      },
+      {
+        "text": "The share can use the HDD tier",
+        "rationale": "NFS needs SSD."
+      },
+      {
+        "text": "Access must go through a private endpoint or service endpoint in a virtual network",
+        "rationale": "This is also a stated requirement."
+      }
+    ],
+    "explanation": "NFS in Azure Files is limited to Linux, SSD and virtual network access.",
+    "id": "3.1-040",
+    "srcHash": "e4d6ef26"
+  },
+  {
+    "stem": "Which tools or services can Brightspoke use to put files into, or keep files in step with, Azure Files? Each correct answer presents part of the solution. (Select TWO.)",
+    "options": [
+      {
+        "text": "Azure Stream Analytics",
+        "rationale": "It processes real-time event streams."
+      },
+      {
+        "text": "Azure File Sync",
+        "rationale": "It keeps locally cached copies in step with the cloud share."
+      },
+      {
+        "text": "AzCopy",
+        "rationale": "This command-line utility can upload files to a share."
+      },
+      {
+        "text": "Azure Database Migration Service",
+        "rationale": "It moves databases, not files."
+      },
+      {
+        "text": "Power BI Desktop",
+        "rationale": "It builds reports from data and does not copy files to shares."
+      }
+    ],
+    "explanation": "AzCopy uploads and File Sync keeps copies in step.",
+    "id": "3.1-041",
+    "srcHash": "f76f744d"
+  },
+  {
+    "stem": "Which statements about rows in Azure Table storage are true? Each correct answer presents part of the solution. (Select THREE.)",
+    "options": [
+      {
+        "text": "Rows can be processed with stored procedures",
+        "rationale": "Stored procedures are not supported."
+      },
+      {
+        "text": "Rows must be joined to produce a result",
+        "rationale": "There are no joins; data is denormalized into one row."
+      },
+      {
+        "text": "Each row records when it was last modified",
+        "rationale": "A timestamp is kept for every row."
+      },
+      {
+        "text": "Columns can vary from row to row",
+        "rationale": "This is why the data is semi-structured."
+      },
+      {
+        "text": "Rows can point to rows in other tables with foreign keys",
+        "rationale": "Table storage has no foreign keys or relationships."
+      },
+      {
+        "text": "Every row has a unique key",
+        "rationale": "The key is a partition key together with a row key."
+      }
+    ],
+    "explanation": "Rows are keyed, flexible and timestamped, and they have no relational features.",
+    "id": "3.1-042",
+    "srcHash": "f90cbe78"
+  },
+  {
+    "stem": "Which Brightspoke needs are a good fit for Azure Table storage? Each correct answer presents a complete solution. (Select TWO.)",
+    "options": [
+      {
+        "text": "A lookup of dock status where station is the partition key and dock number is the row key",
+        "rationale": "Fast key-based lookups are its strength."
+      },
+      {
+        "text": "Joining rides to payments with SQL",
+        "rationale": "This needs a relational database such as Azure SQL Database."
+      },
+      {
+        "text": "Storing raw maintenance photos",
+        "rationale": "Photos are unstructured files for Blob storage."
+      },
+      {
+        "text": "A drive shared by depot laptops",
+        "rationale": "Shared drives are the job of Azure Files."
+      },
+      {
+        "text": "A simple key-value list that needs no joins",
+        "rationale": "Table storage handles this without relational features."
+      }
+    ],
+    "explanation": "Table storage suits key-value data; relational joins, photos and shared drives belong to other services.",
+    "id": "3.1-043",
+    "srcHash": "6ba6f728"
+  },
+  {
+    "stem": "Which statements about the keys in Azure Table storage are correct? Each correct answer presents part of the solution. (Select TWO.)",
+    "options": [
+      {
+        "text": "The row key is unique within its partition",
+        "rationale": "Rows in a partition are stored in row key order."
+      },
+      {
+        "text": "Every row must have a different partition key",
+        "rationale": "Many rows share a partition, which is the point of partitioning."
+      },
+      {
+        "text": "A table can do without any key",
+        "rationale": "Every row needs a unique key."
+      },
+      {
+        "text": "The partition key groups related rows into a partition",
+        "rationale": "Related rows are stored together and partitions are independent."
+      },
+      {
+        "text": "The row key must be unique across every partition in the table",
+        "rationale": "Uniqueness is only needed within a partition."
+      }
+    ],
+    "explanation": "The pair partition key and row key addresses a row.",
+    "id": "3.1-044",
+    "srcHash": "41bd419d"
+  },
+  {
+    "stem": "Priya is reading about the Archive access tier. Which statements are true? Each correct answer presents part of the solution. (Select TWO.)",
+    "options": [
+      {
+        "text": "Rehydration can take up to 15 hours",
+        "rationale": "The module gives this as the read delay for archive."
+      },
+      {
+        "text": "An archived blob can be read within a few milliseconds",
+        "rationale": "That is true of hot, cool and cold only."
+      },
+      {
+        "text": "Archive is a blob type like page or append",
+        "rationale": "It is an access tier, not a blob type."
+      },
+      {
+        "text": "An archived blob is effectively offline until it is rehydrated",
+        "rationale": "You change its tier to hot, cool or cold before it can be read."
+      },
+      {
+        "text": "The early-deletion minimum is 30 days",
+        "rationale": "That is the cool tier; archive is 180 days."
+      }
+    ],
+    "explanation": "Archive is offline storage with a long retrieval delay.",
+    "id": "3.1-045",
+    "srcHash": "2b7e3d88"
+  }
+]
