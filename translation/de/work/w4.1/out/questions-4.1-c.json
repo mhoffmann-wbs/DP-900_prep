@@ -1,0 +1,589 @@
+[
+  {
+    "stem": "Welche ZWEI sind Komponenten von Microsoft Fabric? Jede richtige Antwort ist ein Teil der Lösung. (Wähle ZWEI aus.)",
+    "options": [
+      {
+        "text": "Lakehouse",
+        "rationale": "Es speichert Delta-Tabellen und Dateien in OneLake."
+      },
+      {
+        "text": "Warehouse",
+        "rationale": "Es ist ein relationales T-SQL-Warehouse in OneLake."
+      },
+      {
+        "text": "Unity Catalog",
+        "rationale": "Es ist eine Governance-Komponente von Azure Databricks."
+      },
+      {
+        "text": "Databricks SQL warehouses",
+        "rationale": "Sie gehören zu Azure Databricks."
+      },
+      {
+        "text": "Genie",
+        "rationale": "Es ist eine Dialogschnittstelle von Azure Databricks."
+      }
+    ],
+    "explanation": "Ordne jede Komponente ihrer Plattform zu.",
+    "id": "4.1-044",
+    "srcHash": "fb1ffa3a"
+  },
+  {
+    "stem": "Welche DREI sind Komponenten von Azure Databricks? Jede richtige Antwort ist ein Teil der Lösung. (Wähle DREI aus.)",
+    "options": [
+      {
+        "text": "Genie",
+        "rationale": "Es wandelt Fragen in einfachem Deutsch in SQL um."
+      },
+      {
+        "text": "OneLake",
+        "rationale": "Er ist der mandantenweite Data Lake von Fabric."
+      },
+      {
+        "text": "Fabric Warehouse",
+        "rationale": "Es ist ein Element von Fabric."
+      },
+      {
+        "text": "Unity Catalog",
+        "rationale": "Er steuert die Governance der Daten."
+      },
+      {
+        "text": "Databricks SQL warehouses",
+        "rationale": "Sie beantworten BI-Abfragen."
+      },
+      {
+        "text": "Dataflow Gen2",
+        "rationale": "Er ist ein Low-Code-Werkzeug von Fabric für Transformationen."
+      }
+    ],
+    "explanation": "Databricks hat eine eigene Lakehouse-Schicht sowie eigene Werkzeuge für SQL, Governance und Dialoge.",
+    "id": "4.1-045",
+    "srcHash": "e03ac2fc"
+  },
+  {
+    "stem": "Welche ZWEI Aussagen beschreiben, wie die Workloads von Microsoft Fabric zueinander stehen? Jede richtige Antwort ist ein Teil der Lösung. (Wähle ZWEI aus.)",
+    "options": [
+      {
+        "text": "Kundinnen und Kunden installieren und patchen die Server für jede Workload",
+        "rationale": "Fabric ist SaaS."
+      },
+      {
+        "text": "Sie teilen sich einen browserbasierten Arbeitsbereich",
+        "rationale": "Fabric bietet eine einheitliche Oberfläche."
+      },
+      {
+        "text": "Jede Workload braucht ein eigenes Speicherkonto, das Kundinnen und Kunden anlegen",
+        "rationale": "Der Speicher wird gemeinsam in OneLake geführt."
+      },
+      {
+        "text": "Sie lassen sich nur nacheinander verwenden",
+        "rationale": "Sie werden zusammen in einem Arbeitsbereich verwendet."
+      },
+      {
+        "text": "Sie lesen und schreiben dieselbe Speicherschicht, OneLake",
+        "rationale": "Jeder Fabric-Dienst nutzt OneLake direkt."
+      }
+    ],
+    "explanation": "Ein Arbeitsbereich und ein Data Lake sind die Stärken von Fabric.",
+    "id": "4.1-046",
+    "srcHash": "bed9e530"
+  },
+  {
+    "stem": "Welche DREI Gründe nennt das Learn-Modul für die Wahl von Azure Databricks? Jede richtige Antwort ist ein Teil der Lösung. (Wähle DREI aus.)",
+    "options": [
+      {
+        "text": "Bedarf an einer operativen Dokumentdatenbank (document database) für die Kunden-App",
+        "rationale": "Das ist eine Aufgabe für Cosmos DB."
+      },
+      {
+        "text": "Bedarf an Netzwerk-Dateifreigaben",
+        "rationale": "Das ist Azure Files."
+      },
+      {
+        "text": "Bedarf an Portabilität über mehrere Clouds",
+        "rationale": "Dafür wird es häufig gewählt."
+      },
+      {
+        "text": "Bedarf an codebasierten Apache Spark-Workflows",
+        "rationale": "Es basiert auf Spark."
+      },
+      {
+        "text": "Vorhandenes Know-how im Team mit Databricks",
+        "rationale": "Vorhandene Fähigkeiten im Team zählen."
+      },
+      {
+        "text": "Bedarf an einem Werkzeug, das nur Berichte erstellt",
+        "rationale": "Das beschreibt Power BI."
+      }
+    ],
+    "explanation": "Fabric und Databricks überschneiden sich, aber Databricks eignet sich eher für codebasierte Spark-Arbeit.",
+    "id": "4.1-047",
+    "srcHash": "a032c1c2"
+  },
+  {
+    "stem": "Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“.",
+    "statements": [
+      {
+        "text": "Beim Extrahieren, Transformieren und Laden (ETL) werden die Daten umgeformt, bevor sie im analytischen Speicher landen.",
+        "rationale": "Der Transformationsschritt kommt vor dem Laden."
+      },
+      {
+        "text": "Eine Pipeline besteht aus Aktivitäten, die nacheinander oder parallel laufen können.",
+        "rationale": "Aktivitäten verarbeiten Daten und werden von der Pipeline verbunden."
+      },
+      {
+        "text": "Extrahieren, Laden und Transformieren (ELT) setzt einen vorab aggregierten Cube voraus.",
+        "rationale": "Bei ELT geht es um die Reihenfolge beim Laden, nicht um Cubes."
+      }
+    ],
+    "explanation": "Die Muster unterscheiden sich in der Reihenfolge der Schritte.",
+    "id": "4.1-048",
+    "srcHash": "16c040b9"
+  },
+  {
+    "stem": "Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“.",
+    "statements": [
+      {
+        "text": "Eine OneLake-Verknüpfung (shortcut) kopiert die externen Daten nach OneLake.",
+        "rationale": "Eine Verknüpfung ist ein Live-Verweis ohne Kopieren."
+      },
+      {
+        "text": "Die Spiegelung (Mirroring) repliziert eine externe Datenbank fortlaufend nach OneLake.",
+        "rationale": "Sie hält die Kopie nahezu in Echtzeit aktuell."
+      },
+      {
+        "text": "Dataflow Gen2 ist ein Low-Code-Weg, Transformationslogik mit Power Query aufzubauen.",
+        "rationale": "Er ist ein visuelles Werkzeug in Data Factory."
+      }
+    ],
+    "explanation": "Verknüpfungen verweisen, die Spiegelung repliziert und Dataflows transformieren.",
+    "id": "4.1-049",
+    "srcHash": "6f12e904"
+  },
+  {
+    "stem": "Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“.",
+    "statements": [
+      {
+        "text": "Azure Data Factory ist ein eigenständiger Azure-Dienst für Datenintegrations-Pipelines.",
+        "rationale": "Er ist von Fabric getrennt."
+      },
+      {
+        "text": "Fabric Data Factory verwendet verknüpfte Dienste (linked services) auf dieselbe Weise wie Azure Data Factory.",
+        "rationale": "Fabric verwendet Verbindungen anstelle von verknüpften Diensten."
+      },
+      {
+        "text": "Fabric Eventstream legt Streamingereignisse in einem Lakehouse oder einem Eventhouse ab.",
+        "rationale": "Er leitet Ereignisse aus Quellen wie Azure Event Hubs weiter."
+      }
+    ],
+    "explanation": "Beide Varianten von Data Factory haben ein gemeinsames Pipelinemodell.",
+    "id": "4.1-050",
+    "srcHash": "3c3455a9"
+  },
+  {
+    "stem": "Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“.",
+    "statements": [
+      {
+        "text": "Ein Data Lake erzwingt sein Schema beim Schreiben der Daten.",
+        "rationale": "Lakes wenden die Struktur erst beim Lesen der Daten an."
+      },
+      {
+        "text": "Eine Faktentabelle enthält die numerischen Werte, die summiert werden.",
+        "rationale": "Beispiele sind Dauer und Betrag."
+      },
+      {
+        "text": "Ein Schneeflockenschema erweitert ein Sternschema um Tabellen, die mit den Dimensionen verknüpft sind.",
+        "rationale": "Ein Produkt, das mit einer Kategorie verknüpft ist, ist ein Beispiel."
+      }
+    ],
+    "explanation": "Warehouses und Lakes unterscheiden sich im Zeitpunkt des Schemas, Stern- und Schneeflockenschema im Aufbau der Dimensionen.",
+    "id": "4.1-051",
+    "srcHash": "ced0237d"
+  },
+  {
+    "stem": "Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“.",
+    "statements": [
+      {
+        "text": "Delta Lake ergänzt Parquet-Dateien um relationale Fähigkeiten.",
+        "rationale": "Es bietet Schemaerzwingung und Transaktionen."
+      },
+      {
+        "text": "Ein SQL-Analyseendpunkt eines Lakehouse ermöglicht es, Dateien des Data Lake mit SQL als Tabellen abzufragen.",
+        "rationale": "Er stellt die Daten des Lakehouse für SQL bereit."
+      },
+      {
+        "text": "Eine Lake-Datenbank ist ein anderer Name für einen Hybrid aus Data Lake und Data Warehouse.",
+        "rationale": "Hybride werden manchmal Lake-Datenbanken genannt."
+      }
+    ],
+    "explanation": "Ein Data Lakehouse ist der Hybrid aus Lake-Dateien und Warehouse-SQL.",
+    "id": "4.1-052",
+    "srcHash": "165b5f63"
+  },
+  {
+    "stem": "Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“.",
+    "statements": [
+      {
+        "text": "Vorab aggregierte Cubes sind heute der bevorzugte Modellierungsansatz.",
+        "rationale": "Das Semantikmodell (semantic model) ist heute der bevorzugte Ansatz."
+      },
+      {
+        "text": "Ein Semantikmodell berechnet Summen erst beim Ausführen des Berichts.",
+        "rationale": "Summen werden nicht im Voraus gespeichert."
+      },
+      {
+        "text": "Der Direct Lake-Modus liest Delta-Tabellen in OneLake, ohne eine weitere Kopie zu importieren.",
+        "rationale": "Er vermeidet eine zweite Kopie der Daten."
+      }
+    ],
+    "explanation": "Semantikmodelle sind der moderne Ersatz für Cubes.",
+    "id": "4.1-053",
+    "srcHash": "b3f1ad23"
+  },
+  {
+    "stem": "Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“.",
+    "statements": [
+      {
+        "text": "Microsoft Fabric ist eine SaaS-Plattform (Software-as-a-Service).",
+        "rationale": "Microsoft betreibt die Infrastruktur."
+      },
+      {
+        "text": "Azure Databricks basiert auf Apache Spark.",
+        "rationale": "Spark ist seine Engine."
+      },
+      {
+        "text": "Jeder Fabric-Dienst speichert Daten in einem eigenen, getrennten Data Lake.",
+        "rationale": "Jeder Fabric-Dienst nutzt OneLake."
+      }
+    ],
+    "explanation": "Fabric ist einheitliches SaaS auf OneLake, und Databricks basiert auf Spark.",
+    "id": "4.1-054",
+    "srcHash": "e5d4c6d1"
+  },
+  {
+    "stem": "Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“.",
+    "statements": [
+      {
+        "text": "Ein Fabric-Warehouse wird mit T-SQL abgefragt.",
+        "rationale": "Es ist ein relationales Warehouse für Personen, die SQL schreiben."
+      },
+      {
+        "text": "Unity Catalog ist die Komponente von Fabric, die Daten steuert (Governance).",
+        "rationale": "Unity Catalog gehört zu Azure Databricks."
+      },
+      {
+        "text": "Genie wandelt Fragen in einfachem Deutsch in SQL um.",
+        "rationale": "Es ist die Dialogschnittstelle von Databricks."
+      }
+    ],
+    "explanation": "Das Fabric-Warehouse nutzt T-SQL, Governance und Genie gehören zu Databricks.",
+    "id": "4.1-055",
+    "srcHash": "631a3ac5"
+  },
+  {
+    "stem": "Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“.",
+    "statements": [
+      {
+        "text": "Ein Fabric-Lakehouse ist die beste Wahl für ein Team, das SQL schreibt, streng strukturierte Daten hat und viele gleichzeitige Nutzer.",
+        "rationale": "Das beschreibt ein Warehouse. Ein Lakehouse eignet sich für gemischte Daten und maschinelles Lernen."
+      },
+      {
+        "text": "Azure Databricks und Microsoft Fabric lassen sich nicht in einer Lösung kombinieren.",
+        "rationale": "Sie lassen sich kombinieren."
+      },
+      {
+        "text": "Sowohl Fabric als auch Azure Databricks verwenden Delta Lake.",
+        "rationale": "Es ist das gemeinsame offene Tabellenformat."
+      }
+    ],
+    "explanation": "Die Wahl richtet sich nach der Workload, und die Plattformen arbeiten zusammen.",
+    "id": "4.1-056",
+    "srcHash": "a36eca7e"
+  },
+  {
+    "stem": "Vervollständige den Satz.",
+    "template": "Bei {{1}} werden die Daten umgeformt, bevor sie geladen werden. Bei {{2}} werden die Daten zuerst geladen und im Speicher umgeformt. Der automatisierte Ablauf, der das erledigt, heißt {{3}}.",
+    "blanks": [
+      {
+        "options": [
+          "ETL",
+          "ELT",
+          "OLTP"
+        ]
+      },
+      {
+        "options": [
+          "ETL",
+          "ELT",
+          "OLAP"
+        ]
+      },
+      {
+        "options": [
+          "Cube",
+          "OneLake-Verknüpfung",
+          "Pipeline"
+        ]
+      }
+    ],
+    "explanation": "Die Buchstaben geben die Reihenfolge der Schritte an, und eine Pipeline automatisiert sie.",
+    "id": "4.1-057",
+    "srcHash": "98de2af0"
+  },
+  {
+    "stem": "Vervollständige den Satz.",
+    "template": "Relationale Tabellen mit einem Schema, das beim Schreiben erzwungen wird, speichert {{1}}. Dateien, auf die ein Schema erst beim Lesen angewendet wird, speichert {{2}}. Beide Ideen verbindet {{3}} mithilfe von Delta Lake.",
+    "blanks": [
+      {
+        "options": [
+          "ein Data Warehouse",
+          "ein Data Lake",
+          "ein Data Lakehouse"
+        ]
+      },
+      {
+        "options": [
+          "ein Data Lake",
+          "ein Data Warehouse",
+          "ein Cube"
+        ]
+      },
+      {
+        "options": [
+          "ein Sternschema",
+          "eine Pipeline",
+          "ein Data Lakehouse"
+        ]
+      }
+    ],
+    "explanation": "Data Warehouse, Data Lake und Data Lakehouse sind die drei Arten analytischer Speicher.",
+    "id": "4.1-058",
+    "srcHash": "09c09cef"
+  },
+  {
+    "stem": "Vervollständige den Satz.",
+    "template": "Microsoft Fabric speichert seine Daten in {{1}}, verwendet {{2}} als Standardformat für Tabellen und folgt dem Servicemodell {{3}}, während Azure Databricks auf Apache Spark basiert.",
+    "blanks": [
+      {
+        "options": [
+          "OneLake",
+          "Azure Files",
+          "Azure Table Storage"
+        ]
+      },
+      {
+        "options": [
+          "Delta Lake",
+          "BSON",
+          "CQL"
+        ]
+      },
+      {
+        "options": [
+          "IaaS (Infrastructure-as-a-Service)",
+          "SaaS (Software-as-a-Service)",
+          "Selbsthosting"
+        ]
+      }
+    ],
+    "explanation": "Fabric ist SaaS auf OneLake mit Delta-Lake-Tabellen.",
+    "id": "4.1-059",
+    "srcHash": "eaa0f199"
+  },
+  {
+    "stem": "Vervollständige die Abfrage.",
+    "explanation": "Die Faktentabelle wird über date_key mit der Datumsdimension verknüpft, danach wird der Umsatz nach day_name gruppiert.",
+    "id": "4.1-060",
+    "srcHash": "4821716e"
+  },
+  {
+    "stem": "Vervollständige die Abfrage.",
+    "explanation": "Das Maß der Faktentabelle wird summiert, über den Stationsschlüssel mit der Stationsdimension verknüpft und danach nach Bezirk sortiert.",
+    "id": "4.1-061",
+    "srcHash": "825fc280"
+  },
+  {
+    "stem": "Vervollständige die Abfrage.",
+    "explanation": "Der Tarif ist ein Attribut von dim_rider, deshalb wird die Faktentabelle über rider_key mit dim_rider verknüpft.",
+    "id": "4.1-062",
+    "srcHash": "8deaa5fa"
+  },
+  {
+    "stem": "Ordne jeder Fabric-Option für die Datenerfassung zu, was sie leistet.",
+    "pairs": [
+      {
+        "target": "Fabric Data Factory-Pipelines",
+        "value": "Mehrstufige Datenverschiebung und -transformation nach Zeitplan orchestrieren"
+      },
+      {
+        "target": "OneLake-Verknüpfungen (shortcuts)",
+        "value": "Externen Speicher an Ort und Stelle referenzieren, ohne zu kopieren"
+      },
+      {
+        "target": "Spiegelung (Mirroring)",
+        "value": "Eine externe Datenbank fortlaufend nach OneLake replizieren, ohne eine Pipeline schreiben zu müssen"
+      },
+      {
+        "target": "Eventstream",
+        "value": "Streamingereignisse weiterleiten und filtern, in ein Lakehouse oder ein Eventhouse"
+      },
+      {
+        "target": "Fabric-Notebooks",
+        "value": "PySpark oder anderen Code für eigene Logik ausführen"
+      }
+    ],
+    "explanation": "Jede Option löst ein anderes Problem bei der Datenerfassung.",
+    "id": "4.1-063",
+    "srcHash": "13e7d9ca"
+  },
+  {
+    "stem": "Ordne jedem analytischen Datenspeicher seine Beschreibung zu.",
+    "pairs": [
+      {
+        "target": "Data Warehouse",
+        "value": "Relationale Tabellen, deren Schema beim Schreiben erzwungen wird, abgefragt mit SQL"
+      },
+      {
+        "target": "Data Lake",
+        "value": "Dateien in einem verteilten Speicher, auf die ein Schema beim Lesen angewendet wird"
+      },
+      {
+        "target": "Data Lakehouse",
+        "value": "Dateien eines Data Lake, die über Delta Lake und einen Endpunkt als SQL-Tabellen bereitstehen"
+      }
+    ],
+    "distractors": [
+      "Schlüssel-Wert-Zeilen, adressiert über Partitionsschlüssel und Zeilenschlüssel"
+    ],
+    "explanation": "Data Warehouse, Data Lake und Data Lakehouse unterscheiden sich im Format und im Zeitpunkt des Schemas.",
+    "id": "4.1-064",
+    "srcHash": "df1ae974"
+  },
+  {
+    "stem": "Ordne jedem Begriff des Sternschemas seine Beschreibung zu.",
+    "pairs": [
+      {
+        "target": "Faktentabelle",
+        "value": "Enthält die numerischen Werte, die man summiert, etwa Dauer und Betrag"
+      },
+      {
+        "target": "Dimensionstabelle",
+        "value": "Beschreibt, wonach man gruppiert, etwa Datum, Station oder Kunde"
+      },
+      {
+        "target": "Sternschema",
+        "value": "Eine Faktentabelle in der Mitte, umgeben von Dimensionstabellen"
+      },
+      {
+        "target": "Schneeflockenschema",
+        "value": "Ein Stern, erweitert um Tabellen, die mit den Dimensionen verknüpft sind"
+      }
+    ],
+    "explanation": "Die Begriffe des Schemas beschreiben den Aufbau eines Data Warehouse.",
+    "id": "4.1-065",
+    "srcHash": "c52705d3"
+  },
+  {
+    "stem": "Ordne jeder Azure Databricks-Komponente ihre Rolle zu.",
+    "pairs": [
+      {
+        "target": "Unity Catalog",
+        "value": "Governance: Zugriffssteuerung, Datenherkunft (Lineage) und Suche"
+      },
+      {
+        "target": "Genie",
+        "value": "Dialogschnittstelle, die Fragen in einfachem Deutsch in SQL umwandelt"
+      },
+      {
+        "target": "Databricks SQL",
+        "value": "Warehouses, die Abfragen für Business Intelligence beantworten"
+      },
+      {
+        "target": "Lakeflow pipelines",
+        "value": "Deklarative Pipelines auf Delta Lake für Datenerfassung und -verarbeitung"
+      }
+    ],
+    "distractors": [
+      "OneLake"
+    ],
+    "explanation": "Jede Komponente deckt eine andere Schicht der Plattform ab.",
+    "id": "4.1-066",
+    "srcHash": "cfbff4d4"
+  },
+  {
+    "stem": "Ordne jedem Microsoft Fabric-Element seine Rolle zu.",
+    "pairs": [
+      {
+        "target": "OneLake",
+        "value": "Ein einziger mandantenweiter Data Lake, den alle Fabric-Workloads gemeinsam nutzen"
+      },
+      {
+        "target": "Lakehouse",
+        "value": "Delta-Tabellen in OneLake mit Spark-Notebooks und einem automatischen SQL-Endpunkt"
+      },
+      {
+        "target": "Warehouse",
+        "value": "Ein vollständig verwaltetes relationales Warehouse, abgefragt mit T-SQL"
+      },
+      {
+        "target": "Power BI",
+        "value": "Berichte, Dashboards und Semantikmodelle (semantic models)"
+      },
+      {
+        "target": "Real-Time Intelligence",
+        "value": "Analyse von Protokoll- und Telemetriedaten für Streamingdaten"
+      }
+    ],
+    "explanation": "Fabric bündelt Speicher, Datentechnik, Warehousing, Berichte und Echtzeitanalysen.",
+    "id": "4.1-067",
+    "srcHash": "132fd24d"
+  },
+  {
+    "stem": "Bringe die Schritte eines Prozesses zum Extrahieren, Transformieren und Laden (ETL) in die richtige Reihenfolge.",
+    "steps": [
+      "Daten aus den Quellsystemen extrahieren",
+      "Die Daten in die Form transformieren, die der analytische Speicher braucht",
+      "Die fertigen Daten in den analytischen Speicher laden"
+    ],
+    "explanation": "ETL formt die Daten um, bevor sie im Speicher landen.",
+    "id": "4.1-068",
+    "srcHash": "671eedcf"
+  },
+  {
+    "stem": "Bringe die Schritte eines Prozesses zum Extrahieren, Laden und Transformieren (ELT) in die richtige Reihenfolge.",
+    "steps": [
+      "Daten aus den Quellsystemen extrahieren",
+      "Die Daten in den analytischen Speicher laden",
+      "Die Daten im analytischen Speicher transformieren"
+    ],
+    "distractors": [
+      "Die Daten vor dem Laden zu einem Cube vorab aggregieren"
+    ],
+    "explanation": "ELT lädt zuerst und formt die Daten im Speicher um.",
+    "id": "4.1-069",
+    "srcHash": "17a9b5df"
+  },
+  {
+    "stem": "Bringe die Stufen des Analyseablaufs von Brightspoke in die richtige Reihenfolge, von der Quelle bis zum Bericht.",
+    "steps": [
+      "Fahrten und Zahlungen liegen in der relationalen Datenbank",
+      "Fabric Data Factory-Pipelines und die Spiegelung (Mirroring) nehmen die Daten in OneLake auf",
+      "Ein Lakehouse und ein Warehouse enthalten die Rohdaten und die aufbereiteten Daten",
+      "Mei Lin baut ein Semantikmodell (semantic model) und Power BI-Berichte auf"
+    ],
+    "explanation": "Quellen, Datenerfassung, Speicher, danach Modell und Bericht.",
+    "id": "4.1-070",
+    "srcHash": "a7079328"
+  },
+  {
+    "stem": "Bringe die Schichten einer analytischen Lösung für große Datenmengen in die Reihenfolge, in der die Daten sie durchlaufen.",
+    "steps": [
+      "Datenerfassung und -verarbeitung",
+      "Analytischer Datenspeicher",
+      "Analytisches Datenmodell",
+      "Datenvisualisierung"
+    ],
+    "explanation": "Daten werden geladen, gespeichert, modelliert und schließlich visualisiert.",
+    "id": "4.1-071",
+    "srcHash": "e7d60db8"
+  }
+]

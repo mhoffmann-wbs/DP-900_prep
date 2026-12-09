@@ -153,3 +153,8 @@ Report: files written, items translated, concerns by severity, the final checker
   never "kälter/kalt" loosely (kalt = Cool): "Ebenen mit selteneren Zugriffen".
 - Medienebene (Azure Files SSD/HDD), Mindestverweildauer, GZRS "geozonenredundanter Speicher", Verfügbarkeitszone,
   Dienstendpunkt, privater Endpunkt, "rollenbasierte Zugriffssteuerung (RBAC)", Rehydrierung (rehydration).
+
+## Rulings from wave 4.1, binding
+
+- "plain English" (as a natural-language interface, e.g. Genie, Copilot) → "natürliche Sprache", never "einfaches Deutsch/Englisch" or "einfache Sprache".
+- In a drop-down, all options of one blank have the same shape: all with an article or none, all with an English bracket or none.

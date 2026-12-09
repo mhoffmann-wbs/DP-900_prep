@@ -1,0 +1,580 @@
+[
+  {
+    "scenario": [
+      {
+        "heading": "Überblick",
+        "body": "Brightspoke baut in Microsoft Fabric eine Analyseplattform auf, damit das Betriebsteam Fahrten in der ganzen Stadt auswerten kann."
+      },
+      {
+        "heading": "Bestehende Umgebung",
+        "body": "Fahrt- und Zahlungsdaten liegen in einer Azure SQL-Datenbank. Partner liefern Dateien zur Stationsnutzung als CSV und Parquet. Ein älteres Archiv mit Fahrtdateien liegt in einem Amazon S3-Bucket, der einem Partner gehört."
+      },
+      {
+        "heading": "Anforderungen",
+        "body": "Rohdateien und analysebereite Tabellen sollen an einem Ort liegen und sowohl mit Spark als auch mit SQL abgefragt werden können. Eine aktuelle Kopie der Fahrtdaten soll in OneLake vorliegen, ohne dass eine Pipeline gebaut wird. Das S3-Archiv soll genutzt werden, ohne es zu kopieren."
+      }
+    ],
+    "parts": [
+      {
+        "stem": "Welches Fabric-Element sollte die Rohdateien und die analysebereiten Tabellen speichern?",
+        "options": [
+          {
+            "text": "Ein Lakehouse",
+            "rationale": "Ein Lakehouse enthält Dateien und Delta-Tabellen in OneLake, die sowohl Spark-Notebooks als auch der zugehörige SQL-Analyseendpunkt abfragen können."
+          },
+          {
+            "text": "Azure Files",
+            "rationale": "Azure Files stellt Dateifreigaben im Netzwerk bereit, aber keinen analytischen Speicher, der mit Spark und SQL abgefragt wird."
+          },
+          {
+            "text": "Azure Cosmos DB for Table",
+            "rationale": "Cosmos DB for Table ist ein operativer Schlüssel-Wert-Speicher und kein Ort für analytische Dateien und Tabellen."
+          },
+          {
+            "text": "Ein Eventhouse",
+            "rationale": "Ein Eventhouse speichert Streaming- und Zeitreihendaten für KQL-Abfragen, nicht Partnerdateien für Spark."
+          }
+        ],
+        "explanation": "Ein Lakehouse verbindet den Dateispeicher eines Data Lake mit Tabellen, die per SQL abgefragt werden können."
+      },
+      {
+        "stem": "Vervollständige den Satz.",
+        "template": "Um eine aktuelle Kopie der Fahrtdaten aus der Azure SQL-Datenbank in OneLake zu halten, ohne eine Pipeline zu bauen, verwendest du in Fabric {{1}}.",
+        "blanks": [
+          {
+            "options": [
+              "die Spiegelung",
+              "OneLake-Verknüpfungen",
+              "Notebooks"
+            ]
+          }
+        ],
+        "explanation": "Die Spiegelung (Mirroring) repliziert eine Datenbank wie die Azure SQL-Datenbank nach OneLake. OneLake-Verknüpfungen (shortcuts) verweisen auf Daten dort, wo sie bereits liegen, und Notebooks führen Code aus, den du selbst schreibst."
+      },
+      {
+        "stem": "Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“.",
+        "statements": [
+          {
+            "text": "Eine OneLake-Verknüpfung (shortcut) kann auf das Amazon S3-Archiv des Partners verweisen, ohne die Daten zu kopieren.",
+            "rationale": "Verknüpfungen sind Live-Verweise auf Daten an Orten wie Azure Data Lake Storage Gen2, Amazon S3 und Google Cloud Storage."
+          },
+          {
+            "text": "Bei einem ELT-Prozess werden die Daten transformiert, bevor sie in den Zielspeicher geladen werden.",
+            "rationale": "Das beschreibt ETL. Bei ELT werden die Daten zuerst geladen und dann im Zielspeicher transformiert."
+          },
+          {
+            "text": "Parquet speichert Daten spaltenweise statt zeilenweise.",
+            "rationale": "Parquet ist ein spaltenorientiertes Format, das sich für analytische Abfragen eignet, die wenige Spalten aus vielen Zeilen lesen."
+          }
+        ],
+        "explanation": "Verknüpfungen vermeiden das Kopieren von Daten, bei ELT wird nach dem Laden transformiert, und spaltenorientierte Formate wie Parquet eignen sich für Analysen."
+      }
+    ],
+    "id": "4.1-001",
+    "srcHash": "c4db8379"
+  },
+  {
+    "stem": "Tomás Herrera bereinigt und formt Fahrtdaten auf einer separaten Engine um und schreibt die fertigen Tabellen erst danach in den analytischen Speicher. Um welches Muster handelt es sich?",
+    "options": [
+      {
+        "text": "Extrahieren, Laden und Transformieren (ELT)",
+        "rationale": "Bei ELT werden die Daten zuerst in den Speicher kopiert und dort umgeformt, also in umgekehrter Reihenfolge."
+      },
+      {
+        "text": "Onlinetransaktionsverarbeitung (OLTP)",
+        "rationale": "OLTP erfasst einzelne Transaktionen in einer operativen Datenbank und ist kein Lademuster."
+      },
+      {
+        "text": "Extrahieren, Transformieren und Laden (ETL)",
+        "rationale": "Bei ETL werden die Daten umgeformt, bevor sie im analytischen Speicher ankommen."
+      },
+      {
+        "text": "Schema-on-Read",
+        "rationale": "Das beschreibt, wann ein Data Lake Dateien eine Struktur gibt, nicht die Reihenfolge der Ladeschritte."
+      }
+    ],
+    "explanation": "Die Buchstaben geben die Reihenfolge der Schritte an: ETL transformiert vor dem Laden.",
+    "id": "4.1-002",
+    "srcHash": "566967c6"
+  },
+  {
+    "stem": "Welche Aussage beschreibt Extrahieren, Laden und Transformieren (ELT)?",
+    "options": [
+      {
+        "text": "Daten werden zuerst in den analytischen Speicher kopiert und im Speicher transformiert",
+        "rationale": "Der Transformationsschritt findet nach dem Laden statt und nutzt die eigene Rechenleistung des Speichers."
+      },
+      {
+        "text": "Daten werden in einer separaten Engine transformiert, bevor sie in den Speicher kopiert werden",
+        "rationale": "Das ist ETL."
+      },
+      {
+        "text": "Daten werden nach dem Extrahieren aus der Quelle gelöscht",
+        "rationale": "Keines der beiden Muster wird dadurch definiert, was mit der Quelle geschieht."
+      },
+      {
+        "text": "Daten werden erst transformiert, wenn ein Bericht geöffnet wird, mithilfe vorab aggregierter Cubes",
+        "rationale": "Das ist ein älterer Ansatz der Modellierung mit Cubes, kein Lademuster."
+      }
+    ],
+    "explanation": "Bei ELT findet die Transformation nach dem Laden im analytischen Speicher statt.",
+    "id": "4.1-003",
+    "srcHash": "90a54a1e"
+  },
+  {
+    "stem": "Was ist eine Pipeline in der Analyse großer Datenmengen?",
+    "options": [
+      {
+        "text": "Ein Cluster aus virtuellen Computern, der Dateien in Ordnern speichert und geplante Aufträge darauf ausführt",
+        "rationale": "Das beschreibt eine Speicher- oder Computeressource, keinen Ablauf aus Schritten."
+      },
+      {
+        "text": "Ein vorab aggregierter Cube mit Summen nach Produkt und Region, den Analystinnen und Analysten von Hand aufschneiden",
+        "rationale": "Das ist ein Datenmodell, kein Ablauf."
+      },
+      {
+        "text": "Ein Bericht, der dem Stadtrat jeden Monat Fahrttrends zeigt",
+        "rationale": "Das gehört zur Visualisierungsebene."
+      },
+      {
+        "text": "Ein automatisierter Ablauf aus Aktivitäten, die Daten verschieben und transformieren",
+        "rationale": "Aktivitäten wirken auf Daten und sind mit Quellen und Zielen verbunden."
+      }
+    ],
+    "explanation": "Pipelines automatisieren die Datenerfassung und -verarbeitung von den Quellen bis zum analytischen Speicher.",
+    "id": "4.1-004",
+    "srcHash": "7a687186"
+  },
+  {
+    "stem": "Tomás Herrera braucht geplante Ladevorgänge aus vielen Quellen in ein Fabric-Lakehouse, orchestriert als mehrstufige Verschiebung und Transformation. Welche Fabric-Option empfiehlt das Learn-Modul als Ausgangspunkt?",
+    "options": [
+      {
+        "text": "OneLake-Verknüpfungen",
+        "rationale": "Sie verweisen auf externe Daten, ohne sie zu verschieben, und orchestrieren deshalb keine Ladevorgänge."
+      },
+      {
+        "text": "Fabric Data Factory-Pipelines",
+        "rationale": "Das ist der empfohlene Ausgangspunkt für die Datenerfassung per Pipeline."
+      },
+      {
+        "text": "Fabric Eventstream",
+        "rationale": "Er verarbeitet Streamingereignisse, keine geplanten Ladevorgänge aus vielen Quellen."
+      },
+      {
+        "text": "Ein Power BI-Semantikmodell",
+        "rationale": "Es modelliert Daten für Berichte und erfasst sie nicht."
+      }
+    ],
+    "explanation": "Data Factory in Fabric deckt die geplante, pipelinebasierte Datenerfassung ab.",
+    "id": "4.1-005",
+    "srcHash": "c2731737"
+  },
+  {
+    "stem": "Mei Lin kennt Power Query und möchte Transformationslogik, die Partnerdateien vor der Analyse bereinigt, visuell und mit wenig Code aufbauen. Welches Fabric Data Factory-Feature passt?",
+    "options": [
+      {
+        "text": "OneLake-Verknüpfungen",
+        "rationale": "Sie sind Live-Verweise auf externen Speicher und transformieren keine Daten."
+      },
+      {
+        "text": "Dataflow Gen2",
+        "rationale": "Das ist der visuelle Low-Code-Weg, Transformationen mit Power Query aufzubauen."
+      },
+      {
+        "text": "Fabric-Spiegelung",
+        "rationale": "Sie repliziert eine externe Datenbank nach OneLake und bietet keine visuelle Transformation."
+      },
+      {
+        "text": "Fabric-Notebooks",
+        "rationale": "Sie führen Code auf Apache Spark aus und sind kein visuelles Low-Code-Werkzeug."
+      }
+    ],
+    "explanation": "Dataflow Gen2 ist Power Query in der Familie der Pipeline-Werkzeuge.",
+    "id": "4.1-006",
+    "srcHash": "09f88806"
+  },
+  {
+    "stem": "Das Fahrtarchiv eines Partners muss im Amazon S3-Bucket des Partners bleiben, aber Brightspoke möchte es aus Fabric abfragen, ohne es zu kopieren. Welches Feature sollte verwendet werden?",
+    "options": [
+      {
+        "text": "Fabric-Spiegelung",
+        "rationale": "Sie repliziert eine Datenbank fortlaufend nach OneLake und erzeugt damit eine Kopie."
+      },
+      {
+        "text": "Eine Dataflow Gen2-Abfrage",
+        "rationale": "Sie baut Transformationslogik auf und lädt Ergebnisse, verschiebt also Daten."
+      },
+      {
+        "text": "Azure Data Factory in einem Hybridszenario",
+        "rationale": "Er dient dazu, lokale Quellen anzubinden, und die Daten würden kopiert."
+      },
+      {
+        "text": "Eine OneLake-Verknüpfung",
+        "rationale": "Sie ist ein Live-Verweis auf externen Speicher, sodass keine Kopie entsteht."
+      }
+    ],
+    "explanation": "Verknüpfungen verweisen direkt auf Daten in ADLS Gen2, Amazon S3, Google Cloud Storage oder an einem anderen OneLake-Speicherort.",
+    "id": "4.1-007",
+    "srcHash": "2ed996d0"
+  },
+  {
+    "stem": "Tomás Herrera möchte die Kundenprofildaten aus Azure Cosmos DB fortlaufend und nahezu in Echtzeit nach OneLake replizieren, ohne eine Pipeline schreiben zu müssen. Welches Feature sollte verwendet werden?",
+    "options": [
+      {
+        "text": "Fabric-Spiegelung",
+        "rationale": "Sie repliziert eine externe Datenbank nach OneLake und erstellt für die Kopie einen SQL-Analyseendpunkt."
+      },
+      {
+        "text": "Eine OneLake-Verknüpfung",
+        "rationale": "Sie verweist nur auf Daten dort, wo sie liegen, und repliziert keine Datenbank."
+      },
+      {
+        "text": "Fabric-Notebooks",
+        "rationale": "Sie erfordern eigenen Code, den Tomás schreiben müsste."
+      },
+      {
+        "text": "Eine Fabric Data Factory-Pipeline",
+        "rationale": "Sie müsste gebaut und geplant werden, was die Anforderung ausschließt."
+      }
+    ],
+    "explanation": "Die Spiegelung hält die Daten einer operativen Datenbank ohne Pipeline für Analysen bereit.",
+    "id": "4.1-008",
+    "srcHash": "a6ee03cc"
+  },
+  {
+    "stem": "Die E-Bikes von Brightspoke senden Ereignisse an Azure Event Hubs. Tomás Herrera möchte diese Ereignisse weiterleiten, filtern und in einem Lakehouse ablegen. Welche Fabric-Option passt?",
+    "options": [
+      {
+        "text": "OneLake-Verknüpfungen",
+        "rationale": "Sie verweisen auf gespeicherte Daten und leiten keine Live-Ereignisströme weiter."
+      },
+      {
+        "text": "Dataflow Gen2",
+        "rationale": "Er transformiert Daten per Power Query im Batch, statt Live-Ereignisse weiterzuleiten."
+      },
+      {
+        "text": "Eventstream",
+        "rationale": "Er verbindet sich mit Ereignisquellen wie Event Hubs und legt Ereignisse in einem Lakehouse oder einem Eventhouse ab."
+      },
+      {
+        "text": "Fabric-Spiegelung",
+        "rationale": "Sie repliziert Datenbanken, keine Ereignisströme."
+      }
+    ],
+    "explanation": "Eventstream ist der Streamingweg nach Fabric (Lektion 4.2 geht darauf genauer ein).",
+    "id": "4.1-009",
+    "srcHash": "ff47f450"
+  },
+  {
+    "stem": "Ein Partner stellt Fahrtdaten über eine Quelle bereit, für die es keinen eingebauten Fabric-Connector gibt, und die Daten brauchen eine eigene Bereinigungslogik. Welche Fabric-Option eignet sich am besten?",
+    "options": [
+      {
+        "text": "Eine OneLake-Verknüpfung",
+        "rationale": "Sie verweist nur auf unterstützte Speicherorte und bietet keine eigene Logik."
+      },
+      {
+        "text": "Fabric-Spiegelung",
+        "rationale": "Sie repliziert unterstützte Datenbanken und bereinigt keine eigenen Daten."
+      },
+      {
+        "text": "Ein Power BI-Bericht",
+        "rationale": "Er zeigt Daten an und erfasst sie nicht."
+      },
+      {
+        "text": "Ein Fabric-Notebook mit PySpark",
+        "rationale": "Notebooks führen Code auf Apache Spark aus, wenn es keinen Connector gibt oder eigene Logik nötig ist."
+      }
+    ],
+    "explanation": "Notebooks sind die codebasierte Option für Datenerfassung und -verarbeitung.",
+    "id": "4.1-010",
+    "srcHash": "9fea02b9"
+  },
+  {
+    "stem": "Tomás Herrera plant Pipelines, deren Ziel eine Azure SQL-Datenbank ist und zu deren Quellen ein lokaler Server gehört. Auf welchen Dienst verweist das Learn-Modul für dieses Hybridszenario?",
+    "options": [
+      {
+        "text": "OneLake-Verknüpfungen",
+        "rationale": "Sie verweisen auf externen Speicher und führen keine Pipelines in eine Datenbank aus."
+      },
+      {
+        "text": "Azure Data Factory",
+        "rationale": "Das ist der eigenständige Azure-Dienst für Datenintegrationspipelines, der für solche Fälle genannt wird."
+      },
+      {
+        "text": "Fabric Eventstream",
+        "rationale": "Er verarbeitet Streamingereignisse, keine hybriden Batchpipelines."
+      },
+      {
+        "text": "Azure Cosmos DB for Table",
+        "rationale": "Das ist ein operativer Speicher und kein Integrationsdienst."
+      }
+    ],
+    "explanation": "Azure Data Factory verwendet verknüpfte Dienste (linked services), wo Fabric Data Factory Verbindungen verwendet.",
+    "id": "4.1-011",
+    "srcHash": "57b903db"
+  },
+  {
+    "stem": "Ein Data Engineer möchte in Azure Databricks die Ausgabetabellen definieren und Databricks die Reihenfolge und die inkrementelle Verarbeitung bestimmen lassen. Welches Databricks-Werkzeug zur Datenerfassung passt?",
+    "options": [
+      {
+        "text": "Unity Catalog",
+        "rationale": "Es übernimmt Governance wie Zugriffssteuerung und Datenherkunft, nicht das Laden von Daten."
+      },
+      {
+        "text": "Genie",
+        "rationale": "Es wandelt Fragen in einfachem Englisch in SQL um."
+      },
+      {
+        "text": "Lakeflow pipelines",
+        "rationale": "Das sind deklarative Pipelines auf Delta Lake, bei denen Databricks Reihenfolge und inkrementelle Verarbeitung übernimmt."
+      },
+      {
+        "text": "Direct Lake",
+        "rationale": "Das ist ein Semantikmodell-Modus in Fabric."
+      }
+    ],
+    "explanation": "Databricks bietet außerdem Notebooks für eigenen Code.",
+    "id": "4.1-012",
+    "srcHash": "51830d78"
+  },
+  {
+    "stem": "Im Sternschema von Brightspoke enthält die Tabelle eine Zeile pro Fahrt mit Zahlen wie Dauer, Strecke und Betrag. Um welche Art von Tabelle handelt es sich?",
+    "options": [
+      {
+        "text": "Eine Faktentabelle",
+        "rationale": "Faktentabellen enthalten die numerischen Werte, die man summiert."
+      },
+      {
+        "text": "Eine Dimensionstabelle",
+        "rationale": "Dimensionstabellen beschreiben, wonach man gruppiert, etwa Datum, Station oder Kunde."
+      },
+      {
+        "text": "Eine Nachschlageansicht",
+        "rationale": "Eine Ansicht ist eine gespeicherte Abfrage, keine Tabelle mit messbaren Werten."
+      },
+      {
+        "text": "Ein Cube",
+        "rationale": "Ein Cube ist ein vorab aggregiertes Modell, keine Tabelle im Sternschema."
+      }
+    ],
+    "explanation": "In der Seed-Datenbank ist fact_ride die Faktentabelle.",
+    "id": "4.1-013",
+    "srcHash": "de2412f1"
+  },
+  {
+    "stem": "Was enthält eine Dimensionstabelle in einem Sternschema?",
+    "options": [
+      {
+        "text": "Beschreibende Attribute dessen, wonach man gruppiert, etwa Stationen oder Kunden",
+        "rationale": "Dimensionen geben den Zahlen in der Faktentabelle ihre Bedeutung."
+      },
+      {
+        "text": "Die messbaren Zahlen, die summiert und gemittelt werden, etwa Fahrtbeträge und Strecken",
+        "rationale": "Das beschreibt eine Faktentabelle."
+      },
+      {
+        "text": "Die Rohdateien genau so, wie sie von Partnern ankamen, abgelegt in Ordnern",
+        "rationale": "Das beschreibt einen Data Lake."
+      },
+      {
+        "text": "Die kompilierten Formeln eines Semantikmodells, die Summen für Berichte berechnen",
+        "rationale": "Formeln werden im Modell in DAX geschrieben und nicht als Dimensionen gespeichert."
+      }
+    ],
+    "explanation": "dim_date, dim_station und dim_rider beschreiben die Fahrten in fact_ride.",
+    "id": "4.1-014",
+    "srcHash": "053ece73"
+  },
+  {
+    "stem": "Welcher Entwurf stellt eine Faktentabelle in die Mitte und Dimensionstabellen darum herum?",
+    "options": [
+      {
+        "text": "Ein Schneeflockenschema",
+        "rationale": "Es erweitert einen Stern um Tabellen, die mit den Dimensionen verbunden sind."
+      },
+      {
+        "text": "Ein normalisiertes OLTP-Schema",
+        "rationale": "Es verteilt Daten für effizientes Schreiben auf viele verknüpfte Tabellen, ohne zentrale Faktentabelle."
+      },
+      {
+        "text": "Ein Sternschema",
+        "rationale": "Die Form ist ein Stern, mit der Faktentabelle in der Mitte."
+      },
+      {
+        "text": "Ein Schlüssel-Wert-Speicher",
+        "rationale": "Er hat keine Tabellen mit Fakten und Dimensionen."
+      }
+    ],
+    "explanation": "Das Sternschema ist auf Lesen und Berichte zugeschnitten.",
+    "id": "4.1-015",
+    "srcHash": "1b48cec2"
+  },
+  {
+    "stem": "Eine Produktdimension ist mit einer Produktkategorie-Tabelle verbunden, um eine Hierarchie abzubilden. Welche Art von Schema entsteht, wenn man einem Stern solche Tabellen hinzufügt?",
+    "options": [
+      {
+        "text": "Ein Schema-on-Read-Entwurf",
+        "rationale": "Das beschreibt, wann ein Data Lake eine Struktur anwendet, kein Tabellenlayout."
+      },
+      {
+        "text": "Ein Schneeflockenschema",
+        "rationale": "Es erweitert den Stern um Tabellen, die mit den Dimensionen verbunden sind."
+      },
+      {
+        "text": "Ein Flatfile-Layout",
+        "rationale": "Eine Flatfile hat gar keine verbundenen Tabellen."
+      },
+      {
+        "text": "Ein Graphschema",
+        "rationale": "Graphdatenbanken speichern Knoten und Kanten, ein anderes Modell."
+      }
+    ],
+    "explanation": "Schneeflocke bedeutet zusätzliche Tabellen, die an den Dimensionen hängen.",
+    "id": "4.1-016",
+    "srcHash": "0d2c4e24"
+  },
+  {
+    "stem": "Die Dateien der Partner zur Stationsnutzung bei Brightspoke kommen als CSV und Parquet an. Welcher analytische Speicher kann sie unverändert aufnehmen und die Struktur erst beim Lesen der Daten anwenden?",
+    "options": [
+      {
+        "text": "Ein relationales Data Warehouse",
+        "rationale": "Es erzwingt beim Schreiben ein Schema, deshalb lassen sich Dateien nicht einfach ablegen."
+      },
+      {
+        "text": "Eine Azure SQL-Datenbank",
+        "rationale": "Das ist eine relationale Transaktionsdatenbank mit festgelegten Tabellen."
+      },
+      {
+        "text": "Ein Power BI-Bericht",
+        "rationale": "Er zeigt Daten an und speichert die Rohdateien nicht."
+      },
+      {
+        "text": "Ein Data Lake",
+        "rationale": "Das ist ein Dateispeicher, der oft Schema-on-Read verwendet."
+      }
+    ],
+    "explanation": "Data Lakes nehmen strukturierte, halbstrukturierte und unstrukturierte Daten auf, ohne sie beim Eingang zu prüfen.",
+    "id": "4.1-017",
+    "srcHash": "96f1daa6"
+  },
+  {
+    "stem": "Die Finanzdaten von Brightspoke sind vollständig strukturiert, ein Team, das SQL schreibt, fragt sie ab, und viele Personen brauchen eine strenge Schemaerzwingung. Welcher analytische Speicher passt am besten?",
+    "options": [
+      {
+        "text": "Ein Data Lake aus Rohdateien",
+        "rationale": "Data Lakes wenden ein Schema beim Lesen an, das bietet weniger Erzwingung."
+      },
+      {
+        "text": "Ein Data Warehouse",
+        "rationale": "Ein Warehouse enthält strukturierte relationale Tabellen, die mit SQL abgefragt werden."
+      },
+      {
+        "text": "Eine Graphdatenbank",
+        "rationale": "Sie modelliert Knoten und Kanten, keine Tabellen für SQL-Berichte."
+      },
+      {
+        "text": "Eine Azure Files-Freigabe",
+        "rationale": "Das ist eine Dateifreigabe im Netzwerk, kein analytischer Speicher."
+      }
+    ],
+    "explanation": "Ein Warehouse eignet sich für strukturierte Daten, die du mit SQL abfragen möchtest.",
+    "id": "4.1-018",
+    "srcHash": "cb4450b6"
+  },
+  {
+    "stem": "Welcher analytische Speicher hält Rohdaten als Dateien in einem Data Lake und stellt sie über einen SQL-Analyseendpunkt als Tabellen bereit?",
+    "options": [
+      {
+        "text": "Ein Data Warehouse",
+        "rationale": "Es speichert relationale Tabellen statt Dateien in einem Data Lake."
+      },
+      {
+        "text": "Eine operative Transaktionsdatenbank",
+        "rationale": "Sie erfasst tägliche Transaktionen und ist kein analytischer Speicher."
+      },
+      {
+        "text": "Ein Data Lakehouse",
+        "rationale": "Es verbindet Dateien eines Data Lake mit SQL-Zugriff wie bei einem Warehouse."
+      },
+      {
+        "text": "Ein Cube",
+        "rationale": "Ein Cube ist ein vorab aggregiertes Modell, kein Speicher für Rohdateien."
+      }
+    ],
+    "explanation": "Das Hybridmodell wird manchmal auch Lake-Datenbank genannt.",
+    "id": "4.1-019",
+    "srcHash": "b26f6766"
+  },
+  {
+    "stem": "Welches Open-Source-Format ergänzt Parquet-Dateien um relationale Fähigkeiten wie Schemaerzwingung und transaktionale Konsistenz?",
+    "options": [
+      {
+        "text": "BSON",
+        "rationale": "Das ist das binäre JSON-Format, das MongoDB verwendet."
+      },
+      {
+        "text": "CSV",
+        "rationale": "Das ist ein reines Textformat ohne Schemaerzwingung oder Transaktionen."
+      },
+      {
+        "text": "DAX",
+        "rationale": "Das ist eine Formelsprache für Semantikmodelle, kein Dateiformat."
+      },
+      {
+        "text": "Delta Lake",
+        "rationale": "Delta-Tabellen liegen über Parquet und bieten eine SQL-API für Batch- und Streamingquellen."
+      }
+    ],
+    "explanation": "Sowohl Fabric als auch Azure Databricks verwenden Delta Lake.",
+    "id": "4.1-020",
+    "srcHash": "29726002"
+  },
+  {
+    "stem": "Welche Aussage beschreibt Parquet?",
+    "options": [
+      {
+        "text": "Ein kompaktes, spaltenorientiertes Dateiformat",
+        "rationale": "Wenige Spalten aus vielen Zeilen zu lesen, ist effizient."
+      },
+      {
+        "text": "Eine Graphabfragesprache, die Knoten und Kanten durchläuft",
+        "rationale": "Parquet ist ein Dateiformat, keine Sprache."
+      },
+      {
+        "text": "Ein zeilenbasiertes Transaktionsprotokoll für einen relationalen Datenbankserver",
+        "rationale": "Parquet speichert Daten spaltenweise in Dateien."
+      },
+      {
+        "text": "Eine Formelsprache für berechnete Measures in einem Semantikmodell",
+        "rationale": "Das ist DAX."
+      }
+    ],
+    "explanation": "Delta Lake baut seine Tabellen auf Parquet-Dateien auf.",
+    "id": "4.1-021",
+    "srcHash": "64ecf384"
+  },
+  {
+    "stem": "Warum kopiert Brightspoke Fahrtdaten in einen analytischen Speicher, statt große Analysen auf der Buchungsdatenbank auszuführen?",
+    "options": [
+      {
+        "text": "Relationale Datenbanken können mehrere Jahre Fahrthistorie überhaupt nicht speichern",
+        "rationale": "Sie können Historie speichern, sind aber auf das Erfassen von Transaktionen ausgelegt."
+      },
+      {
+        "text": "Analytische Speicher brauchen keinerlei Schema oder Struktur, um abgefragt zu werden",
+        "rationale": "Auch Speicher brauchen für Analysen eine Struktur, selbst wenn ein Data Lake sie erst beim Lesen anwendet."
+      },
+      {
+        "text": "Große analytische Abfragen sollen die App, die Kundinnen und Kunden nutzen, nicht ausbremsen",
+        "rationale": "Analyse und Transaktionen haben unterschiedliche Anforderungen, deshalb schützt ein separater Speicher die App."
+      },
+      {
+        "text": "Azure SQL-Datenbank ist ein reiner Dateispeicher, der keine SQL-Abfragen ausführen kann",
+        "rationale": "Sie ist eine relationale Datenbank und führt SQL aus."
+      }
+    ],
+    "explanation": "Buchungstabellen sind auf Schreiben ausgelegt, das Sternschema ist auf Lesen ausgelegt.",
+    "id": "4.1-022",
+    "srcHash": "6451ea7c"
+  }
+]

@@ -1,0 +1,212 @@
+[
+  {
+    "english": {
+      "id": "4.1-c01",
+      "objectiveId": "4.1.1",
+      "front": "ETL or ELT: data is copied into the analytical store first and reshaped there?",
+      "back": "ELT. Extract, load, then transform inside the store. ETL reshapes the data before it lands. Either way the result is a structure optimized for analytical queries, and an automated pipeline does the work."
+    },
+    "german": {
+      "id": "4.1-c01",
+      "objectiveId": "4.1.1",
+      "front": "ETL oder ELT: Die Daten werden zuerst in den analytischen Speicher kopiert und erst dort umgeformt?",
+      "back": "ELT. Erst extrahieren, dann laden, dann im Speicher transformieren. Bei ETL werden die Daten umgeformt, bevor sie ankommen. In beiden Fällen entsteht eine für analytische Abfragen optimierte Struktur, und eine automatisierte Pipeline erledigt die Arbeit."
+    }
+  },
+  {
+    "english": {
+      "id": "4.1-c02",
+      "objectiveId": "4.1.1",
+      "front": "Pipeline, shortcut or mirroring: a partner's files must stay in the partner's storage but be queryable from Fabric?",
+      "back": "A OneLake shortcut, a live reference to external storage with no copying. Mirroring continuously replicates a database into OneLake. A pipeline is what you author to move and transform data on a schedule."
+    },
+    "german": {
+      "id": "4.1-c02",
+      "objectiveId": "4.1.1",
+      "front": "Pipeline, Verknüpfung (shortcut) oder Spiegelung (Mirroring): Die Dateien eines Partners sollen im Speicher des Partners bleiben, aber aus Fabric abfragbar sein?",
+      "back": "Eine OneLake-Verknüpfung, ein Live-Verweis auf externen Speicher ohne Kopieren. Die Spiegelung repliziert eine Datenbank fortlaufend nach OneLake. Eine Pipeline erstellst du selbst, um Daten nach Zeitplan zu verschieben und zu transformieren."
+    }
+  },
+  {
+    "english": {
+      "id": "4.1-c03",
+      "objectiveId": "4.1.1",
+      "front": "Shortcut or mirroring: keep an operational Azure SQL database's data available for analytics with no pipeline to write?",
+      "back": "Mirroring. It continuously replicates the external database into OneLake in near-real-time, and Fabric creates a SQL analytics endpoint for the copy. A shortcut only references data and never copies it."
+    },
+    "german": {
+      "id": "4.1-c03",
+      "objectiveId": "4.1.1",
+      "front": "Verknüpfung (shortcut) oder Spiegelung (Mirroring): Die Daten einer operativen Azure SQL-Datenbank sollen für Analysen bereitstehen, ohne dass du eine Pipeline schreibst?",
+      "back": "Die Spiegelung. Sie repliziert die externe Datenbank fortlaufend und nahezu in Echtzeit nach OneLake, und Fabric erstellt für die Kopie einen SQL-Analyseendpunkt. Eine Verknüpfung verweist nur auf Daten und kopiert sie nie."
+    }
+  },
+  {
+    "english": {
+      "id": "4.1-c04",
+      "objectiveId": "4.1.1",
+      "front": "Fabric Data Factory or Azure Data Factory: which is the recommended starting point for pipeline ingestion in Fabric?",
+      "back": "Fabric Data Factory, with pipelines and low-code Dataflows Gen2. Azure Data Factory is the standalone service, pointed to for Azure SQL Database destinations or on-premises sources. They use the same pipeline model."
+    },
+    "german": {
+      "id": "4.1-c04",
+      "objectiveId": "4.1.1",
+      "front": "Fabric Data Factory oder Azure Data Factory: Was ist in Fabric der empfohlene Ausgangspunkt für die Datenerfassung mit Pipelines?",
+      "back": "Fabric Data Factory, mit Pipelines und den Low-Code-Dataflows Gen2. Azure Data Factory ist der eigenständige Dienst, auf den bei Zielen wie Azure SQL-Datenbank oder bei lokalen Quellen verwiesen wird. Beide nutzen dasselbe Pipelinemodell."
+    }
+  },
+  {
+    "english": {
+      "id": "4.1-c05",
+      "objectiveId": "4.1.1",
+      "front": "What is a pipeline made of?",
+      "back": "Activities, the steps that act on data, which run in sequence or in parallel and reach sources and destinations through connections. A pipeline is the automated workflow that ingests, cleans and reshapes the data."
+    },
+    "german": {
+      "id": "4.1-c05",
+      "objectiveId": "4.1.1",
+      "front": "Woraus besteht eine Pipeline?",
+      "back": "Aus Aktivitäten, den Schritten, die auf Daten wirken. Sie laufen nacheinander oder parallel und erreichen Quellen und Ziele über Verbindungen. Eine Pipeline ist der automatisierte Ablauf, der Daten erfasst, bereinigt und umformt."
+    }
+  },
+  {
+    "english": {
+      "id": "4.1-c06",
+      "objectiveId": "4.1.2",
+      "front": "Data warehouse or data lake: schema enforced when written, relational tables queried with SQL?",
+      "back": "Data warehouse. A lake stores files and often uses schema-on-read, applying a structure only when the data is read, so it can hold structured, semi-structured and unstructured data."
+    },
+    "german": {
+      "id": "4.1-c06",
+      "objectiveId": "4.1.2",
+      "front": "Data Warehouse oder Data Lake: Das Schema wird beim Schreiben erzwungen, relationale Tabellen werden mit SQL abgefragt?",
+      "back": "Das Data Warehouse. Ein Lake speichert Dateien und nutzt oft Schema-on-Read: Eine Struktur wird erst beim Lesen der Daten angewendet. So kann er strukturierte, halbstrukturierte und unstrukturierte Daten aufnehmen."
+    }
+  },
+  {
+    "english": {
+      "id": "4.1-c07",
+      "objectiveId": "4.1.2",
+      "front": "Fact table or dimension table: `fact_ride` and `dim_station` in a star schema?",
+      "back": "`fact_ride` holds the numbers you add up, one row per ride. `dim_station` describes what you group by. The fact table sits in the middle, with dimensions around it. A snowflake adds tables hanging off the dimensions."
+    },
+    "german": {
+      "id": "4.1-c07",
+      "objectiveId": "4.1.2",
+      "front": "Faktentabelle oder Dimensionstabelle: `fact_ride` und `dim_station` in einem Sternschema?",
+      "back": "`fact_ride` enthält die Zahlen, die du aufsummierst, eine Zeile pro Fahrt. `dim_station` beschreibt, wonach du gruppierst. Die Faktentabelle liegt in der Mitte, die Dimensionen darum herum. Ein Schneeflockenschema fügt Tabellen hinzu, die an den Dimensionen hängen."
+    }
+  },
+  {
+    "english": {
+      "id": "4.1-c08",
+      "objectiveId": "4.1.2",
+      "front": "Star schema or snowflake schema: a product dimension linked to a product category table?",
+      "back": "Snowflake. It extends the star by adding tables related to the dimensions, showing hierarchies. A star has the fact table directly surrounded by dimension tables."
+    },
+    "german": {
+      "id": "4.1-c08",
+      "objectiveId": "4.1.2",
+      "front": "Sternschema oder Schneeflockenschema: Eine Produktdimension ist mit einer Tabelle für Produktkategorien verknüpft?",
+      "back": "Das Schneeflockenschema. Es erweitert das Sternschema um Tabellen, die mit den Dimensionen in Beziehung stehen und Hierarchien zeigen. Beim Sternschema ist die Faktentabelle direkt von Dimensionstabellen umgeben."
+    }
+  },
+  {
+    "english": {
+      "id": "4.1-c09",
+      "objectiveId": "4.1.2",
+      "front": "Lakehouse or warehouse in Fabric: mixed and semi-structured data plus machine learning?",
+      "back": "Lakehouse, with Delta tables in OneLake, Spark notebooks and an automatic SQL analytics endpoint. The warehouse suits structured data, T-SQL teams and strong schema enforcement."
+    },
+    "german": {
+      "id": "4.1-c09",
+      "objectiveId": "4.1.2",
+      "front": "Lakehouse oder Warehouse in Fabric: gemischte und halbstrukturierte Daten plus maschinelles Lernen?",
+      "back": "Das Lakehouse, mit Delta-Tabellen in OneLake, Spark-Notebooks und einem automatischen SQL-Analyseendpunkt. Das Warehouse eignet sich für strukturierte Daten, Teams mit T-SQL und strenge Schemaerzwingung."
+    }
+  },
+  {
+    "english": {
+      "id": "4.1-c10",
+      "objectiveId": "4.1.2",
+      "front": "What does Delta Lake add on top of Parquet files in a lakehouse?",
+      "back": "Relational capabilities: tables can enforce schemas and keep transactional consistency, handle batch and streaming sources, and offer a SQL API. Both Fabric and Azure Databricks use Delta Lake."
+    },
+    "german": {
+      "id": "4.1-c10",
+      "objectiveId": "4.1.2",
+      "front": "Was bringt Delta Lake zusätzlich zu Parquet-Dateien in einem Data Lakehouse?",
+      "back": "Relationale Fähigkeiten: Tabellen können Schemas erzwingen und transaktionale Konsistenz wahren, Batch- und Streamingquellen verarbeiten und eine SQL-API bieten. Sowohl Fabric als auch Azure Databricks nutzen Delta Lake."
+    }
+  },
+  {
+    "english": {
+      "id": "4.1-c11",
+      "objectiveId": "4.1.3",
+      "front": "Fabric or Azure Databricks: a team wants one browser workspace where Microsoft runs the infrastructure?",
+      "back": "Microsoft Fabric, a unified SaaS analytics platform on one shared storage layer, OneLake. Azure Databricks is an Apache Spark platform, a common pick for code-first Spark work, multicloud portability or existing Spark skills."
+    },
+    "german": {
+      "id": "4.1-c11",
+      "objectiveId": "4.1.3",
+      "front": "Fabric oder Azure Databricks: Ein Team möchte einen Arbeitsbereich im Browser, in dem Microsoft die Infrastruktur betreibt?",
+      "back": "Microsoft Fabric, eine einheitliche SaaS-Analyseplattform auf einer gemeinsamen Speicherschicht, OneLake. Azure Databricks ist eine Apache Spark-Plattform, oft die Wahl für codebasierte Spark-Arbeit, Portabilität über mehrere Clouds oder vorhandene Spark-Kenntnisse."
+    }
+  },
+  {
+    "english": {
+      "id": "4.1-c12",
+      "objectiveId": "4.1.3",
+      "front": "Which storage layer does every Microsoft Fabric service read and write?",
+      "back": "OneLake, a single tenant-wide data lake, with Delta Lake as the standard format. Lakehouse, Warehouse, Data Factory and Power BI all work on it without moving or copying data."
+    },
+    "german": {
+      "id": "4.1-c12",
+      "objectiveId": "4.1.3",
+      "front": "Welche Speicherschicht lesen und beschreiben alle Microsoft Fabric-Dienste?",
+      "back": "OneLake, ein einziger Data Lake für den ganzen Mandanten, mit Delta Lake als Standardformat. Lakehouse, Warehouse, Data Factory und Power BI arbeiten darauf, ohne Daten zu verschieben oder zu kopieren."
+    }
+  },
+  {
+    "english": {
+      "id": "4.1-c13",
+      "objectiveId": "4.1.3",
+      "front": "Who uses Genie, Unity Catalog and Databricks SQL?",
+      "back": "Teams on Azure Databricks. Genie turns plain-English questions into SQL, Unity Catalog handles governance such as access control and lineage, and Databricks SQL warehouses serve BI queries. All sit on Apache Spark."
+    },
+    "german": {
+      "id": "4.1-c13",
+      "objectiveId": "4.1.3",
+      "front": "Wer nutzt Genie, Unity Catalog und Databricks SQL?",
+      "back": "Teams, die mit Azure Databricks arbeiten. Genie macht aus Fragen in einfacher Sprache SQL, Unity Catalog übernimmt Governance wie Zugriffssteuerung und Datenherkunft (Lineage), und Databricks SQL-Warehouses bedienen BI-Abfragen. Alles baut auf Apache Spark auf."
+    }
+  },
+  {
+    "english": {
+      "id": "4.1-c14",
+      "objectiveId": "4.1.3",
+      "front": "Can Brightspoke use both Fabric and Azure Databricks together?",
+      "back": "Yes. An ELT process might copy data into the lake, a Databricks notebook might process a large volume, and the results might be loaded into a Fabric Warehouse. Both use Delta Lake."
+    },
+    "german": {
+      "id": "4.1-c14",
+      "objectiveId": "4.1.3",
+      "front": "Kann Brightspoke Fabric und Azure Databricks gemeinsam nutzen?",
+      "back": "Ja. Ein ELT-Prozess könnte Daten in den Lake kopieren, ein Databricks-Notebook könnte eine große Datenmenge verarbeiten, und die Ergebnisse könnten in ein Fabric Warehouse geladen werden. Beide nutzen Delta Lake."
+    }
+  },
+  {
+    "english": {
+      "id": "4.1-c15",
+      "objectiveId": "4.1.3",
+      "front": "Tomás wants Brightspoke's tidy star schema queried with T-SQL by many analysts. Which Fabric item?",
+      "back": "The Fabric Warehouse, a fully managed relational warehouse queried with T-SQL and stored in OneLake. It suits structured data and many simultaneous users, while the lakehouse suits mixed data."
+    },
+    "german": {
+      "id": "4.1-c15",
+      "objectiveId": "4.1.3",
+      "front": "Tomás Herrera möchte, dass viele Datenanalystinnen und -analysten das saubere Sternschema von Brightspoke mit T-SQL abfragen. Welches Fabric-Element passt?",
+      "back": "Das Fabric Warehouse, ein vollständig verwaltetes relationales Warehouse, das du mit T-SQL abfragst und das in OneLake gespeichert ist. Es eignet sich für strukturierte Daten und viele gleichzeitige Nutzende, das Lakehouse dagegen für gemischte Daten."
+    }
+  }
+]

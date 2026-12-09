@@ -1,0 +1,92 @@
+[
+  {
+    "front": "ETL oder ELT: Die Daten werden zuerst in den analytischen Speicher kopiert und erst dort umgeformt?",
+    "back": "ELT. Erst extrahieren, dann laden, dann im Speicher transformieren. Bei ETL werden die Daten umgeformt, bevor sie ankommen. In beiden Fällen entsteht eine für analytische Abfragen optimierte Struktur, und eine automatisierte Pipeline erledigt die Arbeit.",
+    "id": "4.1-c01",
+    "srcHash": "aebc718f"
+  },
+  {
+    "front": "Pipeline, Verknüpfung (shortcut) oder Spiegelung (Mirroring): Die Dateien eines Partners sollen im Speicher des Partners bleiben, aber aus Fabric abfragbar sein?",
+    "back": "Eine OneLake-Verknüpfung, ein Live-Verweis auf externen Speicher ohne Kopieren. Die Spiegelung repliziert eine Datenbank fortlaufend nach OneLake. Eine Pipeline erstellst du selbst, um Daten nach Zeitplan zu verschieben und zu transformieren.",
+    "id": "4.1-c02",
+    "srcHash": "66e253ee"
+  },
+  {
+    "front": "Verknüpfung (shortcut) oder Spiegelung (Mirroring): Die Daten einer operativen Azure SQL-Datenbank sollen für Analysen bereitstehen, ohne dass du eine Pipeline schreibst?",
+    "back": "Die Spiegelung. Sie repliziert die externe Datenbank fortlaufend und nahezu in Echtzeit nach OneLake, und Fabric erstellt für die Kopie einen SQL-Analyseendpunkt. Eine Verknüpfung verweist nur auf Daten und kopiert sie nie.",
+    "id": "4.1-c03",
+    "srcHash": "88c72d2d"
+  },
+  {
+    "front": "Fabric Data Factory oder Azure Data Factory: Was ist in Fabric der empfohlene Ausgangspunkt für die Datenerfassung mit Pipelines?",
+    "back": "Fabric Data Factory, mit Pipelines und den Low-Code-Dataflows Gen2. Azure Data Factory ist der eigenständige Dienst, auf den bei Zielen wie Azure SQL-Datenbank oder bei lokalen Quellen verwiesen wird. Beide nutzen dasselbe Pipelinemodell.",
+    "id": "4.1-c04",
+    "srcHash": "976b89a9"
+  },
+  {
+    "front": "Woraus besteht eine Pipeline?",
+    "back": "Aus Aktivitäten, den Schritten, die auf Daten wirken. Sie laufen nacheinander oder parallel und erreichen Quellen und Ziele über Verbindungen. Eine Pipeline ist der automatisierte Ablauf, der Daten erfasst, bereinigt und umformt.",
+    "id": "4.1-c05",
+    "srcHash": "5a798ef5"
+  },
+  {
+    "front": "Data Warehouse oder Data Lake: Das Schema wird beim Schreiben erzwungen, relationale Tabellen werden mit SQL abgefragt?",
+    "back": "Das Data Warehouse. Ein Lake speichert Dateien und nutzt oft Schema-on-Read: Eine Struktur wird erst beim Lesen der Daten angewendet. So kann er strukturierte, halbstrukturierte und unstrukturierte Daten aufnehmen.",
+    "id": "4.1-c06",
+    "srcHash": "d811f35c"
+  },
+  {
+    "front": "Faktentabelle oder Dimensionstabelle: `fact_ride` und `dim_station` in einem Sternschema?",
+    "back": "`fact_ride` enthält die Zahlen, die du aufsummierst, eine Zeile pro Fahrt. `dim_station` beschreibt, wonach du gruppierst. Die Faktentabelle liegt in der Mitte, die Dimensionen darum herum. Ein Schneeflockenschema fügt Tabellen hinzu, die an den Dimensionen hängen.",
+    "id": "4.1-c07",
+    "srcHash": "480f3ea6"
+  },
+  {
+    "front": "Sternschema oder Schneeflockenschema: Eine Produktdimension ist mit einer Tabelle für Produktkategorien verknüpft?",
+    "back": "Das Schneeflockenschema. Es erweitert das Sternschema um Tabellen, die mit den Dimensionen in Beziehung stehen und Hierarchien zeigen. Beim Sternschema ist die Faktentabelle direkt von Dimensionstabellen umgeben.",
+    "id": "4.1-c08",
+    "srcHash": "45a83d38"
+  },
+  {
+    "front": "Lakehouse oder Warehouse in Fabric: gemischte und halbstrukturierte Daten plus maschinelles Lernen?",
+    "back": "Das Lakehouse, mit Delta-Tabellen in OneLake, Spark-Notebooks und einem automatischen SQL-Analyseendpunkt. Das Warehouse eignet sich für strukturierte Daten, Teams mit T-SQL und strenge Schemaerzwingung.",
+    "id": "4.1-c09",
+    "srcHash": "76fccb8a"
+  },
+  {
+    "front": "Was bringt Delta Lake zusätzlich zu Parquet-Dateien in einem Data Lakehouse?",
+    "back": "Relationale Fähigkeiten: Tabellen können Schemas erzwingen und transaktionale Konsistenz wahren, Batch- und Streamingquellen verarbeiten und eine SQL-API bieten. Sowohl Fabric als auch Azure Databricks nutzen Delta Lake.",
+    "id": "4.1-c10",
+    "srcHash": "7a77dc58"
+  },
+  {
+    "front": "Fabric oder Azure Databricks: Ein Team möchte einen Arbeitsbereich im Browser, in dem Microsoft die Infrastruktur betreibt?",
+    "back": "Microsoft Fabric, eine einheitliche SaaS-Analyseplattform auf einer gemeinsamen Speicherschicht, OneLake. Azure Databricks ist eine Apache Spark-Plattform, oft die Wahl für codebasierte Spark-Arbeit, Portabilität über mehrere Clouds oder vorhandene Spark-Kenntnisse.",
+    "id": "4.1-c11",
+    "srcHash": "1ec15c30"
+  },
+  {
+    "front": "Welche Speicherschicht lesen und beschreiben alle Microsoft Fabric-Dienste?",
+    "back": "OneLake, ein einziger Data Lake für den ganzen Mandanten, mit Delta Lake als Standardformat. Lakehouse, Warehouse, Data Factory und Power BI arbeiten darauf, ohne Daten zu verschieben oder zu kopieren.",
+    "id": "4.1-c12",
+    "srcHash": "2d9dfddf"
+  },
+  {
+    "front": "Wer nutzt Genie, Unity Catalog und Databricks SQL?",
+    "back": "Teams, die mit Azure Databricks arbeiten. Genie macht aus Fragen in natürlicher Sprache SQL, Unity Catalog übernimmt Governance wie Zugriffssteuerung und Datenherkunft (Lineage), und Databricks SQL-Warehouses bedienen BI-Abfragen. Alles baut auf Apache Spark auf.",
+    "id": "4.1-c13",
+    "srcHash": "9286e6ea"
+  },
+  {
+    "front": "Kann Brightspoke Fabric und Azure Databricks gemeinsam nutzen?",
+    "back": "Ja. Ein ELT-Prozess könnte Daten in den Lake kopieren, ein Databricks-Notebook könnte eine große Datenmenge verarbeiten, und die Ergebnisse könnten in ein Fabric Warehouse geladen werden. Beide nutzen Delta Lake.",
+    "id": "4.1-c14",
+    "srcHash": "2c66bafc"
+  },
+  {
+    "front": "Tomás Herrera möchte, dass viele Datenanalystinnen und -analysten das saubere Sternschema von Brightspoke mit T-SQL abfragen. Welches Fabric-Element passt?",
+    "back": "Das Fabric Warehouse, ein vollständig verwaltetes relationales Warehouse, das du mit T-SQL abfragst und das in OneLake gespeichert ist. Es eignet sich für strukturierte Daten und viele gleichzeitige Nutzende, das Lakehouse dagegen für gemischte Daten.",
+    "id": "4.1-c15",
+    "srcHash": "dfb7963e"
+  }
+]
