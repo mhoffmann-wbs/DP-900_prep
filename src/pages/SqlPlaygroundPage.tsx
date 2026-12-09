@@ -1,5 +1,6 @@
 import { type RefObject, useEffect, useRef, useState } from 'react'
 import type { PGliteInterface } from '@electric-sql/pglite'
+import { interpolate, useT } from '../i18n/lang'
 import examples from '../content/sql/examples.json'
 import { freshDatabase } from '../sql/engine'
 import { type SqlOutcome, runSql } from '../sql/run'
@@ -48,6 +49,7 @@ async function connect(db: RefObject<PGliteInterface | null>, onSchema: (schema:
 }
 
 export default function SqlPlaygroundPage() {
+  const t = useT()
   // One database for the whole session, so a CREATE in one run is there for the next.
   const db = useRef<PGliteInterface | null>(null)
   const [status, setStatus] = useState<'loading' | 'ready' | 'failed'>('loading')
@@ -76,21 +78,18 @@ export default function SqlPlaygroundPage() {
   return (
     <div className="space-y-6">
       <section className="space-y-2">
-        <h1 className="text-3xl font-bold">SQL playground</h1>
+        <h1 className="text-3xl font-bold">{t('sql.pg.title')}</h1>
         <p className="text-slate-600">
-          A real PostgreSQL database running in your browser, filled with Brightspoke's rides, riders, stations and payments. Nothing leaves
-          your device. Change anything you like: <strong>Reset database</strong> brings back the original data.
+          {interpolate(t('sql.pg.intro'), { reset: <strong>{t('sql.pg.resetDb')}</strong> })}
         </p>
         <p className="text-xs text-slate-500">
-          Microsoft's databases use their own SQL dialect, Transact-SQL (T-SQL). The basic statements DP-900 covers (SELECT, INSERT,
-          UPDATE, DELETE, CREATE, ALTER, DROP, joins and views) look the same in both; a few details differ, for example T-SQL uses TOP where
-          PostgreSQL uses LIMIT.
+          {t('sql.pg.dialect')}
         </p>
       </section>
 
       <div className="grid gap-6 lg:grid-cols-[1fr_16rem]">
         <section className="min-w-0 space-y-3">
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Examples">
+          <div className="flex flex-wrap gap-2" role="group" aria-label={t('sql.pg.examples')}>
             {examples.map((ex) => (
               <button
                 key={ex.title}
@@ -113,7 +112,7 @@ export default function SqlPlaygroundPage() {
               disabled={status !== 'ready' || running}
               className="rounded bg-brand px-4 py-2 font-medium text-chalk disabled:opacity-50"
             >
-              {running ? 'Running…' : 'Run'}
+              {running ? t('sql.running') : t('sql.run')}
             </button>
             <button
               type="button"
@@ -125,28 +124,28 @@ export default function SqlPlaygroundPage() {
               disabled={status === 'loading'}
               className="rounded border border-slate-300 px-4 py-2 disabled:opacity-50"
             >
-              Reset database
+              {t('sql.pg.resetDb')}
             </button>
-            {status === 'loading' && <span className="text-sm text-slate-500">Loading the database…</span>}
+            {status === 'loading' && <span className="text-sm text-slate-500">{t('sql.pg.loading')}</span>}
             {status === 'failed' && (
               <span role="alert" className="text-sm text-red-700">
-                The database couldn't start in this browser.
+                {t('sql.pg.failed')}
               </span>
             )}
           </div>
           {outcome && <SqlResults outcome={outcome} />}
         </section>
 
-        <aside aria-label="Tables" className="space-y-2">
-          <h2 className="font-semibold">Tables</h2>
-          {schema.map((t) => (
-            <details key={t.name} className="rounded border border-slate-200 bg-white px-3 py-1 text-sm">
+        <aside aria-label={t('sql.pg.tables')} className="space-y-2">
+          <h2 className="font-semibold">{t('sql.pg.tables')}</h2>
+          {schema.map((tb) => (
+            <details key={tb.name} className="rounded border border-slate-200 bg-white px-3 py-1 text-sm">
               <summary className="cursor-pointer font-mono">
-                {t.name}
-                {t.kind === 'view' && <span className="ml-1 font-sans text-xs text-slate-500">(view)</span>}
+                {tb.name}
+                {tb.kind === 'view' && <span className="ml-1 font-sans text-xs text-slate-500">{t('sql.pg.view')}</span>}
               </summary>
               <ul className="mt-1 space-y-0.5 pb-1">
-                {t.columns.map((c) => (
+                {tb.columns.map((c) => (
                   <li key={c.name} className="flex justify-between gap-2 font-mono text-xs">
                     <span>{c.name}</span>
                     <span className="text-slate-500">{c.type}</span>

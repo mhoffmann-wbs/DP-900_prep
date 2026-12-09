@@ -1,5 +1,7 @@
 import { type ReactNode, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
+import { interpolate, useT } from '../i18n/lang'
+import type { UiKey } from '../i18n/ui'
 import { ExtendedKindsToggle } from '../components/ExtendedKindsToggle'
 import { DOMAINS, DOMAIN_BY_ID, MOCK, GROUPS, GROUP_BY_ID, groupsOf } from '../content/blueprint'
 import { ITEMS } from '../content/bank'
@@ -20,16 +22,13 @@ import { useShortcuts } from '../quiz/shortcuts'
 /** Sizes offered for a mixed set; the last one matches the real exam length. */
 const MIX_SIZES = [10, 25, MOCK.items]
 
-const MODES = [
-  { focus: false, label: 'Any question', hint: 'Random order. Mixed sets are weighted by the exam blueprint.' },
-  {
-    focus: true,
-    label: 'Least mastered',
-    hint: 'Within each objective, questions with the shortest run of correct answers come first (a wrong answer resets the run). Mixed sets keep the blueprint mix of topics.',
-  },
+const MODES: { focus: boolean; label: UiKey; hint: UiKey }[] = [
+  { focus: false, label: 'quiz.practice.modeAny', hint: 'quiz.practice.modeAnyHint' },
+  { focus: true, label: 'quiz.practice.modeLeast', hint: 'quiz.practice.modeLeastHint' },
 ]
 
 export default function PracticePage() {
+  const t = useT()
   const [params] = useSearchParams()
   const groupId = params.get('objective')
   const domainId = params.get('domain')
@@ -41,23 +40,25 @@ export default function PracticePage() {
   const pool = practicePool(ITEMS, progress.extendedInPractice)
   const weights = groupWeights()
   const streakOf = (id: string) => progress.items[id]?.streak ?? 0
-  const suffix = focus ? ': least mastered' : ''
+  const suffix = focus ? t('quiz.practice.leastSuffix') : ''
   // Bumping the round re-samples the same kind of set and remounts the session.
   const [round, setRound] = useState(0)
   const again = () => setRound((r) => r + 1)
 
   if (params.get('weak')) {
     const items = shuffle(weakAreaItems(GROUPS, pool, progress, weights))
-    return <PracticeSession key={`weak|${round}`} items={items} label="Weak-spot drill" onAgain={again} />
+    return <PracticeSession key={`weak|${round}`} items={items} label={t('quiz.practice.weak')} onAgain={again} />
   }
   if (mix > 0) {
     const items = focus ? buildFocusSet(pool, weights, mix, streakOf) : buildMixedSet(pool, weights, mix)
-    return <PracticeSession key={`mix|${mix}|${focus}|${round}`} items={items} label={`Mixed set${suffix}`} onAgain={again} />
+    return <PracticeSession key={`mix|${mix}|${focus}|${round}`} items={items} label={`${t('quiz.practice.mixed')}${suffix}`} onAgain={again} />
   }
   if (!groupId && !domainId) return <PracticePicker />
 
   const items = pool.filter((i) => (groupId ? i.groupId === groupId : i.groupId.startsWith(`${domainId}.`)))
-  const label = groupId ? `Objective ${groupId}: ${GROUP_BY_ID.get(groupId)?.title ?? ''}` : `Domain ${domainId}: ${DOMAIN_BY_ID.get(domainId!)?.title ?? ''}`
+  const label = groupId
+    ? t('quiz.practice.objectiveLabel', { id: groupId, title: GROUP_BY_ID.get(groupId)?.title ?? '' })
+    : t('quiz.practice.domainLabel', { id: domainId!, title: DOMAIN_BY_ID.get(domainId!)?.title ?? '' })
   // Keying on the selection resets the session when the learner picks something else.
   return (
     <PracticeSession
@@ -70,47 +71,49 @@ export default function PracticePage() {
 }
 
 function PracticePicker() {
+  const t = useT()
   const progress = useProgress()
   const pool = practicePool(ITEMS, progress.extendedInPractice)
   const [focus, setFocus] = useState(false)
   const count = (prefix: string) => pool.filter((i) => `${i.groupId}.`.startsWith(`${prefix}.`)).length
   return (
     <div className="space-y-6">
-      <h1 className="text-3xl font-bold">Practice</h1>
+      <h1 className="text-3xl font-bold">{t('quiz.practice.title')}</h1>
       <p className="text-slate-600">
-        Pick a domain or a single objective, or run a mixed set across the whole exam. You get feedback right after each question, with an
-        explanation for every option. To pick single questions by topic and mastery, open the{' '}
-        <Link to="/questions" className="text-brand-dark underline">
-          question bank
-        </Link>
-        .
+        {interpolate(t('quiz.practice.intro'), {
+          link: (
+            <Link to="/questions" className="text-brand-dark underline">
+              {t('quiz.practice.bankLink')}
+            </Link>
+          ),
+        })}
       </p>
       <div>
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Question selection">
+        <div className="flex flex-wrap gap-2" role="group" aria-label={t('quiz.practice.selection')}>
           {MODES.map((mode) => (
             <button
-              key={mode.label}
+              key={mode.focus ? 'least' : 'any'}
               type="button"
               aria-pressed={focus === mode.focus}
               onClick={() => setFocus(mode.focus)}
               className={`rounded px-3 py-1 text-sm ${focus === mode.focus ? 'bg-brand text-chalk' : 'border border-slate-300 text-slate-700'}`}
             >
-              {mode.label}
+              {t(mode.label)}
             </button>
           ))}
         </div>
-        <p className="mt-2 text-xs text-slate-500">{MODES.find((m) => m.focus === focus)!.hint}</p>
+        <p className="mt-2 text-xs text-slate-500">{t(MODES.find((m) => m.focus === focus)!.hint)}</p>
       </div>
       <ExtendedKindsToggle part="practice" />
       <section className="rounded-lg border border-slate-200 bg-white p-4">
-        <h2 className="font-semibold">Mixed set</h2>
+        <h2 className="font-semibold">{t('quiz.practice.mixed')}</h2>
         <p className="mt-1 text-sm text-slate-600">
-          Questions from every domain, drawn by blueprint weight like the mock exam, but untimed and with the answer revealed after each one.
+          {t('quiz.practice.mixedIntro')}
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
           {MIX_SIZES.map((n) => (
             <Link key={n} to={withMode(`?mix=${n}`, focus)} className="rounded border border-brand px-3 py-1 text-sm text-brand-dark hover:bg-brand/10">
-              {n} questions
+              {t('quiz.practice.nQuestions', { n })}
             </Link>
           ))}
         </div>
@@ -119,14 +122,14 @@ function PracticePicker() {
         <section key={d.id} className="rounded-lg border border-slate-200 bg-white p-4">
           <h2 className="font-semibold">
             <PracticeLink to={withMode(`?domain=${d.id}`, focus)} count={count(d.id)}>
-              Domain {d.id}: {d.title}
+              {t('quiz.practice.domainHeading', { id: d.id, title: d.title })}
             </PracticeLink>
           </h2>
           <ul className="mt-2 grid gap-1 sm:grid-cols-2">
-            {groupsOf(d.id).map((t) => (
-              <li key={t.id} className="text-sm">
-                <PracticeLink to={withMode(`?objective=${t.id}`, focus)} count={count(t.id)}>
-                  {t.id} {t.title}
+            {groupsOf(d.id).map((g) => (
+              <li key={g.id} className="text-sm">
+                <PracticeLink to={withMode(`?objective=${g.id}`, focus)} count={count(g.id)}>
+                  {g.id} {g.title}
                 </PracticeLink>
               </li>
             ))}
@@ -142,10 +145,11 @@ function withMode(search: string, focus: boolean) {
 }
 
 function PracticeLink({ to, count, children }: { to: string; count: number; children: ReactNode }) {
+  const t = useT()
   if (count === 0) {
     return (
       <span className="text-slate-500">
-        {children} <span className="text-xs">(no questions yet)</span>
+        {children} <span className="text-xs">{t('quiz.practice.noQuestionsYet')}</span>
       </span>
     )
   }
@@ -158,6 +162,7 @@ function PracticeLink({ to, count, children }: { to: string; count: number; chil
 
 /** Runs `items` in the order given; callers decide how they are sampled and ordered. */
 function PracticeSession({ items: initial, label, onAgain }: { items: Item[]; label: string; onAgain: () => void }) {
+  const t = useT()
   const [items] = useState(initial)
   const [index, setIndex] = useState(0)
   const [response, setResponse] = useState<Response | null>(() => (initial[0] ? freshResponse(initial[0]) : null))
@@ -177,9 +182,9 @@ function PracticeSession({ items: initial, label, onAgain }: { items: Item[]; la
   if (items.length === 0) {
     return (
       <p>
-        No questions for this selection yet.{' '}
+        {t('quiz.practice.empty')}{' '}
         <Link to="/practice" className="underline">
-          Back to practice
+          {t('quiz.practice.back')}
         </Link>
       </p>
     )
@@ -197,18 +202,18 @@ function PracticeSession({ items: initial, label, onAgain }: { items: Item[]; la
     const points = pointsOf(answered)
     return (
       <div className="space-y-4">
-        <h1 className="text-2xl font-bold">Session complete: {label}</h1>
+        <h1 className="text-2xl font-bold">{t('quiz.practice.complete', { label })}</h1>
         <p>
-          {right} / {answered.length} fully correct · {points.earned} / {points.possible} points.
+          {t('quiz.practice.summary', { right, answered: answered.length, earned: points.earned, possible: points.possible })}
         </p>
         {/* A single-objective session would just repeat the total. */}
-        {rows.length > 1 && <ScoreTable rows={rows} heading="Objective" />}
+        {rows.length > 1 && <ScoreTable rows={rows} heading={t('quiz.practice.objectiveCol')} />}
         <div className="flex flex-wrap items-center gap-4">
           <button onClick={onAgain} className="rounded bg-brand px-4 py-2 font-medium text-chalk">
-            Practise again
+            {t('quiz.practice.again')}
           </button>
           <Link to="/practice" className="underline">
-            Back to practice
+            {t('quiz.practice.back')}
           </Link>
         </div>
         <SessionReview items={items} answers={answers} />
@@ -235,20 +240,21 @@ function PracticeSession({ items: initial, label, onAgain }: { items: Item[]; la
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 text-sm text-slate-600">
         <h1 className="font-semibold text-slate-800">{label}</h1>
         <span>
-          Question {index + 1} of {items.length} · {right}/{answered.length} correct
+          {t('quiz.practice.progress', { n: index + 1, total: items.length })}
+          {t('quiz.practice.correctCount', { right, answered: answered.length })}
         </span>
       </div>
       <ItemView key={item.id} item={item} response={response} onChange={setResponse} revealed={revealed} keyboard />
       {revealed && (
         <p role="status" className={`text-lg font-semibold ${correct ? 'text-green-600' : 'text-red-600'}`}>
-          {correct ? '✓ Correct' : '✗ Not quite'}
+          {correct ? t('quiz.correct') : t('quiz.notQuite')}
         </p>
       )}
       <div className="flex items-center justify-between gap-3">
-        <ShortcutHint items={[['1–6', 'or A–F select'], ['Enter', revealed ? 'next' : 'check']]} />
+        <ShortcutHint items={[['1–6', t('quiz.shortcut.select')], ['Enter', revealed ? t('quiz.shortcut.next') : t('quiz.shortcut.check')]]} />
         {revealed ? (
           <button onClick={next} className="rounded bg-brand px-4 py-2 font-medium text-chalk">
-            {index + 1 === items.length ? 'Finish' : 'Next question'}
+            {index + 1 === items.length ? t('quiz.practice.finish') : t('quiz.practice.next')}
           </button>
         ) : (
           <button
@@ -256,7 +262,7 @@ function PracticeSession({ items: initial, label, onAgain }: { items: Item[]; la
             disabled={!isAnswered(item, response)}
             className="rounded bg-brand px-4 py-2 font-medium text-chalk disabled:opacity-40"
           >
-            Check answer
+            {t('quiz.practice.check')}
           </button>
         )}
       </div>

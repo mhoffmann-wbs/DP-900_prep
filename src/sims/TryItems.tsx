@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useT } from '../i18n/lang'
 import { ITEMS } from '../content/bank'
 import type { Item } from '../content/schema'
 import { recordAnswer } from '../progress/store'
@@ -8,13 +9,14 @@ import { ItemView } from '../quiz/ItemView'
 
 /** "Now you try": bank items under a simulator, each checked and recorded like a practice answer. */
 export function TryItems({ itemIds }: { itemIds: readonly string[] }) {
+  const t = useT()
   const items = itemIds.map((id) => ITEMS.find((i) => i.id === id)).filter((i): i is Item => i !== undefined)
   return (
     <section className="space-y-6">
-      <h2 className="text-xl font-semibold">Now you try</h2>
+      <h2 className="text-xl font-semibold">{t('sql.try.title')}</h2>
       <ol className="space-y-8">
         {items.map((item, n) => (
-          <li key={item.id} aria-label={`Question ${n + 1} of ${items.length}`} className="rounded-lg border border-slate-200 bg-white p-4">
+          <li key={item.id} aria-label={t('sql.try.question', { n: n + 1, total: items.length })} className="rounded-lg border border-slate-200 bg-white p-4">
             <TryItem item={item} />
           </li>
         ))}
@@ -24,6 +26,7 @@ export function TryItems({ itemIds }: { itemIds: readonly string[] }) {
 }
 
 function TryItem({ item }: { item: Item }) {
+  const t = useT()
   const [response, setResponse] = useState(() => freshResponse(item))
   const [revealed, setRevealed] = useState(false)
   const correct = revealed && grade(item, response)
@@ -38,11 +41,11 @@ function TryItem({ item }: { item: Item }) {
       <ItemView item={item} response={response} onChange={setResponse} revealed={revealed} />
       {revealed ? (
         <p role="status" className={`font-semibold ${correct ? 'text-green-600' : 'text-red-700'}`}>
-          {correct ? '✓ Correct' : '✗ Not quite'}
+          {correct ? t('sql.try.correct') : t('sql.try.wrong')}
         </p>
       ) : (
         <button onClick={check} disabled={!isAnswered(item, response)} className="rounded bg-brand px-4 py-2 font-medium text-chalk disabled:opacity-40">
-          Check answer
+          {t('sql.try.check')}
         </button>
       )}
     </div>

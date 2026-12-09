@@ -1,15 +1,17 @@
+import type { UiKey } from '../i18n/ui'
+import { useT } from '../i18n/lang'
 import { setExtended, useProgress } from '../progress/store'
 
 const COPY = {
   practice: {
     key: 'extendedInPractice',
-    label: 'Include drag-and-drop, build-list and case-study questions in practice',
+    label: 'quiz.extended.practice',
   },
   mock: {
     key: 'extendedInMock',
-    label: 'Include drag-and-drop, build-list and case-study questions in the mock exam',
+    label: 'quiz.extended.mock',
   },
-} as const
+} as const satisfies Record<string, { key: string; label: UiKey }>
 
 /**
  * The learner's choice to see the extended question kinds. Microsoft lists them
@@ -17,16 +19,16 @@ const COPY = {
  * on by default.
  */
 export function ExtendedKindsToggle({ part }: { part: keyof typeof COPY }) {
+  const t = useT()
   const progress = useProgress()
   const { key, label } = COPY[part]
   return (
     <label className="flex items-start gap-2 text-sm">
       <input type="checkbox" checked={progress[key]} onChange={(e) => setExtended(key, e.target.checked)} className="mt-1 accent-brand" />
       <span>
-        {label}
+        {t(label)}
         <span className="block text-xs text-slate-500">
-          Microsoft lists these among its question types but doesn't say which ones DP-900 uses. Drag and drop earns a point per
-          correct match, a build list is all or nothing, and each case-study question counts separately.
+          {t('quiz.extended.note')}
         </span>
       </span>
     </label>

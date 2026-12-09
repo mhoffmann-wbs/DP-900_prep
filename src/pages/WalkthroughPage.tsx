@@ -2,33 +2,35 @@ import { useEffect } from 'react'
 import { Link, useParams } from 'react-router'
 import { WALKTHROUGHS, WALKTHROUGH_BY_ID, type Walkthrough } from '../content/walkthroughs'
 import { lessonComponents } from '../lessons/components'
+import { useT } from '../i18n/lang'
 import { resetWalkthrough, setWalkthroughStep, useProgress } from '../progress/store'
 
 export default function WalkthroughPage() {
   const { walkthroughId } = useParams()
+  const t = useT()
   if (!walkthroughId) return <WalkthroughList />
   const walkthrough = WALKTHROUGH_BY_ID.get(walkthroughId)
-  if (!walkthrough) return <h1 className="text-2xl font-semibold">No walkthrough called “{walkthroughId}”</h1>
+  if (!walkthrough) return <h1 className="text-2xl font-semibold">{t('learn.walk.notFound', { id: walkthroughId })}</h1>
   return <WalkthroughView key={walkthroughId} walkthrough={walkthrough} />
 }
 
 function Optional() {
+  const t = useT()
   return (
     <p className="rounded-lg border-l-4 border-accent bg-white p-4 text-sm">
-      <strong>Optional.</strong> Walkthroughs run in your own Azure subscription or Microsoft Fabric account, and some can cost real money,
-      even if only cents. Nothing here is needed for the exam, and they never count toward readiness. Always do the teardown.
+      <strong>{t('learn.walk.optionalLabel')}</strong> {t('learn.walk.optionalText')}
     </p>
   )
 }
 
 function WalkthroughList() {
   const { walkthroughs } = useProgress()
+  const t = useT()
   return (
     <div className="space-y-6">
-      <h1 className="text-3xl font-bold">Azure and Fabric walkthroughs</h1>
+      <h1 className="text-3xl font-bold">{t('learn.walk.title')}</h1>
       <p className="text-slate-600">
-        Step-by-step checklists for trying the services the exam talks about, in the Azure portal, Microsoft Fabric and Power BI. Each one
-        says what you need, what it costs, how to keep it cheap and how to delete everything afterwards.
+        {t('learn.walk.intro')}
       </p>
       <Optional />
       <ul className="grid gap-4 sm:grid-cols-2">
@@ -37,7 +39,7 @@ function WalkthroughList() {
           return (
             <li key={meta.id} className="flex flex-col rounded-lg border border-slate-200 bg-white p-4">
               <p className="text-xs uppercase tracking-wide text-slate-500">
-                Objective {meta.groups.join(', ')} · about {meta.minutes} min
+                {t('learn.walk.cardMeta', { groups: meta.groups.join(', '), minutes: meta.minutes })}
               </p>
               <h2 className="mt-1 font-semibold">
                 <Link to={`/explore/walkthroughs/${meta.id}`} className="text-brand-dark underline-offset-2 hover:underline">
@@ -46,14 +48,14 @@ function WalkthroughList() {
               </h2>
               <p className="mt-1 text-sm text-slate-600">{meta.summary}</p>
               <p className="mt-2 text-sm">
-                <strong>Needs:</strong> {meta.needs}
+                <strong>{t('learn.walk.needs')}</strong> {meta.needs}
               </p>
               <p className="mt-1 text-sm">
-                <strong>Cost:</strong> {meta.cost}
+                <strong>{t('learn.walk.cost')}</strong> {meta.cost}
               </p>
               {done > 0 && (
                 <p translate="no" className="mt-1 text-sm text-slate-500">
-                  {done} of {meta.steps.length} steps done
+                  {t('learn.walk.stepsDone', { done, total: meta.steps.length })}
                 </p>
               )}
             </li>
@@ -65,6 +67,7 @@ function WalkthroughList() {
 }
 
 function WalkthroughView({ walkthrough: { meta, Content } }: { walkthrough: Walkthrough }) {
+  const t = useT()
   const ticked = useProgress().walkthroughs[meta.id] ?? []
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -72,32 +75,29 @@ function WalkthroughView({ walkthrough: { meta, Content } }: { walkthrough: Walk
   return (
     <article className="space-y-6">
       <Link to="/explore/walkthroughs" className="text-sm text-slate-600 hover:underline print:hidden">
-        ← Walkthroughs
+        {t('learn.walk.back')}
       </Link>
       <header className="space-y-2">
         <h1 className="text-3xl font-bold">{meta.title}</h1>
         <p className="text-lg text-slate-700">{meta.summary}</p>
         <p className="text-sm text-slate-500">
-          About {meta.minutes} minutes · steps, offers and prices checked on {meta.updated}. The portal changes often, so labels may differ
-          slightly.
+          {t('learn.walk.checked', { minutes: meta.minutes, date: meta.updated })}
         </p>
       </header>
       <Optional />
       <section className="grid gap-4 sm:grid-cols-2">
         <div className="rounded-lg border border-slate-200 bg-white p-4">
-          <h2 className="font-semibold">You need</h2>
+          <h2 className="font-semibold">{t('learn.walk.youNeed')}</h2>
           <p className="mt-1 text-sm">{meta.needs}</p>
-          <h2 className="mt-3 font-semibold">Estimated cost</h2>
+          <h2 className="mt-3 font-semibold">{t('learn.walk.estimatedCost')}</h2>
           <p className="mt-1 text-sm">{meta.cost}</p>
-          <h2 className="mt-3 font-semibold">Stay cheap</h2>
+          <h2 className="mt-3 font-semibold">{t('learn.walk.stayCheap')}</h2>
           <p className="mt-1 text-sm">{meta.stayCheap}</p>
         </div>
         <fieldset className="rounded-lg border border-slate-200 bg-white p-4">
           <legend className="px-1 font-semibold">
-            Checklist{' '}
-            <span translate="no">
-              ({ticked.length} of {meta.steps.length})
-            </span>
+            {t('learn.walk.checklist')}{' '}
+            <span translate="no">{t('learn.walk.checklistCount', { done: ticked.length, total: meta.steps.length })}</span>
           </legend>
           <ol className="space-y-1 text-sm">
             {meta.steps.map((step, i) => (
@@ -118,7 +118,7 @@ function WalkthroughView({ walkthrough: { meta, Content } }: { walkthrough: Walk
           </ol>
           {ticked.length > 0 && (
             <button type="button" translate="no" onClick={() => resetWalkthrough(meta.id)} className="mt-3 rounded border px-3 py-1 text-sm print:hidden">
-              Clear the checklist
+              {t('learn.walk.clear')}
             </button>
           )}
         </fieldset>
@@ -128,7 +128,7 @@ function WalkthroughView({ walkthrough: { meta, Content } }: { walkthrough: Walk
       </div>
       <footer className="space-y-3 border-t border-slate-200 pt-4 text-sm">
         <div>
-          <h2 className="font-semibold">Sources</h2>
+          <h2 className="font-semibold">{t('learn.walk.sources')}</h2>
           <ul className="mt-1 list-disc space-y-1 pl-5">
             {meta.links.map((link) => (
               <li key={link.url}>
@@ -140,12 +140,12 @@ function WalkthroughView({ walkthrough: { meta, Content } }: { walkthrough: Walk
           </ul>
         </div>
         <div>
-          <h2 className="font-semibold">Lessons</h2>
+          <h2 className="font-semibold">{t('learn.walk.lessons')}</h2>
           <ul className="mt-1 flex flex-wrap gap-2">
             {meta.groups.map((id) => (
               <li key={id}>
                 <Link to={`/learn/${id}`} className="rounded border px-3 py-1">
-                  Lesson {id}
+                  {t('learn.walk.lesson', { id })}
                 </Link>
               </li>
             ))}

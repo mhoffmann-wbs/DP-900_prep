@@ -1,8 +1,9 @@
 import { type ChangeEvent, type FormEvent, useState } from 'react'
 import { Link } from 'react-router'
-import { BUILT_IN_DECKS, type Deck, ownDecks } from '../flashcards/decks'
+import { BUILT_IN_DECKS, type Deck, deckName, ownDecks } from '../flashcards/decks'
 import { NEW_PER_SESSION, buildQueue, countCards } from '../flashcards/schedule'
 import { LIMITS, deckFileName, exportDecks, importDeckFile } from '../flashcards/share'
+import { useLang, useT } from '../i18n/lang'
 import { createDeck, deleteDeck, getProgress, useProgress } from '../progress/store'
 
 /** Saves text as a file the learner downloads. */
@@ -16,6 +17,7 @@ export function download(text: string, name: string) {
 }
 
 function DeckRow({ deck, now }: { deck: Deck; now: number }) {
+  const t = useT()
   const { cards } = useProgress()
   const ids = deck.cards.map((c) => c.id)
   const counts = countCards(ids, cards, now)
@@ -28,31 +30,31 @@ function DeckRow({ deck, now }: { deck: Deck; now: number }) {
     <li className="flex flex-wrap items-center gap-x-4 gap-y-2 py-3">
       <div className="min-w-48 flex-1">
         <Link to={`/flashcards/deck/${deck.id}`} className="font-medium text-brand-dark hover:underline">
-          {deck.name}
+          {deckName(deck, t)}
         </Link>
         <p className="text-sm text-slate-600">
-          {counts.total} cards · {counts.fresh} new · {counts.due} due · {counts.learned} learned
+          {t('cards.row.counts', { total: counts.total, fresh: counts.fresh, due: counts.due, learned: counts.learned })}
         </p>
       </div>
       <div className="flex flex-wrap gap-2">
         {toReview > 0 ? (
           <Link to={`/flashcards/review?deck=${deck.id}`} className="rounded bg-brand px-3 py-1.5 text-sm text-chalk">
-            Review {toReview}
+            {t('cards.row.review', { count: toReview })}
           </Link>
         ) : (
-          counts.total > 0 && <span className="px-1 py-1.5 text-sm text-slate-500">Nothing due</span>
+          counts.total > 0 && <span className="px-1 py-1.5 text-sm text-slate-500">{t('cards.row.nothingDue')}</span>
         )}
         {deck.own && (
           <>
             <button type="button" onClick={deckDoc} className="rounded border border-slate-300 px-3 py-1.5 text-sm">
-              Download
+              {t('cards.row.download')}
             </button>
             <button
               type="button"
-              onClick={() => window.confirm(`Delete the deck "${deck.name}" and its ${counts.total} cards?`) && deleteDeck(deck.id)}
+              onClick={() => window.confirm(t('cards.row.confirmDelete', { name: deck.name, count: counts.total })) && deleteDeck(deck.id)}
               className="rounded border border-slate-300 px-3 py-1.5 text-sm"
             >
-              Delete
+              {t('cards.row.delete')}
             </button>
           </>
         )}
@@ -62,6 +64,8 @@ function DeckRow({ deck, now }: { deck: Deck; now: number }) {
 }
 
 export default function FlashcardsPage() {
+  const t = useT()
+  const lang = useLang()
   const progress = useProgress()
   const [now] = useState(() => Date.now())
   const [name, setName] = useState('')
@@ -76,7 +80,7 @@ export default function FlashcardsPage() {
     const trimmed = name.trim()
     if (!trimmed) return
     if (progress.decks.some((d) => d.name === trimmed)) {
-      setMessage({ ok: false, text: `You already have a deck called "${trimmed}".` })
+      setMessage({ ok: false, text: t('cards.page.duplicate', { name: trimmed }) })
       return
     }
     createDeck(trimmed)
@@ -89,10 +93,10 @@ export default function FlashcardsPage() {
     e.target.value = ''
     if (!file) return
     try {
-      const { added, skipped, newDecks } = importDeckFile(await file.text())
-      const parts = [`Added ${added} card${added === 1 ? '' : 's'}`]
-      if (newDecks.length) parts.push(`in the new deck${newDecks.length > 1 ? 's' : ''} ${newDecks.map((n) => `"${n}"`).join(', ')}`)
-      if (skipped) parts.push(`(${skipped} you already had were skipped)`)
+      const { added, skipped, newDecks } = importDeckFile(await file.text(), Date.now(), lang)
+      const parts = [t(added === 1 ? 'cards.page.added.one' : 'cards.page.added.other', { count: added })]
+      if (newDecks.length) parts.push(t(newDecks.length > 1 ? 'cards.page.newDecks.other' : 'cards.page.newDecks.one', { names: newDecks.map((n) => `"${n}"`).join(', ') }))
+      if (skipped) parts.push(t('cards.page.skipped', { count: skipped }))
       setMessage({ ok: true, text: `${parts.join(' ')}.` })
     } catch (err) {
       setMessage({ ok: false, text: err instanceof Error ? err.message : String(err) })
@@ -101,25 +105,21 @@ export default function FlashcardsPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-3xl font-bold">Flashcards</h1>
-      <p className="text-slate-700">
-        Short questions to recall concepts, terms and Azure services. Rate each card after you see the answer: cards you know come back after
-        longer and longer breaks (1, 3, 7, 16, then 35 days), and cards you missed come back soon. Each session takes the cards that are due,
-        then up to {NEW_PER_SESSION} new ones.
-      </p>
+      <h1 className="text-3xl font-bold">{t('cards.page.title')}</h1>
+      <p className="text-slate-700">{t('cards.page.intro', { count: NEW_PER_SESSION })}</p>
       <div className="flex flex-wrap items-center gap-3">
         {toReview > 0 ? (
           <Link to="/flashcards/review" className="rounded bg-brand px-4 py-2 font-medium text-chalk">
-            Review all decks ({toReview})
+            {t('cards.page.reviewAll', { count: toReview })}
           </Link>
         ) : (
-          <p className="font-medium">Nothing is due right now. Come back tomorrow, or go through a deck anyway.</p>
+          <p className="font-medium">{t('cards.page.nothingDueAll')}</p>
         )}
       </div>
 
       <section className="rounded-lg border border-slate-200 bg-white p-4">
-        <h2 className="text-lg font-semibold">Built-in decks</h2>
-        <p className="text-sm text-slate-600">One deck per exam domain, plus one card for every Azure and Microsoft service the course names.</p>
+        <h2 className="text-lg font-semibold">{t('cards.page.builtIn')}</h2>
+        <p className="text-sm text-slate-600">{t('cards.page.builtInIntro')}</p>
         <ul className="divide-y divide-slate-200">
           {builtIn.map((d) => (
             <DeckRow key={d.id} deck={d} now={now} />
@@ -128,11 +128,8 @@ export default function FlashcardsPage() {
       </section>
 
       <section className="space-y-3 rounded-lg border border-slate-200 bg-white p-4">
-        <h2 className="text-lg font-semibold">My decks</h2>
-        <p className="text-sm text-slate-600">
-          Write your own cards, then download a deck to share it. Anyone can upload the file here to add the cards to their own decks.
-          Your cards are kept in this browser and included in the progress export.
-        </p>
+        <h2 className="text-lg font-semibold">{t('cards.page.myDecks')}</h2>
+        <p className="text-sm text-slate-600">{t('cards.page.myDecksIntro')}</p>
         {own.length > 0 ? (
           <ul className="divide-y divide-slate-200">
             {own.map((d) => (
@@ -140,11 +137,11 @@ export default function FlashcardsPage() {
             ))}
           </ul>
         ) : (
-          <p className="text-sm text-slate-500">No decks of your own yet.</p>
+          <p className="text-sm text-slate-500">{t('cards.page.noOwn')}</p>
         )}
         <form onSubmit={addDeck} className="flex flex-wrap items-end gap-2">
           <label className="block">
-            <span className="text-sm font-medium text-slate-700">New deck name</span>
+            <span className="text-sm font-medium text-slate-700">{t('cards.page.newDeckName')}</span>
             <input
               value={name}
               maxLength={LIMITS.name}
@@ -153,12 +150,12 @@ export default function FlashcardsPage() {
             />
           </label>
           <button type="submit" disabled={!name.trim()} className="rounded border border-brand px-3 py-1.5 text-sm text-brand-dark disabled:opacity-50">
-            Create deck
+            {t('cards.page.createDeck')}
           </button>
         </form>
         <div className="flex flex-wrap gap-2">
           <label className="cursor-pointer rounded border border-slate-300 px-3 py-1.5 text-sm">
-            Upload a deck file
+            {t('cards.page.upload')}
             <input type="file" accept="application/json,.json" onChange={upload} className="sr-only" />
           </label>
           {own.length > 1 && (
@@ -167,7 +164,7 @@ export default function FlashcardsPage() {
               onClick={() => download(exportDecks(progress.decks, progress.myCards), 'dp-900-flashcards-all.json')}
               className="rounded border border-slate-300 px-3 py-1.5 text-sm"
             >
-              Download all my decks
+              {t('cards.page.downloadAll')}
             </button>
           )}
         </div>

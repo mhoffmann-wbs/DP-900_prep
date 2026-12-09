@@ -1,8 +1,11 @@
+import { useT } from '../i18n/lang'
+
 /** One line listing the shortcuts a screen supports. Hidden on phones, which have no keyboard. */
 export function ShortcutHint({ items }: { items: [keys: string, action: string][] }) {
+  const t = useT()
   return (
     <p className="hidden text-xs text-slate-500 sm:block">
-      Keyboard:{' '}
+      {t('quiz.shortcut.keyboard')}{' '}
       {items.map(([keys, action], i) => (
         <span key={keys}>
           {i > 0 && ' · '}

@@ -1,5 +1,6 @@
 import { Suspense } from 'react'
 import { Link, useParams } from 'react-router'
+import { useT } from '../i18n/lang'
 import { GROUP_BY_ID, OBJECTIVE_BY_ID } from '../content/blueprint'
 import { SIMS, SIM_BY_ID, simGroups } from '../content/sims'
 import type { Sim } from '../content/schema'
@@ -7,27 +8,28 @@ import { SIM_REGISTRY } from '../sims/registry'
 import { TryItems } from '../sims/TryItems'
 
 export default function SimPage() {
+  const t = useT()
   const { simId } = useParams()
   if (!simId) return <SimList />
   const sim = SIM_BY_ID.get(simId)
-  if (!sim || !SIM_REGISTRY.has(simId)) return <h1 className="text-2xl font-semibold">No simulator called “{simId}”</h1>
+  if (!sim || !SIM_REGISTRY.has(simId)) return <h1 className="text-2xl font-semibold">{t('sql.sims.notFound', { id: simId })}</h1>
   // Keying on the id resets every slider when moving to another simulator.
   return <SimView key={sim.id} sim={sim} />
 }
 
 function SimList() {
+  const t = useT()
   const sims = SIMS.filter((s) => SIM_REGISTRY.has(s.id))
   return (
     <div className="space-y-6">
-      <h1 className="text-3xl font-bold">Concept simulators</h1>
+      <h1 className="text-3xl font-bold">{t('sql.sims.title')}</h1>
       <p className="text-slate-600">
-        Hands-on models of the ideas behind the exam: sort, choose, build and watch what changes. Everything runs in your browser, with
-        no Azure account and nothing to pay. Each simulator ends with a few exam-style questions.
+        {t('sql.sims.intro')}
       </p>
       <ul className="grid gap-4 sm:grid-cols-2">
         {sims.map((s) => (
           <li key={s.id} className="flex flex-col rounded-lg border border-slate-200 bg-white p-4">
-            <p className="text-xs uppercase tracking-wide text-slate-500">Objectives {simGroups(s).join(', ')}</p>
+            <p className="text-xs uppercase tracking-wide text-slate-500">{t('sql.sims.objectives', { ids: simGroups(s).join(', ') })}</p>
             <h2 className="mt-1 font-semibold">
               <Link to={`/explore/sims/${s.id}`} className="text-brand-dark underline-offset-2 hover:underline">
                 {s.title}
@@ -42,13 +44,14 @@ function SimList() {
 }
 
 function SimView({ sim }: { sim: Sim }) {
+  const t = useT()
   const entry = SIM_REGISTRY.get(sim.id)!
   const params = entry.params.safeParse(sim.params)
   const Component = entry.Component
   return (
     <article className="space-y-6">
       <Link to="/explore/sims" className="text-sm text-slate-600 hover:underline">
-        ← Concept simulators
+        ← {t('sql.sims.title')}
       </Link>
       <header className="space-y-2">
         <h1 className="text-3xl font-bold">{sim.title}</h1>
@@ -56,18 +59,18 @@ function SimView({ sim }: { sim: Sim }) {
       </header>
 
       {params.success ? (
-        <Suspense fallback={<p className="text-slate-500">Loading the simulator…</p>}>
+        <Suspense fallback={<p className="text-slate-500">{t('sql.sims.loading')}</p>}>
           <Component params={params.data as never} />
         </Suspense>
       ) : (
-        <p className="text-red-600">This simulator's data is invalid: {params.error.message}</p>
+        <p className="text-red-600">{t('sql.sims.invalid', { message: params.error.message })}</p>
       )}
 
       <section className="rounded-lg border border-brand/40 bg-brand/5 p-4">
-        <h2 className="mb-2 font-semibold">For the exam</h2>
+        <h2 className="mb-2 font-semibold">{t('sql.sims.forExam')}</h2>
         <ul className="list-disc space-y-1 pl-5">
-          {sim.takeaways.map((t) => (
-            <li key={t}>{t}</li>
+          {sim.takeaways.map((text) => (
+            <li key={text}>{text}</li>
           ))}
         </ul>
       </section>
@@ -76,7 +79,7 @@ function SimView({ sim }: { sim: Sim }) {
 
       <footer className="space-y-3 border-t border-slate-200 pt-4 text-sm">
         <div>
-          <h2 className="font-semibold">Study guide bullets</h2>
+          <h2 className="font-semibold">{t('sql.sims.bullets')}</h2>
           <ul className="mt-1 space-y-1">
             {sim.objectives.map((id) => (
               <li key={id}>
@@ -87,7 +90,7 @@ function SimView({ sim }: { sim: Sim }) {
         </div>
         {sim.links && (
           <div>
-            <h2 className="font-semibold">Sources</h2>
+            <h2 className="font-semibold">{t('sql.sims.sources')}</h2>
             <ul className="mt-1 list-disc pl-5">
               {sim.links.map((l) => (
                 <li key={l.url}>
@@ -100,9 +103,9 @@ function SimView({ sim }: { sim: Sim }) {
           </div>
         )}
         <p className="flex flex-wrap gap-2">
-          {simGroups(sim).map((t) => (
-            <Link key={t} to={`/learn/${t}`} className="rounded border px-3 py-1">
-              Lesson {t}: {GROUP_BY_ID.get(t)?.title}
+          {simGroups(sim).map((g) => (
+            <Link key={g} to={`/learn/${g}`} className="rounded border px-3 py-1">
+              {t('sql.sims.lesson', { id: g, title: GROUP_BY_ID.get(g)?.title ?? '' })}
             </Link>
           ))}
         </p>

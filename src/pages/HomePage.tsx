@@ -1,48 +1,57 @@
 import { Link } from 'react-router'
 import { DOMAINS, EXAM_FORMAT, MOCK, SOURCES, allocateItems, groupsOf } from '../content/blueprint'
+import { formatNumber, useLang, useT } from '../i18n/lang'
+import type { UiKey } from '../i18n/ui'
 
-const PILLARS = [
-  { to: '/learn', title: 'Learn', text: 'One plain-language lesson per objective group, built around Brightspoke, a city e-bike sharing service, plus a cheat sheet and an exam-day guide.' },
-  { to: '/practice', title: 'Check', text: `Practice questions in Microsoft’s formats with full explanations, flashcards, and a timed ${MOCK.items}-question mock exam.` },
-  { to: '/explore', title: 'Explore', text: 'A real SQL database in your browser with graded exercises, concept simulators, “which service?” drills and optional Azure and Fabric walkthroughs.' },
+const PILLARS: { to: string; title: UiKey; text: UiKey }[] = [
+  { to: '/learn', title: 'learn.home.pillar.learn.title', text: 'learn.home.pillar.learn.text' },
+  { to: '/practice', title: 'learn.home.pillar.check.title', text: 'learn.home.pillar.check.text' },
+  { to: '/explore', title: 'learn.home.pillar.explore.title', text: 'learn.home.pillar.explore.text' },
 ]
 
 export default function HomePage() {
+  const t = useT()
+  const lang = useLang()
   const mockItems = allocateItems()
   return (
     <div className="space-y-8">
       <section className="space-y-3">
         <h1 className="text-3xl font-bold">Microsoft Azure Data Fundamentals (DP-900)</h1>
         <p className="text-lg text-slate-700">
-          A free self-study course for the exam: {EXAM_FORMAT.minutes} minutes, typically {EXAM_FORMAT.minItems}–{EXAM_FORMAT.maxItems}{' '}
-          questions, scored {EXAM_FORMAT.scaleMin}–{EXAM_FORMAT.scaleMax.toLocaleString('en')}, {EXAM_FORMAT.passScore} to pass. No database
-          experience and no Azure account needed.
+          {t('learn.home.intro', {
+            minutes: EXAM_FORMAT.minutes,
+            min: EXAM_FORMAT.minItems,
+            max: EXAM_FORMAT.maxItems,
+            scaleMin: EXAM_FORMAT.scaleMin,
+            scaleMax: formatNumber(lang, EXAM_FORMAT.scaleMax),
+            pass: EXAM_FORMAT.passScore,
+          })}
         </p>
       </section>
       <section className="grid gap-4 sm:grid-cols-3">
         {PILLARS.map((p) => (
           <Link key={p.to} to={p.to} className="rounded-lg border border-slate-200 bg-white p-4 hover:border-brand">
-            <h2 className="text-lg font-semibold text-brand-dark">{p.title}</h2>
-            <p className="mt-1 text-sm text-slate-600">{p.text}</p>
+            <h2 className="text-lg font-semibold text-brand-dark">{t(p.title)}</h2>
+            <p className="mt-1 text-sm text-slate-600">{t(p.text, { items: MOCK.items })}</p>
           </Link>
         ))}
       </section>
       <section className="space-y-3">
-        <h2 className="text-xl font-semibold">The skills measured</h2>
+        <h2 className="text-xl font-semibold">{t('learn.home.skills')}</h2>
         <p className="text-sm text-slate-600">
-          Weights are Microsoft’s ranges; question counts are this app’s {MOCK.items}-question mock exam.{' '}
+          {t('learn.home.weights', { items: MOCK.items })}{' '}
           <a href={SOURCES.studyGuideUrl} className="underline">
-            Official study guide (skills measured as of July 21, 2026)
+            {t('learn.home.studyGuide')}
           </a>
         </p>
         {DOMAINS.map((d) => (
           <details key={d.id} className="rounded-lg border border-slate-200 bg-white p-4">
             <summary className="flex cursor-pointer justify-between gap-4 font-semibold">
               <span>
-                Domain {d.id}: {d.title}
+                {t('learn.home.domain', { id: d.id, title: d.title })}
               </span>
               <span className="shrink-0 font-normal text-slate-500">
-                {d.weight.min}–{d.weight.max}% · {mockItems.get(d.id)} questions
+                {t('learn.home.domainWeight', { min: d.weight.min, max: d.weight.max, count: mockItems.get(d.id) ?? 0 })}
               </span>
             </summary>
             <ul className="mt-2 space-y-2 text-sm">

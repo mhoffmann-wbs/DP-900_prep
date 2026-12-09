@@ -3,6 +3,7 @@
 // card is due again, counted from the start of today, so a card due "in 1 day"
 // is due all of tomorrow.
 import type { CardStat } from '../progress/store'
+import { type Lang, translate } from '../i18n/lang'
 
 export type Rating = 'again' | 'good' | 'easy'
 
@@ -40,10 +41,10 @@ export function rate(stat: CardStat | undefined, rating: Rating, now: number): C
 }
 
 /** "now", "1 day", "3 days": when a card rated this way comes back. */
-export function intervalLabel(stat: CardStat | undefined, rating: Rating): string {
-  if (rating === 'again') return 'now'
+export function intervalLabel(stat: CardStat | undefined, rating: Rating, lang: Lang = 'en'): string {
+  if (rating === 'again') return translate(lang, 'cards.interval.now')
   const days = INTERVAL_DAYS[nextBox(stat, rating)]!
-  return days === 1 ? '1 day' : `${days} days`
+  return days === 1 ? translate(lang, 'cards.interval.one') : translate(lang, 'cards.interval.other', { count: days })
 }
 
 export const isDue = (stat: CardStat | undefined, now: number) => stat !== undefined && stat.due <= now

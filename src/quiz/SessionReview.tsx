@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import { useT } from '../i18n/lang'
 import { Inline } from '../components/Inline'
 import { type Item, itemSummary } from '../content/schema'
 import { ItemView } from './ItemView'
@@ -9,13 +10,15 @@ import { type Response, grade } from './grade'
  * the full item with the learner's answer, the key and all explanations.
  */
 export function SessionReview({ items, answers }: { items: readonly Item[]; answers: Record<string, Response> }) {
+  const t = useT()
   const answered = items.filter((i) => i.id in answers)
   const missed = answered.filter((i) => !grade(i, answers[i.id]!))
   const right = answered.filter((i) => grade(i, answers[i.id]!))
   return (
     <section className="space-y-2">
-      <h2 className="text-xl font-semibold">Session review</h2>
-      <p className="text-sm text-slate-600">{missed.length > 0 ? 'Misses first. ' : ''}Open a question to see your answer and every explanation.</p>
+      <h2 className="text-xl font-semibold">{t('quiz.review.title')}</h2>
+      <p className="text-sm text-slate-600">{missed.length > 0 ? t('quiz.review.missesFirst') : ''}
+        {t('quiz.review.open')}</p>
       <ul className="space-y-2">
         {[...missed, ...right].map((item) => {
           const correct = grade(item, answers[item.id]!)
@@ -23,7 +26,7 @@ export function SessionReview({ items, answers }: { items: readonly Item[]; answ
             <li key={item.id}>
               <details className={`rounded-lg border-l-4 bg-white p-3 ${correct ? 'border-green-600' : 'border-red-600'}`}>
                 <summary className="flex cursor-pointer gap-2">
-                  <span aria-label={correct ? 'correct' : 'missed'}>{correct ? '✓' : '✗'}</span>
+                  <span aria-label={correct ? t('quiz.review.correct') : t('quiz.review.missed')}>{correct ? '✓' : '✗'}</span>
                   <span className="line-clamp-2">
                     <Inline text={itemSummary(item)} />
                   </span>
@@ -31,7 +34,7 @@ export function SessionReview({ items, answers }: { items: readonly Item[]; answ
                 <div className="mt-4 space-y-3">
                   <ItemView item={item} response={answers[item.id]!} onChange={() => {}} revealed />
                   <Link to={`/questions/${item.id}`} className="text-sm text-brand-dark underline">
-                    Try this question again
+                    {t('quiz.review.again')}
                   </Link>
                 </div>
               </details>

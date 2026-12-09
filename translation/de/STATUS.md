@@ -45,7 +45,7 @@ The exam demo (https://aka.ms/examdemo) exists only in English (Markus, 2026-12-
 
 ## Next steps (as of 2026-12-09)
 
-1. Decide how `german-foundation` reaches `main` (push + PR, or local merge). Pushing to `main` deploys.
+1. Branch: decided (Markus, 2026-12-09). All German work stays on `german-foundation` and is merged into `main` in one go once the translation is complete.
 2. Plumbing part 2: move every page's hard-coded English UI text into `src/i18n/ui.ts` (en + de), page by page.
 3. Wire `applyOverlay()` into the content loaders (bank, flashcards, drills, …) and German MDX for lessons.
 4. Pilot translation of one objective (lesson + questions + flashcards) with Sonnet translator + separate Sonnet reviewer, Opus adjudication; judge quality before scaling.

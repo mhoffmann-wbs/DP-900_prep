@@ -2,19 +2,22 @@ import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { GROUP_BY_ID } from '../content/blueprint'
 import { CardFace } from '../flashcards/CardFace'
-import { allDecks, cardsFor } from '../flashcards/decks'
+import { allDecks, cardsFor, deckName } from '../flashcards/decks'
 import { type Rating, buildQueue, intervalLabel, rate } from '../flashcards/schedule'
+import { useLang, useT } from '../i18n/lang'
 import { getProgress, recordCardReview, useProgress } from '../progress/store'
 import { ShortcutHint } from '../quiz/ShortcutHint'
 import { useShortcuts } from '../quiz/shortcuts'
 
-const RATINGS: { rating: Rating; label: string; key: string; style: string }[] = [
-  { rating: 'again', label: 'Again', key: '1', style: 'border-red-300 bg-red-50' },
-  { rating: 'good', label: 'Good', key: '2', style: 'border-brand bg-brand text-chalk' },
-  { rating: 'easy', label: 'Easy', key: '3', style: 'border-green-300 bg-green-50' },
-]
+const RATINGS = [
+  { rating: 'again', label: 'cards.rating.again', key: '1', style: 'border-red-300 bg-red-50' },
+  { rating: 'good', label: 'cards.rating.good', key: '2', style: 'border-brand bg-brand text-chalk' },
+  { rating: 'easy', label: 'cards.rating.easy', key: '3', style: 'border-green-300 bg-green-50' },
+] as const
 
 export default function FlashcardReviewPage() {
+  const t = useT()
+  const lang = useLang()
   const [params] = useSearchParams()
   const query = { deck: params.get('deck'), objective: params.get('objective') }
   const everything = params.get('all') === '1'
@@ -40,8 +43,11 @@ export default function FlashcardReviewPage() {
   const title = query.objective
     ? `${query.objective} ${GROUP_BY_ID.get(query.objective)?.title ?? ''}`
     : query.deck
-      ? (allDecks(progress).find((d) => d.id === query.deck)?.name ?? 'Deck not found')
-      : 'All decks'
+      ? (() => {
+          const found = allDecks(progress).find((d) => d.id === query.deck)
+          return found ? deckName(found, t) : t('cards.review.notFound')
+        })()
+      : t('cards.review.allDecks')
   const id = queue[pos]
   const card = id ? session.cards.get(id) : undefined
   const stat = id ? progress.cards[id] : undefined
@@ -49,7 +55,7 @@ export default function FlashcardReviewPage() {
   function grade(rating: Rating) {
     if (!id || !revealed) return
     recordCardReview(id, rate(stat, rating, Date.now()))
-    setTally((t) => ({ ...t, [rating]: t[rating] + 1 }))
+    setTally((tl) => ({ ...tl, [rating]: tl[rating] + 1 }))
     // A missed card comes back at the end of this session.
     if (rating === 'again') setQueue((q) => [...q, id])
     setPos((p) => p + 1)
@@ -70,9 +76,9 @@ export default function FlashcardReviewPage() {
   const header = (
     <div>
       <Link to="/flashcards" className="text-sm text-brand-dark underline">
-        ← All decks
+        {t('cards.review.backLink')}
       </Link>
-      <h1 className="mt-1 text-2xl font-semibold">Flashcards: {title}</h1>
+      <h1 className="mt-1 text-2xl font-semibold">{t('cards.review.title', { title })}</h1>
     </div>
   )
 
@@ -82,12 +88,12 @@ export default function FlashcardReviewPage() {
       <section className="space-y-4">
         {header}
         {session.total === 0 ? (
-          <p>There are no cards here yet.</p>
+          <p>{t('cards.review.noCards')}</p>
         ) : (
           <>
-            <p>Nothing is due right now. Cards you know come back after a few days.</p>
+            <p>{t('cards.review.nothingDue')}</p>
             <Link to={allLink} className="inline-block rounded border border-brand px-4 py-2 text-brand-dark">
-              Go through all {session.total} cards anyway
+              {t('cards.review.goAll', { count: session.total })}
             </Link>
           </>
         )}
@@ -100,13 +106,18 @@ export default function FlashcardReviewPage() {
     return (
       <section className="space-y-4">
         {header}
-        <h2 className="text-xl font-semibold">Session done</h2>
+        <h2 className="text-xl font-semibold">{t('cards.review.done')}</h2>
         <p>
-          You went through {session.queue.length} card{session.queue.length === 1 ? '' : 's'} with {reviewed} ratings: {tally.good} Good,{' '}
-          {tally.easy} Easy and {tally.again} Again.
+          {t(session.queue.length === 1 ? 'cards.review.summary.one' : 'cards.review.summary.other', {
+            count: session.queue.length,
+            reviewed,
+            good: tally.good,
+            easy: tally.easy,
+            again: tally.again,
+          })}
         </p>
         <Link to="/flashcards" className="inline-block rounded bg-brand px-4 py-2 text-chalk">
-          Back to the decks
+          {t('cards.review.backToDecks')}
         </Link>
       </section>
     )
@@ -116,24 +127,24 @@ export default function FlashcardReviewPage() {
     <section className="space-y-4">
       {header}
       <p className="text-sm text-slate-600">
-        Card {pos + 1} of {queue.length}
-        {!stat && ' · new'}
-        {card.groupId && ` · objective ${card.groupId}`}
+        {t('cards.review.position', { pos: pos + 1, total: queue.length })}
+        {!stat && t('cards.review.new')}
+        {card.groupId && t('cards.review.objective', { id: card.groupId })}
       </p>
       <article data-card-id={card.id} className="rounded-lg border border-slate-200 bg-white p-5">
         <CardFace card={card} revealed={revealed} />
       </article>
       {!revealed ? (
         <button type="button" onClick={() => setRevealed(true)} className="rounded bg-brand px-4 py-2 font-medium text-chalk">
-          Show answer
+          {t('cards.review.show')}
         </button>
       ) : (
         <div className="space-y-3">
-          <p className="text-sm text-slate-700">How well did you know it?</p>
+          <p className="text-sm text-slate-700">{t('cards.review.how')}</p>
           <div className="flex flex-wrap gap-2">
             {RATINGS.map(({ rating, label, style }) => (
               <button key={rating} type="button" onClick={() => grade(rating)} className={`rounded border px-4 py-2 ${style}`}>
-                {label} <span className="text-sm opacity-80">({intervalLabel(stat, rating)})</span>
+                {t(label)} <span className="text-sm opacity-80">({intervalLabel(stat, rating, lang)})</span>
               </button>
             ))}
           </div>
@@ -141,10 +152,10 @@ export default function FlashcardReviewPage() {
       )}
       <ShortcutHint
         items={[
-          ['Space', 'show answer'],
-          ['1', 'again'],
-          ['2', 'good'],
-          ['3', 'easy'],
+          [t('cards.key.space'), t('cards.key.showAnswer')],
+          ['1', t('cards.key.again')],
+          ['2', t('cards.key.good')],
+          ['3', t('cards.key.easy')],
         ]}
       />
     </section>

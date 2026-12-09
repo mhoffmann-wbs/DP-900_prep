@@ -1,17 +1,19 @@
 import { useEffect } from 'react'
 import { Link, useParams } from 'react-router'
 import { GUIDES, type Guide } from '../content/guides'
+import { useT } from '../i18n/lang'
 import { lessonComponents } from '../lessons/components'
 
 export default function GuidePage() {
   const { slug } = useParams()
+  const t = useT()
   const guide = slug ? GUIDES.get(slug) : undefined
   if (!guide) {
     return (
       <p>
-        No such guide.{' '}
+        {t('learn.guide.notFound')}{' '}
         <Link to="/" className="underline">
-          Back to the start page
+          {t('learn.guide.backHome')}
         </Link>
       </p>
     )
@@ -20,6 +22,7 @@ export default function GuidePage() {
 }
 
 function GuideView({ guide: { meta, Content } }: { guide: Guide }) {
+  const t = useT()
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [])
@@ -29,9 +32,9 @@ function GuideView({ guide: { meta, Content } }: { guide: Guide }) {
         <h1 className="text-3xl font-bold">{meta.title}</h1>
         <p className="text-slate-600">{meta.summary}</p>
         <p className="flex items-center gap-3 text-sm text-slate-500">
-          Checked against the study guide and Microsoft pages on {meta.updated}
+          {t('learn.guide.checked', { date: meta.updated })}
           <button type="button" onClick={() => window.print()} className="rounded border px-3 py-1 print:hidden">
-            Print
+            {t('learn.guide.print')}
           </button>
         </p>
       </header>
@@ -39,7 +42,7 @@ function GuideView({ guide: { meta, Content } }: { guide: Guide }) {
         <Content components={lessonComponents} />
       </div>
       <section className="rounded-lg border border-slate-200 bg-white p-4 break-inside-avoid">
-        <h2 className="font-semibold">Sources</h2>
+        <h2 className="font-semibold">{t('learn.guide.sources')}</h2>
         <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
           {meta.links.map((link) => (
             <li key={link.url}>

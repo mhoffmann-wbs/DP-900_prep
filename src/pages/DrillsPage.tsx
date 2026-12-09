@@ -4,18 +4,20 @@ import { DRILL_DECKS, DRILL_DECK_BY_ID, cardIds } from '../content/drills'
 import type { DrillDeck } from '../content/schema'
 import { SERVICE_BY_ID } from '../content/services'
 import { type DrillQuestion, ROUND_SIZE, buildRound } from '../drills/round'
+import { interpolate, useT } from '../i18n/lang'
 import { getProgress, recordDrillRound, useProgress } from '../progress/store'
 import { ShortcutHint } from '../quiz/ShortcutHint'
 import { useShortcuts } from '../quiz/shortcuts'
 
 export default function DrillsPage() {
+  const t = useT()
   const { deckId } = useParams()
   const [params] = useSearchParams()
   const deck = deckId ? DRILL_DECK_BY_ID.get(deckId) : undefined
   // Bumping the round re-samples the deck and remounts the runner.
   const [round, setRound] = useState(0)
   if (!deckId) return <DeckList />
-  if (!deck) return <h1 className="text-2xl font-semibold">No drill called “{deckId}”</h1>
+  if (!deck) return <h1 className="text-2xl font-semibold">{t('cards.drills.noDrill', { id: deckId })}</h1>
   const misses = params.get('misses') === '1'
   return <DrillRunner key={`${deck.id}|${misses}|${round}`} deck={deck} misses={misses} onAgain={() => setRound((r) => r + 1)} />
 }
@@ -26,13 +28,16 @@ function missesOf(deck: DrillDeck, missed: readonly string[]): string[] {
 }
 
 function DeckList() {
+  const t = useT()
   const progress = useProgress()
   return (
     <div className="space-y-6">
-      <h1 className="text-3xl font-bold">Service drills</h1>
+      <h1 className="text-3xl font-bold">{t('cards.drills.title')}</h1>
       <p className="text-slate-600">
-        Fast rounds of {ROUND_SIZE} cards. <strong>Which service?</strong> decks give a Brightspoke requirement and four Azure services to pick from;{' '}
-        <strong>sorters</strong> put each item in the right group. Cards you miss are kept, so you can replay just those.
+        {interpolate(t('cards.drills.intro', { size: ROUND_SIZE }), {
+          which: <strong>{t('cards.drills.whichBold')}</strong>,
+          sorters: <strong>{t('cards.drills.sortersBold')}</strong>,
+        })}
       </p>
       <ul className="grid gap-4 sm:grid-cols-2">
         {DRILL_DECKS.map((deck) => {
@@ -42,20 +47,22 @@ function DeckList() {
           return (
             <li key={deck.id} className="flex flex-col rounded-lg border border-slate-200 bg-white p-4">
               <p className="text-xs uppercase tracking-wide text-slate-500">
-                {deck.kind === 'which' ? 'Which service?' : 'Sorter'} · {size} cards · objectives {deck.groups.join(', ')}
+                {t('cards.drills.meta', { kind: deck.kind === 'which' ? t('cards.drills.whichBold') : t('cards.drills.sorter'), size, groups: deck.groups.join(', ') })}
               </p>
               <h2 className="mt-1 font-semibold">{deck.title}</h2>
               <p className="mt-1 flex-1 text-sm text-slate-600">{deck.description}</p>
               <p className="mt-2 text-xs text-slate-500">
-                {stat ? `Best ${stat.best}% · longest run ${stat.bestStreak} · ${stat.rounds} ${stat.rounds === 1 ? 'round' : 'rounds'}` : 'Not played yet'}
+                {stat
+                  ? t(stat.rounds === 1 ? 'cards.drills.stat.one' : 'cards.drills.stat.other', { best: stat.best, streak: stat.bestStreak, rounds: stat.rounds })
+                  : t('cards.drills.notPlayed')}
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 <Link to={`/explore/drills/${deck.id}`} className="rounded bg-brand px-3 py-1 text-sm font-medium text-chalk">
-                  Play a round<span className="sr-only">: {deck.title}</span>
+                  {t('cards.drills.play')}<span className="sr-only">: {deck.title}</span>
                 </Link>
                 {misses > 0 && (
                   <Link to={`/explore/drills/${deck.id}?misses=1`} className="rounded border border-brand px-3 py-1 text-sm text-brand-dark">
-                    Replay {misses} missed<span className="sr-only">: {deck.title}</span>
+                    {t('cards.drills.replay', { count: misses })}<span className="sr-only">: {deck.title}</span>
                   </Link>
                 )}
               </div>
@@ -88,6 +95,7 @@ function choiceLabel(deck: DrillDeck, id: string): string {
 }
 
 function DrillRunner({ deck, misses, onAgain }: { deck: DrillDeck; misses: boolean; onAgain: () => void }) {
+  const t = useT()
   const [questions] = useState<DrillQuestion[]>(() =>
     buildRound(deck, misses ? { only: new Set(missesOf(deck, getProgress().drillMisses)) } : {}),
   )
@@ -111,9 +119,9 @@ function DrillRunner({ deck, misses, onAgain }: { deck: DrillDeck; misses: boole
       <div className="space-y-4">
         <h1 className="text-2xl font-bold">{deck.title}</h1>
         <p>
-          No missed cards left in this deck.{' '}
+          {t('cards.drills.noMisses')}{' '}
           <Link to="/explore/drills" className="underline">
-            Back to the drills
+            {t('cards.drills.back')}
           </Link>
         </p>
       </div>
@@ -152,27 +160,27 @@ function DrillRunner({ deck, misses, onAgain }: { deck: DrillDeck; misses: boole
     const missed = questions.filter((x, i) => picks[i] !== x.answer)
     return (
       <div className="space-y-4">
-        <h1 className="text-2xl font-bold">Round complete: {deck.title}</h1>
+        <h1 className="text-2xl font-bold">{t('cards.drills.complete', { title: deck.title })}</h1>
         <p>
-          {correctSoFar} / {questions.length} correct in {clock(elapsed)}.
+          {t('cards.drills.result', { correct: correctSoFar, total: questions.length, time: clock(elapsed) })}
         </p>
         <div className="flex flex-wrap items-center gap-4">
           <button onClick={onAgain} className="rounded bg-brand px-4 py-2 font-medium text-chalk">
-            {misses ? 'Replay misses again' : 'Play another round'}
+            {misses ? t('cards.drills.replayAgain') : t('cards.drills.another')}
           </button>
           <Link to="/explore/drills" className="underline">
-            Back to the drills
+            {t('cards.drills.back')}
           </Link>
         </div>
         {missed.length > 0 && (
           <section className="space-y-3">
-            <h2 className="text-lg font-semibold">Missed cards</h2>
+            <h2 className="text-lg font-semibold">{t('cards.drills.missedCards')}</h2>
             {missed.map((x) => (
               <div key={x.id} className="rounded border border-slate-200 bg-white p-3 text-sm">
                 <p>{x.prompt}</p>
                 <p className="mt-1">
-                  <span className="text-red-600">You picked {choiceLabel(deck, picks[questions.indexOf(x)]!)}</span> ·{' '}
-                  <span className="text-green-700">Answer: {choiceLabel(deck, x.answer)}</span>
+                  <span className="text-red-600">{t('cards.drills.youPicked', { name: choiceLabel(deck, picks[questions.indexOf(x)]!) })}</span> ·{' '}
+                  <span className="text-green-700">{t('cards.drills.answerIs', { name: choiceLabel(deck, x.answer) })}</span>
                 </p>
               </div>
             ))}
@@ -190,15 +198,16 @@ function DrillRunner({ deck, misses, onAgain }: { deck: DrillDeck; misses: boole
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 text-sm text-slate-600">
         <span>
           {deck.title}
-          {misses && ': missed cards'}
+          {misses && t('cards.drills.missedSuffix')}
         </span>
         <span>
-          Card {index + 1} of {questions.length} · {correctSoFar} correct ·{' '}
-          <span aria-label="time elapsed">{clock(elapsed)}</span>
+          {interpolate(t('cards.drills.progress', { pos: index + 1, total: questions.length, correct: correctSoFar, time: '{time}' }), {
+            time: <span aria-label={t('cards.drills.timeElapsed')}>{clock(elapsed)}</span>,
+          })}
         </span>
       </div>
       <p className="text-lg">{q!.prompt}</p>
-      <div className={`grid gap-2 ${deck.kind === 'which' ? 'sm:grid-cols-2' : 'sm:grid-flow-col sm:auto-cols-fr'}`} role="group" aria-label="Choices">
+      <div className={`grid gap-2 ${deck.kind === 'which' ? 'sm:grid-cols-2' : 'sm:grid-flow-col sm:auto-cols-fr'}`} role="group" aria-label={t('cards.drills.choices')}>
         {q!.choices.map((id, i) => {
           const isAnswer = revealed && id === q!.answer
           const isWrongPick = revealed && id === picked && !right
@@ -221,7 +230,7 @@ function DrillRunner({ deck, misses, onAgain }: { deck: DrillDeck; misses: boole
       {revealed && (
         <div className="space-y-2">
           <p role="status" className={`text-lg font-semibold ${right ? 'text-green-600' : 'text-red-600'}`}>
-            {right ? '✓ Correct' : `✗ It's ${choiceLabel(deck, q!.answer)}`}
+            {right ? t('cards.drills.correct') : t('cards.drills.itsAnswer', { name: choiceLabel(deck, q!.answer) })}
           </p>
           {q!.why && <p className="text-slate-700">{q!.why}</p>}
           {deck.kind === 'which' && (
@@ -237,10 +246,10 @@ function DrillRunner({ deck, misses, onAgain }: { deck: DrillDeck; misses: boole
         </div>
       )}
       <div className="flex items-center justify-between gap-3">
-        <ShortcutHint items={[[`1–${q!.choices.length}`, 'pick'], ['Enter', 'next']]} />
+        <ShortcutHint items={[[`1–${q!.choices.length}`, t('cards.key.pick')], [t('cards.key.enter'), t('cards.key.next')]]} />
         {revealed && (
           <button onClick={next} className="rounded bg-brand px-4 py-2 font-medium text-chalk">
-            {index + 1 === questions.length ? 'Finish' : 'Next card'}
+            {index + 1 === questions.length ? t('cards.drills.finish') : t('cards.drills.nextCard')}
           </button>
         )}
       </div>

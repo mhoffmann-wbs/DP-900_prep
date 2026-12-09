@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useT } from '../i18n/lang'
 import { freshDatabase } from './engine'
 import { type SqlOutcome, runSql } from './run'
 import { SqlEditor, SqlResults } from './SqlViews'
@@ -9,6 +10,7 @@ import { SqlEditor, SqlResults } from './SqlViews'
  * run) changed. Tests run the original SQL of every cell.
  */
 export function SqlCell({ sql, rows }: { sql: string; rows?: number }) {
+  const t = useT()
   const initial = sql.trim()
   const [code, setCode] = useState(initial)
   const [outcome, setOutcome] = useState<SqlOutcome | null>(null)
@@ -25,7 +27,7 @@ export function SqlCell({ sql, rows }: { sql: string; rows?: number }) {
         await db.close()
       }
     } catch (e) {
-      setOutcome({ ok: false, error: `The database couldn't start: ${(e as Error).message}` })
+      setOutcome({ ok: false, error: t('sql.dbStartFailed', { message: (e as Error).message }) })
     } finally {
       setRunning(false)
     }
@@ -36,7 +38,7 @@ export function SqlCell({ sql, rows }: { sql: string; rows?: number }) {
       <SqlEditor value={code} onChange={setCode} onRun={run} rows={rows ?? Math.min(12, initial.split('\n').length + 1)} />
       <div className="flex flex-wrap gap-2">
         <button type="button" onClick={run} disabled={running} className="rounded bg-brand px-4 py-1 text-sm font-medium text-chalk disabled:opacity-50">
-          {running ? 'Running…' : 'Run'}
+          {running ? t('sql.running') : t('sql.run')}
         </button>
         {code !== initial && (
           <button
@@ -47,7 +49,7 @@ export function SqlCell({ sql, rows }: { sql: string; rows?: number }) {
             }}
             className="rounded border border-slate-300 px-4 py-1 text-sm"
           >
-            Reset
+            {t('sql.reset')}
           </button>
         )}
       </div>

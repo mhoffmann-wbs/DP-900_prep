@@ -1,4 +1,5 @@
 import { Inline } from '../components/Inline'
+import { useT } from '../i18n/lang'
 import type { StudyCard } from './decks'
 
 /** Text with `backtick` code spans; blank lines separate paragraphs. */
@@ -19,13 +20,15 @@ export function CardText({ text }: { text: string }) {
 
 /** The question side, plus the answer once `revealed`. */
 export function CardFace({ card, revealed }: { card: StudyCard; revealed: boolean }) {
+  const t = useT()
+  const front = card.serviceName ? t('cards.serviceFront', { name: card.serviceName }) : card.front
   return (
     <div className="space-y-4">
       <div className="space-y-2 text-lg">
-        <CardText text={card.front} />
+        <CardText text={front} />
       </div>
       {revealed && (
-        <section aria-label="Answer" className="space-y-2 border-t border-slate-200 pt-4">
+        <section aria-label={t('cards.answer')} className="space-y-2 border-t border-slate-200 pt-4">
           <CardText text={card.back} />
         </section>
       )}

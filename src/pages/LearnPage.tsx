@@ -10,6 +10,7 @@ import { SIMS, simGroups } from '../content/sims'
 import { LESSONS } from '../content/lessons'
 import { WALKTHROUGHS } from '../content/walkthroughs'
 import { lessonComponents } from '../lessons/components'
+import { useT } from '../i18n/lang'
 import { setLessonRead, useProgress } from '../progress/store'
 
 export default function LearnPage() {
@@ -19,25 +20,23 @@ export default function LearnPage() {
 
 function LessonIndex() {
   const { lessonsRead } = useProgress()
+  const t = useT()
   return (
     <div className="space-y-6">
-      <h1 className="text-3xl font-bold">Learn</h1>
+      <h1 className="text-3xl font-bold">{t('learn.index.title')}</h1>
       <p className="text-slate-600">
-        One lesson per exam objective: the big idea in plain words, the key concepts, how Brightspoke uses them, the Azure services involved,
-        and the traps the exam likes to set. {lessonsRead.length} of {LESSONS.size} marked as read.
+        {t('learn.index.intro', { read: lessonsRead.length, total: LESSONS.size })}
       </p>
       {DOMAINS.map((d) => (
         <section key={d.id} className="rounded-lg border border-slate-200 bg-white p-4">
           <h2 className="font-semibold">
-            Domain {d.id}: {d.title}{' '}
-            <span className="font-normal text-slate-500">
-              ({d.weight.min}–{d.weight.max}%)
-            </span>
+            {t('learn.index.domain', { id: d.id, title: d.title })}{' '}
+            <span className="font-normal text-slate-500">{t('learn.index.weight', { min: d.weight.min, max: d.weight.max })}</span>
           </h2>
           <ul className="mt-2 space-y-1">
             {groupsOf(d.id).map((g) => (
               <li key={g.id} className="flex items-baseline gap-2 text-sm">
-                <span className="w-4 shrink-0" aria-label={lessonsRead.includes(g.id) ? 'read' : undefined}>
+                <span className="w-4 shrink-0" aria-label={lessonsRead.includes(g.id) ? t('learn.index.read') : undefined}>
                   {lessonsRead.includes(g.id) ? '✓' : ''}
                 </span>
                 {LESSONS.has(g.id) ? (
@@ -46,7 +45,7 @@ function LessonIndex() {
                   </Link>
                 ) : (
                   <span className="text-slate-500">
-                    {g.id} {g.title} (coming soon)
+                    {g.id} {g.title} {t('learn.index.comingSoon')}
                   </span>
                 )}
               </li>
@@ -60,6 +59,7 @@ function LessonIndex() {
 
 function LessonView({ groupId }: { groupId: string }) {
   const { lessonsRead, exercises: exercisesDone } = useProgress()
+  const t = useT()
   const group = GROUP_BY_ID.get(groupId)
   const lesson = LESSONS.get(groupId)
   // The navigation sits at the bottom of the page, so start each lesson at the top
@@ -70,9 +70,9 @@ function LessonView({ groupId }: { groupId: string }) {
   if (!group) {
     return (
       <p>
-        No such objective.{' '}
+        {t('learn.lesson.notFound')}{' '}
         <Link to="/learn" className="underline">
-          Back to Learn
+          {t('learn.lesson.backToLearn')}
         </Link>
       </p>
     )
@@ -89,38 +89,38 @@ function LessonView({ groupId }: { groupId: string }) {
       <header className="space-y-2">
         <p className="text-sm text-slate-500">
           <Link to="/learn" className="hover:underline">
-            Learn
+            {t('learn.lesson.crumbLearn')}
           </Link>{' '}
-          / Domain {domain.id}: {domain.title}
+          {t('learn.lesson.crumbDomain', { id: domain.id, title: domain.title })}
         </p>
         <h1 className="text-3xl font-bold">
           {group.id} {group.title}
         </h1>
-        {lesson && <p className="text-sm text-slate-600">Facts checked against Microsoft Learn on {lesson.meta.updated}</p>}
+        {lesson && <p className="text-sm text-slate-600">{t('learn.lesson.checked', { date: lesson.meta.updated })}</p>}
       </header>
 
       {lesson ? (
         <>
           <p className="rounded-lg border-l-4 border-brand bg-white p-4">
-            <strong>In short:</strong> <Inline text={lesson.meta.tldr} />
+            <strong>{t('learn.lesson.inShort')}</strong> <Inline text={lesson.meta.tldr} />
           </p>
           <div className="prose max-w-none prose-a:text-brand-dark prose-code:before:content-none prose-code:after:content-none">
             <lesson.Content components={lessonComponents} />
           </div>
         </>
       ) : (
-        <p className="rounded border border-amber-300 bg-amber-50 p-3 text-sm">The lesson for this objective is coming soon.</p>
+        <p className="rounded border border-amber-300 bg-amber-50 p-3 text-sm">{t('learn.lesson.comingSoon')}</p>
       )}
 
       <section className="grid gap-4 sm:grid-cols-2">
         <div className="rounded-lg border border-slate-200 bg-white p-4">
-          <h2 className="font-semibold">What the study guide lists</h2>
+          <h2 className="font-semibold">{t('learn.lesson.studyGuide')}</h2>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
             {group.objectives.map((o) => (
               <li key={o.id}>{o.text}</li>
             ))}
           </ul>
-          <h2 className="mt-4 font-semibold">Microsoft Learn modules</h2>
+          <h2 className="mt-4 font-semibold">{t('learn.lesson.modules')}</h2>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
             {group.modules.map((id) => {
               const m = MODULE_BY_ID.get(id)!
@@ -135,7 +135,7 @@ function LessonView({ groupId }: { groupId: string }) {
           </ul>
         </div>
         <div className="rounded-lg border border-slate-200 bg-white p-4">
-          <h2 className="font-semibold">Sources and further reading</h2>
+          <h2 className="font-semibold">{t('learn.lesson.sources')}</h2>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
             {lesson?.meta.links.map((link) => (
               <li key={link.url}>
@@ -150,7 +150,7 @@ function LessonView({ groupId }: { groupId: string }) {
 
       {exercises.length > 0 && (
         <section className="rounded-lg border border-slate-200 bg-white p-4">
-          <h2 className="font-semibold">SQL exercises for this objective</h2>
+          <h2 className="font-semibold">{t('learn.lesson.exercises')}</h2>
           <ul className="mt-2 space-y-1 text-sm">
             {exercises.map((e) => (
               <li key={e.id}>
@@ -171,37 +171,37 @@ function LessonView({ groupId }: { groupId: string }) {
             translate="no"
             className={`rounded px-4 py-2 font-medium ${read ? 'border border-brand text-brand-dark' : 'bg-brand text-chalk'}`}
           >
-            {read ? '✓ Marked as read' : 'Mark as read'}
+            {read ? t('learn.lesson.markedRead') : t('learn.lesson.markRead')}
           </button>
         )}
         {practiceCount > 0 && (
           <Link to={`/practice?objective=${groupId}`} className="rounded border px-4 py-2">
-            Practise this objective ({practiceCount})
+            {t('learn.lesson.practise', { count: practiceCount })}
           </Link>
         )}
         {practiceCount > 0 && (
           <Link to={`/questions?objective=${groupId}`} className="rounded border px-4 py-2">
-            Browse its questions
+            {t('learn.lesson.browse')}
           </Link>
         )}
         {cardCount > 0 && (
           <Link to={`/flashcards/review?objective=${groupId}`} className="rounded border px-4 py-2">
-            Flashcards for this objective ({cardCount})
+            {t('learn.lesson.flashcards', { count: cardCount })}
           </Link>
         )}
         {SIMS.filter((s) => simGroups(s).includes(groupId)).map((s) => (
           <Link key={s.id} to={`/explore/sims/${s.id}`} className="rounded border px-4 py-2">
-            Simulator: {s.title}
+            {t('learn.lesson.simulator', { title: s.title })}
           </Link>
         ))}
         {drills.map((d) => (
           <Link key={d.id} to={`/explore/drills/${d.id}`} className="rounded border px-4 py-2">
-            Drill: {d.title}
+            {t('learn.lesson.drill', { title: d.title })}
           </Link>
         ))}
         {WALKTHROUGHS.filter((w) => w.meta.groups.includes(groupId)).map(({ meta }) => (
           <Link key={meta.id} to={`/explore/walkthroughs/${meta.id}`} className="rounded border px-4 py-2">
-            Walkthrough: {meta.title}
+            {t('learn.lesson.walkthrough', { title: meta.title })}
           </Link>
         ))}
       </footer>
@@ -213,6 +213,7 @@ function LessonView({ groupId }: { groupId: string }) {
 
 /** Previous and next lesson in study-guide order, skipping groups without a lesson yet. */
 function LessonNav({ groupId }: { groupId: string }) {
+  const t = useT()
   const order = GROUPS.map((g) => g.id).filter((id) => LESSONS.has(id) || id === groupId)
   const index = order.indexOf(groupId)
   const prev = order[index - 1]
@@ -226,9 +227,9 @@ function LessonNav({ groupId }: { groupId: string }) {
     </Link>
   )
   return (
-    <nav aria-label="Lesson navigation" className="flex gap-3 border-t border-slate-200 pt-6">
-      {prev && card(prev, '← Previous objective', '')}
-      {next && card(next, 'Next objective →', 'ml-auto text-right')}
+    <nav aria-label={t('learn.lesson.navLabel')} className="flex gap-3 border-t border-slate-200 pt-6">
+      {prev && card(prev, t('learn.lesson.prev'), '')}
+      {next && card(next, t('learn.lesson.next'), 'ml-auto text-right')}
     </nav>
   )
 }

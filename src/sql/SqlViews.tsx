@@ -1,4 +1,5 @@
 import { useId } from 'react'
+import { interpolate, useT } from '../i18n/lang'
 import type { SqlOutcome, StatementResult } from './run'
 
 /**
@@ -7,6 +8,7 @@ import type { SqlOutcome, StatementResult } from './run'
  */
 export function SqlEditor({ value, onChange, onRun, rows = 6, label = 'SQL' }: { value: string; onChange: (sql: string) => void; onRun: () => void; rows?: number; label?: string }) {
   const hint = useId()
+  const t = useT()
   return (
     <div>
       <textarea
@@ -27,7 +29,13 @@ export function SqlEditor({ value, onChange, onRun, rows = 6, label = 'SQL' }: {
         className="block max-h-[70vh] w-full resize-y rounded-lg bg-code p-3 font-mono text-sm leading-relaxed text-chalk [field-sizing:content]"
       />
       <p id={hint} className="mt-1 hidden text-xs text-slate-500 sm:block">
-        <kbd className="rounded border border-slate-300 px-1 font-mono">Ctrl</kbd>+<kbd className="rounded border border-slate-300 px-1 font-mono">Enter</kbd> runs the SQL.
+        {interpolate(t('sql.hint'), {
+          keys: (
+            <>
+              <kbd className="rounded border border-slate-300 px-1 font-mono">Ctrl</kbd>+<kbd className="rounded border border-slate-300 px-1 font-mono">Enter</kbd>
+            </>
+          ),
+        })}
       </p>
     </div>
   )
@@ -35,13 +43,14 @@ export function SqlEditor({ value, onChange, onRun, rows = 6, label = 'SQL' }: {
 
 /** Every statement's result: a table for queries, a line for changes, or the error. */
 export function SqlResults({ outcome }: { outcome: SqlOutcome }) {
+  const t = useT()
   if (!outcome.ok)
     return (
       <p role="alert" className="rounded-lg border-2 border-red-600 bg-red-50 p-3 font-mono text-sm text-red-700">
         ERROR: {outcome.error}
       </p>
     )
-  if (outcome.results.length === 0) return <p className="text-sm text-slate-500">Nothing to run.</p>
+  if (outcome.results.length === 0) return <p className="text-sm text-slate-500">{t('sql.nothingToRun')}</p>
   return (
     <div className="space-y-3" aria-live="polite">
       {outcome.results.map((r, i) => (
@@ -55,10 +64,11 @@ export function SqlResults({ outcome }: { outcome: SqlOutcome }) {
 const MAX_ROWS = 200
 
 export function ResultTable({ result }: { result: StatementResult }) {
+  const t = useT()
   if (result.columns.length === 0)
     return (
       <p className="text-sm text-slate-600">
-        Done{result.affected ? `: ${result.affected} row${result.affected === 1 ? '' : 's'} affected` : ''}.
+        {result.affected ? t(result.affected === 1 ? 'sql.result.affected.one' : 'sql.result.affected.other', { n: result.affected }) : t('sql.result.done')}
       </p>
     )
   const shown = result.rows.slice(0, MAX_ROWS)
@@ -89,8 +99,9 @@ export function ResultTable({ result }: { result: StatementResult }) {
         </table>
       </div>
       <p className="mt-1 text-xs text-slate-500">
-        {result.rows.length} row{result.rows.length === 1 ? '' : 's'}
-        {result.rows.length > MAX_ROWS ? `, first ${MAX_ROWS} shown` : ''}
+        {result.rows.length > MAX_ROWS
+          ? t('sql.result.rowsCapped', { n: result.rows.length, max: MAX_ROWS })
+          : t(result.rows.length === 1 ? 'sql.result.rows.one' : 'sql.result.rows.other', { n: result.rows.length })}
       </p>
     </div>
   )

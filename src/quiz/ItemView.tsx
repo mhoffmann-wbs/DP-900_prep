@@ -1,13 +1,15 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { GROUP_BY_ID } from '../content/blueprint'
-import { BLANK, COUNT_WORDS, type CasePart, type Item } from '../content/schema'
+import { BLANK, type CasePart, type Item } from '../content/schema'
 import { Inline } from '../components/Inline'
 import { type PartResponse, type Points, type Response, orderCandidates, partPoints, scoreParts, sumPoints } from './grade'
 import { type ShortcutMap, useShortcuts } from './shortcuts'
+import { useT } from '../i18n/lang'
+import type { UiKey } from '../i18n/ui'
 
 const LETTERS = 'ABCDEF'
 
-/** Microsoft's names for the formats, as the exam-duration page lists them. */
+/** Microsoft's names for the formats, as the exam-duration page lists them (English; see KIND_KEYS for translation). */
 export const KIND_LABELS: Record<Item['kind'], string> = {
   single: 'Multiple choice',
   multi: 'Multiple answer',
@@ -17,6 +19,19 @@ export const KIND_LABELS: Record<Item['kind'], string> = {
   order: 'Build list',
   case: 'Case study',
 }
+
+/** UI string keys for the same names, so pages can translate them with t(KIND_KEYS[kind]). */
+export const KIND_KEYS: Record<Item['kind'], UiKey> = {
+  single: 'quiz.kind.single',
+  multi: 'quiz.kind.multi',
+  yesno: 'quiz.kind.yesno',
+  dropdown: 'quiz.kind.dropdown',
+  match: 'quiz.kind.match',
+  order: 'quiz.kind.order',
+  case: 'quiz.kind.case',
+}
+
+const SELECT_KEYS = { 1: 'quiz.select.1', 2: 'quiz.select.2', 3: 'quiz.select.3', 4: 'quiz.select.4' } as const satisfies Record<number, UiKey>
 
 interface Props {
   item: Item
@@ -32,11 +47,13 @@ type Of<K extends Item['kind']> = Extract<Item, { kind: K }>
 type PartOf<K extends CasePart['kind']> = Extract<CasePart, { kind: K }>
 
 export function ItemView({ item, response, onChange, revealed = false, keyboard = false }: Props) {
+  const t = useT()
   const group = GROUP_BY_ID.get(item.groupId)!
   return (
     <article className="space-y-4" data-item-id={item.id}>
       <p className="text-xs uppercase tracking-wide text-slate-500">
-        Objective {group.id} · {group.title} · <span className="normal-case">{KIND_LABELS[item.kind]}</span>
+        {t('quiz.item.objective', { id: group.id, title: group.title })}
+        <span className="normal-case">{t(KIND_KEYS[item.kind])}</span>
       </p>
       {item.kind === 'case' ? (
         <CaseStudy item={item} response={response} onChange={onChange} revealed={revealed} />
@@ -62,19 +79,21 @@ export function ItemView({ item, response, onChange, revealed = false, keyboard 
 
 /** Partial credit, shown only where an item is worth more than one point. */
 function PointsLine({ points }: { points: Points }) {
+  const t = useT()
   if (points.possible < 2) return null
   const full = points.earned === points.possible
   return (
     <p className={`text-sm font-semibold ${full ? 'text-green-700' : 'text-red-700'}`}>
-      {points.earned} of {points.possible} points
+      {t('quiz.points', { earned: points.earned, possible: points.possible })}
     </p>
   )
 }
 
 function Explanation({ text }: { text: string }) {
+  const t = useT()
   return (
     <section className="rounded-lg border border-slate-200 bg-white p-4">
-      <h3 className="font-semibold">Explanation</h3>
+      <h3 className="font-semibold">{t('quiz.explanation')}</h3>
       <p className="mt-1 whitespace-pre-line">
         <Inline text={text} />
       </p>
@@ -84,10 +103,11 @@ function Explanation({ text }: { text: string }) {
 
 /** A right/wrong mark that doesn't rely on colour alone. */
 function Verdict({ right }: { right: boolean }) {
+  const t = useT()
   return (
     <span className={`mr-1 font-semibold ${right ? 'text-green-700' : 'text-red-700'}`}>
       <span aria-hidden="true">{right ? '✓' : '✗'}</span>
-      <span className="sr-only">{right ? 'Right: ' : 'Wrong: '}</span>
+      <span className="sr-only">{right ? t('quiz.right') : t('quiz.wrong')}</span>
     </span>
   )
 }
@@ -117,6 +137,7 @@ function Question(props: QuestionProps) {
 }
 
 function Options({ question, name, response, onChange, revealed, keyboard }: QuestionProps<PartOf<'single' | 'multi'>>) {
+  const t = useT()
   const multi = question.kind === 'multi'
   const selected = response.kind === 'multi' ? response.choices : response.kind === 'single' && response.choice !== null ? [response.choice] : []
 
@@ -137,7 +158,7 @@ function Options({ question, name, response, onChange, revealed, keyboard }: Que
 
   return (
     <fieldset className="space-y-2">
-      <legend className="mb-2 text-sm font-medium text-slate-600">{question.kind === 'multi' ? `Select ${COUNT_WORDS[question.select]}.` : 'Select ONE.'}</legend>
+      <legend className="mb-2 text-sm font-medium text-slate-600">{t(SELECT_KEYS[question.kind === 'multi' ? (question.select as 2 | 3 | 4) : 1])}</legend>
       {question.options.map((option, i) => {
         const isSelected = selected.includes(i)
         const tone = !revealed
@@ -179,19 +200,20 @@ function Options({ question, name, response, onChange, revealed, keyboard }: Que
 }
 
 function YesNo({ question, name, response, onChange, revealed }: QuestionProps<PartOf<'yesno'>>) {
+  const t = useT()
   const answers = response.kind === 'yesno' ? response.answers : question.statements.map(() => null)
   const set = (n: number, value: boolean) => {
     if (!revealed) onChange({ kind: 'yesno', answers: answers.map((a, i) => (i === n ? value : a)) })
   }
   return (
     <div className="space-y-2">
-      <p className="text-sm font-medium text-slate-600">Each correct selection is worth one point.</p>
+      <p className="text-sm font-medium text-slate-600">{t('quiz.yesno.hint')}</p>
       {question.statements.map((s, n) => {
         const right = answers[n] === s.answer
         const tone = !revealed ? 'border-slate-200' : right ? 'border-green-600 bg-green-50' : 'border-red-600 bg-red-50'
         return (
           <fieldset key={n} className={`rounded-lg border-2 bg-white p-3 ${tone}`}>
-            <legend className="sr-only">Statement {n + 1}</legend>
+            <legend className="sr-only">{t('quiz.statement', { n: n + 1 })}</legend>
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <span>
                 {revealed && <Verdict right={right} />}
@@ -209,14 +231,14 @@ function YesNo({ question, name, response, onChange, revealed }: QuestionProps<P
                       onChange={() => set(n, value)}
                       className="accent-brand"
                     />
-                    {value ? 'Yes' : 'No'}
+                    {value ? t('quiz.yes') : t('quiz.no')}
                   </label>
                 ))}
               </span>
             </div>
             {revealed && (
               <p className="mt-2 text-sm text-slate-700">
-                <span className="font-semibold">{s.answer ? 'Yes. ' : 'No. '}</span>
+                <span className="font-semibold">{s.answer ? t('quiz.yesDot') : t('quiz.noDot')}</span>
                 <Inline text={s.rationale} />
               </p>
             )}
@@ -228,6 +250,7 @@ function YesNo({ question, name, response, onChange, revealed }: QuestionProps<P
 }
 
 function Dropdowns({ question, response, onChange, revealed }: QuestionProps<PartOf<'dropdown'>>) {
+  const t = useT()
   const picks = response.kind === 'dropdown' ? response.picks : question.blanks.map(() => '')
   const set = (n: number, value: string) => onChange({ kind: 'dropdown', picks: picks.map((p, i) => (i === n ? value : p)) })
   // split() with a capturing group keeps the blank numbers at the odd indexes.
@@ -241,13 +264,13 @@ function Dropdowns({ question, response, onChange, revealed }: QuestionProps<Par
       <span key={i} className="inline-flex flex-wrap items-center gap-1 align-baseline">
         {revealed && <Verdict right={right} />}
         <select
-          aria-label={`Blank ${n + 1}`}
+          aria-label={t('quiz.blank', { n: n + 1 })}
           value={picks[n]}
           disabled={revealed}
           onChange={(e) => set(n, e.target.value)}
           className={`max-w-full rounded border-2 bg-white px-1 py-1 font-sans text-sm text-slate-900 ${!revealed ? 'border-slate-300' : right ? 'border-green-600' : 'border-red-600'}`}
         >
-          <option value="">Choose…</option>
+          <option value="">{t('quiz.choose')}</option>
           {blank.options.map((o) => (
             <option key={o} value={o}>
               {o}
@@ -260,7 +283,7 @@ function Dropdowns({ question, response, onChange, revealed }: QuestionProps<Par
   })
   return (
     <div className="space-y-2">
-      <p className="text-sm font-medium text-slate-600">Choose the answer for each blank. Each correct selection is worth one point.</p>
+      <p className="text-sm font-medium text-slate-600">{t('quiz.dropdown.hint')}</p>
       {question.code ? (
         <pre className="whitespace-pre-wrap rounded-lg bg-code p-4 font-mono text-sm leading-loose text-chalk">{body}</pre>
       ) : (
@@ -271,6 +294,7 @@ function Dropdowns({ question, response, onChange, revealed }: QuestionProps<Par
 }
 
 function CaseStudy({ item, response, onChange, revealed = false }: { item: Of<'case'> } & Omit<Props, 'item' | 'keyboard'>) {
+  const t = useT()
   const parts = response.kind === 'case' ? response.parts : []
   const setPart = (n: number, r: PartResponse) => onChange({ kind: 'case', parts: parts.map((p, i) => (i === n ? r : p)) })
   const [tab, setTab] = useState(0)
@@ -278,7 +302,7 @@ function CaseStudy({ item, response, onChange, revealed = false }: { item: Of<'c
   return (
     <div className="space-y-6">
       <section className="rounded-lg border-l-4 border-accent bg-white p-4">
-        <div role="tablist" aria-label="Case study" className="flex flex-wrap gap-1 border-b border-slate-200">
+        <div role="tablist" aria-label={t('quiz.case.tablist')} className="flex flex-wrap gap-1 border-b border-slate-200">
           {item.scenario.map((s, i) => (
             <button
               key={s.heading}
@@ -299,7 +323,7 @@ function CaseStudy({ item, response, onChange, revealed = false }: { item: Of<'c
         </p>
       </section>
       {item.parts.map((part, n) => (
-        <section key={n} className="space-y-3" aria-label={`Question ${n + 1} of ${item.parts.length}`}>
+        <section key={n} className="space-y-3" aria-label={t('quiz.case.part', { n: n + 1, total: item.parts.length })}>
           <p className="text-lg leading-relaxed">
             <span className="mr-2 text-sm font-semibold text-slate-500">
               {n + 1}/{item.parts.length}
@@ -316,16 +340,18 @@ function CaseStudy({ item, response, onChange, revealed = false }: { item: Of<'c
 }
 
 function PartVerdict({ points }: { points: Points }) {
+  const t = useT()
   const full = points.earned === points.possible
   return (
     <p className={`text-sm font-semibold ${full ? 'text-green-700' : 'text-red-700'}`}>
-      {full ? '✓ Correct' : '✗ Not quite'}
-      {points.possible > 1 && ` (${points.earned} of ${points.possible} points)`}
+      {full ? t('quiz.correct') : t('quiz.notQuite')}
+      {points.possible > 1 && t('quiz.partPoints', { earned: points.earned, possible: points.possible })}
     </p>
   )
 }
 
 function Match({ item, response, onChange, revealed }: { item: Of<'match'> } & Omit<Props, 'item' | 'keyboard'>) {
+  const t = useT()
   const picks = response.kind === 'match' ? response.picks : item.pairs.map(() => '')
   // Alphabetical and de-duplicated, so the list order never gives away which value belongs where.
   const values = [...new Set([...item.pairs.map((p) => p.value), ...(item.distractors ?? [])])].sort((a, b) => a.localeCompare(b))
@@ -333,9 +359,9 @@ function Match({ item, response, onChange, revealed }: { item: Of<'match'> } & O
   return (
     <div className="space-y-3">
       <p className="text-sm font-medium text-slate-600">
-        Choose the value for each target.{' '}
-        {item.reuseValues ? 'Each value may be used once, more than once, or not at all.' : 'Each value may be used once or not at all.'} Each
-        correct match is worth one point.
+        {t('quiz.match.choose')}
+        {item.reuseValues ? t('quiz.match.reuse') : t('quiz.match.once')}
+        {t('quiz.match.points')}
       </p>
       <ul className="space-y-2">
         {item.pairs.map((pair, n) => {
@@ -349,13 +375,13 @@ function Match({ item, response, onChange, revealed }: { item: Of<'match'> } & O
                   <Inline text={pair.target} />
                 </span>
                 <select
-                  aria-label={`Value for: ${pair.target}`}
+                  aria-label={t('quiz.match.valueFor', { target: pair.target })}
                   value={picks[n]}
                   disabled={revealed}
                   onChange={(e) => set(n, e.target.value)}
                   className="w-full min-w-0 rounded border border-slate-300 bg-white px-2 py-2 text-sm sm:w-auto sm:max-w-xs sm:py-1"
                 >
-                  <option value="">Choose…</option>
+                  <option value="">{t('quiz.choose')}</option>
                   {values.map((v) => (
                     // A value placed on another target is used up, unless values may repeat.
                     <option key={v} value={v} disabled={!item.reuseValues && picks.some((p, i) => i !== n && p === v)}>
@@ -366,7 +392,7 @@ function Match({ item, response, onChange, revealed }: { item: Of<'match'> } & O
               </label>
               {revealed && !right && (
                 <p className="mt-2 text-sm">
-                  <span className="font-semibold">Correct: </span>
+                  <span className="font-semibold">{t('quiz.match.correct')}</span>
                   <Inline text={pair.value} />
                 </p>
               )}
@@ -379,6 +405,7 @@ function Match({ item, response, onChange, revealed }: { item: Of<'match'> } & O
 }
 
 function Order({ item, response, onChange, revealed }: { item: Of<'order'> } & Omit<Props, 'item' | 'keyboard'>) {
+  const t = useT()
   const candidates = orderCandidates(item)
   const order = response.kind === 'order' ? response.order : item.steps.map((_, i) => i)
   const offered = response.kind === 'order' ? response.offered : candidates.map((_, i) => i)
@@ -405,7 +432,7 @@ function Order({ item, response, onChange, revealed }: { item: Of<'order'> } & O
     const [step] = next.splice(from, 1)
     next.splice(to, 0, step!)
     set(next)
-    setAnnouncement(`${candidates[step!]} moved to position ${to + 1} of ${order.length}.`)
+    setAnnouncement(t('quiz.order.moved', { step: candidates[step!]!, pos: to + 1, total: order.length }))
     return step!
   }
   const nudge = (pos: number, dir: 'up' | 'down') => {
@@ -415,23 +442,23 @@ function Order({ item, response, onChange, revealed }: { item: Of<'order'> } & O
   const add = (c: number) => {
     if (revealed || order.length >= item.steps.length) return
     set([...order, c])
-    setAnnouncement(`${candidates[c]} added at position ${order.length + 1}.`)
+    setAnnouncement(t('quiz.order.added', { step: candidates[c]!, pos: order.length + 1 }))
   }
   const remove = (c: number) => {
     if (revealed) return
     set(order.filter((x) => x !== c))
-    setAnnouncement(`${candidates[c]} removed.`)
+    setAnnouncement(t('quiz.order.removed', { step: candidates[c]! }))
   }
   return (
     <div className="space-y-3">
       <p className="text-sm font-medium text-slate-600">
         {picking
-          ? `Move the ${item.steps.length} correct actions into the answer area and arrange them in order. Not every action is used.`
-          : 'Drag the steps into order, or use the arrow buttons.'}
+          ? t('quiz.order.pick', { n: item.steps.length })
+          : t('quiz.order.drag')}
       </p>
       {picking && !revealed && (
-        <section aria-label="Actions" className="space-y-1">
-          <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">Actions</h3>
+        <section aria-label={t('quiz.order.actions')} className="space-y-1">
+          <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">{t('quiz.order.actions')}</h3>
           <ul className="space-y-1">
             {available.map((c) => (
               <li key={c} className="flex items-center gap-2 rounded border-2 border-slate-200 bg-white px-2 py-1">
@@ -440,20 +467,20 @@ function Order({ item, response, onChange, revealed }: { item: Of<'order'> } & O
                 </span>
                 <button
                   type="button"
-                  aria-label={`Add: ${candidates[c]}`}
+                  aria-label={t('quiz.order.addLabel', { step: candidates[c]! })}
                   disabled={order.length >= item.steps.length}
                   onClick={() => add(c)}
                   className="h-10 shrink-0 rounded border px-3 text-sm disabled:opacity-30"
                 >
-                  Add
+                  {t('quiz.order.add')}
                 </button>
               </li>
             ))}
           </ul>
         </section>
       )}
-      {picking && <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">Answer area</h3>}
-      <ol ref={list} className="space-y-1" aria-label="Steps in your order">
+      {picking && <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">{t('quiz.order.answerArea')}</h3>}
+      <ol ref={list} className="space-y-1" aria-label={t('quiz.order.stepsLabel')}>
         {order.map((c, pos) => {
           const right = c === pos
           const tone = !revealed ? 'cursor-grab border-slate-200 hover:border-slate-400' : right ? 'border-green-600' : 'border-red-600'
@@ -484,7 +511,7 @@ function Order({ item, response, onChange, revealed }: { item: Of<'order'> } & O
                       key={dir}
                       type="button"
                       data-dir={dir}
-                      aria-label={`Move step ${candidates[c]} ${dir}`}
+                      aria-label={t(dir === 'up' ? 'quiz.order.moveUp' : 'quiz.order.moveDown', { step: candidates[c]! })}
                       disabled={dir === 'up' ? pos === 0 : pos === order.length - 1}
                       onClick={() => nudge(pos, dir)}
                       className="h-10 w-10 rounded border disabled:opacity-30"
@@ -495,7 +522,7 @@ function Order({ item, response, onChange, revealed }: { item: Of<'order'> } & O
                   {picking && (
                     <button
                       type="button"
-                      aria-label={`Remove: ${candidates[c]}`}
+                      aria-label={t('quiz.order.removeLabel', { step: candidates[c]! })}
                       onClick={() => remove(c)}
                       className="h-10 w-10 rounded border"
                     >
@@ -508,13 +535,13 @@ function Order({ item, response, onChange, revealed }: { item: Of<'order'> } & O
           )
         })}
       </ol>
-      {picking && order.length === 0 && !revealed && <p className="text-sm text-slate-500">No actions added yet.</p>}
+      {picking && order.length === 0 && !revealed && <p className="text-sm text-slate-500">{t('quiz.order.none')}</p>}
       <p className="sr-only" aria-live="polite">
         {announcement}
       </p>
       {revealed && (
         <div className="space-y-1 text-sm">
-          <p className="font-semibold">Correct order:</p>
+          <p className="font-semibold">{t('quiz.order.correctOrder')}</p>
           <ol className="list-decimal pl-6">
             {item.steps.map((s) => (
               <li key={s}>

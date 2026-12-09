@@ -1,6 +1,7 @@
 // Own flashcard decks as files people can pass around. A file holds deck names
 // and card texts only; review state stays with each learner.
 import { z } from 'zod'
+import { type Lang, translate } from '../i18n/lang'
 import { type CardDraft, type UserCard, type UserDeck, addCards, createDeck, getProgress } from '../progress/store'
 
 const FILE_APP = 'dp-900-prep'
@@ -53,21 +54,21 @@ export function deckFileName(name: string): string {
 }
 
 /** Reads a deck file. Throws an Error with a message for the learner if it isn't usable. */
-export function parseDeckFile(json: string): DeckFile {
+export function parseDeckFile(json: string, lang: Lang = 'en'): DeckFile {
   let doc: { app?: unknown; kind?: unknown; format?: unknown }
   try {
     doc = JSON.parse(json)
   } catch {
-    throw new Error("This file isn't valid JSON.")
+    throw new Error(translate(lang, 'cards.file.notJson'))
   }
-  if (doc?.app !== FILE_APP || doc.kind !== FILE_KIND) throw new Error("This file isn't a DP-900 Prep flashcard file.")
+  if (doc?.app !== FILE_APP || doc.kind !== FILE_KIND) throw new Error(translate(lang, 'cards.file.notFlashcards'))
   if (typeof doc.format === 'number' && doc.format > FILE_FORMAT) {
-    throw new Error('This file comes from a newer version of the app. Reload the app, then upload it again.')
+    throw new Error(translate(lang, 'cards.file.newer'))
   }
   const result = fileSchema.safeParse(doc)
-  if (!result.success) throw new Error('This file is damaged or has cards that are empty or too long, so nothing was added.')
+  if (!result.success) throw new Error(translate(lang, 'cards.file.damaged'))
   if (result.data.decks.reduce((n, d) => n + d.cards.length, 0) > LIMITS.cards) {
-    throw new Error(`This file has more than ${LIMITS.cards} cards, so nothing was added.`)
+    throw new Error(translate(lang, 'cards.file.tooMany', { max: LIMITS.cards }))
   }
   return result.data
 }
@@ -86,8 +87,8 @@ const sameText = (a: Pick<UserCard, 'front' | 'back'>, b: Pick<UserCard, 'front'
  * Adds the cards of a deck file to the learner's own decks. A deck whose name
  * matches an existing one is merged into it, skipping cards it already has.
  */
-export function importDeckFile(json: string, at: number = Date.now()): ImportSummary {
-  const file = parseDeckFile(json)
+export function importDeckFile(json: string, at: number = Date.now(), lang: Lang = 'en'): ImportSummary {
+  const file = parseDeckFile(json, lang)
   const summary: ImportSummary = { added: 0, skipped: 0, newDecks: [] }
   for (const deck of file.decks) {
     const existing = getProgress().decks.find((d) => d.name === deck.name)

@@ -7,6 +7,7 @@ import { type Item, scoredCount } from '../content/schema'
 import { getProgress, recordAnswer, recordMockResult, useProgress } from '../progress/store'
 import { freshResponse } from '../quiz/answer'
 import { type Response, grade, isAnswered, scoreParts } from '../quiz/grade'
+import { formatNumber, interpolate, useLang, useT } from '../i18n/lang'
 import { ItemView } from '../quiz/ItemView'
 import { type MockScore, scoreMock } from '../quiz/results'
 import { type MockExam, buildMockExam } from '../quiz/sampler'
@@ -62,43 +63,55 @@ export default function MockExamPage() {
 }
 
 function MockIntro({ onStart }: { onStart: () => void }) {
+  const t = useT()
+  const lang = useLang()
   useProgress() // re-render when the extended-kinds toggle changes
   const preview = newExam()
   return (
     <div className="max-w-2xl space-y-4">
-      <h1 className="text-3xl font-bold">Mock exam</h1>
+      <h1 className="text-3xl font-bold">{t('check.mock.title')}</h1>
       <p>
-        The real exam lasts {EXAM_FORMAT.minutes} minutes and Microsoft says Fundamentals exams typically have {EXAM_FORMAT.minItems}–
-        {EXAM_FORMAT.maxItems} questions; this mock has {MOCK.items}. Some real questions are unscored and you can't tell which; here every
-        question counts. Results are a scaled score from {EXAM_FORMAT.scaleMin} to {EXAM_FORMAT.scaleMax.toLocaleString('en')}, and you
-        need {EXAM_FORMAT.passScore} to pass. Questions are drawn by the skills-measured weights.
+        {t('check.mock.intro1', {
+          minutes: EXAM_FORMAT.minutes,
+          min: EXAM_FORMAT.minItems,
+          max: EXAM_FORMAT.maxItems,
+          items: MOCK.items,
+          scaleMin: formatNumber(lang, EXAM_FORMAT.scaleMin),
+          scaleMax: formatNumber(lang, EXAM_FORMAT.scaleMax),
+          pass: EXAM_FORMAT.passScore,
+        })}
       </p>
-      <p>
-        There is no feedback until you submit, and you can flag questions and review them before submitting. Questions with several parts
-        earn a point for each part you get right. Unanswered questions earn nothing, and there's no penalty for guessing.
-      </p>
+      <p>{t('check.mock.intro2')}</p>
       <ExtendedKindsToggle part="mock" />
       <p className="text-sm text-slate-600">
-        Want a mixed set without the clock and with feedback after every question? Run a{' '}
-        <Link to="/practice" className="text-brand-dark underline">
-          mixed set
-        </Link>{' '}
-        on the Practice page.
+        {interpolate(t('check.mock.practiceHint'), {
+          link: (
+            <Link to="/practice" className="text-brand-dark underline">
+              {t('check.mock.mixedSet')}
+            </Link>
+          ),
+        })}
       </p>
       {preview.shortfall > 0 && (
         <p className="rounded border border-amber-300 bg-amber-50 p-3 text-sm">
-          The question bank is still growing. This mock has <strong>{preview.questions}</strong> questions, and its time limit is scaled to
-          the real exam's pace: <strong>{preview.minutes} min</strong>.
+          {interpolate(
+            t('check.mock.shortfall', { questions: '{questions}', time: '{time}' }),
+            {
+              questions: <strong>{preview.questions}</strong>,
+              time: <strong>{t('check.mock.minutes', { n: preview.minutes })}</strong>,
+            },
+          )}
         </p>
       )}
       <button onClick={onStart} disabled={preview.items.length === 0} className="rounded bg-brand px-5 py-2 font-medium text-chalk disabled:opacity-40">
-        Start the mock exam
+        {t('check.mock.start')}
       </button>
     </div>
   )
 }
 
 function MockRunner({ exam, onSubmit }: { exam: MockExam; onSubmit: (answers: Answers) => void }) {
+  const t = useT()
   const [deadline] = useState(() => Date.now() + exam.minutes * 60_000)
   const [now, setNow] = useState(() => Date.now())
   const [index, setIndex] = useState(0)
@@ -162,10 +175,10 @@ function MockRunner({ exam, onSubmit }: { exam: MockExam; onSubmit: (answers: An
       <div className="sticky top-0 z-10 flex items-center justify-between rounded bg-header px-4 py-2 text-chalk">
         <span>
           {reviewing
-            ? 'Review'
-            : `Question ${firstQuestion === lastQuestion ? firstQuestion : `${firstQuestion}–${lastQuestion}`} of ${exam.questions}`}
+            ? t('check.mock.review')
+            : t('check.mock.questionOf', { range: firstQuestion === lastQuestion ? firstQuestion : `${firstQuestion}–${lastQuestion}`, total: exam.questions })}
         </span>
-        <span className="font-mono" aria-label="time remaining">
+        <span className="font-mono" aria-label={t('check.mock.timeRemaining')}>
           {formatClock(remaining)}
         </span>
       </div>
@@ -173,7 +186,7 @@ function MockRunner({ exam, onSubmit }: { exam: MockExam; onSubmit: (answers: An
       {reviewing ? (
         <div className="space-y-4">
           <p>
-            {unanswered === 0 ? 'All screens answered.' : `${unanswered} screen(s) not fully answered.`} {flagged.size} flagged.
+            {unanswered === 0 ? t('check.mock.allAnswered') : t('check.mock.someUnanswered', { count: unanswered })} {t('check.mock.flagged', { count: flagged.size })}
           </p>
           <ol className="grid grid-cols-6 gap-2 sm:grid-cols-10">
             {exam.items.map((i, n) => (
@@ -195,10 +208,10 @@ function MockRunner({ exam, onSubmit }: { exam: MockExam; onSubmit: (answers: An
           </ol>
           <div className="flex justify-between">
             <button onClick={() => setReviewing(false)} className="rounded border px-4 py-2">
-              Back to questions
+              {t('check.mock.backToQuestions')}
             </button>
             <button onClick={submit} className="rounded bg-brand px-4 py-2 font-medium text-chalk">
-              Submit exam
+              {t('check.mock.submit')}
             </button>
           </div>
         </div>
@@ -210,33 +223,33 @@ function MockRunner({ exam, onSubmit }: { exam: MockExam; onSubmit: (answers: An
             response={answers[item.id]!}
             onChange={(r) => {
               setAnswers((a) => ({ ...a, [item.id]: r }))
-              setTouched((t) => new Set(t).add(item.id))
+              setTouched((prev) => new Set(prev).add(item.id))
             }}
             keyboard={item.kind !== 'case'}
           />
           <div className="flex flex-wrap items-center justify-between gap-2">
             <button onClick={() => setIndex((i) => i - 1)} disabled={index === 0} className="rounded border px-4 py-2 disabled:opacity-40">
-              Previous
+              {t('check.mock.previous')}
             </button>
             <button onClick={() => toggleFlag(item.id)} className="rounded border px-4 py-2">
-              {flagged.has(item.id) ? 'Unflag' : 'Flag for review'}
+              {flagged.has(item.id) ? t('check.mock.unflag') : t('check.mock.flag')}
             </button>
             {reviewed && (
               <button onClick={openReview} className="rounded border px-4 py-2">
-                Back to review
+                {t('check.mock.backToReview')}
               </button>
             )}
             <button onClick={goNext} className="rounded bg-brand px-4 py-2 text-chalk">
-              {isLast ? 'Review' : 'Next'}
+              {isLast ? t('check.mock.review') : t('check.mock.next')}
             </button>
           </div>
           <ShortcutHint
             items={[
-              ['1–6', 'or A–F select'],
-              ['Enter', isLast ? 'review' : 'next'],
-              ['← →', 'move'],
-              ['M', 'flag'],
-              ...(reviewed ? [['R', 'review'] satisfies [string, string]] : []),
+              ['1–6', t('check.mock.keySelect')],
+              ['Enter', isLast ? t('check.mock.keyReview') : t('check.mock.keyNext')],
+              ['← →', t('check.mock.keyMove')],
+              ['M', t('check.mock.keyFlag')],
+              ...(reviewed ? [['R', t('check.mock.keyReview')] satisfies [string, string]] : []),
             ]}
           />
         </>
@@ -246,42 +259,42 @@ function MockRunner({ exam, onSubmit }: { exam: MockExam; onSubmit: (answers: An
 }
 
 function MockResults({ exam, score, answers, onRestart }: { exam: MockExam; score: MockScore; answers: Answers; onRestart: () => void }) {
+  const t = useT()
   const [showReview, setShowReview] = useState(false)
   return (
     <div className="space-y-8">
       <section className="space-y-4">
-        <h1 className="text-3xl font-bold">{score.passed ? 'Pass' : 'Not yet: keep practising'}</h1>
+        <h1 className="text-3xl font-bold">{score.passed ? t('check.mock.pass') : t('check.mock.fail')}</h1>
         <p className="text-lg">
-          Estimated scaled score <strong>{score.scaled}</strong> · pass at {EXAM_FORMAT.passScore}
+          {interpolate(t('check.mock.scaled', { score: '{score}', pass: EXAM_FORMAT.passScore }), { score: <strong>{score.scaled}</strong> })}
         </p>
         <p>
-          {score.earned}/{score.possible} points ({score.percent}%).
+          {t('check.mock.points', { earned: score.earned, possible: score.possible, percent: t('check.pct', { n: score.percent }) })}
         </p>
         <p className="text-xs text-slate-500">
-          The scaled score is an estimate: Microsoft converts points with a method that takes the questions' difficulty into account, so a
-          pass "may not equal 70% of the points".
-          {exam.shortfall > 0 && ` This mock had ${exam.shortfall} fewer questions than the full ${MOCK.items}.`}
+          {t('check.mock.estimate')}
+          {exam.shortfall > 0 && ` ${t('check.mock.fewer', { count: exam.shortfall, full: MOCK.items })}`}
         </p>
-        <ScoreTable rows={score.domains} heading="Domain" />
+        <ScoreTable rows={score.domains} heading={t('check.mock.domainHeading')} />
         <details>
-          <summary className="cursor-pointer text-sm text-brand-dark">By objective</summary>
+          <summary className="cursor-pointer text-sm text-brand-dark">{t('check.mock.byObjective')}</summary>
           <div className="mt-2">
-            <ScoreTable rows={score.groups} heading="Objective" />
+            <ScoreTable rows={score.groups} heading={t('check.mock.objectiveHeading')} />
           </div>
         </details>
       </section>
       <div className="flex gap-3">
         <button onClick={() => setShowReview((v) => !v)} className="rounded border px-4 py-2">
-          {showReview ? 'Hide answers' : 'Review answers'}
+          {showReview ? t('check.mock.hideAnswers') : t('check.mock.reviewAnswers')}
         </button>
         <button onClick={onRestart} className="rounded bg-brand px-4 py-2 text-chalk">
-          Start a new mock exam
+          {t('check.mock.restart')}
         </button>
       </div>
       {showReview &&
         exam.items.map((item, n) => (
           <section key={item.id} className="border-t border-slate-200 pt-6">
-            <p className="mb-2 text-sm text-slate-500">Screen {n + 1}</p>
+            <p className="mb-2 text-sm text-slate-500">{t('check.mock.screen', { n: n + 1 })}</p>
             <ItemView item={item} response={answers[item.id]!} onChange={() => {}} revealed />
           </section>
         ))}
