@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { GLOSSARY } from '../content/glossary'
 import { containsTerm } from './check'
-import { formatNumber } from './lang'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { createElement } from 'react'
+import { formatNumber, interpolate } from './lang'
 import { MODULES, de, en } from './ui'
 
 const placeholders = (text: string) => [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort()
@@ -51,5 +53,15 @@ describe('formatNumber', () => {
     expect(formatNumber('en', 1000)).toBe('1,000')
     expect(formatNumber('de', 1000)).toBe('1.000')
     expect(formatNumber('de', 19.9, { minimumFractionDigits: 2 })).toBe('19,90')
+  })
+})
+
+describe('interpolate', () => {
+  it('puts nodes into the sentence where the language wants them', () => {
+    const link = createElement('a', { href: '#g' }, 'Glossar')
+    expect(renderToStaticMarkup(createElement('p', null, interpolate('Alle Begriffe im {link}.', { link })))).toBe(
+      '<p>Alle Begriffe im <a href="#g">Glossar</a>.</p>',
+    )
+    expect(renderToStaticMarkup(createElement('p', null, interpolate('{missing} stays', {})))).toBe('<p>{missing} stays</p>')
   })
 })

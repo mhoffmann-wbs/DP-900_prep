@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { Fragment, createElement, useEffect, type ReactNode } from 'react'
 import { useSearchParams } from 'react-router'
 import { setLang, useProgress, type Lang } from '../progress/store'
 import { UI, type UiKey } from './ui'
@@ -17,6 +17,16 @@ export function formatNumber(lang: Lang, value: number, options?: Intl.NumberFor
 
 export function translate(lang: Lang, key: UiKey, values?: Record<string, string | number>): string {
   return format(UI[lang][key], values)
+}
+
+/**
+ * Like format(), but values may be React nodes, so a link can sit inside a translated sentence:
+ * interpolate(t('learn.intro'), { glossary: <Link to="/glossary">{t('nav.glossary')}</Link> }).
+ * Keeps the whole sentence in one string, so German can move the link to where it belongs.
+ */
+export function interpolate(text: string, values: Record<string, ReactNode>): ReactNode {
+  const parts = text.split(/\{(\w+)\}/)
+  return parts.map((part, i) => (i % 2 === 0 ? part : createElement(Fragment, { key: i }, part in values ? values[part] : `{${part}}`)))
 }
 
 export function useLang(): Lang {
