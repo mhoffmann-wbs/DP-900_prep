@@ -7381,5 +7381,366 @@
   "decision": null,
   "concerns": [],
   "updated": "2026-12-09"
+ },
+ {
+  "id": "kql",
+  "en": "Kusto Query Language (KQL)",
+  "de": "Kusto Query Language (KQL)",
+  "kind": "concept",
+  "rule": "keep-en",
+  "article": null,
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/kusto/query/",
+    "quote": "Kusto Query Language (KQL) ist ein leistungsfähiges Tool zum Untersuchen Ihrer Daten und zum Ermitteln von Mustern, zur Identifizierung von Anomalien und Ausreißern",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/create-database",
+    "quote": "Sobald Ihre KQL-Datenbank Daten enthält, können Sie diese mithilfe der Kusto-Abfragesprache in einem KQL-Abfrageset abfragen.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "\"die KQL-Datenbank\", \"das KQL-Abfrageset\".",
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "structured-streaming",
+  "en": "Spark Structured Streaming",
+  "de": "Spark Structured Streaming",
+  "kind": "feature",
+  "rule": "keep-en",
+  "article": null,
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/databricks/structured-streaming/concepts",
+    "quote": "Apache Spark Structured Streaming ermöglicht es Ihnen, Streaming-Anwendungen und Pipelines mit denselben Spark-APIs zu erstellen",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/5-spark-streaming",
+    "quote": "Spark Structured Streaming ist eine in Spark integrierte Bibliothek, die das Arbeiten mit Streamingdaten vereinfacht.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "Doc bodies keep the English name; some titles translate it.",
+  "decision": null,
+  "concerns": [
+   "terms-w4.2-4.3-5"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "stream-analytics-job",
+  "en": "Stream Analytics job (input, output)",
+  "de": "Stream Analytics-Auftrag",
+  "kind": "concept",
+  "rule": "official",
+  "article": "der",
+  "avoid": [],
+  "variants": [
+   "Stream Analytics-Job"
+  ],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/stream-analytics/stream-analytics-introduction",
+    "quote": "Die Eingabe für den Stream Analytics-Auftrag kann auch statische oder langsam veränderliche Verweisdaten von Azure Blob Storage oder SQL-Datenbank enthalten",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "A job has an \"Eingabe\" (input) and an \"Ausgabe\" (output).",
+  "decision": null,
+  "concerns": [
+   "terms-w4.2-4.3-3"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "copilot-power-bi",
+  "en": "Copilot in Power BI",
+  "de": "Copilot in Power BI",
+  "kind": "product",
+  "rule": "keep-en",
+  "article": null,
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/2-power-bi",
+    "quote": "Copilot in Power BI",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "key-influencers",
+  "en": "key influencers visual",
+  "de": "Wichtige Einflussfaktoren",
+  "kind": "feature",
+  "rule": "both",
+  "article": null,
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/power-bi/visuals/power-bi-visualization-influencers",
+    "quote": "Wann empfiehlt sich die Verwendung des Visuals „Wichtige Einflussfaktoren“?",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "decided",
+  "note": "Write the visual as „Wichtige Einflussfaktoren“ (key influencers). The de-de pages use four wordings.",
+  "decision": "Most frequent de-de wording; English always shown.",
+  "concerns": [
+   "terms-w4.2-4.3-1"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "decomposition-tree",
+  "en": "decomposition tree",
+  "de": "Analysebaum",
+  "kind": "feature",
+  "rule": "both",
+  "article": "der",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/4-data-visualizations",
+    "quote": "Analysebaum: Ermöglicht interaktive Drilldowns über mehrere Dimensionen hinweg, um zu identifizieren, was zu einem Wert beiträgt.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [
+   "terms-w4.2-4.3-2"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "qna-visual",
+  "en": "Q&A visual",
+  "de": "Q&A-Visual",
+  "kind": "feature",
+  "rule": "keep-en",
+  "article": "das",
+  "avoid": [
+   "F&A"
+  ],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/power-bi/visuals/power-bi-visualization-q-and-a",
+    "quote": "Das visuelle Q&A ermöglicht es Benutzern, Fragen in natürlicher Sprache zu stellen und Antworten in visueller Form zu erhalten.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/4-data-visualizations",
+    "quote": "Copilot ist der empfohlene Ersatz für das Q&A-Visual, das im Februar 2027 eingestellt wird.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "Retired in February 2027, with Copilot as the replacement (module and docs).",
+  "decision": null,
+  "concerns": [
+   "terms-w4.2-4.3-6"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "drill",
+  "en": "drill down, drill through",
+  "de": "Drilldown",
+  "kind": "feature",
+  "rule": "keep-en",
+  "article": "der",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/power-bi/explore-reports/end-user-drill",
+    "quote": "Drilldown funktioniert bei Visualisierungen, die auf einer Hierarchie basieren",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/3-data-modeling",
+    "quote": "Wenn Sie den Gesamtumsatz nach Jahr anzeigen und dann einen Drilldown ausführen, um eine monatliche Aufschlüsselung anzuzeigen",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "\"Drillthrough\", \"Drillup\"; verb \"einen Drilldown ausführen\".",
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "refresh",
+  "en": "refresh (data refresh)",
+  "de": "Aktualisierung",
+  "kind": "concept",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/power-bi/connect-data/refresh-data",
+    "quote": "Wenn Sie Daten aktualisieren, muss Power BI die zugrunde liegenden Datenquellen abfragen, möglicherweise die Quelldaten in ein Semantikmodell laden",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/data-activator/activator-introduction",
+    "quote": "Ereignisse sind regelmäßige Beobachtungen basierend auf dem Aktualisierungszeitplan eines Power BI semantischen Modells (früher als Dataset bezeichnet).",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "\"Aktualisierungen planen\", \"Aktualisierungszeitplan\".",
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "publish",
+  "en": "publish",
+  "de": "veröffentlichen",
+  "kind": "concept",
+  "rule": "official",
+  "article": null,
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/power-bi/create-reports/desktop-upload-desktop-files",
+    "quote": "Wenn Sie eine Power BI Desktop-Datei für den Power BI-Dienst veröffentlichen, veröffentlichen Sie die Daten im Modell in Ihrem Power BI-Arbeitsbereich.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/2-power-bi",
+    "quote": "Nachdem Sie Datenmodelle und Berichte erstellt haben, können Sie sie im Power BI-Dienst veröffentlichen.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "power-bi-app",
+  "en": "app (Power BI app)",
+  "de": "App",
+  "kind": "feature",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [
+   "Arbeitsbereichs-App"
+  ],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/power-bi/collaborate-share/service-create-distribute-apps",
+    "quote": "Arbeitsbereichs-Apps sind das App-Erlebnis, das bisher weithin als Power BI-Apps bezeichnet wurde.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/2-power-bi",
+    "quote": "Sie können auch Dashboards und Apps definieren, die verwandte Berichte an einem einzigen Ort bündeln, der einfach zu finden ist.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "The docs now say \"Arbeitsbereichs-App\"; the DP-900 module says \"App\".",
+  "decision": null,
+  "concerns": [
+   "terms-w4.2-4.3-8"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "storage-mode",
+  "en": "storage mode (Import, DirectQuery, Direct Lake)",
+  "de": "Speichermodus",
+  "kind": "concept",
+  "rule": "official",
+  "article": "der",
+  "avoid": [
+   "Direkter See"
+  ],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/power-bi/transform-model/desktop-storage-mode",
+    "quote": "In Power BI-Semantikmodellen hängt der Speichermodus einer Tabelle von der Datenquelle ab.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/3-data-modeling",
+    "quote": "Wenn Sie Daten in ein semantisches Modell (Importmodus) importieren, speichert Power BI sie mithilfe der VertiPaq-Engine in einem effizienten speicherinternen Spaltenspeicher.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "\"Importmodus\", \"DirectQuery\", \"Direct Lake\" (Direct Lake-Modus).",
+  "decision": null,
+  "concerns": [
+   "terms-w4.2-4.3-9"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "date-table",
+  "en": "date table, time intelligence",
+  "de": "Datumstabelle",
+  "kind": "concept",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/power-bi/transform-model/desktop-date-tables",
+    "quote": "In Power BI Desktop können Sie festlegen, welche Tabelle für Ihr Modell als Datumstabelle verwendet werden soll.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "time intelligence → \"Zeitintelligenz\".",
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
  }
 ]

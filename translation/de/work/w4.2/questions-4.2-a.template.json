@@ -1,0 +1,545 @@
+[
+  {
+    "stem": "Brightspoke wants a live view of battery levels across its fleet, using Microsoft Fabric Real-Time Intelligence. Which four steps happen, in order?",
+    "steps": [
+      "A bike sends a telemetry event with its battery level",
+      "An eventstream ingests the event",
+      "The event is stored in a KQL database in an eventhouse",
+      "A real-time dashboard shows the latest battery levels"
+    ],
+    "distractors": [
+      "A nightly job copies the previous day's events into a CSV file"
+    ],
+    "explanation": "Streaming data flows from the source (the bike) through an eventstream, which ingests and routes events, into an eventhouse for querying with KQL, and on to a real-time dashboard. A nightly copy is batch processing, which would make the view a day old.",
+    "id": "4.2-001",
+    "srcHash": "075e42e4"
+  },
+  {
+    "stem": "Each night, Tomás Herrera needs a job that summarizes yesterday's rides across the whole ride history, using complex calculations. A result a few hours later is fine. Which style of processing fits this requirement?",
+    "options": [
+      {
+        "text": "Stream processing, which handles each ride the moment it is recorded",
+        "rationale": "Streaming reacts to each event immediately and mostly sees recent data, but this job needs the whole history and has no urgency."
+      },
+      {
+        "text": "Batch processing, which handles the whole collected dataset in one operation",
+        "rationale": "The data is collected first and processed together, which suits large, complex, not-urgent analysis."
+      },
+      {
+        "text": "Stream processing over a rolling window of the last 30 seconds",
+        "rationale": "A 30-second window can't see yesterday's rides, so it can't produce a full-day summary."
+      },
+      {
+        "text": "A perpetual query that sends each ride straight to a live dashboard",
+        "rationale": "That is a streaming pattern for instant visibility, which the stated nightly summary doesn't need."
+      }
+    ],
+    "explanation": "Whole dataset, complex analysis and tolerance for a delay of hours all point to batch processing. Stream processing is built for instant reactions to the latest data.",
+    "id": "4.2-002",
+    "srcHash": "01b06150"
+  },
+  {
+    "stem": "Brightspoke wants the operations team to be alerted within seconds when a dock reports that it is full. Which approach to processing meets the requirement?",
+    "options": [
+      {
+        "text": "Batch processing that runs once every night",
+        "rationale": "A nightly batch would report a full dock many hours after it happened."
+      },
+      {
+        "text": "Batch processing that waits until a month of data has arrived",
+        "rationale": "Waiting for a large amount of data adds even more delay, the opposite of a seconds-level alert."
+      },
+      {
+        "text": "Batch processing scheduled as an hourly job",
+        "rationale": "Even an hourly batch leaves a delay of up to an hour, which misses the within-seconds requirement."
+      },
+      {
+        "text": "Stream processing, which handles each event as it arrives",
+        "rationale": "Each dock event is handled almost immediately, so an alert can fire within seconds."
+      }
+    ],
+    "explanation": "Time-critical reactions are stream processing's job. Every batch option, however often it runs, collects data first and then processes it, so results lag behind the event.",
+    "id": "4.2-003",
+    "srcHash": "28610604"
+  },
+  {
+    "stem": "Which statement describes the typical latency of batch processing compared with stream processing?",
+    "options": [
+      {
+        "text": "Batch latency is typically a few hours, while streaming is typically seconds or milliseconds",
+        "rationale": "This matches the course's typical figures: batch waits for the group, stream handles data almost at once."
+      },
+      {
+        "text": "Batch latency is typically milliseconds, while streaming is typically a few hours",
+        "rationale": "This reverses the two. Streaming is the low-latency style."
+      },
+      {
+        "text": "Both styles typically have latency of a few hours, because both wait for a full dataset first",
+        "rationale": "Streaming doesn't wait for a full dataset; it handles each event as it arrives."
+      },
+      {
+        "text": "Batch latency is typically seconds, because batches run continuously on rolling windows",
+        "rationale": "Rolling windows belong to stream processing. A batch waits for the group of data to be ready."
+      }
+    ],
+    "explanation": "Batch collects data and processes the group later, so results typically arrive hours after the data. Streaming handles data as it arrives, giving seconds or milliseconds.",
+    "id": "4.2-004",
+    "srcHash": "9569b0cf"
+  },
+  {
+    "stem": "Mei Lin asks what data a typical stream-processing calculation can look at. Which statement is correct?",
+    "options": [
+      {
+        "text": "It always sees every record ever collected in the dataset, however old it is, before it produces a result",
+        "rationale": "Seeing the entire dataset is the batch-processing scope, not the typical streaming scope."
+      },
+      {
+        "text": "It sees only data that is a day old, after a scheduled batch window closes",
+        "rationale": "Streaming does not wait for a daily window; it handles events right away."
+      },
+      {
+        "text": "It typically sees only the most recent data or a rolling time window, such as the last 30 seconds",
+        "rationale": "Streams are processed as they flow past, so calculations usually cover the latest data or a recent window."
+      },
+      {
+        "text": "It sees data only after the whole input is checked and loaded",
+        "rationale": "Waiting for all input to be ready is a batch trait, not a streaming one."
+      }
+    ],
+    "explanation": "Data scope is one of the four differences: batch can process all the data in the dataset, while streaming typically has the latest data or a rolling window.",
+    "id": "4.2-005",
+    "srcHash": "317d328f"
+  },
+  {
+    "stem": "Which statement describes a disadvantage of batch processing?",
+    "options": [
+      {
+        "text": "It can handle only individual records, so large volumes are impossible",
+        "rationale": "Batch is actually suited to large volumes; handling single records is the streaming style."
+      },
+      {
+        "text": "It can run only while the business is busy, which wastes capacity",
+        "rationale": "Batch can be timed for quiet periods such as overnight, making good use of resources."
+      },
+      {
+        "text": "It can't produce complex analytics because it sees only a rolling window",
+        "rationale": "Batch can see the whole dataset and typically runs complex analytics; the rolling window is a streaming trait."
+      },
+      {
+        "text": "All the input data must be ready before processing starts, so results often arrive late",
+        "rationale": "Batch collects first and runs later, which creates a delay between data arriving and results appearing."
+      }
+    ],
+    "explanation": "The course lists the waiting for complete input and the delay before results as batch's drawbacks, along with the risk that a crash or bad data can stop the whole batch.",
+    "id": "4.2-006",
+    "srcHash": "a972b60d"
+  },
+  {
+    "stem": "Which statement describes an advantage of batch processing?",
+    "options": [
+      {
+        "text": "Large volumes of data can be processed efficiently at a convenient time, such as overnight",
+        "rationale": "Jobs can run in quiet periods, which uses resources well."
+      },
+      {
+        "text": "Each record produces a result within milliseconds of arriving",
+        "rationale": "That is the stream-processing advantage, not batch."
+      },
+      {
+        "text": "A bad record never affects the rest of the job because each event is isolated",
+        "rationale": "The course notes the opposite: bad data or a crash can stop a whole batch, so input must be checked before rerunning."
+      },
+      {
+        "text": "Results are always available the moment data is produced",
+        "rationale": "Batch results lag behind the data; instant results are a streaming strength."
+      }
+    ],
+    "explanation": "Batch is efficient for large volumes and can be scheduled for quiet periods. The trade-off is delay and the risk that one failure affects the whole run.",
+    "id": "4.2-007",
+    "srcHash": "fd4951c3"
+  },
+  {
+    "stem": "Brightspoke wants the average battery level of bikes over the last five minutes, refreshed continuously. Which approach fits?",
+    "options": [
+      {
+        "text": "Batch processing that recomputes the average once a week across the whole ride history",
+        "rationale": "A weekly batch would be far too late and doesn't give a rolling five-minute view."
+      },
+      {
+        "text": "Batch processing over the entire ride history, run on a nightly schedule",
+        "rationale": "The whole history is not what's asked for, and a batch run would not update continuously."
+      },
+      {
+        "text": "Stream processing with a rolling time window",
+        "rationale": "A window over recent events produces a continuously updated average, a typical streaming calculation."
+      },
+      {
+        "text": "Batch processing that waits for all the telemetry of the month and then runs a report",
+        "rationale": "Waiting for the month is the opposite of a live five-minute view."
+      }
+    ],
+    "explanation": "Rolling averages and other simple aggregates over recent data are classic stream-processing calculations.",
+    "id": "4.2-008",
+    "srcHash": "58d7b919"
+  },
+  {
+    "stem": "Tomás Herrera needs a Microsoft Fabric Real-Time Intelligence item that stores bike telemetry as time-series event data and lets people query it with KQL. Which item should be used?",
+    "options": [
+      {
+        "text": "Eventstream",
+        "rationale": "An eventstream ingests, routes and transforms streaming data; it isn't the place where data is stored and queried."
+      },
+      {
+        "text": "Eventhouse",
+        "rationale": "An eventhouse is a database optimized for time-series and event data, queried with KQL."
+      },
+      {
+        "text": "Activator",
+        "rationale": "Activator triggers automated actions when conditions are met; it isn't a query database."
+      },
+      {
+        "text": "Real-time hub",
+        "rationale": "The real-time hub is a catalog for finding streaming data sources, not a store for the events."
+      }
+    ],
+    "explanation": "Store and query time-series events with KQL: Eventhouse. The other items move, catalog or react to data.",
+    "id": "4.2-009",
+    "srcHash": "7d0a8205"
+  },
+  {
+    "stem": "Which Fabric Real-Time Intelligence item should Brightspoke use to ingest, route and transform the stream of bike and dock telemetry on its way in?",
+    "options": [
+      {
+        "text": "Eventhouse",
+        "rationale": "An eventhouse stores event data for KQL queries; it's the destination rather than the ingestion and routing step."
+      },
+      {
+        "text": "Eventstream",
+        "rationale": "An eventstream is the part that ingests, routes and transforms streaming data."
+      },
+      {
+        "text": "Real-Time Dashboards",
+        "rationale": "Dashboards display data live; they don't take the stream in and route it."
+      },
+      {
+        "text": "Activator",
+        "rationale": "Activator watches for conditions and triggers actions; it doesn't carry the stream into Fabric."
+      }
+    ],
+    "explanation": "Eventstream moves and shapes the data; Eventhouse stores it; dashboards display it; Activator acts on it.",
+    "id": "4.2-010",
+    "srcHash": "8b623d36"
+  },
+  {
+    "stem": "Priya Nair wants an automatic alert to be sent whenever streaming dock data meets a condition, such as a dock being full. Which Fabric Real-Time Intelligence item triggers automated actions like this?",
+    "options": [
+      {
+        "text": "Eventhouse",
+        "rationale": "An eventhouse stores and queries time-series data; it doesn't define actions that fire on conditions."
+      },
+      {
+        "text": "Real-time hub",
+        "rationale": "The hub is a catalog of the organization's streaming sources, not an alerting engine."
+      },
+      {
+        "text": "Eventstream",
+        "rationale": "An eventstream ingests and routes the data, but acting on a condition is Activator's role."
+      },
+      {
+        "text": "Activator",
+        "rationale": "Activator triggers automated actions when streaming data meets conditions you define."
+      }
+    ],
+    "explanation": "Activator is the item that acts on streaming data once conditions you define are met.",
+    "id": "4.2-011",
+    "srcHash": "e8df1046"
+  },
+  {
+    "stem": "Several Brightspoke teams want one central place to find, explore and share the organization's streaming data sources in Microsoft Fabric. Which feature provides this?",
+    "options": [
+      {
+        "text": "Real-time hub",
+        "rationale": "It is a central catalog for the organization's streaming data sources."
+      },
+      {
+        "text": "Azure IoT Hub",
+        "rationale": "IoT Hub ingests device data; it isn't a catalog of streams across the organization."
+      },
+      {
+        "text": "Eventhouse",
+        "rationale": "An eventhouse is a time-series database, not a discovery catalog."
+      },
+      {
+        "text": "Spark Structured Streaming",
+        "rationale": "This is a library for writing streaming queries on Spark, not a catalog of sources."
+      }
+    ],
+    "explanation": "The real-time hub lets teams find, explore and share streaming sources in one place.",
+    "id": "4.2-012",
+    "srcHash": "bfbeb864"
+  },
+  {
+    "stem": "Every Brightspoke bike and dock sends telemetry every few seconds. Which Azure service is optimized for ingesting event data from Internet-of-things (IoT) devices like these?",
+    "options": [
+      {
+        "text": "Azure Stream Analytics, which runs a perpetual query over a streaming source",
+        "rationale": "Stream Analytics processes events with a perpetual query; it isn't the front door that devices send data to."
+      },
+      {
+        "text": "Azure Data Lake Storage Gen2",
+        "rationale": "It is scalable storage, usually for batch files, rather than a device-focused ingestion service."
+      },
+      {
+        "text": "Azure IoT Hub",
+        "rationale": "It is similar to Event Hubs but optimized for event data from IoT devices."
+      },
+      {
+        "text": "Microsoft Power BI",
+        "rationale": "Power BI shows results as visuals; it doesn't ingest device events."
+      }
+    ],
+    "explanation": "IoT Hub is the ingestion service tuned for IoT device data; the other options process, store or visualize.",
+    "id": "4.2-013",
+    "srcHash": "4daa4b86"
+  },
+  {
+    "stem": "A Brightspoke web team needs a service that ingests high volumes of event data from the booking website, delivers events in order within a partition and guarantees at-least-once delivery. Which service should be used?",
+    "options": [
+      {
+        "text": "Azure Stream Analytics",
+        "rationale": "This processes a stream with a perpetual query; it isn't the ingestion service that the website sends events to."
+      },
+      {
+        "text": "Microsoft Fabric Activator",
+        "rationale": "Activator triggers actions on conditions and doesn't act as an event ingestion service."
+      },
+      {
+        "text": "Azure Files",
+        "rationale": "Azure Files provides file shares, not partitioned, ordered event ingestion."
+      },
+      {
+        "text": "Azure Event Hubs",
+        "rationale": "It ingests high volumes of event data, keeping order within a partition with at-least-once delivery."
+      }
+    ],
+    "explanation": "Event Hubs is a streaming source designed for high-volume event ingestion.",
+    "id": "4.2-014",
+    "srcHash": "caf8d783"
+  },
+  {
+    "stem": "Brightspoke wants a platform as a service (PaaS) offering where it defines a job that reads from a streaming source, applies a perpetual query and writes to an output, with no requirement to use Microsoft Fabric. Which service fits?",
+    "options": [
+      {
+        "text": "Azure Stream Analytics",
+        "rationale": "A job ingests from a streaming source, applies a perpetual query and writes to an output, and it can be used outside Fabric."
+      },
+      {
+        "text": "Azure Event Hubs",
+        "rationale": "Event Hubs is a source for events, not the service that defines the processing job."
+      },
+      {
+        "text": "Azure IoT Hub",
+        "rationale": "IoT Hub receives device events; it doesn't run a perpetual query."
+      },
+      {
+        "text": "Azure Data Lake Storage Gen2",
+        "rationale": "This is storage that can hold or feed data; it doesn't process a stream."
+      }
+    ],
+    "explanation": "The source, perpetual query, output pattern describes an Azure Stream Analytics job.",
+    "id": "4.2-015",
+    "srcHash": "916a36bf"
+  },
+  {
+    "stem": "Tomás Herrera's team already uses Apache Spark in Microsoft Fabric for batch work and now wants to add real-time streams using the same skills. Which option does the course recommend in this situation?",
+    "options": [
+      {
+        "text": "Azure Stream Analytics",
+        "rationale": "It's a separate PaaS option with its own jobs; the stated aim is to reuse existing Spark skills."
+      },
+      {
+        "text": "Fabric Activator",
+        "rationale": "Activator triggers actions from conditions; it isn't a Spark streaming library."
+      },
+      {
+        "text": "Spark Structured Streaming",
+        "rationale": "It lets teams that already use Spark treat a live stream like a growing table and query it."
+      },
+      {
+        "text": "Azure Files",
+        "rationale": "This is a file share service, not a streaming engine."
+      }
+    ],
+    "explanation": "Spark Structured Streaming is recommended when you already use Spark and want to add real-time streams.",
+    "id": "4.2-016",
+    "srcHash": "6c363938"
+  },
+  {
+    "stem": "In stream processing, what is a perpetual query?",
+    "options": [
+      {
+        "text": "A query that runs once a night and then stops until the next batch arrives",
+        "rationale": "That describes a scheduled batch job, not a perpetual query."
+      },
+      {
+        "text": "A query that runs continuously, selecting events, picking out values or aggregating over time windows",
+        "rationale": "That is what lets a streaming solution process each new event as it arrives."
+      },
+      {
+        "text": "A saved copy of every event kept in a data lake for later batch analysis",
+        "rationale": "Saving events is the job of a sink or data store, not of a query."
+      },
+      {
+        "text": "The queue that keeps events in order so each is processed once",
+        "rationale": "That describes a source, such as a queue, rather than the query that processes the events."
+      }
+    ],
+    "explanation": "A perpetual query never finishes; it keeps running against the incoming stream.",
+    "id": "4.2-017",
+    "srcHash": "b9cc6fab"
+  },
+  {
+    "stem": "In a streaming solution, what is a sink?",
+    "options": [
+      {
+        "text": "The device that produces the event, such as a bike",
+        "rationale": "That is the event producer, where the data originates."
+      },
+      {
+        "text": "The output where results are written, such as a file, a database table or a live dashboard",
+        "rationale": "The sink is the destination of the processed results."
+      },
+      {
+        "text": "The continuous query that aggregates incoming events over time windows",
+        "rationale": "That is a perpetual query, which processes data on the way through."
+      },
+      {
+        "text": "The streaming source that keeps incoming events in order",
+        "rationale": "That is the source, where events land before they are processed."
+      }
+    ],
+    "explanation": "Data flows from a source, through a perpetual query, to a sink.",
+    "id": "4.2-018",
+    "srcHash": "44716ae0"
+  },
+  {
+    "stem": "Which architecture pattern combines a stream-processing path for live data with a batch path for historical data in one solution?",
+    "options": [
+      {
+        "text": "Kappa architecture, which has only a stream path",
+        "rationale": "Kappa has no separate batch layer: everything is treated as a stream."
+      },
+      {
+        "text": "Star schema",
+        "rationale": "A star schema is a way of arranging tables for reporting, not a processing architecture."
+      },
+      {
+        "text": "Snowflake schema",
+        "rationale": "A snowflake schema is also a table design, not a way to combine batch and streaming."
+      },
+      {
+        "text": "Lambda architecture",
+        "rationale": "It captures streaming events and also batch-processes data into an analytical store, so both live and historical views are available."
+      }
+    ],
+    "explanation": "Lambda is the pattern with both a batch and a stream path. Kappa is the simpler alternative with only a stream path.",
+    "id": "4.2-019",
+    "srcHash": "91d1ac44"
+  },
+  {
+    "stem": "Which statement describes a kappa architecture?",
+    "options": [
+      {
+        "text": "It has no separate batch layer: everything is treated as a stream and replayed when history must be reprocessed",
+        "rationale": "That is the simpler alternative to lambda described in the course."
+      },
+      {
+        "text": "It runs a batch path and a stream path side by side and merges the results",
+        "rationale": "That describes lambda architecture."
+      },
+      {
+        "text": "It stores raw files in a data lake and processes them only once a night",
+        "rationale": "That is a purely batch design."
+      },
+      {
+        "text": "It arranges a fact table in the middle with dimension tables around it",
+        "rationale": "That describes a star schema, a modeling concept rather than a processing architecture."
+      }
+    ],
+    "explanation": "The course only expects the names and the one-line idea: kappa drops the batch layer and replays the stream when needed.",
+    "id": "4.2-020",
+    "srcHash": "411f4cd1"
+  },
+  {
+    "stem": "Brightspoke wants Delta Lake so that the same table can be the target of a streaming job and also be read by batch queries, with schema enforcement and tracked changes. What is Delta Lake?",
+    "options": [
+      {
+        "text": "A Fabric item that triggers alerts when streaming data meets a condition you define",
+        "rationale": "That describes Activator."
+      },
+      {
+        "text": "A service that ingests device events from IoT hardware",
+        "rationale": "That describes Azure IoT Hub."
+      },
+      {
+        "text": "An open-source storage format that makes a data lake behave more like a database",
+        "rationale": "It gives tracked changes, schema enforcement and use as both a streaming sink and a batch source."
+      },
+      {
+        "text": "The query language used to analyze telemetry in an eventhouse",
+        "rationale": "That is KQL, not Delta Lake."
+      }
+    ],
+    "explanation": "Delta Lake is an open-source storage format with built-in support in Fabric and Azure Databricks Spark.",
+    "id": "4.2-021",
+    "srcHash": "8f49872c"
+  },
+  {
+    "stem": "A Brightspoke dashboard shows the number of lock events in the last 30 seconds, updated continuously. What is the 30-second slice of time that the calculation looks at called?",
+    "options": [
+      {
+        "text": "A sink",
+        "rationale": "A sink is where results are written, not a slice of time."
+      },
+      {
+        "text": "A batch",
+        "rationale": "A batch is a group of data processed together, not a rolling time slice."
+      },
+      {
+        "text": "A dimension",
+        "rationale": "A dimension is a modeling concept for grouping reported numbers, not a time slice in a stream."
+      },
+      {
+        "text": "A window",
+        "rationale": "A window is a slice of time that a stream calculation looks at."
+      }
+    ],
+    "explanation": "Streams are totaled over time windows, such as events per minute or in the last 30 seconds.",
+    "id": "4.2-022",
+    "srcHash": "030cffa5"
+  },
+  {
+    "stem": "Which statement describes the typical data size that stream processing is aimed at, compared with batch processing?",
+    "options": [
+      {
+        "text": "Stream processing is aimed at individual records or micro batches of a few records, while batch suits large datasets",
+        "rationale": "Streams are handled as small units as they arrive, whereas batch gathers large volumes."
+      },
+      {
+        "text": "Stream processing is aimed at very large datasets, while batch handles single records",
+        "rationale": "This swaps the two; batch is the style suited to large datasets."
+      },
+      {
+        "text": "Both are aimed at individual records, and only the file format differs",
+        "rationale": "The two differ in size as well as latency, scope and type of analysis."
+      },
+      {
+        "text": "Both are aimed at very large datasets that must be complete before work starts",
+        "rationale": "Streaming doesn't wait for a complete dataset; it works on records as they arrive."
+      }
+    ],
+    "explanation": "Data size is one of the four differences: single records or micro batches for streaming, large datasets for batch.",
+    "id": "4.2-023",
+    "srcHash": "306878a3"
+  }
+]

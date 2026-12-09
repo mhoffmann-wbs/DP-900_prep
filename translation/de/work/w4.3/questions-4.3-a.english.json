@@ -1,0 +1,814 @@
+[
+  {
+    "id": "4.3-001",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.3"
+    ],
+    "services": [
+      "power-bi"
+    ],
+    "stem": "Mei Lin needs a visual that shows how the number of Brightspoke rides per day changed across September. Which visual should Mei Lin use?",
+    "options": [
+      {
+        "text": "Pie chart, which shows categories as proportions of a total",
+        "correct": false,
+        "rationale": "A pie shows shares of one total at a point, not how a value moves from day to day."
+      },
+      {
+        "text": "Line chart, which shows a trend over time",
+        "correct": true,
+        "rationale": "A line chart plots values across dates, so rises and falls over the month are easy to follow."
+      },
+      {
+        "text": "Card, which shows one important figure",
+        "correct": false,
+        "rationale": "A card shows a single number, so it hides the daily pattern."
+      },
+      {
+        "text": "Map, which shows values for places or geographic areas",
+        "correct": false,
+        "rationale": "The question is about change over time, not about where rides happened."
+      }
+    ],
+    "explanation": "A trend over time is a line chart."
+  },
+  {
+    "id": "4.3-002",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.3"
+    ],
+    "services": [
+      "power-bi"
+    ],
+    "stem": "The city council wants to compare the number of rides started at each of 12 stations, side by side. Which visual best fits this requirement?",
+    "options": [
+      {
+        "text": "Card, a single headline figure",
+        "correct": false,
+        "rationale": "A card shows a single figure, not twelve values to compare."
+      },
+      {
+        "text": "Scatter plot, two measures plotted against each other",
+        "correct": false,
+        "rationale": "A scatter plot puts two numeric measures against each other, but the stated need is one count per station."
+      },
+      {
+        "text": "Map, values placed on geographic locations",
+        "correct": false,
+        "rationale": "A map is for geography; the stated requirement is comparing counts across stations, not showing where they are."
+      },
+      {
+        "text": "Bar or column chart, one bar per station",
+        "correct": true,
+        "rationale": "Bars place one value per separate category next to each other, which makes the stations easy to compare."
+      }
+    ],
+    "explanation": "Comparing numbers across separate categories is what bar and column charts are for."
+  },
+  {
+    "id": "4.3-003",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.3"
+    ],
+    "services": [
+      "power-bi"
+    ],
+    "stem": "Brightspoke wants to show what share of total revenue comes from each membership plan, as proportions of one whole. Which visual should be used?",
+    "options": [
+      {
+        "text": "Pie chart, with one slice per plan",
+        "correct": true,
+        "rationale": "A pie shows each category as a proportion of the total."
+      },
+      {
+        "text": "Scatter plot, relating two numeric measures",
+        "correct": false,
+        "rationale": "A scatter plot looks for a relationship between two measures; it doesn't show each plan's share of one total."
+      },
+      {
+        "text": "Card, one headline number",
+        "correct": false,
+        "rationale": "A card shows one headline number, not a split across plans."
+      },
+      {
+        "text": "Table, a listing of exact values",
+        "correct": false,
+        "rationale": "A table lists exact values but doesn't show each plan's proportion of the whole at a glance."
+      }
+    ],
+    "explanation": "Parts of a whole are a pie chart."
+  },
+  {
+    "id": "4.3-004",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.3"
+    ],
+    "services": [
+      "power-bi"
+    ],
+    "stem": "Mei Lin wants to find out whether longer rides tend to cover greater distances by plotting ride duration against ride distance. Which visual shows the relationship between two numeric measures?",
+    "options": [
+      {
+        "text": "Pie chart, dividing one total into shares",
+        "correct": false,
+        "rationale": "A pie divides one total into shares; it can't plot two measures against each other."
+      },
+      {
+        "text": "Card, a single figure",
+        "correct": false,
+        "rationale": "A card holds one figure only."
+      },
+      {
+        "text": "Scatter plot, with one dot per ride",
+        "correct": true,
+        "rationale": "It places two numeric measures against each other so a pattern between them becomes visible."
+      },
+      {
+        "text": "Column chart of rides per station",
+        "correct": false,
+        "rationale": "This compares one number across categories, and doesn't relate duration to distance."
+      }
+    ],
+    "explanation": "Two measures against each other, to spot a relationship, calls for a scatter plot."
+  },
+  {
+    "id": "4.3-005",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.3"
+    ],
+    "services": [
+      "power-bi"
+    ],
+    "stem": "The council wants to see where in the city rides start, by district. Which visual is designed to show values for places or geographic areas?",
+    "options": [
+      {
+        "text": "Pie chart, showing shares of a total",
+        "correct": false,
+        "rationale": "A pie shows shares of a total, not positions on a city."
+      },
+      {
+        "text": "Scatter plot, relating two measures",
+        "correct": false,
+        "rationale": "A scatter plot relates two measures, not places."
+      },
+      {
+        "text": "Card, showing one figure",
+        "correct": false,
+        "rationale": "A card holds one figure and shows no geography."
+      },
+      {
+        "text": "Map, plotting values on locations",
+        "correct": true,
+        "rationale": "A map plots values on geographic locations such as districts or stations."
+      }
+    ],
+    "explanation": "Place or area means a map."
+  },
+  {
+    "id": "4.3-006",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.3"
+    ],
+    "services": [
+      "power-bi"
+    ],
+    "stem": "A manager wants the total revenue for this month as one big number at the top of the report. Which visual fits?",
+    "options": [
+      {
+        "text": "Card, which shows one figure",
+        "correct": true,
+        "rationale": "A card displays one important figure, such as total revenue."
+      },
+      {
+        "text": "Line chart, which shows a trend",
+        "correct": false,
+        "rationale": "A line chart shows a trend across many points, not one headline number."
+      },
+      {
+        "text": "Scatter plot, which relates two measures",
+        "correct": false,
+        "rationale": "A scatter plot shows relationships between two measures, not a single total."
+      },
+      {
+        "text": "Pie chart, which splits a total into shares",
+        "correct": false,
+        "rationale": "A pie divides a total into categories rather than presenting the total itself."
+      }
+    ],
+    "explanation": "One important figure is a card."
+  },
+  {
+    "id": "4.3-007",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.3"
+    ],
+    "services": [
+      "power-bi"
+    ],
+    "stem": "Operations wants to see the exact number of rides and exact revenue for every station in one listing. Which visual shows many related values exactly?",
+    "options": [
+      {
+        "text": "Pie chart, showing proportions of a total",
+        "correct": false,
+        "rationale": "A pie shows proportions of a total, so exact per-station figures would be hard to read."
+      },
+      {
+        "text": "Scatter plot, relating two measures",
+        "correct": false,
+        "rationale": "A scatter plot spots relationships between two measures; it doesn't list exact values per station."
+      },
+      {
+        "text": "Table, listing many values exactly",
+        "correct": true,
+        "rationale": "A table lists many related values and shows them exactly."
+      },
+      {
+        "text": "Map, showing places geographically",
+        "correct": false,
+        "rationale": "A map is for geographic display, not a listing of exact figures for every station."
+      }
+    ],
+    "explanation": "Exact values for many items are best shown in a table."
+  },
+  {
+    "id": "4.3-008",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.3"
+    ],
+    "services": [
+      "power-bi"
+    ],
+    "stem": "Which Brightspoke question is best answered with a scatter plot?",
+    "options": [
+      {
+        "text": "How did the number of rides change each day of September?",
+        "correct": false,
+        "rationale": "That is a trend over time, which suits a line chart."
+      },
+      {
+        "text": "Do rides with a greater distance also tend to last longer?",
+        "correct": true,
+        "rationale": "Two measures, distance and duration, are compared to spot a relationship."
+      },
+      {
+        "text": "What share of revenue comes from each membership plan?",
+        "correct": false,
+        "rationale": "That is parts of a whole, which suits a pie chart."
+      },
+      {
+        "text": "What is the total revenue for this month across all plans?",
+        "correct": false,
+        "rationale": "That is a single figure, which suits a card."
+      }
+    ],
+    "explanation": "A scatter plot compares two numeric measures to spot a relationship."
+  },
+  {
+    "id": "4.3-009",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.3"
+    ],
+    "services": [
+      "power-bi"
+    ],
+    "stem": "Which Brightspoke question is best answered with a line chart?",
+    "options": [
+      {
+        "text": "Which district holds the biggest share of this month's revenue?",
+        "correct": false,
+        "rationale": "This is parts of a whole, which suits a pie chart."
+      },
+      {
+        "text": "How did daily revenue rise and fall across the quarter?",
+        "correct": true,
+        "rationale": "Values across a sequence of dates form a trend, the line chart's strength."
+      },
+      {
+        "text": "Where in the city are the most rides started?",
+        "correct": false,
+        "rationale": "That is a place question, which suits a map."
+      },
+      {
+        "text": "What is the exact revenue at every single station?",
+        "correct": false,
+        "rationale": "That calls for a table of exact values."
+      }
+    ],
+    "explanation": "Change over time is a line chart."
+  },
+  {
+    "id": "4.3-010",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.3"
+    ],
+    "services": [
+      "power-bi"
+    ],
+    "stem": "A council member clicks the bar for one district in a Power BI report, and the other visuals on the page filter to match. Why does this happen?",
+    "options": [
+      {
+        "text": "Each visual keeps its own copy of the data and must be refreshed separately by the report author",
+        "correct": false,
+        "rationale": "The visuals draw on the same model and respond together; they aren't isolated copies."
+      },
+      {
+        "text": "Only the Power BI phone app links visuals, and a browser view never links them at all",
+        "correct": false,
+        "rationale": "The linking is part of reports in general, not a phone app feature."
+      },
+      {
+        "text": "The report must be exported to a table before any filtering can happen",
+        "correct": false,
+        "rationale": "No export is needed; the filtering occurs live inside the report."
+      },
+      {
+        "text": "Visuals in a Power BI report are linked automatically, so selecting a value in one filters or highlights the others",
+        "correct": true,
+        "rationale": "Interactivity between visuals on a page is built in; no extra design work is needed."
+      }
+    ],
+    "explanation": "Interactive reports automatically link their visuals."
+  },
+  {
+    "id": "4.3-011",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.3"
+    ],
+    "services": [
+      "power-bi"
+    ],
+    "stem": "Mei Lin wants a visual that shows which factors most strongly drive the number of rides per day, such as weather or day of the week. Which Power BI AI visual helps with this?",
+    "options": [
+      {
+        "text": "Key influencers",
+        "correct": true,
+        "rationale": "It shows which factors most strongly drive a chosen metric."
+      },
+      {
+        "text": "Card, which displays a single figure",
+        "correct": false,
+        "rationale": "A card shows a figure; it doesn't analyze what drives it."
+      },
+      {
+        "text": "Map, which plots geographic locations",
+        "correct": false,
+        "rationale": "A map shows places, not which factors influence a metric."
+      },
+      {
+        "text": "Table, which lists values",
+        "correct": false,
+        "rationale": "A table lists values but doesn't rank what influences a metric."
+      }
+    ],
+    "explanation": "Key influencers explains what drives a metric."
+  },
+  {
+    "id": "4.3-012",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.3"
+    ],
+    "services": [
+      "power-bi"
+    ],
+    "stem": "Brightspoke wants to drill down across several dimensions, such as district, station and plan, to see what contributes to a revenue figure. Which Power BI AI visual supports this?",
+    "options": [
+      {
+        "text": "Scatter plot of two measures",
+        "correct": false,
+        "rationale": "It shows the relationship between two measures rather than breaking one value into contributors."
+      },
+      {
+        "text": "Pie chart showing one split of a total",
+        "correct": false,
+        "rationale": "A pie shows one split of a total, not a drill-down across several dimensions."
+      },
+      {
+        "text": "Decomposition tree",
+        "correct": true,
+        "rationale": "It lets you drill down across several dimensions to see what contributes to a value."
+      },
+      {
+        "text": "Card showing one figure",
+        "correct": false,
+        "rationale": "A card shows one figure and has no drill-down."
+      }
+    ],
+    "explanation": "A decomposition tree breaks a value into the dimensions that contribute to it."
+  },
+  {
+    "id": "4.3-013",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.1"
+    ],
+    "services": [
+      "power-bi-desktop"
+    ],
+    "stem": "Mei Lin needs to import data from several sources, combine it into a data model and design interactive report visuals on a Windows computer. Which Power BI tool is the Windows application for this work?",
+    "options": [
+      {
+        "text": "Power BI phone app",
+        "correct": false,
+        "rationale": "The phone app is for consuming reports on a mobile device, not for building them."
+      },
+      {
+        "text": "A web browser viewing the Power BI service",
+        "correct": false,
+        "rationale": "The service lets users consume reports and do limited editing, but model building is done in Desktop."
+      },
+      {
+        "text": "Fabric Activator",
+        "correct": false,
+        "rationale": "Activator triggers alerts on streaming data and isn't a report authoring tool."
+      },
+      {
+        "text": "Power BI Desktop",
+        "correct": true,
+        "rationale": "It is the Windows application for importing data, building the data model and creating reports."
+      }
+    ],
+    "explanation": "Power BI Desktop is the authoring tool."
+  },
+  {
+    "id": "4.3-014",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.1"
+    ],
+    "services": [
+      "power-bi-service"
+    ],
+    "stem": "After building a report, Mei Lin wants it in the cloud so business users can open it and so its data can be refreshed on a schedule. Where should the report be published?",
+    "options": [
+      {
+        "text": "The Power BI service",
+        "correct": true,
+        "rationale": "It's the cloud service where reports are published, shared and refreshed on a schedule."
+      },
+      {
+        "text": "Power BI Desktop",
+        "correct": false,
+        "rationale": "Desktop is where reports are built; it isn't the cloud location where users consume them."
+      },
+      {
+        "text": "The Power BI phone app",
+        "correct": false,
+        "rationale": "The phone app is for viewing reports, not for publishing them."
+      },
+      {
+        "text": "A Fabric eventstream",
+        "correct": false,
+        "rationale": "An eventstream routes streaming data and doesn't host reports."
+      }
+    ],
+    "explanation": "Publish to the Power BI service."
+  },
+  {
+    "id": "4.3-015",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.1"
+    ],
+    "services": [
+      "power-bi"
+    ],
+    "stem": "Brightspoke managers want to read reports and dashboards on their mobile devices while they are in the field. Which Power BI component is meant for this?",
+    "options": [
+      {
+        "text": "Power BI Desktop",
+        "correct": false,
+        "rationale": "Desktop is the Windows authoring application, so it isn't the mobile consumption tool."
+      },
+      {
+        "text": "Azure Event Hubs",
+        "correct": false,
+        "rationale": "Event Hubs ingests event data and doesn't display reports."
+      },
+      {
+        "text": "The Power BI phone app",
+        "correct": true,
+        "rationale": "It lets users open reports, dashboards and apps on a mobile device."
+      },
+      {
+        "text": "Azure Data Lake Storage Gen2",
+        "correct": false,
+        "rationale": "This is storage for data; it doesn't present reports to managers."
+      }
+    ],
+    "explanation": "Consume on a phone with the Power BI phone app."
+  },
+  {
+    "id": "4.3-016",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.1"
+    ],
+    "services": [
+      "power-bi-desktop"
+    ],
+    "stem": "Which statement about Power BI Desktop is correct?",
+    "options": [
+      {
+        "text": "It is a web page that runs only inside the Power BI service",
+        "correct": false,
+        "rationale": "Desktop is an installed application, not a web page in the service."
+      },
+      {
+        "text": "It is a Windows application used to build data models and reports",
+        "correct": true,
+        "rationale": "That's how the course describes Desktop."
+      },
+      {
+        "text": "It is a mobile app for reading dashboards on a phone",
+        "correct": false,
+        "rationale": "Reading on a phone is the job of the Power BI phone app."
+      },
+      {
+        "text": "It is a Fabric item that stores time-series event data",
+        "correct": false,
+        "rationale": "That describes an eventhouse, not Power BI Desktop."
+      }
+    ],
+    "explanation": "Desktop is the Windows authoring application."
+  },
+  {
+    "id": "4.3-017",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.1"
+    ],
+    "services": [
+      "power-bi-service"
+    ],
+    "stem": "A Brightspoke analyst edits a report directly in a web browser in the Power BI service. According to the course, how does this editing compare with working in Power BI Desktop?",
+    "options": [
+      {
+        "text": "It is identical to Desktop, so installing Desktop is never needed for any modeling task",
+        "correct": false,
+        "rationale": "The course describes service editing as limited compared with Desktop."
+      },
+      {
+        "text": "Basic modeling and report editing is possible in the service, but it is limited compared with Desktop",
+        "correct": true,
+        "rationale": "The course says the heavy lifting stays in Desktop."
+      },
+      {
+        "text": "It is impossible, because the service can only display reports",
+        "correct": false,
+        "rationale": "Basic editing is supported in the service."
+      },
+      {
+        "text": "It is possible only on the phone app, not in a browser",
+        "correct": false,
+        "rationale": "Browser editing exists; the phone app is for consuming."
+      }
+    ],
+    "explanation": "Basic modeling and editing in the service is limited compared with Desktop."
+  },
+  {
+    "id": "4.3-018",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.1"
+    ],
+    "services": [
+      "power-bi-service"
+    ],
+    "stem": "Which Power BI component can bundle related reports into dashboards and apps and share them with business users?",
+    "options": [
+      {
+        "text": "Power BI Desktop",
+        "correct": false,
+        "rationale": "Desktop is the authoring application; it isn't the cloud place where bundles are shared."
+      },
+      {
+        "text": "Azure IoT Hub",
+        "correct": false,
+        "rationale": "IoT Hub ingests device events and has nothing to do with sharing reports."
+      },
+      {
+        "text": "Azure Files",
+        "correct": false,
+        "rationale": "Azure Files shares files over network protocols, not Power BI dashboards or apps."
+      },
+      {
+        "text": "The Power BI service",
+        "correct": true,
+        "rationale": "It publishes reports and can group them into dashboards and apps and share them."
+      }
+    ],
+    "explanation": "Sharing and bundling happen in the Power BI service."
+  },
+  {
+    "id": "4.3-019",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.1"
+    ],
+    "services": [
+      "power-bi"
+    ],
+    "stem": "Mei Lin wants help writing a DAX measure by describing it in plain language. Which Power BI capability can write DAX from a natural-language description?",
+    "options": [
+      {
+        "text": "Copilot in Power BI",
+        "correct": true,
+        "rationale": "It can write DAX from a natural-language description."
+      },
+      {
+        "text": "The key influencers visual",
+        "correct": false,
+        "rationale": "This visual shows which factors drive a metric; it doesn't write formulas."
+      },
+      {
+        "text": "The decomposition tree visual",
+        "correct": false,
+        "rationale": "This visual drills down into contributors; it doesn't create measures."
+      },
+      {
+        "text": "The card visual",
+        "correct": false,
+        "rationale": "A card displays one figure and doesn't write formulas."
+      }
+    ],
+    "explanation": "Copilot in Power BI can write DAX, summarize reports and create report pages."
+  },
+  {
+    "id": "4.3-020",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.1"
+    ],
+    "services": [
+      "power-bi"
+    ],
+    "stem": "Brightspoke wants a text summary of what a chart shows that updates automatically as the underlying data changes. Which Power BI feature generates this?",
+    "options": [
+      {
+        "text": "The key influencers visual",
+        "correct": false,
+        "rationale": "This identifies drivers of a metric rather than writing a running text summary."
+      },
+      {
+        "text": "A table visual",
+        "correct": false,
+        "rationale": "A table shows rows of values and doesn't write a summary."
+      },
+      {
+        "text": "Smart narrative",
+        "correct": true,
+        "rationale": "It creates a text summary of what the data shows and updates as the data changes."
+      },
+      {
+        "text": "A scatter plot visual",
+        "correct": false,
+        "rationale": "A scatter plot shows relationships between two measures and doesn't generate text."
+      }
+    ],
+    "explanation": "Smart narrative (the Narrative visual) writes a summary that tracks the data."
+  },
+  {
+    "id": "4.3-021",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.1"
+    ],
+    "services": [
+      "power-bi"
+    ],
+    "stem": "Which Power BI visual, the one that lets users type questions in plain language, is being retired in February 2027?",
+    "options": [
+      {
+        "text": "The Key influencers visual",
+        "correct": false,
+        "rationale": "This visual isn't named as being retired."
+      },
+      {
+        "text": "The Decomposition tree",
+        "correct": false,
+        "rationale": "This visual isn't named as being retired."
+      },
+      {
+        "text": "The Card visual",
+        "correct": false,
+        "rationale": "The card is one of the basic visuals and isn't being retired."
+      },
+      {
+        "text": "The Q&A visual",
+        "correct": true,
+        "rationale": "The course says Q&A is being retired in February 2027, with Copilot named as the recommended replacement."
+      }
+    ],
+    "explanation": "Q&A is being retired in February 2027.",
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-fundamentals-data-visualization/2-power-bi"
+    ]
+  },
+  {
+    "id": "4.3-022",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.1"
+    ],
+    "services": [
+      "power-bi"
+    ],
+    "stem": "As the course states it, what does Copilot in Power BI need in order to be used?",
+    "options": [
+      {
+        "text": "A workspace on a paid Fabric capacity (F2 or higher) or Power BI Premium capacity (P1 or higher), or a Fabric Copilot capacity",
+        "correct": true,
+        "rationale": "These are the capacity requirements the course lists."
+      },
+      {
+        "text": "Nothing: it works in any workspace with no capacity requirement, because Copilot is built into every license",
+        "correct": false,
+        "rationale": "The course states capacity prerequisites, so this is wrong."
+      },
+      {
+        "text": "Only an installed copy of Power BI Desktop on a Windows laptop",
+        "correct": false,
+        "rationale": "Copilot is available in both Desktop and the service, and the stated requirement is about capacity, not an install."
+      },
+      {
+        "text": "Only the Power BI phone app signed in with a work account",
+        "correct": false,
+        "rationale": "The phone app alone isn't the stated prerequisite; capacity is."
+      }
+    ],
+    "explanation": "The course ties Copilot in Power BI to a paid Fabric or Premium capacity, or a Fabric Copilot capacity.",
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-fundamentals-data-visualization/2-power-bi"
+    ]
+  },
+  {
+    "id": "4.3-023",
+    "groupId": "4.3",
+    "kind": "single",
+    "objectives": [
+      "4.3.1"
+    ],
+    "services": [
+      "onelake",
+      "microsoft-fabric"
+    ],
+    "stem": "Within Microsoft Fabric, a team shares Power BI reports and semantic models in a workspace next to data engineering items. Which storage backs the items in these workspaces?",
+    "options": [
+      {
+        "text": "Azure Files",
+        "correct": false,
+        "rationale": "Azure Files is a separate file share service and isn't the Fabric storage layer."
+      },
+      {
+        "text": "Azure Table storage",
+        "correct": false,
+        "rationale": "This is a NoSQL key-value store, not the storage behind Fabric workspaces."
+      },
+      {
+        "text": "OneLake",
+        "correct": true,
+        "rationale": "The course says Power BI content in Fabric lives in shared workspaces backed by OneLake."
+      },
+      {
+        "text": "A local disk on each analyst's computer",
+        "correct": false,
+        "rationale": "Fabric workspaces are shared and cloud-based, not stored on individual computers."
+      }
+    ],
+    "explanation": "OneLake backs Fabric workspace items, including Power BI content."
+  }
+]

@@ -1,0 +1,457 @@
+[
+  {
+    "en": "Azure Data Lake Storage Gen2",
+    "de": "Azure Data Lake Storage Gen2",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Azure Files",
+    "de": "Azure Files",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [
+      "Azure-Dateien",
+      "Azure Dateispeicher"
+    ],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Azure Databricks",
+    "de": "Azure Databricks",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Microsoft Fabric",
+    "de": "Microsoft Fabric",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Azure Stream Analytics",
+    "de": "Azure Stream Analytics",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Azure Event Hubs",
+    "de": "Azure Event Hubs",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Azure IoT Hub",
+    "de": "Azure IoT Hub",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Power BI",
+    "de": "Power BI",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Eventstream",
+    "de": "Eventstream",
+    "rule": "keep-en",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Eventhouse",
+    "de": "Eventhouse",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Real-Time Intelligence",
+    "de": "Real-Time Intelligence",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": "Training module titles translate it as \"Echtzeitintelligenz\".",
+    "kind": "product"
+  },
+  {
+    "en": "Real-Time hub",
+    "de": "Echtzeit-Hub",
+    "rule": "both",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Activator",
+    "de": "Activator",
+    "rule": "both",
+    "article": null,
+    "avoid": [
+      "Aktivierer"
+    ],
+    "note": "German pages also call it \"Aktivator\".",
+    "kind": "product"
+  },
+  {
+    "en": "Real-Time Dashboard",
+    "de": "Echtzeitdashboard",
+    "rule": "both",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "feature"
+  },
+  {
+    "en": "file format",
+    "de": "Dateiformat",
+    "rule": "official",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "data store",
+    "de": "Datenspeicher",
+    "rule": "official",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "database",
+    "de": "Datenbank",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "table",
+    "de": "Tabelle",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "query",
+    "de": "Abfrage",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "statement",
+    "de": "SQL-Anweisung",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "view",
+    "de": "Ansicht",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "Platform as a service (PaaS)",
+    "de": "PaaS (Platform-as-a-Service)",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "trigger",
+    "de": "Trigger",
+    "rule": "keep-en",
+    "article": "der",
+    "avoid": [
+      "Auslöser"
+    ],
+    "note": "The DP-900 module says \"gespeicherter Prozeduren und Trigger\".",
+    "kind": "concept"
+  },
+  {
+    "en": "file share",
+    "de": "Dateifreigabe",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "data lake",
+    "de": "Data Lake",
+    "rule": "keep-en",
+    "article": "der",
+    "avoid": [
+      "Datensee",
+      "Datenseen"
+    ],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "star schema",
+    "de": "Sternschema",
+    "rule": "official",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "fact table",
+    "de": "Faktentabelle",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "dimension table",
+    "de": "Dimensionstabelle",
+    "rule": "official",
+    "article": "die",
+    "avoid": [
+      "Bemaßungstabelle"
+    ],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "Apache Spark",
+    "de": "Apache Spark",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "batch processing",
+    "de": "Batchverarbeitung",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "stream processing",
+    "de": "Streamverarbeitung",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "streaming data",
+    "de": "Streamingdaten",
+    "rule": "official",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "event",
+    "de": "Ereignis",
+    "rule": "official",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "report",
+    "de": "Bericht",
+    "rule": "official",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "dashboard",
+    "de": "Dashboard",
+    "rule": "keep-en",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "visual",
+    "de": "Visual",
+    "rule": "keep-en",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "capacity",
+    "de": "Kapazität",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "objective",
+    "de": "Ziel",
+    "rule": "official",
+    "article": "das",
+    "avoid": [],
+    "note": "The study guide's word for the items inside each group. The app's objectives 1.1 to 4.3 are these.",
+    "kind": "exam-term"
+  },
+  {
+    "en": "module",
+    "de": "Modul",
+    "rule": "official",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "exam-term"
+  },
+  {
+    "en": "bike (Brightspoke e-bike)",
+    "de": "E-Bike",
+    "rule": "official",
+    "article": "das",
+    "avoid": [],
+    "note": "Brightspoke rents e-bikes: \"E-Bike\", plural \"E-Bikes\"; \"Rad\" where it reads better. Not \"Bike\" alone. The table name `bikes` stays.",
+    "kind": "ui"
+  },
+  {
+    "en": "media tier (Azure Files)",
+    "de": "Medienebene",
+    "rule": "official",
+    "article": "die",
+    "avoid": [
+      "Medienstufe"
+    ],
+    "note": "\"Medienebene SSD\", \"Medienebene HDD\".",
+    "kind": "concept"
+  },
+  {
+    "en": "item (Cosmos DB item, Fabric item)",
+    "de": "Element",
+    "rule": "official",
+    "article": "das",
+    "avoid": [],
+    "note": "Plural \"Elemente\". A Cosmos DB item and a Fabric item (lakehouse, warehouse …) are both \"Element\". Not \"Artikel\" or \"Gegenstand\".",
+    "kind": "concept"
+  },
+  {
+    "en": "latency",
+    "de": "Latenz",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": "\"im einstelligen Millisekundenbereich\" for single-digit millisecond.",
+    "kind": "concept"
+  },
+  {
+    "en": "snowflake schema",
+    "de": "Schneeflockenschema",
+    "rule": "official",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "Kusto Query Language (KQL)",
+    "de": "Kusto Query Language (KQL)",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": "\"die KQL-Datenbank\", \"das KQL-Abfrageset\".",
+    "kind": "concept"
+  },
+  {
+    "en": "Spark Structured Streaming",
+    "de": "Spark Structured Streaming",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": "Doc bodies keep the English name; some titles translate it.",
+    "kind": "feature"
+  },
+  {
+    "en": "Stream Analytics job (input, output)",
+    "de": "Stream Analytics-Auftrag",
+    "rule": "official",
+    "article": "der",
+    "avoid": [],
+    "note": "A job has an \"Eingabe\" (input) and an \"Ausgabe\" (output).",
+    "kind": "concept"
+  },
+  {
+    "en": "refresh (data refresh)",
+    "de": "Aktualisierung",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": "\"Aktualisierungen planen\", \"Aktualisierungszeitplan\".",
+    "kind": "concept"
+  },
+  {
+    "en": "app (Power BI app)",
+    "de": "App",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": "The docs now say \"Arbeitsbereichs-App\"; the DP-900 module says \"App\".",
+    "kind": "feature"
+  }
+]

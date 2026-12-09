@@ -1,0 +1,542 @@
+[
+ {
+  "en": "Kusto Query Language (KQL) / KQL database / KQL queryset",
+  "id": "kql",
+  "findings": [
+   {
+    "de": "Kusto Query Language (KQL)",
+    "url": "https://learn.microsoft.com/de-de/kusto/query/",
+    "quote": "Kusto Query Language (KQL) ist ein leistungsfähiges Tool zum Untersuchen Ihrer Daten und zum Ermitteln von Mustern, zur Identifizierung von Anomalien und Ausreißern",
+    "sourceRank": 3
+   },
+   {
+    "de": "Kusto-Abfragesprache",
+    "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/create-database",
+    "quote": "Sobald Ihre KQL-Datenbank Daten enthält, können Sie diese mithilfe der Kusto-Abfragesprache in einem KQL-Abfrageset abfragen.",
+    "sourceRank": 3
+   },
+   {
+    "de": "KQL-Datenbank / KQL-Abfrageset",
+    "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/create-database",
+    "quote": "In diesem Artikel erfahren Sie, wie Sie eine neue KQL-Datenbank erstellen.",
+    "sourceRank": 3
+   },
+   {
+    "de": "KQL – Kusto Query Language",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/3-explore-common-elements",
+    "quote": "Eventhouse (eine Datenbank, die für Zeitreihen- und Ereignisdaten optimiert ist, abgefragt mit KQL – Kusto Query Language, eine Abfragesprache für schnelle Protokoll- und Telemetrieanalyse)",
+    "sourceRank": 4
+   },
+   {
+    "de": "KQL (Neuter) / Kusto-Abfragesprache (Feminine)",
+    "url": "https://download.microsoft.com/download/b/2/d/b2db7a7c-8d33-47f3-b2c1-ee5e6445cf45/MicrosoftTermCollection.zip (GERMAN.tbx)",
+    "quote": "Terminology collection: 'Kusto Query Language' -> 'KQL' (Neuter), 'Kusto' , 'Kusto-Abfragesprache' (Feminine)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "keep-en",
+  "article": "die",
+  "plural": "KQL-Datenbanken",
+  "suggested": "Kusto Query Language (KQL); die KQL-Datenbank; das KQL-Abfrageset",
+  "confidence": "medium",
+  "note": "KQL and Kusto Query Language stay English; 'Kusto-Abfragesprache' also used in prose. 'KQL-Abfrageset' (docs) vs 'KQL-Abfragesatz' (kusto page, machine variant). 'die KQL-Datenbank' (Datenbank feminine), 'das KQL-Abfrageset'."
+ },
+ {
+  "en": "Spark Structured Streaming",
+  "id": "spark-structured-streaming",
+  "findings": [
+   {
+    "de": "Spark Structured Streaming",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/5-spark-streaming",
+    "quote": "Spark Structured Streaming ist eine in Spark integrierte Bibliothek, die das Arbeiten mit Streamingdaten vereinfacht.",
+    "sourceRank": 4
+   },
+   {
+    "de": "Spark Structured Streaming",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/3-explore-common-elements",
+    "quote": "Spark Structured Streaming: Eine Open-Source-Bibliothek, mit der Sie komplexe Streaminglösungen für Apache Spark-basierte Dienste entwickeln können",
+    "sourceRank": 4
+   },
+   {
+    "de": "strukturiertes Apache Spark-Streaming",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/",
+    "quote": "Beschreiben der Features und Funktionen des strukturierten Apache Spark-Streamings in Azure",
+    "sourceRank": 4
+   },
+   {
+    "de": "Strukturiertes Streaming",
+    "url": "https://learn.microsoft.com/de-de/azure/databricks/structured-streaming/concepts",
+    "quote": "Apache Spark Structured Streaming ermöglicht es Ihnen, Streaming-Anwendungen und Pipelines mit denselben Spark-APIs zu erstellen",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "unclear",
+  "article": null,
+  "plural": null,
+  "suggested": "Spark Structured Streaming (English in body text); 'strukturiertes Spark-Streaming' only as module title wording",
+  "confidence": "medium",
+  "note": "Unit title and learning objective use the machine-translated 'strukturiertes Apache Spark-Streaming'; unit body and Databricks docs keep English. Not in terminology collection."
+ },
+ {
+  "en": "Stream Analytics job / input / output",
+  "id": "azure-stream-analytics",
+  "findings": [
+   {
+    "de": "Stream Analytics-Auftrag",
+    "url": "https://learn.microsoft.com/de-de/azure/stream-analytics/stream-analytics-introduction",
+    "quote": "Die Eingabe für den Stream Analytics-Auftrag kann auch statische oder langsam veränderliche Verweisdaten von Azure Blob Storage oder SQL-Datenbank enthalten",
+    "sourceRank": 3
+   },
+   {
+    "de": "Stream Analytics-Job",
+    "url": "https://learn.microsoft.com/de-de/azure/stream-analytics/stream-analytics-introduction",
+    "quote": "Sie können einen Stream Analytics-Job erstellen, der eine Verbindung mit Azure Event Hubs und Azure IoT Hub für die Datenaufnahme im Streaming-Modus herstellt",
+    "sourceRank": 3
+   },
+   {
+    "de": "Eingabe / Ausgabe",
+    "url": "https://learn.microsoft.com/de-de/azure/stream-analytics/stream-analytics-introduction",
+    "quote": "Sie können die Ausgabe eines Stream Analytics-Auftrags an viele Speichersysteme leiten, z. B. Azure Blob Storage, Azure SQL-Datenbank, Azure Data Lake Storage und Azure Cosmos DB.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Streamingaufträge / Ausgabe",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/3-explore-common-elements",
+    "quote": "Azure Stream Analytics: Eine Plattform-as-a-Service-Lösung (PaaS), mit der Sie Streamingaufträge definieren, die Daten aus einer Streamingquelle aufnehmen, eine perpetual-Abfrage anwenden und die Ergebnisse in eine Ausgabe schreiben.",
+    "sourceRank": 4
+   },
+   {
+    "de": "Auftrag (Masculine) / Job (Masculine); Eingabe; Ausgabe (Feminine)",
+    "url": "https://download.microsoft.com/download/b/2/d/b2db7a7c-8d33-47f3-b2c1-ee5e6445cf45/MicrosoftTermCollection.zip (GERMAN.tbx)",
+    "quote": "Terminology collection: 'job' -> 'Auftrag' (Masculine) and 'Job' (Masculine); 'input' -> 'Eingabe'; 'output' -> 'Ausgabe' (Feminine)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "keep-en",
+  "article": null,
+  "plural": null,
+  "suggested": "Azure Stream Analytics (keep-en); der Stream Analytics-Auftrag; die Eingabe; die Ausgabe",
+  "confidence": "medium",
+  "note": "Product name stays English. 'Auftrag' dominant (also module); 'Job' once in same article. Compound with hyphen: 'Stream Analytics-Auftrag'."
+ },
+ {
+  "en": "Activator (Fabric Activator) / rule / alert",
+  "id": "fabric-activator",
+  "findings": [
+   {
+    "de": "Fabric Aktivator",
+    "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/data-activator/activator-introduction",
+    "quote": "Fabric Aktivator ist ein Ereigniserkennungsmodul ohne Code, das Datenströme in automatisierte Aktionen transformiert.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Aktivator",
+    "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/data-activator/activator-introduction",
+    "quote": "Aktivator ist das Ereigniserkennungs- und Regelmodul im Mittelpunkt des Fabric Real-Time Intelligence-Stapels.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Regeln",
+    "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/data-activator/activator-introduction",
+    "quote": "Regeln definieren die Bedingungen, die Sie für Ihre Objekte erkennen möchten, und die Aktionen, die ausgeführt werden sollen, wenn diese Bedingungen erfüllt sind.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Warnungen",
+    "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/data-activator/activator-introduction",
+    "quote": "Diese Funktionen helfen, Warnungsspam und Überauslösung zu verhindern.",
+    "sourceRank": 3
+   },
+   {
+    "de": "aktivator / Aktiviererwarnungen",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/3-explore-common-elements",
+    "quote": "aktivator (um automatisierte Aktionen auszulösen, wenn Streamingdaten definierte Bedingungen erfüllen)",
+    "sourceRank": 4
+   },
+   {
+    "de": "Aktiviererwarnungen",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/4-fabric-real-time-intelligence",
+    "quote": "Anschließend können Sie die Einblicke in Aktionen umwandeln, indem Sie Aktiviererwarnungen einrichten, um in Echtzeit zu reagieren.",
+    "sourceRank": 4
+   }
+  ],
+  "rule": "official",
+  "article": "der",
+  "plural": null,
+  "suggested": "Aktivator (Fabric Aktivator); die Regel; die Warnung",
+  "confidence": "medium",
+  "note": "Item is translated 'Aktivator' (der) in docs; module unit shows lowercase 'aktivator' and 'Aktiviererwarnungen' (machine glitches). Rule = Regel (TBX), alert = Warnung. Rule fires = 'wird ausgelöst', actions = Aktionen. English 'Activator' absent in de-de text."
+ },
+ {
+  "en": "Copilot in Power BI",
+  "id": "copilot-power-bi",
+  "findings": [
+   {
+    "de": "Copilot in Power BI",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/2-power-bi",
+    "quote": "Copilot in Power BI",
+    "sourceRank": 4
+   },
+   {
+    "de": "Copilot für Power BI",
+    "url": "https://learn.microsoft.com/de-de/power-bi/create-reports/copilot-introduction",
+    "quote": "In Power BI hilft Ihnen Copilot, generative KI zu nutzen, um das Beste aus Ihren Daten herauszuholen.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Copilot (Masculine)",
+    "url": "https://download.microsoft.com/download/b/2/d/b2db7a7c-8d33-47f3-b2c1-ee5e6445cf45/MicrosoftTermCollection.zip (GERMAN.tbx)",
+    "quote": "Terminology collection: 'Copilot' -> 'Copilot' (Masculine)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "keep-en",
+  "article": "der",
+  "plural": null,
+  "suggested": "Copilot in Power BI (nicht übersetzt)",
+  "confidence": "high",
+  "note": "Name not translated. Both 'Copilot in Power BI' (module) and 'Copilot für Power BI' (docs) occur."
+ },
+ {
+  "en": "key influencers visual",
+  "id": "key-influencers",
+  "findings": [
+   {
+    "de": "Wichtige Einflussfaktoren",
+    "url": "https://learn.microsoft.com/de-de/power-bi/visuals/power-bi-visualization-influencers",
+    "quote": "Wann empfiehlt sich die Verwendung des Visuals „Wichtige Einflussfaktoren“?",
+    "sourceRank": 3
+   },
+   {
+    "de": "Schlüssel-Influencer",
+    "url": "https://learn.microsoft.com/de-de/power-bi/visuals/power-bi-visualization-influencers",
+    "quote": "Die Schlüssel-Influencer-Visualisierung hilft Ihnen, die Faktoren zu verstehen, die eine Metrik beeinflussen, die Sie interessiert.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Wichtige Influencer",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/4-data-visualizations",
+    "quote": "Wichtige Influencer: Identifiziert, welche Faktoren am stärksten eine ausgewählte Metrik steuern und Ergebnisse als interaktives Visuelles anzeigen.",
+    "sourceRank": 4
+   },
+   {
+    "de": "Schlüsselvisualisierungen für Einflussfaktoren",
+    "url": "https://learn.microsoft.com/de-de/power-bi/visuals/power-bi-visualization-influencers",
+    "quote": "Tutorial zu Schlüsselvisualisierungen für Einflussfaktoren - Power BI",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "unclear",
+  "article": null,
+  "plural": null,
+  "suggested": "Visual „Wichtige Einflussfaktoren“ (key influencers)",
+  "confidence": "low",
+  "note": "At least four wordings on the same pages. 'Wichtige Einflussfaktoren' is the visual name in the pane heading; 'Wichtige Influencer' in the module. Not in terminology collection."
+ },
+ {
+  "en": "decomposition tree visual",
+  "id": "decomposition-tree",
+  "findings": [
+   {
+    "de": "Zerlegungsbaum",
+    "url": "https://learn.microsoft.com/de-de/power-bi/visuals/power-bi-visualization-decomposition-tree",
+    "quote": "Mit dem Zerlegungsbaumvisual in Power BI können Sie Daten über mehrere Dimensionen hinweg visualisieren.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Dekompositionsbaum",
+    "url": "https://learn.microsoft.com/de-de/power-bi/visuals/power-bi-visualization-decomposition-tree",
+    "quote": "Wählen Sie im Bereich Visualisierungen das Symbol für den Dekompositionsbaum aus.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Analysebaum",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/4-data-visualizations",
+    "quote": "Analysebaum: Ermöglicht interaktive Drilldowns über mehrere Dimensionen hinweg, um zu identifizieren, was zu einem Wert beiträgt.",
+    "sourceRank": 4
+   },
+   {
+    "de": "Analysebaum (Masculine)",
+    "url": "https://download.microsoft.com/download/b/2/d/b2db7a7c-8d33-47f3-b2c1-ee5e6445cf45/MicrosoftTermCollection.zip (GERMAN.tbx)",
+    "quote": "Terminology collection: 'decomposition tree' -> 'Analysebaum' (Masculine)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "official",
+  "article": "der",
+  "plural": "Analysebäume",
+  "suggested": "Analysebaum",
+  "confidence": "medium",
+  "note": "Terminology collection and the DP-900 module agree on 'Analysebaum'; the docs page mixes Zerlegungsbaum/Dekompositionsbaum (machine-translated). Chosen as rank 2 + module."
+ },
+ {
+  "en": "Q&A visual / Q&A feature",
+  "id": "power-bi-qna",
+  "findings": [
+   {
+    "de": "Q&A-Visual",
+    "url": "https://learn.microsoft.com/de-de/power-bi/visuals/power-bi-visualization-q-and-a",
+    "quote": "Das visuelle Q&A ermöglicht es Benutzern, Fragen in natürlicher Sprache zu stellen und Antworten in visueller Form zu erhalten.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Q&A-Visualisierung",
+    "url": "https://learn.microsoft.com/de-de/power-bi/visuals/power-bi-visualization-q-and-a",
+    "quote": "Erstellen einer Q&A-Visualisierung in einem Bericht - Power BI",
+    "sourceRank": 3
+   },
+   {
+    "de": "F&A-Visual",
+    "url": "https://learn.microsoft.com/de-de/power-bi/visuals/power-bi-visualization-q-and-a",
+    "quote": "Screenshot der Demonstration, die zeigt, wie sie das visuelle F&A-Element in Power BI verwenden.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Q&A-Visual (retiring)",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/4-data-visualizations",
+    "quote": "Copilot ist der empfohlene Ersatz für das Q&A-Visual, das im Februar 2027 eingestellt wird.",
+    "sourceRank": 4
+   },
+   {
+    "de": "Q&A / Fragen und Antworten / F&A",
+    "url": "https://download.microsoft.com/download/b/2/d/b2db7a7c-8d33-47f3-b2c1-ee5e6445cf45/MicrosoftTermCollection.zip (GERMAN.tbx)",
+    "quote": "Terminology collection lists 'Q&A' (Other), 'Fragen und Antworten' (Feminine) and 'F&A' (Feminine) for 'Q&A'",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "keep-en",
+  "article": "das",
+  "plural": null,
+  "suggested": "Q&A-Visual",
+  "confidence": "medium",
+  "note": "Q&A stays; 'F&A' is a machine-translation glitch in screenshot alt text. Retirement Feb 2027 stated in module and docs ('Q&A-Erfahrungen werden im Februar 2027 beendet')."
+ },
+ {
+  "en": "drill down / drill through",
+  "id": "drill",
+  "findings": [
+   {
+    "de": "Drilldown",
+    "url": "https://learn.microsoft.com/de-de/power-bi/explore-reports/end-user-drill",
+    "quote": "Drilldown funktioniert bei Visualisierungen, die auf einer Hierarchie basieren",
+    "sourceRank": 3
+   },
+   {
+    "de": "Drillmodus / Drillup",
+    "url": "https://learn.microsoft.com/de-de/power-bi/explore-reports/end-user-drill",
+    "quote": "Im Drillmodus können Sie ein visuelles Element auf verschiedenen Detailebenen erkunden.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Drillthrough",
+    "url": "https://learn.microsoft.com/de-de/power-bi/explore-reports/end-user-drill",
+    "quote": "Drillthrough führt Sie zu einer anderen Berichtsseite, die nach Ihrer Auswahl gefiltert ist.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Drilldown ausführen / Drillthrough (Masculine)",
+    "url": "https://download.microsoft.com/download/b/2/d/b2db7a7c-8d33-47f3-b2c1-ee5e6445cf45/MicrosoftTermCollection.zip (GERMAN.tbx)",
+    "quote": "Terminology collection: 'drill down' -> 'Drilldown ausführen'; 'drill through' -> 'Drillthrough' (Masculine)",
+    "sourceRank": 2
+   },
+   {
+    "de": "Drilldown",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/3-data-modeling",
+    "quote": "Wenn Sie den Gesamtumsatz nach Jahr anzeigen und dann einen Drilldown ausführen, um eine monatliche Aufschlüsselung anzuzeigen",
+    "sourceRank": 4
+   }
+  ],
+  "rule": "keep-en",
+  "article": "der",
+  "plural": null,
+  "suggested": "Drilldown (einen Drilldown ausführen); Drillthrough (ein Drillthrough); Drillup",
+  "confidence": "high",
+  "note": "Drill, Drilldown, Drillthrough, Drillup all kept English in compound form; 'der Drilldown'/'der Drillthrough'."
+ },
+ {
+  "en": "refresh (scheduled refresh of a semantic model)",
+  "id": "refresh",
+  "findings": [
+   {
+    "de": "Aktualisierung",
+    "url": "https://learn.microsoft.com/de-de/power-bi/connect-data/refresh-data",
+    "quote": "Wenn Sie Daten aktualisieren, muss Power BI die zugrunde liegenden Datenquellen abfragen, möglicherweise die Quelldaten in ein Semantikmodell laden",
+    "sourceRank": 3
+   },
+   {
+    "de": "Aktualisierungen planen",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/2-power-bi",
+    "quote": "Sie können den Dienst verwenden, um Aktualisierungen der Datenquellen zu planen, auf denen Ihre Berichte basieren, und um Berichte für andere Benutzer*innen zu teilen.",
+    "sourceRank": 4
+   },
+   {
+    "de": "Aktualisierungszeitplan",
+    "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/data-activator/activator-introduction",
+    "quote": "Ereignisse sind regelmäßige Beobachtungen basierend auf dem Aktualisierungszeitplan eines Power BI semantischen Modells (früher als Dataset bezeichnet).",
+    "sourceRank": 3
+   },
+   {
+    "de": "aktualisieren",
+    "url": "https://download.microsoft.com/download/b/2/d/b2db7a7c-8d33-47f3-b2c1-ee5e6445cf45/MicrosoftTermCollection.zip (GERMAN.tbx)",
+    "quote": "Terminology collection: 'refresh' -> 'aktualisieren'",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": "Aktualisierungen",
+  "suggested": "die (geplante) Aktualisierung; Aktualisierungszeitplan",
+  "confidence": "high",
+  "note": "'geplante Aktualisierung' not verbatim in fetched quotes; module says 'Aktualisierungen ... zu planen'. Direct Lake reframing = 'Framing' (module)."
+ },
+ {
+  "en": "publish (report from Power BI Desktop to the service)",
+  "id": "publish",
+  "findings": [
+   {
+    "de": "veröffentlichen",
+    "url": "https://learn.microsoft.com/de-de/power-bi/create-reports/desktop-upload-desktop-files",
+    "quote": "Wenn Sie eine Power BI Desktop-Datei für den Power BI-Dienst veröffentlichen, veröffentlichen Sie die Daten im Modell in Ihrem Power BI-Arbeitsbereich.",
+    "sourceRank": 3
+   },
+   {
+    "de": "im Power BI-Dienst veröffentlichen",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/2-power-bi",
+    "quote": "Nachdem Sie Datenmodelle und Berichte erstellt haben, können Sie sie im Power BI-Dienst veröffentlichen.",
+    "sourceRank": 4
+   },
+   {
+    "de": "veröffentlichen",
+    "url": "https://download.microsoft.com/download/b/2/d/b2db7a7c-8d33-47f3-b2c1-ee5e6445cf45/MicrosoftTermCollection.zip (GERMAN.tbx)",
+    "quote": "Terminology collection: 'publish' -> 'veröffentlichen'",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "official",
+  "article": null,
+  "plural": null,
+  "suggested": "veröffentlichen (Veröffentlichen-Schaltfläche)",
+  "confidence": "high",
+  "note": "Consistent."
+ },
+ {
+  "en": "app (Power BI app / workspace app)",
+  "id": "power-bi-app",
+  "findings": [
+   {
+    "de": "Arbeitsbereich-App / Arbeitsbereichs-App",
+    "url": "https://learn.microsoft.com/de-de/power-bi/collaborate-share/service-create-distribute-apps",
+    "quote": "Arbeitsbereichs-Apps sind das App-Erlebnis, das bisher weithin als Power BI-Apps bezeichnet wurde.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Workspace-App",
+    "url": "https://learn.microsoft.com/de-de/power-bi/collaborate-share/service-create-distribute-apps",
+    "quote": "können offizielle verpackte Inhalte erstellen und als Workspace-App an ein breites Publikum verteilen.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Apps",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/2-power-bi",
+    "quote": "Sie können auch Dashboards und Apps definieren, die verwandte Berichte an einem einzigen Ort bündeln, der einfach zu finden ist.",
+    "sourceRank": 4
+   },
+   {
+    "de": "App (Feminine)",
+    "url": "https://download.microsoft.com/download/b/2/d/b2db7a7c-8d33-47f3-b2c1-ee5e6445cf45/MicrosoftTermCollection.zip (GERMAN.tbx)",
+    "quote": "Terminology collection: 'app' -> 'App' (Feminine)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": "Apps",
+  "suggested": "die App (Power BI-App / Arbeitsbereichs-App)",
+  "confidence": "medium",
+  "note": "Page says 'Arbeitsbereichs-App' mostly, with 'Workspace-App' and 'Arbeitsbereich-App' also seen. Exam-level term is just 'App' (module)."
+ },
+ {
+  "en": "import mode / DirectQuery / Direct Lake (storage modes)",
+  "id": "storage-modes",
+  "findings": [
+   {
+    "de": "Speichermodus",
+    "url": "https://learn.microsoft.com/de-de/power-bi/transform-model/desktop-storage-mode",
+    "quote": "In Power BI-Semantikmodellen hängt der Speichermodus einer Tabelle von der Datenquelle ab.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Importmodus",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/3-data-modeling",
+    "quote": "Wenn Sie Daten in ein semantisches Modell (Importmodus) importieren, speichert Power BI sie mithilfe der VertiPaq-Engine in einem effizienten speicherinternen Spaltenspeicher.",
+    "sourceRank": 4
+   },
+   {
+    "de": "Direct Lake-Modus / Direct Lake-Speichermodus",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/2-power-bi",
+    "quote": "Direct Lake-Modus: Ein Speichermodus, der Daten direkt aus Delta-Tabellen in OneLake in den Speicher lädt",
+    "sourceRank": 4
+   },
+   {
+    "de": "DirectQuery-Modus",
+    "url": "https://learn.microsoft.com/de-de/power-bi/transform-model/desktop-storage-mode",
+    "quote": "Berichtsabfragen, die auf der Tabelle Sales basieren, werden im DirectQuery-Modus ausgeführt.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Importieren / Direkter See auf OneLake",
+    "url": "https://learn.microsoft.com/de-de/power-bi/transform-model/desktop-storage-mode",
+    "quote": "Direkter See auf OneLake",
+    "sourceRank": 3
+   },
+   {
+    "de": "DirectQuery; Direct Lake; Speichermodus (Masculine)",
+    "url": "https://download.microsoft.com/download/b/2/d/b2db7a7c-8d33-47f3-b2c1-ee5e6445cf45/MicrosoftTermCollection.zip (GERMAN.tbx)",
+    "quote": "Terminology collection: 'DirectQuery' (Other), 'Direct Lake' (NotSelected), 'storage mode' -> 'Speichermodus' (Masculine)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "keep-en",
+  "article": "der",
+  "plural": null,
+  "suggested": "Importmodus; DirectQuery; Direct Lake (Direct Lake-Modus); der Speichermodus",
+  "confidence": "medium",
+  "note": "DirectQuery and Direct Lake stay English. Storage-mode table header says 'Importieren' and machine-translated 'Direkter See auf OneLake' (Direct Lake on OneLake) -- inconsistent."
+ },
+ {
+  "en": "date table / time intelligence",
+  "id": "date-table",
+  "findings": [
+   {
+    "de": "Datumstabelle",
+    "url": "https://learn.microsoft.com/de-de/power-bi/transform-model/desktop-date-tables",
+    "quote": "In Power BI Desktop können Sie festlegen, welche Tabelle für Ihr Modell als Datumstabelle verwendet werden soll.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Zeitintelligenz",
+    "url": "https://learn.microsoft.com/de-de/power-bi/transform-model/desktop-time-intelligence",
+    "quote": "Erfahren Sie, wie Sie Zeitintelligenz verwenden, um zeitbasierte Berechnungen zu implementieren.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Zeitdimension",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/3-data-modeling",
+    "quote": "Die meisten analytischen Modelle enthalten eine Zeitdimension, sodass Sie Measures über Zeiträume hinweg aggregieren können.",
+    "sourceRank": 4
+   },
+   {
+    "de": "Zeitintelligenz (Feminine)",
+    "url": "https://download.microsoft.com/download/b/2/d/b2db7a7c-8d33-47f3-b2c1-ee5e6445cf45/MicrosoftTermCollection.zip (GERMAN.tbx)",
+    "quote": "Terminology collection: 'time intelligence' -> 'Zeitintelligenz' (Feminine)",
+    "sourceRank": 2
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": "Datumstabellen",
+  "suggested": "die Datumstabelle; die Zeitintelligenz",
+  "confidence": "high",
+  "note": "Module uses 'Zeitdimension' for the time dimension; 'Datumstabelle' is the Power BI feature."
+ }
+]

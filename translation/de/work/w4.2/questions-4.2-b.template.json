@@ -1,0 +1,681 @@
+[
+  {
+    "stem": "Which language is used to query event data stored in a Fabric eventhouse?",
+    "options": [
+      {
+        "text": "Data Analysis Expressions (DAX)",
+        "rationale": "DAX is the formula language for Power BI measures, not the language for querying an eventhouse."
+      },
+      {
+        "text": "Cassandra Query Language (CQL), the language of Cassandra tables",
+        "rationale": "CQL belongs to Cassandra databases, not to eventhouses."
+      },
+      {
+        "text": "Kusto Query Language (KQL)",
+        "rationale": "KQL is built for fast analysis of log and telemetry data and is used with eventhouses."
+      },
+      {
+        "text": "Gremlin, the graph traversal language",
+        "rationale": "Gremlin is for graph traversal and isn't used to query an eventhouse."
+      }
+    ],
+    "explanation": "An eventhouse is queried with KQL.",
+    "id": "4.2-024",
+    "srcHash": "696f3b63"
+  },
+  {
+    "stem": "Which two statements describe stream processing? Each correct answer presents part of the solution. (Select TWO.)",
+    "options": [
+      {
+        "text": "Latency is typically a few hours",
+        "rationale": "A few hours is the typical latency of batch."
+      },
+      {
+        "text": "It typically works on the latest data or a rolling window",
+        "rationale": "Streams are usually analyzed over recent events or windows such as the last 30 seconds."
+      },
+      {
+        "text": "It typically waits until the whole dataset is available",
+        "rationale": "Waiting for the whole dataset is a batch trait."
+      },
+      {
+        "text": "It is typically used for complex analytics over a large dataset",
+        "rationale": "Complex analytics over large datasets is the typical batch workload; streaming favors simple aggregates."
+      },
+      {
+        "text": "Latency is typically seconds or milliseconds",
+        "rationale": "Data is processed almost immediately after it arrives."
+      }
+    ],
+    "explanation": "Streaming means low latency and a recent-data scope. The other options describe batch.",
+    "id": "4.2-025",
+    "srcHash": "42d1a232"
+  },
+  {
+    "stem": "Which two statements describe batch processing? Each correct answer presents part of the solution. (Select TWO.)",
+    "options": [
+      {
+        "text": "It reacts to each individual event within milliseconds",
+        "rationale": "Instant per-event reaction belongs to streaming."
+      },
+      {
+        "text": "It can process all the data in the dataset in one run",
+        "rationale": "Whole-dataset scope is a defining batch trait."
+      },
+      {
+        "text": "It is suited to large datasets and complex analytics",
+        "rationale": "Batch handles large volumes and complex calculations efficiently."
+      },
+      {
+        "text": "It is limited to a rolling window of recent data",
+        "rationale": "A rolling window is how streaming usually sees data."
+      },
+      {
+        "text": "It is aimed at individual records or micro batches of a few records",
+        "rationale": "Individual records and micro batches are the streaming data size."
+      }
+    ],
+    "explanation": "Batch means whole dataset, large volume, complex analysis and a delay.",
+    "id": "4.2-026",
+    "srcHash": "353c1a15"
+  },
+  {
+    "stem": "Which two Azure services can act as the streaming source that feeds events into a stream-processing solution? Each correct answer presents a complete solution. (Select TWO.)",
+    "options": [
+      {
+        "text": "Azure IoT Hub",
+        "rationale": "It ingests event data from IoT devices."
+      },
+      {
+        "text": "Fabric Activator",
+        "rationale": "Activator acts on events; it isn't where events are first captured."
+      },
+      {
+        "text": "Azure Stream Analytics",
+        "rationale": "Stream Analytics processes events from a source; it isn't itself the source."
+      },
+      {
+        "text": "Fabric Real-Time Dashboards",
+        "rationale": "Dashboards display results; they are an output."
+      },
+      {
+        "text": "Azure Event Hubs",
+        "rationale": "It ingests high volumes of event data."
+      }
+    ],
+    "explanation": "Event Hubs and IoT Hub are the sources named in the lesson. The others process, display or act.",
+    "id": "4.2-027",
+    "srcHash": "f168f57a"
+  },
+  {
+    "stem": "Which two items can receive the results of a stream-processing job as a sink? Each correct answer presents a complete solution. (Select TWO.)",
+    "options": [
+      {
+        "text": "The perpetual query that processes the events",
+        "rationale": "The query is the processing step between source and sink."
+      },
+      {
+        "text": "The bike that produced the telemetry event",
+        "rationale": "The producing device is the origin of the event, not a destination for results."
+      },
+      {
+        "text": "Azure Data Lake Storage Gen2, to keep results as files",
+        "rationale": "Data lake storage can hold the results as files."
+      },
+      {
+        "text": "The input queue that feeds incoming events to the job",
+        "rationale": "An input queue is a source; a queue is a sink only when it receives processed results."
+      },
+      {
+        "text": "Microsoft Power BI, for a real-time visual",
+        "rationale": "Power BI is a sink for real-time visualizations in reports and dashboards."
+      }
+    ],
+    "explanation": "Sinks are output destinations such as files, tables, queues and live dashboards.",
+    "id": "4.2-028",
+    "srcHash": "2866ba13"
+  },
+  {
+    "stem": "Brightspoke wants to ingest bike telemetry, store it for fast KQL queries and send an alert when a bike's battery is low, all inside Microsoft Fabric Real-Time Intelligence. Which three items should be used? Each correct answer presents part of the solution. (Select THREE.)",
+    "options": [
+      {
+        "text": "Azure Database for MySQL",
+        "rationale": "A relational database isn't one of the Real-Time Intelligence items."
+      },
+      {
+        "text": "Power BI Desktop",
+        "rationale": "Desktop is a Windows tool for building reports, not an ingest, store or alert step."
+      },
+      {
+        "text": "Azure Files",
+        "rationale": "This is a file share service and plays no part in a streaming pipeline."
+      },
+      {
+        "text": "Activator",
+        "rationale": "It triggers the alert when the condition is met."
+      },
+      {
+        "text": "Eventstream",
+        "rationale": "It ingests and routes the telemetry."
+      },
+      {
+        "text": "Eventhouse",
+        "rationale": "It stores the events for KQL queries."
+      }
+    ],
+    "explanation": "Ingest with an eventstream, store and query with an eventhouse, act with Activator.",
+    "id": "4.2-029",
+    "srcHash": "1eb41c00"
+  },
+  {
+    "stem": "On which two services can Spark Structured Streaming be used? Each correct answer presents a complete solution. (Select TWO.)",
+    "options": [
+      {
+        "text": "Microsoft Fabric",
+        "rationale": "Fabric includes Apache Spark and supports Structured Streaming."
+      },
+      {
+        "text": "Azure Table storage",
+        "rationale": "This is a NoSQL key-value store, not a Spark engine."
+      },
+      {
+        "text": "Azure SQL Database",
+        "rationale": "A relational database service isn't a Spark platform."
+      },
+      {
+        "text": "Azure Databricks",
+        "rationale": "It's a Spark-based service with Structured Streaming support."
+      },
+      {
+        "text": "Azure Files",
+        "rationale": "A file share service doesn't run Spark."
+      }
+    ],
+    "explanation": "Structured Streaming is available on Spark-based services: Azure Databricks and Microsoft Fabric.",
+    "id": "4.2-030",
+    "srcHash": "5b47e129"
+  },
+  {
+    "stem": "Which two Brightspoke tasks are best handled by stream processing? Each correct answer presents part of the solution. (Select TWO.)",
+    "options": [
+      {
+        "text": "Work out the average rides per station over the whole month",
+        "rationale": "This needs the entire month's dataset, which is batch."
+      },
+      {
+        "text": "Compare revenue per plan for September with August",
+        "rationale": "It needs complete data for two months and no urgency, which is batch."
+      },
+      {
+        "text": "Rebuild the star schema in the warehouse every night",
+        "rationale": "A scheduled load of all the previous day's data is batch."
+      },
+      {
+        "text": "Show a continuously updated average battery level for the last five minutes",
+        "rationale": "A rolling-window aggregate is a typical streaming calculation."
+      },
+      {
+        "text": "Raise an alert the moment a dock reports it is full",
+        "rationale": "This is a time-critical, per-event reaction."
+      }
+    ],
+    "explanation": "Streaming handles instant reactions and simple rolling calculations; batch handles whole-dataset summaries.",
+    "id": "4.2-031",
+    "srcHash": "adae3230"
+  },
+  {
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "statements": [
+      {
+        "text": "A batch can be run on a schedule, after a certain amount of data has arrived, or when another event occurs.",
+        "rationale": "The designer decides when a batch runs."
+      },
+      {
+        "text": "Stream processing typically produces results within seconds or milliseconds.",
+        "rationale": "Each event is handled as it arrives."
+      },
+      {
+        "text": "A batch run always has to start at midnight.",
+        "rationale": "Midnight is only one option; timing is up to the designer."
+      }
+    ],
+    "explanation": "Batch timing is flexible but delayed; streaming results come almost at once.",
+    "id": "4.2-032",
+    "srcHash": "bb2b099f"
+  },
+  {
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "statements": [
+      {
+        "text": "An eventstream is the Real-Time Intelligence item that stores event data for KQL queries.",
+        "rationale": "An eventhouse stores the data; an eventstream ingests, routes and transforms it."
+      },
+      {
+        "text": "An eventhouse is a database optimized for time-series and event data.",
+        "rationale": "That is its role in Real-Time Intelligence."
+      },
+      {
+        "text": "Activator can trigger an automated action when streaming data meets a condition.",
+        "rationale": "That is Activator's job."
+      }
+    ],
+    "explanation": "Eventstream moves data, eventhouse stores it, Activator acts.",
+    "id": "4.2-033",
+    "srcHash": "fc0eef4b"
+  },
+  {
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "statements": [
+      {
+        "text": "Azure IoT Hub is optimized for event data from Internet-of-things devices.",
+        "rationale": "That is how it differs from Event Hubs."
+      },
+      {
+        "text": "Azure Event Hubs can be used as a sink to queue processed data for another step.",
+        "rationale": "The lesson lists Event Hubs as both a source and a sink."
+      },
+      {
+        "text": "Azure IoT Hub analyzes the telemetry and works out rolling averages.",
+        "rationale": "IoT Hub is a source, not a processing engine."
+      }
+    ],
+    "explanation": "Event Hubs and IoT Hub bring events in; neither one analyzes them.",
+    "id": "4.2-034",
+    "srcHash": "08ebed2f"
+  },
+  {
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "statements": [
+      {
+        "text": "Azure Stream Analytics is a platform as a service (PaaS) offering.",
+        "rationale": "Azure manages the service while you define the streaming jobs."
+      },
+      {
+        "text": "An Azure Stream Analytics job can't be used outside Microsoft Fabric.",
+        "rationale": "The course describes it as usable for standalone or hybrid scenarios outside Fabric."
+      },
+      {
+        "text": "An Azure Stream Analytics job applies a perpetual query to events from a streaming source.",
+        "rationale": "Source, perpetual query, output is the job's shape."
+      }
+    ],
+    "explanation": "Stream Analytics is a separate PaaS service for streaming jobs.",
+    "id": "4.2-035",
+    "srcHash": "f7841e0e"
+  },
+  {
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "statements": [
+      {
+        "text": "A streaming solution can save its results in an analytical store for historical analysis next to batch-processed data.",
+        "rationale": "This is the combined pattern the course describes."
+      },
+      {
+        "text": "A kappa architecture includes a separate batch layer.",
+        "rationale": "Kappa treats everything as a stream, with no separate batch layer."
+      },
+      {
+        "text": "Streaming technology can be used only when someone needs a live dashboard.",
+        "rationale": "It's often used just to capture data for batch processing later."
+      }
+    ],
+    "explanation": "Streams and batches are often combined, and kappa is the simpler stream-only alternative.",
+    "id": "4.2-036",
+    "srcHash": "9a7ff120"
+  },
+  {
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "statements": [
+      {
+        "text": "A bad record or a crash can stop an entire batch.",
+        "rationale": "Input has to be checked carefully before rerunning a batch."
+      },
+      {
+        "text": "Stream processing can total events over time windows, such as events per minute.",
+        "rationale": "Aggregates over windows are typical streaming calculations."
+      },
+      {
+        "text": "Batch processing is the better fit for a rolling 30-second average.",
+        "rationale": "A rolling window average is streaming; batch is for the whole dataset."
+      }
+    ],
+    "explanation": "Batch has failure and delay trade-offs; streaming handles windows.",
+    "id": "4.2-037",
+    "srcHash": "2013b411"
+  },
+  {
+    "stem": "Complete the sentence.",
+    "template": "Brightspoke's nightly job that summarizes yesterday's rides is {{1}} processing. It typically has a latency of {{2}} and can work on {{3}}.",
+    "blanks": [
+      {
+        "options": [
+          "batch",
+          "stream",
+          "micro-batch event"
+        ]
+      },
+      {
+        "options": [
+          "a few hours",
+          "milliseconds",
+          "exactly zero"
+        ]
+      },
+      {
+        "options": [
+          "the whole dataset",
+          "only the last 30 seconds",
+          "a single record at a time"
+        ]
+      }
+    ],
+    "explanation": "A nightly summary is batch processing: it waits for the data, typically has hours of latency and can look at everything.",
+    "id": "4.2-038",
+    "srcHash": "2822a343"
+  },
+  {
+    "stem": "Complete the sentence.",
+    "template": "In a streaming solution, events arrive at a {{1}}, a {{2}} processes them continuously, and the results are written to a {{3}}.",
+    "blanks": [
+      {
+        "options": [
+          "source",
+          "sink",
+          "window"
+        ]
+      },
+      {
+        "options": [
+          "perpetual query",
+          "star schema",
+          "dimension table"
+        ]
+      },
+      {
+        "options": [
+          "sink",
+          "source",
+          "batch"
+        ]
+      }
+    ],
+    "explanation": "The streaming flow is source, perpetual query, sink.",
+    "id": "4.2-039",
+    "srcHash": "05918a7b"
+  },
+  {
+    "stem": "Complete the sentence.",
+    "template": "In Microsoft Fabric Real-Time Intelligence, an {{1}} ingests and routes telemetry, an {{2}} stores it as time-series event data, and people query it with {{3}}.",
+    "blanks": [
+      {
+        "options": [
+          "eventstream",
+          "eventhouse",
+          "Activator"
+        ]
+      },
+      {
+        "options": [
+          "eventhouse",
+          "eventstream",
+          "real-time hub"
+        ]
+      },
+      {
+        "options": [
+          "KQL",
+          "DAX",
+          "CQL"
+        ]
+      }
+    ],
+    "explanation": "Eventstream moves data, eventhouse stores it, and KQL is the query language.",
+    "id": "4.2-040",
+    "srcHash": "e9c7ae96"
+  },
+  {
+    "stem": "Complete the sentence.",
+    "template": "Azure {{1}} is optimized for event data from IoT devices, Azure {{2}} lets you define streaming jobs as a PaaS service, and Spark {{3}} is a library for streaming on Apache Spark.",
+    "blanks": [
+      {
+        "options": [
+          "IoT Hub",
+          "Stream Analytics",
+          "Data Lake Storage Gen2"
+        ]
+      },
+      {
+        "options": [
+          "Stream Analytics",
+          "Event Hubs",
+          "Files"
+        ]
+      },
+      {
+        "options": [
+          "Structured Streaming",
+          "Activator",
+          "Eventhouse"
+        ]
+      }
+    ],
+    "explanation": "IoT Hub ingests device events, Stream Analytics runs streaming jobs, and Structured Streaming is the Spark library.",
+    "id": "4.2-041",
+    "srcHash": "6e1ba9e6"
+  },
+  {
+    "stem": "Match each Brightspoke need to the Microsoft Fabric Real-Time Intelligence item that provides it.",
+    "pairs": [
+      {
+        "target": "Ingest and route bike telemetry as it arrives",
+        "value": "Eventstream"
+      },
+      {
+        "target": "Store recent telemetry for fast KQL queries",
+        "value": "Eventhouse"
+      },
+      {
+        "target": "Send an alert when a dock is full",
+        "value": "Activator"
+      },
+      {
+        "target": "Show operations a live map of empty docks",
+        "value": "Real-Time Dashboards"
+      }
+    ],
+    "distractors": [
+      "Azure Stream Analytics"
+    ],
+    "explanation": "Each item covers one stage: ingest, store, act and display. Azure Stream Analytics is a separate PaaS service and not an item inside Real-Time Intelligence.",
+    "id": "4.2-042",
+    "srcHash": "4558786f"
+  },
+  {
+    "stem": "Match each Brightspoke workload to the processing style that suits it best. A style may be used more than once.",
+    "pairs": [
+      {
+        "target": "Revenue per plan for September compared with August",
+        "value": "Batch"
+      },
+      {
+        "target": "Live count of empty docks per station",
+        "value": "Stream"
+      },
+      {
+        "target": "Average rides per station over the whole month",
+        "value": "Batch"
+      },
+      {
+        "target": "Alert when a dock is full",
+        "value": "Stream"
+      },
+      {
+        "target": "Average battery level of bikes over the last five minutes",
+        "value": "Stream"
+      }
+    ],
+    "explanation": "Whole-dataset, complex and non-urgent work is batch; latest-data, simple, time-critical work is stream.",
+    "id": "4.2-043",
+    "srcHash": "70c57963"
+  },
+  {
+    "stem": "Match each part of a streaming pipeline to the Brightspoke example.",
+    "pairs": [
+      {
+        "target": "Source",
+        "value": "Azure IoT Hub receiving bike telemetry"
+      },
+      {
+        "target": "Perpetual query",
+        "value": "A query that continuously averages battery level per minute"
+      },
+      {
+        "target": "Sink",
+        "value": "A Power BI real-time visual of the results"
+      }
+    ],
+    "distractors": [
+      "A nightly job that summarizes yesterday's rides"
+    ],
+    "explanation": "Events enter at a source, a perpetual query processes them and a sink receives the results. The nightly job is batch and fits none of the three parts.",
+    "id": "4.2-044",
+    "srcHash": "9873862b"
+  },
+  {
+    "stem": "Put the stages of a streaming solution in the order they happen.",
+    "steps": [
+      "An event produces data, such as a bike sending its battery level",
+      "The data lands in a streaming source",
+      "A perpetual query processes the events as they arrive",
+      "The results are written to a sink, such as a live dashboard"
+    ],
+    "explanation": "Event, source, perpetual query, sink: this is the general shape the course describes.",
+    "id": "4.2-045",
+    "srcHash": "8031ef01"
+  },
+  {
+    "stem": "Spark Structured Streaming treats a live stream like a table that keeps growing. Put the steps for using it in order.",
+    "steps": [
+      "Connect to a streaming source such as Azure Event Hubs",
+      "Read the incoming data into a dataframe",
+      "Write a query on the dataframe, such as events per minute",
+      "Write the results to a sink"
+    ],
+    "distractors": [
+      "Replay the whole history through a nightly batch"
+    ],
+    "explanation": "Connect to a source, read into a dataframe, query it, then write to a sink. A nightly replay isn't part of the streaming flow.",
+    "id": "4.2-046",
+    "srcHash": "4d17bb79"
+  },
+  {
+    "scenario": [
+      {
+        "heading": "Overview",
+        "body": "Brightspoke operates city e-bike sharing. Bikes and docks send telemetry every few seconds, and the data team uses Microsoft Fabric."
+      },
+      {
+        "heading": "Existing environment",
+        "body": "Tomás Herrera runs a nightly job that loads summarized rides into the warehouse. Telemetry from bikes and docks currently arrives from IoT devices and is not analyzed until the next day."
+      },
+      {
+        "heading": "Requirements",
+        "body": "Operations must be alerted as soon as a dock becomes full and see a live map of empty docks. The city council still needs a monthly summary of all rides. Telemetry should also be kept for later analysis."
+      }
+    ],
+    "parts": [
+      {
+        "stem": "Which processing style fits the requirement to alert operations as soon as a dock becomes full?",
+        "options": [
+          {
+            "text": "Batch processing, scheduled nightly",
+            "rationale": "A nightly run would report a full dock many hours later."
+          },
+          {
+            "text": "Stream processing",
+            "rationale": "Each dock event is handled as it arrives, so the alert is immediate."
+          },
+          {
+            "text": "Batch processing, scheduled monthly for the council report",
+            "rationale": "A monthly run is even further from the within-seconds requirement."
+          },
+          {
+            "text": "Batch processing, run after a month of data has accumulated",
+            "rationale": "Waiting for a large amount of data delays results instead of speeding them up."
+          }
+        ],
+        "explanation": "Time-critical alerts are a streaming job; every batch option waits to collect data first."
+      },
+      {
+        "stem": "Which Fabric Real-Time Intelligence item should send the full-dock alert?",
+        "options": [
+          {
+            "text": "Eventhouse",
+            "rationale": "It stores and queries events; it doesn't define actions on conditions."
+          },
+          {
+            "text": "Activator",
+            "rationale": "It triggers automated actions when streaming data meets conditions you define."
+          },
+          {
+            "text": "Eventstream",
+            "rationale": "It brings data in and routes it, but doesn't decide when to alert."
+          },
+          {
+            "text": "Real-time hub",
+            "rationale": "It's a catalog of streaming sources, not an alerting engine."
+          }
+        ],
+        "explanation": "Activator is the action-on-condition item."
+      },
+      {
+        "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+        "statements": [
+          {
+            "text": "The monthly council summary is a good fit for batch processing.",
+            "rationale": "It needs the whole month's data and nobody needs it within seconds."
+          },
+          {
+            "text": "The live dock map should be rebuilt only once a night.",
+            "rationale": "A live view needs stream processing, not a nightly rebuild."
+          },
+          {
+            "text": "Telemetry saved for later can be processed in batches alongside the live path.",
+            "rationale": "Combining the two paths is a common pattern in analytics solutions."
+          }
+        ],
+        "explanation": "Use streaming for the live view and batch for the monthly summary, and keep the telemetry for later batch jobs."
+      },
+      {
+        "stem": "Complete the sentence.",
+        "template": "Bike telemetry first goes to {{1}}, a service optimized for IoT device events, then an {{2}} ingests and routes it, and an {{3}} stores it for KQL queries.",
+        "blanks": [
+          {
+            "options": [
+              "Azure IoT Hub",
+              "Azure Files",
+              "Power BI Desktop"
+            ]
+          },
+          {
+            "options": [
+              "eventstream",
+              "Activator",
+              "real-time hub"
+            ]
+          },
+          {
+            "options": [
+              "eventhouse",
+              "eventstream",
+              "Activator"
+            ]
+          }
+        ],
+        "explanation": "Device events arrive at IoT Hub, an eventstream ingests and routes them, and an eventhouse stores them."
+      }
+    ],
+    "id": "4.2-047",
+    "srcHash": "a1ed8caa"
+  }
+]

@@ -417,6 +417,29 @@ e('mpp', 'massively parallel processing (MPP)', 'massively parallel processing (
   note='German pages only say "Parallelverarbeitung"; keep the English name, explain it as massive Parallelverarbeitung.', d='No German source names MPP.', concerns=F(3))
 e('surrogate-key', 'surrogate key', 'surrogate key', 'Ersatzschlüssel', 'concept', 'both', 'verified', 'der', note='One de-de source; write "Ersatzschlüssel (surrogate key)" on first use.')
 
+# ---------- waves 4.2 and 4.3 terms (evidence/terms-w4.2-4.3.json) ----------
+G = lambda n: [f'terms-w4.2-4.3-{n}']
+e('kql', 'Kusto Query Language (KQL) / KQL database / KQL queryset', 'Kusto Query Language (KQL)', 'Kusto Query Language (KQL)', 'concept', 'keep-en', 'verified', None, m='KQL',
+  note='"die KQL-Datenbank", "das KQL-Abfrageset".')
+e('structured-streaming', 'Spark Structured Streaming', 'Spark Structured Streaming', 'Spark Structured Streaming', 'feature', 'keep-en', 'verified', None, m='Structured Streaming',
+  note='Doc bodies keep the English name; some titles translate it.', concerns=G(5))
+e('stream-analytics-job', 'Stream Analytics job / input / output', 'Stream Analytics job (input, output)', 'Stream Analytics-Auftrag', 'concept', 'official', 'verified', 'der', m='Auftrag',
+  variants=['Stream Analytics-Job'], note='A job has an "Eingabe" (input) and an "Ausgabe" (output).', concerns=G(3))
+e('copilot-power-bi', 'Copilot in Power BI', 'Copilot in Power BI', 'Copilot in Power BI', 'product', 'keep-en', 'verified', None)
+e('key-influencers', 'key influencers visual', 'key influencers visual', 'Wichtige Einflussfaktoren', 'feature', 'both', 'decided', None,
+  note='Write the visual as „Wichtige Einflussfaktoren“ (key influencers). The de-de pages use four wordings.', d='Most frequent de-de wording; English always shown.', concerns=G(1))
+e('decomposition-tree', 'decomposition tree visual', 'decomposition tree', 'Analysebaum', 'feature', 'both', 'verified', 'der', concerns=G(2))
+e('qna-visual', 'Q&A visual / Q&A feature', 'Q&A visual', 'Q&A-Visual', 'feature', 'keep-en', 'verified', 'das', m='Q&A', avoid=['F&A'],
+  note='Retired in February 2027, with Copilot as the replacement (module and docs).', concerns=G(6))
+e('drill', 'drill down / drill through', 'drill down, drill through', 'Drilldown', 'feature', 'keep-en', 'verified', 'der', note='"Drillthrough", "Drillup"; verb "einen Drilldown ausführen".')
+e('refresh', 'refresh (scheduled refresh of a semantic model)', 'refresh (data refresh)', 'Aktualisierung', 'concept', 'official', 'verified', 'die', note='"Aktualisierungen planen", "Aktualisierungszeitplan".')
+e('publish', 'publish (report from Power BI Desktop to the service)', 'publish', 'veröffentlichen', 'concept', 'official', 'verified', None, m='veröffentlich')
+e('power-bi-app', 'app (Power BI app / workspace app)', 'app (Power BI app)', 'App', 'feature', 'official', 'verified', 'die', m='App',
+  variants=['Arbeitsbereichs-App'], note='The docs now say "Arbeitsbereichs-App"; the DP-900 module says "App".', concerns=G(8))
+e('storage-mode', 'import mode / DirectQuery / Direct Lake (storage modes)', 'storage mode (Import, DirectQuery, Direct Lake)', 'Speichermodus', 'concept', 'official', 'verified', 'der',
+  m='modus', avoid=['Direkter See'], note='"Importmodus", "DirectQuery", "Direct Lake" (Direct Lake-Modus).', concerns=G(9))
+e('date-table', 'date table / time intelligence', 'date table, time intelligence', 'Datumstabelle', 'concept', 'official', 'verified', 'die', note='time intelligence → "Zeitintelligenz".')
+
 # ---------- assemble ----------
 def sources(row):
     ev = evidence.get(row['c'], {})
