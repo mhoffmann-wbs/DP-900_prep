@@ -1,0 +1,24 @@
+[
+ {
+  "en": "sink (stream processing output)",
+  "findings": [
+   {
+    "de": "Senke",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/3-explore-common-elements",
+    "quote": "Ausgabeziel (oder Senke); section \"Senken für die Streamverarbeitung\"",
+    "sourceRank": 4
+   }
+  ]
+ },
+ {
+  "en": "perpetual query",
+  "findings": [
+   {
+    "de": "unbefristete Abfrage",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/3-explore-common-elements",
+    "quote": "unbefristeten Abfrage (architecture list); the Stream Analytics bullet on the same page says \"perpetual-Abfrage\"",
+    "sourceRank": 4
+   }
+  ]
+ }
+]

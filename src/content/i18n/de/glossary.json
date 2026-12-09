@@ -7742,5 +7742,53 @@
   "decision": null,
   "concerns": [],
   "updated": "2026-12-09"
+ },
+ {
+  "id": "sink",
+  "en": "sink (stream processing)",
+  "de": "Senke",
+  "kind": "concept",
+  "rule": "both",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/3-explore-common-elements",
+    "quote": "Ausgabeziel (oder Senke); section \"Senken für die Streamverarbeitung\"",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "Plural \"Senken\". Not \"Sink\" alone; first use \"Senke (Sink)\". The module also says \"Ausgabeziel\".",
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "perpetual-query",
+  "en": "perpetual query",
+  "de": "unbefristete Abfrage",
+  "kind": "concept",
+  "rule": "both",
+  "article": "die",
+  "avoid": [],
+  "variants": [
+   "perpetual-Abfrage"
+  ],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/3-explore-common-elements",
+    "quote": "unbefristeten Abfrage (architecture list); the Stream Analytics bullet on the same page says \"perpetual-Abfrage\"",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "Write \"unbefristete Abfrage (Perpetual Query)\" on first use.",
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
  }
 ]

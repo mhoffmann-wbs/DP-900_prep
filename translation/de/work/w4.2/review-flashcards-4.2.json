@@ -1,0 +1,142 @@
+[
+  {
+    "english": {
+      "id": "4.2-c01",
+      "objectiveId": "4.2.1",
+      "front": "Batch or streaming: an alert the moment a dock is full?",
+      "back": "Streaming. Time-critical work needs each event processed as it arrives, with latency of seconds or milliseconds. Batch waits until a pile of data is collected, so typical latency is hours."
+    },
+    "german": {
+      "id": "4.2-c01",
+      "objectiveId": "4.2.1",
+      "front": "Batch oder Streaming: Eine Warnung, sobald eine Dockingstation voll ist?",
+      "back": "Streaming. Zeitkritische Aufgaben brauchen die Verarbeitung jedes Ereignisses, sobald es eintrifft, mit einer Latenz von Sekunden oder Millisekunden. Batch wartet, bis ein Stapel Daten gesammelt ist, daher liegt die typische Latenz bei Stunden."
+    }
+  },
+  {
+    "english": {
+      "id": "4.2-c02",
+      "objectiveId": "4.2.1",
+      "front": "Batch or streaming: September revenue per plan, compared with August?",
+      "back": "Batch. It needs the whole dataset, complex analytics and no hurry, so it can run overnight. Streaming typically sees only the latest data or a rolling window, such as the last 30 seconds."
+    },
+    "german": {
+      "id": "4.2-c02",
+      "objectiveId": "4.2.1",
+      "front": "Batch oder Streaming: Der Umsatz pro Tarif im September im Vergleich zum August?",
+      "back": "Batch. Dafür braucht es das ganze Dataset, komplexe Analysen und keine Eile, sodass es über Nacht laufen kann. Streaming sieht typischerweise nur die neuesten Daten oder ein fortlaufendes Zeitfenster, etwa die letzten 30 Sekunden."
+    }
+  },
+  {
+    "english": {
+      "id": "4.2-c03",
+      "objectiveId": "4.2.1",
+      "front": "Batch or streaming: average battery level of bikes over the last five minutes?",
+      "back": "Streaming. A rolling time window over the latest data, with a simple aggregate, is a stream job. Streams total things up over time windows rather than over the whole dataset."
+    },
+    "german": {
+      "id": "4.2-c03",
+      "objectiveId": "4.2.1",
+      "front": "Batch oder Streaming: Der durchschnittliche Akkustand der E-Bikes in den letzten fünf Minuten?",
+      "back": "Streaming. Ein fortlaufendes Zeitfenster über die neuesten Daten mit einem einfachen Aggregat ist ein Stream-Auftrag. Streams rechnen über Zeitfenster zusammen, nicht über das ganze Dataset."
+    }
+  },
+  {
+    "english": {
+      "id": "4.2-c04",
+      "objectiveId": "4.2.1",
+      "front": "Name two disadvantages of batch processing.",
+      "back": "There is often a delay between data arriving and results appearing, and all input data must be ready before processing starts. A crash or bad data can also stop the whole batch. Its advantage is efficient handling of large volumes in quiet periods."
+    },
+    "german": {
+      "id": "4.2-c04",
+      "objectiveId": "4.2.1",
+      "front": "Nenne zwei Nachteile der Batchverarbeitung.",
+      "back": "Oft vergeht Zeit zwischen dem Eintreffen der Daten und den Ergebnissen, und alle Eingabedaten müssen bereitliegen, bevor die Verarbeitung beginnt. Ein Absturz oder fehlerhafte Daten können außerdem den ganzen Batch stoppen. Ihr Vorteil ist die effiziente Verarbeitung großer Mengen in ruhigen Zeiten."
+    }
+  },
+  {
+    "english": {
+      "id": "4.2-c05",
+      "objectiveId": "4.2.1",
+      "front": "How can one solution combine batch and streaming?",
+      "back": "Streaming captures live data, filters or aggregates it for real-time dashboards, and also saves it in a store for historical analysis beside batch data. Lambda architecture is the name for this pattern."
+    },
+    "german": {
+      "id": "4.2-c05",
+      "objectiveId": "4.2.1",
+      "front": "Wie kann eine Lösung Batch und Streaming verbinden?",
+      "back": "Das Streaming erfasst Live-Daten, filtert oder aggregiert sie für Echtzeitdashboards und speichert sie zusätzlich in einem Speicher für die historische Analyse neben den Batchdaten. Lambda-Architektur heißt dieses Muster."
+    }
+  },
+  {
+    "english": {
+      "id": "4.2-c06",
+      "objectiveId": "4.2.2",
+      "front": "Eventstream or Eventhouse: which one stores telemetry for fast KQL queries?",
+      "back": "Eventhouse, a database optimized for time-series and event data, queried with KQL. An Eventstream moves data by ingesting, routing and transforming it. Real-Time Dashboards display it and Activator acts on it."
+    },
+    "german": {
+      "id": "4.2-c06",
+      "objectiveId": "4.2.2",
+      "front": "Eventstream oder Eventhouse: Was speichert Telemetriedaten für schnelle KQL-Abfragen?",
+      "back": "Das Eventhouse, eine Datenbank, optimiert für Zeitreihen- und Ereignisdaten, abgefragt mit KQL. Ein Eventstream bewegt Daten, indem er sie aufnimmt, weiterleitet und umwandelt. Echtzeitdashboards zeigen sie an, und Activator handelt darauf."
+    }
+  },
+  {
+    "english": {
+      "id": "4.2-c07",
+      "objectiveId": "4.2.2",
+      "front": "Which Fabric Real-Time Intelligence part sends an alert when streaming data meets a condition?",
+      "back": "Activator. It triggers automated actions when conditions you define are met, such as a full dock. Real-Time Dashboards show the live data and the Eventstream ingests it."
+    },
+    "german": {
+      "id": "4.2-c07",
+      "objectiveId": "4.2.2",
+      "front": "Welcher Teil von Fabric Real-Time Intelligence sendet eine Warnung, wenn Streamingdaten eine Bedingung erfüllen?",
+      "back": "Activator (Aktivator). Er löst automatische Aktionen aus, wenn von dir festgelegte Bedingungen erfüllt sind, etwa eine volle Dockingstation. Echtzeitdashboards zeigen die Live-Daten, und der Eventstream nimmt sie auf."
+    }
+  },
+  {
+    "english": {
+      "id": "4.2-c08",
+      "objectiveId": "4.2.2",
+      "front": "Azure Stream Analytics or Fabric Real-Time Intelligence: a standalone PaaS streaming job with a source, perpetual query and output?",
+      "back": "Azure Stream Analytics, which the course describes as usable standalone or in hybrid scenarios outside Fabric. Real-Time Intelligence is the integrated Fabric toolset covering ingest, store, query, dashboard and action."
+    },
+    "german": {
+      "id": "4.2-c08",
+      "objectiveId": "4.2.2",
+      "front": "Azure Stream Analytics oder Fabric Real-Time Intelligence: Ein eigenständiger PaaS-Streamingauftrag mit Quelle, Perpetual Query und Ausgabe?",
+      "back": "Azure Stream Analytics, das laut Kurs eigenständig oder in hybriden Szenarien außerhalb von Fabric nutzbar ist. Real-Time Intelligence ist der integrierte Fabric-Werkzeugsatz für Aufnahme, Speicherung, Abfrage, Dashboard und Aktion."
+    }
+  },
+  {
+    "english": {
+      "id": "4.2-c09",
+      "objectiveId": "4.2.2",
+      "front": "Event Hubs or IoT Hub: streaming source optimized for data from Internet-of-things devices?",
+      "back": "IoT Hub. Both ingest streaming events, but IoT Hub is optimized for device data. Neither analyzes the data: they are sources, not processing engines."
+    },
+    "german": {
+      "id": "4.2-c09",
+      "objectiveId": "4.2.2",
+      "front": "Event Hubs oder IoT Hub: Welche Streamingquelle ist für Daten von Geräten des Internets der Dinge optimiert?",
+      "back": "IoT Hub. Beide nehmen Streamingereignisse auf, aber IoT Hub ist für Gerätedaten optimiert. Keiner von beiden analysiert die Daten: Sie sind Quellen, keine Verarbeitungs-Engines."
+    }
+  },
+  {
+    "english": {
+      "id": "4.2-c10",
+      "objectiveId": "4.2.2",
+      "front": "In a streaming solution, what are a source, a perpetual query and a sink?",
+      "back": "A source captures events, such as an Event Hubs stream. A perpetual query runs continuously over them, selecting events or aggregating over time windows. A sink receives the results, such as a table, a file or a Power BI dashboard."
+    },
+    "german": {
+      "id": "4.2-c10",
+      "objectiveId": "4.2.2",
+      "front": "Was sind in einer Streaminglösung eine Quelle, eine Perpetual Query und eine Sink?",
+      "back": "Eine Quelle erfasst Ereignisse, etwa einen Event Hubs-Stream. Eine Perpetual Query läuft fortlaufend darüber, wählt Ereignisse aus oder aggregiert über Zeitfenster. Eine Sink nimmt die Ergebnisse entgegen, etwa eine Tabelle, eine Datei oder ein Power BI-Dashboard."
+    }
+  }
+]

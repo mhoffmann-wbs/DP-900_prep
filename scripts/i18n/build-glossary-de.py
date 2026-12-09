@@ -440,6 +440,11 @@ e('storage-mode', 'import mode / DirectQuery / Direct Lake (storage modes)', 'st
   m='modus', avoid=['Direkter See'], note='"Importmodus", "DirectQuery", "Direct Lake" (Direct Lake-Modus).', concerns=G(9))
 e('date-table', 'date table / time intelligence', 'date table, time intelligence', 'Datumstabelle', 'concept', 'official', 'verified', 'die', note='time intelligence → "Zeitintelligenz".')
 
+# ---------- wave 4.2 review spot check (evidence/review-w4.2-terms.json) ----------
+e('sink', 'sink (stream processing output)', 'sink (stream processing)', 'Senke', 'concept', 'both', 'verified', 'die', note='Plural "Senken". Not "Sink" alone; first use "Senke (Sink)". The module also says "Ausgabeziel".')
+e('perpetual-query', 'perpetual query', 'perpetual query', 'unbefristete Abfrage', 'concept', 'both', 'verified', 'die', m='unbefristet',
+  variants=['perpetual-Abfrage'], note='Write "unbefristete Abfrage (Perpetual Query)" on first use.')
+
 # ---------- assemble ----------
 def sources(row):
     ev = evidence.get(row['c'], {})

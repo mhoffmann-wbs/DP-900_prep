@@ -1,0 +1,191 @@
+export const meta = {
+  groupId: '4.2',
+  updated: '2026-11-27',
+  tldr: 'Die Batchverarbeitung sammelt Daten und verarbeitet die ganze Gruppe in einem Durchgang, was sich für große, komplexe und nicht eilige Analysen eignet. Die Streamverarbeitung verarbeitet jedes Ereignis, sobald es eintrifft, was sich für sofortige Reaktionen und einfache laufende Berechnungen eignet. Für Datenströme bietet Microsoft Fabric Real-Time Intelligence, Spark Structured Streaming und Azure Stream Analytics an, meist gespeist von Event Hubs oder IoT Hub.',
+  objectivesCovered: ['4.2.1', '4.2.2'],
+  links: [
+    { title: 'Learn: Batch- und Streamverarbeitung verstehen', url: 'https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/2-batch-stream' },
+    { title: 'Learn: Gemeinsame Elemente der Streamverarbeitungsarchitektur kennenlernen', url: 'https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/3-explore-common-elements' },
+    { title: 'Learn: Microsoft Fabric Real-Time Intelligence kennenlernen', url: 'https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/4-fabric-real-time-intelligence' },
+    { title: 'Learn: Apache Spark Structured Streaming kennenlernen', url: 'https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/5-spark-streaming' },
+    { title: 'Learn: Einführung (Modul zu Echtzeitanalysen)', url: 'https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/1-introduction' },
+    { title: 'Learn: Zusammenfassung (Modul zu Echtzeitanalysen)', url: 'https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/8-summary' },
+  ],
+}
+
+## Das Wichtigste in Kürze
+
+Manche Fragen können bis morgen warten, andere nicht. „Wie viele Fahrten hatte jede Station im letzten Monat?“ wartet gern auf einen nächtlichen Bericht. „Ist die Dockingstation am University Gate gerade voll?“ ist in einer Stunde nutzlos.
+
+Diese Trennung ist das ganze Ziel. Es gibt zwei Arten, Daten zu verarbeiten:
+
+- **Batchverarbeitung (batch processing)**: Datensätze sammeln sich an, und der ganze Stapel wird gemeinsam in einem Vorgang verarbeitet.
+- **Streamverarbeitung (stream processing)**: Eine Datenquelle wird fortlaufend beobachtet, und jedes neue Datenstück (ein **Ereignis**) wird in Echtzeit verarbeitet, sobald es eintrifft.
+
+Der Microsoft-Kurs erklärt das mit Autos auf einer Straße. Batch heißt, alle Autos auf einem Parkplatz abzustellen und sie zu zählen, wenn sie stehen. Du bekommst keine Antwort, bevor der Parkplatz voll und gezählt ist. Streaming heißt, jedes Auto zu zählen, während es vorbeifährt, sodass du sagen kannst, wie viele pro Minute vorbeikamen.
+
+Dieses Ziel hat zwei Teile:
+
+1. **Der Unterschied zwischen Batch- und Streamingdaten**: Latenz, Umfang, Größe und Art der Analyse.
+2. **Microsoft-Clouddienste für Echtzeitanalysen**: was jeder Dienst leistet und wo er in einer Streaming-Pipeline sitzt.
+
+Für DP-900 musst du nichts selbst bauen. Der Kurs beschreibt dieses Modul als konzeptionellen Überblick über die Echtzeitverarbeitung und die Azure-Dienste dafür, nicht als Schulung zur Umsetzung.
+
+## Wichtige Konzepte
+
+### Der Unterschied zwischen Batch- und Streamingdaten
+
+**Batchverarbeitung.** Neue Daten werden gesammelt und gespeichert, dann wird die ganze Gruppe gemeinsam verarbeitet. Wann ein Batch läuft, entscheidet, wer die Lösung entwirft: nach Zeitplan (jede Stunde, jede Nacht), wenn eine bestimmte Datenmenge eingetroffen ist oder wenn ein anderes Ereignis eintritt. Der nächtliche Auftrag von Brightspoke, der die Fahrten des Vortags zusammenfasst, ist ein Batch.
+
+Die Kreditkartenabrechnung ist Microsofts Alltagsbeispiel: Du bekommst nicht pro Einkauf eine Rechnung, sondern eine einzige für die Einkäufe des Monats.
+
+| Aspekt | Vorteil | Nachteil |
+|---|---|---|
+| Kapazität | Große Datenmengen lassen sich zu einem passenden Zeitpunkt effizient verarbeiten | Alle Eingabedaten müssen bereitliegen, bevor die Verarbeitung beginnt |
+| Zeitpunkt | Aufträge können in ruhigen Zeiten laufen, etwa über Nacht, und nutzen die Ressourcen gut | Oft vergeht Zeit zwischen dem Eintreffen der Daten und den Ergebnissen |
+| Fehler | | Ein Absturz oder fehlerhafte Daten können den ganzen Batch stoppen; die Eingabe muss vor einem erneuten Lauf sorgfältig geprüft werden |
+
+**Streamverarbeitung.** Jedes neue Datenstück wird verarbeitet, sobald es eintrifft. Es gibt kein Warten auf das nächste Batch-Intervall; die Daten werden als einzelne Einheiten behandelt. Das passt überall dort, wo fortlaufend frische Daten entstehen, und besonders bei **zeitkritischen** Aufgaben. Das Beispiel des Kurses ist ein Gebäude, das im selben Moment, in dem Rauch erkannt wird, Feueralarm auslösen und die Türen entriegeln muss. Bei Brightspoke ist es dieselbe Art von Ereignis, wenn der Akku eines E-Bikes unter einen Schwellenwert fällt oder eine Dockingstation meldet, dass sie voll ist.
+
+Auch in einem Stream kannst du Werte zusammenrechnen, aber über **Zeitfenster**: zum Beispiel die Zahl der Autos pro Minute oder die Zahl der Sperrvorgänge in den letzten 30 Sekunden. Ein **Fenster** ist ein Zeitabschnitt, den eine Berechnung betrachtet. Der Kurs erwähnt, dass die Streamverarbeitung typischerweise nur die neuesten Daten oder ein fortlaufendes Zeitfenster sieht, etwa die letzten 30 Sekunden.
+
+**Die vier Unterschiede, die der Kurs nennt.** Lerne sie als Set:
+
+| Aspekt | Batch | Stream |
+|---|---|---|
+| **Datenumfang** | Kann alle Daten des Datasets verarbeiten | Typischerweise nur die neuesten Daten oder ein fortlaufendes Zeitfenster (zum Beispiel die letzten 30 Sekunden) |
+| **Datengröße** | Geeignet für große Datasets | Ausgelegt auf einzelne Datensätze oder **Mikro-Batches** aus wenigen Datensätzen |
+| **Latenz** (Zeit vom Empfang der Daten bis zu ihrer Verarbeitung) | Typischerweise einige Stunden | Typischerweise Sekunden oder Millisekunden, fast sofort |
+| **Analyse** | Typischerweise komplexe Analysen | Einfache Reaktionsfunktionen, Aggregate und Berechnungen wie gleitende Durchschnitte |
+
+So sieht das bei Brightspoke aus:
+
+| Frage | Art | Warum |
+|---|---|---|
+| Umsatz pro Tarif im September im Vergleich zum August | Batch | Braucht alle Daten, ist komplex, kein Zeitdruck |
+| Durchschnittliche Fahrten pro Station über den ganzen Monat | Batch | Gesamtes Dataset |
+| Live-Zahl der leeren Docks pro Station | Stream | Nur die neuesten Daten, einfaches Aggregat |
+| Warnung, wenn eine Dockingstation voll ist | Stream | Zeitkritische Reaktion |
+| Durchschnittlicher Akkustand der E-Bikes in den letzten fünf Minuten | Stream | Durchschnitt über ein fortlaufendes Zeitfenster |
+
+Um die Batch-Seite zu spüren, führe eine Abfrage über alle Fahrten im September auf einmal aus. Sie liest das ganze Dataset, genau wie ein Batch-Auftrag. Ein Streamingsystem würde nie warten, bis es alles ansehen kann; stattdessen würde es für ein aktuelles Zeitfenster einen laufenden Wert führen.
+
+<SqlCell sql={`SELECT dd.full_date, count(*) AS rides, sum(fr.amount) AS revenue
+FROM fact_ride AS fr
+JOIN dim_date AS dd ON dd.date_key = fr.date_key
+GROUP BY dd.full_date
+ORDER BY dd.full_date;`} />
+
+(Die Seed-Datenbank enthält nur Fahrten weniger Wochen, sie ist also ein kleiner Stellvertreter für einen echten nächtlichen Auftrag. Nichts auf dieser Seite simuliert einen Live-Stream.)
+
+**Beides kombinieren.** Der Kurs weist darauf hin, dass viele große Analyselösungen beides nutzen. Ein häufiges Muster: Das Streaming erfasst Live-Daten, filtert oder aggregiert sie für Echtzeitdashboards und speichert die Ergebnisse auch in einem Datenspeicher, damit sie zusammen mit den per Batch verarbeiteten Daten historisch analysiert werden können. Selbst wenn niemand eine Live-Ansicht braucht, wird Streamingtechnik oft nur genutzt, um Daten zu erfassen und für eine spätere Batchverarbeitung abzulegen, so als würdest du alle Autos auf den Parkplatz fahren, um sie dort zu zählen.
+
+Der Kurs zeigt dies als **Lambda-Architektur**, ein gängiges Muster, um Batch und Stream in einer Lösung zu verbinden:
+
+1. Ereignisse aus einer Streamingquelle werden in Echtzeit erfasst.
+2. Daten aus anderen Quellen gelangen für die Batchverarbeitung in einen Datenspeicher, oft einen **Data Lake** (Speicher, der Rohdateien in großem Umfang aufnimmt).
+3. Wenn keine Echtzeitanalyse nötig ist, wird der erfasste Stream für die spätere Batchverarbeitung in den Speicher geschrieben.
+4. Wenn sie nötig ist, bereitet die Streamverarbeitung die Daten auf, oft durch Filtern oder Aggregieren über Zeitfenster.
+5. Daten, die nicht aus einem Stream stammen, werden regelmäßig im Batch verarbeitet, und die Ergebnisse gehen in einen analytischen Datenspeicher, oft **Data Warehouse** genannt.
+6. Auch Stream-Ergebnisse können zur Historie in diesem analytischen Speicher abgelegt werden.
+7. Analyse- und Visualisierungstools zeigen Echtzeit- und historische Daten.
+
+Der Kurs merkt außerdem an, dass **Delta**-Architekturen häufig verwendet werden und dass **Kappa** eine einfachere Alternative ohne eigene Batchschicht ist: Alles wird als Stream behandelt und erneut abgespielt, wenn die Historie neu verarbeitet werden muss. Die Einzelheiten sind laut Kurs nicht Teil des Stoffs, daher musst du für DP-900 nur die Namen und den Grundgedanken in einem Satz kennen.
+
+### Microsoft-Clouddienste für Echtzeitanalysen
+
+**Der allgemeine Aufbau einer Streaminglösung.** Unabhängig von der Technik beschreibt der Kurs vier Schritte:
+
+1. Ein **Ereignis** erzeugt Daten: ein Sensorsignal, ein Social-Media-Beitrag, ein Protokolleintrag.
+2. Die Daten landen in einer Streaming-**Quelle**. In einfachen Fällen ist das ein Ordner im Cloudspeicher oder eine Datenbanktabelle. In fortgeschrittenen Fällen ist es eine **Warteschlange**, die Ereignisse in der richtigen Reihenfolge hält und dafür sorgt, dass jedes nur einmal verarbeitet wird.
+3. Die Ereignisse werden verarbeitet, oft durch eine **unbefristete Abfrage** (Perpetual Query): eine Abfrage, die fortlaufend läuft, bestimmte Ereignisse auswählt, Werte herausgreift oder über Zeitfenster aggregiert (zum Beispiel Sensormeldungen pro Minute).
+4. Die Ergebnisse gehen an eine Ausgabe, die **Senke** heißt: eine Datei, eine Datenbanktabelle, ein Live-Dashboard oder eine weitere Warteschlange für die nächste Verarbeitung.
+
+Stell es dir so vor: Quelle, dann Perpetual Query, dann Senke.
+
+**Die drei Verarbeitungsoptionen, die Microsoft nennt:**
+
+| Dienst | Was es ist | Hinweise |
+|---|---|---|
+| **Microsoft Fabric Real-Time Intelligence** | Ein integrierter Satz von Echtzeittools in Microsoft Fabric | Deckt die ganze Pipeline vom Eintreffen der Daten bis zur Visualisierung und automatisierten Aktion ab, alles in einem Fabric-Arbeitsbereich |
+| **Spark Structured Streaming** | Eine Open-Source-Bibliothek zum Aufbau von Streaminglösungen auf Apache Spark | Verfügbar in Spark-basierten Diensten: Azure Databricks und Microsoft Fabric |
+| **Azure Stream Analytics** | Ein PaaS-Dienst (Platform-as-a-Service) zum Definieren von Streamingaufträgen | Ein Auftrag liest aus einer Streamingquelle, wendet eine unbefristete Abfrage an und schreibt in eine Ausgabe; laut Kurs eignet er sich für eigenständige oder hybride Szenarien außerhalb von Fabric |
+
+**In Fabric Real-Time Intelligence.** Diese Bestandteile nennt der Kurs:
+
+| Bestandteil | Aufgabe | Beispiel bei Brightspoke |
+|---|---|---|
+| **Eventstream** | Streamingdaten aufnehmen, weiterleiten und umwandeln | Nimmt die Telemetriedaten von E-Bikes und Dockingstationen auf und leitet sie weiter |
+| **Eventhouse** | Eine Datenbank, optimiert für Zeitreihen- und Ereignisdaten, abgefragt mit **KQL** (Kusto Query Language, gebaut für schnelle Analysen von Protokoll- und Telemetriedaten) | Speichert aktuelle Telemetriedaten, sodass Tomás Herrera die „letzte Stunde“ schnell abfragen kann |
+| **Echtzeitdashboards (Real-Time Dashboards)** | Live-Visualisierung der Daten | Die Live-Karte des Betriebs mit leeren Docks und schwachen Akkus |
+| **Activator (Aktivator)** | Löst automatische Aktionen aus, wenn Streamingdaten Bedingungen erfüllen, die du festlegst | Sendet eine Warnung, wenn eine Dockingstation voll ist |
+| **Echtzeit-Hub (Real-Time hub)** | Ein zentraler Katalog für die Streamingdatenquellen der Organisation, um sie zu finden, zu erkunden und zu teilen | Ein gemeinsamer Ort, an dem andere Teams den Telemetriestream finden |
+
+Der Kurs ergänzt, dass die KI-Unterstützung in Real-Time Intelligence helfen kann, KQL-Abfragen aus Fragen in natürlicher Sprache zu erzeugen, und dass Echtzeitdashboards über visuelle Tools, natürliche Sprache und Copilot nutzbar sind. (Activator hieß in älterem Material „Data Activator“; du kannst beiden Namen begegnen.)
+
+**Spark Structured Streaming.** Apache Spark ist eine Engine zur Datenverarbeitung für sehr große Datenmengen: Sie verteilt die Arbeit auf viele Computer (einen Cluster), sodass sie parallel läuft. Sie beherrscht Batch und Streaming. Mit Structured Streaming behandelst du einen Live-Stream wie eine Tabelle, die ständig wächst: Du verbindest dich mit einer Quelle (etwa Azure Event Hubs, einem Ordner mit Dateien oder einem Netzwerk-Feed), Spark liest eintreffende Daten in einen **Dataframe** (eine Tabelle aus Zeilen und Spalten, die sich fortlaufend füllt), du schreibst eine Abfrage darauf (Ereignisse pro Minute, ein laufender Durchschnitt) und die Ergebnisse gehen an eine Senke. Der Kurs empfiehlt es, wenn du bereits Spark nutzt und Echtzeit-Streams ergänzen möchtest.
+
+Spark-Streaming passt gut zu **Delta Lake**, einem Open-Source-Speicherformat, das einen Data Lake eher wie eine Datenbank funktionieren lässt: Änderungen werden nachverfolgt, sodass fehlgeschlagene Schreibvorgänge keine Daten beschädigen, **Schemaerzwingung** (Daten müssen zu einer festgelegten Struktur passen), und dieselbe Delta-Tabelle kann sowohl Senke eines Streams als auch Quelle für Batchabfragen sein. Fabric und Azure Databricks Spark haben eine eingebaute Delta-Unterstützung.
+
+**Quellen, die Türen, durch die die Daten hereinkommen:**
+
+| Quelle | Was es ist |
+|---|---|
+| **Azure Event Hubs** | Nimmt große Mengen an Ereignisdaten auf; Ereignisse innerhalb einer Partition werden in der richtigen Reihenfolge zugestellt, mit mindestens einmaliger Zustellung |
+| **Azure IoT Hub** | Ähnlich wie Event Hubs, aber optimiert für Ereignisdaten von Geräten des Internets der Dinge (IoT) |
+| **Azure Data Lake Storage Gen2** | Skalierbarer Speicher, oft für Batch genutzt, kann aber auch eine Streamingquelle sein |
+| **Apache Kafka** | Open-Source-Datenaufnahme, häufig zusammen mit Apache Spark genutzt |
+
+**Senken, wohin die Ergebnisse geschrieben werden:**
+
+- Azure Event Hubs, um verarbeitete Daten für einen weiteren nachgelagerten Schritt in eine Warteschlange zu stellen.
+- Azure Data Lake Storage Gen2, Microsoft OneLake oder Azure Blob Storage, um Ergebnisse als Dateien zu behalten.
+- Azure SQL-Datenbank, Azure Databricks oder Microsoft Fabric, um Ergebnisse zur Abfrage in Tabellen zu behalten.
+- Microsoft Power BI für Echtzeitvisualisierungen in Berichten und Dashboards.
+
+## Bei Brightspoke
+
+Jedes E-Bike und jede Dockingstation sendet alle paar Sekunden Telemetriedaten (Akkustand, Standort, Sperrstatus). Das ist ein fortlaufender Strom kleiner Ereignisse und damit eine Streaming-Workload.
+
+- **Quelle**: Die Geräte senden Ereignisse an eine Streamingquelle wie Azure Event Hubs oder Azure IoT Hub, der für Gerätedaten gebaut ist.
+- **Verarbeitung**: In Microsoft Fabric nimmt ein Eventstream die Telemetriedaten auf und leitet sie weiter. Die Ereignisse landen in einem Eventhouse, wo KQL-Abfragen die leeren Docks pro Station zählen und E-Bikes mit schwachem Akku finden.
+- **Senke und Aktion**: Ein Echtzeitdashboard (Real-Time Dashboard) zeigt dem Betrieb eine Live-Karte. Activator (Aktivator) sendet eine Warnung, wenn eine Dockingstation voll ist. Das Team von Priya Nair muss nicht den ganzen Tag auf den Bildschirm schauen.
+- **Batch parallel**: Jede Nacht fasst die Pipeline von Tomás Herrera die Fahrten des Vortags im Sternschema des Warehouse zusammen. Das speist die Monatsberichte, die Mei Lin erstellt (siehe [Lektion 4.3](/learn/4.3)). Dieselben Telemetriedaten können auch für diese späteren Batch-Aufträge im Lakehouse abgelegt werden.
+
+Das ist die Idee „beides kombinieren“ von oben: ein schneller Pfad für das, was gerade passiert, und ein langsamerer Pfad für die Historie. Den Hintergrund zu Analysen in großem Umfang findest du in [Lektion 4.1](/learn/4.1). Um die Batch-Seite mit echtem SQL zu üben, öffne die [SQL-Spielwiese](/explore/sql).
+
+## Azure-Dienste
+
+<Services ids={['fabric-real-time-intelligence', 'fabric-eventstream', 'fabric-eventhouse', 'fabric-real-time-hub', 'fabric-activator', 'azure-stream-analytics', 'azure-event-hubs', 'azure-databricks', 'microsoft-fabric', 'onelake', 'power-bi', 'fabric-real-time-dashboards', 'azure-iot-hub']} />
+
+Azure IoT Hub, Echtzeitdashboards (Real-Time Dashboards) und Spark Structured Streaming kommen ebenfalls in der Prüfung vor, stehen hier aber nicht als Karten.
+
+## Prüfungsfallen
+
+<Callout title="Batch oder Streaming: Ordne die Anforderung dem richtigen Begriff zu">
+Ergebnisse innerhalb von Sekunden, Reaktion pro Ereignis, gleitender Durchschnitt oder Warnung bedeutet Streaming. Gesamtes Dataset, komplexe Analysen, planmäßig oder über Nacht, eine Verzögerung ist in Ordnung bedeutet Batch. Der Kurs nennt als typische Latenz Stunden für Batch und Sekunden oder Millisekunden für Streaming.
+</Callout>
+
+<Callout title="Streaming sieht ein Fenster, Batch sieht alles">
+Die Streamverarbeitung hat meist nur die neuesten Daten oder ein fortlaufendes Zeitfenster, etwa die letzten 30 Sekunden. Wenn eine Frage die gesamte Historie braucht, ist das Batch (oder ein gespeichertes Ergebnis des Streams).
+</Callout>
+
+<Callout title="Eventstream oder Eventhouse">
+Ein Eventstream bewegt Daten: Er nimmt sie auf, leitet sie weiter und wandelt sie um. Ein Eventhouse speichert sie: eine Datenbank für Zeitreihen- und Ereignisdaten, die du mit KQL abfragst. Echtzeitdashboards (Real-Time Dashboards) zeigen sie an, und Activator (Aktivator) handelt darauf.
+</Callout>
+
+<Callout title="Fabric Real-Time Intelligence oder Azure Stream Analytics">
+Real-Time Intelligence ist der integrierte Fabric-Werkzeugsatz (aufnehmen, speichern, abfragen, Dashboard, Warnung). Azure Stream Analytics ist ein eigener PaaS-Dienst für Streamingaufträge: eine Quelle, eine unbefristete Abfrage und eine Ausgabe. Der Kurs beschreibt ihn als außerhalb von Fabric nutzbar.
+</Callout>
+
+<Callout title="Event Hubs oder IoT Hub">
+Beide nehmen Streamingereignisse auf. IoT Hub ist der, der für Daten von Geräten des Internets der Dinge optimiert ist. Keiner von beiden analysiert die Daten: Sie sind Quellen, nicht die Verarbeitungs-Engine.
+</Callout>
+
+<Callout title="Quelle, Abfrage, Senke">
+Eine Quelle erfasst Ereignisse, eine unbefristete Abfrage verarbeitet sie und eine Senke nimmt die Ergebnisse entgegen. Event Hubs kann Quelle oder Senke sein; Power BI ist eine Senke für Echtzeitvisuals.
+</Callout>
+
+<Callout title="Lambda, Kappa und Delta brauchen nur Namen">
+Lambda verbindet einen Batchpfad und einen Streampfad. Kappa verzichtet auf die eigene Batchschicht und behandelt alles als Stream. Der Kurs lässt die Einzelheiten außen vor.
+</Callout>

@@ -1,0 +1,545 @@
+[
+  {
+    "stem": "Brightspoke möchte mit Microsoft Fabric Real-Time Intelligence einen Live-Überblick über die Akkustände der gesamten Flotte. Welche vier Schritte laufen in welcher Reihenfolge ab?",
+    "steps": [
+      "Ein E-Bike sendet ein Telemetrieereignis mit seinem Akkustand",
+      "Ein Eventstream nimmt das Ereignis auf",
+      "Das Ereignis wird in einer KQL-Datenbank in einem Eventhouse gespeichert",
+      "Ein Echtzeitdashboard (Real-Time Dashboard) zeigt die aktuellen Akkustände"
+    ],
+    "distractors": [
+      "Ein nächtlicher Auftrag kopiert die Ereignisse des Vortags in eine CSV-Datei"
+    ],
+    "explanation": "Streamingdaten fließen von der Quelle (dem E-Bike) durch einen Eventstream, der Ereignisse aufnimmt und weiterleitet, in ein Eventhouse, in dem sie mit KQL abgefragt werden, und weiter zu einem Echtzeitdashboard. Eine nächtliche Kopie ist Batchverarbeitung, durch die die Ansicht einen Tag alt wäre.",
+    "id": "4.2-001",
+    "srcHash": "075e42e4"
+  },
+  {
+    "stem": "Tomás Herrera braucht einen Auftrag, der jede Nacht die Fahrten des Vortags über die gesamte Fahrtenhistorie mit aufwendigen Berechnungen zusammenfasst. Ein Ergebnis einige Stunden später ist völlig in Ordnung. Welche Verarbeitungsart passt zu dieser Anforderung?",
+    "options": [
+      {
+        "text": "Streamverarbeitung, die jede Fahrt in dem Moment verarbeitet, in dem sie erfasst wird",
+        "rationale": "Streaming reagiert sofort auf jedes Ereignis und sieht meist nur aktuelle Daten, aber dieser Auftrag braucht die gesamte Historie und ist nicht eilig."
+      },
+      {
+        "text": "Batchverarbeitung, die den gesamten gesammelten Datensatz in einem Vorgang verarbeitet",
+        "rationale": "Die Daten werden zuerst gesammelt und dann gemeinsam verarbeitet. Das passt zu umfangreichen, komplexen und nicht eiligen Analysen."
+      },
+      {
+        "text": "Streamverarbeitung über ein fortlaufendes Zeitfenster der letzten 30 Sekunden",
+        "rationale": "Ein 30-Sekunden-Fenster sieht die Fahrten von gestern nicht und kann daher keine Zusammenfassung für den ganzen Tag liefern."
+      },
+      {
+        "text": "Eine Perpetual Query, die jede Fahrt direkt an ein Live-Dashboard sendet",
+        "rationale": "Das ist ein Streamingmuster für sofortige Sichtbarkeit, die die genannte nächtliche Zusammenfassung nicht braucht."
+      }
+    ],
+    "explanation": "Ein ganzer Datensatz, aufwendige Analysen und die Toleranz für eine Verzögerung von Stunden sprechen für Batchverarbeitung. Streamverarbeitung ist für sofortige Reaktionen auf die neuesten Daten gedacht.",
+    "id": "4.2-002",
+    "srcHash": "01b06150"
+  },
+  {
+    "stem": "Brightspoke möchte, dass das Betriebsteam innerhalb von Sekunden alarmiert wird, wenn eine Dockingstation meldet, dass sie voll ist. Welche Art der Verarbeitung erfüllt diese Anforderung?",
+    "options": [
+      {
+        "text": "Batchverarbeitung, die jede Nacht einmal läuft",
+        "rationale": "Ein nächtlicher Batch würde eine volle Dockingstation erst viele Stunden nach dem Ereignis melden."
+      },
+      {
+        "text": "Batchverarbeitung, die wartet, bis Daten für einen ganzen Monat vorliegen",
+        "rationale": "Das Warten auf große Datenmengen verzögert noch mehr, das Gegenteil eines Alarms innerhalb von Sekunden."
+      },
+      {
+        "text": "Batchverarbeitung als stündlich geplanter Auftrag",
+        "rationale": "Selbst ein stündlicher Batch lässt bis zu eine Stunde Verzögerung zu und verfehlt damit die Anforderung von Sekunden."
+      },
+      {
+        "text": "Streamverarbeitung, die jedes Ereignis bei seinem Eintreffen verarbeitet",
+        "rationale": "Jedes Ereignis einer Dockingstation wird nahezu sofort verarbeitet, sodass ein Alarm innerhalb von Sekunden ausgelöst werden kann."
+      }
+    ],
+    "explanation": "Zeitkritische Reaktionen sind die Aufgabe der Streamverarbeitung. Jede Batch-Option sammelt, egal wie oft sie läuft, zuerst Daten und verarbeitet sie dann, sodass die Ergebnisse dem Ereignis hinterherhinken.",
+    "id": "4.2-003",
+    "srcHash": "28610604"
+  },
+  {
+    "stem": "Welche Aussage beschreibt die typische Latenz der Batchverarbeitung im Vergleich zur Streamverarbeitung?",
+    "options": [
+      {
+        "text": "Die Latenz der Batchverarbeitung beträgt typischerweise einige Stunden, die des Streamings Sekunden oder Millisekunden",
+        "rationale": "Das entspricht den typischen Werten aus dem Kurs: Ein Batch wartet auf die Gruppe, ein Stream verarbeitet Daten fast sofort."
+      },
+      {
+        "text": "Die Latenz der Batchverarbeitung beträgt typischerweise Millisekunden, die des Streamings einige Stunden",
+        "rationale": "Das vertauscht die beiden. Streaming ist die Art mit niedriger Latenz."
+      },
+      {
+        "text": "Beide Arten haben typischerweise eine Latenz von einigen Stunden, weil beide zuerst auf einen vollständigen Datensatz warten",
+        "rationale": "Streaming wartet nicht auf einen vollständigen Datensatz, sondern verarbeitet jedes Ereignis beim Eintreffen."
+      },
+      {
+        "text": "Die Latenz der Batchverarbeitung beträgt typischerweise Sekunden, weil Batches kontinuierlich in fortlaufenden Zeitfenstern laufen",
+        "rationale": "Gleitende Zeitfenster gehören zur Streamverarbeitung. Ein Batch wartet, bis die Datengruppe bereit ist."
+      }
+    ],
+    "explanation": "Ein Batch sammelt Daten und verarbeitet die Gruppe später, sodass Ergebnisse typischerweise Stunden nach den Daten eintreffen. Streaming verarbeitet Daten beim Eintreffen und liefert Sekunden oder Millisekunden.",
+    "id": "4.2-004",
+    "srcHash": "9569b0cf"
+  },
+  {
+    "stem": "Mei Lin fragt, welche Daten eine typische Berechnung der Streamverarbeitung betrachten kann. Welche Aussage ist richtig?",
+    "options": [
+      {
+        "text": "Sie sieht immer jeden jemals gesammelten Datensatz, egal wie alt er ist, bevor sie ein Ergebnis liefert",
+        "rationale": "Den gesamten Datensatz zu sehen, ist der Umfang der Batchverarbeitung, nicht der typische Umfang des Streamings."
+      },
+      {
+        "text": "Sie sieht nur Daten, die einen Tag alt sind, nachdem ein geplantes Batchfenster geschlossen wurde",
+        "rationale": "Streaming wartet nicht auf ein Tagesfenster, sondern verarbeitet Ereignisse sofort."
+      },
+      {
+        "text": "Sie sieht typischerweise nur die neuesten Daten oder ein fortlaufendes Zeitfenster, etwa die letzten 30 Sekunden",
+        "rationale": "Streams werden verarbeitet, während sie vorbeifließen, daher umfassen Berechnungen meist die neuesten Daten oder ein aktuelles Zeitfenster."
+      },
+      {
+        "text": "Sie sieht Daten erst, nachdem die gesamte Eingabe geprüft und geladen wurde",
+        "rationale": "Das Warten, bis alle Eingaben bereit sind, ist ein Merkmal der Batchverarbeitung, nicht des Streamings."
+      }
+    ],
+    "explanation": "Der Datenumfang ist einer der vier Unterschiede: Die Batchverarbeitung kann alle Daten des Datensatzes verarbeiten, das Streaming typischerweise die neuesten Daten oder ein fortlaufendes Zeitfenster.",
+    "id": "4.2-005",
+    "srcHash": "317d328f"
+  },
+  {
+    "stem": "Welche Aussage beschreibt einen Nachteil der Batchverarbeitung?",
+    "options": [
+      {
+        "text": "Sie kann nur einzelne Datensätze verarbeiten, daher sind große Datenmengen unmöglich",
+        "rationale": "Batchverarbeitung eignet sich gerade für große Datenmengen. Einzelne Datensätze zu verarbeiten ist die Streamingart."
+      },
+      {
+        "text": "Sie kann nur laufen, solange im Unternehmen viel los ist, was Kapazität verschwendet",
+        "rationale": "Ein Batch lässt sich auf ruhige Zeiten wie die Nacht legen und nutzt Ressourcen so gut aus."
+      },
+      {
+        "text": "Sie kann keine komplexen Analysen erstellen, weil sie nur ein fortlaufendes Zeitfenster sieht",
+        "rationale": "Ein Batch kann den gesamten Datensatz sehen und führt typischerweise komplexe Analysen aus. Das fortlaufende Zeitfenster ist ein Streamingmerkmal."
+      },
+      {
+        "text": "Alle Eingabedaten müssen bereit sein, bevor die Verarbeitung beginnt, daher kommen Ergebnisse oft spät",
+        "rationale": "Ein Batch sammelt zuerst und läuft später, wodurch zwischen dem Eintreffen der Daten und dem Erscheinen der Ergebnisse eine Verzögerung entsteht."
+      }
+    ],
+    "explanation": "Der Kurs nennt als Nachteile der Batchverarbeitung das Warten auf vollständige Eingaben und die Verzögerung bis zu den Ergebnissen, außerdem das Risiko, dass ein Absturz oder fehlerhafte Daten den ganzen Batch stoppen können.",
+    "id": "4.2-006",
+    "srcHash": "a972b60d"
+  },
+  {
+    "stem": "Welche Aussage beschreibt einen Vorteil der Batchverarbeitung?",
+    "options": [
+      {
+        "text": "Große Datenmengen lassen sich effizient zu einem günstigen Zeitpunkt verarbeiten, zum Beispiel über Nacht",
+        "rationale": "Aufträge können in ruhigen Zeiten laufen, wodurch Ressourcen gut genutzt werden."
+      },
+      {
+        "text": "Jeder Datensatz liefert wenige Millisekunden nach seinem Eintreffen ein Ergebnis",
+        "rationale": "Das ist der Vorteil der Streamverarbeitung, nicht der Batchverarbeitung."
+      },
+      {
+        "text": "Ein fehlerhafter Datensatz beeinträchtigt den Rest des Auftrags nie, weil jedes Ereignis isoliert ist",
+        "rationale": "Der Kurs nennt das Gegenteil: Fehlerhafte Daten oder ein Absturz können einen ganzen Batch stoppen, daher müssen die Eingaben vor einem erneuten Lauf geprüft werden."
+      },
+      {
+        "text": "Ergebnisse sind immer in dem Moment verfügbar, in dem die Daten entstehen",
+        "rationale": "Batchergebnisse hinken den Daten hinterher. Sofortige Ergebnisse sind eine Stärke des Streamings."
+      }
+    ],
+    "explanation": "Ein Batch ist für große Datenmengen effizient und lässt sich auf ruhige Zeiten legen. Der Preis dafür ist die Verzögerung und das Risiko, dass ein einzelner Fehler den ganzen Lauf betrifft.",
+    "id": "4.2-007",
+    "srcHash": "fd4951c3"
+  },
+  {
+    "stem": "Brightspoke möchte den durchschnittlichen Akkustand der E-Bikes der letzten fünf Minuten, laufend aktualisiert. Welcher Ansatz passt?",
+    "options": [
+      {
+        "text": "Batchverarbeitung, die den Durchschnitt einmal pro Woche über die gesamte Fahrtenhistorie neu berechnet",
+        "rationale": "Ein wöchentlicher Batch käme viel zu spät und liefert keine fortlaufende Fünf-Minuten-Sicht."
+      },
+      {
+        "text": "Batchverarbeitung über die gesamte Fahrtenhistorie, nach einem nächtlichen Zeitplan ausgeführt",
+        "rationale": "Verlangt ist nicht die gesamte Historie, und ein Batchlauf würde sich nicht laufend aktualisieren."
+      },
+      {
+        "text": "Streamverarbeitung mit einem fortlaufenden Zeitfenster",
+        "rationale": "Ein Zeitfenster über aktuelle Ereignisse liefert einen laufend aktualisierten Durchschnitt, eine typische Berechnung des Streamings."
+      },
+      {
+        "text": "Batchverarbeitung, die auf alle Telemetriedaten des Monats wartet und dann einen Bericht ausführt",
+        "rationale": "Auf den Monat zu warten ist das Gegenteil einer Live-Sicht über fünf Minuten."
+      }
+    ],
+    "explanation": "Laufende Durchschnitte und andere einfache Aggregationen über aktuelle Daten sind klassische Berechnungen der Streamverarbeitung.",
+    "id": "4.2-008",
+    "srcHash": "58d7b919"
+  },
+  {
+    "stem": "Tomás Herrera braucht ein Element von Microsoft Fabric Real-Time Intelligence, das E-Bike-Telemetriedaten als Zeitreihen-Ereignisdaten speichert und das Personen mit KQL abfragen können. Welches Element sollte verwendet werden?",
+    "options": [
+      {
+        "text": "Eventstream",
+        "rationale": "Ein Eventstream nimmt Streamingdaten auf, leitet sie weiter und transformiert sie. Dort werden sie nicht gespeichert und abgefragt."
+      },
+      {
+        "text": "Eventhouse",
+        "rationale": "Ein Eventhouse ist eine Datenbank, die für Zeitreihen- und Ereignisdaten optimiert ist und mit KQL abgefragt wird."
+      },
+      {
+        "text": "Activator",
+        "rationale": "Activator (Aktivator) löst automatisierte Aktionen aus, wenn Bedingungen erfüllt sind. Es ist keine Abfragedatenbank."
+      },
+      {
+        "text": "Echtzeit-Hub",
+        "rationale": "Der Echtzeit-Hub (Real-Time hub) ist ein Katalog, in dem sich Streamingdatenquellen finden lassen, kein Speicher für die Ereignisse."
+      }
+    ],
+    "explanation": "Zeitreihen-Ereignisse speichern und mit KQL abfragen: Eventhouse. Die anderen Elemente bewegen Daten, katalogisieren sie oder reagieren darauf.",
+    "id": "4.2-009",
+    "srcHash": "7d0a8205"
+  },
+  {
+    "stem": "Welches Element von Fabric Real-Time Intelligence sollte Brightspoke verwenden, um den Strom der E-Bike- und Dockingstation-Telemetriedaten auf dem Weg hinein aufzunehmen, weiterzuleiten und zu transformieren?",
+    "options": [
+      {
+        "text": "Eventhouse",
+        "rationale": "Ein Eventhouse speichert Ereignisdaten für KQL-Abfragen. Es ist das Ziel, nicht der Schritt der Aufnahme und Weiterleitung."
+      },
+      {
+        "text": "Eventstream",
+        "rationale": "Ein Eventstream ist der Teil, der Streamingdaten aufnimmt, weiterleitet und transformiert."
+      },
+      {
+        "text": "Echtzeitdashboards",
+        "rationale": "Echtzeitdashboards (Real-Time Dashboards) zeigen Daten live an. Sie nehmen den Stream nicht auf und leiten ihn nicht weiter."
+      },
+      {
+        "text": "Activator",
+        "rationale": "Activator (Aktivator) beobachtet Bedingungen und löst Aktionen aus. Er bringt den Stream nicht nach Fabric."
+      }
+    ],
+    "explanation": "Der Eventstream bewegt und formt die Daten, das Eventhouse speichert sie, Dashboards zeigen sie an und Activator handelt darauf.",
+    "id": "4.2-010",
+    "srcHash": "8b623d36"
+  },
+  {
+    "stem": "Priya Nair möchte, dass automatisch eine Warnung gesendet wird, wenn Streamingdaten einer Dockingstation eine Bedingung erfüllen, etwa dass eine Dockingstation voll ist. Welches Element von Fabric Real-Time Intelligence löst solche automatisierten Aktionen aus?",
+    "options": [
+      {
+        "text": "Eventhouse",
+        "rationale": "Ein Eventhouse speichert Zeitreihendaten und fragt sie ab. Es definiert keine Aktionen, die bei Bedingungen ausgelöst werden."
+      },
+      {
+        "text": "Echtzeit-Hub",
+        "rationale": "Der Echtzeit-Hub (Real-Time hub) ist ein Katalog der Streamingquellen der Organisation, keine Alarmierungs-Engine."
+      },
+      {
+        "text": "Eventstream",
+        "rationale": "Ein Eventstream nimmt die Daten auf und leitet sie weiter, aber das Handeln bei einer Bedingung ist die Aufgabe von Activator."
+      },
+      {
+        "text": "Activator",
+        "rationale": "Activator (Aktivator) löst automatisierte Aktionen aus, wenn Streamingdaten von dir definierte Bedingungen erfüllen."
+      }
+    ],
+    "explanation": "Activator ist das Element, das auf Streamingdaten handelt, sobald von dir definierte Bedingungen erfüllt sind.",
+    "id": "4.2-011",
+    "srcHash": "e8df1046"
+  },
+  {
+    "stem": "Mehrere Teams bei Brightspoke möchten an einem zentralen Ort die Streamingdatenquellen der Organisation in Microsoft Fabric finden, erkunden und teilen. Welches Feature bietet das?",
+    "options": [
+      {
+        "text": "Echtzeit-Hub",
+        "rationale": "Er ist ein zentraler Katalog für die Streamingdatenquellen der Organisation."
+      },
+      {
+        "text": "Azure IoT Hub",
+        "rationale": "IoT Hub nimmt Gerätedaten auf. Er ist kein Katalog der Streams einer Organisation."
+      },
+      {
+        "text": "Eventhouse",
+        "rationale": "Ein Eventhouse ist eine Zeitreihendatenbank, kein Katalog zum Auffinden von Quellen."
+      },
+      {
+        "text": "Spark Structured Streaming",
+        "rationale": "Das ist eine Bibliothek zum Schreiben von Streamingabfragen auf Spark, kein Katalog von Quellen."
+      }
+    ],
+    "explanation": "Der Echtzeit-Hub (Real-Time hub) lässt Teams Streamingquellen an einem Ort finden, erkunden und teilen.",
+    "id": "4.2-012",
+    "srcHash": "bfbeb864"
+  },
+  {
+    "stem": "Jedes E-Bike und jede Dockingstation von Brightspoke sendet alle paar Sekunden Telemetriedaten. Welcher Azure-Dienst ist für die Aufnahme von Ereignisdaten solcher Geräte des Internets der Dinge (IoT) optimiert?",
+    "options": [
+      {
+        "text": "Azure Stream Analytics, das eine Perpetual Query über eine Streamingquelle ausführt",
+        "rationale": "Stream Analytics verarbeitet Ereignisse mit einer Perpetual Query. Es ist nicht die Eingangstür, an die Geräte ihre Daten senden."
+      },
+      {
+        "text": "Azure Data Lake Storage Gen2",
+        "rationale": "Das ist skalierbarer Speicher, meist für Batchdateien, und kein auf Geräte ausgerichteter Dienst zur Datenerfassung."
+      },
+      {
+        "text": "Azure IoT Hub",
+        "rationale": "Er ähnelt Event Hubs, ist aber für Ereignisdaten von IoT-Geräten optimiert."
+      },
+      {
+        "text": "Microsoft Power BI",
+        "rationale": "Power BI zeigt Ergebnisse als Visuals an. Es nimmt keine Geräteereignisse auf."
+      }
+    ],
+    "explanation": "IoT Hub ist der auf IoT-Gerätedaten abgestimmte Dienst zur Datenerfassung. Die anderen Optionen verarbeiten, speichern oder visualisieren.",
+    "id": "4.2-013",
+    "srcHash": "4daa4b86"
+  },
+  {
+    "stem": "Ein Webteam von Brightspoke braucht einen Dienst, der große Mengen an Ereignisdaten von der Buchungswebsite aufnimmt, Ereignisse innerhalb einer Partition der Reihenfolge nach zustellt und mindestens einmalige Zustellung garantiert. Welcher Dienst sollte verwendet werden?",
+    "options": [
+      {
+        "text": "Azure Stream Analytics",
+        "rationale": "Er verarbeitet einen Stream mit einer Perpetual Query. Er ist nicht der Aufnahmedienst, an den die Website Ereignisse sendet."
+      },
+      {
+        "text": "Microsoft Fabric Activator",
+        "rationale": "Activator löst Aktionen bei Bedingungen aus und ist kein Dienst zur Aufnahme von Ereignissen."
+      },
+      {
+        "text": "Azure Files",
+        "rationale": "Azure Files stellt Dateifreigaben bereit, keine partitionierte, geordnete Ereignisaufnahme."
+      },
+      {
+        "text": "Azure Event Hubs",
+        "rationale": "Er nimmt große Mengen an Ereignisdaten auf und behält die Reihenfolge innerhalb einer Partition bei, mit mindestens einmaliger Zustellung."
+      }
+    ],
+    "explanation": "Event Hubs ist eine Streamingquelle, die für die Aufnahme großer Ereignismengen entwickelt wurde.",
+    "id": "4.2-014",
+    "srcHash": "caf8d783"
+  },
+  {
+    "stem": "Brightspoke möchte ein Platform-as-a-Service-Angebot (PaaS), in dem ein Auftrag definiert wird, der aus einer Streamingquelle liest, eine Perpetual Query anwendet und in eine Ausgabe schreibt, ohne dass Microsoft Fabric verwendet werden muss. Welcher Dienst passt?",
+    "options": [
+      {
+        "text": "Azure Stream Analytics",
+        "rationale": "Ein Auftrag nimmt Daten aus einer Streamingquelle auf, wendet eine Perpetual Query an und schreibt in eine Ausgabe. Er lässt sich auch außerhalb von Fabric nutzen."
+      },
+      {
+        "text": "Azure Event Hubs",
+        "rationale": "Event Hubs ist eine Quelle für Ereignisse, nicht der Dienst, der den Verarbeitungsauftrag definiert."
+      },
+      {
+        "text": "Azure IoT Hub",
+        "rationale": "IoT Hub empfängt Geräteereignisse. Er führt keine Perpetual Query aus."
+      },
+      {
+        "text": "Azure Data Lake Storage Gen2",
+        "rationale": "Das ist Speicher, der Daten enthalten oder liefern kann. Er verarbeitet keinen Stream."
+      }
+    ],
+    "explanation": "Das Muster aus Quelle, Perpetual Query und Ausgabe beschreibt einen Azure Stream Analytics-Auftrag.",
+    "id": "4.2-015",
+    "srcHash": "916a36bf"
+  },
+  {
+    "stem": "Das Team von Tomás Herrera nutzt Apache Spark in Microsoft Fabric bereits für Batch-Aufgaben und möchte nun mit denselben Kenntnissen Echtzeit-Streams hinzufügen. Welche Option empfiehlt der Kurs in dieser Situation?",
+    "options": [
+      {
+        "text": "Azure Stream Analytics",
+        "rationale": "Das ist eine eigene PaaS-Option mit eigenen Aufträgen, das erklärte Ziel ist aber, vorhandene Spark-Kenntnisse weiterzuverwenden."
+      },
+      {
+        "text": "Fabric Activator",
+        "rationale": "Activator löst Aktionen anhand von Bedingungen aus. Es ist keine Spark-Streamingbibliothek."
+      },
+      {
+        "text": "Spark Structured Streaming",
+        "rationale": "Damit können Teams, die bereits Spark nutzen, einen Live-Stream wie eine wachsende Tabelle behandeln und abfragen."
+      },
+      {
+        "text": "Azure Files",
+        "rationale": "Das ist ein Dienst für Dateifreigaben, keine Streamingengine."
+      }
+    ],
+    "explanation": "Spark Structured Streaming wird empfohlen, wenn bereits Spark genutzt wird und Echtzeit-Streams hinzukommen sollen.",
+    "id": "4.2-016",
+    "srcHash": "6c363938"
+  },
+  {
+    "stem": "Was ist in der Streamverarbeitung eine Perpetual Query?",
+    "options": [
+      {
+        "text": "Eine Abfrage, die einmal pro Nacht läuft und dann stoppt, bis der nächste Batch eintrifft",
+        "rationale": "Das beschreibt einen geplanten Batchauftrag, keine Perpetual Query."
+      },
+      {
+        "text": "Eine Abfrage, die kontinuierlich läuft und Ereignisse auswählt, Werte herausgreift oder über Zeitfenster aggregiert",
+        "rationale": "Dadurch kann eine Streaminglösung jedes neue Ereignis beim Eintreffen verarbeiten."
+      },
+      {
+        "text": "Eine gespeicherte Kopie jedes Ereignisses in einem Data Lake für spätere Batchanalysen",
+        "rationale": "Ereignisse zu speichern ist die Aufgabe einer Sink oder eines Datenspeichers, nicht einer Abfrage."
+      },
+      {
+        "text": "Die Warteschlange, die Ereignisse in Reihenfolge hält, damit jedes einmal verarbeitet wird",
+        "rationale": "Das beschreibt eine Quelle, etwa eine Warteschlange, und nicht die Abfrage, die die Ereignisse verarbeitet."
+      }
+    ],
+    "explanation": "Eine Perpetual Query wird nie beendet, sondern läuft ständig weiter über den eingehenden Stream.",
+    "id": "4.2-017",
+    "srcHash": "b9cc6fab"
+  },
+  {
+    "stem": "Was ist in einer Streaminglösung eine Sink?",
+    "options": [
+      {
+        "text": "Das Gerät, das das Ereignis erzeugt, etwa ein E-Bike",
+        "rationale": "Das ist der Ereigniserzeuger, bei dem die Daten entstehen."
+      },
+      {
+        "text": "Die Ausgabe, in die Ergebnisse geschrieben werden, etwa eine Datei, eine Datenbanktabelle oder ein Live-Dashboard",
+        "rationale": "Die Sink ist das Ziel der verarbeiteten Ergebnisse."
+      },
+      {
+        "text": "Die kontinuierliche Abfrage, die eingehende Ereignisse über Zeitfenster aggregiert",
+        "rationale": "Das ist eine Perpetual Query, die Daten auf dem Weg verarbeitet."
+      },
+      {
+        "text": "Die Streamingquelle, die eingehende Ereignisse in Reihenfolge hält",
+        "rationale": "Das ist die Quelle, in der Ereignisse landen, bevor sie verarbeitet werden."
+      }
+    ],
+    "explanation": "Daten fließen von einer Quelle über eine Perpetual Query zu einer Sink.",
+    "id": "4.2-018",
+    "srcHash": "44716ae0"
+  },
+  {
+    "stem": "Welches Architekturmuster verbindet in einer Lösung einen Streamverarbeitungspfad für Live-Daten mit einem Batchpfad für historische Daten?",
+    "options": [
+      {
+        "text": "Kappa-Architektur, die nur einen Streampfad hat",
+        "rationale": "Kappa hat keine getrennte Batchschicht: Alles wird als Stream behandelt."
+      },
+      {
+        "text": "Sternschema",
+        "rationale": "Ein Sternschema ist eine Art, Tabellen für Berichte anzuordnen, keine Verarbeitungsarchitektur."
+      },
+      {
+        "text": "Schneeflockenschema",
+        "rationale": "Auch ein Schneeflockenschema ist ein Tabellenentwurf und keine Möglichkeit, Batch und Streaming zu verbinden."
+      },
+      {
+        "text": "Lambda-Architektur",
+        "rationale": "Sie erfasst Streamingereignisse und verarbeitet Daten außerdem per Batch in einen analytischen Speicher, sodass sowohl Live- als auch historische Sichten verfügbar sind."
+      }
+    ],
+    "explanation": "Lambda ist das Muster mit Batch- und Streampfad. Kappa ist die einfachere Alternative mit nur einem Streampfad.",
+    "id": "4.2-019",
+    "srcHash": "91d1ac44"
+  },
+  {
+    "stem": "Welche Aussage beschreibt eine Kappa-Architektur?",
+    "options": [
+      {
+        "text": "Sie hat keine getrennte Batchschicht: Alles wird als Stream behandelt und erneut abgespielt, wenn die Historie neu verarbeitet werden muss",
+        "rationale": "Das ist die im Kurs beschriebene einfachere Alternative zu Lambda."
+      },
+      {
+        "text": "Sie führt einen Batchpfad und einen Streampfad nebeneinander aus und führt die Ergebnisse zusammen",
+        "rationale": "Das beschreibt die Lambda-Architektur."
+      },
+      {
+        "text": "Sie speichert Rohdateien in einem Data Lake und verarbeitet sie nur einmal pro Nacht",
+        "rationale": "Das ist ein reiner Batchentwurf."
+      },
+      {
+        "text": "Sie ordnet eine Faktentabelle in der Mitte an, umgeben von Dimensionstabellen",
+        "rationale": "Das beschreibt ein Sternschema, ein Modellierungskonzept und keine Verarbeitungsarchitektur."
+      }
+    ],
+    "explanation": "Der Kurs erwartet nur die Namen und die Grundidee in einem Satz: Kappa verzichtet auf die Batchschicht und spielt den Stream bei Bedarf erneut ab.",
+    "id": "4.2-020",
+    "srcHash": "411f4cd1"
+  },
+  {
+    "stem": "Brightspoke möchte Delta Lake, damit dieselbe Tabelle das Ziel eines Streamingauftrags sein und zugleich von Batchabfragen gelesen werden kann, mit Schemaerzwingung und nachverfolgten Änderungen. Was ist Delta Lake?",
+    "options": [
+      {
+        "text": "Ein Fabric-Element, das Warnungen auslöst, wenn Streamingdaten eine von dir definierte Bedingung erfüllen",
+        "rationale": "Das beschreibt Activator (Aktivator)."
+      },
+      {
+        "text": "Ein Dienst, der Ereignisse von IoT-Hardware aufnimmt",
+        "rationale": "Das beschreibt Azure IoT Hub."
+      },
+      {
+        "text": "Ein Open-Source-Speicherformat, das einen Data Lake eher wie eine Datenbank funktionieren lässt",
+        "rationale": "Es bietet nachverfolgte Änderungen, Schemaerzwingung und die Nutzung als Streaming-Sink und als Batchquelle."
+      },
+      {
+        "text": "Die Abfragesprache, mit der Telemetriedaten in einem Eventhouse analysiert werden",
+        "rationale": "Das ist KQL, nicht Delta Lake."
+      }
+    ],
+    "explanation": "Delta Lake ist ein Open-Source-Speicherformat mit integrierter Unterstützung in Fabric und Azure Databricks Spark.",
+    "id": "4.2-021",
+    "srcHash": "8f49872c"
+  },
+  {
+    "stem": "Ein Dashboard von Brightspoke zeigt die Anzahl der Sperrereignisse der letzten 30 Sekunden, laufend aktualisiert. Wie heißt der 30-Sekunden-Zeitabschnitt, den die Berechnung betrachtet (englisch: window)?",
+    "options": [
+      {
+        "text": "Eine Sink",
+        "rationale": "Eine Sink ist der Ort, an den Ergebnisse geschrieben werden, kein Zeitabschnitt."
+      },
+      {
+        "text": "Ein Batch",
+        "rationale": "Ein Batch ist eine gemeinsam verarbeitete Datengruppe, kein gleitender Zeitabschnitt."
+      },
+      {
+        "text": "Eine Dimension",
+        "rationale": "Eine Dimension ist ein Modellierungskonzept zum Gruppieren berichteter Zahlen, kein Zeitabschnitt in einem Stream."
+      },
+      {
+        "text": "Ein Zeitfenster",
+        "rationale": "Ein Zeitfenster ist ein Zeitabschnitt, den eine Streamberechnung betrachtet."
+      }
+    ],
+    "explanation": "Streams werden über Zeitfenster summiert, etwa Ereignisse pro Minute oder in den letzten 30 Sekunden.",
+    "id": "4.2-022",
+    "srcHash": "030cffa5"
+  },
+  {
+    "stem": "Welche Aussage beschreibt die typische Datengröße, auf die die Streamverarbeitung ausgerichtet ist, im Vergleich zur Batchverarbeitung?",
+    "options": [
+      {
+        "text": "Streamverarbeitung ist auf einzelne Datensätze oder Mikro-Batches aus wenigen Datensätzen ausgerichtet, Batchverarbeitung eignet sich für große Datensätze",
+        "rationale": "Streams werden in kleinen Einheiten beim Eintreffen verarbeitet, während ein Batch große Mengen sammelt."
+      },
+      {
+        "text": "Streamverarbeitung ist auf sehr große Datensätze ausgerichtet, Batchverarbeitung verarbeitet einzelne Datensätze",
+        "rationale": "Das vertauscht die beiden. Die Batchverarbeitung ist die Art, die für große Datensätze geeignet ist."
+      },
+      {
+        "text": "Beide sind auf einzelne Datensätze ausgerichtet, nur das Dateiformat unterscheidet sich",
+        "rationale": "Die beiden unterscheiden sich in der Größe ebenso wie in Latenz, Umfang und Art der Analyse."
+      },
+      {
+        "text": "Beide sind auf sehr große Datensätze ausgerichtet, die vollständig sein müssen, bevor die Arbeit beginnt",
+        "rationale": "Streaming wartet nicht auf einen vollständigen Datensatz, sondern arbeitet mit Datensätzen, sobald sie eintreffen."
+      }
+    ],
+    "explanation": "Die Datengröße ist einer der vier Unterschiede: einzelne Datensätze oder Mikro-Batches beim Streaming, große Datensätze beim Batch.",
+    "id": "4.2-023",
+    "srcHash": "306878a3"
+  }
+]

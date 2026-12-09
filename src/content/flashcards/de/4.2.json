@@ -1,0 +1,62 @@
+[
+  {
+    "front": "Batch oder Streaming: Eine Warnung, sobald eine Dockingstation voll ist?",
+    "back": "Streaming. Zeitkritische Aufgaben brauchen die Verarbeitung jedes Ereignisses, sobald es eintrifft, mit einer Latenz von Sekunden oder Millisekunden. Batch wartet, bis ein Stapel Daten gesammelt ist, daher liegt die typische Latenz bei Stunden.",
+    "id": "4.2-c01",
+    "srcHash": "9dce3e2a"
+  },
+  {
+    "front": "Batch oder Streaming: Der Umsatz pro Tarif im September im Vergleich zum August?",
+    "back": "Batch. Dafür braucht es das ganze Dataset, komplexe Analysen und keine Eile, sodass es über Nacht laufen kann. Streaming sieht typischerweise nur die neuesten Daten oder ein fortlaufendes Zeitfenster, etwa die letzten 30 Sekunden.",
+    "id": "4.2-c02",
+    "srcHash": "5ccb0d4a"
+  },
+  {
+    "front": "Batch oder Streaming: Der durchschnittliche Akkustand der E-Bikes in den letzten fünf Minuten?",
+    "back": "Streaming. Ein fortlaufendes Zeitfenster über die neuesten Daten mit einem einfachen Aggregat ist ein Streamingauftrag. Streams rechnen über Zeitfenster zusammen, nicht über das ganze Dataset.",
+    "id": "4.2-c03",
+    "srcHash": "12803b35"
+  },
+  {
+    "front": "Nenne zwei Nachteile der Batchverarbeitung.",
+    "back": "Oft vergeht Zeit zwischen dem Eintreffen der Daten und den Ergebnissen, und alle Eingabedaten müssen bereitliegen, bevor die Verarbeitung beginnt. Ein Absturz oder fehlerhafte Daten können außerdem den ganzen Batch stoppen. Ihr Vorteil ist die effiziente Verarbeitung großer Mengen in ruhigen Zeiten.",
+    "id": "4.2-c04",
+    "srcHash": "2a692e12"
+  },
+  {
+    "front": "Wie kann eine Lösung Batch und Streaming verbinden?",
+    "back": "Das Streaming erfasst Live-Daten, filtert oder aggregiert sie für Echtzeitdashboards und speichert sie zusätzlich in einem Speicher für die historische Analyse neben den Batchdaten. Lambda-Architektur heißt dieses Muster.",
+    "id": "4.2-c05",
+    "srcHash": "04212ed1"
+  },
+  {
+    "front": "Eventstream oder Eventhouse: Was speichert Telemetriedaten für schnelle KQL-Abfragen?",
+    "back": "Das Eventhouse, eine Datenbank, optimiert für Zeitreihen- und Ereignisdaten, abgefragt mit KQL. Ein Eventstream bewegt Daten, indem er sie aufnimmt, weiterleitet und umwandelt. Echtzeitdashboards zeigen sie an, und Activator handelt darauf.",
+    "id": "4.2-c06",
+    "srcHash": "72d019ba"
+  },
+  {
+    "front": "Welcher Teil von Fabric Real-Time Intelligence sendet eine Warnung, wenn Streamingdaten eine Bedingung erfüllen?",
+    "back": "Activator (Aktivator). Er löst automatische Aktionen aus, wenn von dir festgelegte Bedingungen erfüllt sind, etwa eine volle Dockingstation. Echtzeitdashboards zeigen die Live-Daten, und der Eventstream nimmt sie auf.",
+    "id": "4.2-c07",
+    "srcHash": "bb626fd9"
+  },
+  {
+    "front": "Azure Stream Analytics oder Fabric Real-Time Intelligence: Ein eigenständiger PaaS-Streamingauftrag mit Quelle, Perpetual Query und Ausgabe?",
+    "back": "Azure Stream Analytics, das laut Kurs eigenständig oder in hybriden Szenarien außerhalb von Fabric nutzbar ist. Real-Time Intelligence ist der integrierte Fabric-Werkzeugsatz für Aufnahme, Speicherung, Abfrage, Dashboard und Aktion.",
+    "id": "4.2-c08",
+    "srcHash": "893c4195"
+  },
+  {
+    "front": "Event Hubs oder IoT Hub: Welche Streamingquelle ist für Daten von Geräten des Internets der Dinge optimiert?",
+    "back": "IoT Hub. Beide nehmen Streamingereignisse auf, aber IoT Hub ist für Gerätedaten optimiert. Keiner von beiden analysiert die Daten: Sie sind Quellen, keine Verarbeitungs-Engines.",
+    "id": "4.2-c09",
+    "srcHash": "2f4f08ec"
+  },
+  {
+    "front": "Was sind in einer Streaminglösung eine Quelle, eine unbefristete Abfrage (Perpetual Query) und eine Senke?",
+    "back": "Eine Quelle erfasst Ereignisse, etwa einen Event Hubs-Stream. Eine unbefristete Abfrage läuft fortlaufend darüber, wählt Ereignisse aus oder aggregiert über Zeitfenster. Eine Senke nimmt die Ergebnisse entgegen, etwa eine Tabelle, eine Datei oder ein Power BI-Dashboard.",
+    "id": "4.2-c10",
+    "srcHash": "0772f6d2"
+  }
+]

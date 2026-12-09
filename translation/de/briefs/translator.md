@@ -158,3 +158,8 @@ Report: files written, items translated, concerns by severity, the final checker
 
 - "plain English" (as a natural-language interface, e.g. Genie, Copilot) → "natürliche Sprache", never "einfaches Deutsch/Englisch" or "einfache Sprache".
 - In a drop-down, all options of one blank have the same shape: all with an article or none, all with an English bracket or none.
+
+## Rulings from wave 4.2, binding
+
+- sink → "Senke (Sink)"; perpetual query → "unbefristete Abfrage (Perpetual Query)"; source → "Quelle".
+- course/lesson → "Kurs"/"Lektion" (never "Lernpfad" unless the English says learning path); record → "Datensatz", dataset → "Dataset".
