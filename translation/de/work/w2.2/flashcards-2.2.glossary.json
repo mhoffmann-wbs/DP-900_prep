@@ -1,0 +1,137 @@
+[
+  {
+    "en": "Azure SQL Database",
+    "de": "Azure SQL-Datenbank",
+    "rule": "official",
+    "article": "die",
+    "avoid": [
+      "Azure SQL Datenbank",
+      "Azure-SQL-Datenbank"
+    ],
+    "note": "Microsoft translates this product name. Note the hyphen.",
+    "kind": "product"
+  },
+  {
+    "en": "SQL Server on Azure Virtual Machines",
+    "de": "SQL Server auf virtuellen Azure-Computern",
+    "rule": "official",
+    "article": "der",
+    "avoid": [
+      "SQL Server auf Azure virtuellen Computern"
+    ],
+    "note": "Wording from the German study guide; training modules also say \"SQL Server auf Azure-VMs\".",
+    "kind": "product"
+  },
+  {
+    "en": "Azure Database for PostgreSQL",
+    "de": "Azure Database for PostgreSQL",
+    "rule": "keep-en",
+    "article": "der",
+    "avoid": [
+      "Azure-Datenbank für PostgreSQL"
+    ],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Azure Database for MySQL",
+    "de": "Azure Database for MySQL",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [
+      "Azure-Datenbank für MySQL"
+    ],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "database",
+    "de": "Datenbank",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "table",
+    "de": "Tabelle",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "open-source database",
+    "de": "Open-Source-Datenbank",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "Structured Query Language (SQL)",
+    "de": "SQL (Structured Query Language)",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "Infrastructure as a service (IaaS)",
+    "de": "IaaS (Infrastructure-as-a-Service)",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "Platform as a service (PaaS)",
+    "de": "PaaS (Platform-as-a-Service)",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "managed instance",
+    "de": "verwaltete Instanz",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "elastic pool",
+    "de": "Pool für elastische Datenbanken",
+    "rule": "official",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "backup",
+    "de": "Sicherung",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "objective",
+    "de": "Ziel",
+    "rule": "official",
+    "article": "das",
+    "avoid": [],
+    "note": "The study guide's word for the items inside each group. The app's objectives 1.1 to 4.3 are these.",
+    "kind": "exam-term"
+  }
+]

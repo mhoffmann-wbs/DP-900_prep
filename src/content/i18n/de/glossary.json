@@ -5933,5 +5933,460 @@
   "decision": "Opus, pilot 2.1: one word across the app.",
   "concerns": [],
   "updated": "2026-12-09"
+ },
+ {
+  "id": "flexible-server",
+  "en": "Flexible Server",
+  "de": "Flexible Server",
+  "kind": "feature",
+  "rule": "keep-en",
+  "article": "der",
+  "avoid": [],
+  "variants": [
+   "Flexibler Server",
+   "flexibler Server"
+  ],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/postgresql/flexible-server/overview",
+    "quote": "Was ist Azure Database for PostgreSQL flexible Server?",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/3-azure-database-open-source",
+    "quote": "Die Flexible Server-Bereitstellungsoption ist ein vollständig verwalteter Datenbankdienst, der eine präzisere Kontrolle und Flexibilität gegenüber Datenbankverwaltungsfunktionen und Konfigurationseinstellungen bietet.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "The DP-900 module writes both \"Flexible Server\" and \"Flexibler Server\"; the product page keeps it English. Compound: \"Flexible Server-Bereitstellungsoption\".",
+  "decision": "Module and product page both use the English name; it is also the portal label.",
+  "concerns": [
+   "terms-w2.2-1"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "general-purpose",
+  "en": "General Purpose (service tier)",
+  "de": "General Purpose",
+  "kind": "feature",
+  "rule": "keep-en",
+  "article": null,
+  "avoid": [],
+  "variants": [
+   "Universell",
+   "Allgemeiner Zweck",
+   "Allzweck"
+  ],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/service-tiers-sql-database-vcore",
+    "quote": "Dienstebene (Hyperscale, Business Critical oder General Purpose)",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/postgresql/flexible-server/overview",
+    "quote": "Azure Database for PostgreSQL ist in drei Computeebenen verfügbar: Burstable, General Purpose und Memory Optimized.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "Service tier of Azure SQL. The de-de pages use the English name and also „Universell“, „Allgemeiner Zweck“, „Allzweck“; the German exam may use any of them.",
+  "decision": "German pages disagree even within one page; the English name is the one form they all contain.",
+  "concerns": [
+   "terms-w2.2-2"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "business-critical",
+  "en": "Business Critical (service tier)",
+  "de": "Business Critical",
+  "kind": "feature",
+  "rule": "keep-en",
+  "article": null,
+  "avoid": [],
+  "variants": [
+   "Unternehmenskritisch",
+   "Geschäftskritisch"
+  ],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/service-tiers-sql-database-vcore",
+    "quote": "Dienstebene (Hyperscale, Business Critical oder General Purpose)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "Service tier of Azure SQL. The de-de pages use the English name and also „Unternehmenskritisch“, „Geschäftskritisch“; the German exam may use any of them.",
+  "decision": "German pages disagree even within one page; the English name is the one form they all contain.",
+  "concerns": [
+   "terms-w2.2-3"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "hyperscale",
+  "en": "Hyperscale (service tier)",
+  "de": "Hyperscale",
+  "kind": "feature",
+  "rule": "keep-en",
+  "article": null,
+  "avoid": [
+   "Hyperskalierung"
+  ],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/service-tiers-sql-database-vcore",
+    "quote": "Zu den Dienstebenenoptionen im vCore-Einkaufsmodell gehören \"General Purpose\", \"Business Critical\" und \"Hyperscale\".",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "service-tier",
+  "en": "service tier",
+  "de": "Dienstebene",
+  "kind": "concept",
+  "rule": "official",
+  "article": "die",
+  "avoid": [
+   "Service-Ebene",
+   "Serviceebene"
+  ],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/service-tiers-sql-database-vcore",
+    "quote": "Dienstebene (Hyperscale, Business Critical oder General Purpose)",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/single-database-overview",
+    "quote": "Jede Datenbank verfügt über eine eigene Dienstebene innerhalb des DTU-basierten Kaufmodells oder des vCore-basierten Kaufmodells",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "compute-tier",
+  "en": "compute tier (serverless, provisioned)",
+  "de": "Computeebene",
+  "kind": "concept",
+  "rule": "official",
+  "article": "die",
+  "avoid": [
+   "Compute-Ebene"
+  ],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/service-tiers-sql-database-vcore",
+    "quote": "Das vCore-basierte Einkaufsmodell verfügt über eine bereitgestellte Computeebene und eine serverlose Computeebene.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/postgresql/flexible-server/overview",
+    "quote": "Azure Database for PostgreSQL ist in drei Computeebenen verfügbar: Burstable, General Purpose und Memory Optimized.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "\"serverlose Computeebene\", \"bereitgestellte Computeebene\".",
+  "decision": null,
+  "concerns": [
+   "terms-w2.2-4"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "logical-server",
+  "en": "logical server",
+  "de": "logischer Server",
+  "kind": "concept",
+  "rule": "official",
+  "article": "der",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/logical-servers",
+    "quote": "In diesem Artikel wird der logische Server in Azure beschrieben, der von Datenbanken in Azure SQL-Datenbank verwendet wird.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql",
+    "quote": "Ein SQL-Datenbank-Server ist ein logisches Konstrukt, das als zentraler Verwaltungspunkt für mehrere einzelne oder gepoolte Datenbanken ... fungiert.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "single-database",
+  "en": "single database",
+  "de": "Einzeldatenbank",
+  "kind": "concept",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/single-database-overview",
+    "quote": "Einzeldatenbank ist ein Bereitstellungsmodell für Azure SQL-Datenbank.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql",
+    "quote": "Azure SQL-Datenbank ist als *Einzeldatenbank* oder als *Pool für elastische Datenbanken* verfügbar.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [
+   "terms-w2.2-5"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "zone-redundancy",
+  "en": "zone redundancy",
+  "de": "Zonenredundanz",
+  "kind": "concept",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/high-availability-sla-local-zone-redundancy",
+    "quote": "Um jedoch die Auswirkungen auf Ihre Daten im Falle eines Ausfalls auf eine gesamte Zone zu minimieren, können Sie eine *hohe Verfügbarkeit* erzielen, indem Sie Zonenredundanz aktivieren.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "Adjective: \"zonenredundant\".",
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "azure-migrate",
+  "en": "Azure Migrate",
+  "de": "Azure Migrate",
+  "kind": "product",
+  "rule": "keep-en",
+  "article": null,
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/migrate/migrate-services-overview",
+    "quote": "Azure Catalyst (früher Azure Migrate) ist ein Service, der Ihnen hilft, Ihre Migration zu Azure zu entscheiden, zu planen und durchzuführen.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "Microsoft retitled the overview page \"Azure Catalyst (früher Azure Migrate)\" in November 2026. The app follows its English content, which still says Azure Migrate.",
+  "decision": "Keep in step with the English items; the rename is an English-content question for Markus.",
+  "concerns": [
+   "terms-w2.2-6"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "sql-server-azure-arc",
+  "en": "SQL Server enabled by Azure Arc",
+  "de": "SQL Server enabled by Azure Arc",
+  "kind": "product",
+  "rule": "keep-en",
+  "article": null,
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/sql/sql-server/azure-arc/overview",
+    "quote": "Overview - SQL Server enabled by Azure Arc (page title, English)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "The de-de pages render this name six different ways; the page title keeps it English.",
+  "decision": null,
+  "concerns": [
+   "terms-w2.2-7"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "defender-for-sql",
+  "en": "Microsoft Defender for SQL",
+  "de": "Microsoft Defender for SQL",
+  "kind": "product",
+  "rule": "keep-en",
+  "article": null,
+  "avoid": [],
+  "variants": [
+   "Defender für Azure SQL-Datenbanken"
+  ],
+  "objectives": [],
+  "sources": [],
+  "status": "decided",
+  "note": "Not found under this exact name on de-de pages; the Defender plan is called \"Defender für Azure SQL-Datenbanken\" there.",
+  "decision": "Same name as the English items; no German source for the exact name.",
+  "concerns": [
+   "terms-w2.2-8"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "microsoft-entra-id",
+  "en": "Microsoft Entra ID",
+  "de": "Microsoft Entra ID",
+  "kind": "product",
+  "rule": "keep-en",
+  "article": null,
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/logical-servers",
+    "quote": "Microsoft Entra ID war zuvor als Azure Active Directory (Azure AD) bekannt.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql",
+    "quote": "Azure SQL Managed Instance unterstützt Anmeldungen der SQL Server-Datenbank-Engine sowie Anmeldungen, die in Microsoft Entra ID integriert sind.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "lift-and-shift",
+  "en": "lift and shift",
+  "de": "Lift & Shift",
+  "kind": "concept",
+  "rule": "keep-en",
+  "article": null,
+  "avoid": [
+   "Lift and Shift"
+  ],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql",
+    "quote": "Dadurch ist sie hervorragend für die Migration von vorhandenen lokalen SQL Server-Installationen per Lift & Shift in die Cloud geeignet.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [
+   "terms-w2.2-9"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "on-premises",
+  "en": "on-premises",
+  "de": "lokal",
+  "kind": "concept",
+  "rule": "official",
+  "article": null,
+  "avoid": [],
+  "variants": [
+   "On-Premises"
+  ],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/logical-servers",
+    "quote": "Dieser logische Server unterscheidet sich von einer SQL Server-Instanz, mit der Sie in der lokalen Umgebung möglicherweise vertraut sind.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/migrate/migrate-services-overview",
+    "quote": "Server: Bewerten Sie lokale Server und migrieren Sie sie auf Azure.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "\"lokal\", \"lokale SQL Server-Installationen\", \"in der lokalen Umgebung\". \"On-Premises\" also occurs; prefer \"lokal\".",
+  "decision": null,
+  "concerns": [
+   "terms-w2.2-10"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "medallion-architecture",
+  "en": "medallion architecture (bronze, silver, gold layers)",
+  "de": "Medallion-Architektur",
+  "kind": "concept",
+  "rule": "official",
+  "article": "die",
+  "avoid": [
+   "Medaillon-Architektur",
+   "Medaillenarchitektur",
+   "Bronze-Schicht",
+   "Silber-Schicht",
+   "Gold-Schicht"
+  ],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/fabric/onelake/onelake-medallion-lakehouse-architecture",
+    "quote": "Die Medallion Lakehouse-Architektur, die allgemein als *Medallion-Architektur* bezeichnet wird, ist ein Designmuster, das zum Organisieren von Daten in einem Seehaus verwendet wird.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "Layers: \"Bronzeschicht\", \"Silberschicht\", \"Goldschicht\" (closed compounds, as on the Fabric page).",
+  "decision": null,
+  "concerns": [
+   "terms-w2.2-11",
+   "terms-w2.2-12",
+   "terms-w2.2-13"
+  ],
+  "updated": "2026-12-09"
  }
 ]

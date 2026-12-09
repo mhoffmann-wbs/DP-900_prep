@@ -1,0 +1,704 @@
+[
+ {
+  "en": "Flexible Server (Azure Database for PostgreSQL / MySQL deployment option)",
+  "id": "flexible-server",
+  "findings": [
+   {
+    "de": "Flexible Server",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/3-azure-database-open-source",
+    "quote": "Die Flexible Server-Bereitstellungsoption ist ein vollständig verwalteter Datenbankdienst, der eine präzisere Kontrolle und Flexibilität gegenüber Datenbankverwaltungsfunktionen und Konfigurationseinstellungen bietet.",
+    "sourceRank": 4
+   },
+   {
+    "de": "Flexibler Server",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/3-azure-database-open-source",
+    "quote": "Die Bereitstellungsoption „Flexibler Server“ für PostgreSQL ist ein vollständig verwalteter Datenbankdienst.",
+    "sourceRank": 4
+   },
+   {
+    "de": "Azure Database for PostgreSQL – Flexibler Server",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/3-azure-database-open-source",
+    "quote": "### Azure Database for PostgreSQL – Flexibler Server",
+    "sourceRank": 4
+   },
+   {
+    "de": "Azure-Datenbank für MySQL Flexible Server",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/3-azure-database-open-source",
+    "quote": "### Azure-Datenbank für MySQL Flexible Server",
+    "sourceRank": 4
+   },
+   {
+    "de": "Azure Database for PostgreSQL flexible Server",
+    "url": "https://learn.microsoft.com/de-de/azure/postgresql/flexible-server/overview",
+    "quote": "Was ist Azure Database for PostgreSQL flexible Server?",
+    "sourceRank": 3
+   },
+   {
+    "de": "flexible Serverinstanz",
+    "url": "https://learn.microsoft.com/de-de/azure/postgresql/flexible-server/overview",
+    "quote": "Eine flexible Serverinstanz von Azure Database für PostgreSQL verfügt über einen integrierten PgBouncer und einen Verbindungspooler.",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "unclear",
+  "article": null,
+  "plural": null,
+  "suggested": "Flexible Server",
+  "confidence": "low",
+  "note": "Four spellings across two units and the docs: 'Flexible Server' (MySQL unit, kept English), 'Flexibler Server' (PostgreSQL unit, inflected), 'flexible Server(instanz)' (docs). Product names 'Azure Database for ...' stay English."
+ },
+ {
+  "en": "General Purpose (Azure SQL service tier)",
+  "id": "general-purpose",
+  "findings": [
+   {
+    "de": "General Purpose",
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/service-tiers-sql-database-vcore",
+    "quote": "Dienstebene (Hyperscale, Business Critical oder General Purpose)",
+    "sourceRank": 3
+   },
+   {
+    "de": "Universell",
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/service-tiers-sql-database-vcore",
+    "quote": "Dies gilt für die Dienstebenen „Universell“ und „Unternehmenskritisch“.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Allgemeiner Zweck",
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/service-tiers-sql-database-vcore",
+    "quote": "| **Allgemeiner Zweck** | **Unternehmenskritisch** | **Hyperscale-** |",
+    "sourceRank": 3
+   },
+   {
+    "de": "Allzweck-Dienstebene",
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/service-tiers-sql-database-vcore",
+    "quote": "Die Allzweck-Dienstebene ist die Standarddienstebene in Azure SQL-Datenbank, die für die meisten allgemeinen Arbeitslasten entwickelt wurde.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Generell",
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/service-tiers-sql-database-vcore",
+    "quote": "In der Service-Ebene „Generell“ wird für `tempdb` lokaler SSD-Speicher verwendet",
+    "sourceRank": 3
+   },
+   {
+    "de": "Allgemeiner Zweck",
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/serverless-tier-overview",
+    "quote": "Dienstebene | [Allgemeiner Zweck](service-tiers-sql-database-vcore#general-purpose)[Hyperscale](service-tier-hyperscale) | Geschäftskritisch",
+    "sourceRank": 3
+   },
+   {
+    "de": "Universell",
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/high-availability-sla-local-zone-redundancy",
+    "quote": "| Universell (virtueller Kern) | Remotespeicher | Yes | Yes |",
+    "sourceRank": 3
+   },
+   {
+    "de": "General Purpose",
+    "url": "https://learn.microsoft.com/de-de/azure/postgresql/flexible-server/overview",
+    "quote": "Azure Database for PostgreSQL ist in drei Computeebenen verfügbar: Burstable, General Purpose und Memory Optimized.",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "unclear",
+  "article": null,
+  "plural": null,
+  "suggested": "Universell",
+  "confidence": "medium",
+  "note": "Docs mix: 'Universell' (most frequent, incl. tier tables on the HA page), 'Allgemeiner Zweck' (table header, serverless page), 'General Purpose' (list, plus English labels). Portal label not visible in text; learner should see both. PostgreSQL compute tier names stay English."
+ },
+ {
+  "en": "Business Critical (service tier)",
+  "id": "business-critical",
+  "findings": [
+   {
+    "de": "Business Critical",
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/service-tiers-sql-database-vcore",
+    "quote": "Dienstebene (Hyperscale, Business Critical oder General Purpose)",
+    "sourceRank": 3
+   },
+   {
+    "de": "Unternehmenskritisch",
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/service-tiers-sql-database-vcore",
+    "quote": "Die wichtigsten Gründe dafür, dass Sie die Dienstebene „Unternehmenskritisch“ anstelle der Ebene „Universell“ wählen sollten, sind folgende:",
+    "sourceRank": 3
+   },
+   {
+    "de": "Geschäftskritisch",
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/service-tiers-sql-database-vcore",
+    "quote": "In den Ebenen \"Allgemeiner Zweck\" und \"Geschäftskritisch\" werden Sie für die maximale Speichergröße belastet",
+    "sourceRank": 3
+   },
+   {
+    "de": "Geschäftskritisch",
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/serverless-tier-overview",
+    "quote": "| **Dienstebene** | [Allgemeiner Zweck]... | Geschäftskritisch |",
+    "sourceRank": 3
+   },
+   {
+    "de": "Business Critical",
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/service-tiers-sql-database-vcore",
+    "quote": "Aufgrund dieser zusätzlichen Replikate sind die Kosten ca. 2,7-mal höher ... Business Critical-Dienstebene",
+    "sourceRank": 3
+   },
+   {
+    "de": "Unternehmenskritisch",
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/high-availability-sla-local-zone-redundancy",
+    "quote": "| Unternehmenskritisch (virtueller Kern) | Lokaler Speicher | Yes | Yes |",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "unclear",
+  "article": null,
+  "plural": null,
+  "suggested": "Unternehmenskritisch",
+  "confidence": "medium",
+  "note": "Same pattern as General Purpose: 'Unternehmenskritisch' dominant, 'Geschäftskritisch' and 'Business Critical' also present on the same page."
+ },
+ {
+  "en": "Hyperscale (service tier)",
+  "id": "hyperscale",
+  "findings": [
+   {
+    "de": "Hyperscale",
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/service-tiers-sql-database-vcore",
+    "quote": "Zu den Dienstebenenoptionen im vCore-Einkaufsmodell gehören \"General Purpose\", \"Business Critical\" und \"Hyperscale\".",
+    "sourceRank": 3
+   },
+   {
+    "de": "Hyperscale",
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/service-tiers-sql-database-vcore",
+    "quote": "Die Dienstebene „Hyperscale“ ist für alle Workloadtypen geeignet.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Hyperskalierung",
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/service-tiers-sql-database-vcore",
+    "quote": "### Hyperskalierung",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "keep-en",
+  "article": "die",
+  "plural": null,
+  "suggested": "Hyperscale",
+  "confidence": "high",
+  "note": "Always English in prose and tables ('Hyperscale-Dienstebene', 'Hyperscale-Datenbank'). 'Hyperskalierung' is a one-off heading error."
+ },
+ {
+  "en": "service tier",
+  "id": "service-tier",
+  "findings": [
+   {
+    "de": "Dienstebene",
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/service-tiers-sql-database-vcore",
+    "quote": "Dienstebene (Hyperscale, Business Critical oder General Purpose)",
+    "sourceRank": 3
+   },
+   {
+    "de": "Dienstebenen",
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/service-tiers-sql-database-vcore",
+    "quote": "Die Dienstebene bestimmt in der Regel Speichertyp und Leistung, Optionen für hohe Verfügbarkeit und Notfallwiederherstellung",
+    "sourceRank": 3
+   },
+   {
+    "de": "Dienstebene",
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/single-database-overview",
+    "quote": "Jede Datenbank verfügt über eine eigene Dienstebene innerhalb des DTU-basierten Kaufmodells oder des vCore-basierten Kaufmodells",
+    "sourceRank": 3
+   },
+   {
+    "de": "Service-Ebene",
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/service-tiers-sql-database-vcore",
+    "quote": "In der Service-Ebene „Generell“ wird für `tempdb` lokaler SSD-Speicher verwendet",
+    "sourceRank": 3
+   },
+   {
+    "de": "Dienststufe",
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/service-tiers-sql-database-vcore",
+    "quote": "In der Dienststufe „Unternehmenskritisch“ wird der lokale SSD-Speicher gemeinsam von Daten- und Protokolldateien genutzt",
+    "sourceRank": 3
+   },
+   {
+    "de": "Servicestufe",
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/high-availability-sla-local-zone-redundancy",
+    "quote": "Die Basic-DTU-, Standard-DTU- und General Purpose vCore-Servicestufen verwenden das Verfügbarkeitsmodell für entfernte Speicher",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": "Dienstebenen",
+  "suggested": "Dienstebene",
+  "confidence": "high",
+  "note": "Overwhelmingly 'Dienstebene'; Service-Ebene/Dienststufe/Servicestufe are stray variants. 'Preisebene'/'Tarif' appear for pricing tier/tier in other contexts."
+ },
+ {
+  "en": "compute tier; serverless compute tier; provisioned compute",
+  "id": "compute-tier",
+  "findings": [
+   {
+    "de": "bereitgestellte Computeebene / serverlose Computeebene",
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/service-tiers-sql-database-vcore",
+    "quote": "Das vCore-basierte Einkaufsmodell verfügt über eine bereitgestellte Computeebene und eine serverlose Computeebene.",
+    "sourceRank": 3
+   },
+   {
+    "de": "bereitgestellte Compute-Ebene / serverlose Compute-Ebene",
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/service-tiers-sql-database-vcore",
+    "quote": "Während die bereitgestellte Compute-Ebene für die bereitgestellte Kapazität zu einem festen Preis pro Stunde abgerechnet wird, berechnet die serverlose Compute-Ebene die Kosten nach der Menge der genutzten Rechenleistung pro Sekunde.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Berechnungsebene",
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/serverless-tier-overview",
+    "quote": "Serverless ist eine Berechnungsebene für einzelne Datenbanken in Azure SQL-Datenbank",
+    "sourceRank": 3
+   },
+   {
+    "de": "serverlose Rechenschicht",
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/serverless-tier-overview",
+    "quote": "Ein Autoskalierungsbereich und eine Verzögerungszeit für das automatische Anhalten sind wichtige Parameter für die serverlose Rechenschicht.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Serverloses Computing / Bereitgestellte Rechenressourcen",
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/serverless-tier-overview",
+    "quote": "| - | **Serverloses Computing** | **Bereitgestellte Rechenressourcen** |",
+    "sourceRank": 3
+   },
+   {
+    "de": "bereitgestellte Computeressourcen",
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/service-tiers-sql-database-vcore",
+    "quote": "Die DC-Serie wird nur für bereitgestellte Computeressourcen (und nicht für „serverlos“) unterstützt.",
+    "sourceRank": 3
+   },
+   {
+    "de": "provisioned Compute",
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/serverless-tier-overview",
+    "quote": "Verwenden Sie provisioned Compute für einzelne Datenbanken mit regelmäßigeren, vorhersehbaren Nutzungsmustern",
+    "sourceRank": 3
+   },
+   {
+    "de": "Computeebene (PostgreSQL)",
+    "url": "https://learn.microsoft.com/de-de/azure/postgresql/flexible-server/overview",
+    "quote": "Azure Database for PostgreSQL ist in drei Computeebenen verfügbar: Burstable, General Purpose und Memory Optimized.",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": "Computeebenen",
+  "suggested": "Computeebene / serverlose Computeebene / bereitgestellte Computeebene",
+  "confidence": "medium",
+  "note": "'Computeebene' (one word) is the most frequent; 'Compute-Ebene' (hyphen) appears in the summary; 'Berechnungsebene', 'Rechenschicht', 'Serverloses Computing' and untranslated 'provisioned Compute' are machine-translation variants. 'bereitgestellte Computeressourcen' exists but names resources, not the tier."
+ },
+ {
+  "en": "logical server (Azure SQL Database)",
+  "id": "logical-server",
+  "findings": [
+   {
+    "de": "logischer Server",
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/logical-servers",
+    "quote": "In diesem Artikel wird der logische Server in Azure beschrieben, der von Datenbanken in Azure SQL-Datenbank verwendet wird.",
+    "sourceRank": 3
+   },
+   {
+    "de": "SQL-Server (portal name)",
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/logical-servers",
+    "quote": "Im Azure-Portal heißt der logische Server SQL-Server und unterscheidet sich vom Produkt SQL Server.",
+    "sourceRank": 3
+   },
+   {
+    "de": "logischer Server",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql",
+    "quote": "Ein SQL-Datenbank-Server ist ein logisches Konstrukt, das als zentraler Verwaltungspunkt für mehrere einzelne oder gepoolte Datenbanken ... fungiert.",
+    "sourceRank": 4
+   },
+   {
+    "de": "dedizierten, verwalteten (logischen) Server",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql",
+    "quote": "Sie können eine *Einzeldatenbank* auf einem dedizierten, verwalteten (logischen) Server bereitstellen.",
+    "sourceRank": 4
+   }
+  ],
+  "rule": "official",
+  "article": "der",
+  "plural": "logische Server",
+  "suggested": "logischer Server",
+  "confidence": "high",
+  "note": "Docs title: 'Was ist ein Server in Azure SQL-Datenbank?'. Portal calls it 'SQL-Server', distinct from product SQL Server."
+ },
+ {
+  "en": "single database (Azure SQL Database deployment option)",
+  "id": "single-database",
+  "findings": [
+   {
+    "de": "Einzeldatenbank",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql",
+    "quote": "Azure SQL-Datenbank ist als *Einzeldatenbank* oder als *Pool für elastische Datenbanken* verfügbar.",
+    "sourceRank": 4
+   },
+   {
+    "de": "Einzeldatenbank",
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/single-database-overview",
+    "quote": "Einzeldatenbank ist ein Bereitstellungsmodell für Azure SQL-Datenbank.",
+    "sourceRank": 3
+   },
+   {
+    "de": "einzelne Datenbank",
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/single-database-overview",
+    "quote": "Was ist eine einzelne Datenbank?",
+    "sourceRank": 3
+   },
+   {
+    "de": "Einzeldatenbanken",
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/single-database-overview",
+    "quote": "Einzeldatenbanken und elastische Pools bieten zahlreiche Verfügbarkeitsmerkmale.",
+    "sourceRank": 3
+   },
+   {
+    "de": "einzelne Datenbanken",
+    "url": "https://learn.microsoft.com/de-de/azure/defender-for-cloud/defender-for-sql-introduction",
+    "quote": "Azure SQL einzelne Datenbanken und elastische Pools.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Elastischer Pool / Pool für elastische Datenbanken",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql",
+    "quote": "### Elastischer Pool",
+    "sourceRank": 4
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": "Einzeldatenbanken",
+  "suggested": "Einzeldatenbank",
+  "confidence": "medium",
+  "note": "Module unit and overview use 'Einzeldatenbank'; title and some pages use 'einzelne Datenbank'. Elastic pool: 'Pool für elastische Datenbanken' / 'elastischer Pool'."
+ },
+ {
+  "en": "zone redundancy / zone-redundant",
+  "id": "zone-redundancy",
+  "findings": [
+   {
+    "de": "Zonenredundanz",
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/high-availability-sla-local-zone-redundancy",
+    "quote": "Um jedoch die Auswirkungen auf Ihre Daten im Falle eines Ausfalls auf eine gesamte Zone zu minimieren, können Sie eine *hohe Verfügbarkeit* erzielen, indem Sie Zonenredundanz aktivieren.",
+    "sourceRank": 3
+   },
+   {
+    "de": "zonenredundant",
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/high-availability-sla-local-zone-redundancy",
+    "quote": "Wenn eine Datenbank mit einer zonenredundanten Konfiguration auf einem logischen Server erstellt wird, wird auch die dem Server zugeordnete `master`-Datenbank automatisch als zonenredundant festgelegt.",
+    "sourceRank": 3
+   },
+   {
+    "de": "zonenredundante Hochverfügbarkeit",
+    "url": "https://learn.microsoft.com/de-de/azure/postgresql/flexible-server/overview",
+    "quote": "Wenn Sie die zonenredundante Hochverfügbarkeit konfigurieren, stellt der Dienst einen betriebsbereiten Standby-Server innerhalb der gleichen Azure-Region bereit und verwaltet diesen.",
+    "sourceRank": 3
+   },
+   {
+    "de": "zonenredundanter Speicher (ZRS)",
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/high-availability-sla-local-zone-redundancy",
+    "quote": "Zonenredundanter Speicher wird wie immer in drei Verfügbarkeitszonen synchronisiert.",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": null,
+  "suggested": "Zonenredundanz / zonenredundant",
+  "confidence": "high",
+  "note": "Consistent. Related: Verfügbarkeitszone, lokal redundant (LRS), zonenredundanter Speicher (ZRS)."
+ },
+ {
+  "en": "Azure Migrate",
+  "id": "azure-migrate",
+  "findings": [
+   {
+    "de": "Azure Catalyst (früher Azure Migrate)",
+    "url": "https://learn.microsoft.com/de-de/azure/migrate/migrate-services-overview",
+    "quote": "Azure Catalyst (früher Azure Migrate) ist ein Service, der Ihnen hilft, Ihre Migration zu Azure zu entscheiden, zu planen und durchzuführen.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Azure Migrate",
+    "url": "https://learn.microsoft.com/de-de/azure/migrate/migrate-services-overview",
+    "quote": "Von Bedeutung: Für die erforderlichen integrierten Azure Migrate-Rollen und Berechtigungsdetails zum Erstellen eines Projekts ... siehe Azure-Konten für Azure Catalyst vorbereiten",
+    "sourceRank": 3
+   },
+   {
+    "de": "Azure Migrate",
+    "url": "https://learn.microsoft.com/de-de/azure/migrate/migrate-services-overview",
+    "quote": "Dieses Tool wird eingestellt. Verwenden Sie Azure Migrate für Ihre Migrationsjourney.",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "keep-en",
+  "article": null,
+  "plural": null,
+  "suggested": "Azure Migrate",
+  "confidence": "low",
+  "note": "SURPRISING: the de-de AND en-us pages (updated Nov 2026) are retitled 'Azure Catalyst (formerly Azure Migrate)', but leftover 'Azure Migrate' text remains. Product name always English. Not named in the DP-900 study guide; check whether the lesson should mention the rename."
+ },
+ {
+  "en": "SQL Server enabled by Azure Arc",
+  "id": "sql-server-arc",
+  "findings": [
+   {
+    "de": "SQL Server enabled by Azure Arc",
+    "url": "https://learn.microsoft.com/de-de/sql/sql-server/azure-arc/overview",
+    "quote": "Overview - SQL Server enabled by Azure Arc (page title, English)",
+    "sourceRank": 3
+   },
+   {
+    "de": "Azure Arc-aktivierte SQL Server-Instanzen",
+    "url": "https://learn.microsoft.com/de-de/sql/sql-server/azure-arc/overview",
+    "quote": "Azure Arc-aktivierte SQL Server-Instanzen erweitern Azure-Dienste auf SQL Server-Instanzen, die außerhalb von Azure gehostet werden.",
+    "sourceRank": 3
+   },
+   {
+    "de": "SQL Server, aktiviert von Azure Arc",
+    "url": "https://learn.microsoft.com/de-de/azure/defender-for-cloud/defender-for-sql-introduction",
+    "quote": "SQL Server, aktiviert von Azure Arc",
+    "sourceRank": 3
+   },
+   {
+    "de": "SQL Server, aktiviert durch Azure Arc",
+    "url": "https://learn.microsoft.com/de-de/sql/sql-server/azure-arc/overview",
+    "quote": "SQL Server, die durch Azure Arc aktiviert werden, ermöglicht einige der Microsoft Purview-Funktionen wie Zugriffsrichtlinien",
+    "sourceRank": 3
+   },
+   {
+    "de": "SQL Server von Azure Arc aktiviert",
+    "url": "https://learn.microsoft.com/de-de/sql/sql-server/azure-arc/overview",
+    "quote": "Um SQL Server von Azure Arc aktiviert zu verwenden, werden die folgenden Mindestsystemanforderungen empfohlen:",
+    "sourceRank": 3
+   },
+   {
+    "de": "SQL Server mit Azure Arc-Unterstützung",
+    "url": "https://learn.microsoft.com/de-de/sql/sql-server/azure-arc/overview",
+    "quote": "Durch die Nutzung von SQL Server mit Azure Arc-Unterstützung können Sie SQL Server im Pay-as-you-go-Modell erwerben",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "keep-en",
+  "article": null,
+  "plural": null,
+  "suggested": "SQL Server enabled by Azure Arc",
+  "confidence": "low",
+  "note": "Title and heading keep English; prose is at least five different machine translations. Do not use any of them. Not in the DP-900 outline, so keep English."
+ },
+ {
+  "en": "Microsoft Defender for SQL",
+  "id": "defender-for-sql",
+  "findings": [
+   {
+    "de": "Defender für Azure SQL Datenbanken",
+    "url": "https://learn.microsoft.com/de-de/azure/defender-for-cloud/defender-for-sql-introduction",
+    "quote": "Vorteile und Features von Defender für Azure SQL Datenbanken - Microsoft Defender for Cloud",
+    "sourceRank": 3
+   },
+   {
+    "de": "Defender für Azure SQL-Datenbanken",
+    "url": "https://learn.microsoft.com/de-de/azure/defender-for-cloud/defender-for-sql-introduction",
+    "quote": "In Microsoft Defender for Cloud hilft Ihnen der Plan *Defender für Azure SQL-Datenbanken* im Rahmen von Defender für Datenbanken dabei, potenzielle Datenbankschwachstellen zu erkennen und zu beheben.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Microsoft Defender for Cloud",
+    "url": "https://learn.microsoft.com/de-de/sql/sql-server/azure-arc/overview",
+    "quote": "Microsoft Defender for Cloud hilft Ihnen, potenzielle Datenbankrisiken zu erkennen und zu mindern und Sie bei anomalen Aktivitäten zu informieren.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Microsoft Defender für Cloud",
+    "url": "https://learn.microsoft.com/de-de/sql/sql-server/azure-arc/overview",
+    "quote": "| [Microsoft Defender für Cloud](/de-de/azure/defender-for-cloud/defender-for-sql-usage) | Yes | Yes | Yes |",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "unclear",
+  "article": null,
+  "plural": null,
+  "suggested": "Microsoft Defender for SQL",
+  "confidence": "low",
+  "note": "The exact string 'Microsoft Defender for SQL' was not found in German text; the plan is now named 'Defender for Azure SQL databases' (de: 'Defender für Azure SQL-Datenbanken'). 'Microsoft Defender for Cloud' stays English in titles/prose but 'für' in tables. Also: 'Advanced Threat Protection' stays English, 'Erweiterter Schutz vor Bedrohungen' once."
+ },
+ {
+  "en": "Microsoft Entra ID",
+  "id": "microsoft-entra-id",
+  "findings": [
+   {
+    "de": "Microsoft Entra ID",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql",
+    "quote": "Azure SQL Managed Instance unterstützt Anmeldungen der SQL Server-Datenbank-Engine sowie Anmeldungen, die in Microsoft Entra ID integriert sind.",
+    "sourceRank": 4
+   },
+   {
+    "de": "Microsoft Entra ID",
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/logical-servers",
+    "quote": "Microsoft Entra ID war zuvor als Azure Active Directory (Azure AD) bekannt.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Microsoft Entra-Authentifizierung",
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/logical-servers",
+    "quote": "Azure SQL-Datenbank unterstützt sowohl die SQL-Authentifizierung als auch die Microsoft Entra-Authentifizierung.",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "keep-en",
+  "article": null,
+  "plural": null,
+  "suggested": "Microsoft Entra ID",
+  "confidence": "high",
+  "note": "Always English; compounds hyphenate ('Microsoft Entra-Authentifizierung', 'Microsoft Entra-Anmeldungen'). Article not visible."
+ },
+ {
+  "en": "lift and shift",
+  "id": "lift-and-shift",
+  "findings": [
+   {
+    "de": "Lift & Shift",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql",
+    "quote": "Dadurch ist sie hervorragend für die Migration von vorhandenen lokalen SQL Server-Installationen per Lift & Shift in die Cloud geeignet.",
+    "sourceRank": 4
+   },
+   {
+    "de": "Lift & Shift-Migrationen",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql",
+    "quote": "SQL-Virtualmaschinen sind für Lift & Shift-Migrationen bestehender Anwendungen bereit, die eine schnelle Migration in die Cloud mit minimalen Änderungen erfordern.",
+    "sourceRank": 4
+   },
+   {
+    "de": "Lift & Shift",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql",
+    "quote": "Anwendungen und Datenbanken können problemlos und ohne Änderungen per Lift & Shift migriert werden.",
+    "sourceRank": 4
+   }
+  ],
+  "rule": "keep-en",
+  "article": null,
+  "plural": null,
+  "suggested": "Lift & Shift",
+  "confidence": "high",
+  "note": "Microsoft writes '&', not 'and' ('Lift & Shift-Migration'). Not translated."
+ },
+ {
+  "en": "on-premises",
+  "id": "on-premises",
+  "findings": [
+   {
+    "de": "lokal",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql",
+    "quote": "Eine Hybridbereitstellung ist ein System, bei dem ein Teil des Vorgangs lokal und ein anderer Teil in der Cloud ausgeführt wird.",
+    "sourceRank": 4
+   },
+   {
+    "de": "lokale SQL Server-Installationen",
+    "url": "https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql",
+    "quote": "Der Dienst ist nicht vollständig mit lokalen SQL Server-Installationen kompatibel.",
+    "sourceRank": 4
+   },
+   {
+    "de": "lokale Umgebung",
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/logical-servers",
+    "quote": "Dieser logische Server unterscheidet sich von einer SQL Server-Instanz, mit der Sie in der lokalen Umgebung möglicherweise vertraut sind.",
+    "sourceRank": 3
+   },
+   {
+    "de": "On-Premises",
+    "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/service-tiers-sql-database-vcore",
+    "quote": "Beschreibung: ... die On-Premises-Leistung abgleichen und den Preis für die Azure SQL-Datenbank optimieren.",
+    "sourceRank": 3
+   },
+   {
+    "de": "On-premises",
+    "url": "https://learn.microsoft.com/de-de/sql/sql-server/azure-arc/overview",
+    "quote": "- On-premises (list item, Unterstützung in VMware)",
+    "sourceRank": 3
+   },
+   {
+    "de": "lokal / lokale Server",
+    "url": "https://learn.microsoft.com/de-de/azure/migrate/migrate-services-overview",
+    "quote": "Server: Bewerten Sie lokale Server und migrieren Sie sie auf Azure.",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "official",
+  "article": null,
+  "plural": null,
+  "suggested": "lokal (lokale Server, in der lokalen Umgebung)",
+  "confidence": "medium",
+  "note": "'lokal' dominates in prose and the DP-900T00 module; 'On-Premises' occurs in a page description and as an untranslated leftover. Also seen: Rechenzentrum for datacenter."
+ },
+ {
+  "en": "medallion architecture, bronze / silver / gold layer (Microsoft Fabric lakehouse)",
+  "id": "medallion-architecture",
+  "findings": [
+   {
+    "de": "Medallion-Architektur",
+    "url": "https://learn.microsoft.com/de-de/fabric/onelake/onelake-medallion-lakehouse-architecture",
+    "quote": "Die Medallion Lakehouse-Architektur, die allgemein als *Medallion-Architektur* bezeichnet wird, ist ein Designmuster, das zum Organisieren von Daten in einem Seehaus verwendet wird.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Bronze / Silber / Gold (Medaillenschichten)",
+    "url": "https://learn.microsoft.com/de-de/fabric/onelake/onelake-medallion-lakehouse-architecture",
+    "quote": "Die drei Medaillenschichten sind: Bronze (Rohdaten), Silber (angereicherte Daten) und Gold (kuratierte Daten).",
+    "sourceRank": 3
+   },
+   {
+    "de": "Bronzeschicht / Silberschicht / Goldschicht",
+    "url": "https://learn.microsoft.com/de-de/fabric/onelake/onelake-medallion-lakehouse-architecture",
+    "quote": "In einer typischen Medallion-Architekturimplementierung in Fabric speichert die Bronzeschicht die Daten im gleichen Format wie die Datenquelle.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Silber- und Goldschichten",
+    "url": "https://learn.microsoft.com/de-de/fabric/onelake/onelake-medallion-lakehouse-architecture",
+    "quote": "Die Silber- und Goldschichten sollten Delta-Tabellen enthalten.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Bronze-Ebene / silberne Schicht / Gold-Schicht",
+    "url": "https://learn.microsoft.com/de-de/fabric/onelake/onelake-medallion-lakehouse-architecture",
+    "quote": "In der Bronze-Ebene kannst du kleinere Dateien verwenden ... In der silbernen Schicht verwenden Sie moderate Dateigrößen ... In der Gold-Schicht sollten größere Dateigrößen",
+    "sourceRank": 3
+   },
+   {
+    "de": "Bronze-, Silber- und Goldebenen",
+    "url": "https://learn.microsoft.com/de-de/fabric/onelake/onelake-medallion-lakehouse-architecture",
+    "quote": "Ausführliche Informationen zu Tabellenwartungsstrategien für Bronze-, Silber- und Goldebenen",
+    "sourceRank": 3
+   },
+   {
+    "de": "Silver (Enriched) / Gold (kuratiert)",
+    "url": "https://learn.microsoft.com/de-de/fabric/onelake/onelake-medallion-lakehouse-architecture",
+    "quote": "2. **Silver (Enriched)**: Beheben Sie Fehler, standardisieren Sie Formate, und entfernen Sie Duplikate.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Medaillonarchitektur / Medaillenarchitektur",
+    "url": "https://learn.microsoft.com/de-de/fabric/onelake/onelake-medallion-lakehouse-architecture",
+    "quote": "Um die Medaillonarchitektur mit anderen OneLake-Mustern zu vergleichen",
+    "sourceRank": 3
+   },
+   {
+    "de": "Seehaus / Lakehouse",
+    "url": "https://learn.microsoft.com/de-de/fabric/onelake/onelake-medallion-lakehouse-architecture",
+    "quote": "Um Daten in OneLake zu speichern, erstellen Sie ein *Lakehouse* in Fabric. ... Weitere Informationen finden Sie unter Was ist ein Seehaus in Fabric?",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "unclear",
+  "article": "die",
+  "plural": null,
+  "suggested": "Medallion-Architektur; Bronzeschicht, Silberschicht, Goldschicht",
+  "confidence": "medium",
+  "note": "'Medallion-Architektur' is the defined term. Layers: 'Schicht' (Bronzeschicht etc.) is most frequent, 'Ebene' is also used ('drei verschiedenen Ebenen'). 'Medaillon-/Medaillenarchitektur' and 'Seehaus' (lakehouse) are machine-translation errors; 'Lakehouse' itself is kept English in the term definition."
+ }
+]

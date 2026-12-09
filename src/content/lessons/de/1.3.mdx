@@ -127,7 +127,7 @@ Vergleiche sie mit der Transaktion oben. Die Transaktion berührte zwei Zeilen u
 | **Silber** | Bereinigte und vereinheitlichte Daten: Duplikate entfernt, Datentypen angeglichen |
 | **Gold** | Aggregierte, geschäftsfertige Daten, die für bestimmte Berichte aufbereitet sind |
 
-Jede Schicht ist eine klare Qualitätsgrenze, und wenn sich Anforderungen ändern, kannst du jederzeit aus der Bronze-Schicht neu aufbauen.
+Jede Schicht ist eine klare Qualitätsgrenze, und wenn sich Anforderungen ändern, kannst du jederzeit aus der Bronzeschicht neu aufbauen.
 
 ## Bei Brightspoke
 
@@ -135,7 +135,7 @@ Brightspoke betreibt beide Arten von Workloads, bewusst getrennt.
 
 **Transaktionale Seite.** Die Tabellen für Fahrten, Zahlungen und Mitgliedschaften aus Ziel 2.1 liegen in einer relationalen Datenbank hinter der Kunden-App. Wenn eine Fahrt endet, schreibt die App die Fahrt und ihre Zahlung in einer ACID-Transaktion. Das Volumen ist hoch, die einzelnen Vorgänge sind klein, und das System ist immer in Betrieb. Auch die Kundenprofile in Cosmos DB bedienen die Live-App und gehören deshalb ebenfalls zur operativen Seite.
 
-**Analytische Seite.** Jede Nacht kopieren die Pipelines von Tomás Herrera Fahrten und Zahlungen samt IoT-Telemetrie in einen Data Lake, wo die Rohdateien als Bronze-Schicht aufbewahrt werden. Sie werden bereinigt und in Tabellen eines **Microsoft Fabric-Lakehouse** und -**Warehouse** umgeformt, mit dem Sternschema `fact_ride`, das du oben abgefragt hast. **Power BI**-Berichte setzen auf einem Semantikmodell auf: Mei Lin baut daraus das Betriebs-Dashboard und den Bericht für den Stadtrat.
+**Analytische Seite.** Jede Nacht kopieren die Pipelines von Tomás Herrera Fahrten und Zahlungen samt IoT-Telemetrie in einen Data Lake, wo die Rohdateien als Bronzeschicht aufbewahrt werden. Sie werden bereinigt und in Tabellen eines **Microsoft Fabric-Lakehouse** und -**Warehouse** umgeformt, mit dem Sternschema `fact_ride`, das du oben abgefragt hast. **Power BI**-Berichte setzen auf einem Semantikmodell auf: Mei Lin baut daraus das Betriebs-Dashboard und den Bericht für den Stadtrat.
 
 Warum nicht einfach diese Berichte auf der operativen Datenbank ausführen? Ein umfangreicher Bericht, der jede Fahrt durchsucht, könnte die App ausbremsen, während Kundinnen und Kunden gerade bezahlen wollen. Die Trennung hält beide schnell. Die Live-Tabellen und das Sternschema kannst du selbst im [SQL-Spielwiese](/explore/sql) erkunden. Verwandte Lektionen sind [relationale Konzepte](/learn/2.1) und später Analysen in Azure.
 

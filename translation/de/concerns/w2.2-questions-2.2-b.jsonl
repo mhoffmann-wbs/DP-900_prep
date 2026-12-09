@@ -1,0 +1,1 @@
+{"id": "w2.2-questions-2.2-b-1", "item": "2.2-028", "field": "options[5].text", "type": "term", "severity": "nit", "english": "Microsoft Defender for SQL", "german": "Microsoft Defender for SQL", "reason": "Product/feature not in glossary; kept English (checker warning is expected). Also kept: Microsoft Entra ID, pgAdmin, PL/pgSQL.", "agent": "translator-questions-2.2-b"}

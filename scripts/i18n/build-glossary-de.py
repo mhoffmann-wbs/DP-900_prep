@@ -322,6 +322,39 @@ e('bike', 'bike', 'bike (Brightspoke e-bike)', 'E-Bike', 'ui', 'official', 'deci
   note='Brightspoke rents e-bikes: "E-Bike", plural "E-Bikes"; "Rad" where it reads better. Not "Bike" alone. The table name `bikes` stays.',
   d='Opus, pilot 2.1: one word across the app.')
 
+# ---------- wave 2.2 terms (evidence/terms-w2.2.json) ----------
+W = lambda n: [f'terms-w2.2-{n}']
+e('flexible-server', 'Flexible Server (Azure Database for PostgreSQL / MySQL deployment option)', 'Flexible Server', 'Flexible Server', 'feature', 'keep-en', 'verified', 'der',
+  variants=['Flexibler Server', 'flexibler Server'], note='The DP-900 module writes both "Flexible Server" and "Flexibler Server"; the product page keeps it English. Compound: "Flexible Server-Bereitstellungsoption".',
+  d='Module and product page both use the English name; it is also the portal label.', concerns=W(1))
+for id, c, en, de_variants in [('general-purpose', 'General Purpose (Azure SQL service tier)', 'General Purpose', ['Universell', 'Allgemeiner Zweck', 'Allzweck']),
+                               ('business-critical', 'Business Critical (service tier)', 'Business Critical', ['Unternehmenskritisch', 'Geschäftskritisch'])]:
+    e(id, c, f'{en} (service tier)', en, 'feature', 'keep-en', 'verified', None, variants=de_variants,
+      note=f'Service tier of Azure SQL. The de-de pages use the English name and also {", ".join(chr(8222)+v+chr(8220) for v in de_variants)}; the German exam may use any of them.',
+      d='German pages disagree even within one page; the English name is the one form they all contain.', concerns=W(2 if id == 'general-purpose' else 3))
+e('hyperscale', 'Hyperscale (service tier)', 'Hyperscale (service tier)', 'Hyperscale', 'feature', 'keep-en', 'verified', None, avoid=['Hyperskalierung'])
+e('service-tier', 'service tier', 'service tier', 'Dienstebene', 'concept', 'official', 'verified', 'die', avoid=['Service-Ebene', 'Serviceebene'])
+e('compute-tier', 'compute tier; serverless compute tier; provisioned compute', 'compute tier (serverless, provisioned)', 'Computeebene', 'concept', 'official', 'verified', 'die',
+  m='Computeebene', avoid=['Compute-Ebene'], note='"serverlose Computeebene", "bereitgestellte Computeebene".', concerns=W(4))
+e('logical-server', 'logical server (Azure SQL Database)', 'logical server', 'logischer Server', 'concept', 'official', 'verified', 'der')
+e('single-database', 'single database (Azure SQL Database deployment option)', 'single database', 'Einzeldatenbank', 'concept', 'official', 'verified', 'die', concerns=W(5))
+e('zone-redundancy', 'zone redundancy / zone-redundant', 'zone redundancy', 'Zonenredundanz', 'concept', 'official', 'verified', 'die', note='Adjective: "zonenredundant".')
+e('azure-migrate', 'Azure Migrate', 'Azure Migrate', 'Azure Migrate', 'product', 'keep-en', 'verified', None,
+  note='Microsoft retitled the overview page "Azure Catalyst (früher Azure Migrate)" in November 2026. The app follows its English content, which still says Azure Migrate.',
+  d='Keep in step with the English items; the rename is an English-content question for Markus.', concerns=W(6))
+e('sql-server-azure-arc', 'SQL Server enabled by Azure Arc', 'SQL Server enabled by Azure Arc', 'SQL Server enabled by Azure Arc', 'product', 'keep-en', 'verified', None,
+  note='The de-de pages render this name six different ways; the page title keeps it English.', concerns=W(7))
+e('defender-for-sql', 'Microsoft Defender for SQL', 'Microsoft Defender for SQL', 'Microsoft Defender for SQL', 'product', 'keep-en', 'decided', None,
+  variants=['Defender für Azure SQL-Datenbanken'], note='Not found under this exact name on de-de pages; the Defender plan is called "Defender für Azure SQL-Datenbanken" there.',
+  d='Same name as the English items; no German source for the exact name.', concerns=W(8))
+e('microsoft-entra-id', 'Microsoft Entra ID', 'Microsoft Entra ID', 'Microsoft Entra ID', 'product', 'keep-en', 'verified', None)
+e('lift-and-shift', 'lift and shift', 'lift and shift', 'Lift & Shift', 'concept', 'keep-en', 'verified', None, avoid=['Lift and Shift'], concerns=W(9))
+e('on-premises', 'on-premises', 'on-premises', 'lokal', 'concept', 'official', 'verified', None, m='lokal',
+  variants=['On-Premises'], note='"lokal", "lokale SQL Server-Installationen", "in der lokalen Umgebung". "On-Premises" also occurs; prefer "lokal".', concerns=W(10))
+e('medallion-architecture', 'medallion architecture, bronze / silver / gold layer (Microsoft Fabric lakehouse)', 'medallion architecture (bronze, silver, gold layers)', 'Medallion-Architektur', 'concept', 'official', 'verified', 'die',
+  avoid=['Medaillon-Architektur', 'Medaillenarchitektur', 'Bronze-Schicht', 'Silber-Schicht', 'Gold-Schicht'],
+  note='Layers: "Bronzeschicht", "Silberschicht", "Goldschicht" (closed compounds, as on the Fabric page).', concerns=W(11) + W(12) + W(13))
+
 # ---------- assemble ----------
 def sources(row):
     ev = evidence.get(row['c'], {})

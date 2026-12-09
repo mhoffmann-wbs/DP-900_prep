@@ -351,8 +351,8 @@
         "rationale": "Normalisierte Tabellen speichern jede Tatsache einmal für Transaktionen. Für das Aufschlüsseln sind sie nicht vorberechnet."
       },
       {
-        "text": "Eine rohe Bronze-Schicht",
-        "rationale": "Die Bronze-Schicht enthält Daten genau so, wie sie angekommen sind, ohne Aggregation."
+        "text": "Eine rohe Bronzeschicht",
+        "rationale": "Die Bronzeschicht enthält Daten genau so, wie sie angekommen sind, ohne Aggregation."
       },
       {
         "text": "Eine ACID-Transaktion",
@@ -662,27 +662,27 @@
   },
   {
     "stem": "Vervollständige den Satz.",
-    "template": "In einer Medallion-Architektur bewahrt die {{1}}-Schicht Rohdaten genau so auf, wie sie angekommen sind, die {{2}}-Schicht enthält bereinigte und standardisierte Daten, und die {{3}}-Schicht enthält aggregierte, geschäftsfertige Daten.",
+    "template": "In einer Medallion-Architektur bewahrt die {{1}} Rohdaten genau so auf, wie sie angekommen sind, die {{2}} enthält bereinigte und standardisierte Daten, und die {{3}} enthält aggregierte, geschäftsfertige Daten.",
     "blanks": [
       {
         "options": [
-          "Bronze",
-          "Silber",
-          "Gold"
+          "Bronzeschicht",
+          "Silberschicht",
+          "Goldschicht"
         ]
       },
       {
         "options": [
-          "Silber",
-          "Gold",
-          "Bronze"
+          "Silberschicht",
+          "Goldschicht",
+          "Bronzeschicht"
         ]
       },
       {
         "options": [
-          "Gold",
-          "Bronze",
-          "Silber"
+          "Goldschicht",
+          "Bronzeschicht",
+          "Silberschicht"
         ]
       }
     ],
@@ -822,7 +822,7 @@
           },
           {
             "text": "Gold",
-            "rationale": "Die Gold-Schicht enthält aggregierte, geschäftsfertige Daten, die für bestimmte Berichte aufbereitet sind."
+            "rationale": "Die Goldschicht enthält aggregierte, geschäftsfertige Daten, die für bestimmte Berichte aufbereitet sind."
           },
           {
             "text": "Silber",

@@ -1,0 +1,1081 @@
+[
+  {
+    "id": "2.2-025",
+    "groupId": "2.2",
+    "kind": "single",
+    "objectives": [
+      "2.2.2"
+    ],
+    "stem": "Why does Azure offer managed services for open-source databases such as PostgreSQL and MySQL?",
+    "options": [
+      {
+        "text": "So every database can be converted into SQL Server automatically.",
+        "correct": false,
+        "rationale": "These services keep the original engine; they do not convert it."
+      },
+      {
+        "text": "So the databases can store unstructured photos at lower cost.",
+        "correct": false,
+        "rationale": "Photos belong in Blob storage; these are relational services."
+      },
+      {
+        "text": "So that open-source databases no longer need any backups.",
+        "correct": false,
+        "rationale": "Backups are automated, not removed."
+      },
+      {
+        "text": "So organizations already using those databases can move to Azure without significant application changes.",
+        "correct": true,
+        "rationale": "This is the stated main reason: quick moves with the apps kept largely as they are."
+      }
+    ],
+    "explanation": "The aim is an easy move for teams that already run these open-source engines.",
+    "services": [
+      "azure-database-for-postgresql",
+      "azure-database-for-mysql"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-relational-database-offerings-azure/3-azure-database-open-source"
+    ]
+  },
+  {
+    "id": "2.2-026",
+    "groupId": "2.2",
+    "kind": "multi",
+    "objectives": [
+      "2.2.1"
+    ],
+    "stem": "Which services are platform as a service (PaaS) offerings? Each correct answer presents a complete solution. (Select TWO.)",
+    "select": 2,
+    "options": [
+      {
+        "text": "SQL Server installed on a server in Brightspoke's own depot",
+        "correct": false,
+        "rationale": "This is on-premises, not a cloud service level."
+      },
+      {
+        "text": "Azure SQL Database",
+        "correct": true,
+        "rationale": "Microsoft manages the platform, so it is PaaS."
+      },
+      {
+        "text": "Azure SQL Managed Instance",
+        "correct": true,
+        "rationale": "Also PaaS, with automated patching, backups and monitoring."
+      },
+      {
+        "text": "A PostgreSQL database that Tomás installs on a rented virtual machine",
+        "correct": false,
+        "rationale": "Installing it yourself on a VM is IaaS, not PaaS."
+      },
+      {
+        "text": "SQL Server on Azure Virtual Machines",
+        "correct": false,
+        "rationale": "You manage the OS and SQL Server, so it is IaaS."
+      }
+    ],
+    "explanation": "Only the services where Microsoft runs the platform for you are PaaS.",
+    "services": [
+      "azure-sql-database",
+      "azure-sql-managed-instance",
+      "sql-server-on-azure-vms"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql"
+    ]
+  },
+  {
+    "id": "2.2-027",
+    "groupId": "2.2",
+    "kind": "multi",
+    "objectives": [
+      "2.2.1"
+    ],
+    "stem": "Brightspoke runs SQL Server on Azure Virtual Machines. Which tasks remain the responsibility of Priya Nair's team? Each correct answer presents part of the solution. (Select TWO.)",
+    "select": 2,
+    "options": [
+      {
+        "text": "Maintaining the physical network cabling",
+        "correct": false,
+        "rationale": "The provider also owns the physical network."
+      },
+      {
+        "text": "Applying operating system and SQL Server updates",
+        "correct": true,
+        "rationale": "IaaS leaves software maintenance on the virtual machine to the customer."
+      },
+      {
+        "text": "Powering and cooling the physical datacenter",
+        "correct": false,
+        "rationale": "The provider handles the physical facility."
+      },
+      {
+        "text": "Replacing failed physical servers",
+        "correct": false,
+        "rationale": "Hardware maintenance is the provider's job."
+      },
+      {
+        "text": "Configuring and running backups",
+        "correct": true,
+        "rationale": "Backups and recovery are the customer's tasks in this model."
+      }
+    ],
+    "explanation": "In IaaS the provider supplies the building blocks while the customer looks after what runs on them.",
+    "services": [
+      "sql-server-on-azure-vms"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql"
+    ]
+  },
+  {
+    "id": "2.2-028",
+    "groupId": "2.2",
+    "kind": "multi",
+    "objectives": [
+      "2.2.1"
+    ],
+    "stem": "Which capabilities does Azure SQL Database provide without Priya having to build them? Each correct answer presents part of the solution. (Select THREE.)",
+    "select": 3,
+    "options": [
+      {
+        "text": "Point-in-time restore",
+        "correct": true,
+        "rationale": "It is a built-in recovery feature."
+      },
+      {
+        "text": "Full SQL Server instance-level features in every case",
+        "correct": false,
+        "rationale": "Some features are missing; that is what Managed Instance addresses."
+      },
+      {
+        "text": "Direct access to the host operating system",
+        "correct": false,
+        "rationale": "The host is not visible in this PaaS service."
+      },
+      {
+        "text": "Automatic updates and patches",
+        "correct": true,
+        "rationale": "Microsoft applies them as part of the managed service."
+      },
+      {
+        "text": "Installing agents on the database server",
+        "correct": false,
+        "rationale": "There is no server of your own to install them on."
+      },
+      {
+        "text": "Microsoft Defender for SQL",
+        "correct": true,
+        "rationale": "It looks for vulnerabilities and suspicious activity."
+      }
+    ],
+    "explanation": "Automation is the benefit of PaaS; host access is not offered.",
+    "services": [
+      "azure-sql-database"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql"
+    ]
+  },
+  {
+    "id": "2.2-029",
+    "groupId": "2.2",
+    "kind": "multi",
+    "objectives": [
+      "2.2.1"
+    ],
+    "stem": "For which situations is SQL Server on Azure Virtual Machines the best fit? Each correct answer presents a complete solution. (Select TWO.)",
+    "select": 2,
+    "options": [
+      {
+        "text": "A database that should pause itself when idle",
+        "correct": false,
+        "rationale": "That is a serverless compute feature of Azure SQL Database."
+      },
+      {
+        "text": "An application needs operating-system features that PaaS services do not support",
+        "correct": true,
+        "rationale": "Only a VM gives access to the OS."
+      },
+      {
+        "text": "Many small databases sharing resources with different busy times",
+        "correct": false,
+        "rationale": "That is the elastic pool case."
+      },
+      {
+        "text": "A new application where administration must be kept to a minimum",
+        "correct": false,
+        "rationale": "That points to Azure SQL Database."
+      },
+      {
+        "text": "Part of the system stays on-premises and part runs in Azure",
+        "correct": true,
+        "rationale": "The module recommends VMs for hybrid setups."
+      }
+    ],
+    "explanation": "Control and compatibility needs point to the VM; low administration points to the PaaS options.",
+    "services": [
+      "sql-server-on-azure-vms"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql"
+    ]
+  },
+  {
+    "id": "2.2-030",
+    "groupId": "2.2",
+    "kind": "multi",
+    "objectives": [
+      "2.2.1"
+    ],
+    "stem": "Which statements describe an elastic pool in Azure SQL Database? Each correct answer presents part of the solution. (Select TWO.)",
+    "select": 2,
+    "options": [
+      {
+        "text": "It stores only one database and sets resources aside for it alone",
+        "correct": false,
+        "rationale": "That describes a single database."
+      },
+      {
+        "text": "It is a full SQL Server instance with near-100% compatibility",
+        "correct": false,
+        "rationale": "That describes Managed Instance."
+      },
+      {
+        "text": "It suits databases whose busy periods fall at different times",
+        "correct": true,
+        "rationale": "The databases take turns using the resources, which cuts cost."
+      },
+      {
+        "text": "Several databases share one pool of memory, storage and processing power",
+        "correct": true,
+        "rationale": "This is the definition."
+      },
+      {
+        "text": "It requires you to patch the operating system",
+        "correct": false,
+        "rationale": "It is PaaS; there is no OS to patch."
+      }
+    ],
+    "explanation": "A pool is a shared budget of resources for a group of databases.",
+    "services": [
+      "azure-sql-database"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql"
+    ]
+  },
+  {
+    "id": "2.2-031",
+    "groupId": "2.2",
+    "kind": "multi",
+    "objectives": [
+      "2.2.2"
+    ],
+    "stem": "Which Azure services are managed offerings for open-source database systems? Each correct answer presents a complete solution. (Select TWO.)",
+    "select": 2,
+    "options": [
+      {
+        "text": "Azure Database for PostgreSQL",
+        "correct": true,
+        "rationale": "A managed PostgreSQL service."
+      },
+      {
+        "text": "Azure SQL Managed Instance",
+        "correct": false,
+        "rationale": "It is SQL Server based."
+      },
+      {
+        "text": "Azure SQL Database",
+        "correct": false,
+        "rationale": "It is SQL Server based too."
+      },
+      {
+        "text": "Azure Database for MySQL",
+        "correct": true,
+        "rationale": "A managed MySQL service."
+      },
+      {
+        "text": "Azure Cosmos DB for NoSQL",
+        "correct": false,
+        "rationale": "It is Microsoft's document database, not an open-source relational engine."
+      }
+    ],
+    "explanation": "The two open-source relational engines in this objective are PostgreSQL and MySQL.",
+    "services": [
+      "azure-database-for-postgresql",
+      "azure-database-for-mysql"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-relational-database-offerings-azure/3-azure-database-open-source"
+    ]
+  },
+  {
+    "id": "2.2-032",
+    "groupId": "2.2",
+    "kind": "multi",
+    "objectives": [
+      "2.2.2"
+    ],
+    "stem": "Which benefits are shared by the managed MySQL service and the managed PostgreSQL service? Each correct answer presents part of the solution. (Select THREE.)",
+    "select": 3,
+    "options": [
+      {
+        "text": "Full administrative access to the server operating system",
+        "correct": false,
+        "rationale": "It is a managed service, so the OS is not yours."
+      },
+      {
+        "text": "Automatic backups",
+        "correct": true,
+        "rationale": "Backups are handled by the service."
+      },
+      {
+        "text": "Support for T-SQL stored procedures",
+        "correct": false,
+        "rationale": "T-SQL belongs to SQL Server, not to these engines."
+      },
+      {
+        "text": "Encryption of data at rest and in motion",
+        "correct": true,
+        "rationale": "Security protections are part of both services."
+      },
+      {
+        "text": "Built-in high availability with automatic failover",
+        "correct": true,
+        "rationale": "Both are described with high availability benefits."
+      },
+      {
+        "text": "Backup and restore of the server through the pgAdmin tool",
+        "correct": false,
+        "rationale": "The module lists this as unavailable."
+      }
+    ],
+    "explanation": "The managed open-source services bring the usual PaaS benefits.",
+    "services": [
+      "azure-database-for-postgresql",
+      "azure-database-for-mysql"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-relational-database-offerings-azure/3-azure-database-open-source"
+    ]
+  },
+  {
+    "id": "2.2-033",
+    "groupId": "2.2",
+    "kind": "multi",
+    "objectives": [
+      "2.2.2"
+    ],
+    "stem": "Priya is reviewing what changes when an on-premises PostgreSQL system moves to Azure Database for PostgreSQL. Which statements are true? Each correct answer presents part of the solution. (Select TWO.)",
+    "select": 2,
+    "options": [
+      {
+        "text": "The service is IaaS and Microsoft does not manage the server",
+        "correct": false,
+        "rationale": "The service is PaaS."
+      },
+      {
+        "text": "The server must be rebuilt with SQL Server tools",
+        "correct": false,
+        "rationale": "It is still PostgreSQL."
+      },
+      {
+        "text": "Only the published list of supported extensions can be used",
+        "correct": true,
+        "rationale": "Some extensions are not available."
+      },
+      {
+        "text": "All data must be converted to JSON documents first",
+        "correct": false,
+        "rationale": "It is a relational service with tables."
+      },
+      {
+        "text": "Server-level backup and restore through pgAdmin is not available",
+        "correct": true,
+        "rationale": "Microsoft runs backups for the service."
+      }
+    ],
+    "explanation": "Running as a managed service removes some on-premises options, but the engine stays PostgreSQL.",
+    "services": [
+      "azure-database-for-postgresql"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-relational-database-offerings-azure/3-azure-database-open-source"
+    ]
+  },
+  {
+    "id": "2.2-034",
+    "groupId": "2.2",
+    "kind": "yesno",
+    "objectives": [
+      "2.2.1"
+    ],
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "statements": [
+      {
+        "text": "Azure SQL Managed Instance supports sign-in with Microsoft Entra ID.",
+        "answer": true,
+        "rationale": "Entra ID, which allows single sign-on, is supported alongside classic logins."
+      },
+      {
+        "text": "Several databases can be created on one Azure SQL Managed Instance.",
+        "answer": true,
+        "rationale": "It is a whole SQL Server instance in the cloud, which can host many databases."
+      },
+      {
+        "text": "Azure SQL Database gives access to the host operating system.",
+        "answer": false,
+        "rationale": "It is fully managed, with no host to access."
+      }
+    ],
+    "explanation": "Managed Instance offers instance-level control as PaaS; SQL Database hides the host.",
+    "services": [
+      "azure-sql-managed-instance",
+      "azure-sql-database"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql"
+    ]
+  },
+  {
+    "id": "2.2-035",
+    "groupId": "2.2",
+    "kind": "yesno",
+    "objectives": [
+      "2.2.1"
+    ],
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "statements": [
+      {
+        "text": "In a single database, resources are set aside in advance by default and billed per hour.",
+        "answer": true,
+        "rationale": "Serverless compute is an option you must choose instead."
+      },
+      {
+        "text": "A single database shares its memory and processing power with other databases in a pool.",
+        "answer": false,
+        "rationale": "Sharing is what an elastic pool does."
+      },
+      {
+        "text": "In the General Purpose tier, a serverless database can pause itself when nobody is using it.",
+        "answer": true,
+        "rationale": "Auto-pause is part of the serverless option."
+      }
+    ],
+    "explanation": "Single databases have their own resources; pools share; serverless adjusts and may pause.",
+    "services": [
+      "azure-sql-database"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql"
+    ]
+  },
+  {
+    "id": "2.2-036",
+    "groupId": "2.2",
+    "kind": "yesno",
+    "objectives": [
+      "2.2.1"
+    ],
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "statements": [
+      {
+        "text": "Updating the operating system of SQL Server on Azure Virtual Machines is done by the customer.",
+        "answer": true,
+        "rationale": "IaaS leaves OS and SQL Server updates to you."
+      },
+      {
+        "text": "The availability guarantee for SQL Server on Azure Virtual Machines covers the SQL Server software.",
+        "answer": false,
+        "rationale": "It covers the virtual machines only."
+      },
+      {
+        "text": "A virtual machine running SQL Server can be resized without reinstalling SQL Server.",
+        "answer": true,
+        "rationale": "You can add memory, CPU or disk without a reinstall."
+      }
+    ],
+    "explanation": "A VM gives control and flexibility, at the cost of maintenance.",
+    "services": [
+      "sql-server-on-azure-vms"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql"
+    ]
+  },
+  {
+    "id": "2.2-037",
+    "groupId": "2.2",
+    "kind": "yesno",
+    "objectives": [
+      "2.2.1"
+    ],
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "statements": [
+      {
+        "text": "Azure SQL Database and Azure SQL Managed Instance use Transact-SQL.",
+        "answer": true,
+        "rationale": "Both are SQL Server based."
+      },
+      {
+        "text": "Azure SQL Database is based on the PostgreSQL engine.",
+        "answer": false,
+        "rationale": "It is built on SQL Server."
+      },
+      {
+        "text": "Azure Database for MySQL is a PaaS service.",
+        "answer": true,
+        "rationale": "Microsoft runs the server, and the service is fully managed."
+      }
+    ],
+    "explanation": "The Azure SQL family is SQL Server based; the open-source services are separate PaaS products.",
+    "services": [
+      "azure-sql-database",
+      "azure-sql-managed-instance",
+      "azure-database-for-mysql"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql"
+    ]
+  },
+  {
+    "id": "2.2-038",
+    "groupId": "2.2",
+    "kind": "yesno",
+    "objectives": [
+      "2.2.2"
+    ],
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "statements": [
+      {
+        "text": "PostgreSQL is described as an object-relational database.",
+        "answer": true,
+        "rationale": "It supports custom data types and geometric data as well as ordinary tables."
+      },
+      {
+        "text": "Flexible server is the deployment option the module describes for Azure Database for MySQL.",
+        "answer": true,
+        "rationale": "It is also the option for PostgreSQL."
+      },
+      {
+        "text": "Azure Database for MySQL is based on a MySQL commercial edition that Microsoft keeps private.",
+        "answer": false,
+        "rationale": "It is based on MySQL Community Edition."
+      }
+    ],
+    "explanation": "Know the engine behind each managed open-source service.",
+    "services": [
+      "azure-database-for-postgresql",
+      "azure-database-for-mysql"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-relational-database-offerings-azure/3-azure-database-open-source"
+    ]
+  },
+  {
+    "id": "2.2-039",
+    "groupId": "2.2",
+    "kind": "yesno",
+    "objectives": [
+      "2.2.1"
+    ],
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "statements": [
+      {
+        "text": "Azure SQL Database has full compatibility with every on-premises SQL Server feature.",
+        "answer": false,
+        "rationale": "It covers most core features; some may be missing."
+      },
+      {
+        "text": "Azure SQL Managed Instance is an IaaS offering.",
+        "answer": false,
+        "rationale": "It is PaaS."
+      },
+      {
+        "text": "Azure Database for PostgreSQL runs on the SQL Server engine.",
+        "answer": false,
+        "rationale": "It runs PostgreSQL."
+      }
+    ],
+    "explanation": "Mixing up compatibility, service level and engine are the classic traps.",
+    "services": [
+      "azure-sql-database",
+      "azure-sql-managed-instance",
+      "azure-database-for-postgresql"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql"
+    ]
+  },
+  {
+    "id": "2.2-040",
+    "groupId": "2.2",
+    "kind": "dropdown",
+    "objectives": [
+      "2.2.1"
+    ],
+    "stem": "Complete the sentence.",
+    "template": "SQL Server on Azure Virtual Machines is a(n) {{1}} offering, so {{2}} are managed by {{3}}.",
+    "blanks": [
+      {
+        "options": [
+          "on-premises",
+          "IaaS",
+          "PaaS"
+        ],
+        "answer": "IaaS"
+      },
+      {
+        "options": [
+          "the physical datacenter only",
+          "operating system updates and SQL Server maintenance",
+          "nothing at all"
+        ],
+        "answer": "operating system updates and SQL Server maintenance"
+      },
+      {
+        "options": [
+          "Microsoft automatically",
+          "a third-party vendor",
+          "the customer"
+        ],
+        "answer": "the customer"
+      }
+    ],
+    "explanation": "On a rented virtual machine, the customer maintains the OS and SQL Server; Microsoft supplies the infrastructure.",
+    "services": [
+      "sql-server-on-azure-vms"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql"
+    ]
+  },
+  {
+    "id": "2.2-041",
+    "groupId": "2.2",
+    "kind": "dropdown",
+    "objectives": [
+      "2.2.1"
+    ],
+    "stem": "Complete the sentence.",
+    "template": "Azure SQL Managed Instance is a {{1}} service that offers {{2}} compatibility with on-premises SQL Server and runs a whole SQL Server {{3}}.",
+    "blanks": [
+      {
+        "options": [
+          "on-premises",
+          "IaaS",
+          "PaaS"
+        ],
+        "answer": "PaaS"
+      },
+      {
+        "options": [
+          "very limited",
+          "no",
+          "near-100%"
+        ],
+        "answer": "near-100%"
+      },
+      {
+        "options": [
+          "logical server only",
+          "table",
+          "instance"
+        ],
+        "answer": "instance"
+      }
+    ],
+    "explanation": "Managed Instance gives near-complete compatibility by running a whole SQL Server instance as a managed service.",
+    "services": [
+      "azure-sql-managed-instance"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql"
+    ]
+  },
+  {
+    "id": "2.2-042",
+    "groupId": "2.2",
+    "kind": "dropdown",
+    "objectives": [
+      "2.2.1"
+    ],
+    "stem": "Complete the sentence.",
+    "template": "Databases whose busy periods differ can share memory, storage and processing power in an {{1}}, while a {{2}} database has resources dedicated to it.",
+    "blanks": [
+      {
+        "options": [
+          "availability zone",
+          "logical server",
+          "elastic pool"
+        ],
+        "answer": "elastic pool"
+      },
+      {
+        "options": [
+          "single",
+          "zone-redundant",
+          "pooled"
+        ],
+        "answer": "single"
+      }
+    ],
+    "explanation": "A pool shares; a single database has its own resources.",
+    "services": [
+      "azure-sql-database"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql"
+    ]
+  },
+  {
+    "id": "2.2-043",
+    "groupId": "2.2",
+    "kind": "dropdown",
+    "objectives": [
+      "2.2.2"
+    ],
+    "stem": "Complete the sentence.",
+    "template": "Azure Database for PostgreSQL runs an {{1}} database whose procedural language is {{2}}, and the deployment option described in the module is {{3}}.",
+    "blanks": [
+      {
+        "options": [
+          "object-relational",
+          "graph",
+          "key-value"
+        ],
+        "answer": "object-relational"
+      },
+      {
+        "options": [
+          "T-SQL",
+          "PL/pgSQL",
+          "CQL"
+        ],
+        "answer": "PL/pgSQL"
+      },
+      {
+        "options": [
+          "managed instance",
+          "flexible server",
+          "elastic pool"
+        ],
+        "answer": "flexible server"
+      }
+    ],
+    "explanation": "PostgreSQL is object-relational with PL/pgSQL; the module presents flexible server as the deployment option.",
+    "services": [
+      "azure-database-for-postgresql"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-relational-database-offerings-azure/3-azure-database-open-source"
+    ]
+  },
+  {
+    "id": "2.2-044",
+    "groupId": "2.2",
+    "kind": "match",
+    "objectives": [
+      "2.2.1"
+    ],
+    "stem": "Match each Brightspoke need to the Azure SQL Database option that fits it.",
+    "pairs": [
+      {
+        "target": "Several databases with different busy periods should share resources",
+        "value": "Elastic pool"
+      },
+      {
+        "target": "One database needs its own resources set aside in advance",
+        "value": "Single database with provisioned compute"
+      },
+      {
+        "target": "A rarely used database should bill for compute actually used and may pause",
+        "value": "Serverless compute tier"
+      },
+      {
+        "target": "A database may grow to 128 TB and must back up fast at any size",
+        "value": "Hyperscale service tier"
+      }
+    ],
+    "distractors": [
+      "Managed Instance"
+    ],
+    "explanation": "Each option answers a different sizing or cost question inside Azure SQL Database.",
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql"
+    ]
+  },
+  {
+    "id": "2.2-045",
+    "groupId": "2.2",
+    "kind": "match",
+    "objectives": [
+      "2.2.1"
+    ],
+    "stem": "Match each Brightspoke workload to the Azure service it should run on.",
+    "pairs": [
+      {
+        "target": "A new cloud app that should need no patching",
+        "value": "Azure SQL Database"
+      },
+      {
+        "target": "An existing SQL Server solution using advanced features, moved with few changes",
+        "value": "Azure SQL Managed Instance"
+      },
+      {
+        "target": "A tool that needs access to the database server's operating system",
+        "value": "SQL Server on Azure Virtual Machines"
+      }
+    ],
+    "distractors": [
+      "Azure Database for MySQL"
+    ],
+    "explanation": "Automation, compatibility and control rise in that order, with the trade-off in effort.",
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql"
+    ]
+  },
+  {
+    "id": "2.2-046",
+    "groupId": "2.2",
+    "kind": "match",
+    "objectives": [
+      "2.2.1"
+    ],
+    "stem": "Match each term to its meaning.",
+    "pairs": [
+      {
+        "target": "IaaS",
+        "value": "The provider rents basic building blocks and you maintain the software on top"
+      },
+      {
+        "target": "PaaS",
+        "value": "The provider runs the machines, operating system and database software for you"
+      },
+      {
+        "target": "On-premises",
+        "value": "Running in your own building on your own servers"
+      },
+      {
+        "target": "Lift and shift",
+        "value": "Moving an existing system to the cloud without redesigning it"
+      }
+    ],
+    "distractors": [
+      "Splitting a table to reduce duplication"
+    ],
+    "explanation": "These four terms frame every service choice in this objective.",
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql"
+    ]
+  },
+  {
+    "id": "2.2-047",
+    "groupId": "2.2",
+    "kind": "match",
+    "objectives": [
+      "2.2.2"
+    ],
+    "stem": "Match each Brightspoke need to the Azure database service that fits it.",
+    "pairs": [
+      {
+        "target": "A web app built on the MySQL Community Edition",
+        "value": "Azure Database for MySQL"
+      },
+      {
+        "target": "Route planner code using PL/pgSQL and geometric data types",
+        "value": "Azure Database for PostgreSQL"
+      },
+      {
+        "target": "A legacy billing system using instance-level SQL Server features",
+        "value": "Azure SQL Managed Instance"
+      }
+    ],
+    "distractors": [
+      "Azure Cosmos DB for Table"
+    ],
+    "explanation": "Pick the managed service whose engine the app already uses.",
+    "services": [
+      "azure-database-for-mysql",
+      "azure-database-for-postgresql",
+      "azure-sql-managed-instance"
+    ],
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-relational-database-offerings-azure/3-azure-database-open-source"
+    ]
+  },
+  {
+    "id": "2.2-048",
+    "groupId": "2.2",
+    "kind": "order",
+    "objectives": [
+      "2.2.1"
+    ],
+    "stem": "Brightspoke is setting up a new Azure SQL Database for the rides system. Put the steps in the order they are done.",
+    "steps": [
+      "Create a logical server to hold logins, firewall rules and auditing settings",
+      "Create the database on that logical server",
+      "Connect the rider app to the database"
+    ],
+    "distractors": [
+      "Install SQL Server on the host machine"
+    ],
+    "explanation": "The logical server is the administrative point that databases are placed on, so it comes first. Azure SQL Database has no host machine to install anything on.",
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql"
+    ]
+  },
+  {
+    "id": "2.2-049",
+    "groupId": "2.2",
+    "kind": "order",
+    "objectives": [
+      "2.2.1"
+    ],
+    "stem": "Order these Azure SQL options from the one that may lack the most on-premises SQL Server features to the one that is fully compatible.",
+    "steps": [
+      "Azure SQL Database",
+      "Azure SQL Managed Instance",
+      "SQL Server on Azure Virtual Machines"
+    ],
+    "explanation": "Azure SQL Database covers most core features, Managed Instance is near-100% compatible, and a VM is fully compatible.",
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql"
+    ]
+  },
+  {
+    "id": "2.2-050",
+    "groupId": "2.2",
+    "kind": "order",
+    "objectives": [
+      "2.2.1"
+    ],
+    "stem": "Brightspoke is moving an existing SQL Server database to Azure. Put these steps in a sensible order.",
+    "steps": [
+      "Assess how ready the databases are, for example with Azure Migrate",
+      "Choose the Azure SQL service that matches the features the assessment shows are needed",
+      "Move the databases with Azure Database Migration Service"
+    ],
+    "distractors": [
+      "Delete the original servers before testing"
+    ],
+    "explanation": "Assess first, pick the target from what you learn, then move. Deleting the sources before checking would be unsafe.",
+    "sourceLinks": [
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql"
+    ]
+  },
+  {
+    "id": "2.2-051",
+    "groupId": "2.2",
+    "kind": "case",
+    "scenario": [
+      {
+        "heading": "Overview",
+        "body": "Brightspoke is retiring its on-premises database servers and wants to minimize management effort wherever the applications allow it."
+      },
+      {
+        "heading": "Existing environment",
+        "body": "The billing system runs on SQL Server and uses advanced instance-level features. A small depot tool needs a vendor agent installed on the database server's operating system. The route planner is built on PostgreSQL. A new rider-notification feature will be written from scratch."
+      },
+      {
+        "heading": "Requirements",
+        "body": "Keep application changes minimal for existing systems. Use platform services whenever the application does not need operating-system access."
+      }
+    ],
+    "parts": [
+      {
+        "kind": "single",
+        "objectives": [
+          "2.2.1"
+        ],
+        "stem": "Which service should host the billing database?",
+        "options": [
+          {
+            "text": "Azure SQL Database",
+            "correct": false,
+            "rationale": "It may lack some of the instance-level features the billing system relies on."
+          },
+          {
+            "text": "SQL Server on Azure Virtual Machines",
+            "correct": false,
+            "rationale": "It would work, but it leaves more maintenance than the requirement allows when PaaS is possible."
+          },
+          {
+            "text": "Azure SQL Managed Instance",
+            "correct": true,
+            "rationale": "It offers near-100% compatibility with on-premises SQL Server and still automates patching and backups."
+          },
+          {
+            "text": "Azure Database for MySQL",
+            "correct": false,
+            "rationale": "It is a different engine, so billing code would need rewriting."
+          }
+        ],
+        "explanation": "The need for instance-level features plus low management effort points to Managed Instance."
+      },
+      {
+        "kind": "single",
+        "objectives": [
+          "2.2.1"
+        ],
+        "stem": "Which service should host the depot tool's database?",
+        "options": [
+          {
+            "text": "SQL Server on Azure Virtual Machines",
+            "correct": true,
+            "rationale": "Only a virtual machine gives access to the operating system where the agent has to be installed."
+          },
+          {
+            "text": "Azure SQL Managed Instance",
+            "correct": false,
+            "rationale": "No operating-system access is offered."
+          },
+          {
+            "text": "Azure SQL Database",
+            "correct": false,
+            "rationale": "No host operating system is visible."
+          },
+          {
+            "text": "Azure Database for PostgreSQL (flexible server)",
+            "correct": false,
+            "rationale": "It is a managed PostgreSQL service with no OS access."
+          }
+        ],
+        "explanation": "The requirement for the operating system overrides the preference for PaaS."
+      },
+      {
+        "kind": "yesno",
+        "objectives": [
+          "2.2.1",
+          "2.2.2"
+        ],
+        "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+        "statements": [
+          {
+            "text": "Azure Database for PostgreSQL would let the route planner keep its code with Microsoft handling backups.",
+            "answer": true,
+            "rationale": "It is managed PostgreSQL, so the code and tools can stay."
+          },
+          {
+            "text": "Azure SQL Database is a suitable choice for the new rider-notification feature.",
+            "answer": true,
+            "rationale": "A new cloud app with low administration is its ideal case."
+          },
+          {
+            "text": "Moving the route planner to Azure SQL Database would need no code changes.",
+            "answer": false,
+            "rationale": "It would need to be rewritten for SQL Server and T-SQL."
+          }
+        ],
+        "explanation": "Match each application to the engine and service level it needs."
+      }
+    ],
+    "services": [
+      "azure-sql-managed-instance",
+      "sql-server-on-azure-vms",
+      "azure-database-for-postgresql",
+      "azure-sql-database"
+    ]
+  }
+]

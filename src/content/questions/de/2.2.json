@@ -1,0 +1,1288 @@
+[
+  {
+    "stem": "Brightspoke baut in der Cloud ein ganz neues Zahlungssystem für Kundinnen und Kunden auf. Priya Nair möchte möglichst wenig Patching und Serverpflege, und die Last schwankt im Lauf der Woche. Welchen Dienst solltest du empfehlen?",
+    "options": [
+      {
+        "text": "Azure SQL Managed Instance",
+        "rationale": "Der Dienst ist ebenfalls verwaltet, dient aber vor allem dazu, bestehende SQL Server-Lösungen mit erweiterten Funktionen umzuziehen; eine neue Anwendung braucht das nicht."
+      },
+      {
+        "text": "SQL Server auf virtuellen Azure-Computern",
+        "rationale": "Das ist IaaS (Infrastructure-as-a-Service): Priya Nair müsste das Betriebssystem und SQL Server selbst patchen, das Gegenteil des genannten Ziels."
+      },
+      {
+        "text": "Azure SQL-Datenbank",
+        "rationale": "Sie ist eine vollständig verwaltete PaaS-Datenbank (Platform-as-a-Service) für neue Cloudanwendungen: Microsoft spielt Updates und Patches ein, und sie skaliert mit der wechselnden Last."
+      },
+      {
+        "text": "Azure Database for MySQL",
+        "rationale": "Das ist ein verwalteter MySQL-Dienst und gehört nicht zur Azure SQL-Familie; im Szenario spricht nichts für MySQL."
+      }
+    ],
+    "explanation": "Eine neue Cloudanwendung mit minimalem Verwaltungsaufwand ist der Paradefall für Azure SQL-Datenbank. Managed Instance zielt auf die Migration bestehender SQL Server-Landschaften, und ein virtueller Computer bedeutet mehr Arbeit.",
+    "id": "2.2-001",
+    "srcHash": "b3efec53"
+  },
+  {
+    "stem": "Tomás Herrera zieht die Depotverwaltungs-Datenbank von Brightspoke nach Azure um. Die Datenbank nutzt mehrere erweiterte SQL Server-Funktionen auf Instanzebene, das Team will möglichst wenig Code ändern, und Microsoft soll weiterhin Patching und Sicherungen übernehmen. Welcher Dienst sollte verwendet werden?",
+    "options": [
+      {
+        "text": "Azure SQL Managed Instance",
+        "rationale": "Er bietet nahezu 100 % Kompatibilität mit einem lokalen SQL Server, während Microsoft Patching und Sicherungen automatisiert; das erfüllt alle drei Anforderungen."
+      },
+      {
+        "text": "Azure SQL-Datenbank",
+        "rationale": "Manche SQL Server-Funktionen, auf die sich eine bestehende Anwendung stützt, fehlen hier möglicherweise, was Codeänderungen riskiert."
+      },
+      {
+        "text": "Azure Database for PostgreSQL",
+        "rationale": "Das ist eine ganz andere Datenbank-Engine, die SQL Server-Anwendung müsste also neu geschrieben werden."
+      },
+      {
+        "text": "Azure Cosmos DB for NoSQL",
+        "rationale": "Das ist eine Dokumentdatenbank (document database) und kein relationaler SQL Server-Dienst, sie kann die bestehende Datenbank also nicht unverändert aufnehmen."
+      }
+    ],
+    "explanation": "Fast vollständige SQL Server-Kompatibilität plus PaaS-Verwaltung (Platform-as-a-Service) ist genau das, wofür Managed Instance gedacht ist.",
+    "id": "2.2-002",
+    "srcHash": "66066ee4"
+  },
+  {
+    "stem": "Ein altes Depot-Tool von Brightspoke braucht einen Hersteller-Agent, der auf dem Betriebssystem des Computers installiert wird, der die SQL Server-Datenbank hostet. Welche Azure-Option erlaubt das?",
+    "options": [
+      {
+        "text": "Azure SQL Managed Instance",
+        "rationale": "Der Dienst ist PaaS: Microsoft betreibt den zugrunde liegenden Computer und gibt dir keinen Zugriff auf dessen Betriebssystem."
+      },
+      {
+        "text": "SQL Server auf virtuellen Azure-Computern",
+        "rationale": "Du mietest einen virtuellen Computer und betreibst darauf einen vollständigen SQL Server; so hast du Zugriff auf das Betriebssystem und kannst dort Software installieren."
+      },
+      {
+        "text": "Azure SQL-Datenbank",
+        "rationale": "Sie ist eine vollständig verwaltete Datenbank, bei der kein Computer und kein Betriebssystem für dich sichtbar ist."
+      },
+      {
+        "text": "Azure Database for MySQL Flexible Server",
+        "rationale": "Das ist ein verwalteter Dienst, dessen Server Microsoft steuert, und er ist ohnehin eine andere Engine als SQL Server."
+      }
+    ],
+    "explanation": "Nur die IaaS-Option (Infrastructure-as-a-Service) gibt Zugriff auf das Betriebssystem. Die verwalteten Dienste verbergen den Computer mit Absicht.",
+    "id": "2.2-003",
+    "srcHash": "3ca45b37"
+  },
+  {
+    "stem": "Welches Mitglied der Azure SQL-Familie ist ein IaaS-Angebot (Infrastructure-as-a-Service)?",
+    "options": [
+      {
+        "text": "Azure SQL-Datenbank",
+        "rationale": "Sie ist PaaS: Microsoft verwaltet die Computer, das Betriebssystem und die Datenbanksoftware."
+      },
+      {
+        "text": "Azure SQL Managed Instance",
+        "rationale": "Auch sie ist PaaS, Updates, Sicherungen und Überwachung automatisiert Microsoft."
+      },
+      {
+        "text": "Azure Cosmos DB for Apache Cassandra",
+        "rationale": "Das ist ein nicht relationaler Dienst und keiner der drei Azure SQL-Dienste."
+      },
+      {
+        "text": "SQL Server auf virtuellen Azure-Computern",
+        "rationale": "Du erhältst einen virtuellen Computer und installierst und pflegst SQL Server selbst darauf, das ist das IaaS-Modell."
+      }
+    ],
+    "explanation": "Von den drei Azure SQL-Diensten überlässt nur SQL Server auf einem virtuellen Computer das Betriebssystem und die Pflege von SQL Server dir.",
+    "id": "2.2-004",
+    "srcHash": "93decc85"
+  },
+  {
+    "stem": "Brightspoke hat mehrere kleine Stadtdatenbanken. Eine ist am Monatsanfang stark ausgelastet, eine andere zur Monatsmitte und eine dritte am Wochenende. Das Unternehmen möchte, dass sich diese Datenbanken Rechenleistung und Speicher teilen, um die Kosten zu senken. Was sollte verwendet werden?",
+    "options": [
+      {
+        "text": "Getrennte Einzeldatenbanken mit jeweils eigenen Ressourcen",
+        "rationale": "Jede würde für ihre eigene ungenutzte Kapazität zahlen, genau die Verschwendung, die das Unternehmen vermeiden will."
+      },
+      {
+        "text": "Je eine Instanz von SQL Server auf virtuellen Azure-Computern pro Datenbank",
+        "rationale": "Drei virtuelle Computer würden Kosten und Wartung erhöhen, statt Ressourcen zu teilen."
+      },
+      {
+        "text": "Azure Database for PostgreSQL Flexible Server",
+        "rationale": "Das ist eine andere Datenbank-Engine und ändert nichts daran, wie bestehende SQL-Datenbanken Ressourcen teilen."
+      },
+      {
+        "text": "Ein Pool für elastische Datenbanken in Azure SQL-Datenbank",
+        "rationale": "Datenbanken in einem Pool nutzen abwechselnd denselben gemeinsamen Satz an Arbeitsspeicher, Speicher und Rechenleistung, was zu unterschiedlichen Spitzenzeiten passt."
+      }
+    ],
+    "explanation": "Pools für elastische Datenbanken gibt es für Datenbanken, deren Spitzenzeiten verschieden sind, damit sie Ressourcen teilen können.",
+    "id": "2.2-005",
+    "srcHash": "10c0edba"
+  },
+  {
+    "stem": "Eine Staging-Kopie der Fahrten-Datenbank von Brightspoke wird nur während der Arbeitszeit genutzt. Das Team möchte, dass sich die Rechenleistung automatisch anpasst und nur das abgerechnet wird, was genutzt wird, und die Datenbank darf pausieren, wenn niemand verbunden ist. Welche Option von Azure SQL-Datenbank passt?",
+    "options": [
+      {
+        "text": "Die Dienstebene Hyperscale",
+        "rationale": "Sie ist für sehr große Datenbanken und schnelles Skalieren gedacht, nicht dafür, eine wenig genutzte Datenbank zu pausieren."
+      },
+      {
+        "text": "Ein Pool mit mehreren Datenbanken",
+        "rationale": "Ein Pool teilt Ressourcen zwischen Datenbanken; er lässt eine einzelne Datenbank im Leerlauf nicht von selbst pausieren."
+      },
+      {
+        "text": "Die serverlose Computeebene",
+        "rationale": "Sie skaliert die Rechenleistung automatisch innerhalb eines Bereichs, rechnet die tatsächlich genutzte Rechenleistung ab und kann sich in General Purpose im Leerlauf selbst pausieren."
+      },
+      {
+        "text": "SQL Server auf virtuellen Azure-Computern",
+        "rationale": "Ein virtueller Computer läuft und wird weiter abgerechnet, während die Datenbank ungenutzt ist, es sei denn, du verwaltest ihn selbst."
+      }
+    ],
+    "explanation": "Serverlose (serverless) Rechenleistung ist die Wahl nach dem Prinzip „zahle, was du nutzt“ für einzelne Datenbanken mit gelegentlicher Nutzung.",
+    "id": "2.2-006",
+    "srcHash": "63f638a1"
+  },
+  {
+    "stem": "Brightspoke erwartet, dass der Fahrtenverlauf auf eine extrem große Größe von bis zu 128 TB wächst, und will unabhängig von der Größe schnell skalieren und schnell sichern. Welche Dienstebene von Azure SQL-Datenbank ist dafür ausgelegt?",
+    "options": [
+      {
+        "text": "Serverlos (serverless)",
+        "rationale": "Das ist eine Compute-Option, die sich automatisch anpasst und pausiert; sie wird nicht über sehr große Datenbanken definiert."
+      },
+      {
+        "text": "Hyperscale",
+        "rationale": "Das Modul beschreibt sie als die Ebene für sehr große Datenbanken, die schnell skalieren und unabhängig von der Größe schnell gesichert werden."
+      },
+      {
+        "text": "Pool für elastische Datenbanken",
+        "rationale": "Er teilt Ressourcen zwischen mehreren Datenbanken und ist keine Ebene für eine einzelne riesige Datenbank."
+      },
+      {
+        "text": "Managed Instance",
+        "rationale": "Das ist ein eigener Dienst und keine Dienstebene von Azure SQL-Datenbank."
+      }
+    ],
+    "explanation": "Hyperscale ist die Dienstebene für sehr große Datenbanken.",
+    "id": "2.2-007",
+    "srcHash": "449d6459"
+  },
+  {
+    "stem": "Welche Abfragesprache verwenden Azure SQL-Datenbank, Azure SQL Managed Instance und SQL Server auf virtuellen Azure-Computern gemeinsam?",
+    "options": [
+      {
+        "text": "Transact-SQL (T-SQL)",
+        "rationale": "Alle drei basieren auf SQL Server, dessen SQL-Dialekt T-SQL ist."
+      },
+      {
+        "text": "PL/pgSQL",
+        "rationale": "Das ist die prozedurale Sprache von PostgreSQL, einem anderen Produkt."
+      },
+      {
+        "text": "Cassandra Query Language (CQL)",
+        "rationale": "Sie gehört zu Cassandra, einer NoSQL-Datenbank, und nicht zu Diensten auf Basis von SQL Server."
+      },
+      {
+        "text": "Gremlin",
+        "rationale": "Das ist eine Sprache zum Durchlaufen von Graphen und hat nichts mit der Azure SQL-Familie zu tun."
+      }
+    ],
+    "explanation": "Die Azure SQL-Familie baut auf SQL Server auf, deshalb ist T-SQL der gemeinsame Dialekt.",
+    "id": "2.2-008",
+    "srcHash": "c2e765c5"
+  },
+  {
+    "stem": "Ein Kollege sagt, wenn Brightspoke SQL Server auf virtuellen Azure-Computern betreibt, decke die Verfügbarkeitsgarantie auch die SQL Server-Software selbst ab. Welche Aussage ist richtig?",
+    "options": [
+      {
+        "text": "Die Verfügbarkeitsgarantie gilt für die virtuellen Computer, nicht für die SQL Server-Software, die darauf läuft.",
+        "rationale": "Laut Modul gilt die Garantie für die virtuellen Computer, SQL Server selbst gesund zu halten bleibt also deine Aufgabe."
+      },
+      {
+        "text": "Die Garantie deckt den gesamten Dienst ab, einschließlich Updates und Sicherungen von SQL Server.",
+        "rationale": "Updates und Sicherungen von SQL Server auf einem virtuellen Computer sind Aufgaben des Kunden und nicht von der Garantie gedeckt."
+      },
+      {
+        "text": "Für keinen virtuellen Azure-Computer gibt es eine Verfügbarkeitsgarantie.",
+        "rationale": "Die virtuellen Computer haben sehr wohl eine Verfügbarkeitsgarantie; sie beschränkt sich nur auf die Computer."
+      },
+      {
+        "text": "Die Garantie deckt SQL Server ab, aber nicht den virtuellen Computer.",
+        "rationale": "Das kehrt die tatsächliche Lage um: Gedeckt sind die virtuellen Computer."
+      }
+    ],
+    "explanation": "Bei IaaS (Infrastructure-as-a-Service) garantiert Microsoft die Computer. Was du darauf installierst, musst du selbst am Laufen halten.",
+    "id": "2.2-009",
+    "srcHash": "3dfd25b6"
+  },
+  {
+    "stem": "Priya Nair fragt, was der wichtigste Kompromiss ist, wenn man sich für eine bestehende Anwendung für Azure SQL-Datenbank statt für SQL Server auf einem virtuellen Computer entscheidet. Welche Antwort ist richtig?",
+    "options": [
+      {
+        "text": "Die Anwendung muss in PostgreSQL-Syntax neu geschrieben werden.",
+        "rationale": "Azure SQL-Datenbank verwendet weiterhin T-SQL; es gibt keinen Wechsel des Dialekts."
+      },
+      {
+        "text": "Priya Nair müsste jeden Monat Betriebssystem-Updates einspielen.",
+        "rationale": "Azure SQL-Datenbank ist PaaS (Platform-as-a-Service), und Microsoft spielt Updates automatisch ein."
+      },
+      {
+        "text": "Manche SQL Server-Funktionen, die die bestehende Anwendung nutzt, sind in Azure SQL-Datenbank womöglich nicht verfügbar.",
+        "rationale": "Kompatibilität ist der Preis für die zusätzliche Automatisierung: Azure SQL-Datenbank deckt die meisten zentralen Funktionen auf Datenbankebene ab, nicht jede SQL Server-Funktion."
+      },
+      {
+        "text": "Die Daten können nur in nicht tabellarischer Form gespeichert werden.",
+        "rationale": "Sie ist ein relationaler Dienst mit gewöhnlichen Tabellen."
+      }
+    ],
+    "explanation": "Mehr Automatisierung bedeutet weniger Kompatibilität. Anwendungen, die von ungewöhnlichen SQL Server-Funktionen abhängen, brauchen unter Umständen Managed Instance oder einen virtuellen Computer.",
+    "id": "2.2-010",
+    "srcHash": "20ea8d90"
+  },
+  {
+    "stem": "Du erstellst eine Azure SQL-Datenbank. Wo konfigurierst du gemeinsame Verwaltungseinstellungen wie Anmeldungen, Firewallregeln und Überwachung für eine Gruppe von Datenbanken?",
+    "options": [
+      {
+        "text": "Auf dem Betriebssystem des Hostcomputers",
+        "rationale": "In Azure SQL-Datenbank ist der Host nicht sichtbar, daher werden dort keine Einstellungen vorgenommen."
+      },
+      {
+        "text": "Auf dem logischen Server",
+        "rationale": "Ein logischer Server ist der zentrale Verwaltungspunkt, auf dem Datenbanken angelegt werden."
+      },
+      {
+        "text": "In einem Blob-Container",
+        "rationale": "Container enthalten Blobs und spielen bei Datenbankanmeldungen oder Firewallregeln keine Rolle."
+      },
+      {
+        "text": "In einem Projekt des Azure Database Migration Service",
+        "rationale": "Dieser Dienst verschiebt Datenbanken; dort liegen keine laufenden Servereinstellungen."
+      }
+    ],
+    "explanation": "Der logische Server ist nur eine Verwaltungsgruppierung und kein Computer, auf den du zugreifen kannst.",
+    "id": "2.2-011",
+    "srcHash": "aacff1fc"
+  },
+  {
+    "stem": "Mei Lin hat versehentlich Zeilen aus einer Tabelle in der von Brightspoke genutzten Azure SQL-Datenbank gelöscht. Welche integrierte Funktion erlaubt es Priya, die Datenbank auf den Stand kurz vor dem Fehler zurückzusetzen?",
+    "options": [
+      {
+        "text": "Pool für elastische Datenbanken",
+        "rationale": "Das ist eine Möglichkeit, Ressourcen zwischen Datenbanken zu teilen, und macht keine Daten rückgängig."
+      },
+      {
+        "text": "Zonenredundanz",
+        "rationale": "Sie hält Kopien in getrennten Gebäuden vor, um die Verfügbarkeit zu verbessern; sie macht keine Löschung rückgängig."
+      },
+      {
+        "text": "Replikation in eine andere Azure-Region",
+        "rationale": "Eine Kopie in einer anderen Region erhält dieselben Änderungen, auch die Löschung, und kann die Zeilen daher nicht zurückbringen."
+      },
+      {
+        "text": "Zeitpunktwiederherstellung",
+        "rationale": "Sie stellt eine Datenbank auf einen früheren Zeitpunkt wieder her und gehört zu dem, was Azure SQL-Datenbank automatisch bereitstellt."
+      }
+    ],
+    "explanation": "Die Zeitpunktwiederherstellung (point-in-time restore) ist die Wiederherstellungsfunktion für unerwünschte Änderungen.",
+    "id": "2.2-012",
+    "srcHash": "5edd7202"
+  },
+  {
+    "stem": "Bevor Tomás Herrera die Datenbanken von Brightspoke von den lokalen Servern wegzieht, braucht Tomás einen Bericht darüber, wie bereit die Datenbanken für Azure sind. Welches Tool nennt das Modul für diese Art der Bewertung?",
+    "options": [
+      {
+        "text": "Microsoft Purview",
+        "rationale": "Purview steuert und katalogisiert Daten; es bewertet nicht, ob eine Migration bereit ist."
+      },
+      {
+        "text": "Azure Data Factory",
+        "rationale": "Der Dienst verschiebt und transformiert Daten in Pipelines und bewertet nicht die Bereitschaft einer Datenbank."
+      },
+      {
+        "text": "Power BI Desktop",
+        "rationale": "Es dient zum Erstellen von Berichten, nicht zum Prüfen der Migrationsbereitschaft von Datenbanken."
+      },
+      {
+        "text": "Azure Migrate",
+        "rationale": "Das Modul nennt es als Möglichkeit, vor dem Umzug zu bewerten, wie bereit deine Datenbanken sind."
+      }
+    ],
+    "explanation": "Azure Migrate (oder SQL Server enabled by Azure Arc) liefert vor dem Umzug einen Bericht zur Bereitschaft.",
+    "id": "2.2-013",
+    "srcHash": "60e115d9"
+  },
+  {
+    "stem": "Welcher Azure-Dienst hilft dabei, die meisten Datenbanken mit wenigen Codeänderungen zu Azure SQL Managed Instance zu verschieben?",
+    "options": [
+      {
+        "text": "Azure Stream Analytics",
+        "rationale": "Er verarbeitet Streamingdaten in Echtzeit und migriert keine Datenbanken."
+      },
+      {
+        "text": "Azure-Dateisynchronisierung",
+        "rationale": "Sie hält Dateifreigaben synchron; Datenbanken verschiebt sie nicht."
+      },
+      {
+        "text": "Azure Database Migration Service",
+        "rationale": "Das ist der Dienst, der dafür genannt wird, Datenbanken mit minimalen Änderungen nach Azure zu verschieben."
+      },
+      {
+        "text": "Power BI-Dienst",
+        "rationale": "Er veröffentlicht und teilt Berichte, nicht den Inhalt von Datenbanken."
+      }
+    ],
+    "explanation": "Der Database Migration Service ist das Werkzeug zum Verschieben von Datenbanken.",
+    "id": "2.2-014",
+    "srcHash": "adc38e4d"
+  },
+  {
+    "stem": "Welcher der folgenden Dienste gehört zur Azure SQL-Familie?",
+    "options": [
+      {
+        "text": "Azure SQL Managed Instance",
+        "rationale": "Er ist einer der drei auf SQL Server basierenden Dienste, die die Familie bilden."
+      },
+      {
+        "text": "Azure Database for PostgreSQL",
+        "rationale": "Das ist ein verwalteter Open-Source-Dienst, getrennt von der auf SQL Server basierenden Familie."
+      },
+      {
+        "text": "Azure Database for MySQL",
+        "rationale": "Auch das ist ein Open-Source-Dienst und nicht auf SQL Server aufgebaut."
+      },
+      {
+        "text": "Azure Cosmos DB for NoSQL",
+        "rationale": "Das ist ein nicht relationaler Dokumentdienst und kein Produkt auf Basis von SQL Server."
+      }
+    ],
+    "explanation": "Azure SQL bezeichnet die auf SQL Server basierenden Dienste: SQL-Datenbank, Managed Instance und SQL Server auf virtuellen Computern.",
+    "id": "2.2-015",
+    "srcHash": "55cc51f7"
+  },
+  {
+    "stem": "Welche Aussage beschreibt Platform as a Service (PaaS) bei einer Datenbank?",
+    "options": [
+      {
+        "text": "Du mietest den virtuellen Computer und installierst und wartest die Datenbanksoftware selbst.",
+        "rationale": "Das beschreibt IaaS, wo die Software obendrauf deine Aufgabe ist."
+      },
+      {
+        "text": "Der Anbieter betreibt die Computer, das Betriebssystem und die Datenbanksoftware und übernimmt Updates und Sicherungen.",
+        "rationale": "Das ist die entscheidende Aufteilung der Verantwortung: Du nutzt die Datenbank, der Anbieter kümmert sich um alles darunter."
+      },
+      {
+        "text": "Du betreibst die Datenbank auf eigenen Servern im eigenen Gebäude.",
+        "rationale": "Das beschreibt eine lokale Umgebung und keine Servicestufe der Cloud."
+      },
+      {
+        "text": "Die Datenbank speichert nur unstrukturierte Dateien wie Fotos.",
+        "rationale": "Die Servicestufe sagt nichts über die Form der Daten aus."
+      }
+    ],
+    "explanation": "PaaS bedeutet, dass dir die Plattform betrieben wird; bei IaaS mietest du nur die grundlegenden Bausteine.",
+    "id": "2.2-016",
+    "srcHash": "4f438cb9"
+  },
+  {
+    "stem": "Tomás möchte im Rahmen des Cloudumzugs von Brightspoke ein bestehendes SQL Server-System nach Azure verlagern, ohne es neu zu entwerfen. Wie heißt dieser Ansatz?",
+    "options": [
+      {
+        "text": "Normalisierung",
+        "rationale": "Das ist der Vorgang, Tabellen so zu gliedern, dass weniger Daten doppelt vorkommen, und kein Migrationsansatz."
+      },
+      {
+        "text": "Rehydration",
+        "rationale": "Das heißt, ein archiviertes Blob in eine schnellere Ebene zu verschieben, damit es gelesen werden kann; es ist kein Ansatz für Datenbankmigrationen."
+      },
+      {
+        "text": "Partitionierung nach Schlüssel",
+        "rationale": "Dabei werden Zeilen auf Partitionen verteilt; es beschreibt kein Umziehen eines Systems."
+      },
+      {
+        "text": "Lift & Shift",
+        "rationale": "Gemeint ist, ein bestehendes System weitgehend unverändert in die Cloud zu verlagern, was mit einem hoch kompatiblen Ziel am besten klappt."
+      }
+    ],
+    "explanation": "Je kompatibler der Zieldienst, desto leichter gelingt Lift & Shift.",
+    "id": "2.2-017",
+    "srcHash": "72b59c89"
+  },
+  {
+    "stem": "Priya muss einem SQL Server-Host später mehr Arbeitsspeicher und CPU geben, ohne etwas neu zu installieren, und will volle Kontrolle über die Einstellungen. Welcher Dienst erlaubt es, die zugrunde liegende Maschine anzupassen und SQL Server dabei unverändert zu lassen?",
+    "options": [
+      {
+        "text": "SQL Server auf virtuellen Azure-Computern",
+        "rationale": "Du kannst die Größe des virtuellen Computers mit mehr Arbeitsspeicher, CPU oder Speicherplatz ändern, ohne SQL Server neu zu installieren."
+      },
+      {
+        "text": "Pool für elastische Datenbanken in Azure SQL-Datenbank mit gemeinsamen Ressourcen",
+        "rationale": "Die Ressourcen werden im Pool festgelegt, aber es gibt keine zugrunde liegende Maschine zum Anpassen und keine volle Kontrolle über die Einstellungen."
+      },
+      {
+        "text": "Azure Database for MySQL Flexible Server",
+        "rationale": "Eine andere Engine; einen virtuellen Computer zum Anpassen bietet er ebenfalls nicht."
+      },
+      {
+        "text": "Azure Table Storage mit Partitionsschlüsseln",
+        "rationale": "Das ist nicht relationaler Speicher und kein SQL Server-Host."
+      }
+    ],
+    "explanation": "Die Maschine anzupassen ist eine IaaS-Fähigkeit (Infrastructure-as-a-Service).",
+    "id": "2.2-018",
+    "srcHash": "750c5377"
+  },
+  {
+    "stem": "Die Routenplanung von Brightspoke basiert auf PostgreSQL. Die Entwicklungsteams möchten ihren Code und ihre Tools behalten, während Microsoft Sicherungen und Failover übernimmt. Welchen Dienst sollten sie verwenden?",
+    "options": [
+      {
+        "text": "Azure SQL-Datenbank",
+        "rationale": "Sie läuft mit SQL Server und T-SQL, PostgreSQL-Code müsste also neu geschrieben werden."
+      },
+      {
+        "text": "Azure Database for PostgreSQL",
+        "rationale": "Das ist der verwaltete PostgreSQL-Dienst von Microsoft; bestehender Code funktioniert also weiter, während Sicherungen und Failover für dich erledigt werden."
+      },
+      {
+        "text": "Azure Database for MySQL",
+        "rationale": "Er basiert auf MySQL, nicht auf PostgreSQL, der Code ließe sich also nicht übernehmen."
+      },
+      {
+        "text": "SQL Server auf virtuellen Azure-Computern",
+        "rationale": "Er würde Patching und Sicherungen dem Team überlassen und betreibt SQL Server, nicht PostgreSQL."
+      }
+    ],
+    "explanation": "Verwaltete Open-Source-Dienste lassen Teams ohne größere Anwendungsänderungen schnell umziehen.",
+    "id": "2.2-019",
+    "srcHash": "189950ff"
+  },
+  {
+    "stem": "Eine Web-App, die Brightspoke von einer Partnerstadt übernommen hat, ist für die MySQL-Datenbank geschrieben. Welcher Azure-Dienst erlaubt es, sie mit wenigen Änderungen auf eine verwaltete Datenbank zu verlegen?",
+    "options": [
+      {
+        "text": "Azure SQL Managed Instance",
+        "rationale": "Er basiert auf SQL Server und betreibt kein MySQL."
+      },
+      {
+        "text": "Azure Cosmos DB for MongoDB",
+        "rationale": "Das ist eine Dokumentdatenbank, die das MongoDB-Protokoll spricht, nicht MySQL."
+      },
+      {
+        "text": "Azure Database for MySQL",
+        "rationale": "Er ist ein PaaS-Dienst auf Basis der MySQL Community Edition, die App behält also ihre bisherige Datenbank-Engine."
+      },
+      {
+        "text": "Azure Database for PostgreSQL",
+        "rationale": "Er basiert auf PostgreSQL, einer anderen Engine als MySQL."
+      }
+    ],
+    "explanation": "Wähle den verwalteten Dienst passend zur Engine, die die App bereits nutzt.",
+    "id": "2.2-020",
+    "srcHash": "8142cc6d"
+  },
+  {
+    "stem": "Welche Bereitstellungsoption beschreibt das Modul für Azure Database for MySQL und Azure Database for PostgreSQL, die mehr Kontrolle über die Serverkonfiguration sowie Steuerungen zur Kostenoptimierung bietet?",
+    "options": [
+      {
+        "text": "Flexible Server",
+        "rationale": "Das ist eine vollständig verwaltete Bereitstellungsoption, die für beide Dienste angeboten wird."
+      },
+      {
+        "text": "Einzeldatenbank",
+        "rationale": "Das ist ein Begriff aus Azure SQL-Datenbank und keine Bereitstellungsoption der Open-Source-Dienste."
+      },
+      {
+        "text": "Pool für elastische Datenbanken",
+        "rationale": "Ein weiteres Konzept von Azure SQL-Datenbank, das bei den Open-Source-Diensten nicht verwendet wird."
+      },
+      {
+        "text": "Hyperscale",
+        "rationale": "Das ist eine Dienstebene von Azure SQL-Datenbank und keine Bereitstellungsoption für MySQL oder PostgreSQL."
+      }
+    ],
+    "explanation": "Flexible Server ist die Bereitstellungsoption für beide Open-Source-Dienste.",
+    "id": "2.2-021",
+    "srcHash": "dd8d1447"
+  },
+  {
+    "stem": "Die Routenplanung muss geometrische Daten wie Polygone für Servicezonen speichern und fügt womöglich eigene Datentypen hinzu. Welches Datenbanksystem wird als objektrelational beschrieben und unterstützt das?",
+    "options": [
+      {
+        "text": "MySQL",
+        "rationale": "Es wird als einfach und leicht nutzbar für Web-Apps beschrieben; objektrelationale Funktionen schreibt das Modul ihm nicht zu."
+      },
+      {
+        "text": "SQL Server auf einem virtuellen Computer",
+        "rationale": "Er ist relationales SQL Server, das das Modul nicht als objektrelational beschreibt."
+      },
+      {
+        "text": "Azure Table Storage",
+        "rationale": "Er speichert Schlüssel-Wert-Zeilen ganz ohne relationale Funktionen."
+      },
+      {
+        "text": "PostgreSQL",
+        "rationale": "Neben gewöhnlichen Tabellen kann es eigene Datentypen und geometrische Daten wie Linien, Kreise und Polygone speichern."
+      }
+    ],
+    "explanation": "Objektrelationale Funktionen wie eigene Typen und Geometrie gehören in diesem Modul zu PostgreSQL.",
+    "id": "2.2-022",
+    "srcHash": "baa83fbc"
+  },
+  {
+    "stem": "Die Partnerstadt von Brightspoke nutzt Azure Database for MySQL und will wissen, wie weit zurück sie per Zeitpunktwiederherstellung (point-in-time restore) auf einen früheren Zeitpunkt zurückgehen kann und wie groß das Standardfenster ist. Welche Aussage entspricht dem Modul?",
+    "options": [
+      {
+        "text": "Die Zeitpunktwiederherstellung ist nur bis zu 7 Tage möglich und lässt sich nicht verlängern.",
+        "rationale": "Sieben Tage sind der Standard, das Fenster kann aber bis zu 35 Tage reichen."
+      },
+      {
+        "text": "Die Zeitpunktwiederherstellung ist bis zu 35 Tage möglich, standardmäßig sieben Tage.",
+        "rationale": "Das Modul nennt ein Fenster von bis zu 35 Tagen mit sieben Tagen als Standard."
+      },
+      {
+        "text": "Die Zeitpunktwiederherstellung ist unbegrenzt lange möglich.",
+        "rationale": "Das Fenster ist auf eine bestimmte Anzahl von Tagen begrenzt."
+      },
+      {
+        "text": "Die Zeitpunktwiederherstellung ist nicht verfügbar, es gibt nur manuelle Exporte.",
+        "rationale": "Automatische Sicherungen mit Zeitpunktwiederherstellung sind ein eingebauter Vorteil."
+      }
+    ],
+    "explanation": "Das Aufbewahrungsfenster beträgt höchstens 35 Tage, standardmäßig sieben.",
+    "id": "2.2-023",
+    "srcHash": "1de00fa1"
+  },
+  {
+    "stem": "Tomás zieht eine lokale PostgreSQL-Datenbank nach Azure Database for PostgreSQL um. Welche Einschränkung sollte das Team erwarten, weil Microsoft den Server betreibt?",
+    "options": [
+      {
+        "text": "Jede PL/pgSQL-Funktion muss in T-SQL neu geschrieben werden.",
+        "rationale": "Es bleibt PostgreSQL, seine prozedurale Sprache ändert sich also nicht."
+      },
+      {
+        "text": "Die Daten müssen zuerst nach Blob Storage verschoben werden.",
+        "rationale": "Der Dienst ist eine relationale Datenbank; Blob Storage spielt dabei keine Rolle."
+      },
+      {
+        "text": "Es sind nur Erweiterungen aus der von Azure unterstützten Liste verfügbar.",
+        "rationale": "Manche Erweiterungen sind nicht erlaubt, deshalb unterstützt Azure eine veröffentlichte Liste."
+      },
+      {
+        "text": "Tabellen können keine Primärschlüssel mehr haben.",
+        "rationale": "Schlüssel sind ein zentrales relationales Merkmal und bleiben verfügbar."
+      }
+    ],
+    "explanation": "Verwaltete Dienste lassen einige lokale Extras weg, etwa bestimmte Erweiterungen sowie Sicherung und Wiederherstellung per pgAdmin auf Serverebene.",
+    "id": "2.2-024",
+    "srcHash": "2a30808d"
+  },
+  {
+    "stem": "Warum bietet Azure verwaltete Dienste für Open-Source-Datenbanken wie PostgreSQL und MySQL an?",
+    "options": [
+      {
+        "text": "Damit sich jede Datenbank automatisch in SQL Server umwandeln lässt.",
+        "rationale": "Diese Dienste behalten die ursprüngliche Engine bei; sie wandeln sie nicht um."
+      },
+      {
+        "text": "Damit sich die Datenbanken zu geringeren Kosten für unstrukturierte Fotos nutzen lassen.",
+        "rationale": "Fotos gehören in Blob Storage; hier geht es um relationale Dienste."
+      },
+      {
+        "text": "Damit Open-Source-Datenbanken überhaupt keine Sicherungen mehr brauchen.",
+        "rationale": "Sicherungen werden automatisiert, nicht abgeschafft."
+      },
+      {
+        "text": "Damit Organisationen, die diese Datenbanken schon nutzen, ohne wesentliche Anwendungsänderungen nach Azure umziehen können.",
+        "rationale": "Das ist der genannte Hauptgrund: ein schneller Umzug, bei dem die Anwendungen weitgehend unverändert bleiben."
+      }
+    ],
+    "explanation": "Das Ziel ist ein einfacher Umzug für Teams, die diese Open-Source-Engines schon betreiben.",
+    "id": "2.2-025",
+    "srcHash": "21a1097e"
+  },
+  {
+    "stem": "Welche Dienste sind PaaS-Angebote (Platform-as-a-Service)? Jede richtige Antwort ist eine vollständige Lösung. (Wähle ZWEI aus.)",
+    "options": [
+      {
+        "text": "SQL Server, installiert auf einem Server im eigenen Depot von Brightspoke",
+        "rationale": "Das ist lokal (On-Premises) und keine Cloud-Dienstebene."
+      },
+      {
+        "text": "Azure SQL-Datenbank",
+        "rationale": "Microsoft verwaltet die Plattform, also ist sie PaaS."
+      },
+      {
+        "text": "Azure SQL Managed Instance",
+        "rationale": "Ebenfalls PaaS, mit automatisiertem Patching, automatisierten Sicherungen und Überwachung."
+      },
+      {
+        "text": "Eine PostgreSQL-Datenbank, die Tomás auf einem gemieteten virtuellen Computer installiert",
+        "rationale": "Wer sie selbst auf einem virtuellen Computer installiert, nutzt IaaS, nicht PaaS."
+      },
+      {
+        "text": "SQL Server auf virtuellen Azure-Computern",
+        "rationale": "Du verwaltest das Betriebssystem und SQL Server selbst, also ist es IaaS."
+      }
+    ],
+    "explanation": "Nur Dienste, bei denen Microsoft die Plattform für dich betreibt, sind PaaS.",
+    "id": "2.2-026",
+    "srcHash": "1b31dbf8"
+  },
+  {
+    "stem": "Brightspoke betreibt SQL Server auf virtuellen Azure-Computern. Welche Aufgaben bleiben beim Team von Priya Nair? Jede richtige Antwort ist ein Teil der Lösung. (Wähle ZWEI aus.)",
+    "options": [
+      {
+        "text": "Die physische Netzwerkverkabelung warten",
+        "rationale": "Auch das physische Netzwerk gehört dem Anbieter."
+      },
+      {
+        "text": "Updates für das Betriebssystem und für SQL Server einspielen",
+        "rationale": "Bei IaaS bleibt die Softwarewartung auf dem virtuellen Computer beim Kunden."
+      },
+      {
+        "text": "Das physische Rechenzentrum mit Strom versorgen und kühlen",
+        "rationale": "Die physische Anlage übernimmt der Anbieter."
+      },
+      {
+        "text": "Ausgefallene physische Server ersetzen",
+        "rationale": "Die Hardwarewartung ist Sache des Anbieters."
+      },
+      {
+        "text": "Sicherungen einrichten und ausführen",
+        "rationale": "Sicherung und Wiederherstellung sind in diesem Modell Aufgaben des Kunden."
+      }
+    ],
+    "explanation": "Bei IaaS liefert der Anbieter die Bausteine, und der Kunde kümmert sich um das, was darauf läuft.",
+    "id": "2.2-027",
+    "srcHash": "dc6b1107"
+  },
+  {
+    "stem": "Welche Funktionen bietet Azure SQL-Datenbank, ohne dass Priya sie selbst aufbauen muss? Jede richtige Antwort ist ein Teil der Lösung. (Wähle DREI aus.)",
+    "options": [
+      {
+        "text": "Zeitpunktwiederherstellung (point-in-time restore)",
+        "rationale": "Sie ist eine eingebaute Wiederherstellungsfunktion."
+      },
+      {
+        "text": "Alle SQL Server-Funktionen auf Instanzebene, in jedem Fall",
+        "rationale": "Manche Funktionen fehlen; genau dafür gibt es Managed Instance."
+      },
+      {
+        "text": "Direkter Zugriff auf das Host-Betriebssystem",
+        "rationale": "Der Host ist in diesem PaaS-Dienst nicht sichtbar."
+      },
+      {
+        "text": "Automatische Updates und Patches",
+        "rationale": "Microsoft spielt sie als Teil des verwalteten Dienstes ein."
+      },
+      {
+        "text": "Agents auf dem Datenbankserver installieren",
+        "rationale": "Es gibt keinen eigenen Server, auf dem sich das installieren ließe."
+      },
+      {
+        "text": "Microsoft Defender for SQL",
+        "rationale": "Der Dienst sucht nach Sicherheitslücken und verdächtigen Aktivitäten."
+      }
+    ],
+    "explanation": "Automatisierung ist der Vorteil von PaaS; Zugriff auf den Host gibt es nicht.",
+    "id": "2.2-028",
+    "srcHash": "57e8dcaf"
+  },
+  {
+    "stem": "Für welche Situationen passt SQL Server auf virtuellen Azure-Computern am besten? Jede richtige Antwort ist eine vollständige Lösung. (Wähle ZWEI aus.)",
+    "options": [
+      {
+        "text": "Eine Datenbank, die sich bei Leerlauf selbst anhalten soll",
+        "rationale": "Das ist eine Funktion der serverlosen Computeebene von Azure SQL-Datenbank."
+      },
+      {
+        "text": "Eine Anwendung braucht Betriebssystemfunktionen, die PaaS-Dienste nicht unterstützen",
+        "rationale": "Nur ein virtueller Computer gibt Zugriff auf das Betriebssystem."
+      },
+      {
+        "text": "Viele kleine Datenbanken, die sich Ressourcen teilen und zu unterschiedlichen Zeiten ausgelastet sind",
+        "rationale": "Das ist der Anwendungsfall für einen Pool für elastische Datenbanken."
+      },
+      {
+        "text": "Eine neue Anwendung, bei der der Verwaltungsaufwand minimal bleiben soll",
+        "rationale": "Das spricht für Azure SQL-Datenbank."
+      },
+      {
+        "text": "Ein Teil des Systems bleibt lokal, ein Teil läuft in Azure",
+        "rationale": "Das Modul empfiehlt virtuelle Computer für Hybridlösungen."
+      }
+    ],
+    "explanation": "Anforderungen an Kontrolle und Kompatibilität sprechen für den virtuellen Computer; geringer Verwaltungsaufwand spricht für die PaaS-Optionen.",
+    "id": "2.2-029",
+    "srcHash": "6fc2c389"
+  },
+  {
+    "stem": "Welche Aussagen beschreiben einen Pool für elastische Datenbanken (elastic pool) in Azure SQL-Datenbank? Jede richtige Antwort ist ein Teil der Lösung. (Wähle ZWEI aus.)",
+    "options": [
+      {
+        "text": "Er enthält nur eine Datenbank und reserviert Ressourcen allein für sie",
+        "rationale": "Das beschreibt eine Einzeldatenbank."
+      },
+      {
+        "text": "Er ist eine vollständige SQL Server-Instanz mit nahezu 100 % Kompatibilität",
+        "rationale": "Das beschreibt Managed Instance."
+      },
+      {
+        "text": "Er eignet sich für Datenbanken, deren Spitzenzeiten zu unterschiedlichen Zeiten liegen",
+        "rationale": "Die Datenbanken nutzen die Ressourcen abwechselnd, was Kosten spart."
+      },
+      {
+        "text": "Mehrere Datenbanken teilen sich einen gemeinsamen Vorrat an Arbeitsspeicher, Speicher und Rechenleistung",
+        "rationale": "Das ist die Definition."
+      },
+      {
+        "text": "Er verlangt, dass du das Betriebssystem patchst",
+        "rationale": "Er ist PaaS; es gibt kein Betriebssystem zu patchen."
+      }
+    ],
+    "explanation": "Ein Pool ist ein gemeinsames Ressourcenbudget für eine Gruppe von Datenbanken.",
+    "id": "2.2-030",
+    "srcHash": "eebc47bd"
+  },
+  {
+    "stem": "Welche Azure-Dienste sind verwaltete Angebote für Open-Source-Datenbanksysteme? Jede richtige Antwort ist eine vollständige Lösung. (Wähle ZWEI aus.)",
+    "options": [
+      {
+        "text": "Azure Database for PostgreSQL",
+        "rationale": "Ein verwalteter PostgreSQL-Dienst."
+      },
+      {
+        "text": "Azure SQL Managed Instance",
+        "rationale": "Er basiert auf SQL Server."
+      },
+      {
+        "text": "Azure SQL-Datenbank",
+        "rationale": "Sie basiert ebenfalls auf SQL Server."
+      },
+      {
+        "text": "Azure Database for MySQL",
+        "rationale": "Ein verwalteter MySQL-Dienst."
+      },
+      {
+        "text": "Azure Cosmos DB for NoSQL",
+        "rationale": "Das ist die Dokumentdatenbank von Microsoft, keine relationale Open-Source-Engine."
+      }
+    ],
+    "explanation": "Die beiden relationalen Open-Source-Engines in diesem Ziel sind PostgreSQL und MySQL.",
+    "id": "2.2-031",
+    "srcHash": "b68c9e7b"
+  },
+  {
+    "stem": "Welche Vorteile haben der verwaltete MySQL-Dienst und der verwaltete PostgreSQL-Dienst gemeinsam? Jede richtige Antwort ist ein Teil der Lösung. (Wähle DREI aus.)",
+    "options": [
+      {
+        "text": "Voller administrativer Zugriff auf das Server-Betriebssystem",
+        "rationale": "Es ist ein verwalteter Dienst, das Betriebssystem gehört also nicht dir."
+      },
+      {
+        "text": "Automatische Sicherungen",
+        "rationale": "Sicherungen übernimmt der Dienst."
+      },
+      {
+        "text": "Unterstützung für gespeicherte T-SQL-Prozeduren",
+        "rationale": "T-SQL gehört zu SQL Server, nicht zu diesen Engines."
+      },
+      {
+        "text": "Verschlüsselung von Daten im Ruhezustand und bei der Übertragung",
+        "rationale": "Sicherheitsfunktionen gehören zu beiden Diensten."
+      },
+      {
+        "text": "Eingebaute Hochverfügbarkeit mit automatischem Failover",
+        "rationale": "Beide werden mit Hochverfügbarkeit als Vorteil beschrieben."
+      },
+      {
+        "text": "Sicherung und Wiederherstellung des Servers über das Tool pgAdmin",
+        "rationale": "Das Modul führt das als nicht verfügbar auf."
+      }
+    ],
+    "explanation": "Die verwalteten Open-Source-Dienste bringen die üblichen PaaS-Vorteile mit.",
+    "id": "2.2-032",
+    "srcHash": "624140ce"
+  },
+  {
+    "stem": "Priya prüft, was sich ändert, wenn ein lokales PostgreSQL-System zu Azure Database for PostgreSQL umzieht. Welche Aussagen sind richtig? Jede richtige Antwort ist ein Teil der Lösung. (Wähle ZWEI aus.)",
+    "options": [
+      {
+        "text": "Der Dienst ist IaaS, und Microsoft verwaltet den Server nicht",
+        "rationale": "Der Dienst ist PaaS."
+      },
+      {
+        "text": "Der Server muss mit SQL Server-Tools neu aufgebaut werden",
+        "rationale": "Es bleibt PostgreSQL."
+      },
+      {
+        "text": "Es lassen sich nur die Erweiterungen aus der veröffentlichten Liste unterstützter Erweiterungen verwenden",
+        "rationale": "Manche Erweiterungen sind nicht verfügbar."
+      },
+      {
+        "text": "Alle Daten müssen zuerst in JSON-Dokumente umgewandelt werden",
+        "rationale": "Es ist ein relationaler Dienst mit Tabellen."
+      },
+      {
+        "text": "Sicherung und Wiederherstellung auf Serverebene über pgAdmin ist nicht verfügbar",
+        "rationale": "Microsoft führt die Sicherungen für den Dienst aus."
+      }
+    ],
+    "explanation": "Der Betrieb als verwalteter Dienst nimmt einige lokale Möglichkeiten weg, aber die Engine bleibt PostgreSQL.",
+    "id": "2.2-033",
+    "srcHash": "8c9fd5cc"
+  },
+  {
+    "stem": "Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“.",
+    "statements": [
+      {
+        "text": "Azure SQL Managed Instance unterstützt die Anmeldung mit Microsoft Entra ID.",
+        "rationale": "Entra ID, das Single Sign-on ermöglicht, wird neben klassischen Anmeldungen unterstützt."
+      },
+      {
+        "text": "Auf einer Azure SQL Managed Instance können mehrere Datenbanken erstellt werden.",
+        "rationale": "Sie ist eine ganze SQL Server-Instanz in der Cloud und kann viele Datenbanken hosten."
+      },
+      {
+        "text": "Azure SQL-Datenbank gibt Zugriff auf das Host-Betriebssystem.",
+        "rationale": "Sie ist vollständig verwaltet; es gibt keinen Host, auf den man zugreifen könnte."
+      }
+    ],
+    "explanation": "Managed Instance bietet als PaaS Kontrolle auf Instanzebene; SQL-Datenbank verbirgt den Host.",
+    "id": "2.2-034",
+    "srcHash": "0a01402d"
+  },
+  {
+    "stem": "Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“.",
+    "statements": [
+      {
+        "text": "Bei einer Einzeldatenbank werden Ressourcen standardmäßig im Voraus reserviert und stundenweise abgerechnet.",
+        "rationale": "Serverlose Computeebene ist eine Option, die du stattdessen auswählen musst."
+      },
+      {
+        "text": "Eine Einzeldatenbank teilt Arbeitsspeicher und Rechenleistung mit anderen Datenbanken in einem Pool.",
+        "rationale": "Das Teilen ist die Aufgabe eines Pools für elastische Datenbanken."
+      },
+      {
+        "text": "In der Dienstebene General Purpose kann eine serverlose Datenbank sich selbst anhalten, wenn sie niemand nutzt.",
+        "rationale": "Das automatische Anhalten gehört zur serverlosen Option."
+      }
+    ],
+    "explanation": "Einzeldatenbanken haben eigene Ressourcen, Pools teilen, und serverlos passt sich an und kann pausieren.",
+    "id": "2.2-035",
+    "srcHash": "e9ede6bd"
+  },
+  {
+    "stem": "Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“.",
+    "statements": [
+      {
+        "text": "Das Betriebssystem von SQL Server auf virtuellen Azure-Computern aktualisiert der Kunde.",
+        "rationale": "Bei IaaS bleiben Updates für Betriebssystem und SQL Server bei dir."
+      },
+      {
+        "text": "Die Verfügbarkeitsgarantie für SQL Server auf virtuellen Azure-Computern umfasst die SQL Server-Software.",
+        "rationale": "Sie gilt nur für die virtuellen Computer."
+      },
+      {
+        "text": "Ein virtueller Computer mit SQL Server kann in der Größe angepasst werden, ohne SQL Server neu zu installieren.",
+        "rationale": "Du kannst Arbeitsspeicher, CPU oder Datenträger ohne Neuinstallation hinzufügen."
+      }
+    ],
+    "explanation": "Ein virtueller Computer bietet Kontrolle und Flexibilität, dafür musst du dich um die Wartung kümmern.",
+    "id": "2.2-036",
+    "srcHash": "83479b1f"
+  },
+  {
+    "stem": "Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“.",
+    "statements": [
+      {
+        "text": "Azure SQL-Datenbank und Azure SQL Managed Instance verwenden Transact-SQL.",
+        "rationale": "Beide basieren auf SQL Server."
+      },
+      {
+        "text": "Azure SQL-Datenbank basiert auf der PostgreSQL-Engine.",
+        "rationale": "Sie basiert auf SQL Server."
+      },
+      {
+        "text": "Azure Database for MySQL ist ein PaaS-Dienst.",
+        "rationale": "Microsoft betreibt den Server, und der Dienst ist vollständig verwaltet."
+      }
+    ],
+    "explanation": "Die Azure SQL-Familie basiert auf SQL Server; die Open-Source-Dienste sind eigene PaaS-Produkte.",
+    "id": "2.2-037",
+    "srcHash": "188b262c"
+  },
+  {
+    "stem": "Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“.",
+    "statements": [
+      {
+        "text": "PostgreSQL wird als objektrelationale Datenbank beschrieben.",
+        "rationale": "Es unterstützt neben gewöhnlichen Tabellen auch benutzerdefinierte Datentypen und geometrische Daten."
+      },
+      {
+        "text": "Flexible Server ist die Bereitstellungsoption, die das Modul für Azure Database for MySQL beschreibt.",
+        "rationale": "Sie ist auch die Option für PostgreSQL."
+      },
+      {
+        "text": "Azure Database for MySQL basiert auf einer kommerziellen MySQL-Edition, die Microsoft unter Verschluss hält.",
+        "rationale": "Sie basiert auf der MySQL Community Edition."
+      }
+    ],
+    "explanation": "Wisse, welche Engine hinter dem jeweiligen verwalteten Open-Source-Dienst steckt.",
+    "id": "2.2-038",
+    "srcHash": "b2298f3d"
+  },
+  {
+    "stem": "Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“.",
+    "statements": [
+      {
+        "text": "Azure SQL-Datenbank ist mit jeder lokalen SQL Server-Funktion vollständig kompatibel.",
+        "rationale": "Sie deckt die meisten Kernfunktionen ab; manche können fehlen."
+      },
+      {
+        "text": "Azure SQL Managed Instance ist ein IaaS-Angebot.",
+        "rationale": "Sie ist PaaS."
+      },
+      {
+        "text": "Azure Database for PostgreSQL läuft auf der SQL Server-Engine.",
+        "rationale": "Es läuft auf PostgreSQL."
+      }
+    ],
+    "explanation": "Kompatibilität, Dienstebene und Engine zu verwechseln, sind die klassischen Fallen.",
+    "id": "2.2-039",
+    "srcHash": "fadbba32"
+  },
+  {
+    "stem": "Vervollständige den Satz.",
+    "template": "SQL Server auf virtuellen Azure-Computern ist {{1}}, daher werden {{2}} von {{3}} verwaltet.",
+    "blanks": [
+      {
+        "options": [
+          "ein On-Premises-Angebot",
+          "ein IaaS-Angebot",
+          "ein PaaS-Angebot"
+        ]
+      },
+      {
+        "options": [
+          "nur die physischen Rechenzentren",
+          "Betriebssystem-Updates und die SQL Server-Wartung",
+          "überhaupt keine Bereiche"
+        ]
+      },
+      {
+        "options": [
+          "Microsoft automatisch",
+          "einem Drittanbieter",
+          "dem Kunden"
+        ]
+      }
+    ],
+    "explanation": "Auf einem gemieteten virtuellen Computer wartet der Kunde das Betriebssystem und SQL Server; Microsoft stellt die Infrastruktur bereit.",
+    "id": "2.2-040",
+    "srcHash": "d13b99e8"
+  },
+  {
+    "stem": "Vervollständige den Satz.",
+    "template": "Azure SQL Managed Instance ist ein {{1}}-Dienst mit {{2}} Kompatibilität zu einem lokalen SQL Server und führt von SQL Server {{3}} aus.",
+    "blanks": [
+      {
+        "options": [
+          "On-Premises",
+          "IaaS",
+          "PaaS"
+        ]
+      },
+      {
+        "options": [
+          "sehr geringer",
+          "keiner",
+          "nahezu 100-prozentiger"
+        ]
+      },
+      {
+        "options": [
+          "nur einen logischen Server",
+          "nur eine Tabelle",
+          "eine ganze Instanz"
+        ]
+      }
+    ],
+    "explanation": "Managed Instance bietet nahezu vollständige Kompatibilität, indem sie eine ganze SQL Server-Instanz als verwalteten Dienst ausführt.",
+    "id": "2.2-041",
+    "srcHash": "4df85e84"
+  },
+  {
+    "stem": "Vervollständige den Satz.",
+    "template": "Datenbanken mit unterschiedlichen Spitzenzeiten können sich Arbeitsspeicher, Speicher und Rechenleistung in {{1}} teilen, während einer {{2}} Datenbank eigene Ressourcen fest zugeteilt sind.",
+    "blanks": [
+      {
+        "options": [
+          "einer Verfügbarkeitszone",
+          "einem logischen Server",
+          "einem Pool für elastische Datenbanken"
+        ]
+      },
+      {
+        "options": [
+          "einzelnen",
+          "zonenredundanten",
+          "gepoolten"
+        ]
+      }
+    ],
+    "explanation": "Ein Pool teilt; eine Einzeldatenbank hat eigene Ressourcen.",
+    "id": "2.2-042",
+    "srcHash": "41e4b395"
+  },
+  {
+    "stem": "Vervollständige den Satz.",
+    "template": "Azure Database for PostgreSQL basiert auf {{1}}; die prozedurale Sprache ist {{2}}, und die im Modul beschriebene Bereitstellungsoption ist {{3}}.",
+    "blanks": [
+      {
+        "options": [
+          "einer objektrelationalen Datenbank",
+          "einer Graphdatenbank",
+          "einem Schlüssel-Wert-Speicher"
+        ]
+      },
+      {
+        "options": [
+          "T-SQL",
+          "PL/pgSQL",
+          "CQL"
+        ]
+      },
+      {
+        "options": [
+          "die verwaltete Instanz",
+          "Flexible Server",
+          "der Pool für elastische Datenbanken"
+        ]
+      }
+    ],
+    "explanation": "PostgreSQL ist objektrelational und nutzt PL/pgSQL; das Modul stellt Flexible Server als Bereitstellungsoption vor.",
+    "id": "2.2-043",
+    "srcHash": "6c5f858a"
+  },
+  {
+    "stem": "Ordne jedem Bedarf von Brightspoke die passende Option von Azure SQL-Datenbank zu.",
+    "pairs": [
+      {
+        "target": "Mehrere Datenbanken mit unterschiedlichen Spitzenzeiten sollen sich Ressourcen teilen",
+        "value": "Pool für elastische Datenbanken"
+      },
+      {
+        "target": "Eine Datenbank braucht eigene, im Voraus reservierte Ressourcen",
+        "value": "Einzeldatenbank mit bereitgestellten Computeressourcen"
+      },
+      {
+        "target": "Eine selten genutzte Datenbank soll nur die tatsächlich genutzte Rechenleistung abrechnen und darf pausieren",
+        "value": "Serverlose Computeebene"
+      },
+      {
+        "target": "Eine Datenbank darf auf 128 TB wachsen und muss bei jeder Größe schnell gesichert werden",
+        "value": "Dienstebene Hyperscale"
+      }
+    ],
+    "distractors": [
+      "Managed Instance"
+    ],
+    "explanation": "Jede Option beantwortet eine andere Frage zu Größe oder Kosten innerhalb von Azure SQL-Datenbank.",
+    "id": "2.2-044",
+    "srcHash": "27764e30"
+  },
+  {
+    "stem": "Ordne jedem Workload von Brightspoke den Azure-Dienst zu, auf dem er laufen soll.",
+    "pairs": [
+      {
+        "target": "Eine neue Cloudanwendung, die kein Patching brauchen soll",
+        "value": "Azure SQL-Datenbank"
+      },
+      {
+        "target": "Eine bestehende SQL Server-Lösung mit erweiterten Funktionen, die mit wenigen Änderungen umzieht",
+        "value": "Azure SQL Managed Instance"
+      },
+      {
+        "target": "Ein Tool, das Zugriff auf das Betriebssystem des Datenbankservers braucht",
+        "value": "SQL Server auf virtuellen Azure-Computern"
+      }
+    ],
+    "distractors": [
+      "Azure Database for MySQL"
+    ],
+    "explanation": "Automatisierung, Kompatibilität und Kontrolle steigen in dieser Reihenfolge, mit dem Preis höheren Aufwands.",
+    "id": "2.2-045",
+    "srcHash": "7c030091"
+  },
+  {
+    "stem": "Ordne jedem Begriff seine Bedeutung zu.",
+    "pairs": [
+      {
+        "target": "IaaS",
+        "value": "Der Anbieter vermietet grundlegende Bausteine, und du wartest die Software darauf"
+      },
+      {
+        "target": "PaaS",
+        "value": "Der Anbieter betreibt Computer, Betriebssystem und Datenbanksoftware für dich"
+      },
+      {
+        "target": "On-Premises",
+        "value": "Betrieb im eigenen Gebäude auf eigenen Servern"
+      },
+      {
+        "target": "Lift & Shift",
+        "value": "Ein bestehendes System ohne Neugestaltung in die Cloud verschieben"
+      }
+    ],
+    "distractors": [
+      "Eine Tabelle aufteilen, um Duplikate zu verringern"
+    ],
+    "explanation": "Diese vier Begriffe prägen jede Dienstentscheidung in diesem Ziel.",
+    "id": "2.2-046",
+    "srcHash": "e7ad682b"
+  },
+  {
+    "stem": "Ordne jedem Bedarf von Brightspoke den passenden Azure-Datenbankdienst zu.",
+    "pairs": [
+      {
+        "target": "Eine Web-App, die auf der MySQL Community Edition aufbaut",
+        "value": "Azure Database for MySQL"
+      },
+      {
+        "target": "Code für die Routenplanung mit PL/pgSQL und geometrischen Datentypen",
+        "value": "Azure Database for PostgreSQL"
+      },
+      {
+        "target": "Ein altes Abrechnungssystem, das SQL Server-Funktionen auf Instanzebene nutzt",
+        "value": "Azure SQL Managed Instance"
+      }
+    ],
+    "distractors": [
+      "Azure Cosmos DB for Table"
+    ],
+    "explanation": "Wähle den verwalteten Dienst, dessen Engine die Anwendung bereits nutzt.",
+    "id": "2.2-047",
+    "srcHash": "e80b2814"
+  },
+  {
+    "stem": "Brightspoke richtet eine neue Azure SQL-Datenbank für das Fahrtensystem ein. Bringe die Schritte in die richtige Reihenfolge.",
+    "steps": [
+      "Einen logischen Server für Anmeldungen, Firewallregeln und Überwachungseinstellungen erstellen",
+      "Die Datenbank auf diesem logischen Server erstellen",
+      "Die Kunden-App mit der Datenbank verbinden"
+    ],
+    "distractors": [
+      "SQL Server auf dem Hostcomputer installieren"
+    ],
+    "explanation": "Der logische Server ist der administrative Punkt, auf dem Datenbanken angelegt werden, deshalb kommt er zuerst. Azure SQL-Datenbank hat keinen Hostcomputer, auf dem man etwas installieren könnte.",
+    "id": "2.2-048",
+    "srcHash": "7e79005d"
+  },
+  {
+    "stem": "Bringe diese Azure SQL-Optionen in die Reihenfolge: von der Option, der die meisten lokalen SQL Server-Funktionen fehlen könnten, bis zu der, die vollständig kompatibel ist.",
+    "steps": [
+      "Azure SQL-Datenbank",
+      "Azure SQL Managed Instance",
+      "SQL Server auf virtuellen Azure-Computern"
+    ],
+    "explanation": "Azure SQL-Datenbank deckt die meisten Kernfunktionen ab, Managed Instance ist nahezu zu 100 % kompatibel, und ein virtueller Computer ist vollständig kompatibel.",
+    "id": "2.2-049",
+    "srcHash": "0a7d73f9"
+  },
+  {
+    "stem": "Brightspoke zieht eine bestehende SQL Server-Datenbank nach Azure um. Bringe diese Schritte in eine sinnvolle Reihenfolge.",
+    "steps": [
+      "Die Datenbanken auf ihre Eignung prüfen, zum Beispiel mit Azure Migrate",
+      "Den Azure SQL-Dienst wählen, der zu den Funktionen passt, die laut Prüfung gebraucht werden",
+      "Die Datenbanken mit Azure Database Migration Service verschieben"
+    ],
+    "distractors": [
+      "Die ursprünglichen Server löschen, bevor getestet wurde"
+    ],
+    "explanation": "Erst prüfen, dann anhand der Erkenntnisse das Ziel wählen, dann verschieben. Die Quellen vor einer Kontrolle zu löschen, wäre riskant.",
+    "id": "2.2-050",
+    "srcHash": "b55e5b8d"
+  },
+  {
+    "scenario": [
+      {
+        "heading": "Überblick",
+        "body": "Brightspoke löst seine lokalen Datenbankserver ab und will den Verwaltungsaufwand überall dort minimieren, wo die Anwendungen es zulassen."
+      },
+      {
+        "heading": "Bestehende Umgebung",
+        "body": "Das Abrechnungssystem läuft auf SQL Server und nutzt erweiterte Funktionen auf Instanzebene. Ein kleines Depot-Tool braucht einen Hersteller-Agent, der auf dem Betriebssystem des Datenbankservers installiert wird. Die Routenplanung basiert auf PostgreSQL. Eine neue Funktion für Benachrichtigungen an Kundinnen und Kunden wird von Grund auf neu geschrieben."
+      },
+      {
+        "heading": "Anforderungen",
+        "body": "Bei bestehenden Systemen sollen die Anwendungsänderungen minimal bleiben. Verwende Plattformdienste, wann immer die Anwendung keinen Zugriff auf das Betriebssystem braucht."
+      }
+    ],
+    "parts": [
+      {
+        "stem": "Welcher Dienst soll die Abrechnungsdatenbank hosten?",
+        "options": [
+          {
+            "text": "Azure SQL-Datenbank",
+            "rationale": "Ihr fehlen möglicherweise einige der Funktionen auf Instanzebene, auf die sich das Abrechnungssystem stützt."
+          },
+          {
+            "text": "SQL Server auf virtuellen Azure-Computern",
+            "rationale": "Das würde funktionieren, bedeutet aber mehr Wartung, als die Anforderung zulässt, wenn PaaS möglich ist."
+          },
+          {
+            "text": "Azure SQL Managed Instance",
+            "rationale": "Sie bietet nahezu 100 % Kompatibilität mit einem lokalen SQL Server und automatisiert trotzdem Patching und Sicherungen."
+          },
+          {
+            "text": "Azure Database for MySQL",
+            "rationale": "Das ist eine andere Engine, der Abrechnungscode müsste also neu geschrieben werden."
+          }
+        ],
+        "explanation": "Der Bedarf an Funktionen auf Instanzebene bei geringem Verwaltungsaufwand spricht für Managed Instance."
+      },
+      {
+        "stem": "Welcher Dienst soll die Datenbank des Depot-Tools hosten?",
+        "options": [
+          {
+            "text": "SQL Server auf virtuellen Azure-Computern",
+            "rationale": "Nur ein virtueller Computer gibt Zugriff auf das Betriebssystem, auf dem der Agent installiert werden muss."
+          },
+          {
+            "text": "Azure SQL Managed Instance",
+            "rationale": "Sie bietet keinen Zugriff auf das Betriebssystem."
+          },
+          {
+            "text": "Azure SQL-Datenbank",
+            "rationale": "Ein Host-Betriebssystem ist nicht sichtbar."
+          },
+          {
+            "text": "Azure Database for PostgreSQL (Flexible Server)",
+            "rationale": "Das ist ein verwalteter PostgreSQL-Dienst ohne Zugriff auf das Betriebssystem."
+          }
+        ],
+        "explanation": "Die Anforderung, auf das Betriebssystem zuzugreifen, schlägt die Vorliebe für PaaS."
+      },
+      {
+        "stem": "Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“.",
+        "statements": [
+          {
+            "text": "Mit Azure Database for PostgreSQL könnte die Routenplanung ihren Code behalten, während Microsoft die Sicherungen übernimmt.",
+            "rationale": "Es ist verwaltetes PostgreSQL, Code und Tools können also bleiben."
+          },
+          {
+            "text": "Azure SQL-Datenbank ist eine geeignete Wahl für die neue Funktion für Benachrichtigungen an Kundinnen und Kunden.",
+            "rationale": "Eine neue Cloudanwendung mit geringem Verwaltungsaufwand ist ihr Idealfall."
+          },
+          {
+            "text": "Wenn die Routenplanung zu Azure SQL-Datenbank umzieht, sind keine Codeänderungen nötig.",
+            "rationale": "Sie müsste für SQL Server und T-SQL neu geschrieben werden."
+          }
+        ],
+        "explanation": "Ordne jede Anwendung der Engine und Dienstebene zu, die sie braucht."
+      }
+    ],
+    "id": "2.2-051",
+    "srcHash": "93a665af"
+  }
+]

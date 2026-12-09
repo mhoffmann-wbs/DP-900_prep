@@ -135,3 +135,12 @@ Report: files written, items translated, concerns by severity, the final checker
 - Roles: "Datenbankadministrator (database administrator)", "Data Engineer", "Datenanalyst (data analyst)", "AI Engineer"
   (English). A generic role in a sentence: "in der Rolle Datenbankadministrator". Never an English bracket on one option only.
 - Generic groups: "Entwicklungsteams" (not "Softwareentwickler"). Azure Blob Storage → "Blob Storage", not "Blob-Speicher".
+
+## Rulings from the wave 2.2 term check (now in the glossary), binding
+
+- Keep English: Flexible Server (der), General Purpose, Business Critical, Hyperscale (tiers), Azure Migrate, SQL Server enabled
+  by Azure Arc, Microsoft Defender for SQL, Microsoft Entra ID, "Lift & Shift" (with &).
+- German: "Dienstebene" (service tier), "Computeebene" / "serverlose Computeebene" / "bereitgestellte Computeebene" (closed
+  compound), "logischer Server", "Einzeldatenbank" (single database), "Zonenredundanz" / "zonenredundant",
+  on-premises → "lokal" ("lokale SQL Server-Installationen"), medallion → "Medallion-Architektur" with "Bronzeschicht",
+  "Silberschicht", "Goldschicht".
