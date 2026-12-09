@@ -1,0 +1,1000 @@
+[
+  {
+    "id": "4.1-044",
+    "groupId": "4.1",
+    "kind": "multi",
+    "objectives": [
+      "4.1.3"
+    ],
+    "stem": "Which TWO are components of Microsoft Fabric? Each correct answer presents part of the solution. (Select TWO.)",
+    "select": 2,
+    "options": [
+      {
+        "text": "Lakehouse",
+        "correct": true,
+        "rationale": "It stores Delta tables and files in OneLake."
+      },
+      {
+        "text": "Warehouse",
+        "correct": true,
+        "rationale": "It is a T-SQL relational warehouse in OneLake."
+      },
+      {
+        "text": "Unity Catalog",
+        "correct": false,
+        "rationale": "It is an Azure Databricks governance component."
+      },
+      {
+        "text": "Databricks SQL warehouses",
+        "correct": false,
+        "rationale": "They belong to Azure Databricks."
+      },
+      {
+        "text": "Genie",
+        "correct": false,
+        "rationale": "It is an Azure Databricks conversational interface."
+      }
+    ],
+    "explanation": "Match each component to its platform.",
+    "services": [
+      "microsoft-fabric",
+      "fabric-lakehouse",
+      "fabric-warehouse"
+    ]
+  },
+  {
+    "id": "4.1-045",
+    "groupId": "4.1",
+    "kind": "multi",
+    "objectives": [
+      "4.1.3"
+    ],
+    "stem": "Which THREE are components of Azure Databricks? Each correct answer presents part of the solution. (Select THREE.)",
+    "select": 3,
+    "options": [
+      {
+        "text": "Genie",
+        "correct": true,
+        "rationale": "It turns plain English into SQL."
+      },
+      {
+        "text": "OneLake",
+        "correct": false,
+        "rationale": "It is Fabric’s tenant-wide data lake."
+      },
+      {
+        "text": "Fabric Warehouse",
+        "correct": false,
+        "rationale": "It is a Fabric item."
+      },
+      {
+        "text": "Unity Catalog",
+        "correct": true,
+        "rationale": "It governs data."
+      },
+      {
+        "text": "Databricks SQL warehouses",
+        "correct": true,
+        "rationale": "They serve BI queries."
+      },
+      {
+        "text": "Dataflows Gen2",
+        "correct": false,
+        "rationale": "It is a Fabric low-code transformation tool."
+      }
+    ],
+    "explanation": "Databricks has its own lakehouse layer, SQL, governance and conversational tools.",
+    "services": [
+      "azure-databricks"
+    ]
+  },
+  {
+    "id": "4.1-046",
+    "groupId": "4.1",
+    "kind": "multi",
+    "objectives": [
+      "4.1.3"
+    ],
+    "stem": "Which TWO statements describe how Microsoft Fabric workloads relate to one another? Each correct answer presents part of the solution. (Select TWO.)",
+    "select": 2,
+    "options": [
+      {
+        "text": "Customers install and patch the servers for each workload",
+        "correct": false,
+        "rationale": "Fabric is SaaS."
+      },
+      {
+        "text": "They share one browser-based workspace",
+        "correct": true,
+        "rationale": "Fabric offers a unified experience."
+      },
+      {
+        "text": "Each workload needs its own separate storage account that customers create",
+        "correct": false,
+        "rationale": "Storage is shared in OneLake."
+      },
+      {
+        "text": "They can only be used one at a time",
+        "correct": false,
+        "rationale": "They are used together in one workspace."
+      },
+      {
+        "text": "They read and write the same storage layer, OneLake",
+        "correct": true,
+        "rationale": "Every Fabric service uses OneLake directly."
+      }
+    ],
+    "explanation": "One workspace and one lake are Fabric’s selling points.",
+    "services": [
+      "microsoft-fabric",
+      "onelake"
+    ]
+  },
+  {
+    "id": "4.1-047",
+    "groupId": "4.1",
+    "kind": "multi",
+    "objectives": [
+      "4.1.3"
+    ],
+    "stem": "Which THREE reasons does the Learn module give for choosing Azure Databricks? Each correct answer presents part of the solution. (Select THREE.)",
+    "select": 3,
+    "options": [
+      {
+        "text": "A need for an operational document database for the rider app",
+        "correct": false,
+        "rationale": "That is a Cosmos DB job."
+      },
+      {
+        "text": "A need for network file shares",
+        "correct": false,
+        "rationale": "That is Azure Files."
+      },
+      {
+        "text": "A need for multicloud portability",
+        "correct": true,
+        "rationale": "It is a common pick for that."
+      },
+      {
+        "text": "A need for code-first Apache Spark workflows",
+        "correct": true,
+        "rationale": "It is built on Spark."
+      },
+      {
+        "text": "Existing team expertise with Databricks",
+        "correct": true,
+        "rationale": "Skills already in the team count."
+      },
+      {
+        "text": "A need for a tool that only builds reports",
+        "correct": false,
+        "rationale": "That describes Power BI."
+      }
+    ],
+    "explanation": "Fabric and Databricks overlap, but Databricks leans toward code-first Spark work.",
+    "services": [
+      "azure-databricks"
+    ]
+  },
+  {
+    "id": "4.1-048",
+    "groupId": "4.1",
+    "kind": "yesno",
+    "objectives": [
+      "4.1.1"
+    ],
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "statements": [
+      {
+        "text": "In extract, transform, load (ETL), data is reshaped before it lands in the analytical store.",
+        "answer": true,
+        "rationale": "The transform step comes before the load."
+      },
+      {
+        "text": "A pipeline is made of activities that can run in sequence or in parallel.",
+        "answer": true,
+        "rationale": "Activities act on data and are connected by the pipeline."
+      },
+      {
+        "text": "Extract, load, transform (ELT) requires a pre-aggregated cube.",
+        "answer": false,
+        "rationale": "ELT is about the order of loading, not cubes."
+      }
+    ],
+    "explanation": "The patterns differ in the order of the steps."
+  },
+  {
+    "id": "4.1-049",
+    "groupId": "4.1",
+    "kind": "yesno",
+    "objectives": [
+      "4.1.1"
+    ],
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "statements": [
+      {
+        "text": "A OneLake shortcut copies the external data into OneLake.",
+        "answer": false,
+        "rationale": "A shortcut is a live reference with no copying."
+      },
+      {
+        "text": "Mirroring continuously replicates an external database into OneLake.",
+        "answer": true,
+        "rationale": "It keeps the copy up to date in near-real-time."
+      },
+      {
+        "text": "Dataflows Gen2 is a low-code way to build transformation logic with Power Query.",
+        "answer": true,
+        "rationale": "It is a visual tool in Data Factory."
+      }
+    ],
+    "explanation": "Shortcuts reference, mirroring replicates and dataflows transform.",
+    "services": [
+      "onelake-shortcuts",
+      "fabric-mirroring",
+      "fabric-data-factory"
+    ]
+  },
+  {
+    "id": "4.1-050",
+    "groupId": "4.1",
+    "kind": "yesno",
+    "objectives": [
+      "4.1.1"
+    ],
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "statements": [
+      {
+        "text": "Azure Data Factory is a standalone Azure service for data integration pipelines.",
+        "answer": true,
+        "rationale": "It is separate from Fabric."
+      },
+      {
+        "text": "Fabric Data Factory uses linked services in the same way as Azure Data Factory.",
+        "answer": false,
+        "rationale": "Fabric uses connections in place of linked services."
+      },
+      {
+        "text": "Fabric Eventstream lands streaming events in a lakehouse or an Eventhouse.",
+        "answer": true,
+        "rationale": "It routes events from sources such as Azure Event Hubs."
+      }
+    ],
+    "explanation": "The two Data Factory flavors share a pipeline model.",
+    "services": [
+      "azure-data-factory",
+      "fabric-data-factory",
+      "fabric-eventstream"
+    ]
+  },
+  {
+    "id": "4.1-051",
+    "groupId": "4.1",
+    "kind": "yesno",
+    "objectives": [
+      "4.1.2"
+    ],
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "statements": [
+      {
+        "text": "A data lake enforces its schema when data is written.",
+        "answer": false,
+        "rationale": "Lakes apply structure when the data is read."
+      },
+      {
+        "text": "A fact table holds the numeric values that are added up.",
+        "answer": true,
+        "rationale": "Examples are duration and amount."
+      },
+      {
+        "text": "A snowflake schema extends a star schema with tables related to the dimensions.",
+        "answer": true,
+        "rationale": "A product linked to a category is an example."
+      }
+    ],
+    "explanation": "Warehouses and lakes differ on schema timing, and star and snowflake differ on dimension layout."
+  },
+  {
+    "id": "4.1-052",
+    "groupId": "4.1",
+    "kind": "yesno",
+    "objectives": [
+      "4.1.2"
+    ],
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "statements": [
+      {
+        "text": "Delta Lake adds relational capabilities on top of Parquet files.",
+        "answer": true,
+        "rationale": "It provides schema enforcement and transactions."
+      },
+      {
+        "text": "A lakehouse SQL analytics endpoint lets lake files be queried as tables with SQL.",
+        "answer": true,
+        "rationale": "It exposes lakehouse data to SQL."
+      },
+      {
+        "text": "A lake database is another name for a hybrid of a lake and a warehouse.",
+        "answer": true,
+        "rationale": "Hybrids are sometimes called lake databases."
+      }
+    ],
+    "explanation": "A lakehouse is the hybrid of lake files and warehouse SQL.",
+    "services": [
+      "fabric-lakehouse"
+    ]
+  },
+  {
+    "id": "4.1-053",
+    "groupId": "4.1",
+    "kind": "yesno",
+    "objectives": [
+      "4.1.2"
+    ],
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "statements": [
+      {
+        "text": "Pre-aggregated cubes are today’s preferred modelling approach.",
+        "answer": false,
+        "rationale": "The semantic model is the preferred approach today."
+      },
+      {
+        "text": "A semantic model computes totals when the report is run.",
+        "answer": true,
+        "rationale": "Totals aren’t stored in advance."
+      },
+      {
+        "text": "Direct Lake mode reads Delta tables in OneLake without importing another copy.",
+        "answer": true,
+        "rationale": "It avoids a second copy of the data."
+      }
+    ],
+    "explanation": "Semantic models are the modern replacement for cubes.",
+    "services": [
+      "power-bi",
+      "onelake"
+    ]
+  },
+  {
+    "id": "4.1-054",
+    "groupId": "4.1",
+    "kind": "yesno",
+    "objectives": [
+      "4.1.3"
+    ],
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "statements": [
+      {
+        "text": "Microsoft Fabric is a software as a service (SaaS) platform.",
+        "answer": true,
+        "rationale": "Microsoft runs the infrastructure."
+      },
+      {
+        "text": "Azure Databricks is built on Apache Spark.",
+        "answer": true,
+        "rationale": "Spark is its engine."
+      },
+      {
+        "text": "Each Microsoft Fabric service keeps data in its own separate lake.",
+        "answer": false,
+        "rationale": "Every Fabric service uses OneLake."
+      }
+    ],
+    "explanation": "Fabric is unified SaaS on OneLake, and Databricks is Spark-based.",
+    "services": [
+      "microsoft-fabric",
+      "azure-databricks",
+      "onelake"
+    ]
+  },
+  {
+    "id": "4.1-055",
+    "groupId": "4.1",
+    "kind": "yesno",
+    "objectives": [
+      "4.1.3"
+    ],
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "statements": [
+      {
+        "text": "A Fabric Warehouse is queried with T-SQL.",
+        "answer": true,
+        "rationale": "It is a relational warehouse for SQL writers."
+      },
+      {
+        "text": "Unity Catalog is the Fabric component that governs data.",
+        "answer": false,
+        "rationale": "Unity Catalog belongs to Azure Databricks."
+      },
+      {
+        "text": "Genie turns plain-English questions into SQL.",
+        "answer": true,
+        "rationale": "It is Databricks’ conversational interface."
+      }
+    ],
+    "explanation": "Fabric Warehouse uses T-SQL, and governance and Genie belong to Databricks.",
+    "services": [
+      "fabric-warehouse",
+      "azure-databricks"
+    ]
+  },
+  {
+    "id": "4.1-056",
+    "groupId": "4.1",
+    "kind": "yesno",
+    "objectives": [
+      "4.1.3"
+    ],
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "statements": [
+      {
+        "text": "A Fabric lakehouse is the best choice for a SQL-writing team with strictly structured data and many simultaneous users.",
+        "answer": false,
+        "rationale": "That describes a warehouse. A lakehouse suits mixed data and machine learning."
+      },
+      {
+        "text": "Azure Databricks and Microsoft Fabric cannot be combined in one solution.",
+        "answer": false,
+        "rationale": "They can be combined."
+      },
+      {
+        "text": "Both Fabric and Azure Databricks use Delta Lake.",
+        "answer": true,
+        "rationale": "It is the shared open table format."
+      }
+    ],
+    "explanation": "Choose by the workload, and the platforms cooperate.",
+    "services": [
+      "fabric-lakehouse",
+      "azure-databricks",
+      "microsoft-fabric"
+    ]
+  },
+  {
+    "id": "4.1-057",
+    "groupId": "4.1",
+    "kind": "dropdown",
+    "objectives": [
+      "4.1.1"
+    ],
+    "stem": "Complete the sentence.",
+    "template": "In {{1}}, data is reshaped before it is loaded. In {{2}}, data is loaded first and reshaped in the store. The automated workflow that does this is called a {{3}}.",
+    "blanks": [
+      {
+        "options": [
+          "ETL",
+          "ELT",
+          "OLTP"
+        ],
+        "answer": "ETL"
+      },
+      {
+        "options": [
+          "ETL",
+          "ELT",
+          "OLAP"
+        ],
+        "answer": "ELT"
+      },
+      {
+        "options": [
+          "cube",
+          "shortcut",
+          "pipeline"
+        ],
+        "answer": "pipeline"
+      }
+    ],
+    "explanation": "The letters give the order of steps, and a pipeline automates them."
+  },
+  {
+    "id": "4.1-058",
+    "groupId": "4.1",
+    "kind": "dropdown",
+    "objectives": [
+      "4.1.2"
+    ],
+    "stem": "Complete the sentence.",
+    "template": "A data {{1}} stores relational tables with the schema enforced on write. A data {{2}} stores files and applies a schema on read. A {{3}} combines both ideas by using Delta Lake.",
+    "blanks": [
+      {
+        "options": [
+          "warehouse",
+          "lake",
+          "lakehouse"
+        ],
+        "answer": "warehouse"
+      },
+      {
+        "options": [
+          "lake",
+          "warehouse",
+          "cube"
+        ],
+        "answer": "lake"
+      },
+      {
+        "options": [
+          "star schema",
+          "pipeline",
+          "lakehouse"
+        ],
+        "answer": "lakehouse"
+      }
+    ],
+    "explanation": "Warehouse, lake and lakehouse are the three analytical store types.",
+    "services": [
+      "fabric-lakehouse"
+    ]
+  },
+  {
+    "id": "4.1-059",
+    "groupId": "4.1",
+    "kind": "dropdown",
+    "objectives": [
+      "4.1.3"
+    ],
+    "stem": "Complete the sentence.",
+    "template": "Microsoft Fabric keeps its data in {{1}}, uses {{2}} as the standard table format, and is a {{3}} platform, while Azure Databricks is built on Apache Spark.",
+    "blanks": [
+      {
+        "options": [
+          "OneLake",
+          "Azure Files",
+          "Azure Table storage"
+        ],
+        "answer": "OneLake"
+      },
+      {
+        "options": [
+          "Delta Lake",
+          "BSON",
+          "CQL"
+        ],
+        "answer": "Delta Lake"
+      },
+      {
+        "options": [
+          "infrastructure as a service (IaaS)",
+          "software as a service (SaaS)",
+          "self-hosted"
+        ],
+        "answer": "software as a service (SaaS)"
+      }
+    ],
+    "explanation": "Fabric is SaaS over OneLake with Delta Lake tables.",
+    "services": [
+      "microsoft-fabric",
+      "onelake"
+    ]
+  },
+  {
+    "id": "4.1-060",
+    "groupId": "4.1",
+    "kind": "dropdown",
+    "objectives": [
+      "4.1.2"
+    ],
+    "stem": "Complete the query.",
+    "template": "-- Total revenue for each weekday, sorted by weekday name\nSELECT d.day_name, sum(f.amount) AS revenue\nFROM fact_ride AS f\nJOIN {{1}} AS d ON d.date_key = f.{{2}}\nGROUP BY {{3}}\nORDER BY d.day_name;",
+    "blanks": [
+      {
+        "options": [
+          "dim_station",
+          "dim_date",
+          "dim_rider"
+        ],
+        "answer": "dim_date"
+      },
+      {
+        "options": [
+          "date_key",
+          "rider_key",
+          "start_station_key"
+        ],
+        "answer": "date_key"
+      },
+      {
+        "options": [
+          "d.day_name",
+          "f.amount",
+          "d.full_date"
+        ],
+        "answer": "d.day_name"
+      }
+    ],
+    "explanation": "The fact table joins to the date dimension on date_key, then revenue is grouped by day_name.",
+    "code": true,
+    "sql": {
+      "ordered": true,
+      "rows": [
+        [
+          "Friday",
+          "38.10"
+        ],
+        [
+          "Monday",
+          "31.45"
+        ],
+        [
+          "Saturday",
+          "33.40"
+        ],
+        [
+          "Sunday",
+          "35.05"
+        ],
+        [
+          "Thursday",
+          "47.90"
+        ],
+        [
+          "Tuesday",
+          "41.85"
+        ],
+        [
+          "Wednesday",
+          "44.50"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "4.1-061",
+    "groupId": "4.1",
+    "kind": "dropdown",
+    "objectives": [
+      "4.1.2"
+    ],
+    "stem": "Complete the query.",
+    "template": "-- Total amount per district, sorted by district\nSELECT s.district, {{1}} AS total_amount\nFROM fact_ride AS f\nJOIN dim_station AS s ON s.station_key = f.{{2}}\nGROUP BY s.district\nORDER BY {{3}};",
+    "blanks": [
+      {
+        "options": [
+          "count(*)",
+          "max(f.amount)",
+          "sum(f.amount)"
+        ],
+        "answer": "sum(f.amount)"
+      },
+      {
+        "options": [
+          "start_station_key",
+          "rider_key",
+          "date_key"
+        ],
+        "answer": "start_station_key"
+      },
+      {
+        "options": [
+          "f.amount",
+          "s.district",
+          "s.name"
+        ],
+        "answer": "s.district"
+      }
+    ],
+    "explanation": "Sum the fact measure, join to the station dimension through the station key, then sort by district.",
+    "code": true,
+    "sql": {
+      "ordered": true,
+      "rows": [
+        [
+          "City Centre",
+          "69.65"
+        ],
+        [
+          "Harbourside",
+          "92.50"
+        ],
+        [
+          "Millbrook",
+          "35.90"
+        ],
+        [
+          "Northfield",
+          "74.20"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "4.1-062",
+    "groupId": "4.1",
+    "kind": "dropdown",
+    "objectives": [
+      "4.1.2"
+    ],
+    "stem": "Complete the query.",
+    "template": "-- Average ride duration for each plan, sorted by plan name\nSELECT r.plan, round(avg(f.duration_min), 1) AS avg_minutes\nFROM fact_ride AS f\nJOIN {{1}} AS r ON r.rider_key = f.{{2}}\nGROUP BY r.plan\nORDER BY {{3}};",
+    "blanks": [
+      {
+        "options": [
+          "dim_date",
+          "dim_station",
+          "dim_rider"
+        ],
+        "answer": "dim_rider"
+      },
+      {
+        "options": [
+          "rider_key",
+          "date_key",
+          "ride_id"
+        ],
+        "answer": "rider_key"
+      },
+      {
+        "options": [
+          "r.plan",
+          "f.amount",
+          "d.day_name"
+        ],
+        "answer": "r.plan"
+      }
+    ],
+    "explanation": "The plan is a dim_rider attribute, so the fact table joins to dim_rider on rider_key.",
+    "code": true,
+    "sql": {
+      "ordered": true,
+      "rows": [
+        [
+          "Commuter",
+          "24.2"
+        ],
+        [
+          "Pay as you go",
+          "23.7"
+        ],
+        [
+          "Unlimited",
+          "22.6"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "4.1-063",
+    "groupId": "4.1",
+    "kind": "match",
+    "objectives": [
+      "4.1.1"
+    ],
+    "stem": "Match each Microsoft Fabric ingestion option to what it does.",
+    "pairs": [
+      {
+        "target": "Fabric Data Factory pipelines",
+        "value": "Orchestrate multi-step data movement and transformation on a schedule"
+      },
+      {
+        "target": "OneLake shortcuts",
+        "value": "Reference external storage in place, with no copying"
+      },
+      {
+        "target": "Mirroring",
+        "value": "Continuously replicate an external database into OneLake, with no pipeline to write"
+      },
+      {
+        "target": "Eventstream",
+        "value": "Route and filter streaming events into a lakehouse or an Eventhouse"
+      },
+      {
+        "target": "Fabric notebooks",
+        "value": "Run PySpark or other code for custom logic"
+      }
+    ],
+    "explanation": "Each option solves a different ingestion problem.",
+    "services": [
+      "fabric-data-factory",
+      "onelake-shortcuts",
+      "fabric-mirroring",
+      "fabric-eventstream"
+    ]
+  },
+  {
+    "id": "4.1-064",
+    "groupId": "4.1",
+    "kind": "match",
+    "objectives": [
+      "4.1.2"
+    ],
+    "stem": "Match each analytical data store to its description.",
+    "pairs": [
+      {
+        "target": "Data warehouse",
+        "value": "Relational tables with a schema enforced on write, queried with SQL"
+      },
+      {
+        "target": "Data lake",
+        "value": "Files in a distributed store, with a schema applied when read"
+      },
+      {
+        "target": "Data lakehouse",
+        "value": "Lake files exposed as SQL tables through Delta Lake and an endpoint"
+      }
+    ],
+    "distractors": [
+      "Key-value rows addressed by partition key and row key"
+    ],
+    "explanation": "Warehouses, lakes and lakehouses differ in format and schema timing.",
+    "services": [
+      "fabric-lakehouse",
+      "fabric-warehouse"
+    ]
+  },
+  {
+    "id": "4.1-065",
+    "groupId": "4.1",
+    "kind": "match",
+    "objectives": [
+      "4.1.2"
+    ],
+    "stem": "Match each star-schema term to its description.",
+    "pairs": [
+      {
+        "target": "Fact table",
+        "value": "Holds the numeric values you add up, such as duration and amount"
+      },
+      {
+        "target": "Dimension table",
+        "value": "Describes what you group by, such as date, station or rider"
+      },
+      {
+        "target": "Star schema",
+        "value": "One fact table in the middle with dimension tables around it"
+      },
+      {
+        "target": "Snowflake schema",
+        "value": "A star extended with tables related to the dimensions"
+      }
+    ],
+    "explanation": "The schema terms describe the layout of a warehouse."
+  },
+  {
+    "id": "4.1-066",
+    "groupId": "4.1",
+    "kind": "match",
+    "objectives": [
+      "4.1.3"
+    ],
+    "stem": "Match each Azure Databricks component to its role.",
+    "pairs": [
+      {
+        "target": "Unity Catalog",
+        "value": "Governance: access control, lineage and discovery"
+      },
+      {
+        "target": "Genie",
+        "value": "Conversational interface that turns plain-English questions into SQL"
+      },
+      {
+        "target": "Databricks SQL",
+        "value": "Warehouses that serve business intelligence queries"
+      },
+      {
+        "target": "Lakeflow pipelines",
+        "value": "Declarative pipelines on Delta Lake for ingestion and processing"
+      }
+    ],
+    "distractors": [
+      "OneLake"
+    ],
+    "explanation": "Each component covers a different layer of the platform.",
+    "services": [
+      "azure-databricks"
+    ]
+  },
+  {
+    "id": "4.1-067",
+    "groupId": "4.1",
+    "kind": "match",
+    "objectives": [
+      "4.1.3"
+    ],
+    "stem": "Match each Microsoft Fabric item to its role.",
+    "pairs": [
+      {
+        "target": "OneLake",
+        "value": "A single tenant-wide data lake shared by all Fabric workloads"
+      },
+      {
+        "target": "Lakehouse",
+        "value": "Delta tables in OneLake with Spark notebooks and an automatic SQL endpoint"
+      },
+      {
+        "target": "Warehouse",
+        "value": "A fully managed relational warehouse queried with T-SQL"
+      },
+      {
+        "target": "Power BI",
+        "value": "Reports, dashboards and semantic models"
+      },
+      {
+        "target": "Real-Time Intelligence",
+        "value": "Log and telemetry analytics for streaming data"
+      }
+    ],
+    "explanation": "Fabric bundles storage, engineering, warehousing, reporting and real-time analytics.",
+    "services": [
+      "microsoft-fabric",
+      "onelake",
+      "fabric-lakehouse",
+      "fabric-warehouse",
+      "power-bi",
+      "fabric-real-time-intelligence"
+    ]
+  },
+  {
+    "id": "4.1-068",
+    "groupId": "4.1",
+    "kind": "order",
+    "objectives": [
+      "4.1.1"
+    ],
+    "stem": "Put the steps of an extract, transform, load (ETL) process in order.",
+    "steps": [
+      "Extract data from the source systems",
+      "Transform the data into the shape the analytical store needs",
+      "Load the finished data into the analytical store"
+    ],
+    "explanation": "ETL reshapes data before it lands in the store."
+  },
+  {
+    "id": "4.1-069",
+    "groupId": "4.1",
+    "kind": "order",
+    "objectives": [
+      "4.1.1"
+    ],
+    "stem": "Put the steps of an extract, load, transform (ELT) process in order.",
+    "steps": [
+      "Extract data from the source systems",
+      "Load the data into the analytical store",
+      "Transform the data inside the analytical store"
+    ],
+    "distractors": [
+      "Pre-aggregate the data into a cube before loading"
+    ],
+    "explanation": "ELT loads first and reshapes inside the store."
+  },
+  {
+    "id": "4.1-070",
+    "groupId": "4.1",
+    "kind": "order",
+    "objectives": [
+      "4.1.1",
+      "4.1.2",
+      "4.1.3"
+    ],
+    "stem": "Put the stages of Brightspoke’s analytics flow in order, from source to report.",
+    "steps": [
+      "Rides and payments sit in the relational database",
+      "Fabric Data Factory pipelines and mirroring ingest the data into OneLake",
+      "A lakehouse and a warehouse hold the raw and tidy data",
+      "Mei Lin builds a semantic model and Power BI reports"
+    ],
+    "explanation": "Sources, ingestion, store, then model and report.",
+    "services": [
+      "fabric-data-factory",
+      "fabric-lakehouse",
+      "power-bi"
+    ]
+  },
+  {
+    "id": "4.1-071",
+    "groupId": "4.1",
+    "kind": "order",
+    "objectives": [
+      "4.1.1",
+      "4.1.2"
+    ],
+    "stem": "Put the layers of a large-scale analytics solution in the order data passes through them.",
+    "steps": [
+      "Data ingestion and processing",
+      "Analytical data store",
+      "Analytical data model",
+      "Data visualization"
+    ],
+    "explanation": "Data is loaded, stored, modelled and finally visualized."
+  }
+]

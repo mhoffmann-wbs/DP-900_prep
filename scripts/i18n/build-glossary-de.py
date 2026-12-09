@@ -394,12 +394,28 @@ for id, c, en, de, m, avoid, cs in [
 e('throughput', 'Throughput (RU/s)', 'throughput', 'Durchsatz', 'concept', 'official', 'verified', 'der', note='RU/s = "Anforderungseinheiten pro Sekunde (RU/s)".')
 e('provisioned-throughput', 'Provisioned throughput', 'provisioned throughput', 'bereitgestellter Durchsatz', 'concept', 'official', 'verified', 'der', m='bereitgestellt')
 e('autoscale', 'Autoscale throughput', 'autoscale', 'Autoskalierung', 'concept', 'official', 'verified', 'die', m='autoskal', note='"automatisch skalierter Durchsatz" for autoscale throughput.')
-e('item', 'Item (Cosmos DB)', 'item (Cosmos DB)', 'Element', 'concept', 'official', 'verified', 'das', note='Plural "Elemente". Not "Artikel" or "Gegenstand" for a Cosmos DB item.', concerns=K(7))
+e('item', 'Item (Cosmos DB)', 'item (Cosmos DB item, Fabric item)', 'Element', 'concept', 'official', 'verified', 'das', note='Plural "Elemente". A Cosmos DB item and a Fabric item (lakehouse, warehouse …) are both "Element". Not "Artikel" or "Gegenstand".', concerns=K(7))
 e('ttl', 'Time to live (TTL)', 'time to live (TTL)', 'Gültigkeitsdauer (TTL)', 'feature', 'both', 'verified', 'die', m='Gültigkeitsdauer',
   avoid=['Zeit bis Live', 'Zeit zum Leben'], note='de-de pages also say "Lebensdauer"; write "Gültigkeitsdauer (Time to Live, TTL)" on first use.', concerns=K(4))
 e('replica', 'Replica', 'replica', 'Replikat', 'concept', 'official', 'verified', 'das')
 e('failover', 'Service-managed failover', 'failover', 'Failover', 'concept', 'keep-en', 'verified', 'das', note='"serviceverwaltetes Failover".')
 e('latency', 'Latency', 'latency', 'Latenz', 'concept', 'official', 'verified', 'die', note='"im einstelligen Millisekundenbereich" for single-digit millisecond.')
+
+# ---------- wave 4.1 terms (evidence/terms-w4.1.json) ----------
+F = lambda n: [f'terms-w4.1-{n}']
+e('dataflow-gen2', 'Dataflow Gen2 / Dataflows Gen2', 'Dataflow Gen2', 'Dataflow Gen2', 'product', 'keep-en', 'verified', 'der', note='Plural "Dataflows Gen2"; the generic noun is "Datenfluss".')
+e('sql-analytics-endpoint', 'SQL analytics endpoint', 'SQL analytics endpoint', 'SQL-Analyseendpunkt', 'feature', 'official', 'verified', 'der')
+e('delta-table', 'Delta Lake / Delta table', 'Delta Lake, Delta table', 'Delta-Tabelle', 'concept', 'official', 'verified', 'die', m='Delta',
+  note='"Delta Lake" stays English (the format); a table in it is a "Delta-Tabelle". "Delta Lake-Tabelle" also occurs.', concerns=F(5))
+e('snowflake-schema', 'snowflake schema', 'snowflake schema', 'Schneeflockenschema', 'concept', 'official', 'verified', 'das', concerns=F(6))
+e('linked-service', 'linked service (Azure Data Factory)', 'linked service', 'verknüpfter Dienst', 'concept', 'official', 'verified', 'der', m='verknüpft')
+e('copy-activity', 'copy activity / Copy data activity', 'copy activity', 'Kopieraktivität', 'feature', 'both', 'decided', 'die',
+  variants=['Copy-Aktivität', 'Daten kopieren'], note='The Fabric UI button is "Daten kopieren". Write "Kopieraktivität (Copy activity)" on first use.',
+  d='Page title says "Copy-Aktivität", prose "Kopieraktivität"; the German compound reads better.', concerns=F(1))
+e('orchestration', 'orchestrate / orchestration', 'orchestration', 'Orchestrierung', 'concept', 'official', 'verified', 'die', m='orchestr', note='Verb "orchestrieren".')
+e('mpp', 'massively parallel processing (MPP)', 'massively parallel processing (MPP)', 'Massively Parallel Processing (MPP)', 'concept', 'keep-en', 'decided', None,
+  note='German pages only say "Parallelverarbeitung"; keep the English name, explain it as massive Parallelverarbeitung.', d='No German source names MPP.', concerns=F(3))
+e('surrogate-key', 'surrogate key', 'surrogate key', 'Ersatzschlüssel', 'concept', 'both', 'verified', 'der', note='One de-de source; write "Ersatzschlüssel (surrogate key)" on first use.')
 
 # ---------- assemble ----------
 def sources(row):

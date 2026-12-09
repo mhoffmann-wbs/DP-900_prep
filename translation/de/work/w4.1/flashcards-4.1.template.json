@@ -1,0 +1,92 @@
+[
+  {
+    "front": "ETL or ELT: data is copied into the analytical store first and reshaped there?",
+    "back": "ELT. Extract, load, then transform inside the store. ETL reshapes the data before it lands. Either way the result is a structure optimized for analytical queries, and an automated pipeline does the work.",
+    "id": "4.1-c01",
+    "srcHash": "aebc718f"
+  },
+  {
+    "front": "Pipeline, shortcut or mirroring: a partner's files must stay in the partner's storage but be queryable from Fabric?",
+    "back": "A OneLake shortcut, a live reference to external storage with no copying. Mirroring continuously replicates a database into OneLake. A pipeline is what you author to move and transform data on a schedule.",
+    "id": "4.1-c02",
+    "srcHash": "66e253ee"
+  },
+  {
+    "front": "Shortcut or mirroring: keep an operational Azure SQL database's data available for analytics with no pipeline to write?",
+    "back": "Mirroring. It continuously replicates the external database into OneLake in near-real-time, and Fabric creates a SQL analytics endpoint for the copy. A shortcut only references data and never copies it.",
+    "id": "4.1-c03",
+    "srcHash": "88c72d2d"
+  },
+  {
+    "front": "Fabric Data Factory or Azure Data Factory: which is the recommended starting point for pipeline ingestion in Fabric?",
+    "back": "Fabric Data Factory, with pipelines and low-code Dataflows Gen2. Azure Data Factory is the standalone service, pointed to for Azure SQL Database destinations or on-premises sources. They use the same pipeline model.",
+    "id": "4.1-c04",
+    "srcHash": "976b89a9"
+  },
+  {
+    "front": "What is a pipeline made of?",
+    "back": "Activities, the steps that act on data, which run in sequence or in parallel and reach sources and destinations through connections. A pipeline is the automated workflow that ingests, cleans and reshapes the data.",
+    "id": "4.1-c05",
+    "srcHash": "5a798ef5"
+  },
+  {
+    "front": "Data warehouse or data lake: schema enforced when written, relational tables queried with SQL?",
+    "back": "Data warehouse. A lake stores files and often uses schema-on-read, applying a structure only when the data is read, so it can hold structured, semi-structured and unstructured data.",
+    "id": "4.1-c06",
+    "srcHash": "d811f35c"
+  },
+  {
+    "front": "Fact table or dimension table: `fact_ride` and `dim_station` in a star schema?",
+    "back": "`fact_ride` holds the numbers you add up, one row per ride. `dim_station` describes what you group by. The fact table sits in the middle, with dimensions around it. A snowflake adds tables hanging off the dimensions.",
+    "id": "4.1-c07",
+    "srcHash": "480f3ea6"
+  },
+  {
+    "front": "Star schema or snowflake schema: a product dimension linked to a product category table?",
+    "back": "Snowflake. It extends the star by adding tables related to the dimensions, showing hierarchies. A star has the fact table directly surrounded by dimension tables.",
+    "id": "4.1-c08",
+    "srcHash": "45a83d38"
+  },
+  {
+    "front": "Lakehouse or warehouse in Fabric: mixed and semi-structured data plus machine learning?",
+    "back": "Lakehouse, with Delta tables in OneLake, Spark notebooks and an automatic SQL analytics endpoint. The warehouse suits structured data, T-SQL teams and strong schema enforcement.",
+    "id": "4.1-c09",
+    "srcHash": "76fccb8a"
+  },
+  {
+    "front": "What does Delta Lake add on top of Parquet files in a lakehouse?",
+    "back": "Relational capabilities: tables can enforce schemas and keep transactional consistency, handle batch and streaming sources, and offer a SQL API. Both Fabric and Azure Databricks use Delta Lake.",
+    "id": "4.1-c10",
+    "srcHash": "7a77dc58"
+  },
+  {
+    "front": "Fabric or Azure Databricks: a team wants one browser workspace where Microsoft runs the infrastructure?",
+    "back": "Microsoft Fabric, a unified SaaS analytics platform on one shared storage layer, OneLake. Azure Databricks is an Apache Spark platform, a common pick for code-first Spark work, multicloud portability or existing Spark skills.",
+    "id": "4.1-c11",
+    "srcHash": "1ec15c30"
+  },
+  {
+    "front": "Which storage layer does every Microsoft Fabric service read and write?",
+    "back": "OneLake, a single tenant-wide data lake, with Delta Lake as the standard format. Lakehouse, Warehouse, Data Factory and Power BI all work on it without moving or copying data.",
+    "id": "4.1-c12",
+    "srcHash": "2d9dfddf"
+  },
+  {
+    "front": "Who uses Genie, Unity Catalog and Databricks SQL?",
+    "back": "Teams on Azure Databricks. Genie turns plain-English questions into SQL, Unity Catalog handles governance such as access control and lineage, and Databricks SQL warehouses serve BI queries. All sit on Apache Spark.",
+    "id": "4.1-c13",
+    "srcHash": "9286e6ea"
+  },
+  {
+    "front": "Can Brightspoke use both Fabric and Azure Databricks together?",
+    "back": "Yes. An ELT process might copy data into the lake, a Databricks notebook might process a large volume, and the results might be loaded into a Fabric Warehouse. Both use Delta Lake.",
+    "id": "4.1-c14",
+    "srcHash": "2c66bafc"
+  },
+  {
+    "front": "Tomás wants Brightspoke's tidy star schema queried with T-SQL by many analysts. Which Fabric item?",
+    "back": "The Fabric Warehouse, a fully managed relational warehouse queried with T-SQL and stored in OneLake. It suits structured data and many simultaneous users, while the lakehouse suits mixed data.",
+    "id": "4.1-c15",
+    "srcHash": "dfb7963e"
+  }
+]

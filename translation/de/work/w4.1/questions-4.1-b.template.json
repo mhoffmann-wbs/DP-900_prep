@@ -1,0 +1,546 @@
+[
+  {
+    "stem": "Today the preferred way to model data for reporting, with relationships and DAX calculations whose totals are computed when the report runs, is a:",
+    "options": [
+      {
+        "text": "Semantic model",
+        "rationale": "It defines tables, relationships and calculations and is the tabular model behind Power BI and Fabric."
+      },
+      {
+        "text": "Pre-aggregated cube",
+        "rationale": "Cubes pre-added the numbers along dimensions and are the older way."
+      },
+      {
+        "text": "Data lake folder tree",
+        "rationale": "It organizes files, not calculations."
+      },
+      {
+        "text": "Parquet file",
+        "rationale": "It is a storage format, not a model."
+      }
+    ],
+    "explanation": "Cubes are historical. Semantic models are today’s approach.",
+    "id": "4.1-023",
+    "srcHash": "6bc0a6c4"
+  },
+  {
+    "stem": "What is DAX (Data Analysis Expressions)?",
+    "options": [
+      {
+        "text": "A file format for compact column storage",
+        "rationale": "That describes Parquet."
+      },
+      {
+        "text": "A language for traversing graph databases",
+        "rationale": "That describes Gremlin."
+      },
+      {
+        "text": "A distributed engine for processing big files",
+        "rationale": "That describes Apache Spark."
+      },
+      {
+        "text": "A formula language for calculations in a semantic model",
+        "rationale": "It is used for measures in the model behind Power BI and Fabric."
+      }
+    ],
+    "explanation": "DAX calculations are evaluated when the report is run.",
+    "id": "4.1-024",
+    "srcHash": "4a3de5ec"
+  },
+  {
+    "stem": "In Fabric, Mei Lin wants a semantic model to read Delta tables in OneLake directly, without importing another copy. Which mode does the Learn module describe?",
+    "options": [
+      {
+        "text": "Mirroring",
+        "rationale": "It replicates an external database into OneLake and is not a semantic model mode."
+      },
+      {
+        "text": "Direct Lake",
+        "rationale": "It reads Delta tables in OneLake directly."
+      },
+      {
+        "text": "Lakeflow",
+        "rationale": "It is a Databricks pipeline feature."
+      },
+      {
+        "text": "Schema-on-read",
+        "rationale": "It describes when a lake applies structure, not a model mode."
+      }
+    ],
+    "explanation": "Direct Lake avoids a second copy of the data.",
+    "id": "4.1-025",
+    "srcHash": "aaab1b72"
+  },
+  {
+    "stem": "Mei Lin wants the total distance ridden per district from Brightspoke’s star schema, sorted by district. Which query does that?",
+    "options": [
+      {
+        "text": "SELECT district, sum(distance_km) FROM dim_station GROUP BY district;",
+        "rationale": "dim_station has no distance column, because distance is a measure in the fact table."
+      },
+      {
+        "text": "SELECT s.district, sum(f.distance_km) AS total_km FROM fact_ride AS f JOIN dim_station AS s ON s.station_key = f.start_station_key GROUP BY s.district ORDER BY s.district;",
+        "rationale": "It joins the fact table to the station dimension and sums the measure for each district."
+      },
+      {
+        "text": "SELECT s.district, count(*) FROM fact_ride AS f JOIN dim_station AS s ON s.station_key = f.start_station_key GROUP BY s.district;",
+        "rationale": "It counts rides per district rather than summing distance."
+      },
+      {
+        "text": "SELECT d.day_name, sum(f.distance_km) FROM fact_ride AS f JOIN dim_date AS d ON d.date_key = f.date_key GROUP BY d.day_name;",
+        "rationale": "It groups by weekday, not district."
+      }
+    ],
+    "explanation": "Star-schema questions join the fact table to the dimension you want to group by.",
+    "id": "4.1-026",
+    "srcHash": "29fb82a6"
+  },
+  {
+    "stem": "Mei Lin runs this query against the star schema: SELECT count(*) FROM fact_ride AS f JOIN dim_rider AS r ON r.rider_key = f.rider_key WHERE r.plan = 'Commuter'; What does it return?",
+    "options": [
+      {
+        "text": "16",
+        "rationale": "That is the number of rides for the Unlimited plan."
+      },
+      {
+        "text": "23",
+        "rationale": "That is the number of rides for the Pay as you go plan."
+      },
+      {
+        "text": "60",
+        "rationale": "That is the total number of rides in the fact table, with no plan filter."
+      },
+      {
+        "text": "21",
+        "rationale": "The database counts 21 rides by riders currently on the Commuter plan."
+      }
+    ],
+    "explanation": "The WHERE clause filters on a dimension attribute, then count(*) counts the fact rows that remain.",
+    "id": "4.1-027",
+    "srcHash": "6a7903bc"
+  },
+  {
+    "stem": "Which statement describes Microsoft Fabric?",
+    "options": [
+      {
+        "text": "A unified SaaS analytics platform whose workloads share one workspace and OneLake",
+        "rationale": "Microsoft runs the infrastructure, and you create workspaces and items."
+      },
+      {
+        "text": "An Apache Spark cluster that customers must build, size and patch themselves, node by node",
+        "rationale": "Fabric is SaaS, so Microsoft runs the infrastructure."
+      },
+      {
+        "text": "A relational database service for recording ride bookings and payment transactions",
+        "rationale": "Fabric is an analytics platform, not a transactional database."
+      },
+      {
+        "text": "A file share protocol that office computers use to mount folders",
+        "rationale": "That describes Azure Files."
+      }
+    ],
+    "explanation": "Data engineering, warehousing, real-time analytics, data science and Power BI sit together.",
+    "id": "4.1-028",
+    "srcHash": "65faa47a"
+  },
+  {
+    "stem": "What is OneLake?",
+    "options": [
+      {
+        "text": "A graph database for storing connected data about riders and stations",
+        "rationale": "OneLake is a lake, not a graph store."
+      },
+      {
+        "text": "A separate Azure service that Fabric replaces with a Cosmos DB account",
+        "rationale": "OneLake is part of Fabric."
+      },
+      {
+        "text": "A single tenant-wide data lake shared by Fabric workloads",
+        "rationale": "It is the shared storage layer, with Delta Lake as the standard table format."
+      },
+      {
+        "text": "A Power BI report type used on the operations dashboard",
+        "rationale": "Reports consume data from OneLake but aren’t what OneLake is."
+      }
+    ],
+    "explanation": "Because everything uses OneLake, data isn’t copied between Fabric workloads.",
+    "id": "4.1-029",
+    "srcHash": "c12e9517"
+  },
+  {
+    "stem": "Brightspoke wants a fully managed relational warehouse in Fabric for structured ride data, queried with T-SQL by a team of SQL writers with many simultaneous users. Which Fabric item fits best?",
+    "options": [
+      {
+        "text": "Lakehouse",
+        "rationale": "It suits mixed or semi-structured data and machine learning, which isn’t the stated need."
+      },
+      {
+        "text": "Eventhouse",
+        "rationale": "It is for streaming and time-series data queried with KQL."
+      },
+      {
+        "text": "Power BI report",
+        "rationale": "It presents data and isn’t a warehouse to store it."
+      },
+      {
+        "text": "Warehouse",
+        "rationale": "It is a fully managed relational warehouse queried with T-SQL and stored in OneLake."
+      }
+    ],
+    "explanation": "The Fabric Warehouse suits structured data, SQL-writing teams and strong schema enforcement.",
+    "id": "4.1-030",
+    "srcHash": "60cf2ec7"
+  },
+  {
+    "stem": "Brightspoke has a mix of structured CSV files and semi-structured JSON exports, and the data science team wants to train models with Spark. Which Fabric item fits best?",
+    "options": [
+      {
+        "text": "Warehouse",
+        "rationale": "It is for structured data and T-SQL, with strong schema enforcement."
+      },
+      {
+        "text": "Lakehouse",
+        "rationale": "It holds Delta tables and files, supports Spark notebooks and has an automatic SQL analytics endpoint."
+      },
+      {
+        "text": "Real-Time Dashboard",
+        "rationale": "It displays live data and doesn’t store files for Spark."
+      },
+      {
+        "text": "Power BI Desktop",
+        "rationale": "It is a report authoring tool, not a data store."
+      }
+    ],
+    "explanation": "Pick the lakehouse for mixed or semi-structured data or machine learning.",
+    "id": "4.1-031",
+    "srcHash": "6f6a767c"
+  },
+  {
+    "stem": "Brightspoke’s analytics team prefers code-first Spark workflows and wants multicloud portability. Which Azure service is a common choice?",
+    "options": [
+      {
+        "text": "Power BI Desktop",
+        "rationale": "It builds reports and doesn’t run Spark pipelines."
+      },
+      {
+        "text": "Azure Table storage",
+        "rationale": "It is a key-value store for simple lookups."
+      },
+      {
+        "text": "Azure Databricks",
+        "rationale": "It is built on Apache Spark and is a common pick for code-first work and multicloud portability."
+      },
+      {
+        "text": "Azure Files",
+        "rationale": "It provides file shares, not a Spark platform."
+      }
+    ],
+    "explanation": "Databricks uses Delta Lake as its native format.",
+    "id": "4.1-032",
+    "srcHash": "33347ca5"
+  },
+  {
+    "stem": "Which Azure Databricks component provides governance, including access control, lineage and discovery?",
+    "options": [
+      {
+        "text": "Unity Catalog",
+        "rationale": "It is the governance layer for data and AI assets in Databricks."
+      },
+      {
+        "text": "Genie",
+        "rationale": "It converts plain-English questions into SQL."
+      },
+      {
+        "text": "Databricks SQL",
+        "rationale": "It provides warehouses for BI queries."
+      },
+      {
+        "text": "Lakeflow pipelines",
+        "rationale": "They handle declarative data ingestion and processing."
+      }
+    ],
+    "explanation": "Unity Catalog governs, Genie converses, and Databricks SQL runs BI queries.",
+    "id": "4.1-033",
+    "srcHash": "452cd65a"
+  },
+  {
+    "stem": "Mei Lin wants to ask questions of Brightspoke’s data in plain English and have them turned into SQL inside Azure Databricks. Which component does this?",
+    "options": [
+      {
+        "text": "Genie",
+        "rationale": "It is a conversational interface that turns plain-English questions into SQL."
+      },
+      {
+        "text": "Unity Catalog",
+        "rationale": "It handles governance rather than questions."
+      },
+      {
+        "text": "Dataflows Gen2",
+        "rationale": "It is a Fabric low-code transformation tool."
+      },
+      {
+        "text": "Direct Lake",
+        "rationale": "It is a Fabric semantic model mode."
+      }
+    ],
+    "explanation": "Copilot plays a similar role in Fabric and Power BI.",
+    "id": "4.1-034",
+    "srcHash": "c1c83657"
+  },
+  {
+    "stem": "Tomás Herrera already builds pipelines with Azure Data Factory. What carries over to Fabric Data Factory?",
+    "options": [
+      {
+        "text": "Nothing at all, because pipelines don’t exist in Fabric and everything is rebuilt",
+        "rationale": "Pipelines are the recommended starting point in Fabric."
+      },
+      {
+        "text": "Only cubes built with SSAS, which are used to feed the pipelines",
+        "rationale": "Cubes are historical and unrelated to pipelines."
+      },
+      {
+        "text": "The same pipeline model, using connections in place of linked services",
+        "rationale": "The two share the pipeline model, so skills carry over."
+      },
+      {
+        "text": "Only Eventstream sources, because pipelines are just streams of events",
+        "rationale": "Eventstream is a separate streaming feature."
+      }
+    ],
+    "explanation": "Fabric Data Factory is the next generation of Azure Data Factory.",
+    "id": "4.1-035",
+    "srcHash": "0f416c99"
+  },
+  {
+    "stem": "A process copies data into the lake, a Databricks notebook processes a large volume, and the results are loaded into a Fabric Warehouse. What does this show?",
+    "options": [
+      {
+        "text": "Fabric can’t read data written by Databricks",
+        "rationale": "Both use Delta Lake, which makes sharing possible."
+      },
+      {
+        "text": "Azure Databricks and Microsoft Fabric can be used together in one solution",
+        "rationale": "The module notes the two can be combined."
+      },
+      {
+        "text": "Databricks replaces the need for any storage",
+        "rationale": "The data still lives in the lake and warehouse."
+      },
+      {
+        "text": "Only one analytics platform may be used per company",
+        "rationale": "Nothing prevents combining them."
+      }
+    ],
+    "explanation": "The platforms can cooperate in an ELT flow.",
+    "id": "4.1-036",
+    "srcHash": "77d81933"
+  },
+  {
+    "stem": "Tomás Herrera wants to make data available in OneLake without authoring any ingestion pipeline, dataflow or code. Which TWO Fabric options need none of these to be built? Each correct answer presents a complete solution. (Select TWO.)",
+    "options": [
+      {
+        "text": "OneLake shortcuts, which reference external storage in place",
+        "rationale": "They are live references and need no pipeline."
+      },
+      {
+        "text": "A Fabric notebook that copies the data",
+        "rationale": "A notebook needs code written by the engineer."
+      },
+      {
+        "text": "Dataflows Gen2 transformation logic",
+        "rationale": "Dataflows are built in a visual editor, and that logic must be authored."
+      },
+      {
+        "text": "Mirroring, which continuously replicates a database into OneLake",
+        "rationale": "Fabric keeps the replica up to date with no pipeline to write."
+      },
+      {
+        "text": "Fabric Data Factory pipelines",
+        "rationale": "Pipelines are authored by the engineer."
+      }
+    ],
+    "explanation": "Shortcuts reference and mirroring replicates, while pipelines, dataflows and notebooks are authored.",
+    "id": "4.1-037",
+    "srcHash": "dd924c10"
+  },
+  {
+    "stem": "Which TWO statements about extract, load, transform (ELT) are correct? Each correct answer presents part of the solution. (Select TWO.)",
+    "options": [
+      {
+        "text": "Data is copied into the analytical store before it is reshaped",
+        "rationale": "Loading comes before transforming."
+      },
+      {
+        "text": "The transformation runs inside the analytical store",
+        "rationale": "The store does the reshaping after the load."
+      },
+      {
+        "text": "It can only be used with streaming data",
+        "rationale": "ELT can be used with batch data as well."
+      },
+      {
+        "text": "Data is fully reshaped on a separate server before it is loaded",
+        "rationale": "That describes ETL."
+      },
+      {
+        "text": "It requires a pre-aggregated cube in every case",
+        "rationale": "ELT has nothing to do with cubes."
+      }
+    ],
+    "explanation": "The order of the letters is the order of the steps.",
+    "id": "4.1-038",
+    "srcHash": "d2f24a74"
+  },
+  {
+    "stem": "Which THREE are layers of a large-scale analytics solution described in the Learn module? Each correct answer presents part of the solution. (Select THREE.)",
+    "options": [
+      {
+        "text": "Analytical data model",
+        "rationale": "It makes data easier to report on."
+      },
+      {
+        "text": "Analytical data store",
+        "rationale": "It holds data in a form built for analysis."
+      },
+      {
+        "text": "Transaction log shipping",
+        "rationale": "That is a database availability technique."
+      },
+      {
+        "text": "Backup rotation",
+        "rationale": "That is a data protection routine."
+      },
+      {
+        "text": "Client-side form validation",
+        "rationale": "That belongs to application front ends."
+      },
+      {
+        "text": "Data ingestion and processing",
+        "rationale": "It loads, cleans and reshapes data."
+      }
+    ],
+    "explanation": "The layers also include data visualization and AI-assisted analytics.",
+    "id": "4.1-039",
+    "srcHash": "864c1b66"
+  },
+  {
+    "stem": "Which TWO statements describe a data lake? Each correct answer presents part of the solution. (Select TWO.)",
+    "options": [
+      {
+        "text": "It can hold only structured data",
+        "rationale": "It can hold structured, semi-structured and unstructured data."
+      },
+      {
+        "text": "It enforces a schema on every row at write time",
+        "rationale": "That describes a warehouse."
+      },
+      {
+        "text": "It stores numeric facts in star-shaped relational tables",
+        "rationale": "That describes a warehouse."
+      },
+      {
+        "text": "It often applies structure when the data is read (schema-on-read)",
+        "rationale": "Data is stored without being checked on the way in."
+      },
+      {
+        "text": "It is a file store, often queried with distributed engines such as Apache Spark",
+        "rationale": "Spark runs over the files."
+      }
+    ],
+    "explanation": "Lakes trade up-front structure for flexibility.",
+    "id": "4.1-040",
+    "srcHash": "84188e44"
+  },
+  {
+    "stem": "Which TWO statements describe a data warehouse? Each correct answer presents part of the solution. (Select TWO.)",
+    "options": [
+      {
+        "text": "It is a relational database whose schema is optimized for analysis",
+        "rationale": "It is designed for reading, not recording transactions."
+      },
+      {
+        "text": "Numeric values sit in central fact tables linked to dimension tables",
+        "rationale": "That is the star schema layout."
+      },
+      {
+        "text": "It stores raw files in folders and applies structure on read",
+        "rationale": "That describes a data lake."
+      },
+      {
+        "text": "It is queried only with Apache Spark notebooks",
+        "rationale": "Warehouses are queried with SQL."
+      },
+      {
+        "text": "It holds only unstructured data such as photos",
+        "rationale": "Warehouses hold structured tables."
+      }
+    ],
+    "explanation": "Warehouses enforce structure when data is written.",
+    "id": "4.1-041",
+    "srcHash": "4dc4a41b"
+  },
+  {
+    "stem": "Which THREE capabilities does Delta Lake add on top of Parquet files? Each correct answer presents part of the solution. (Select THREE.)",
+    "options": [
+      {
+        "text": "A SQL API",
+        "rationale": "Delta tables can be queried with SQL."
+      },
+      {
+        "text": "Replacement of OneLake as the storage layer",
+        "rationale": "Delta Lake is a table format and not a replacement for storage."
+      },
+      {
+        "text": "Removal of the need for any files",
+        "rationale": "Delta tables are built on Parquet files."
+      },
+      {
+        "text": "Transactional consistency",
+        "rationale": "Delta keeps tables consistent during changes."
+      },
+      {
+        "text": "Conversion of every table to Cosmos DB documents",
+        "rationale": "Delta tables stay as Delta tables."
+      },
+      {
+        "text": "Tables that can enforce schemas",
+        "rationale": "Delta adds relational schema enforcement."
+      }
+    ],
+    "explanation": "Delta Lake turns files into reliable tables, for batch and streaming sources.",
+    "id": "4.1-042",
+    "srcHash": "9bc351f1"
+  },
+  {
+    "stem": "Which THREE columns of the fact_ride table are numeric measures that Mei Lin would add up or average? Each correct answer presents part of the solution. (Select THREE.)",
+    "options": [
+      {
+        "text": "amount",
+        "rationale": "It is a measurable number."
+      },
+      {
+        "text": "distance_km",
+        "rationale": "It is a measurable number."
+      },
+      {
+        "text": "date_key",
+        "rationale": "It is a key that links to dim_date."
+      },
+      {
+        "text": "start_station_key",
+        "rationale": "It is a key that links to dim_station."
+      },
+      {
+        "text": "rider_key",
+        "rationale": "It is a key that links to dim_rider."
+      },
+      {
+        "text": "duration_min",
+        "rationale": "It is a measurable number."
+      }
+    ],
+    "explanation": "Fact tables hold measures plus the keys that link to dimension tables.",
+    "id": "4.1-043",
+    "srcHash": "52094da5"
+  }
+]

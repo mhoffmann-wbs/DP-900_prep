@@ -7015,7 +7015,7 @@
  },
  {
   "id": "item",
-  "en": "item (Cosmos DB)",
+  "en": "item (Cosmos DB item, Fabric item)",
   "de": "Element",
   "kind": "concept",
   "rule": "official",
@@ -7036,7 +7036,7 @@
    }
   ],
   "status": "verified",
-  "note": "Plural \"Elemente\". Not \"Artikel\" or \"Gegenstand\" for a Cosmos DB item.",
+  "note": "Plural \"Elemente\". A Cosmos DB item and a Fabric item (lakehouse, warehouse …) are both \"Element\". Not \"Artikel\" or \"Gegenstand\".",
   "decision": null,
   "concerns": [
    "terms-w3.2-7"
@@ -7146,6 +7146,238 @@
   ],
   "status": "verified",
   "note": "\"im einstelligen Millisekundenbereich\" for single-digit millisecond.",
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "dataflow-gen2",
+  "en": "Dataflow Gen2",
+  "de": "Dataflow Gen2",
+  "kind": "product",
+  "rule": "keep-en",
+  "article": "der",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/fabric/data-factory/dataflows-gen2-overview",
+    "quote": "Dataflow Gen2 ist die neuere, leistungsfähigere Version, die zusammen mit dem ursprünglichen Power BI Dataflow (jetzt Gen1 genannt) funktioniert.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "Plural \"Dataflows Gen2\"; the generic noun is \"Datenfluss\".",
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "sql-analytics-endpoint",
+  "en": "SQL analytics endpoint",
+  "de": "SQL-Analyseendpunkt",
+  "kind": "feature",
+  "rule": "official",
+  "article": "der",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/fabric/data-engineering/lakehouse-sql-analytics-endpoint",
+    "quote": "Der SQL-Analyseendpunkt bietet Ihnen eine schreibgeschützte T-SQL-Abfrageschnittstelle über die Delta-Tabellen in Ihrem Lakehouse.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/4-analytical-data-stores",
+    "quote": "Die Rohdaten werden als Dateien in einem Datensee gespeichert, und ein SQL-Analyseendpunkt macht diese Dateien als Tabellen verfügbar, die Sie mit SQL abfragen können.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "delta-table",
+  "en": "Delta Lake, Delta table",
+  "de": "Delta-Tabelle",
+  "kind": "concept",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/fabric/data-engineering/lakehouse-and-delta-tables",
+    "quote": "Ein Lakehouse in Fabric verwendet Delta Lake als Standardtabellenformat für zuverlässige, leistungsstarke Datenspeicherung und -verarbeitung.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "\"Delta Lake\" stays English (the format); a table in it is a \"Delta-Tabelle\". \"Delta Lake-Tabelle\" also occurs.",
+  "decision": null,
+  "concerns": [
+   "terms-w4.1-5"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "snowflake-schema",
+  "en": "snowflake schema",
+  "de": "Schneeflockenschema",
+  "kind": "concept",
+  "rule": "official",
+  "article": "das",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/4-analytical-data-stores",
+    "quote": "Diese Art von Schema aus Fakten- und Dimensionstabellen wird als Sternschema bezeichnet; häufig wird es jedoch zu einem Schneeflockenschema erweitert",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [
+   "terms-w4.1-6"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "linked-service",
+  "en": "linked service",
+  "de": "verknüpfter Dienst",
+  "kind": "concept",
+  "rule": "official",
+  "article": "der",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/data-factory/concepts-linked-services",
+    "quote": "Verknüpfte Dienste ähneln Verbindungszeichenfolgen, mit denen die Verbindungsinformationen definiert werden, die der Dienst zum Herstellen einer Verbindung mit externen Ressourcen benötigt.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/3-data-ingestion-pipelines",
+    "quote": "Wie bei Fabric Data Factory verwendet es ein pipelinebasiertes Modell (mit verknüpften Diensten anstelle von Fabric-Verbindungen)",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "copy-activity",
+  "en": "copy activity",
+  "de": "Kopieraktivität",
+  "kind": "feature",
+  "rule": "both",
+  "article": "die",
+  "avoid": [],
+  "variants": [
+   "Copy-Aktivität",
+   "Daten kopieren"
+  ],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/data-factory/copy-activity-overview",
+    "quote": "Die Kopieraktivität wird in einer Integration Runtime ausgeführt.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/fabric/data-factory/copy-data-activity",
+    "quote": "In einer Pipeline können Sie die Kopieraktivität verwenden, um Daten zwischen Datenspeichern in der Cloud zu kopieren.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "decided",
+  "note": "The Fabric UI button is \"Daten kopieren\". Write \"Kopieraktivität (Copy activity)\" on first use.",
+  "decision": "Page title says \"Copy-Aktivität\", prose \"Kopieraktivität\"; the German compound reads better.",
+  "concerns": [
+   "terms-w4.1-1"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "orchestration",
+  "en": "orchestration",
+  "de": "Orchestrierung",
+  "kind": "concept",
+  "rule": "official",
+  "article": "die",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/fabric/data-factory/data-factory-overview",
+    "quote": "Orchestrierung: Mit Data Factory können Sie Pipelines erstellen, mit denen mehrere Datenbewegungen, Transformationen und andere Aktivitäten in einem einzigen Workflow ausgeführt werden können.",
+    "checked": "2026-12-09"
+   },
+   {
+    "url": "https://learn.microsoft.com/de-de/azure/synapse-analytics/overview-what-is",
+    "quote": "Orchestrieren von Notebooks, Spark-Aufträgen, gespeicherten Prozeduren, SQL-Skripts und mehr",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "Verb \"orchestrieren\".",
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "mpp",
+  "en": "massively parallel processing (MPP)",
+  "de": "Massively Parallel Processing (MPP)",
+  "kind": "concept",
+  "rule": "keep-en",
+  "article": null,
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [],
+  "status": "decided",
+  "note": "German pages only say \"Parallelverarbeitung\"; keep the English name, explain it as massive Parallelverarbeitung.",
+  "decision": "No German source names MPP.",
+  "concerns": [
+   "terms-w4.1-3"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "surrogate-key",
+  "en": "surrogate key",
+  "de": "Ersatzschlüssel",
+  "kind": "concept",
+  "rule": "both",
+  "article": "der",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/fabric/data-warehouse/dimensional-modeling-dimension-tables",
+    "quote": "Ein Ersatzschlüssel ist ein einspaltiger eindeutiger Bezeichner, der in der Dimensionstabelle generiert und gespeichert wird.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "One de-de source; write \"Ersatzschlüssel (surrogate key)\" on first use.",
   "decision": null,
   "concerns": [],
   "updated": "2026-12-09"

@@ -1,0 +1,338 @@
+[
+ {
+  "en": "Dataflow Gen2 / Dataflows Gen2",
+  "id": "dataflow-gen2",
+  "findings": [
+   {
+    "de": "Dataflow Gen2",
+    "url": "https://learn.microsoft.com/de-de/fabric/data-factory/dataflows-gen2-overview",
+    "quote": "Dataflow Gen2 ist die neuere, leistungsfähigere Version, die zusammen mit dem ursprünglichen Power BI Dataflow (jetzt Gen1 genannt) funktioniert.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Dataflow Gen2-Elemente",
+    "url": "https://learn.microsoft.com/de-de/fabric/data-factory/dataflows-gen2-overview",
+    "quote": "Alle neuen Dataflow Gen2-Elemente werden jetzt standardmäßig mit CI/CD- und Git-Integrationsunterstützung erstellt.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Dataflows Gen2",
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/3-data-ingestion-pipelines",
+    "quote": "Dataflows Gen2: eine visuelle Erfahrung mit geringem Code zum Erstellen wiederverwendbarer Datentransformationslogik mithilfe von Power Query, ohne Code zu schreiben.",
+    "sourceRank": 4
+   }
+  ],
+  "rule": "keep-en",
+  "article": "der",
+  "plural": "Dataflows Gen2",
+  "suggested": "Dataflow Gen2 (generic noun: Datenfluss, Datenflüsse)",
+  "confidence": "high",
+  "note": "Product/item name kept in English; 'Dataflow Gen2 auszulösen' used with 'einen' (masculine). Generic 'dataflow' = Datenfluss in same article."
+ },
+ {
+  "en": "SQL analytics endpoint",
+  "id": "sql-analytics-endpoint",
+  "findings": [
+   {
+    "de": "SQL-Analyseendpunkt",
+    "url": "https://learn.microsoft.com/de-de/fabric/data-engineering/lakehouse-sql-analytics-endpoint",
+    "quote": "Der SQL-Analyseendpunkt bietet Ihnen eine schreibgeschützte T-SQL-Abfrageschnittstelle über die Delta-Tabellen in Ihrem Lakehouse.",
+    "sourceRank": 3
+   },
+   {
+    "de": "SQL-Analyseendpunkt",
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/4-analytical-data-stores",
+    "quote": "Die Rohdaten werden als Dateien in einem Datensee gespeichert, und ein SQL-Analyseendpunkt macht diese Dateien als Tabellen verfügbar, die Sie mit SQL abfragen können.",
+    "sourceRank": 4
+   },
+   {
+    "de": "SQL-Analytics-Endpunkt",
+    "url": "https://learn.microsoft.com/de-de/fabric/data-engineering/lakehouse-sql-analytics-endpoint",
+    "quote": "Der SQL-Analytics-Endpunkt teilt seine Engine mit dem Warehouse in Fabric, und sie haben dieselben Einschränkungen.",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "official",
+  "article": "der",
+  "plural": "SQL-Analyseendpunkte",
+  "suggested": "SQL-Analyseendpunkt",
+  "confidence": "high",
+  "note": "Title and DP-900 module use SQL-Analyseendpunkt; body also has variants SQL-Analytics-Endpunkt, SQL Analytics-Endpunkt (machine-translation noise)."
+ },
+ {
+  "en": "Delta Lake / Delta table",
+  "id": "delta-lake",
+  "findings": [
+   {
+    "de": "Delta Lake",
+    "url": "https://learn.microsoft.com/de-de/fabric/data-engineering/lakehouse-and-delta-tables",
+    "quote": "Ein Lakehouse in Fabric verwendet Delta Lake als Standardtabellenformat für zuverlässige, leistungsstarke Datenspeicherung und -verarbeitung.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Delta-Tabellen",
+    "url": "https://learn.microsoft.com/de-de/fabric/data-engineering/lakehouse-and-delta-tables",
+    "quote": "OneLake-Verknüpfungen können auf Delta-Tabellen oder Datei- und Ordnerpfade verweisen, sodass Sie auf externe Daten verweisen können, ohne sie zu verschieben.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Delta Lake-Tabellen / Delta-Lake-Tabellen",
+    "url": "https://learn.microsoft.com/de-de/fabric/data-engineering/lakehouse-and-delta-tables",
+    "quote": "Fabric optimiert Ihre Delta Lake-Tabellen automatisch für eine bessere Leistung",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "keep-en",
+  "article": "das",
+  "plural": "Delta-Tabellen",
+  "suggested": "Delta Lake (kept); Delta-Tabelle(n) (hyphenated compound)",
+  "confidence": "high",
+  "note": "Delta Lake kept in English. 'Delta-Tabelle' dominant in module and SQL endpoint page; 'Delta Lake-Tabelle' and 'Delta-Lake-Tabellen' also occur (spelling inconsistent). Module: 'Delta-Lake-Tabellen' once."
+ },
+ {
+  "en": "snowflake schema",
+  "id": "snowflake-schema",
+  "findings": [
+   {
+    "de": "Schneeflockenschema",
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/4-analytical-data-stores",
+    "quote": "Diese Art von Schema aus Fakten- und Dimensionstabellen wird als Sternschema bezeichnet; häufig wird es jedoch zu einem Schneeflockenschema erweitert",
+    "sourceRank": 4
+   },
+   {
+    "de": "Snowflake-Dimension / Schneeflockendimension",
+    "url": "https://learn.microsoft.com/de-de/fabric/data-warehouse/dimensional-modeling-dimension-tables",
+    "quote": "Eine Ausnahme bei der Denormalisierung besteht darin, eine Snowflake-Dimension zu entwerfen.",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "official",
+  "article": "das",
+  "plural": "Schneeflockenschemas",
+  "suggested": "Schneeflockenschema (Sternschema for star schema)",
+  "confidence": "high",
+  "note": "Module (DP-900T00) uses Schneeflockenschema; Fabric page mixes Snowflake-Dimension and Schneeflockendimension."
+ },
+ {
+  "en": "linked service (Azure Data Factory)",
+  "id": "linked-service",
+  "findings": [
+   {
+    "de": "verknüpfter Dienst",
+    "url": "https://learn.microsoft.com/de-de/azure/data-factory/concepts-linked-services",
+    "quote": "Verknüpfte Dienste ähneln Verbindungszeichenfolgen, mit denen die Verbindungsinformationen definiert werden, die der Dienst zum Herstellen einer Verbindung mit externen Ressourcen benötigt.",
+    "sourceRank": 3
+   },
+   {
+    "de": "verknüpfter Service",
+    "url": "https://learn.microsoft.com/de-de/azure/data-factory/concepts-linked-services",
+    "quote": "Bevor Sie einen Datensatz erstellen, müssen Sie einen verknüpften Service erstellen, um Ihren Datenspeicher mit dem Data Factory- oder Synapse-Arbeitsbereich zu verknüpfen.",
+    "sourceRank": 3
+   },
+   {
+    "de": "verknüpften Diensten",
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/3-data-ingestion-pipelines",
+    "quote": "Wie bei Fabric Data Factory verwendet es ein pipelinebasiertes Modell (mit verknüpften Diensten anstelle von Fabric-Verbindungen)",
+    "sourceRank": 4
+   }
+  ],
+  "rule": "official",
+  "article": "der",
+  "plural": "verknüpfte Dienste",
+  "suggested": "verknüpfter Dienst",
+  "confidence": "high",
+  "note": "One stray 'verknüpfter Service' on the page (machine-translation noise). Fabric equivalent: 'Verbindung(en)'."
+ },
+ {
+  "en": "copy activity / Copy data activity",
+  "id": "copy-activity",
+  "findings": [
+   {
+    "de": "Kopieraktivität",
+    "url": "https://learn.microsoft.com/de-de/azure/data-factory/copy-activity-overview",
+    "quote": "Die Kopieraktivität wird in einer Integration Runtime ausgeführt.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Copy-Aktivität",
+    "url": "https://learn.microsoft.com/de-de/azure/data-factory/copy-activity-overview",
+    "quote": "In Azure Data Factory- und Synapse-Pipelines können Sie mithilfe der Copy-Aktivität Daten zwischen lokalen Datenspeichern und Clouddatenspeichern kopieren.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Kopieraktivität / Daten kopieren",
+    "url": "https://learn.microsoft.com/de-de/fabric/data-factory/copy-data-activity",
+    "quote": "In einer Pipeline können Sie die Kopieraktivität verwenden, um Daten zwischen Datenspeichern in der Cloud zu kopieren.",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "unclear",
+  "article": "die",
+  "plural": "Kopieraktivitäten",
+  "suggested": "Kopieraktivität (UI button: 'Daten kopieren')",
+  "confidence": "medium",
+  "note": "Titles use 'Copy-Aktivität'; running text mixes Copy-Aktivität and Kopieraktivität. Fabric UI: 'Daten kopieren' button, 'Kopier-Assistent'. Fabric 'Copy job' = Kopierauftrag."
+ },
+ {
+  "en": "item (Fabric item)",
+  "id": "fabric-item",
+  "findings": [
+   {
+    "de": "Element / Elemente",
+    "url": "https://learn.microsoft.com/de-de/fabric/data-factory/dataflows-gen2-overview",
+    "quote": "Dataflow Gen2 erstellt sowohl Lakehouse- als auch Warehouse-Elemente in Ihrem Arbeitsbereich",
+    "sourceRank": 3
+   },
+   {
+    "de": "Fabric-Elemente",
+    "url": "https://learn.microsoft.com/de-de/fabric/fundamentals/microsoft-fabric-overview",
+    "quote": "wo Sie Fabric-Elemente finden, erkunden, sichern und nutzen",
+    "sourceRank": 3
+   },
+   {
+    "de": "Items",
+    "url": "https://learn.microsoft.com/de-de/fabric/fundamentals/microsoft-fabric-overview",
+    "quote": "alle Workloads arbeiten innerhalb derselben Fabric-Umgebung und können Daten und Items ohne Doppelung teilen.",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "official",
+  "article": "das",
+  "plural": "Elemente",
+  "suggested": "Element (Fabric-Element, Lakehouse-Element)",
+  "confidence": "medium",
+  "note": "'Element' dominant; one stray 'Items' in the Fabric overview."
+ },
+ {
+  "en": "orchestrate / orchestration",
+  "id": "orchestration",
+  "findings": [
+   {
+    "de": "orchestrieren",
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/3-data-ingestion-pipelines",
+    "quote": "Pipelines: orchestrieren mehrstufige Workflows zur Datenverschiebung und -transformation, die Aktivitäten verketten",
+    "sourceRank": 4
+   },
+   {
+    "de": "Orchestrierung",
+    "url": "https://learn.microsoft.com/de-de/fabric/data-factory/data-factory-overview",
+    "quote": "Orchestrierung: Mit Data Factory können Sie Pipelines erstellen, mit denen mehrere Datenbewegungen, Transformationen und andere Aktivitäten in einem einzigen Workflow ausgeführt werden können.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Orchestrieren / koordinieren",
+    "url": "https://learn.microsoft.com/de-de/azure/synapse-analytics/overview-what-is",
+    "quote": "Orchestrieren von Notebooks, Spark-Aufträgen, gespeicherten Prozeduren, SQL-Skripts und mehr",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "official",
+  "article": "die",
+  "plural": null,
+  "suggested": "orchestrieren / Orchestrierung",
+  "confidence": "high",
+  "note": "Fabric overview also uses 'planen und koordinieren' once for the same idea."
+ },
+ {
+  "en": "massively parallel processing (MPP)",
+  "id": "mpp",
+  "findings": [
+   {
+    "de": "Parallelverarbeitung (Abbildungsname massively-parallel-processing-mpp)",
+    "url": "https://learn.microsoft.com/de-de/azure/synapse-analytics/sql-data-warehouse/massively-parallel-processing-mpp-architecture",
+    "quote": "Der Steuerknoten hostet die Engine für verteilte Abfragen, die Abfragen für die Parallelverarbeitung optimiert und dann Vorgänge an Serverknoten übergibt",
+    "sourceRank": 3
+   },
+   {
+    "de": "parallel verarbeiten (verteilte Systeme)",
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/2-describe-warehousing",
+    "quote": "Die Datenverarbeitung wird häufig von verteilten Systemen ausgeführt, die große Datenmengen mithilfe von Clustern mit mehreren Knoten parallel verarbeiten können.",
+    "sourceRank": 4
+   }
+  ],
+  "rule": "unclear",
+  "article": null,
+  "plural": null,
+  "suggested": "Massively Parallel Processing (MPP) kept in English, explained as 'massiv parallele Verarbeitung'",
+  "confidence": "low",
+  "note": "No de-de page checked uses the phrase 'Massively Parallel Processing' or 'MPP' in text; the DP-900 module no longer mentions MPP. Only the German study guide / terminology collection could settle it (not checked: terminology zip is a download, not searchable)."
+ },
+ {
+  "en": "Azure Synapse Analytics (name and status)",
+  "id": "azure-synapse-analytics",
+  "findings": [
+   {
+    "de": "Azure Synapse Analytics",
+    "url": "https://learn.microsoft.com/de-de/azure/synapse-analytics/overview-what-is",
+    "quote": "Azure Synapse ist ein integrierter Unternehmensanalysedienst zur schnelleren Gewinnung von Erkenntnissen aus Data Warehouses und Big Data-Systemen.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Fabric als Nachfolger (Tipp)",
+    "url": "https://learn.microsoft.com/de-de/azure/synapse-analytics/sql-data-warehouse/massively-parallel-processing-mpp-architecture",
+    "quote": "Vorhandene dedizierte SQL-Pool-Workloads können auf Fabric aktualisieren, um neue Funktionen in den Bereichen Data Science, Echtzeitanalyse und Berichterstellung zu nutzen.",
+    "sourceRank": 3
+   },
+   {
+    "de": "Fabric nächste Generation",
+    "url": "https://learn.microsoft.com/de-de/azure/data-factory/concepts-linked-services",
+    "quote": "Data Factory in Microsoft Fabric ist die nächste Generation von Azure Data Factory mit einer einfacheren Architektur, integrierter KI und neuen Features.",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "keep-en",
+  "article": "das",
+  "plural": null,
+  "suggested": "Azure Synapse Analytics (kept); status not stated as 'retiring' on any fetched de-de page",
+  "confidence": "medium",
+  "note": "Overview page (de-de, updated 2026-11-28) contains no retirement sentence; Fabric is only promoted via Tip boxes. 'dedizierter SQL-Pool (früher SQL DW)' and 'serverloser SQL-Endpunkt' are official forms. Status wording must come from the English overview page, not de-de."
+ },
+ {
+  "en": "surrogate key",
+  "id": "surrogate-key",
+  "findings": [
+   {
+    "de": "Ersatzschlüssel",
+    "url": "https://learn.microsoft.com/de-de/fabric/data-warehouse/dimensional-modeling-dimension-tables",
+    "quote": "Ein Ersatzschlüssel ist ein einspaltiger eindeutiger Bezeichner, der in der Dimensionstabelle generiert und gespeichert wird.",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "official",
+  "article": "der",
+  "plural": "Ersatzschlüssel",
+  "suggested": "Ersatzschlüssel (natural key = natürlicher Schlüssel; foreign key = Fremdschlüssel; dimension table = Dimensionstabelle; fact table = Faktentabelle)",
+  "confidence": "high",
+  "note": "Single page, consistently used. Not found in the DP-900 module."
+ },
+ {
+  "en": "ingestion / ingest",
+  "id": "ingestion",
+  "findings": [
+   {
+    "de": "Datenaufnahme / aufnehmen",
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/2-describe-warehousing",
+    "quote": "Datenaufnahme und -verarbeitung: Daten aus einem oder mehreren Transaktionsdatenspeichern, Dateien, Echtzeitdatenströmen oder anderen Quellen werden in einen Data Lake oder ein relationales Data Warehouse geladen.",
+    "sourceRank": 4
+   },
+   {
+    "de": "Datenerfassung / erfassen",
+    "url": "https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/3-data-ingestion-pipelines",
+    "quote": "Fabric Data Factory ist der empfohlene Ausgangspunkt für die pipeline-basierte Datenerfassung.",
+    "sourceRank": 4
+   },
+   {
+    "de": "einlesen",
+    "url": "https://learn.microsoft.com/de-de/fabric/data-factory/dataflows-gen2-overview",
+    "quote": "bietet Dataflow Gen2 erweiterte Funktionen, bessere Leistung und schnelle Kopiermöglichkeiten, um Daten schnell einlesen und transformieren zu können.",
+    "sourceRank": 3
+   }
+  ],
+  "rule": "unclear",
+  "article": "die",
+  "plural": null,
+  "suggested": "Datenerfassung (noun) / erfassen (verb) per glossary; 'aufnehmen' is equally frequent",
+  "confidence": "low",
+  "note": "Within the same module, unit 2 says 'Datenaufnahme', unit 3 title says 'Datenerfassungspipelines' but text says 'aufgenommen werden', 'Datenaufnahme'; module overview says 'Datenerfassungspipelines', 'Daten erfassen'. Fabric overview: 'Datenaufnahme', 'Aufnehmen von Daten' AND 'Erfassen, Vorbereiten und Transformieren'. Synapse: 'Erfassen von Daten aus über 90 Datenquellen'. Both used throughout; no winner."
+ }
+]
