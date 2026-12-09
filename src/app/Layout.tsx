@@ -40,6 +40,16 @@ const NAV_GROUPS: { id: string; label: string; links: NavEntry[] }[] = [
 
 const isUnder = (pathname: string, to: string) => pathname === to || pathname.startsWith(`${to}/`)
 
+/**
+ * Browser page translation swaps the text nodes React manages for its own, and
+ * React then crashes when it updates them. Only pages whose text stays put once
+ * rendered may be translated; every other page, including new ones, is marked
+ * translate="no". Dynamic bits inside these pages carry their own translate="no".
+ */
+export function isTranslatable(pathname: string) {
+  return pathname === '/' || pathname === '/explore' || ['/learn', '/guides', '/explore/walkthroughs'].some((to) => isUnder(pathname, to))
+}
+
 const linkClass = ({ isActive }: { isActive: boolean }) =>
   `block py-1 ${isActive ? 'font-semibold underline underline-offset-4' : 'text-chalk/80 hover:text-chalk'}`
 
@@ -139,8 +149,14 @@ export function Layout() {
           </ul>
         </nav>
       </header>
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">
-        <Suspense fallback={<p className="text-slate-500">Loading…</p>}>
+      <main translate={isTranslatable(pathname) ? undefined : 'no'} className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">
+        <Suspense
+          fallback={
+            <p translate="no" className="text-slate-500">
+              Loading…
+            </p>
+          }
+        >
           <Outlet />
         </Suspense>
       </main>

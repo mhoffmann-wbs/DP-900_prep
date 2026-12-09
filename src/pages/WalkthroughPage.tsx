@@ -52,7 +52,7 @@ function WalkthroughList() {
                 <strong>Cost:</strong> {meta.cost}
               </p>
               {done > 0 && (
-                <p className="mt-1 text-sm text-slate-500">
+                <p translate="no" className="mt-1 text-sm text-slate-500">
                   {done} of {meta.steps.length} steps done
                 </p>
               )}
@@ -94,7 +94,10 @@ function WalkthroughView({ walkthrough: { meta, Content } }: { walkthrough: Walk
         </div>
         <fieldset className="rounded-lg border border-slate-200 bg-white p-4">
           <legend className="px-1 font-semibold">
-            Checklist ({ticked.length} of {meta.steps.length})
+            Checklist{' '}
+            <span translate="no">
+              ({ticked.length} of {meta.steps.length})
+            </span>
           </legend>
           <ol className="space-y-1 text-sm">
             {meta.steps.map((step, i) => (
@@ -114,7 +117,7 @@ function WalkthroughView({ walkthrough: { meta, Content } }: { walkthrough: Walk
             ))}
           </ol>
           {ticked.length > 0 && (
-            <button type="button" onClick={() => resetWalkthrough(meta.id)} className="mt-3 rounded border px-3 py-1 text-sm print:hidden">
+            <button type="button" translate="no" onClick={() => resetWalkthrough(meta.id)} className="mt-3 rounded border px-3 py-1 text-sm print:hidden">
               Clear the checklist
             </button>
           )}

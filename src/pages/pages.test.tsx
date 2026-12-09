@@ -186,6 +186,18 @@ describe('pages', () => {
     expect(screen.getByRole('link', { name: 'Simulator: Data shape sorter' })).toBeInTheDocument()
   })
 
+  it('lets the browser translate lessons but not their SQL, and blocks it on interactive pages', async () => {
+    await renderAt('/learn/2.1')
+    expect(screen.getByRole('main')).not.toHaveAttribute('translate')
+    expect(screen.getByRole('button', { name: /Mark as read/ })).toHaveAttribute('translate', 'no')
+    const run = screen.getAllByRole('button', { name: 'Run' })[0]
+    expect(run!.closest('[translate="no"]')).not.toBeNull()
+    for (const code of document.querySelectorAll('main code')) expect(code.closest('[translate="no"]')).not.toBeNull()
+    cleanup()
+    await renderAt('/practice')
+    expect(screen.getByRole('main')).toHaveAttribute('translate', 'no')
+  })
+
   it('links a lesson to its SQL exercises', async () => {
     await renderAt('/learn/2.1')
     expect(screen.getByRole('link', { name: 'Stations by the harbour' })).toBeInTheDocument()
@@ -288,7 +300,7 @@ describe('guides and walkthroughs', () => {
     expect(screen.getByRole('heading', { name: 'Teardown' })).toBeInTheDocument()
     await user.click(screen.getByRole('checkbox', { name: /Delete the resource group/ }))
     expect(getProgress().walkthroughs['azure-sql']).toEqual([7])
-    expect(screen.getByText('Checklist (1 of 8)')).toBeInTheDocument()
+    expect(screen.getByText('(1 of 8)')).toHaveAttribute('translate', 'no')
     cleanup()
     await renderAt('/learn/2.2')
     expect(screen.getByRole('link', { name: 'Walkthrough: Create an Azure SQL Database and query it' })).toHaveAttribute(

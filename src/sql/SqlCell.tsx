@@ -32,7 +32,7 @@ export function SqlCell({ sql, rows }: { sql: string; rows?: number }) {
   }
 
   return (
-    <div className="not-prose my-4 space-y-2">
+    <div translate="no" className="not-prose my-4 space-y-2">
       <SqlEditor value={code} onChange={setCode} onRun={run} rows={rows ?? Math.min(12, initial.split('\n').length + 1)} />
       <div className="flex flex-wrap gap-2">
         <button type="button" onClick={run} disabled={running} className="rounded bg-brand px-4 py-1 text-sm font-medium text-chalk disabled:opacity-50">

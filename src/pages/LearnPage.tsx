@@ -168,6 +168,7 @@ function LessonView({ groupId }: { groupId: string }) {
         {lesson && (
           <button
             onClick={() => setLessonRead(groupId, !read)}
+            translate="no"
             className={`rounded px-4 py-2 font-medium ${read ? 'border border-brand text-brand-dark' : 'bg-brand text-chalk'}`}
           >
             {read ? '✓ Marked as read' : 'Mark as read'}

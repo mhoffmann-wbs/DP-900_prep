@@ -42,7 +42,9 @@ function A({ href = '', ...props }: ComponentProps<'a'>) {
 }
 
 // Code blocks and tables scroll sideways on phones, so they take keyboard focus (WCAG: scrollable regions must be reachable).
-const Pre = (props: ComponentProps<'pre'>) => <pre tabIndex={0} {...props} />
+// Code is SQL or product syntax, so page translation must leave it alone.
+const Pre = (props: ComponentProps<'pre'>) => <pre tabIndex={0} translate="no" {...props} />
+const Code = (props: ComponentProps<'code'>) => <code translate="no" {...props} />
 const Table = (props: ComponentProps<'table'>) => <table tabIndex={0} {...props} />
 
-export const lessonComponents: MDXComponents = { Services, Callout, SqlCell, a: A, pre: Pre, table: Table }
+export const lessonComponents: MDXComponents = { Services, Callout, SqlCell, a: A, pre: Pre, code: Code, table: Table }
