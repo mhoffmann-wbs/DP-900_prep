@@ -1,0 +1,142 @@
+[
+  {
+    "english": {
+      "id": "2.2-c01",
+      "objectiveId": "2.2.1",
+      "front": "Azure SQL Database, Managed Instance or SQL Server on a VM: a brand-new cloud app with minimal administration?",
+      "back": "Azure SQL Database, a fully managed PaaS database designed for the cloud. Managed Instance suits existing SQL Server workloads, and a VM gives full control but leaves the maintenance to you."
+    },
+    "german": {
+      "id": "2.2-c01",
+      "objectiveId": "2.2.1",
+      "front": "Azure SQL-Datenbank, Azure SQL Managed Instance oder SQL Server auf virtuellen Azure-Computern: eine brandneue Cloud-App mit minimalem Verwaltungsaufwand?",
+      "back": "Azure SQL-Datenbank, eine vollständig verwaltete PaaS-Datenbank (Platform-as-a-Service), die für die Cloud entwickelt wurde. Azure SQL Managed Instance passt zu bestehenden SQL Server-Workloads, und virtuelle Computer bieten volle Kontrolle, überlassen dir aber die Wartung."
+    }
+  },
+  {
+    "english": {
+      "id": "2.2-c02",
+      "objectiveId": "2.2.1",
+      "front": "Managed Instance or SQL Database: the depot app uses advanced SQL Server features and must change as little as possible?",
+      "back": "Managed Instance. It is near-100% compatible with on-premises SQL Server and runs a whole instance as PaaS. SQL Database may lack some features an old application relies on."
+    },
+    "german": {
+      "id": "2.2-c02",
+      "objectiveId": "2.2.1",
+      "front": "Azure SQL Managed Instance oder Azure SQL-Datenbank: Die Depot-App nutzt erweiterte SQL Server-Funktionen und soll möglichst wenig geändert werden?",
+      "back": "Azure SQL Managed Instance. Der Dienst ist nahezu 100 % kompatibel mit einem lokalen SQL Server und betreibt eine ganze Instanz als PaaS. Azure SQL-Datenbank kann einige Funktionen nicht bieten, auf die sich eine alte Anwendung stützt."
+    }
+  },
+  {
+    "english": {
+      "id": "2.2-c03",
+      "objectiveId": "2.2.1",
+      "front": "Only one Azure SQL option is IaaS. Which, and what does that mean for Priya?",
+      "back": "SQL Server on Azure Virtual Machines. Priya would patch the operating system and SQL Server, configure it and manage backups. In return, it gives full control and is fully compatible with on-premises SQL Server."
+    },
+    "german": {
+      "id": "2.2-c03",
+      "objectiveId": "2.2.1",
+      "front": "Nur eine Azure SQL-Option ist IaaS (Infrastructure-as-a-Service). Welche, und was bedeutet das für Priya Nair?",
+      "back": "SQL Server auf virtuellen Azure-Computern. Priya Nair müsste Betriebssystem und SQL Server patchen, konfigurieren und die Sicherungen verwalten. Dafür bietet diese Option volle Kontrolle und ist vollständig kompatibel mit einem lokalen SQL Server."
+    }
+  },
+  {
+    "english": {
+      "id": "2.2-c04",
+      "objectiveId": "2.2.1",
+      "front": "Single database or elastic pool: several city databases whose busy periods fall at different times?",
+      "back": "Elastic pool. The databases share one pool of memory, storage and processing power and take turns using it, which cuts cost. A single database has its own resources."
+    },
+    "german": {
+      "id": "2.2-c04",
+      "objectiveId": "2.2.1",
+      "front": "Einzeldatenbank oder Pool für elastische Datenbanken: mehrere Stadtdatenbanken, deren Spitzenzeiten zu unterschiedlichen Zeiten liegen?",
+      "back": "Pool für elastische Datenbanken. Die Datenbanken teilen sich einen gemeinsamen Vorrat an Arbeitsspeicher, Speicher und Rechenleistung und nutzen ihn abwechselnd, was die Kosten senkt. Eine Einzeldatenbank hat eigene Ressourcen."
+    }
+  },
+  {
+    "english": {
+      "id": "2.2-c05",
+      "objectiveId": "2.2.1",
+      "front": "A legacy app needs direct access to the server's operating system. Which Azure SQL option fits?",
+      "back": "SQL Server on Azure Virtual Machines. It is the only one that gives operating-system access and complete control. Managed Instance and SQL Database are PaaS, where Microsoft runs the machines."
+    },
+    "german": {
+      "id": "2.2-c05",
+      "objectiveId": "2.2.1",
+      "front": "Eine alte App braucht direkten Zugriff auf das Betriebssystem des Servers. Welche Azure SQL-Option passt?",
+      "back": "SQL Server auf virtuellen Azure-Computern. Nur diese Option bietet Zugriff auf das Betriebssystem und vollständige Kontrolle. Azure SQL Managed Instance und Azure SQL-Datenbank sind PaaS, dort betreibt Microsoft die Maschinen."
+    }
+  },
+  {
+    "english": {
+      "id": "2.2-c06",
+      "objectiveId": "2.2.2",
+      "front": "PostgreSQL or MySQL: which is object-relational, storing custom data types and geometric shapes?",
+      "back": "PostgreSQL. Besides ordinary tables, it handles custom types and geometric data such as lines, circles and polygons, and can be extended. MySQL is popular for web applications. Azure has a managed PaaS service for each."
+    },
+    "german": {
+      "id": "2.2-c06",
+      "objectiveId": "2.2.2",
+      "front": "PostgreSQL oder MySQL: Welche Datenbank ist objektrelational und speichert benutzerdefinierte Datentypen und geometrische Formen?",
+      "back": "PostgreSQL. Neben gewöhnlichen Tabellen verarbeitet sie benutzerdefinierte Typen und geometrische Daten wie Linien, Kreise und Polygone und lässt sich erweitern. MySQL ist für Webanwendungen beliebt. Für beide gibt es in Azure einen verwalteten PaaS-Dienst."
+    }
+  },
+  {
+    "english": {
+      "id": "2.2-c07",
+      "objectiveId": "2.2.2",
+      "front": "Why does Azure offer managed PostgreSQL and MySQL?",
+      "back": "So organizations already running these open-source databases can move to Azure quickly without significant application changes. Microsoft handles backups, failover and scaling, while the developers keep their code and tools."
+    },
+    "german": {
+      "id": "2.2-c07",
+      "objectiveId": "2.2.2",
+      "front": "Warum bietet Azure verwaltetes PostgreSQL und MySQL an?",
+      "back": "Damit Organisationen, die diese Open-Source-Datenbanken bereits betreiben, schnell und ohne wesentliche Anwendungsänderungen nach Azure umziehen können. Microsoft übernimmt Sicherungen, Failover und Skalierung, während die Entwicklungsteams ihren Code und ihre Tools behalten."
+    }
+  },
+  {
+    "english": {
+      "id": "2.2-c08",
+      "objectiveId": "2.2.2",
+      "front": "The route planner is built on PostgreSQL. Which Azure service lets developers keep their code?",
+      "back": "Azure Database for PostgreSQL, using the flexible server deployment option. Microsoft handles backups and failover. Azure SQL services are for SQL Server and T-SQL, not PostgreSQL."
+    },
+    "german": {
+      "id": "2.2-c08",
+      "objectiveId": "2.2.2",
+      "front": "Die Routenplanung ist auf PostgreSQL aufgebaut. Welcher Azure-Dienst lässt die Entwicklungsteams ihren Code behalten?",
+      "back": "Azure Database for PostgreSQL mit der Bereitstellungsoption Flexible Server. Microsoft übernimmt Sicherungen und Failover. Die Azure SQL-Dienste sind für SQL Server und T-SQL gedacht, nicht für PostgreSQL."
+    }
+  },
+  {
+    "english": {
+      "id": "2.2-c09",
+      "objectiveId": "2.2.2",
+      "front": "Azure SQL Database or Azure Database for MySQL: which is built on SQL Server and T-SQL?",
+      "back": "Azure SQL Database. All Azure SQL services are SQL Server based. MySQL and PostgreSQL are separate products with their own Azure services, and both are PaaS."
+    },
+    "german": {
+      "id": "2.2-c09",
+      "objectiveId": "2.2.2",
+      "front": "Azure SQL-Datenbank oder Azure Database for MySQL: Welcher Dienst basiert auf SQL Server und T-SQL?",
+      "back": "Azure SQL-Datenbank. Alle Azure SQL-Dienste basieren auf SQL Server. MySQL und PostgreSQL sind eigene Produkte mit eigenen Azure-Diensten, und beide sind PaaS."
+    }
+  },
+  {
+    "english": {
+      "id": "2.2-c10",
+      "objectiveId": "2.2.2",
+      "front": "What does \"flexible server\" mean for Azure Database for MySQL and PostgreSQL?",
+      "back": "It is the deployment option the course describes for both: a fully managed service giving more control over server configuration and cost-optimization controls. Microsoft still runs the server, so a few on-premises admin tools or extensions may be unavailable."
+    },
+    "german": {
+      "id": "2.2-c10",
+      "objectiveId": "2.2.2",
+      "front": "Was bedeutet „Flexible Server“ bei Azure Database for MySQL und PostgreSQL?",
+      "back": "Das ist die Bereitstellungsoption, die der Kurs für beide beschreibt: ein vollständig verwalteter Dienst mit mehr Kontrolle über die Serverkonfiguration und mit Kontrollen zur Kostenoptimierung. Microsoft betreibt den Server weiterhin, daher fehlen manche lokalen Verwaltungstools oder Erweiterungen eventuell."
+    }
+  }
+]

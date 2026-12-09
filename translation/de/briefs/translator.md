@@ -144,3 +144,5 @@ Report: files written, items translated, concerns by severity, the final checker
   compound), "logischer Server", "Einzeldatenbank" (single database), "Zonenredundanz" / "zonenredundant",
   on-premises → "lokal" ("lokale SQL Server-Installationen"), medallion → "Medallion-Architektur" with "Bronzeschicht",
   "Silberschicht", "Goldschicht".
+- IaaS/PaaS/SaaS are "Servicemodelle" ("Servicemodell"), never "Dienstebene" (that is a tier) or "Servicestufe".
+- limitation/restriction → "Beschränkung" or "Grenze"; "Einschränkung" is only Constraint.

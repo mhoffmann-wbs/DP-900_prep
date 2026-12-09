@@ -341,7 +341,7 @@ describe('guides and walkthroughs', () => {
     const user = userEvent.setup()
     await renderAt('/glossary?lang=de')
     expect(await screen.findByRole('heading', { level: 1, name: 'Glossar der Prüfungsbegriffe' })).toBeInTheDocument()
-    const sqlDb = screen.getByRole('row', { name: /Azure SQL-Datenbank/ })
+    const sqlDb = screen.getAllByRole('row').find((row) => within(row).queryByText('Azure SQL-Datenbank', { exact: true }))!
     expect(within(sqlDb).getByRole('link', { name: 'Quelle 1' })).toHaveAttribute('href', expect.stringMatching(/^https:\/\/learn\.microsoft\.com\/de-de\//))
     await user.type(screen.getByRole('searchbox', { name: 'Suche' }), 'cool')
     const cool = screen.getByRole('row', { name: /kalte Zugriffsebene/ })

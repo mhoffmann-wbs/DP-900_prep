@@ -1,0 +1,62 @@
+[
+  {
+    "front": "Azure SQL-Datenbank, Azure SQL Managed Instance oder SQL Server auf virtuellen Azure-Computern: eine brandneue Cloud-App mit minimalem Verwaltungsaufwand?",
+    "back": "Azure SQL-Datenbank, eine vollständig verwaltete PaaS-Datenbank (Platform-as-a-Service), die für die Cloud entwickelt wurde. Azure SQL Managed Instance passt zu bestehenden SQL Server-Workloads, und virtuelle Computer bieten volle Kontrolle, überlassen dir aber die Wartung.",
+    "id": "2.2-c01",
+    "srcHash": "016877f9"
+  },
+  {
+    "front": "Azure SQL Managed Instance oder Azure SQL-Datenbank: Die Depot-App nutzt erweiterte SQL Server-Funktionen und soll möglichst wenig geändert werden?",
+    "back": "Azure SQL Managed Instance. Der Dienst ist nahezu 100 % kompatibel mit einem lokalen SQL Server und betreibt eine ganze Instanz als PaaS. Azure SQL-Datenbank kann einige Funktionen nicht bieten, auf die sich eine alte Anwendung stützt.",
+    "id": "2.2-c02",
+    "srcHash": "bafc4244"
+  },
+  {
+    "front": "Nur eine Azure SQL-Option ist IaaS (Infrastructure-as-a-Service). Welche, und was bedeutet das für Priya Nair?",
+    "back": "SQL Server auf virtuellen Azure-Computern. Priya Nair müsste Betriebssystem und SQL Server patchen, konfigurieren und die Sicherungen verwalten. Dafür bietet diese Option volle Kontrolle und ist vollständig kompatibel mit einem lokalen SQL Server.",
+    "id": "2.2-c03",
+    "srcHash": "4984823e"
+  },
+  {
+    "front": "Einzeldatenbank oder Pool für elastische Datenbanken: mehrere Stadtdatenbanken, deren Spitzenzeiten zu unterschiedlichen Zeiten liegen?",
+    "back": "Pool für elastische Datenbanken. Die Datenbanken teilen sich einen gemeinsamen Vorrat an Arbeitsspeicher, Speicher und Rechenleistung und nutzen ihn abwechselnd, was die Kosten senkt. Eine Einzeldatenbank hat eigene Ressourcen.",
+    "id": "2.2-c04",
+    "srcHash": "914ea12e"
+  },
+  {
+    "front": "Eine alte App braucht direkten Zugriff auf das Betriebssystem des Servers. Welche Azure SQL-Option passt?",
+    "back": "SQL Server auf virtuellen Azure-Computern. Nur diese Option bietet Zugriff auf das Betriebssystem und vollständige Kontrolle. Azure SQL Managed Instance und Azure SQL-Datenbank sind PaaS, dort betreibt Microsoft die Maschinen.",
+    "id": "2.2-c05",
+    "srcHash": "a2a9786f"
+  },
+  {
+    "front": "PostgreSQL oder MySQL: Welche Datenbank ist objektrelational und speichert benutzerdefinierte Datentypen und geometrische Formen?",
+    "back": "PostgreSQL. Neben gewöhnlichen Tabellen verarbeitet sie benutzerdefinierte Typen und geometrische Daten wie Linien, Kreise und Polygone und lässt sich erweitern. MySQL ist für Webanwendungen beliebt. Für beide gibt es in Azure einen verwalteten PaaS-Dienst.",
+    "id": "2.2-c06",
+    "srcHash": "2a36ab99"
+  },
+  {
+    "front": "Warum bietet Azure verwaltetes PostgreSQL und MySQL an?",
+    "back": "Damit Organisationen, die diese Open-Source-Datenbanken bereits betreiben, schnell und ohne wesentliche Anwendungsänderungen nach Azure umziehen können. Microsoft übernimmt Sicherungen, Failover und Skalierung, während die Entwicklungsteams ihren Code und ihre Tools behalten.",
+    "id": "2.2-c07",
+    "srcHash": "aeb69228"
+  },
+  {
+    "front": "Die Routenplanung ist auf PostgreSQL aufgebaut. Welcher Azure-Dienst lässt die Entwicklungsteams ihren Code behalten?",
+    "back": "Azure Database for PostgreSQL mit der Bereitstellungsoption Flexible Server. Microsoft übernimmt Sicherungen und Failover. Die Azure SQL-Dienste sind für SQL Server und T-SQL gedacht, nicht für PostgreSQL.",
+    "id": "2.2-c08",
+    "srcHash": "849eec28"
+  },
+  {
+    "front": "Azure SQL-Datenbank oder Azure Database for MySQL: Welcher Dienst basiert auf SQL Server und T-SQL?",
+    "back": "Azure SQL-Datenbank. Alle Azure SQL-Dienste basieren auf SQL Server. MySQL und PostgreSQL sind eigene Produkte mit eigenen Azure-Diensten, und beide sind PaaS.",
+    "id": "2.2-c09",
+    "srcHash": "7ba25217"
+  },
+  {
+    "front": "Was bedeutet „Flexible Server“ bei Azure Database for MySQL und PostgreSQL?",
+    "back": "Das ist die Bereitstellungsoption, die der Kurs für beide beschreibt: ein vollständig verwalteter Dienst mit mehr Kontrolle über die Serverkonfiguration und mit Kontrollen zur Kostenoptimierung. Microsoft betreibt den Server weiterhin, daher fehlen manche lokalen Verwaltungstools oder Erweiterungen eventuell.",
+    "id": "2.2-c10",
+    "srcHash": "b9b49043"
+  }
+]

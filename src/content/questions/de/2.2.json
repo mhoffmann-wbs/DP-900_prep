@@ -372,11 +372,11 @@
       },
       {
         "text": "Du betreibst die Datenbank auf eigenen Servern im eigenen Gebäude.",
-        "rationale": "Das beschreibt eine lokale Umgebung und keine Servicestufe der Cloud."
+        "rationale": "Das beschreibt eine lokale Umgebung und kein Servicemodell der Cloud."
       },
       {
         "text": "Die Datenbank speichert nur unstrukturierte Dateien wie Fotos.",
-        "rationale": "Die Servicestufe sagt nichts über die Form der Daten aus."
+        "rationale": "Das Servicemodell sagt nichts über die Form der Daten aus."
       }
     ],
     "explanation": "PaaS bedeutet, dass dir die Plattform betrieben wird; bei IaaS mietest du nur die grundlegenden Bausteine.",
@@ -512,7 +512,7 @@
       },
       {
         "text": "SQL Server auf einem virtuellen Computer",
-        "rationale": "Er ist relationales SQL Server, das das Modul nicht als objektrelational beschreibt."
+        "rationale": "Er ist ein relationaler SQL Server, das das Modul nicht als objektrelational beschreibt."
       },
       {
         "text": "Azure Table Storage",
@@ -552,7 +552,7 @@
     "srcHash": "1de00fa1"
   },
   {
-    "stem": "Tomás zieht eine lokale PostgreSQL-Datenbank nach Azure Database for PostgreSQL um. Welche Einschränkung sollte das Team erwarten, weil Microsoft den Server betreibt?",
+    "stem": "Tomás zieht eine lokale PostgreSQL-Datenbank nach Azure Database for PostgreSQL um. Welche Beschränkung sollte das Team erwarten, weil Microsoft den Server betreibt?",
     "options": [
       {
         "text": "Jede PL/pgSQL-Funktion muss in T-SQL neu geschrieben werden.",
@@ -604,7 +604,7 @@
     "options": [
       {
         "text": "SQL Server, installiert auf einem Server im eigenen Depot von Brightspoke",
-        "rationale": "Das ist lokal (On-Premises) und keine Cloud-Dienstebene."
+        "rationale": "Das ist lokal (On-Premises) und kein Cloud-Servicemodell."
       },
       {
         "text": "Azure SQL-Datenbank",
@@ -947,7 +947,7 @@
         "rationale": "Es läuft auf PostgreSQL."
       }
     ],
-    "explanation": "Kompatibilität, Dienstebene und Engine zu verwechseln, sind die klassischen Fallen.",
+    "explanation": "Kompatibilität, Servicemodell (IaaS oder PaaS) und Engine zu verwechseln, ist die klassische Falle.",
     "id": "2.2-039",
     "srcHash": "fadbba32"
   },
@@ -1055,7 +1055,7 @@
       {
         "options": [
           "die verwaltete Instanz",
-          "Flexible Server",
+          "der Flexible Server",
           "der Pool für elastische Datenbanken"
         ]
       }
@@ -1073,7 +1073,7 @@
       },
       {
         "target": "Eine Datenbank braucht eigene, im Voraus reservierte Ressourcen",
-        "value": "Einzeldatenbank mit bereitgestellten Computeressourcen"
+        "value": "Einzeldatenbank mit bereitgestellter Computeebene"
       },
       {
         "target": "Eine selten genutzte Datenbank soll nur die tatsächlich genutzte Rechenleistung abrechnen und darf pausieren",
@@ -1279,7 +1279,7 @@
             "rationale": "Sie müsste für SQL Server und T-SQL neu geschrieben werden."
           }
         ],
-        "explanation": "Ordne jede Anwendung der Engine und Dienstebene zu, die sie braucht."
+        "explanation": "Ordne jede Anwendung der Engine und Servicemodell zu, die sie braucht."
       }
     ],
     "id": "2.2-051",
