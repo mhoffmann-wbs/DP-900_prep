@@ -1,0 +1,887 @@
+[
+  {
+    "id": "1.2-027",
+    "groupId": "1.2",
+    "kind": "multi",
+    "objectives": [
+      "1.2.1"
+    ],
+    "stem": "Which two formats are Apache projects that are optimized for storage and processing? Each correct answer presents a complete solution. (Select TWO.)",
+    "explanation": "Parquet and Avro both add compression and efficient structure.",
+    "select": 2,
+    "options": [
+      {
+        "text": "CSV",
+        "correct": false,
+        "rationale": "Plain delimited text is readable but is not optimized for space or speed."
+      },
+      {
+        "text": "Avro",
+        "correct": true,
+        "rationale": "An Apache project that stores records row by row and keeps storage and network needs small."
+      },
+      {
+        "text": "XML",
+        "correct": false,
+        "rationale": "A readable markup language, not an optimized storage format."
+      },
+      {
+        "text": "Parquet",
+        "correct": true,
+        "rationale": "An Apache project that stores column by column and compresses efficiently."
+      },
+      {
+        "text": "JSON",
+        "correct": false,
+        "rationale": "A readable text format that is convenient but not optimized."
+      }
+    ]
+  },
+  {
+    "id": "1.2-028",
+    "groupId": "1.2",
+    "kind": "multi",
+    "objectives": [
+      "1.2.1"
+    ],
+    "stem": "Which three capabilities does Delta Lake add to files in a data lake? Each correct answer presents a part of the solution. (Select THREE.)",
+    "explanation": "Delta Lake is Parquet plus a transaction log.",
+    "select": 3,
+    "options": [
+      {
+        "text": "A header written in JSON that describes the structure",
+        "correct": false,
+        "rationale": "That describes Avro, not Delta Lake."
+      },
+      {
+        "text": "Angle-bracket tags that define elements",
+        "correct": false,
+        "rationale": "That describes XML, not Delta Lake."
+      },
+      {
+        "text": "ACID transactions",
+        "correct": true,
+        "rationale": "The transaction log brings reliable, all-or-nothing changes."
+      },
+      {
+        "text": "Dependable updates",
+        "correct": true,
+        "rationale": "The log makes updates to lake files dependable."
+      },
+      {
+        "text": "Data versioning",
+        "correct": true,
+        "rationale": "The log keeps track of versions of the data."
+      }
+    ]
+  },
+  {
+    "id": "1.2-029",
+    "groupId": "1.2",
+    "kind": "multi",
+    "objectives": [
+      "1.2.2"
+    ],
+    "stem": "Which three are types of nonrelational (NoSQL) database? Each correct answer presents a part of the solution. (Select THREE.)",
+    "explanation": "The four types are key-value, document, column family and graph.",
+    "select": 3,
+    "options": [
+      {
+        "text": "Graph",
+        "correct": true,
+        "rationale": "Entities are nodes, with links that define relationships."
+      },
+      {
+        "text": "Document",
+        "correct": true,
+        "rationale": "Each value is a JSON document the system can query."
+      },
+      {
+        "text": "Column family",
+        "correct": true,
+        "rationale": "Rows hold columns grouped into column families."
+      },
+      {
+        "text": "Data warehouse",
+        "correct": false,
+        "rationale": "A data warehouse is a relational analytical store, not a type of nonrelational database."
+      },
+      {
+        "text": "Relational",
+        "correct": false,
+        "rationale": "A relational database applies a table schema, so it is not nonrelational."
+      }
+    ]
+  },
+  {
+    "id": "1.2-030",
+    "groupId": "1.2",
+    "kind": "multi",
+    "objectives": [
+      "1.2.2"
+    ],
+    "stem": "Which two statements describe a data lakehouse? Each correct answer presents a complete solution. (Select TWO.)",
+    "explanation": "A lakehouse is the lake and the warehouse together.",
+    "select": 2,
+    "options": [
+      {
+        "text": "It is a nonrelational key-value store",
+        "correct": false,
+        "rationale": "A lakehouse is an analytical store, not a key-value store."
+      },
+      {
+        "text": "It can only hold unstructured data such as photos",
+        "correct": false,
+        "rationale": "A lakehouse offers tables over files, so it holds structured data too."
+      },
+      {
+        "text": "It replaces file storage with a transactional database",
+        "correct": false,
+        "rationale": "It keeps its files in the lake and adds tables over them."
+      },
+      {
+        "text": "It uses tabular abstractions over files in the lake",
+        "correct": true,
+        "rationale": "Tables are laid over files in the lake so they can be queried."
+      },
+      {
+        "text": "It combines the storage of a lake with the relational querying of a warehouse",
+        "correct": true,
+        "rationale": "This is the central idea of a lakehouse."
+      }
+    ]
+  },
+  {
+    "id": "1.2-031",
+    "groupId": "1.2",
+    "kind": "multi",
+    "objectives": [
+      "1.2.3"
+    ],
+    "stem": "Which two options are part of Azure Storage? Each correct answer presents a complete solution. (Select TWO.)",
+    "explanation": "Azure Storage holds blobs, file shares and tables.",
+    "select": 2,
+    "options": [
+      {
+        "text": "Blob containers",
+        "correct": true,
+        "rationale": "Scalable, cost-effective storage for binary files."
+      },
+      {
+        "text": "Azure Stream Analytics",
+        "correct": false,
+        "rationale": "A real-time stream processing engine, not part of Azure Storage."
+      },
+      {
+        "text": "File shares",
+        "correct": true,
+        "rationale": "File shares like those in corporate networks."
+      },
+      {
+        "text": "Azure SQL Database",
+        "correct": false,
+        "rationale": "A separate relational database service, not part of Azure Storage."
+      },
+      {
+        "text": "Azure Cosmos DB",
+        "correct": false,
+        "rationale": "A separate NoSQL database service, not part of Azure Storage."
+      }
+    ]
+  },
+  {
+    "id": "1.2-032",
+    "groupId": "1.2",
+    "kind": "multi",
+    "objectives": [
+      "1.2.3"
+    ],
+    "stem": "Which two services move and transform data with pipelines? Each correct answer presents a complete solution. (Select TWO.)",
+    "explanation": "Both versions of Data Factory run pipelines.",
+    "select": 2,
+    "options": [
+      {
+        "text": "Power BI",
+        "correct": false,
+        "rationale": "Power BI visualizes data and does not run ETL pipelines."
+      },
+      {
+        "text": "Data Factory in Microsoft Fabric",
+        "correct": true,
+        "rationale": "It is called the next generation of Azure Data Factory and runs pipelines too."
+      },
+      {
+        "text": "Azure Files",
+        "correct": false,
+        "rationale": "It is a network file share and does not run pipelines."
+      },
+      {
+        "text": "Azure Data Factory",
+        "correct": true,
+        "rationale": "It builds pipelines for extract, transform and load work."
+      },
+      {
+        "text": "Azure Cosmos DB",
+        "correct": false,
+        "rationale": "It stores NoSQL data and does not run pipelines."
+      }
+    ]
+  },
+  {
+    "id": "1.2-033",
+    "groupId": "1.2",
+    "kind": "multi",
+    "objectives": [
+      "1.2.3"
+    ],
+    "stem": "Which three Azure services are managed relational options for transactional data? Each correct answer presents a complete solution. (Select THREE.)",
+    "explanation": "Azure SQL, PostgreSQL and MySQL services all host relational databases.",
+    "select": 3,
+    "options": [
+      {
+        "text": "Azure Blob Storage",
+        "correct": false,
+        "rationale": "It stores files, not relational tables."
+      },
+      {
+        "text": "Azure Table storage",
+        "correct": false,
+        "rationale": "A key-value store, not a relational database."
+      },
+      {
+        "text": "Azure SQL Database",
+        "correct": true,
+        "rationale": "A fully managed relational database."
+      },
+      {
+        "text": "Azure Database for MySQL",
+        "correct": true,
+        "rationale": "A managed relational service for MySQL."
+      },
+      {
+        "text": "Azure Database for PostgreSQL",
+        "correct": true,
+        "rationale": "A managed relational service for PostgreSQL."
+      }
+    ]
+  },
+  {
+    "id": "1.2-034",
+    "groupId": "1.2",
+    "kind": "yesno",
+    "objectives": [
+      "1.2.1"
+    ],
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "explanation": "Parquet is columns and Avro is rows.",
+    "statements": [
+      {
+        "text": "Parquet stores the values of each column together.",
+        "answer": true,
+        "rationale": "Parquet is a columnar format, so each column is kept together."
+      },
+      {
+        "text": "Avro stores records row by row.",
+        "answer": true,
+        "rationale": "Avro is a row-based format, with each record stored in turn."
+      },
+      {
+        "text": "CSV is an optimized binary format.",
+        "answer": false,
+        "rationale": "CSV is readable plain text, not an optimized binary format."
+      }
+    ]
+  },
+  {
+    "id": "1.2-035",
+    "groupId": "1.2",
+    "kind": "yesno",
+    "objectives": [
+      "1.2.3"
+    ],
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "explanation": "Table storage and Cosmos DB for Table share the same key-value concepts. Microsoft keeps Table storage available, so it has not been retired.",
+    "statements": [
+      {
+        "text": "Azure Table storage has been retired.",
+        "answer": false,
+        "rationale": "Microsoft keeps Azure Table storage available. Cosmos DB for Table is simply the newer service."
+      },
+      {
+        "text": "Azure Cosmos DB for Table is the newer service with the same concepts.",
+        "answer": true,
+        "rationale": "It is the newer service and uses the same key-value concepts as Table storage."
+      },
+      {
+        "text": "Azure Table storage is a key-value store inside Azure Storage.",
+        "answer": true,
+        "rationale": "Tables are one of the Azure Storage options, alongside blobs and file shares."
+      }
+    ]
+  },
+  {
+    "id": "1.2-036",
+    "groupId": "1.2",
+    "kind": "yesno",
+    "objectives": [
+      "1.2.1",
+      "1.2.2"
+    ],
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "explanation": "A warehouse has a relational SQL engine, a lake holds files rather than a relational schema, and raw data as it arrived sits in bronze, not silver.",
+    "statements": [
+      {
+        "text": "A data warehouse has no relational SQL engine.",
+        "answer": false,
+        "rationale": "A warehouse has a fully relational SQL engine."
+      },
+      {
+        "text": "A data lake is a fully relational store optimized for queries.",
+        "answer": false,
+        "rationale": "A lake holds file-based data. The relational, read-optimized store is the warehouse."
+      },
+      {
+        "text": "The silver layer of a medallion architecture holds raw data as it arrived.",
+        "answer": false,
+        "rationale": "Raw data as it arrived is bronze. Silver is cleansed."
+      }
+    ]
+  },
+  {
+    "id": "1.2-037",
+    "groupId": "1.2",
+    "kind": "yesno",
+    "objectives": [
+      "1.2.3"
+    ],
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "explanation": "SQL Server on a virtual machine gives full control and full management duty. Fabric is SaaS with nothing to install, and Azure SQL Database is PaaS, so Microsoft manages the servers.",
+    "statements": [
+      {
+        "text": "SQL Server on an Azure virtual machine leaves you responsible for managing the server.",
+        "answer": true,
+        "rationale": "A virtual machine gives full configurability and full management responsibility."
+      },
+      {
+        "text": "Microsoft Fabric has to be installed on your own servers.",
+        "answer": false,
+        "rationale": "Fabric is a SaaS platform, so nothing needs to be installed."
+      },
+      {
+        "text": "Azure SQL Database is a fully managed PaaS service.",
+        "answer": true,
+        "rationale": "Microsoft manages the servers, patching and backups for this PaaS service."
+      }
+    ]
+  },
+  {
+    "id": "1.2-038",
+    "groupId": "1.2",
+    "kind": "yesno",
+    "objectives": [
+      "1.2.2"
+    ],
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "explanation": "Key-value is general and document is specific.",
+    "statements": [
+      {
+        "text": "Columnar and column family mean the same thing.",
+        "answer": false,
+        "rationale": "Columnar describes how a file such as Parquet stores values. Column family is a type of database."
+      },
+      {
+        "text": "In a document database, the value is a JSON document that the system can query.",
+        "answer": true,
+        "rationale": "The system is optimized to parse and query the JSON value."
+      },
+      {
+        "text": "In a key-value database, the value can be in any format.",
+        "answer": true,
+        "rationale": "A plain key-value store places no format limit on the value."
+      }
+    ]
+  },
+  {
+    "id": "1.2-039",
+    "groupId": "1.2",
+    "kind": "yesno",
+    "objectives": [
+      "1.2.3"
+    ],
+    "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+    "explanation": "Databricks is a Spark analytics platform, Data Explorer queries log and telemetry data, and Stream Analytics processes live streams rather than storing files for the long term.",
+    "statements": [
+      {
+        "text": "Azure Databricks is a relational database engine built on SQL Server.",
+        "answer": false,
+        "rationale": "Databricks is a cloud analytics platform built on Apache Spark."
+      },
+      {
+        "text": "Azure Data Explorer is used to query log and IoT telemetry data.",
+        "answer": true,
+        "rationale": "It is a fully managed platform for querying log and IoT telemetry data."
+      },
+      {
+        "text": "Azure Stream Analytics stores files in a data lake for long-term use.",
+        "answer": false,
+        "rationale": "Stream Analytics is a real-time stream processing engine, not a long-term file store."
+      }
+    ]
+  },
+  {
+    "id": "1.2-040",
+    "groupId": "1.2",
+    "kind": "dropdown",
+    "objectives": [
+      "1.2.1"
+    ],
+    "stem": "Complete the sentence.",
+    "template": "Parquet is a {{1}} format, Avro is a {{2}} format, and Delta Lake adds a {{3}} to Parquet files.",
+    "explanation": "Parquet is columns, Avro is rows and Delta Lake is Parquet plus a transaction log.",
+    "blanks": [
+      {
+        "options": [
+          "columnar",
+          "row-based",
+          "fixed-width"
+        ],
+        "answer": "columnar"
+      },
+      {
+        "options": [
+          "row-based",
+          "columnar",
+          "tag-based"
+        ],
+        "answer": "row-based"
+      },
+      {
+        "options": [
+          "transaction log",
+          "JSON header",
+          "primary key"
+        ],
+        "answer": "transaction log"
+      }
+    ]
+  },
+  {
+    "id": "1.2-041",
+    "groupId": "1.2",
+    "kind": "dropdown",
+    "objectives": [
+      "1.2.2"
+    ],
+    "stem": "Complete the sentence.",
+    "template": "Brightspoke keeps rider profiles in a {{1}} database, payments in a {{2}} database, and the network of riders and stations in a {{3}} database.",
+    "explanation": "Profiles that vary suit a document database, payments with strict rules suit a relational database, and connected riders and stations suit a graph database.",
+    "blanks": [
+      {
+        "options": [
+          "document",
+          "relational",
+          "graph"
+        ],
+        "answer": "document"
+      },
+      {
+        "options": [
+          "relational",
+          "document",
+          "graph"
+        ],
+        "answer": "relational"
+      },
+      {
+        "options": [
+          "graph",
+          "relational",
+          "document"
+        ],
+        "answer": "graph"
+      }
+    ]
+  },
+  {
+    "id": "1.2-042",
+    "groupId": "1.2",
+    "kind": "dropdown",
+    "objectives": [
+      "1.2.2"
+    ],
+    "stem": "Complete the sentence.",
+    "template": "A {{1}} holds large volumes of file-based data, a {{2}} stores data in a relational schema optimized for reads, and a {{3}} combines the strengths of both.",
+    "explanation": "A lake holds files in bulk, a warehouse is a relational schema optimized for reads, and a lakehouse puts relational tables over lake files to combine the two.",
+    "blanks": [
+      {
+        "options": [
+          "data lake",
+          "data warehouse",
+          "data lakehouse"
+        ],
+        "answer": "data lake"
+      },
+      {
+        "options": [
+          "data warehouse",
+          "data lake",
+          "data lakehouse"
+        ],
+        "answer": "data warehouse"
+      },
+      {
+        "options": [
+          "data lakehouse",
+          "data lake",
+          "data warehouse"
+        ],
+        "answer": "data lakehouse"
+      }
+    ]
+  },
+  {
+    "id": "1.2-043",
+    "groupId": "1.2",
+    "kind": "dropdown",
+    "objectives": [
+      "1.2.3"
+    ],
+    "stem": "Complete the sentence.",
+    "template": "Azure Cosmos DB is a global-scale {{1}} database, Azure SQL Database is a fully managed {{2}} service, and Microsoft Fabric is a unified {{3}} platform.",
+    "explanation": "Cosmos DB is NoSQL, SQL Database is PaaS and Fabric is SaaS.",
+    "blanks": [
+      {
+        "options": [
+          "NoSQL",
+          "relational",
+          "file-based"
+        ],
+        "answer": "NoSQL"
+      },
+      {
+        "options": [
+          "PaaS",
+          "IaaS",
+          "SaaS"
+        ],
+        "answer": "PaaS"
+      },
+      {
+        "options": [
+          "SaaS",
+          "PaaS",
+          "IaaS"
+        ],
+        "answer": "SaaS"
+      }
+    ]
+  },
+  {
+    "id": "1.2-044",
+    "groupId": "1.2",
+    "kind": "match",
+    "objectives": [
+      "1.2.1"
+    ],
+    "stem": "Match each file format to its description.",
+    "explanation": "Each format has a distinct layout or feature.",
+    "pairs": [
+      {
+        "target": "CSV",
+        "value": "Plain text with commas between fields and one row per line"
+      },
+      {
+        "target": "JSON",
+        "value": "Named attributes in braces that can nest"
+      },
+      {
+        "target": "Parquet",
+        "value": "Columnar format widely used in data lakes"
+      },
+      {
+        "target": "Avro",
+        "value": "Row-based format with a JSON header"
+      },
+      {
+        "target": "Delta Lake",
+        "value": "Parquet files plus a transaction log"
+      }
+    ]
+  },
+  {
+    "id": "1.2-045",
+    "groupId": "1.2",
+    "kind": "match",
+    "objectives": [
+      "1.2.3"
+    ],
+    "stem": "Match each Brightspoke need to the Azure Storage option.",
+    "explanation": "Blobs hold photos, file shares open like a network drive and tables hold key-value data. Azure SQL Managed Instance is a database service, not an Azure Storage option.",
+    "pairs": [
+      {
+        "target": "Maintenance photos",
+        "value": "Blob container"
+      },
+      {
+        "target": "Ops documents opened as a network drive",
+        "value": "File share"
+      },
+      {
+        "target": "Fast lookups of simple key-value data",
+        "value": "Table"
+      }
+    ],
+    "distractors": [
+      "Azure SQL Managed Instance"
+    ]
+  },
+  {
+    "id": "1.2-046",
+    "groupId": "1.2",
+    "kind": "match",
+    "objectives": [
+      "1.2.3"
+    ],
+    "stem": "Match each need to the Azure service.",
+    "explanation": "Each need maps to one service: live streams to Stream Analytics, log and telemetry queries to Data Explorer, ETL to Data Factory, Spark to Databricks and reports to Power BI. Azure Files is a file share and fits none of them.",
+    "pairs": [
+      {
+        "target": "Process live streams of data",
+        "value": "Azure Stream Analytics"
+      },
+      {
+        "target": "Query log and telemetry data",
+        "value": "Azure Data Explorer"
+      },
+      {
+        "target": "Run ETL pipelines",
+        "value": "Azure Data Factory"
+      },
+      {
+        "target": "Large-scale data engineering with Spark",
+        "value": "Azure Databricks"
+      },
+      {
+        "target": "Build reports and dashboards",
+        "value": "Power BI"
+      }
+    ],
+    "distractors": [
+      "Azure Files"
+    ]
+  },
+  {
+    "id": "1.2-047",
+    "groupId": "1.2",
+    "kind": "match",
+    "objectives": [
+      "1.2.2"
+    ],
+    "stem": "Match each type of nonrelational database to a Brightspoke use.",
+    "explanation": "Key-value fits lookups by key, document fits queryable JSON, graph fits connected entities and column family fits records read in related groups of columns.",
+    "pairs": [
+      {
+        "target": "Key-value",
+        "value": "Latest lock status looked up by bike ID"
+      },
+      {
+        "target": "Document",
+        "value": "Rider profiles whose JSON fields can be queried"
+      },
+      {
+        "target": "Graph",
+        "value": "A network of riders, stations and routes"
+      },
+      {
+        "target": "Column family",
+        "value": "Wide records read in related groups of columns"
+      }
+    ]
+  },
+  {
+    "id": "1.2-048",
+    "groupId": "1.2",
+    "kind": "order",
+    "objectives": [
+      "1.2.2"
+    ],
+    "stem": "Put the medallion architecture layers in the order that data passes through them.",
+    "explanation": "Data lands raw, is cleansed, then is aggregated.",
+    "steps": [
+      "Bronze: raw data exactly as it arrived",
+      "Silver: cleansed data with duplicates removed",
+      "Gold: aggregated data ready for reports"
+    ]
+  },
+  {
+    "id": "1.2-049",
+    "groupId": "1.2",
+    "kind": "order",
+    "objectives": [
+      "1.2.2"
+    ],
+    "stem": "Put the stages of a common analytical data flow in order.",
+    "explanation": "Data flows from the lake to tables to a model to reports.",
+    "steps": [
+      "Data is extracted, transformed and loaded into a data lake",
+      "Data is loaded into a schema of tables in a lakehouse or warehouse",
+      "Data is aggregated into a semantic model",
+      "Reports and dashboards are produced from the model"
+    ]
+  },
+  {
+    "id": "1.2-050",
+    "groupId": "1.2",
+    "kind": "order",
+    "objectives": [
+      "1.2.2",
+      "1.2.3"
+    ],
+    "stem": "Put the stages of a Brightspoke ride record’s journey in order.",
+    "explanation": "A ride starts in the operational database and ends in a report.",
+    "steps": [
+      "A row in the relational booking database",
+      "A Parquet file in the data lake",
+      "A table in the Fabric lakehouse",
+      "A visual in a Power BI report"
+    ]
+  },
+  {
+    "id": "1.2-051",
+    "groupId": "1.2",
+    "kind": "case",
+    "services": [
+      "azure-sql-database",
+      "azure-files",
+      "azure-blob-storage"
+    ],
+    "scenario": [
+      {
+        "heading": "Overview",
+        "body": "Brightspoke is launching in a new city and Priya Nair is choosing where each kind of data will live in Azure."
+      },
+      {
+        "heading": "Data",
+        "body": "Rides, payments and memberships need a relational database built on SQL Server. Ops documents are opened by staff like a network drive. Ride exports are CSV and Parquet files."
+      },
+      {
+        "heading": "Requirements",
+        "body": "Use fully managed services and the least administration possible."
+      }
+    ],
+    "parts": [
+      {
+        "kind": "single",
+        "objectives": [
+          "1.2.3"
+        ],
+        "stem": "Which service should host rides, payments and memberships?",
+        "explanation": "Azure SQL Database has the least administration.",
+        "options": [
+          {
+            "text": "SQL Server on Azure virtual machines",
+            "correct": false,
+            "rationale": "A virtual machine needs the most administration, which breaks the requirement."
+          },
+          {
+            "text": "Azure SQL Database",
+            "correct": true,
+            "rationale": "It is a fully managed PaaS relational database on SQL Server."
+          },
+          {
+            "text": "Azure Files",
+            "correct": false,
+            "rationale": "It is a file share, not a relational database."
+          },
+          {
+            "text": "Azure Table storage",
+            "correct": false,
+            "rationale": "It is a key-value store, not a relational database."
+          }
+        ]
+      },
+      {
+        "kind": "single",
+        "objectives": [
+          "1.2.3"
+        ],
+        "stem": "Which service should host the ops documents?",
+        "explanation": "File shares work like a network drive.",
+        "options": [
+          {
+            "text": "Azure Cosmos DB",
+            "correct": false,
+            "rationale": "Cosmos DB stores NoSQL data. It is not a file share that opens like a network drive."
+          },
+          {
+            "text": "Azure Stream Analytics",
+            "correct": false,
+            "rationale": "It is a stream processing engine, not a file share."
+          },
+          {
+            "text": "Azure Files",
+            "correct": true,
+            "rationale": "File shares like those in corporate networks."
+          },
+          {
+            "text": "Power BI",
+            "correct": false,
+            "rationale": "Power BI builds reports and is not a file share."
+          }
+        ]
+      },
+      {
+        "kind": "yesno",
+        "objectives": [
+          "1.2.1"
+        ],
+        "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+        "explanation": "CSV is readable and Parquet is columnar.",
+        "statements": [
+          {
+            "text": "A CSV file is human-readable plain text.",
+            "answer": true,
+            "rationale": "CSV is delimited text that any text editor can show."
+          },
+          {
+            "text": "A Parquet file is stored column by column.",
+            "answer": true,
+            "rationale": "Parquet stores values column by column."
+          },
+          {
+            "text": "Avro is columnar.",
+            "answer": false,
+            "rationale": "Avro is row-based, not columnar."
+          }
+        ]
+      },
+      {
+        "kind": "dropdown",
+        "objectives": [
+          "1.2.2"
+        ],
+        "stem": "Complete the sentence.",
+        "template": "Ride history for analysts is kept in a {{1}}, and a {{2}} combines the lake with relational querying.",
+        "explanation": "Lake for files, lakehouse for relational querying over them.",
+        "blanks": [
+          {
+            "options": [
+              "data lake",
+              "key-value database",
+              "file share"
+            ],
+            "answer": "data lake"
+          },
+          {
+            "options": [
+              "data lakehouse",
+              "graph database",
+              "document database"
+            ],
+            "answer": "data lakehouse"
+          }
+        ]
+      }
+    ]
+  }
+]

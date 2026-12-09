@@ -1,0 +1,86 @@
+[
+  {
+    "front": "Parquet oder Avro: Fahrthistorie über Jahre für Analystinnen und Analysten, die nur zwei Spalten lesen?",
+    "back": "Parquet. Es ist spaltenorientiert (columnar) und speichert die Werte jeder Spalte zusammen, sodass ein Bericht nur die benötigten Spalten lesen kann. Avro ist zeilenorientiert und eignet sich für die kompakte Übertragung Datensatz für Datensatz.",
+    "id": "1.2-c01",
+    "srcHash": "032d93d5"
+  },
+  {
+    "front": "Was ist Delta Lake in einem Satz?",
+    "back": "Ein quelloffenes Format auf Basis von Parquet, das ein Transaktionsprotokoll ergänzt. Das Protokoll bringt ACID-Transaktionen, Versionierung und verlässliche Aktualisierungen für Dateien in einem Data Lake. Reines Parquet hat das nicht von sich aus.",
+    "id": "1.2-c02",
+    "srcHash": "abfc8a98"
+  },
+  {
+    "front": "CSV, JSON, XML oder Blob: Was sind rohe Binärdaten, die eine Anwendung interpretieren muss?",
+    "back": "Das Blob. Die anderen sind für Menschen lesbarer Text. Ein Blob besteht aus rohen Bytes, etwa einem Wartungsfoto, das nur eine Anwendung anzeigen kann. XML ist der ältere, wortreichere Verwandte von JSON.",
+    "id": "1.2-c03",
+    "srcHash": "48798b8d"
+  },
+  {
+    "front": "Avro oder Parquet: Was speichert einen JSON-Header, der den Aufbau beschreibt, gefolgt von binären Blöcken mit Datensätzen?",
+    "back": "Avro. Es ist zeilenorientiert und komprimiert gut, sodass Speicher- und Netzwerkbedarf klein bleiben. Parquet ist das spaltenorientierte Format, unterteilt in Zeilengruppen mit Metadaten.",
+    "id": "1.2-c04",
+    "srcHash": "4baa9280"
+  },
+  {
+    "front": "Wann ist eine durch Trennzeichen getrennte Textdatei wie CSV eine gute Wahl?",
+    "back": "Wenn die Daten strukturiert sind, viele Anwendungen sie öffnen müssen und Menschen sie lesen können sollen. Trennzeichen trennen die Felder, und ein Zeilenabschlusszeichen, meist ein Zeilenumbruch, beendet jede Zeile.",
+    "id": "1.2-c05",
+    "srcHash": "e0023eb2"
+  },
+  {
+    "front": "Schlüssel-Wert, Dokument, Spaltenfamilie oder Graph: „Welche Kundinnen und Kunden haben dieselben Lieblingsstationen?“",
+    "back": "Graph. Die Datenbank speichert Entitäten als Knoten, mit Verbindungen, die die Beziehungen zwischen ihnen festlegen. Das passt für stark vernetzte Daten besser als getrennte Datensätze.",
+    "id": "1.2-c06",
+    "srcHash": "38230f44"
+  },
+  {
+    "front": "In welchem Verhältnis steht eine Dokumentdatenbank zu einem Schlüssel-Wert-Speicher (key-value store)?",
+    "back": "Eine Dokumentdatenbank ist eine besondere Art von Schlüssel-Wert-Speicher. Beide schlagen einen Datensatz über den Schlüssel nach, aber in einer Dokumentdatenbank ist der Wert ein JSON-Dokument, das das System lesen und abfragen kann.",
+    "id": "1.2-c07",
+    "srcHash": "5588b3e6"
+  },
+  {
+    "front": "Spaltenfamilie oder spaltenorientiert: Was beschreibt Parquet?",
+    "back": "Spaltenorientiert. Parquet speichert Werte Spalte für Spalte. Eine Spaltenfamiliendatenbank (column-family database) ist eine NoSQL-Art, die zusammengehörige Spalten innerhalb tabellarischer Zeilen gruppiert. Die Wörter klingen ähnlich, bedeuten aber Verschiedenes.",
+    "id": "1.2-c08",
+    "srcHash": "acabff77"
+  },
+  {
+    "front": "Data Lake, Data Warehouse oder Data Lakehouse: flexibler Dateispeicher plus relationales Abfragen über Tabellen auf Lake-Dateien?",
+    "back": "Das Data Lakehouse. Ein Lake allein hält dateibasierte Daten in großen Mengen. Ein Warehouse ist ein auf Lesen optimiertes relationales Schema. Ein Lakehouse verbindet den flexiblen Speicher des Lakes mit dem relationalen Abfragen des Warehouses.",
+    "id": "1.2-c09",
+    "srcHash": "b00a7181"
+  },
+  {
+    "front": "Warum könnte eine Lakehouse-Tabelle Daten denormalisieren, die eine operative Datenbank normalisiert hat?",
+    "back": "Denormalisieren führt bewusst etwas Duplikation ein, damit analytische Abfragen schneller laufen. Analysedaten werden gelesen und nicht bearbeitet, deshalb ist Duplikation dort ein guter Kompromiss. Operative Datenbanken normalisieren, damit jede Tatsache nur einmal gespeichert wird.",
+    "id": "1.2-c10",
+    "srcHash": "99b98ab1"
+  },
+  {
+    "front": "Brightspoke braucht ein gemeinsames Netzlaufwerk für Betriebsdokumente. Welche Azure Storage-Option passt?",
+    "back": "Azure Files, das Dateifreigaben wie in Firmennetzwerken bietet. Blob-Container halten Binärdateien wie Fotos, und Tabellen halten einfache Schlüssel-Wert-Daten.",
+    "id": "1.2-c11",
+    "srcHash": "e04ff293"
+  },
+  {
+    "front": "Azure Table Storage oder Cosmos DB for Table: In welchem Verhältnis stehen sie?",
+    "back": "Beide sind Schlüssel-Wert-Speicher mit denselben Konzepten. Table Storage liegt in Azure Storage und bleibt verfügbar. Cosmos DB for Table ist der neuere Dienst.",
+    "id": "1.2-c12",
+    "srcHash": "e400c29b"
+  },
+  {
+    "front": "Azure SQL-Datenbank oder Fabric: Was ist PaaS und was ist SaaS?",
+    "back": "Azure SQL-Datenbank ist PaaS: Microsoft verwaltet Server, Patches und Sicherungen. Microsoft Fabric ist SaaS: Das ganze Produkt kommt gebrauchsfertig, ohne dass etwas installiert werden muss.",
+    "id": "1.2-c13",
+    "srcHash": "fba542b2"
+  },
+  {
+    "front": "Protokoll- und IoT-Telemetriedaten mit Zeitstempeln müssen schnell abgefragt werden. Welcher Azure-Dienst passt?",
+    "back": "Azure Data Explorer, eine vollständig verwaltete Big-Data-Analyseplattform für leistungsstarke Abfragen von Protokoll- und IoT-Telemetriedaten. Azure Stream Analytics verarbeitet Live-Datenströme, sobald sie eintreffen.",
+    "id": "1.2-c14",
+    "srcHash": "293f9807"
+  }
+]

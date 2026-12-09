@@ -1,0 +1,186 @@
+export const meta = {
+  groupId: '1.2',
+  updated: '2026-11-27',
+  tldr: 'Daten liegen in Dateien oder in Datenbanken. Dateiformate reichen von lesbarem Text (CSV, JSON, XML) und rohen Blobs bis zu optimierten Formaten (Parquet, Avro, Delta Lake). Datenbanken sind relational oder nicht relational (Schlüssel-Wert, Dokument, Spaltenfamilie, Graph), und analytische Speicher kommen hinzu: Data Lake, Data Warehouse und Data Lakehouse. Für jeden Anwendungsfall gibt es in Azure einen passenden Dienst.',
+  objectivesCovered: ['1.2.1', '1.2.2', '1.2.3'],
+  links: [
+    { title: 'Learn: Datenformate erkennen', url: 'https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/2-data-formats' },
+    { title: 'Learn: Dateispeicher kennenlernen', url: 'https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/3-file-storage' },
+    { title: 'Learn: Datenbanken kennenlernen', url: 'https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/4-databases' },
+    { title: 'Learn: Analytische Datenverarbeitung kennenlernen', url: 'https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/6-analytical-processing' },
+    { title: 'Learn: Zusammenfassung (Grundlagen von Daten erkunden)', url: 'https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/8-summary' },
+    { title: 'Learn: Datendienste erkennen', url: 'https://learn.microsoft.com/de-de/training/modules/explore-roles-responsibilities-world-of-data/3-data-services' },
+  ],
+}
+
+## Das Wichtigste in Kürze
+
+Wenn du weißt, welche Art von Daten du hast (Lektion 1.1), musst du entscheiden, **wo du sie aufbewahrst**. Der Microsoft-Kurs beschreibt zwei große Kategorien von Datenspeichern: **Dateispeicher** und **Datenbanken**. Für analytische Aufgaben kommen weitere Speicherarten hinzu: der Data Lake, das Data Warehouse und das Data Lakehouse.
+
+Diese Lektion geht drei Ebenen durch:
+
+1. **Dateiformate**: wie die Daten innerhalb einer Datei geschrieben werden (CSV, JSON, XML, Blob, Parquet, Avro, Delta Lake).
+2. **Datenspeicher**: Dateispeicher, relationale Datenbanken, die vier Arten nicht relationaler Datenbanken sowie Data Lake, Data Warehouse und Data Lakehouse.
+3. **Azure-Datenspeicher**: welcher Azure-Dienst zu welchem Anwendungsfall passt.
+
+Dieselben Brightspoke-Daten können gleichzeitig in mehreren dieser Speicher landen. Eine Fahrt beginnt als Zeile in einer relationalen Datenbank, wird als Parquet-Datei in einen Data Lake exportiert und speist am Ende eine Tabelle in einem Analyse-Lakehouse. Zu verstehen, warum jeder Schritt einen anderen Speicher nutzt, ist der Kern dieses Ziels.
+
+## Wichtige Konzepte
+
+### Gängige Formate für Datendateien
+
+Ein **Dateiformat** ist die vereinbarte Art, Daten in einer Datei anzuordnen, damit Programme sie wieder lesen können. Laut Kurs hängt die beste Wahl von drei Dingen ab: von der Art der Daten (strukturiert, halbstrukturiert oder unstrukturiert), davon, welche Anwendungen und Dienste sie lesen und schreiben müssen, und davon, ob Menschen sie direkt lesen sollen oder ob effiziente Speicherung und Verarbeitung Vorrang haben.
+
+| Format | Für Menschen lesbar? | Am besten für | Beispiel bei Brightspoke |
+|---|---|---|---|
+| **Durch Trennzeichen getrennter Text** (CSV, TSV) | Ja | Strukturierte Daten, die viele Werkzeuge nutzen | Ein täglicher Export der Fahrtdatensätze |
+| **JSON** | Ja | Strukturierte und halbstrukturierte Daten | App-Profil einer Kundin oder eines Kunden |
+| **XML** | Ja | Ältere Systeme, die es noch nutzen | Der Teilekatalog eines älteren Lieferantensystems |
+| **Blob** | Nein (rohe Bytes) | Unstrukturierte Daten | Wartungsfotos |
+| **Parquet** | Nein | Große analytische Datensätze | Jahrelange Fahrthistorie im Data Lake |
+| **Avro** | Nein | Kompakte, zeilenweise Daten | Nachrichten, die zwischen Systemen laufen |
+| **Delta Lake** | Nein | Zuverlässige, aktualisierbare Tabellen in einem Data Lake | Fahrttabellen in Gold-Qualität |
+
+**Durch Trennzeichen getrennte Textdateien.** Die Daten sind reiner Text. **Trennzeichen (delimiters)** trennen die Felder, und **Zeilenabschlusszeichen (row terminators)**, meist ein Zeilenumbruch, beenden jede Zeile. Die bekannteste Variante sind **durch Kommas getrennte Werte (comma-separated values, CSV)**: Kommas zwischen den Feldern, eine Zeile pro Datensatz und optional die Feldnamen in der ersten Zeile. Varianten sind **durch Tabulatoren getrennte Werte (tab-separated values, TSV)**, durch Leerzeichen getrennte Dateien und Dateien mit **fester Breite (fixed-width)**, in denen jedes Feld eine festgelegte Zeichenzahl bekommt. Durch Trennzeichen getrennter Text ist eine gute Wahl für strukturierte Daten, die viele Anwendungen öffnen müssen und die Menschen lesen können sollen. Ein Fahrtexport von Brightspoke könnte so beginnen:
+
+```
+ride_id,rider_id,start_station,minutes
+1,14,University Gate,17
+3,27,Old Mill Lane,39
+```
+
+**JSON (JavaScript Object Notation).** JSON schreibt Daten als **Objekte** mit benannten Attributen. Laut Kurs stehen Objekte in geschweiften Klammern, Sammlungen von Objekten in eckigen Klammern, und Attribute sind `name:value`-Paare, die durch Kommas getrennt werden. Der Wert eines Attributs kann selbst ein Objekt oder eine Sammlung sein, JSON kann also verschachtelt sein. Das macht es flexibel und passend für strukturierte wie halbstrukturierte Daten. Ein Kundenprofil hast du in Lektion 1.1 gesehen.
+
+**XML (Extensible Markup Language).** Auch XML ist für Menschen lesbar. Es zeichnet Daten mit **Tags** in spitzen Klammern aus, die **Elemente** und **Attribute** festlegen. Laut Kurs war es in den 1990er- und 2000er-Jahren beliebt und wurde weitgehend vom kürzeren JSON abgelöst, einige Systeme nutzen es aber weiterhin. Wenn dir XML in der Prüfung begegnet, denk also an „die ältere, wortreichere Alternative zu JSON“.
+
+**Blob (Binary Large Object).** Letztlich wird jede Datei als Bytes gespeichert. In den bisherigen Formaten entsprechen die Bytes druckbaren Zeichen. In anderen Formaten, vor allem für unstrukturierte Daten, sind die Bytes rohe Binärdaten, die eine Anwendung interpretieren und anzeigen muss. Typisch sind Bilder, Videos, Audiodateien und anwendungsspezifische Dokumente. Fachleute für Daten nennen solche Dateien **Blobs**. Ein Schadensfoto bei Brightspoke ist ein Blob.
+
+**Optimierte Dateiformate.** Für Menschen lesbare Formate sind praktisch, aber meist weder auf Speicherplatz noch auf Verarbeitungsgeschwindigkeit optimiert. Spezialisierte Formate ergänzen etwa Komprimierung und Indizierung, um effizienter zu sein. Der Kurs hebt drei hervor:
+
+- **Parquet** ist ein **spaltenorientiertes (columnar)** Format, das alle Werte einer Spalte zusammen speichert. Es ist ein Apache-Projekt und weit verbreitet in Data Lakes und Data Lakehouses. Eine Parquet-Datei ist in Zeilengruppen unterteilt, und Metadaten beschreiben die Zeilen in jedem Abschnitt, sodass eine Anwendung direkt zu den benötigten Abschnitten und Spalten springen kann. Es kommt gut mit verschachtelten Daten zurecht und komprimiert effizient. Das passt zur Analyse, bei der ein Bericht vielleicht nur zwei von fünfzig Spalten braucht. Die Frage von Mei Lin „durchschnittliche Fahrtminuten pro Stadtteil“ liest genau diese beiden Spalten.
+- **Avro** ist ein **zeilenorientiertes (row-based)** Format, ebenfalls ein Apache-Projekt. Jede Datei hat einen Header, der in JSON geschrieben ist und den Aufbau der Daten beschreibt. Die Daten folgen als binäre Blöcke von Datensätzen, und eine Anwendung entschlüsselt sie anhand des Headers. Avro komprimiert gut und hält den Bedarf an Speicher und Netzwerk klein.
+- **Delta Lake** ist ein quelloffenes Speicherformat auf Basis von Parquet. Es ergänzt ein **Transaktionsprotokoll (transaction log)**, das **ACID-Transaktionen** (Atomarität, Konsistenz, Isolation, Dauerhaftigkeit; zuverlässige Änderungen nach dem Prinzip „ganz oder gar nicht“, behandelt in Lektion 1.3), Versionierung der Daten und verlässliche Aktualisierungen für Dateien in einem Data Lake bringt. Der Kurs erwähnt außerdem, dass Azure Databricks es als Standardspeicherformat nutzt.
+
+Eine Merkhilfe für den Unterschied: **Parquet steht für Spalten, Avro für Zeilen, und Delta Lake ist Parquet plus ein Transaktionsprotokoll.**
+
+### Merkmale gängiger Datenspeicher
+
+#### Dateispeicher
+
+Ein **Dateispeicher** hält Daten als Dateien an einem gemeinsamen Ort. Die meisten Organisationen legen wichtige Dateien zentral ab, und dieser Ort liegt immer öfter in der Cloud, die der Kurs als kostengünstig, sicher und zuverlässig für große Datenmengen beschreibt. Ein Dateispeicher versteht nicht, was in einer Datei steckt; er speichert Dateien, findet sie und gibt sie zurück. Das Format wählst du wie im vorigen Abschnitt beschrieben. Geeignet für: Dokumente, Bilder, Exporte und Rohdaten, die später verarbeitet werden.
+
+#### Relationale Datenbanken
+
+Eine **Datenbank** ist ein eigenes System zur Verwaltung von Datensätzen, nicht nur von Dateien. Eine **relationale Datenbank** speichert strukturierte Daten in **Tabellen**, die Entitäten darstellen. Jede Zeile hat einen **Primärschlüssel (primary key)**, einen Wert, der sie eindeutig identifiziert, und andere Tabellen verweisen über diesen Schlüssel auf sie. Das ermöglicht die **Normalisierung**, die unter anderem bedeutet, dass jede Tatsache nur einmal gespeichert wird: Die Angaben einer Kundin oder eines Kunden stehen in einer Zeile, nicht bei jeder Fahrt. Du fragst die Datenbank mit **SQL (Structured Query Language)** ab, das auf einem ANSI-Standard beruht und deshalb in verschiedenen Systemen ähnlich ist. Ziel 2.1 behandelt das ausführlich. Geeignet für: Transaktionen wie Fahrten, Zahlungen und Mitgliedschaften.
+
+#### Nicht relationale (NoSQL-)Datenbanken
+
+**Nicht relationale** Datenbanken wenden kein relationales Schema auf die Daten an. Sie heißen oft **NoSQL**-Datenbanken, obwohl manche eine SQL-Variante unterstützen. Der Kurs nennt vier gängige Arten:
+
+| Art | Jeder Datensatz ist … | Einsatz bei Brightspoke |
+|---|---|---|
+| **Schlüssel-Wert-Speicher (key-value store)** | Ein eindeutiger Schlüssel plus ein Wert, der in beliebigem Format vorliegen kann | Den letzten Sperrstatus eines E-Bikes über seine E-Bike-Nummer nachschlagen |
+| **Dokumentdatenbank (document database)** | Ein Schlüssel-Wert-Speicher, in dem der Wert ein JSON-Dokument ist, das das System besonders gut lesen und abfragen kann | App-Profile der Kundschaft |
+| **Spaltenfamiliendatenbank (column-family database)** | Tabellarische Zeilen und Spalten, wobei die Spalten zu **Spaltenfamilien (column families)** logisch zusammengehöriger Spalten gruppiert sind | Breite Datensätze, die in zusammengehörigen Spaltengruppen gelesen werden |
+| **Graphdatenbank** | Entitäten, die als **Knoten (nodes)** gespeichert sind, mit Verbindungen, die die Beziehungen zwischen ihnen festlegen | „Welche Kundinnen und Kunden haben dieselben Lieblingsstationen?“, ein Netz aus Kundschaft, Stationen und Routen |
+
+Beachte den Stammbaum: Eine **Dokumentdatenbank ist eine besondere Art von Schlüssel-Wert-Speicher**. Beide schlagen Dinge über einen Schlüssel nach, aber eine Dokumentdatenbank versteht das JSON im Wert.
+
+Nicht relationale Datenbanken passen zu Daten, für die ein fester Tabellenaufbau schlecht geeignet ist, etwa flexible Profile oder stark vernetzte Daten. Weil sie nicht für alle Datensätze ein einziges Tabellenschema erzwingen, kann jeder Datensatz anders aussehen.
+
+#### Data Lakes, Data Warehouses und Data Lakehouses
+
+Diese drei Speicher dienen der **analytischen Verarbeitung**, also dem Lesen großer Mengen historischer Daten, um Geschäftsfragen zu beantworten. Laut Kurs sind analytische Systeme in der Regel **schreibgeschützt** oder **überwiegend lesend** und enthalten riesige Mengen historischer Daten oder Geschäftskennzahlen. Ein üblicher Ablauf:
+
+1. Betriebsdaten werden extrahiert, transformiert und in einen Data Lake geladen (**ETL**). Oder sie werden zuerst extrahiert und geladen, und die Transformationen folgen danach; das heißt **ELT** und ist in modernen Data Lakehouses üblich.
+2. Die Daten werden in ein Schema aus Tabellen geladen, entweder in einem Data Lakehouse oder in einem Data Warehouse.
+3. Die Daten können zu einem **OLAP**-Modell zusammengefasst werden, heute meist **Semantikmodell (semantic model)** genannt, aus dem Berichte und Dashboards entstehen. Ein Power BI-Semantikmodell ist ein gängiges Beispiel.
+
+So unterscheiden sich die drei Speicher:
+
+| Speicher | Was es ist | Wichtigstes Merkmal |
+|---|---|---|
+| **Data Lake** | Speicher für große Mengen dateibasierter Daten | Üblich in der Analyse im großen Maßstab, wo viele dateibasierte Daten gesammelt und ausgewertet werden müssen |
+| **Data Warehouse** | Ein etablierter Weg, Daten in einem relationalen Schema zu speichern | Auf Lesen optimiert, vor allem für Abfragen für Berichte und Visualisierungen; hat eine vollständig relationale SQL-Engine |
+| **Data Lakehouse** | Eine neuere Idee, die beides verbindet | Der flexible, skalierbare Speicher eines Lakes plus das relationale Abfragen eines Warehouses, über tabellarische Abstraktionen auf den Dateien im Lake |
+
+Der Kurs ergänzt, dass ein Tabellenentwurf im Data Lakehouse Daten aus der operativen Quelle (OLTP) **denormalisieren** kann, also etwas Duplikation einführt, damit Abfragen schneller laufen. Das ist der umgekehrte Kompromiss zur Normalisierung.
+
+Teams ordnen Lakehouse-Daten außerdem in Schichten, die **Medallion-Architektur (medallion architecture)** heißen: **Bronze** (Rohdaten genau so, wie sie ankamen), **Silber** (bereinigt, Duplikate entfernt und Typen vereinheitlicht) und **Gold** (aggregiert und bereit für bestimmte Berichte). Spätere Schichten kannst du jederzeit aus Bronze neu aufbauen.
+
+Verschiedene Menschen arbeiten in verschiedenen Phasen: Data Scientists erkunden vielleicht Dateien im Lake, Analystinnen und Analysten fragen Tabellen im Warehouse ab, und Fachanwenderinnen und Fachanwender nutzen das voraggregierte Modell über Berichte und Dashboards.
+
+### Azure-Datenspeicher für gängige Anwendungsfälle
+
+Die Einheit zu Datendiensten betont, dass dies nur einige der häufig genutzten Dienste sind und Einsteiger ein Gespür für die Arten von Werkzeugen brauchen, keine auswendig gelernte Liste. Lies die Tabelle als „Ich habe diesen Bedarf, also schaue ich mir diesen Dienst an“.
+
+| Anwendungsfall | Azure-Dienst | Was du dir merken solltest |
+|---|---|---|
+| Transaktionale relationale Daten auf Basis von SQL Server | **Azure SQL-Familie** | **Azure SQL-Datenbank** ist eine vollständig verwaltete PaaS-Datenbank. **Azure SQL Managed Instance** ist eine gehostete SQL Server-Instanz mit automatisierter Wartung und flexiblerer Konfiguration, aber mehr Verwaltungsaufwand für die Verantwortlichen. **SQL Server auf virtuellen Azure-Computern** bietet maximale Konfigurierbarkeit bei voller Verantwortung für die Verwaltung. |
+| Transaktionale relationale Daten, Open-Source-Engines | **Azure Database for PostgreSQL** und **Azure Database for MySQL** | Verwaltete Dienste für diese Systeme. PostgreSQL ist eine hybride relational-objektorientierte Datenbank, die auch eigene Datentypen mit eigenen nicht relationalen Eigenschaften aufnehmen kann. MySQL wird häufig in Anwendungen mit LAMP-Stack genutzt. |
+| Nicht relationale Daten im globalen Maßstab | **Azure Cosmos DB** | Eine global skalierte NoSQL-Datenbank mit mehreren APIs, sodass die Daten JSON-Dokumente, Schlüssel-Wert-Paare, Spaltenfamilien oder Graphen sein können. |
+| Binärdateien, Dateifreigaben, einfache Schlüssel-Wert-Tabellen | **Azure Storage** | Enthält **Blob-Container** (skalierbarer, kostengünstiger Speicher für Binärdateien), **Dateifreigaben (file shares)** (Netzwerkfreigaben wie in Firmennetzwerken) und **Tabellen** (Schlüssel-Wert-Speicher für Anwendungen, die Werte schnell lesen und schreiben müssen). |
+| Ein Data Lake | **Azure Storage** (Blobspeicher mit hierarchischem Namespace) | Dateien sind in Ordnern in einem verteilten Dateisystem organisiert. Der Kurs nennt es Azure Data Lake Storage Gen2; die aktuelle Microsoft-Dokumentation nennt es Azure Data Lake Storage. |
+| Daten zwischen Speichern verschieben und transformieren | **Azure Data Factory** oder **Fabric Data Factory** | Pipelines für ETL. Fabric Data Factory gilt als die nächste Generation von Azure Data Factory. |
+| Analyse aus einer Hand: Lakehouse, Warehouse, Berichte | **Microsoft Fabric** | Eine einheitliche SaaS-Plattform auf einer gemeinsamen Speicherebene namens **OneLake**. Sie umfasst **Fabric Lakehouse** und **Fabric Warehouse**. |
+| Data Engineering und Data Science im großen Maßstab, per Code | **Azure Databricks** | Eine Cloud-Analyseplattform auf Basis von Apache Spark, die mit offenen Lakehouse-Formaten arbeitet, vor allem mit Delta Lake. |
+| Protokoll- und Telemetriedaten mit Zeitstempeln | **Azure Data Explorer** | Eine vollständig verwaltete Big-Data-Analyseplattform für leistungsstarke Abfragen von Protokoll- und IoT-Telemetriedaten. |
+| Live-Datenströme | **Azure Stream Analytics** | Eine Engine für die Echtzeit-Streamverarbeitung: Eingabe, Abfrage, Ausgabe. |
+| Berichte und Dashboards | **Power BI** | Die Business-Intelligence- und Visualisierungsplattform von Microsoft. |
+
+Zwei Details führen in der Prüfung zu Verwechslungen. Erstens ist **Azure Table Storage** der Schlüssel-Wert-Speicher in Azure Storage. **Azure Cosmos DB for Table** ist der neuere Dienst mit denselben Konzepten, und Microsoft hält Table Storage weiter verfügbar. Zweitens bedeutet **PaaS** (Platform-as-a-Service), dass Microsoft Server, Patches und Sicherungen verwaltet, sodass du dich auf deine Daten konzentrierst. **SaaS** (Software-as-a-Service) bedeutet, dass das ganze Produkt gebrauchsfertig kommt und nichts installiert werden muss. Azure SQL-Datenbank ist PaaS, Microsoft Fabric ist SaaS.
+
+## Bei Brightspoke
+
+So ordnet Brightspoke seine Daten den Speichern zu. Priya Nair, Tomás Herrera und Mei Lin berühren jeweils eine andere Ebene.
+
+| Daten bei Brightspoke | Speicherart | Azure-Dienst |
+|---|---|---|
+| Fahrten, Zahlungen und Mitgliedschaften (strenge Regeln, viele kleine Änderungen) | Relationale Datenbank | Ein Azure SQL- oder Azure Database for PostgreSQL-Dienst. Die Seed-Datenbank der Spielwiese bildet diese Ebene nach. |
+| App-Profile und Einstellungen der Kundschaft (JSON, je nach Kunde verschieden) | Dokumentdatenbank | Azure Cosmos DB |
+| Wartungsfotos, Lieferantenrechnungen | Dateispeicher für Blobs | Azure Blob Storage |
+| Gemeinsame Betriebsdokumente, die alle über ein Netzlaufwerk öffnen | Dateifreigabe | Azure Files |
+| CSV- und Parquet-Exporte von Fahrten, Verlauf für Analystinnen und Analysten | Data Lake | Azure Data Lake Storage |
+| E-Bike- und Dock-Telemetrie als Datenstrom | Datenstrom, dann Lake oder Analysespeicher | Azure Stream Analytics, Azure Data Explorer oder Fabric Real-Time Intelligence |
+| Fahrtanalysen für die Planung | Lakehouse und Warehouse | Microsoft Fabric |
+| Berichte für den Betrieb und den Stadtrat | Berichte auf einem Semantikmodell | Power BI |
+
+Die nächtliche Pipeline von Tomás Herrera folgt dem Medallion-Muster. Bronze enthält die CSV-Rohexporte genau so, wie sie ankamen. In Silber werden doppelte Fahrtdatensätze entfernt und die Datumstypen vereinheitlicht. Gold enthält eine aufgeräumte Tabelle der Tagesfahrten, die der Power BI-Bericht von Mei Lin liest. Wenn der Stadtrat nächstes Jahr eine neue Kennzahl verlangt, kann Tomás Herrera Silber und Gold aus Bronze neu aufbauen.
+
+## Azure-Dienste
+
+<Services ids={['azure-sql-database', 'azure-sql-managed-instance', 'sql-server-on-azure-vms', 'azure-database-for-postgresql', 'azure-database-for-mysql', 'azure-cosmos-db', 'azure-storage', 'azure-blob-storage', 'azure-files', 'azure-table-storage', 'azure-data-lake-storage', 'microsoft-fabric', 'fabric-lakehouse', 'fabric-warehouse', 'azure-databricks']} />
+
+## Prüfungsfallen
+
+<Callout title="Parquet ist spaltenorientiert, Avro ist zeilenorientiert">
+Beide sind optimierte Formate und beide sind Apache-Projekte. Parquet speichert jede Spalte zusammen und ist in Data Lakes und Data Lakehouses weit verbreitet. Avro speichert Datensätze zeilenweise, mit einem JSON-Header, der den Aufbau beschreibt, und eignet sich für kompakte Speicherung und Übertragung.
+</Callout>
+
+<Callout title="Delta Lake ist Parquet plus ein Transaktionsprotokoll">
+Das Transaktionsprotokoll bringt ACID-Transaktionen, Versionierung und verlässliche Aktualisierungen für Dateien in einem Data Lake. Reines Parquet hat das nicht von sich aus.
+</Callout>
+
+<Callout title="CSV, JSON und XML sind lesbarer Text; ein Blob sind rohe Binärdaten">
+Für Menschen lesbare Formate bilden Bytes auf druckbare Zeichen ab. Blobs (Bilder, Videos, Audiodateien, Anwendungsdokumente) muss eine Anwendung interpretieren. XML ist der ältere, wortreichere Verwandte von JSON.
+</Callout>
+
+<Callout title="Eine Dokumentdatenbank ist eine Art Schlüssel-Wert-Speicher">
+Beide rufen einen Datensatz über seinen Schlüssel ab. In einer Dokumentdatenbank ist der Wert ein JSON-Dokument, das das System lesen und abfragen kann. In einem einfachen Schlüssel-Wert-Speicher kann der Wert in beliebigem Format vorliegen.
+</Callout>
+
+<Callout title="Spaltenfamilie ist nicht dasselbe wie spaltenorientiert">
+Eine Spaltenfamiliendatenbank gruppiert zusammengehörige Spalten innerhalb tabellarischer Zeilen. Spaltenorientiert beschreibt, wie ein Format wie Parquet Werte speichert: Spalte für Spalte. Die Wörter klingen ähnlich, beschreiben aber verschiedene Dinge.
+</Callout>
+
+<Callout title="Lake, Warehouse und Lakehouse">
+Ein Lake hält große Mengen dateibasierter Daten. Ein Warehouse ist ein relationales Schema mit SQL-Engine, optimiert für Lesen und Berichte. Ein Lakehouse verbindet den flexiblen, skalierbaren Speicher eines Lakes mit dem relationalen Abfragen eines Warehouses.
+</Callout>
+
+<Callout title="Azure Table Storage gegenüber Azure Cosmos DB for Table">
+Beide sind Schlüssel-Wert-Speicher mit denselben Konzepten. Table Storage liegt in Azure Storage und bleibt verfügbar. Cosmos DB for Table ist der neuere Dienst.
+</Callout>
+
+<Callout title="Normalisierung gegenüber Denormalisierung">
+Relationale operative Datenbanken normalisieren, um Duplikation zu vermeiden. Lakehouse- und Warehouse-Tabellen für die Analyse können denormalisieren und etwas Duplikation hinzufügen, damit Abfragen schneller laufen.
+</Callout>

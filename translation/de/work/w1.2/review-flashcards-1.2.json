@@ -1,0 +1,198 @@
+[
+  {
+    "english": {
+      "id": "1.2-c01",
+      "objectiveId": "1.2.1",
+      "front": "Parquet or Avro: years of ride history for analysts who read only two columns?",
+      "back": "Parquet. It is columnar, storing each column's values together, so a report can read just the columns it needs. Avro is row-based and suits compact record-by-record transfer."
+    },
+    "german": {
+      "id": "1.2-c01",
+      "objectiveId": "1.2.1",
+      "front": "Parquet oder Avro: Fahrthistorie über Jahre für Analysten, die nur zwei Spalten lesen?",
+      "back": "Parquet. Es ist spaltenorientiert (columnar) und speichert die Werte jeder Spalte zusammen, sodass ein Bericht nur die benötigten Spalten lesen kann. Avro ist zeilenbasiert und eignet sich für die kompakte Übertragung Datensatz für Datensatz."
+    }
+  },
+  {
+    "english": {
+      "id": "1.2-c02",
+      "objectiveId": "1.2.1",
+      "front": "What is Delta Lake, in one line?",
+      "back": "An open-source format built on Parquet that adds a transaction log. The log brings ACID transactions, versioning and dependable updates to files in a data lake. Plain Parquet does not have this on its own."
+    },
+    "german": {
+      "id": "1.2-c02",
+      "objectiveId": "1.2.1",
+      "front": "Was ist Delta Lake in einem Satz?",
+      "back": "Ein quelloffenes Format auf Basis von Parquet, das ein Transaktionsprotokoll ergänzt. Das Protokoll bringt ACID-Transaktionen, Versionierung und verlässliche Aktualisierungen für Dateien in einem Data Lake. Reines Parquet hat das nicht von sich aus."
+    }
+  },
+  {
+    "english": {
+      "id": "1.2-c03",
+      "objectiveId": "1.2.1",
+      "front": "CSV, JSON, XML or BLOB: which is raw binary that an application must interpret?",
+      "back": "BLOB. The others are human-readable text. A BLOB is raw bytes, such as a maintenance photo, that only an application can display. XML is the older, wordier cousin of JSON."
+    },
+    "german": {
+      "id": "1.2-c03",
+      "objectiveId": "1.2.1",
+      "front": "CSV, JSON, XML oder Blob: Was sind rohe Binärdaten, die eine Anwendung interpretieren muss?",
+      "back": "Der Blob. Die anderen sind für Menschen lesbarer Text. Ein Blob besteht aus rohen Bytes, etwa einem Wartungsfoto, das nur eine Anwendung anzeigen kann. XML ist der ältere, wortreichere Verwandte von JSON."
+    }
+  },
+  {
+    "english": {
+      "id": "1.2-c04",
+      "objectiveId": "1.2.1",
+      "front": "Avro or Parquet: which stores a JSON header describing the structure, then binary blocks of records?",
+      "back": "Avro. It is row-based and compresses well, which keeps storage and network needs small. Parquet is the columnar one, divided into row groups with metadata."
+    },
+    "german": {
+      "id": "1.2-c04",
+      "objectiveId": "1.2.1",
+      "front": "Avro oder Parquet: Was speichert einen JSON-Header, der den Aufbau beschreibt, gefolgt von binären Blöcken mit Datensätzen?",
+      "back": "Avro. Es ist zeilenbasiert und komprimiert gut, sodass Speicher- und Netzwerkbedarf klein bleiben. Parquet ist das spaltenorientierte Format, unterteilt in Zeilengruppen mit Metadaten."
+    }
+  },
+  {
+    "english": {
+      "id": "1.2-c05",
+      "objectiveId": "1.2.1",
+      "front": "When is delimited text such as CSV a good choice?",
+      "back": "When the data is structured, many applications must open it and people should be able to read it. Delimiters split the fields and a row terminator, usually a new line, ends each row."
+    },
+    "german": {
+      "id": "1.2-c05",
+      "objectiveId": "1.2.1",
+      "front": "Wann ist eine durch Trennzeichen getrennte Textdatei wie CSV eine gute Wahl?",
+      "back": "Wenn die Daten strukturiert sind, viele Anwendungen sie öffnen müssen und Menschen sie lesen können sollen. Trennzeichen trennen die Felder, und ein Zeilenabschlusszeichen, meist ein Zeilenumbruch, beendet jede Zeile."
+    }
+  },
+  {
+    "english": {
+      "id": "1.2-c06",
+      "objectiveId": "1.2.2",
+      "front": "Key-value, document, column family or graph: \"which riders share the same favorite stations?\"",
+      "back": "Graph. It stores entities as nodes with links that define the relationships between them. That suits highly connected data better than separate records do."
+    },
+    "german": {
+      "id": "1.2-c06",
+      "objectiveId": "1.2.2",
+      "front": "Schlüssel-Wert, Dokument, Spaltenfamilie oder Graph: „Welche Kundinnen und Kunden haben dieselben Lieblingsstationen?“",
+      "back": "Graph. Die Datenbank speichert Entitäten als Knoten, mit Verbindungen, die die Beziehungen zwischen ihnen festlegen. Das passt für stark vernetzte Daten besser als getrennte Datensätze."
+    }
+  },
+  {
+    "english": {
+      "id": "1.2-c07",
+      "objectiveId": "1.2.2",
+      "front": "How does a document database relate to a key-value database?",
+      "back": "A document database is a specific kind of key-value database. Both look up a record by key, but in a document database the value is a JSON document the system can parse and query."
+    },
+    "german": {
+      "id": "1.2-c07",
+      "objectiveId": "1.2.2",
+      "front": "In welchem Verhältnis steht eine Dokumentdatenbank zu einem Schlüssel-Wert-Speicher (key-value store)?",
+      "back": "Eine Dokumentdatenbank ist eine besondere Art von Schlüssel-Wert-Speicher. Beide schlagen einen Datensatz über den Schlüssel nach, aber in einer Dokumentdatenbank ist der Wert ein JSON-Dokument, das das System lesen und abfragen kann."
+    }
+  },
+  {
+    "english": {
+      "id": "1.2-c08",
+      "objectiveId": "1.2.2",
+      "front": "Column family or columnar: which describes Parquet?",
+      "back": "Columnar. Parquet stores values column by column. A column family database is a NoSQL type that groups related columns inside tabular rows. The words are similar but mean different things."
+    },
+    "german": {
+      "id": "1.2-c08",
+      "objectiveId": "1.2.2",
+      "front": "Spaltenfamilie oder spaltenorientiert: Was beschreibt Parquet?",
+      "back": "Spaltenorientiert. Parquet speichert Werte Spalte für Spalte. Eine Spaltenfamiliendatenbank (column-family database) ist eine NoSQL-Art, die zusammengehörige Spalten innerhalb tabellarischer Zeilen gruppiert. Die Wörter klingen ähnlich, bedeuten aber Verschiedenes."
+    }
+  },
+  {
+    "english": {
+      "id": "1.2-c09",
+      "objectiveId": "1.2.2",
+      "front": "Data lake, warehouse or lakehouse: flexible file storage plus relational querying through tables over lake files?",
+      "back": "Lakehouse. A lake alone holds file-based data in bulk. A warehouse is a relational schema optimized for reads. A lakehouse combines the lake's flexible storage with the warehouse's relational querying."
+    },
+    "german": {
+      "id": "1.2-c09",
+      "objectiveId": "1.2.2",
+      "front": "Data Lake, Data Warehouse oder Data Lakehouse: flexibler Dateispeicher plus relationales Abfragen über Tabellen auf Lake-Dateien?",
+      "back": "Das Data Lakehouse. Ein Lake allein hält dateibasierte Daten in großen Mengen. Ein Warehouse ist ein auf Lesen optimiertes relationales Schema. Ein Lakehouse verbindet den flexiblen Speicher des Lakes mit dem relationalen Abfragen des Warehouses."
+    }
+  },
+  {
+    "english": {
+      "id": "1.2-c10",
+      "objectiveId": "1.2.2",
+      "front": "Why might a lakehouse table denormalize data that an operational database normalized?",
+      "back": "Denormalizing deliberately adds some duplication so analytical queries run faster. Analytical data is read, not edited, so duplication is a good trade there. Operational databases normalize to store each fact once."
+    },
+    "german": {
+      "id": "1.2-c10",
+      "objectiveId": "1.2.2",
+      "front": "Warum könnte eine Lakehouse-Tabelle Daten denormalisieren, die eine Betriebsdatenbank normalisiert hat?",
+      "back": "Denormalisieren führt bewusst etwas Duplikation ein, damit analytische Abfragen schneller laufen. Analysedaten werden gelesen und nicht bearbeitet, deshalb ist Duplikation dort ein guter Kompromiss. Betriebsdatenbanken normalisieren, damit jede Tatsache nur einmal gespeichert wird."
+    }
+  },
+  {
+    "english": {
+      "id": "1.2-c11",
+      "objectiveId": "1.2.3",
+      "front": "Brightspoke needs a shared network drive for operations documents. Which Azure Storage option fits?",
+      "back": "Azure Files, which offers file shares like those in corporate networks. Blob containers hold binary files such as photos, and tables hold simple key-value data."
+    },
+    "german": {
+      "id": "1.2-c11",
+      "objectiveId": "1.2.3",
+      "front": "Brightspoke braucht ein gemeinsames Netzlaufwerk für Betriebsdokumente. Welche Azure Storage-Option passt?",
+      "back": "Azure Files, das Dateifreigaben wie in Firmennetzwerken bietet. Blobcontainer halten Binärdateien wie Fotos, und Tabellen halten einfache Schlüssel-Wert-Daten."
+    }
+  },
+  {
+    "english": {
+      "id": "1.2-c12",
+      "objectiveId": "1.2.3",
+      "front": "Azure Table storage or Cosmos DB for Table: how do they relate?",
+      "back": "Both are key-value stores with the same concepts. Table storage lives inside Azure Storage and remains available. Cosmos DB for Table is the newer service."
+    },
+    "german": {
+      "id": "1.2-c12",
+      "objectiveId": "1.2.3",
+      "front": "Azure Table Storage oder Cosmos DB for Table: In welchem Verhältnis stehen sie?",
+      "back": "Beide sind Schlüssel-Wert-Speicher mit denselben Konzepten. Table Storage liegt in Azure Storage und bleibt verfügbar. Cosmos DB for Table ist der neuere Dienst."
+    }
+  },
+  {
+    "english": {
+      "id": "1.2-c13",
+      "objectiveId": "1.2.3",
+      "front": "Azure SQL Database or Fabric: which is PaaS and which is SaaS?",
+      "back": "Azure SQL Database is PaaS: Microsoft manages the servers, patching and backups. Microsoft Fabric is SaaS: the whole product arrives ready to use with nothing to install."
+    },
+    "german": {
+      "id": "1.2-c13",
+      "objectiveId": "1.2.3",
+      "front": "Azure SQL-Datenbank oder Fabric: Was ist PaaS und was ist SaaS?",
+      "back": "Azure SQL-Datenbank ist PaaS: Microsoft verwaltet Server, Patches und Sicherungen. Microsoft Fabric ist SaaS: Das ganze Produkt kommt gebrauchsfertig, ohne dass etwas installiert werden muss."
+    }
+  },
+  {
+    "english": {
+      "id": "1.2-c14",
+      "objectiveId": "1.2.3",
+      "front": "Log and IoT telemetry data with timestamps needs fast querying. Which Azure service fits?",
+      "back": "Azure Data Explorer, a fully managed big data analytics platform for high-performance querying of log and IoT telemetry data. Azure Stream Analytics handles live streams as they arrive."
+    },
+    "german": {
+      "id": "1.2-c14",
+      "objectiveId": "1.2.3",
+      "front": "Log- und IoT-Telemetriedaten mit Zeitstempeln müssen schnell abgefragt werden. Welcher Azure-Dienst passt?",
+      "back": "Azure Data Explorer, eine vollständig verwaltete Big-Data-Analyseplattform für leistungsstarke Abfragen von Log- und IoT-Telemetriedaten. Azure Stream Analytics verarbeitet Live-Datenströme, sobald sie eintreffen."
+    }
+  }
+]

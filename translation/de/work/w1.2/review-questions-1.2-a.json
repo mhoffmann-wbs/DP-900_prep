@@ -1,0 +1,1730 @@
+[
+  {
+    "english": {
+      "id": "1.2-001",
+      "groupId": "1.2",
+      "kind": "single",
+      "objectives": [
+        "1.2.1"
+      ],
+      "stem": "Brightspoke needs to export ride records in a file that many different applications can open and that staff can read in a text editor. Which file format should you use?",
+      "explanation": "Delimited text is a good choice for structured data that many applications must open and that humans can read.",
+      "options": [
+        {
+          "text": "Parquet",
+          "correct": false,
+          "rationale": "Parquet is an optimized columnar format. People cannot read it in a text editor."
+        },
+        {
+          "text": "Comma-separated values (CSV)",
+          "correct": true,
+          "rationale": "CSV is plain text with commas between fields and one row per line, so people and many tools can open it."
+        },
+        {
+          "text": "Avro",
+          "correct": false,
+          "rationale": "Avro stores data in binary blocks that an application must decode."
+        },
+        {
+          "text": "Delta Lake",
+          "correct": false,
+          "rationale": "Delta Lake builds on Parquet files plus a transaction log. It is not meant for casual reading."
+        }
+      ]
+    },
+    "german": {
+      "id": "1.2-001",
+      "groupId": "1.2",
+      "kind": "single",
+      "objectives": [
+        "1.2.1"
+      ],
+      "stem": "Brightspoke möchte Fahrtdaten in einer Datei exportieren, die viele verschiedene Anwendungen öffnen können und die Mitarbeitende in einem Texteditor lesen können. Welches Dateiformat solltest du verwenden?",
+      "explanation": "Durch Trennzeichen getrennter Text ist eine gute Wahl für strukturierte Daten, die viele Anwendungen öffnen müssen und die Menschen lesen können.",
+      "options": [
+        {
+          "text": "Parquet",
+          "correct": false,
+          "rationale": "Parquet ist ein optimiertes spaltenorientiertes Format. Menschen können es in einem Texteditor nicht lesen."
+        },
+        {
+          "text": "Durch Kommas getrennte Werte (CSV)",
+          "correct": true,
+          "rationale": "CSV ist reiner Text mit Kommas zwischen den Feldern und einer Zeile pro Textzeile. Deshalb können Menschen und viele Tools die Datei öffnen."
+        },
+        {
+          "text": "Avro",
+          "correct": false,
+          "rationale": "Avro speichert Daten in Binärblöcken, die eine Anwendung erst entschlüsseln muss."
+        },
+        {
+          "text": "Delta Lake",
+          "correct": false,
+          "rationale": "Delta Lake baut auf Parquet-Dateien und einem Transaktionsprotokoll auf. Es ist nicht zum bequemen Lesen gedacht."
+        }
+      ]
+    }
+  },
+  {
+    "english": {
+      "id": "1.2-002",
+      "groupId": "1.2",
+      "kind": "single",
+      "objectives": [
+        "1.2.1"
+      ],
+      "stem": "Mei Lin runs analytics on years of ride history in the data lake. A typical question needs two columns out of fifty. Which file format is best suited?",
+      "explanation": "Parquet is columnar, widely used in data lakes and lakehouses, and suits reports that read only a few columns.",
+      "options": [
+        {
+          "text": "A CSV file",
+          "correct": false,
+          "rationale": "A CSV is read line by line and is not optimized for storage space or speed, so every column is processed."
+        },
+        {
+          "text": "An XML file",
+          "correct": false,
+          "rationale": "XML is a wordy, human-readable format that was not designed for large analytics."
+        },
+        {
+          "text": "A BLOB",
+          "correct": false,
+          "rationale": "A BLOB is raw binary for files such as photos. It does not organize data into columns."
+        },
+        {
+          "text": "Parquet",
+          "correct": true,
+          "rationale": "Parquet stores each column together, so a query can read just the columns it needs and benefits from compression."
+        }
+      ]
+    },
+    "german": {
+      "id": "1.2-002",
+      "groupId": "1.2",
+      "kind": "single",
+      "objectives": [
+        "1.2.1"
+      ],
+      "stem": "Mei Lin wertet im Data Lake die Fahrtdaten vieler Jahre aus. Eine typische Fragestellung braucht zwei von fünfzig Spalten. Welches Dateiformat eignet sich am besten?",
+      "explanation": "Parquet ist spaltenorientiert, wird häufig in Data Lakes und Lakehouses verwendet und passt zu Berichten, die nur wenige Spalten lesen.",
+      "options": [
+        {
+          "text": "Eine CSV-Datei",
+          "correct": false,
+          "rationale": "Eine CSV-Datei wird Zeile für Zeile gelesen und ist weder auf Speicherplatz noch auf Geschwindigkeit optimiert. Deshalb wird jede Spalte verarbeitet."
+        },
+        {
+          "text": "Eine XML-Datei",
+          "correct": false,
+          "rationale": "XML ist ein umfangreiches, für Menschen lesbares Format, das nicht für große Analysen entworfen wurde."
+        },
+        {
+          "text": "Ein Blob",
+          "correct": false,
+          "rationale": "Ein Blob ist eine unverarbeitete Binärdatei, etwa ein Foto. Er ordnet Daten nicht in Spalten."
+        },
+        {
+          "text": "Parquet",
+          "correct": true,
+          "rationale": "Parquet speichert jede Spalte zusammen. Eine Abfrage kann deshalb nur die Spalten lesen, die sie braucht, und profitiert von der Komprimierung."
+        }
+      ]
+    }
+  },
+  {
+    "english": {
+      "id": "1.2-003",
+      "groupId": "1.2",
+      "kind": "single",
+      "objectives": [
+        "1.2.1"
+      ],
+      "stem": "Which file format is row-based and has a header, written in JSON, that describes the structure of the data?",
+      "explanation": "Remember it as: Parquet is columns, Avro is rows.",
+      "options": [
+        {
+          "text": "Avro",
+          "correct": true,
+          "rationale": "Avro stores records as binary blocks after a JSON header, and an application uses the header to decode them."
+        },
+        {
+          "text": "Parquet",
+          "correct": false,
+          "rationale": "Parquet is columnar, not row-based."
+        },
+        {
+          "text": "XML",
+          "correct": false,
+          "rationale": "XML uses tags in angle brackets and is not a binary row format."
+        },
+        {
+          "text": "Delimited text",
+          "correct": false,
+          "rationale": "Delimited text has no JSON header. It uses separators between fields."
+        }
+      ]
+    },
+    "german": {
+      "id": "1.2-003",
+      "groupId": "1.2",
+      "kind": "single",
+      "objectives": [
+        "1.2.1"
+      ],
+      "stem": "Welches Dateiformat ist zeilenorientiert und hat einen in JSON geschriebenen Header, der die Struktur der Daten beschreibt?",
+      "explanation": "Merke dir: Parquet ist spaltenweise, Avro ist zeilenweise.",
+      "options": [
+        {
+          "text": "Avro",
+          "correct": true,
+          "rationale": "Avro speichert Datensätze als Binärblöcke hinter einem JSON-Header, anhand dessen eine Anwendung sie entschlüsselt."
+        },
+        {
+          "text": "Parquet",
+          "correct": false,
+          "rationale": "Parquet ist spaltenorientiert, nicht zeilenorientiert."
+        },
+        {
+          "text": "XML",
+          "correct": false,
+          "rationale": "XML verwendet Tags in spitzen Klammern und ist kein binäres Zeilenformat."
+        },
+        {
+          "text": "Durch Trennzeichen getrennter Text",
+          "correct": false,
+          "rationale": "Durch Trennzeichen getrennter Text hat keinen JSON-Header. Er trennt die Felder durch Trennzeichen."
+        }
+      ]
+    }
+  },
+  {
+    "english": {
+      "id": "1.2-004",
+      "groupId": "1.2",
+      "kind": "single",
+      "objectives": [
+        "1.2.1"
+      ],
+      "stem": "Tomás Herrera wants ACID transactions, data versioning and dependable updates for Brightspoke tables kept as files in the data lake. Which format adds these capabilities?",
+      "explanation": "Delta Lake is Parquet plus a transaction log.",
+      "options": [
+        {
+          "text": "Plain Parquet",
+          "correct": false,
+          "rationale": "Parquet on its own has no transaction log, so it cannot provide these capabilities."
+        },
+        {
+          "text": "Avro",
+          "correct": false,
+          "rationale": "Avro is a compact row-based format. It does not add transactions to a lake."
+        },
+        {
+          "text": "Delta Lake",
+          "correct": true,
+          "rationale": "Delta Lake adds a transaction log on top of Parquet files, which brings transactions, versioning and reliable updates."
+        },
+        {
+          "text": "CSV",
+          "correct": false,
+          "rationale": "A CSV is a plain text file with no transaction support."
+        }
+      ]
+    },
+    "german": {
+      "id": "1.2-004",
+      "groupId": "1.2",
+      "kind": "single",
+      "objectives": [
+        "1.2.1"
+      ],
+      "stem": "Tomás Herrera möchte ACID-Transaktionen (Atomarität, Konsistenz, Isolation, Dauerhaftigkeit), Datenversionierung und zuverlässige Aktualisierungen für Brightspoke-Tabellen, die als Dateien im Data Lake liegen. Welches Format bietet diese Fähigkeiten?",
+      "explanation": "Delta Lake ist Parquet plus ein Transaktionsprotokoll.",
+      "options": [
+        {
+          "text": "Reines Parquet",
+          "correct": false,
+          "rationale": "Parquet allein hat kein Transaktionsprotokoll und kann diese Fähigkeiten deshalb nicht bieten."
+        },
+        {
+          "text": "Avro",
+          "correct": false,
+          "rationale": "Avro ist ein kompaktes zeilenorientiertes Format. Es fügt einem Lake keine Transaktionen hinzu."
+        },
+        {
+          "text": "Delta Lake",
+          "correct": true,
+          "rationale": "Delta Lake ergänzt Parquet-Dateien um ein Transaktionsprotokoll. Das bringt Transaktionen, Versionierung und zuverlässige Aktualisierungen."
+        },
+        {
+          "text": "CSV",
+          "correct": false,
+          "rationale": "Eine CSV-Datei ist eine reine Textdatei ohne Transaktionsunterstützung."
+        }
+      ]
+    }
+  },
+  {
+    "english": {
+      "id": "1.2-005",
+      "groupId": "1.2",
+      "kind": "single",
+      "objectives": [
+        "1.2.1"
+      ],
+      "stem": "A legacy supplier sends Brightspoke a parts catalog written with tags in angle brackets that define elements and attributes. Which format is this?",
+      "explanation": "Tags in angle brackets point to XML.",
+      "options": [
+        {
+          "text": "JSON",
+          "correct": false,
+          "rationale": "JSON uses braces, square brackets and name:value pairs, not angle-bracket tags."
+        },
+        {
+          "text": "Parquet",
+          "correct": false,
+          "rationale": "Parquet is a binary columnar format and not marked up with tags."
+        },
+        {
+          "text": "XML",
+          "correct": true,
+          "rationale": "XML marks up data with tags in angle brackets. It is the older, wordier cousin of JSON."
+        },
+        {
+          "text": "TSV",
+          "correct": false,
+          "rationale": "TSV separates fields with tab characters and has no tags."
+        }
+      ]
+    },
+    "german": {
+      "id": "1.2-005",
+      "groupId": "1.2",
+      "kind": "single",
+      "objectives": [
+        "1.2.1"
+      ],
+      "stem": "Ein älterer Lieferant schickt Brightspoke einen Teilekatalog, der mit Tags in spitzen Klammern geschrieben ist, die Elemente und Attribute definieren. Um welches Format handelt es sich?",
+      "explanation": "Tags in spitzen Klammern deuten auf XML hin.",
+      "options": [
+        {
+          "text": "JSON",
+          "correct": false,
+          "rationale": "JSON verwendet geschweifte und eckige Klammern sowie Name-Wert-Paare, keine Tags in spitzen Klammern."
+        },
+        {
+          "text": "Parquet",
+          "correct": false,
+          "rationale": "Parquet ist ein binäres spaltenorientiertes Format und wird nicht mit Tags ausgezeichnet."
+        },
+        {
+          "text": "XML",
+          "correct": true,
+          "rationale": "XML zeichnet Daten mit Tags in spitzen Klammern aus. Es ist der ältere, ausführlichere Verwandte von JSON."
+        },
+        {
+          "text": "TSV",
+          "correct": false,
+          "rationale": "TSV trennt Felder durch Tabulatorzeichen und hat keine Tags."
+        }
+      ]
+    }
+  },
+  {
+    "english": {
+      "id": "1.2-006",
+      "groupId": "1.2",
+      "kind": "single",
+      "objectives": [
+        "1.2.1"
+      ],
+      "stem": "What is a BLOB?",
+      "explanation": "In a BLOB the bytes do not map to printable characters, so an application has to read and display the file.",
+      "options": [
+        {
+          "text": "A file stored as raw binary bytes that an application must interpret, such as an image or video",
+          "correct": true,
+          "rationale": "BLOB stands for Binary Large Object, used for photos, audio, video and application documents."
+        },
+        {
+          "text": "A text file whose fields are separated by commas",
+          "correct": false,
+          "rationale": "That describes a CSV file."
+        },
+        {
+          "text": "A JSON document with nested objects",
+          "correct": false,
+          "rationale": "A JSON document is readable text, not raw binary."
+        },
+        {
+          "text": "A table with a primary key",
+          "correct": false,
+          "rationale": "That describes a table in a relational database."
+        }
+      ]
+    },
+    "german": {
+      "id": "1.2-006",
+      "groupId": "1.2",
+      "kind": "single",
+      "objectives": [
+        "1.2.1"
+      ],
+      "stem": "Was ist ein Blob?",
+      "explanation": "In einem Blob entsprechen die Bytes keinen druckbaren Zeichen. Deshalb muss eine Anwendung die Datei lesen und anzeigen.",
+      "options": [
+        {
+          "text": "Eine Datei, die als rohe Binärbytes gespeichert ist und die eine Anwendung interpretieren muss, zum Beispiel ein Bild oder ein Video",
+          "correct": true,
+          "rationale": "Blob steht für Binary Large Object und wird für Fotos, Audio, Video und Anwendungsdokumente verwendet."
+        },
+        {
+          "text": "Eine Textdatei, deren Felder durch Kommas getrennt sind",
+          "correct": false,
+          "rationale": "Das beschreibt eine CSV-Datei."
+        },
+        {
+          "text": "Ein JSON-Dokument mit verschachtelten Objekten",
+          "correct": false,
+          "rationale": "Ein JSON-Dokument ist lesbarer Text, keine rohen Binärdaten."
+        },
+        {
+          "text": "Eine Tabelle mit einem Primärschlüssel",
+          "correct": false,
+          "rationale": "Das beschreibt eine Tabelle in einer relationalen Datenbank."
+        }
+      ]
+    }
+  },
+  {
+    "english": {
+      "id": "1.2-007",
+      "groupId": "1.2",
+      "kind": "single",
+      "objectives": [
+        "1.2.1"
+      ],
+      "stem": "What does it mean that Parquet is a columnar format?",
+      "explanation": "Columnar describes how the file lays out values. Column family describes a kind of database.",
+      "options": [
+        {
+          "text": "It stores each record as one row followed by the next row",
+          "correct": false,
+          "rationale": "That describes a row-based format such as Avro."
+        },
+        {
+          "text": "It uses columns of text separated by commas",
+          "correct": false,
+          "rationale": "That describes a CSV file."
+        },
+        {
+          "text": "It groups related columns into column families inside rows",
+          "correct": false,
+          "rationale": "That describes a column family database, which is a different idea."
+        },
+        {
+          "text": "It stores all the values of a column together",
+          "correct": true,
+          "rationale": "Grouping each column lets an application read just the columns a query needs."
+        }
+      ]
+    },
+    "german": {
+      "id": "1.2-007",
+      "groupId": "1.2",
+      "kind": "single",
+      "objectives": [
+        "1.2.1"
+      ],
+      "stem": "Was bedeutet es, dass Parquet ein spaltenorientiertes Format ist?",
+      "explanation": "„Spaltenorientiert“ beschreibt, wie die Datei Werte anordnet. „Spaltenfamilie“ bezeichnet dagegen eine Art von Datenbank.",
+      "options": [
+        {
+          "text": "Es speichert jeden Datensatz als eine Zeile, gefolgt von der nächsten Zeile",
+          "correct": false,
+          "rationale": "Das beschreibt ein zeilenorientiertes Format wie Avro."
+        },
+        {
+          "text": "Es verwendet durch Kommas getrennte Textspalten",
+          "correct": false,
+          "rationale": "Das beschreibt eine CSV-Datei."
+        },
+        {
+          "text": "Es fasst zusammengehörige Spalten in Zeilen zu Spaltenfamilien zusammen",
+          "correct": false,
+          "rationale": "Das beschreibt eine Spaltenfamiliendatenbank (column-family database), also ein anderes Konzept."
+        },
+        {
+          "text": "Es speichert alle Werte einer Spalte zusammen",
+          "correct": true,
+          "rationale": "Weil jede Spalte zusammen liegt, kann eine Anwendung nur die Spalten lesen, die eine Abfrage braucht."
+        }
+      ]
+    }
+  },
+  {
+    "english": {
+      "id": "1.2-008",
+      "groupId": "1.2",
+      "kind": "single",
+      "objectives": [
+        "1.2.2"
+      ],
+      "stem": "Which type of store keeps data as files in a shared location without understanding what is inside each file?",
+      "explanation": "File stores keep documents, images, exports and raw data that will be processed later.",
+      "options": [
+        {
+          "text": "A relational database",
+          "correct": false,
+          "rationale": "A relational database manages structured records in tables and can query them with SQL."
+        },
+        {
+          "text": "A file store",
+          "correct": true,
+          "rationale": "A file store stores, finds and returns files and leaves the contents to applications."
+        },
+        {
+          "text": "A document database",
+          "correct": false,
+          "rationale": "A document database parses and queries the JSON inside each value."
+        },
+        {
+          "text": "A graph database",
+          "correct": false,
+          "rationale": "A graph database stores nodes and the links between them."
+        }
+      ]
+    },
+    "german": {
+      "id": "1.2-008",
+      "groupId": "1.2",
+      "kind": "single",
+      "objectives": [
+        "1.2.2"
+      ],
+      "stem": "Welche Art von Speicher legt Daten als Dateien an einem gemeinsamen Ort ab, ohne zu verstehen, was in den einzelnen Dateien steht?",
+      "explanation": "Dateispeicher halten Dokumente, Bilder, Exporte und Rohdaten vor, die später verarbeitet werden.",
+      "options": [
+        {
+          "text": "Eine relationale Datenbank",
+          "correct": false,
+          "rationale": "Eine relationale Datenbank verwaltet strukturierte Datensätze in Tabellen und kann sie mit SQL abfragen."
+        },
+        {
+          "text": "Ein Dateispeicher",
+          "correct": true,
+          "rationale": "Ein Dateispeicher legt Dateien ab, findet sie und gibt sie zurück. Den Inhalt überlässt er den Anwendungen."
+        },
+        {
+          "text": "Eine Dokumentdatenbank",
+          "correct": false,
+          "rationale": "Eine Dokumentdatenbank analysiert und durchsucht das JSON in jedem Wert."
+        },
+        {
+          "text": "Eine Graphdatenbank",
+          "correct": false,
+          "rationale": "Eine Graphdatenbank speichert Knoten und die Verbindungen zwischen ihnen."
+        }
+      ]
+    }
+  },
+  {
+    "english": {
+      "id": "1.2-009",
+      "groupId": "1.2",
+      "kind": "single",
+      "objectives": [
+        "1.2.2"
+      ],
+      "stem": "Brightspoke wants to look up the latest lock status of a bike quickly by using the bike ID. The value can be in any format. Which type of database fits?",
+      "explanation": "Key-value databases retrieve a value by its unique key.",
+      "options": [
+        {
+          "text": "A graph database",
+          "correct": false,
+          "rationale": "A graph database stores relationships between nodes, which this lookup does not need."
+        },
+        {
+          "text": "A relational database",
+          "correct": false,
+          "rationale": "A relational database holds structured rows in related tables. It does not fit a simple lookup of a value of any format by key."
+        },
+        {
+          "text": "A data warehouse",
+          "correct": false,
+          "rationale": "A warehouse is built for read-heavy reporting, not quick lookups by key."
+        },
+        {
+          "text": "A key-value database",
+          "correct": true,
+          "rationale": "Each record is a unique key plus a value, and the value can be in any format."
+        }
+      ]
+    },
+    "german": {
+      "id": "1.2-009",
+      "groupId": "1.2",
+      "kind": "single",
+      "objectives": [
+        "1.2.2"
+      ],
+      "stem": "Brightspoke möchte den neuesten Sperrstatus eines E-Bikes anhand der E-Bike-ID schnell abrufen. Der Wert kann in einem beliebigen Format vorliegen. Welche Art von Datenbank passt?",
+      "explanation": "Schlüssel-Wert-Datenbanken (key-value databases) rufen einen Wert über seinen eindeutigen Schlüssel ab.",
+      "options": [
+        {
+          "text": "Eine Graphdatenbank",
+          "correct": false,
+          "rationale": "Eine Graphdatenbank speichert Beziehungen zwischen Knoten. Das braucht dieser Abruf nicht."
+        },
+        {
+          "text": "Eine relationale Datenbank",
+          "correct": false,
+          "rationale": "Eine relationale Datenbank hält strukturierte Zeilen in verknüpften Tabellen. Für das einfache Abrufen eines Werts in beliebigem Format über einen Schlüssel passt sie nicht."
+        },
+        {
+          "text": "Ein Data Warehouse",
+          "correct": false,
+          "rationale": "Ein Warehouse ist für leseintensive Berichte gebaut, nicht für schnelle Abrufe über einen Schlüssel."
+        },
+        {
+          "text": "Eine Schlüssel-Wert-Datenbank",
+          "correct": true,
+          "rationale": "Jeder Datensatz besteht aus einem eindeutigen Schlüssel und einem Wert, der in einem beliebigen Format vorliegen kann."
+        }
+      ]
+    }
+  },
+  {
+    "english": {
+      "id": "1.2-010",
+      "groupId": "1.2",
+      "kind": "single",
+      "objectives": [
+        "1.2.2"
+      ],
+      "stem": "Brightspoke stores rider app profiles as JSON documents and wants the database to parse and query fields inside each profile. Which type of database fits?",
+      "explanation": "Document databases are used for flexible profiles that vary from one record to the next.",
+      "options": [
+        {
+          "text": "A column family database",
+          "correct": false,
+          "rationale": "A column family database groups related columns in tabular rows."
+        },
+        {
+          "text": "A document database",
+          "correct": true,
+          "rationale": "A document database is a key-value store in which the value is a JSON document the system can parse and query."
+        },
+        {
+          "text": "A data warehouse",
+          "correct": false,
+          "rationale": "A warehouse stores data in a relational schema optimized for reporting."
+        },
+        {
+          "text": "A file share",
+          "correct": false,
+          "rationale": "A file share holds whole files and does not look inside them."
+        }
+      ]
+    },
+    "german": {
+      "id": "1.2-010",
+      "groupId": "1.2",
+      "kind": "single",
+      "objectives": [
+        "1.2.2"
+      ],
+      "stem": "Brightspoke speichert die Profile der App-Kundschaft als JSON-Dokumente und möchte, dass die Datenbank die Felder in jedem Profil analysieren und abfragen kann. Welche Art von Datenbank passt?",
+      "explanation": "Dokumentdatenbanken (document databases) werden für flexible Profile verwendet, die sich von Datensatz zu Datensatz unterscheiden.",
+      "options": [
+        {
+          "text": "Eine Spaltenfamiliendatenbank (column-family database)",
+          "correct": false,
+          "rationale": "Eine Spaltenfamiliendatenbank gruppiert zusammengehörige Spalten in tabellarischen Zeilen."
+        },
+        {
+          "text": "Eine Dokumentdatenbank",
+          "correct": true,
+          "rationale": "Eine Dokumentdatenbank ist ein Schlüssel-Wert-Speicher, bei dem der Wert ein JSON-Dokument ist, das das System analysieren und abfragen kann."
+        },
+        {
+          "text": "Ein Data Warehouse",
+          "correct": false,
+          "rationale": "Ein Warehouse speichert Daten in einem relationalen Schema, das für Berichte optimiert ist."
+        },
+        {
+          "text": "Eine Dateifreigabe",
+          "correct": false,
+          "rationale": "Eine Dateifreigabe hält ganze Dateien vor und schaut nicht hinein."
+        }
+      ]
+    }
+  },
+  {
+    "english": {
+      "id": "1.2-011",
+      "groupId": "1.2",
+      "kind": "single",
+      "objectives": [
+        "1.2.2"
+      ],
+      "stem": "Brightspoke wants to answer which riders share favorite stations by storing riders, stations and routes as entities with links between them. Which type of nonrelational database fits?",
+      "explanation": "Graph databases suit highly connected data.",
+      "options": [
+        {
+          "text": "A key-value database",
+          "correct": false,
+          "rationale": "A key-value database retrieves values by key and does not model relationships."
+        },
+        {
+          "text": "A document database",
+          "correct": false,
+          "rationale": "A document database stores JSON documents rather than links between entities."
+        },
+        {
+          "text": "A graph database",
+          "correct": true,
+          "rationale": "Entities are stored as nodes, and links define their relationships."
+        },
+        {
+          "text": "A data lake",
+          "correct": false,
+          "rationale": "A data lake holds large volumes of files, not a network of entities."
+        }
+      ]
+    },
+    "german": {
+      "id": "1.2-011",
+      "groupId": "1.2",
+      "kind": "single",
+      "objectives": [
+        "1.2.2"
+      ],
+      "stem": "Brightspoke möchte beantworten, welche Kundinnen und Kunden dieselben Lieblingsstationen haben. Dazu sollen Kunden, Stationen und Routen als Entitäten mit Verbindungen zwischen ihnen gespeichert werden. Welche Art von nicht relationaler Datenbank passt?",
+      "explanation": "Graphdatenbanken eignen sich für stark vernetzte Daten.",
+      "options": [
+        {
+          "text": "Eine Schlüssel-Wert-Datenbank",
+          "correct": false,
+          "rationale": "Eine Schlüssel-Wert-Datenbank ruft Werte über einen Schlüssel ab und bildet keine Beziehungen ab."
+        },
+        {
+          "text": "Eine Dokumentdatenbank",
+          "correct": false,
+          "rationale": "Eine Dokumentdatenbank speichert JSON-Dokumente statt Verbindungen zwischen Entitäten."
+        },
+        {
+          "text": "Eine Graphdatenbank",
+          "correct": true,
+          "rationale": "Entitäten werden als Knoten gespeichert, und Verbindungen legen ihre Beziehungen fest."
+        },
+        {
+          "text": "Ein Data Lake",
+          "correct": false,
+          "rationale": "Ein Data Lake hält große Mengen an Dateien vor, kein Netz aus Entitäten."
+        }
+      ]
+    }
+  },
+  {
+    "english": {
+      "id": "1.2-012",
+      "groupId": "1.2",
+      "kind": "single",
+      "objectives": [
+        "1.2.2"
+      ],
+      "stem": "Brightspoke wants a store that combines the flexible, scalable storage of a data lake with the relational querying of a data warehouse. What should you use?",
+      "explanation": "Lakehouse is the more recent idea that combines the lake and the warehouse.",
+      "options": [
+        {
+          "text": "A data lakehouse",
+          "correct": true,
+          "rationale": "A lakehouse puts tabular abstractions over files in the lake so they can be queried relationally."
+        },
+        {
+          "text": "A key-value database",
+          "correct": false,
+          "rationale": "A key-value database retrieves values by key and is not an analytical store."
+        },
+        {
+          "text": "A file share",
+          "correct": false,
+          "rationale": "A file share holds files without relational querying."
+        },
+        {
+          "text": "A graph database",
+          "correct": false,
+          "rationale": "A graph database stores connected entities, not tables over lake files."
+        }
+      ]
+    },
+    "german": {
+      "id": "1.2-012",
+      "groupId": "1.2",
+      "kind": "single",
+      "objectives": [
+        "1.2.2"
+      ],
+      "stem": "Brightspoke möchte einen Speicher, der die flexible, skalierbare Ablage eines Data Lake mit den relationalen Abfragen eines Data Warehouse verbindet. Was solltest du verwenden?",
+      "explanation": "Das Lakehouse ist die jüngere Idee, die Lake und Warehouse vereint.",
+      "options": [
+        {
+          "text": "Ein Data Lakehouse",
+          "correct": true,
+          "rationale": "Ein Lakehouse legt tabellarische Abstraktionen über die Dateien im Lake, sodass sie relational abgefragt werden können."
+        },
+        {
+          "text": "Eine Schlüssel-Wert-Datenbank",
+          "correct": false,
+          "rationale": "Eine Schlüssel-Wert-Datenbank ruft Werte über einen Schlüssel ab und ist kein analytischer Speicher."
+        },
+        {
+          "text": "Eine Dateifreigabe",
+          "correct": false,
+          "rationale": "Eine Dateifreigabe hält Dateien ohne relationale Abfragen vor."
+        },
+        {
+          "text": "Eine Graphdatenbank",
+          "correct": false,
+          "rationale": "Eine Graphdatenbank speichert vernetzte Entitäten, keine Tabellen über Lake-Dateien."
+        }
+      ]
+    }
+  },
+  {
+    "english": {
+      "id": "1.2-013",
+      "groupId": "1.2",
+      "kind": "single",
+      "objectives": [
+        "1.2.2"
+      ],
+      "stem": "In a lakehouse that uses the medallion architecture, which layer has had duplicates removed and data types standardized?",
+      "explanation": "Bronze is raw, silver is cleansed and gold is aggregated for reports.",
+      "options": [
+        {
+          "text": "Silver",
+          "correct": true,
+          "rationale": "Silver holds cleansed data."
+        },
+        {
+          "text": "Bronze",
+          "correct": false,
+          "rationale": "Bronze holds raw data exactly as it arrived."
+        },
+        {
+          "text": "Gold",
+          "correct": false,
+          "rationale": "Gold holds aggregated data ready for specific reports."
+        },
+        {
+          "text": "Platinum",
+          "correct": false,
+          "rationale": "The medallion architecture has bronze, silver and gold. There is no platinum layer."
+        }
+      ]
+    },
+    "german": {
+      "id": "1.2-013",
+      "groupId": "1.2",
+      "kind": "single",
+      "objectives": [
+        "1.2.2"
+      ],
+      "stem": "Welche Schicht eines Lakehouse mit Medallion-Architektur enthält Daten, bei denen Duplikate entfernt und Datentypen vereinheitlicht wurden?",
+      "explanation": "Bronze ist roh, Silber ist bereinigt, und Gold ist für Berichte aggregiert.",
+      "options": [
+        {
+          "text": "Silber",
+          "correct": true,
+          "rationale": "Silber enthält bereinigte Daten."
+        },
+        {
+          "text": "Bronze",
+          "correct": false,
+          "rationale": "Bronze enthält Rohdaten genau so, wie sie angekommen sind."
+        },
+        {
+          "text": "Gold",
+          "correct": false,
+          "rationale": "Gold enthält aggregierte Daten, die für bestimmte Berichte bereitstehen."
+        },
+        {
+          "text": "Platin",
+          "correct": false,
+          "rationale": "Die Medallion-Architektur hat Bronze, Silber und Gold. Eine Platin-Schicht gibt es nicht."
+        }
+      ]
+    }
+  },
+  {
+    "english": {
+      "id": "1.2-014",
+      "groupId": "1.2",
+      "kind": "single",
+      "objectives": [
+        "1.2.2"
+      ],
+      "stem": "A Brightspoke analytics table repeats the district name on every ride row so queries run faster, rather than storing it once. What is this called?",
+      "explanation": "Operational databases normalize and analytical tables may denormalize.",
+      "options": [
+        {
+          "text": "Normalization",
+          "correct": false,
+          "rationale": "Normalization is the opposite: each fact is stored once, as in the operational database."
+        },
+        {
+          "text": "Replication across regions",
+          "correct": false,
+          "rationale": "Replication copies the whole data set to another place. It is not about repeating a column."
+        },
+        {
+          "text": "Denormalization",
+          "correct": true,
+          "rationale": "Denormalizing adds some duplication to speed up queries and is common in lakehouse and warehouse tables."
+        },
+        {
+          "text": "Compression",
+          "correct": false,
+          "rationale": "Compression shrinks data to take less space. It does not duplicate values."
+        }
+      ]
+    },
+    "german": {
+      "id": "1.2-014",
+      "groupId": "1.2",
+      "kind": "single",
+      "objectives": [
+        "1.2.2"
+      ],
+      "stem": "Eine Analysetabelle von Brightspoke wiederholt den Namen des Stadtbezirks in jeder Fahrtzeile, damit Abfragen schneller laufen, statt ihn nur einmal zu speichern. Wie heißt das?",
+      "explanation": "Operative Datenbanken normalisieren, Analysetabellen dürfen denormalisieren.",
+      "options": [
+        {
+          "text": "Normalisierung",
+          "correct": false,
+          "rationale": "Normalisierung ist das Gegenteil: Jede Tatsache wird nur einmal gespeichert, wie in der operativen Datenbank."
+        },
+        {
+          "text": "Replikation über mehrere Regionen",
+          "correct": false,
+          "rationale": "Replikation kopiert den gesamten Datenbestand an einen anderen Ort. Es geht nicht darum, eine Spalte zu wiederholen."
+        },
+        {
+          "text": "Denormalisierung",
+          "correct": true,
+          "rationale": "Beim Denormalisieren entsteht etwas Duplizierung, um Abfragen zu beschleunigen. Das ist bei Tabellen in Lakehouse und Warehouse üblich."
+        },
+        {
+          "text": "Komprimierung",
+          "correct": false,
+          "rationale": "Komprimierung verkleinert Daten, damit sie weniger Platz brauchen. Werte werden dabei nicht dupliziert."
+        }
+      ]
+    }
+  },
+  {
+    "english": {
+      "id": "1.2-015",
+      "groupId": "1.2",
+      "kind": "single",
+      "objectives": [
+        "1.2.2"
+      ],
+      "stem": "Which store is an established way to hold data in a relational schema, with a fully relational SQL engine, optimized for reads and reporting?",
+      "explanation": "Warehouses are read-optimized relational stores for analytics.",
+      "options": [
+        {
+          "text": "A data lake",
+          "correct": false,
+          "rationale": "A data lake holds large volumes of file-based data and is not a relational schema."
+        },
+        {
+          "text": "A data warehouse",
+          "correct": true,
+          "rationale": "A warehouse is optimized for queries behind reporting and visualization."
+        },
+        {
+          "text": "A document database",
+          "correct": false,
+          "rationale": "A document database is nonrelational."
+        },
+        {
+          "text": "A BLOB container",
+          "correct": false,
+          "rationale": "A BLOB container holds raw files."
+        }
+      ]
+    },
+    "german": {
+      "id": "1.2-015",
+      "groupId": "1.2",
+      "kind": "single",
+      "objectives": [
+        "1.2.2"
+      ],
+      "stem": "Welcher Speicher ist ein bewährter Weg, Daten in einem relationalen Schema mit einer vollständig relationalen SQL-Engine abzulegen, optimiert für Lesezugriffe und Berichte?",
+      "explanation": "Warehouses sind leseoptimierte relationale Speicher für Analysen.",
+      "options": [
+        {
+          "text": "Ein Data Lake",
+          "correct": false,
+          "rationale": "Ein Data Lake hält große Mengen dateibasierter Daten vor und ist kein relationales Schema."
+        },
+        {
+          "text": "Ein Data Warehouse",
+          "correct": true,
+          "rationale": "Ein Warehouse ist für die Abfragen hinter Berichten und Visualisierungen optimiert."
+        },
+        {
+          "text": "Eine Dokumentdatenbank",
+          "correct": false,
+          "rationale": "Eine Dokumentdatenbank ist nicht relational."
+        },
+        {
+          "text": "Ein Blob-Container",
+          "correct": false,
+          "rationale": "Ein Blob-Container hält Rohdateien vor."
+        }
+      ]
+    }
+  },
+  {
+    "english": {
+      "id": "1.2-016",
+      "groupId": "1.2",
+      "kind": "single",
+      "objectives": [
+        "1.2.3"
+      ],
+      "stem": "Brightspoke wants a global-scale NoSQL database for rider profiles stored as JSON documents. Which Azure service should you use?",
+      "explanation": "Cosmos DB is Azure’s global-scale NoSQL service.",
+      "options": [
+        {
+          "text": "Azure SQL Database",
+          "correct": false,
+          "rationale": "Azure SQL Database is a relational PaaS database for tables, not a NoSQL document store."
+        },
+        {
+          "text": "Azure Files",
+          "correct": false,
+          "rationale": "Azure Files offers network file shares."
+        },
+        {
+          "text": "Azure Data Explorer",
+          "correct": false,
+          "rationale": "Data Explorer analyzes log and telemetry data at high speed."
+        },
+        {
+          "text": "Azure Cosmos DB",
+          "correct": true,
+          "rationale": "Cosmos DB is a global-scale NoSQL database that can hold JSON documents, key-value pairs, column families or graphs."
+        }
+      ]
+    },
+    "german": {
+      "id": "1.2-016",
+      "groupId": "1.2",
+      "kind": "single",
+      "objectives": [
+        "1.2.3"
+      ],
+      "stem": "Brightspoke möchte eine global skalierbare NoSQL-Datenbank für Kundenprofile, die als JSON-Dokumente gespeichert werden. Welchen Azure-Dienst solltest du verwenden?",
+      "explanation": "Cosmos DB ist der global skalierbare NoSQL-Dienst von Azure.",
+      "options": [
+        {
+          "text": "Azure SQL-Datenbank",
+          "correct": false,
+          "rationale": "Azure SQL-Datenbank ist eine relationale PaaS-Datenbank für Tabellen, kein NoSQL-Dokumentspeicher."
+        },
+        {
+          "text": "Azure Files",
+          "correct": false,
+          "rationale": "Azure Files bietet Dateifreigaben im Netzwerk."
+        },
+        {
+          "text": "Azure Data Explorer",
+          "correct": false,
+          "rationale": "Data Explorer analysiert Protokoll- und Telemetriedaten mit hoher Geschwindigkeit."
+        },
+        {
+          "text": "Azure Cosmos DB",
+          "correct": true,
+          "rationale": "Cosmos DB ist eine global skalierbare NoSQL-Datenbank, die JSON-Dokumente, Schlüssel-Wert-Paare, Spaltenfamilien oder Graphen speichern kann."
+        }
+      ]
+    }
+  },
+  {
+    "english": {
+      "id": "1.2-017",
+      "groupId": "1.2",
+      "kind": "single",
+      "objectives": [
+        "1.2.3"
+      ],
+      "stem": "Brightspoke needs scalable, cost-effective storage for maintenance photos and invoice scans. Which Azure service should you use?",
+      "explanation": "Binary files such as photos belong in blob containers in Azure Storage.",
+      "options": [
+        {
+          "text": "Azure Database for MySQL",
+          "correct": false,
+          "rationale": "This is a managed relational database service for MySQL."
+        },
+        {
+          "text": "Azure Blob Storage",
+          "correct": true,
+          "rationale": "Blob containers are scalable, cost-effective storage for binary files."
+        },
+        {
+          "text": "Azure Stream Analytics",
+          "correct": false,
+          "rationale": "Stream Analytics processes live streams of events and does not store files."
+        },
+        {
+          "text": "Microsoft Fabric",
+          "correct": false,
+          "rationale": "Fabric is a unified analytics platform and not a simple file store for photos."
+        }
+      ]
+    },
+    "german": {
+      "id": "1.2-017",
+      "groupId": "1.2",
+      "kind": "single",
+      "objectives": [
+        "1.2.3"
+      ],
+      "stem": "Brightspoke braucht skalierbaren, kostengünstigen Speicher für Wartungsfotos und Rechnungsscans. Welchen Azure-Dienst solltest du verwenden?",
+      "explanation": "Binärdateien wie Fotos gehören in Blob-Container in Azure Storage.",
+      "options": [
+        {
+          "text": "Azure Database for MySQL",
+          "correct": false,
+          "rationale": "Das ist ein verwalteter Dienst für relationale MySQL-Datenbanken."
+        },
+        {
+          "text": "Azure Blob Storage",
+          "correct": true,
+          "rationale": "Blob-Container sind skalierbarer, kostengünstiger Speicher für Binärdateien."
+        },
+        {
+          "text": "Azure Stream Analytics",
+          "correct": false,
+          "rationale": "Stream Analytics verarbeitet Live-Datenströme aus Ereignissen und speichert keine Dateien."
+        },
+        {
+          "text": "Microsoft Fabric",
+          "correct": false,
+          "rationale": "Fabric ist eine einheitliche Analyseplattform und kein einfacher Dateispeicher für Fotos."
+        }
+      ]
+    }
+  },
+  {
+    "english": {
+      "id": "1.2-018",
+      "groupId": "1.2",
+      "kind": "single",
+      "objectives": [
+        "1.2.3"
+      ],
+      "stem": "Brightspoke staff want an ops folder that opens like a network drive from their computers. Which Azure service should you use?",
+      "explanation": "File shares are the Azure Storage option for network drives.",
+      "options": [
+        {
+          "text": "Azure Blob Storage",
+          "correct": false,
+          "rationale": "Blob storage holds objects for applications and is not a network file share."
+        },
+        {
+          "text": "Azure Table storage",
+          "correct": false,
+          "rationale": "Table storage holds key-value data for apps."
+        },
+        {
+          "text": "Azure SQL Database",
+          "correct": false,
+          "rationale": "Azure SQL Database holds relational tables."
+        },
+        {
+          "text": "Azure Files",
+          "correct": true,
+          "rationale": "Azure Files provides file shares like those used in corporate networks."
+        }
+      ]
+    },
+    "german": {
+      "id": "1.2-018",
+      "groupId": "1.2",
+      "kind": "single",
+      "objectives": [
+        "1.2.3"
+      ],
+      "stem": "Die Mitarbeitenden von Brightspoke möchten einen Ordner für den Betrieb, der sich auf ihren Computern wie ein Netzlaufwerk öffnet. Welchen Azure-Dienst solltest du verwenden?",
+      "explanation": "Dateifreigaben sind die Azure-Storage-Option für Netzlaufwerke.",
+      "options": [
+        {
+          "text": "Azure Blob Storage",
+          "correct": false,
+          "rationale": "Blob Storage hält Objekte für Anwendungen vor und ist keine Dateifreigabe im Netzwerk."
+        },
+        {
+          "text": "Azure Table Storage",
+          "correct": false,
+          "rationale": "Table Storage hält Schlüssel-Wert-Daten für Apps vor."
+        },
+        {
+          "text": "Azure SQL-Datenbank",
+          "correct": false,
+          "rationale": "Azure SQL-Datenbank hält relationale Tabellen vor."
+        },
+        {
+          "text": "Azure Files",
+          "correct": true,
+          "rationale": "Azure Files stellt Dateifreigaben bereit, wie man sie aus Firmennetzwerken kennt."
+        }
+      ]
+    }
+  },
+  {
+    "english": {
+      "id": "1.2-019",
+      "groupId": "1.2",
+      "kind": "single",
+      "objectives": [
+        "1.2.3"
+      ],
+      "stem": "Priya Nair wants a fully managed PaaS relational database built on SQL Server for rides and payments. Which Azure service should you use?",
+      "explanation": "Azure SQL Database is the fully managed relational option in the Azure SQL family.",
+      "options": [
+        {
+          "text": "Azure SQL Database",
+          "correct": true,
+          "rationale": "It is a fully managed PaaS database built on SQL Server."
+        },
+        {
+          "text": "Azure Cosmos DB",
+          "correct": false,
+          "rationale": "Cosmos DB is a NoSQL service, not a relational SQL Server service."
+        },
+        {
+          "text": "Azure Table storage",
+          "correct": false,
+          "rationale": "Table storage is a simple key-value store."
+        },
+        {
+          "text": "Azure Data Lake Storage",
+          "correct": false,
+          "rationale": "A data lake holds files for analytics."
+        }
+      ]
+    },
+    "german": {
+      "id": "1.2-019",
+      "groupId": "1.2",
+      "kind": "single",
+      "objectives": [
+        "1.2.3"
+      ],
+      "stem": "Priya Nair möchte eine vollständig verwaltete relationale PaaS-Datenbank auf Basis von SQL Server für Fahrten und Zahlungen. Welchen Azure-Dienst solltest du verwenden?",
+      "explanation": "Azure SQL-Datenbank ist die vollständig verwaltete relationale Option der Azure-SQL-Familie.",
+      "options": [
+        {
+          "text": "Azure SQL-Datenbank",
+          "correct": true,
+          "rationale": "Sie ist eine vollständig verwaltete PaaS-Datenbank auf Basis von SQL Server."
+        },
+        {
+          "text": "Azure Cosmos DB",
+          "correct": false,
+          "rationale": "Cosmos DB ist ein NoSQL-Dienst, kein relationaler SQL-Server-Dienst."
+        },
+        {
+          "text": "Azure Table Storage",
+          "correct": false,
+          "rationale": "Table Storage ist ein einfacher Schlüssel-Wert-Speicher."
+        },
+        {
+          "text": "Azure Data Lake Storage",
+          "correct": false,
+          "rationale": "Ein Data Lake hält Dateien für Analysen vor."
+        }
+      ]
+    }
+  },
+  {
+    "english": {
+      "id": "1.2-020",
+      "groupId": "1.2",
+      "kind": "single",
+      "objectives": [
+        "1.2.3"
+      ],
+      "stem": "A Brightspoke legacy app needs SQL Server with maximum configurability, and the owners accept full responsibility for managing it. Which Azure option should you use?",
+      "explanation": "Managed options trade control for convenience, and a virtual machine gives the most control.",
+      "options": [
+        {
+          "text": "Azure SQL Database",
+          "correct": false,
+          "rationale": "It is fully managed, so there is less configurability and less to manage."
+        },
+        {
+          "text": "Azure Cosmos DB",
+          "correct": false,
+          "rationale": "It is a NoSQL service, not SQL Server."
+        },
+        {
+          "text": "SQL Server on an Azure virtual machine",
+          "correct": true,
+          "rationale": "It gives the greatest configurability, with full management responsibility for the owner."
+        },
+        {
+          "text": "Azure Files",
+          "correct": false,
+          "rationale": "It is a file share, not a database."
+        }
+      ]
+    },
+    "german": {
+      "id": "1.2-020",
+      "groupId": "1.2",
+      "kind": "single",
+      "objectives": [
+        "1.2.3"
+      ],
+      "stem": "Eine ältere Brightspoke-App braucht SQL Server mit maximaler Konfigurierbarkeit, und die Verantwortlichen übernehmen die volle Verantwortung für die Verwaltung. Welche Azure-Option solltest du verwenden?",
+      "explanation": "Verwaltete Optionen tauschen Kontrolle gegen Komfort, und eine virtuelle Maschine bietet die meiste Kontrolle.",
+      "options": [
+        {
+          "text": "Azure SQL-Datenbank",
+          "correct": false,
+          "rationale": "Sie ist vollständig verwaltet, bietet also weniger Konfigurierbarkeit und weniger Verwaltungsaufwand."
+        },
+        {
+          "text": "Azure Cosmos DB",
+          "correct": false,
+          "rationale": "Sie ist ein NoSQL-Dienst, nicht SQL Server."
+        },
+        {
+          "text": "SQL Server auf einer virtuellen Azure-Maschine",
+          "correct": true,
+          "rationale": "Sie bietet die größte Konfigurierbarkeit, wobei die Verantwortlichen die volle Verwaltungsverantwortung tragen."
+        },
+        {
+          "text": "Azure Files",
+          "correct": false,
+          "rationale": "Sie ist eine Dateifreigabe, keine Datenbank."
+        }
+      ]
+    }
+  },
+  {
+    "english": {
+      "id": "1.2-021",
+      "groupId": "1.2",
+      "kind": "single",
+      "objectives": [
+        "1.2.3"
+      ],
+      "stem": "Brightspoke needs high-performance queries over log and IoT telemetry data from bikes and docks. Which Azure service should you use?",
+      "explanation": "Azure Data Explorer is the service for log and telemetry analytics.",
+      "options": [
+        {
+          "text": "Azure Files",
+          "correct": false,
+          "rationale": "Azure Files is a network file share."
+        },
+        {
+          "text": "Azure Data Factory",
+          "correct": false,
+          "rationale": "Data Factory moves and transforms data with pipelines."
+        },
+        {
+          "text": "Azure Data Explorer",
+          "correct": true,
+          "rationale": "A fully managed big data analytics platform for high-performance querying of log and telemetry data."
+        },
+        {
+          "text": "Power BI",
+          "correct": false,
+          "rationale": "Power BI builds reports from data that is already stored."
+        }
+      ]
+    },
+    "german": {
+      "id": "1.2-021",
+      "groupId": "1.2",
+      "kind": "single",
+      "objectives": [
+        "1.2.3"
+      ],
+      "stem": "Brightspoke braucht leistungsstarke Abfragen über Protokoll- und IoT-Telemetriedaten von E-Bikes und Docks. Welchen Azure-Dienst solltest du verwenden?",
+      "explanation": "Azure Data Explorer ist der Dienst für Analysen von Protokoll- und Telemetriedaten.",
+      "options": [
+        {
+          "text": "Azure Files",
+          "correct": false,
+          "rationale": "Azure Files ist eine Dateifreigabe im Netzwerk."
+        },
+        {
+          "text": "Azure Data Factory",
+          "correct": false,
+          "rationale": "Data Factory verschiebt und transformiert Daten mit Pipelines."
+        },
+        {
+          "text": "Azure Data Explorer",
+          "correct": true,
+          "rationale": "Eine vollständig verwaltete Big-Data-Analyseplattform für leistungsstarke Abfragen über Protokoll- und Telemetriedaten."
+        },
+        {
+          "text": "Power BI",
+          "correct": false,
+          "rationale": "Power BI erstellt Berichte aus Daten, die bereits gespeichert sind."
+        }
+      ]
+    }
+  },
+  {
+    "english": {
+      "id": "1.2-022",
+      "groupId": "1.2",
+      "kind": "single",
+      "objectives": [
+        "1.2.3"
+      ],
+      "stem": "Tomás Herrera needs pipelines that copy ride data between stores and transform it on a schedule. Which service should you use?",
+      "explanation": "Data Factory (or Data Factory in Fabric) moves and transforms data between stores.",
+      "options": [
+        {
+          "text": "Azure Data Factory",
+          "correct": true,
+          "rationale": "Data Factory builds pipelines for extract, transform and load work."
+        },
+        {
+          "text": "Azure Cosmos DB",
+          "correct": false,
+          "rationale": "Cosmos DB stores data and does not orchestrate pipelines."
+        },
+        {
+          "text": "Azure Blob Storage",
+          "correct": false,
+          "rationale": "Blob storage holds files and does not move or transform them."
+        },
+        {
+          "text": "Power BI",
+          "correct": false,
+          "rationale": "Power BI reports on data and is not an ETL pipeline tool."
+        }
+      ]
+    },
+    "german": {
+      "id": "1.2-022",
+      "groupId": "1.2",
+      "kind": "single",
+      "objectives": [
+        "1.2.3"
+      ],
+      "stem": "Tomás Herrera braucht Pipelines, die Fahrtdaten zwischen Speichern kopieren und nach Zeitplan transformieren. Welchen Dienst solltest du verwenden?",
+      "explanation": "Data Factory (oder Data Factory in Fabric) verschiebt und transformiert Daten zwischen Speichern.",
+      "options": [
+        {
+          "text": "Azure Data Factory",
+          "correct": true,
+          "rationale": "Data Factory baut Pipelines für Extrahieren, Transformieren und Laden."
+        },
+        {
+          "text": "Azure Cosmos DB",
+          "correct": false,
+          "rationale": "Cosmos DB speichert Daten und steuert keine Pipelines."
+        },
+        {
+          "text": "Azure Blob Storage",
+          "correct": false,
+          "rationale": "Blob Storage hält Dateien vor und verschiebt oder transformiert sie nicht."
+        },
+        {
+          "text": "Power BI",
+          "correct": false,
+          "rationale": "Power BI erstellt Berichte über Daten und ist kein ETL-Pipeline-Tool."
+        }
+      ]
+    }
+  },
+  {
+    "english": {
+      "id": "1.2-023",
+      "groupId": "1.2",
+      "kind": "single",
+      "objectives": [
+        "1.2.3"
+      ],
+      "stem": "Brightspoke wants a unified software as a service analytics platform with a lakehouse, a warehouse and one shared storage layer called OneLake. What should you use?",
+      "explanation": "OneLake is the shared storage layer of Microsoft Fabric.",
+      "options": [
+        {
+          "text": "Azure Databricks",
+          "correct": false,
+          "rationale": "Databricks is a Spark platform that works over open lakehouse formats, and it is not the SaaS platform built on OneLake."
+        },
+        {
+          "text": "SQL Server on an Azure virtual machine",
+          "correct": false,
+          "rationale": "That is infrastructure you manage yourself."
+        },
+        {
+          "text": "Azure Files",
+          "correct": false,
+          "rationale": "Azure Files is a file share."
+        },
+        {
+          "text": "Microsoft Fabric",
+          "correct": true,
+          "rationale": "Fabric is a unified SaaS platform on OneLake that includes lakehouse and warehouse."
+        }
+      ]
+    },
+    "german": {
+      "id": "1.2-023",
+      "groupId": "1.2",
+      "kind": "single",
+      "objectives": [
+        "1.2.3"
+      ],
+      "stem": "Brightspoke möchte eine einheitliche Analyseplattform als Software as a Service (SaaS) mit einem Lakehouse, einem Warehouse und einer gemeinsamen Speicherschicht namens OneLake. Was solltest du verwenden?",
+      "explanation": "OneLake ist die gemeinsame Speicherschicht von Microsoft Fabric.",
+      "options": [
+        {
+          "text": "Azure Databricks",
+          "correct": false,
+          "rationale": "Databricks ist eine Spark-Plattform, die mit offenen Lakehouse-Formaten arbeitet, und nicht die auf OneLake aufbauende SaaS-Plattform."
+        },
+        {
+          "text": "SQL Server auf einer virtuellen Azure-Maschine",
+          "correct": false,
+          "rationale": "Das ist Infrastruktur, die du selbst verwaltest."
+        },
+        {
+          "text": "Azure Files",
+          "correct": false,
+          "rationale": "Azure Files ist eine Dateifreigabe."
+        },
+        {
+          "text": "Microsoft Fabric",
+          "correct": true,
+          "rationale": "Fabric ist eine einheitliche SaaS-Plattform auf OneLake, die Lakehouse und Warehouse enthält."
+        }
+      ]
+    }
+  },
+  {
+    "english": {
+      "id": "1.2-024",
+      "groupId": "1.2",
+      "kind": "single",
+      "objectives": [
+        "1.2.3"
+      ],
+      "stem": "Brightspoke wants to build a data lake in Azure by organizing files into folders in a distributed file system. Which service provides this?",
+      "explanation": "The Learn module calls it Azure Data Lake Storage Gen2.",
+      "options": [
+        {
+          "text": "Azure Table storage",
+          "correct": false,
+          "rationale": "Table storage holds key-value data and not folders of files."
+        },
+        {
+          "text": "Azure Data Lake Storage, built on blob storage with a hierarchical namespace",
+          "correct": true,
+          "rationale": "A hierarchical namespace organizes files into folders."
+        },
+        {
+          "text": "Azure SQL Managed Instance",
+          "correct": false,
+          "rationale": "This is a hosted SQL Server instance, not a data lake."
+        },
+        {
+          "text": "Azure Stream Analytics",
+          "correct": false,
+          "rationale": "Stream Analytics processes live streams."
+        }
+      ]
+    },
+    "german": {
+      "id": "1.2-024",
+      "groupId": "1.2",
+      "kind": "single",
+      "objectives": [
+        "1.2.3"
+      ],
+      "stem": "Brightspoke möchte in Azure einen Data Lake aufbauen, indem Dateien in einem verteilten Dateisystem in Ordnern organisiert werden. Welcher Dienst bietet das?",
+      "explanation": "Das Learn-Modul nennt ihn Azure Data Lake Storage Gen2.",
+      "options": [
+        {
+          "text": "Azure Table Storage",
+          "correct": false,
+          "rationale": "Table Storage hält Schlüssel-Wert-Daten vor und keine Ordner mit Dateien."
+        },
+        {
+          "text": "Azure Data Lake Storage, aufgebaut auf Blob Storage mit einem hierarchischen Namespace",
+          "correct": true,
+          "rationale": "Ein hierarchischer Namespace ordnet Dateien in Ordnern an."
+        },
+        {
+          "text": "Azure SQL Managed Instance",
+          "correct": false,
+          "rationale": "Das ist eine gehostete SQL-Server-Instanz, kein Data Lake."
+        },
+        {
+          "text": "Azure Stream Analytics",
+          "correct": false,
+          "rationale": "Stream Analytics verarbeitet Live-Datenströme."
+        }
+      ]
+    }
+  },
+  {
+    "english": {
+      "id": "1.2-025",
+      "groupId": "1.2",
+      "kind": "single",
+      "objectives": [
+        "1.2.3"
+      ],
+      "stem": "Brightspoke wants a managed open-source relational database service for a route-planning app that already uses PostgreSQL. Which Azure service should you use?",
+      "explanation": "Azure has managed services for both PostgreSQL and MySQL.",
+      "options": [
+        {
+          "text": "Azure Database for MySQL",
+          "correct": false,
+          "rationale": "This is a managed service for MySQL, a different open-source engine."
+        },
+        {
+          "text": "Azure Cosmos DB for Table",
+          "correct": false,
+          "rationale": "This is a NoSQL key-value service and not PostgreSQL."
+        },
+        {
+          "text": "Azure Files",
+          "correct": false,
+          "rationale": "Azure Files is a file share."
+        },
+        {
+          "text": "Azure Database for PostgreSQL",
+          "correct": true,
+          "rationale": "It is a managed service for the PostgreSQL open-source database."
+        }
+      ]
+    },
+    "german": {
+      "id": "1.2-025",
+      "groupId": "1.2",
+      "kind": "single",
+      "objectives": [
+        "1.2.3"
+      ],
+      "stem": "Brightspoke möchte einen verwalteten relationalen Open-Source-Datenbankdienst für eine Routenplanungs-App, die bereits PostgreSQL verwendet. Welchen Azure-Dienst solltest du verwenden?",
+      "explanation": "Azure bietet verwaltete Dienste sowohl für PostgreSQL als auch für MySQL.",
+      "options": [
+        {
+          "text": "Azure Database for MySQL",
+          "correct": false,
+          "rationale": "Das ist ein verwalteter Dienst für MySQL, eine andere Open-Source-Engine."
+        },
+        {
+          "text": "Azure Cosmos DB for Table",
+          "correct": false,
+          "rationale": "Das ist ein NoSQL-Schlüssel-Wert-Dienst und nicht PostgreSQL."
+        },
+        {
+          "text": "Azure Files",
+          "correct": false,
+          "rationale": "Azure Files ist eine Dateifreigabe."
+        },
+        {
+          "text": "Azure Database for PostgreSQL",
+          "correct": true,
+          "rationale": "Er ist ein verwalteter Dienst für die Open-Source-Datenbank PostgreSQL."
+        }
+      ]
+    }
+  },
+  {
+    "english": {
+      "id": "1.2-026",
+      "groupId": "1.2",
+      "kind": "multi",
+      "objectives": [
+        "1.2.1"
+      ],
+      "stem": "Which two file formats are readable text that people can open directly? Each correct answer presents a complete solution. (Select TWO.)",
+      "explanation": "CSV and JSON map their bytes to printable characters. Parquet, Avro and photos are binary.",
+      "select": 2,
+      "options": [
+        {
+          "text": "CSV",
+          "correct": true,
+          "rationale": "Delimited plain text that any text editor displays."
+        },
+        {
+          "text": "A JPEG photo",
+          "correct": false,
+          "rationale": "A photo is a BLOB of raw bytes, not readable text."
+        },
+        {
+          "text": "JSON",
+          "correct": true,
+          "rationale": "Readable text with named attributes that any text editor displays."
+        },
+        {
+          "text": "Avro",
+          "correct": false,
+          "rationale": "Records are stored in binary blocks that an application must decode."
+        },
+        {
+          "text": "Parquet",
+          "correct": false,
+          "rationale": "An optimized binary format, so people cannot read it directly."
+        }
+      ]
+    },
+    "german": {
+      "id": "1.2-026",
+      "groupId": "1.2",
+      "kind": "multi",
+      "objectives": [
+        "1.2.1"
+      ],
+      "stem": "Welche zwei Dateiformate sind lesbarer Text, den Menschen direkt öffnen können? Jede richtige Antwort ist eine vollständige Lösung. (Wähle ZWEI aus.)",
+      "explanation": "CSV und JSON ordnen ihre Bytes druckbaren Zeichen zu. Parquet, Avro und Fotos sind binär.",
+      "select": 2,
+      "options": [
+        {
+          "text": "CSV",
+          "correct": true,
+          "rationale": "Durch Trennzeichen getrennter reiner Text, den jeder Texteditor anzeigt."
+        },
+        {
+          "text": "Ein JPEG-Foto",
+          "correct": false,
+          "rationale": "Ein Foto ist ein Blob aus rohen Bytes, kein lesbarer Text."
+        },
+        {
+          "text": "JSON",
+          "correct": true,
+          "rationale": "Lesbarer Text mit benannten Attributen, den jeder Texteditor anzeigt."
+        },
+        {
+          "text": "Avro",
+          "correct": false,
+          "rationale": "Datensätze liegen in Binärblöcken, die eine Anwendung erst entschlüsseln muss."
+        },
+        {
+          "text": "Parquet",
+          "correct": false,
+          "rationale": "Ein optimiertes Binärformat, das Menschen nicht direkt lesen können."
+        }
+      ]
+    }
+  }
+]

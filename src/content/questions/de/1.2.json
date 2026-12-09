@@ -1,0 +1,1310 @@
+[
+  {
+    "stem": "Brightspoke möchte Fahrtdaten in einer Datei exportieren, die viele verschiedene Anwendungen öffnen können und die Mitarbeitende in einem Texteditor lesen können. Welches Dateiformat solltest du verwenden?",
+    "explanation": "Durch Trennzeichen getrennter Text ist eine gute Wahl für strukturierte Daten, die viele Anwendungen öffnen müssen und die Menschen lesen können.",
+    "options": [
+      {
+        "text": "Parquet",
+        "rationale": "Parquet ist ein optimiertes spaltenorientiertes Format. Menschen können es in einem Texteditor nicht lesen."
+      },
+      {
+        "text": "Durch Kommas getrennte Werte (CSV)",
+        "rationale": "CSV ist reiner Text mit Kommas zwischen den Feldern und einem Datensatz pro Zeile. Deshalb können Menschen und viele Tools die Datei öffnen."
+      },
+      {
+        "text": "Avro",
+        "rationale": "Avro speichert Daten in Binärblöcken, die eine Anwendung erst entschlüsseln muss."
+      },
+      {
+        "text": "Delta Lake",
+        "rationale": "Delta Lake baut auf Parquet-Dateien und einem Transaktionsprotokoll auf. Es ist nicht zum bequemen Lesen gedacht."
+      }
+    ],
+    "id": "1.2-001",
+    "srcHash": "f7219304"
+  },
+  {
+    "stem": "Mei Lin wertet im Data Lake die Fahrtdaten vieler Jahre aus. Eine typische Fragestellung braucht zwei von fünfzig Spalten. Welches Dateiformat eignet sich am besten?",
+    "explanation": "Parquet ist spaltenorientiert, wird häufig in Data Lakes und Lakehouses verwendet und passt zu Berichten, die nur wenige Spalten lesen.",
+    "options": [
+      {
+        "text": "Eine CSV-Datei",
+        "rationale": "Eine CSV-Datei wird Zeile für Zeile gelesen und ist weder auf Speicherplatz noch auf Geschwindigkeit optimiert. Deshalb wird jede Spalte verarbeitet."
+      },
+      {
+        "text": "Eine XML-Datei",
+        "rationale": "XML ist ein umfangreiches, für Menschen lesbares Format, das nicht für große Analysen entworfen wurde."
+      },
+      {
+        "text": "Ein Blob",
+        "rationale": "Ein Blob ist eine unverarbeitete Binärdatei, etwa ein Foto. Es ordnet Daten nicht in Spalten."
+      },
+      {
+        "text": "Parquet",
+        "rationale": "Parquet speichert jede Spalte zusammen. Eine Abfrage kann deshalb nur die Spalten lesen, die sie braucht, und profitiert von der Komprimierung."
+      }
+    ],
+    "id": "1.2-002",
+    "srcHash": "b4b7262e"
+  },
+  {
+    "stem": "Welches Dateiformat ist zeilenorientiert und hat einen in JSON geschriebenen Header, der die Struktur der Daten beschreibt?",
+    "explanation": "Merke dir: Parquet ist spaltenweise, Avro ist zeilenweise.",
+    "options": [
+      {
+        "text": "Avro",
+        "rationale": "Avro speichert Datensätze als Binärblöcke hinter einem JSON-Header, anhand dessen eine Anwendung sie entschlüsselt."
+      },
+      {
+        "text": "Parquet",
+        "rationale": "Parquet ist spaltenorientiert, nicht zeilenorientiert."
+      },
+      {
+        "text": "XML",
+        "rationale": "XML verwendet Tags in spitzen Klammern und ist kein binäres Zeilenformat."
+      },
+      {
+        "text": "Durch Trennzeichen getrennter Text",
+        "rationale": "Durch Trennzeichen getrennter Text hat keinen JSON-Header. Er trennt die Felder durch Trennzeichen."
+      }
+    ],
+    "id": "1.2-003",
+    "srcHash": "63e4a081"
+  },
+  {
+    "stem": "Tomás Herrera möchte ACID-Transaktionen (Atomarität, Konsistenz, Isolation, Dauerhaftigkeit), Datenversionierung und zuverlässige Aktualisierungen für Brightspoke-Tabellen, die als Dateien im Data Lake liegen. Welches Format bietet diese Fähigkeiten?",
+    "explanation": "Delta Lake ist Parquet plus ein Transaktionsprotokoll.",
+    "options": [
+      {
+        "text": "Reines Parquet",
+        "rationale": "Parquet allein hat kein Transaktionsprotokoll und kann diese Fähigkeiten deshalb nicht bieten."
+      },
+      {
+        "text": "Avro",
+        "rationale": "Avro ist ein kompaktes zeilenorientiertes Format. Es fügt einem Lake keine Transaktionen hinzu."
+      },
+      {
+        "text": "Delta Lake",
+        "rationale": "Delta Lake ergänzt Parquet-Dateien um ein Transaktionsprotokoll. Das bringt Transaktionen, Versionierung und zuverlässige Aktualisierungen."
+      },
+      {
+        "text": "CSV",
+        "rationale": "Eine CSV-Datei ist eine reine Textdatei ohne Transaktionsunterstützung."
+      }
+    ],
+    "id": "1.2-004",
+    "srcHash": "48d11d8b"
+  },
+  {
+    "stem": "Ein älterer Lieferant schickt Brightspoke einen Teilekatalog, der mit Tags in spitzen Klammern geschrieben ist, die Elemente und Attribute definieren. Um welches Format handelt es sich?",
+    "explanation": "Tags in spitzen Klammern deuten auf XML hin.",
+    "options": [
+      {
+        "text": "JSON",
+        "rationale": "JSON verwendet geschweifte und eckige Klammern sowie Name-Wert-Paare, keine Tags in spitzen Klammern."
+      },
+      {
+        "text": "Parquet",
+        "rationale": "Parquet ist ein binäres spaltenorientiertes Format und wird nicht mit Tags ausgezeichnet."
+      },
+      {
+        "text": "XML",
+        "rationale": "XML zeichnet Daten mit Tags in spitzen Klammern aus. Es ist der ältere, ausführlichere Verwandte von JSON."
+      },
+      {
+        "text": "TSV",
+        "rationale": "TSV trennt Felder durch Tabulatorzeichen und hat keine Tags."
+      }
+    ],
+    "id": "1.2-005",
+    "srcHash": "174b0157"
+  },
+  {
+    "stem": "Was ist ein Blob?",
+    "explanation": "In einem Blob entsprechen die Bytes keinen druckbaren Zeichen. Deshalb muss eine Anwendung die Datei lesen und anzeigen.",
+    "options": [
+      {
+        "text": "Eine Datei, die als rohe Binärbytes gespeichert ist und die eine Anwendung interpretieren muss, zum Beispiel ein Bild oder ein Video",
+        "rationale": "Blob steht für Binary Large Object und wird für Fotos, Audio, Video und Anwendungsdokumente verwendet."
+      },
+      {
+        "text": "Eine Textdatei, deren Felder durch Kommas getrennt sind",
+        "rationale": "Das beschreibt eine CSV-Datei."
+      },
+      {
+        "text": "Ein JSON-Dokument mit verschachtelten Objekten",
+        "rationale": "Ein JSON-Dokument ist lesbarer Text, keine rohen Binärdaten."
+      },
+      {
+        "text": "Eine Tabelle mit einem Primärschlüssel",
+        "rationale": "Das beschreibt eine Tabelle in einer relationalen Datenbank."
+      }
+    ],
+    "id": "1.2-006",
+    "srcHash": "38ec8325"
+  },
+  {
+    "stem": "Was bedeutet es, dass Parquet ein spaltenorientiertes Format ist?",
+    "explanation": "„Spaltenorientiert“ beschreibt, wie die Datei Werte anordnet. „Spaltenfamilie“ bezeichnet dagegen eine Art von Datenbank.",
+    "options": [
+      {
+        "text": "Es speichert jeden Datensatz als eine Zeile, gefolgt von der nächsten Zeile",
+        "rationale": "Das beschreibt ein zeilenorientiertes Format wie Avro."
+      },
+      {
+        "text": "Es verwendet durch Kommas getrennte Textspalten",
+        "rationale": "Das beschreibt eine CSV-Datei."
+      },
+      {
+        "text": "Es fasst zusammengehörige Spalten in Zeilen zu Spaltenfamilien zusammen",
+        "rationale": "Das beschreibt eine Spaltenfamiliendatenbank (column-family database), also ein anderes Konzept."
+      },
+      {
+        "text": "Es speichert alle Werte einer Spalte zusammen",
+        "rationale": "Weil jede Spalte zusammen liegt, kann eine Anwendung nur die Spalten lesen, die eine Abfrage braucht."
+      }
+    ],
+    "id": "1.2-007",
+    "srcHash": "c3c5d084"
+  },
+  {
+    "stem": "Welche Art von Speicher legt Daten als Dateien an einem gemeinsamen Ort ab, ohne zu verstehen, was in den einzelnen Dateien steht?",
+    "explanation": "Dateispeicher halten Dokumente, Bilder, Exporte und Rohdaten vor, die später verarbeitet werden.",
+    "options": [
+      {
+        "text": "Eine relationale Datenbank",
+        "rationale": "Eine relationale Datenbank verwaltet strukturierte Datensätze in Tabellen und kann sie mit SQL abfragen."
+      },
+      {
+        "text": "Ein Dateispeicher",
+        "rationale": "Ein Dateispeicher legt Dateien ab, findet sie und gibt sie zurück. Den Inhalt überlässt er den Anwendungen."
+      },
+      {
+        "text": "Eine Dokumentdatenbank",
+        "rationale": "Eine Dokumentdatenbank analysiert und durchsucht das JSON in jedem Wert."
+      },
+      {
+        "text": "Eine Graphdatenbank",
+        "rationale": "Eine Graphdatenbank speichert Knoten und die Verbindungen zwischen ihnen."
+      }
+    ],
+    "id": "1.2-008",
+    "srcHash": "f80d9f35"
+  },
+  {
+    "stem": "Brightspoke möchte den neuesten Sperrstatus eines E-Bikes anhand der E-Bike-ID schnell abrufen. Der Wert kann in einem beliebigen Format vorliegen. Welche Art von Datenbank passt?",
+    "explanation": "Schlüssel-Wert-Speicher (key-value stores) rufen einen Wert über seinen eindeutigen Schlüssel ab.",
+    "options": [
+      {
+        "text": "Eine Graphdatenbank",
+        "rationale": "Eine Graphdatenbank speichert Beziehungen zwischen Knoten. Das braucht dieser Abruf nicht."
+      },
+      {
+        "text": "Eine relationale Datenbank",
+        "rationale": "Eine relationale Datenbank hält strukturierte Zeilen in verknüpften Tabellen. Für das einfache Abrufen eines Werts in beliebigem Format über einen Schlüssel passt sie nicht."
+      },
+      {
+        "text": "Ein Data Warehouse",
+        "rationale": "Ein Warehouse ist für leseintensive Berichte gebaut, nicht für schnelle Abrufe über einen Schlüssel."
+      },
+      {
+        "text": "Ein Schlüssel-Wert-Speicher",
+        "rationale": "Jeder Datensatz besteht aus einem eindeutigen Schlüssel und einem Wert, der in einem beliebigen Format vorliegen kann."
+      }
+    ],
+    "id": "1.2-009",
+    "srcHash": "75b6931e"
+  },
+  {
+    "stem": "Brightspoke speichert die Profile der App-Kundschaft als JSON-Dokumente und möchte, dass die Datenbank die Felder in jedem Profil analysieren und abfragen kann. Welche Art von Datenbank passt?",
+    "explanation": "Dokumentdatenbanken (document databases) werden für flexible Profile verwendet, die sich von Datensatz zu Datensatz unterscheiden.",
+    "options": [
+      {
+        "text": "Eine Spaltenfamiliendatenbank (column-family database)",
+        "rationale": "Eine Spaltenfamiliendatenbank gruppiert zusammengehörige Spalten in tabellarischen Zeilen."
+      },
+      {
+        "text": "Eine Dokumentdatenbank",
+        "rationale": "Eine Dokumentdatenbank ist ein Schlüssel-Wert-Speicher, bei dem der Wert ein JSON-Dokument ist, das das System analysieren und abfragen kann."
+      },
+      {
+        "text": "Ein Data Warehouse",
+        "rationale": "Ein Warehouse speichert Daten in einem relationalen Schema, das für Berichte optimiert ist."
+      },
+      {
+        "text": "Eine Dateifreigabe",
+        "rationale": "Eine Dateifreigabe hält ganze Dateien vor und schaut nicht hinein."
+      }
+    ],
+    "id": "1.2-010",
+    "srcHash": "87198557"
+  },
+  {
+    "stem": "Brightspoke möchte beantworten, welche Kundinnen und Kunden dieselben Lieblingsstationen haben. Dazu sollen Kunden, Stationen und Routen als Entitäten mit Verbindungen zwischen ihnen gespeichert werden. Welche Art von nicht relationaler Datenbank passt?",
+    "explanation": "Graphdatenbanken eignen sich für stark vernetzte Daten.",
+    "options": [
+      {
+        "text": "Ein Schlüssel-Wert-Speicher",
+        "rationale": "Ein Schlüssel-Wert-Speicher ruft Werte über einen Schlüssel ab und bildet keine Beziehungen ab."
+      },
+      {
+        "text": "Eine Dokumentdatenbank",
+        "rationale": "Eine Dokumentdatenbank speichert JSON-Dokumente statt Verbindungen zwischen Entitäten."
+      },
+      {
+        "text": "Eine Graphdatenbank",
+        "rationale": "Entitäten werden als Knoten gespeichert, und Verbindungen legen ihre Beziehungen fest."
+      },
+      {
+        "text": "Ein Data Lake",
+        "rationale": "Ein Data Lake hält große Mengen an Dateien vor, kein Netz aus Entitäten."
+      }
+    ],
+    "id": "1.2-011",
+    "srcHash": "11727a64"
+  },
+  {
+    "stem": "Brightspoke möchte einen Speicher, der die flexible, skalierbare Ablage eines Data Lake mit den relationalen Abfragen eines Data Warehouse verbindet. Was solltest du verwenden?",
+    "explanation": "Das Lakehouse ist die jüngere Idee, die Lake und Warehouse vereint.",
+    "options": [
+      {
+        "text": "Ein Data Lakehouse",
+        "rationale": "Ein Lakehouse legt tabellarische Abstraktionen über die Dateien im Lake, sodass sie relational abgefragt werden können."
+      },
+      {
+        "text": "Ein Schlüssel-Wert-Speicher",
+        "rationale": "Ein Schlüssel-Wert-Speicher ruft Werte über einen Schlüssel ab und ist kein analytischer Speicher."
+      },
+      {
+        "text": "Eine Dateifreigabe",
+        "rationale": "Eine Dateifreigabe hält Dateien ohne relationale Abfragen vor."
+      },
+      {
+        "text": "Eine Graphdatenbank",
+        "rationale": "Eine Graphdatenbank speichert vernetzte Entitäten, keine Tabellen über Lake-Dateien."
+      }
+    ],
+    "id": "1.2-012",
+    "srcHash": "555659f9"
+  },
+  {
+    "stem": "Welche Schicht eines Lakehouse mit Medallion-Architektur enthält Daten, bei denen Duplikate entfernt und Datentypen vereinheitlicht wurden?",
+    "explanation": "Bronze ist roh, Silber ist bereinigt, und Gold ist für Berichte aggregiert.",
+    "options": [
+      {
+        "text": "Silber",
+        "rationale": "Silber enthält bereinigte Daten."
+      },
+      {
+        "text": "Bronze",
+        "rationale": "Bronze enthält Rohdaten genau so, wie sie angekommen sind."
+      },
+      {
+        "text": "Gold",
+        "rationale": "Gold enthält aggregierte Daten, die für bestimmte Berichte bereitstehen."
+      },
+      {
+        "text": "Platin",
+        "rationale": "Die Medallion-Architektur hat Bronze, Silber und Gold. Eine Platin-Schicht gibt es nicht."
+      }
+    ],
+    "id": "1.2-013",
+    "srcHash": "08fbf0d5"
+  },
+  {
+    "stem": "Eine Analysetabelle von Brightspoke wiederholt den Namen des Stadtbezirks in jeder Fahrtzeile, damit Abfragen schneller laufen, statt ihn nur einmal zu speichern. Wie heißt das?",
+    "explanation": "Operative Datenbanken normalisieren, Analysetabellen dürfen denormalisieren.",
+    "options": [
+      {
+        "text": "Normalisierung",
+        "rationale": "Normalisierung ist das Gegenteil: Jede Tatsache wird nur einmal gespeichert, wie in der operativen Datenbank."
+      },
+      {
+        "text": "Replikation über mehrere Regionen",
+        "rationale": "Replikation kopiert den gesamten Datenbestand an einen anderen Ort. Es geht nicht darum, eine Spalte zu wiederholen."
+      },
+      {
+        "text": "Denormalisierung",
+        "rationale": "Beim Denormalisieren entsteht etwas Duplizierung, um Abfragen zu beschleunigen. Das ist bei Tabellen in Lakehouse und Warehouse üblich."
+      },
+      {
+        "text": "Komprimierung",
+        "rationale": "Komprimierung verkleinert Daten, damit sie weniger Platz brauchen. Werte werden dabei nicht dupliziert."
+      }
+    ],
+    "id": "1.2-014",
+    "srcHash": "fa4fab1a"
+  },
+  {
+    "stem": "Welcher Speicher ist ein bewährter Weg, Daten in einem relationalen Schema mit einer vollständig relationalen SQL-Engine abzulegen, optimiert für Lesezugriffe und Berichte?",
+    "explanation": "Warehouses sind leseoptimierte relationale Speicher für Analysen.",
+    "options": [
+      {
+        "text": "Ein Data Lake",
+        "rationale": "Ein Data Lake hält große Mengen dateibasierter Daten vor und ist kein relationales Schema."
+      },
+      {
+        "text": "Ein Data Warehouse",
+        "rationale": "Ein Warehouse ist für die Abfragen hinter Berichten und Visualisierungen optimiert."
+      },
+      {
+        "text": "Eine Dokumentdatenbank",
+        "rationale": "Eine Dokumentdatenbank ist nicht relational."
+      },
+      {
+        "text": "Ein Blob-Container",
+        "rationale": "Ein Blob-Container hält Rohdateien vor."
+      }
+    ],
+    "id": "1.2-015",
+    "srcHash": "6e3f5554"
+  },
+  {
+    "stem": "Brightspoke möchte eine global skalierbare NoSQL-Datenbank für Kundenprofile, die als JSON-Dokumente gespeichert werden. Welchen Azure-Dienst solltest du verwenden?",
+    "explanation": "Cosmos DB ist der global skalierbare NoSQL-Dienst von Azure.",
+    "options": [
+      {
+        "text": "Azure SQL-Datenbank",
+        "rationale": "Azure SQL-Datenbank ist eine relationale PaaS-Datenbank für Tabellen, kein NoSQL-Dokumentspeicher."
+      },
+      {
+        "text": "Azure Files",
+        "rationale": "Azure Files bietet Dateifreigaben im Netzwerk."
+      },
+      {
+        "text": "Azure Data Explorer",
+        "rationale": "Data Explorer analysiert Protokoll- und Telemetriedaten mit hoher Geschwindigkeit."
+      },
+      {
+        "text": "Azure Cosmos DB",
+        "rationale": "Cosmos DB ist eine global skalierbare NoSQL-Datenbank, die JSON-Dokumente, Schlüssel-Wert-Paare, Spaltenfamilien oder Graphen speichern kann."
+      }
+    ],
+    "id": "1.2-016",
+    "srcHash": "b2cc5e63"
+  },
+  {
+    "stem": "Brightspoke braucht skalierbaren, kostengünstigen Speicher für Wartungsfotos und Rechnungsscans. Welchen Azure-Dienst solltest du verwenden?",
+    "explanation": "Binärdateien wie Fotos gehören in Blob-Container in Azure Storage.",
+    "options": [
+      {
+        "text": "Azure Database for MySQL",
+        "rationale": "Das ist ein verwalteter Dienst für relationale MySQL-Datenbanken."
+      },
+      {
+        "text": "Azure Blob Storage",
+        "rationale": "Blob-Container sind skalierbarer, kostengünstiger Speicher für Binärdateien."
+      },
+      {
+        "text": "Azure Stream Analytics",
+        "rationale": "Stream Analytics verarbeitet Live-Datenströme aus Ereignissen und speichert keine Dateien."
+      },
+      {
+        "text": "Microsoft Fabric",
+        "rationale": "Fabric ist eine einheitliche Analyseplattform und kein einfacher Dateispeicher für Fotos."
+      }
+    ],
+    "id": "1.2-017",
+    "srcHash": "3ec423f6"
+  },
+  {
+    "stem": "Die Mitarbeitenden von Brightspoke möchten einen Ordner für den Betrieb, der sich auf ihren Computern wie ein Netzlaufwerk öffnet. Welchen Azure-Dienst solltest du verwenden?",
+    "explanation": "Dateifreigaben sind die Azure-Storage-Option für Netzlaufwerke.",
+    "options": [
+      {
+        "text": "Azure Blob Storage",
+        "rationale": "Blob Storage hält Objekte für Anwendungen vor und ist keine Dateifreigabe im Netzwerk."
+      },
+      {
+        "text": "Azure Table Storage",
+        "rationale": "Table Storage hält Schlüssel-Wert-Daten für Apps vor."
+      },
+      {
+        "text": "Azure SQL-Datenbank",
+        "rationale": "Azure SQL-Datenbank hält relationale Tabellen vor."
+      },
+      {
+        "text": "Azure Files",
+        "rationale": "Azure Files stellt Dateifreigaben bereit, wie man sie aus Firmennetzwerken kennt."
+      }
+    ],
+    "id": "1.2-018",
+    "srcHash": "70e0460b"
+  },
+  {
+    "stem": "Priya Nair möchte eine vollständig verwaltete relationale PaaS-Datenbank auf Basis von SQL Server für Fahrten und Zahlungen. Welchen Azure-Dienst solltest du verwenden?",
+    "explanation": "Azure SQL-Datenbank ist die vollständig verwaltete relationale Option der Azure-SQL-Familie.",
+    "options": [
+      {
+        "text": "Azure SQL-Datenbank",
+        "rationale": "Sie ist eine vollständig verwaltete PaaS-Datenbank auf Basis von SQL Server."
+      },
+      {
+        "text": "Azure Cosmos DB",
+        "rationale": "Cosmos DB ist ein NoSQL-Dienst, kein relationaler SQL-Server-Dienst."
+      },
+      {
+        "text": "Azure Table Storage",
+        "rationale": "Table Storage ist ein einfacher Schlüssel-Wert-Speicher."
+      },
+      {
+        "text": "Azure Data Lake Storage",
+        "rationale": "Ein Data Lake hält Dateien für Analysen vor."
+      }
+    ],
+    "id": "1.2-019",
+    "srcHash": "5d7f84a3"
+  },
+  {
+    "stem": "Eine ältere Brightspoke-App braucht SQL Server mit maximaler Konfigurierbarkeit, und die Verantwortlichen übernehmen die volle Verantwortung für die Verwaltung. Welche Azure-Option solltest du verwenden?",
+    "explanation": "Verwaltete Optionen tauschen Kontrolle gegen Komfort, und eine virtuelle Maschine bietet die meiste Kontrolle.",
+    "options": [
+      {
+        "text": "Azure SQL-Datenbank",
+        "rationale": "Sie ist vollständig verwaltet, bietet also weniger Konfigurierbarkeit und weniger Verwaltungsaufwand."
+      },
+      {
+        "text": "Azure Cosmos DB",
+        "rationale": "Sie ist ein NoSQL-Dienst, nicht SQL Server."
+      },
+      {
+        "text": "SQL Server auf einer virtuellen Azure-Maschine",
+        "rationale": "Sie bietet die größte Konfigurierbarkeit, wobei die Verantwortlichen die volle Verwaltungsverantwortung tragen."
+      },
+      {
+        "text": "Azure Files",
+        "rationale": "Sie ist eine Dateifreigabe, keine Datenbank."
+      }
+    ],
+    "id": "1.2-020",
+    "srcHash": "15dff9ba"
+  },
+  {
+    "stem": "Brightspoke braucht leistungsstarke Abfragen über Protokoll- und IoT-Telemetriedaten von E-Bikes und Docks. Welchen Azure-Dienst solltest du verwenden?",
+    "explanation": "Azure Data Explorer ist der Dienst für Analysen von Protokoll- und Telemetriedaten.",
+    "options": [
+      {
+        "text": "Azure Files",
+        "rationale": "Azure Files ist eine Dateifreigabe im Netzwerk."
+      },
+      {
+        "text": "Azure Data Factory",
+        "rationale": "Data Factory verschiebt und transformiert Daten mit Pipelines."
+      },
+      {
+        "text": "Azure Data Explorer",
+        "rationale": "Eine vollständig verwaltete Big-Data-Analyseplattform für leistungsstarke Abfragen über Protokoll- und Telemetriedaten."
+      },
+      {
+        "text": "Power BI",
+        "rationale": "Power BI erstellt Berichte aus Daten, die bereits gespeichert sind."
+      }
+    ],
+    "id": "1.2-021",
+    "srcHash": "da9f12b6"
+  },
+  {
+    "stem": "Tomás Herrera braucht Pipelines, die Fahrtdaten zwischen Speichern kopieren und nach Zeitplan transformieren. Welchen Dienst solltest du verwenden?",
+    "explanation": "Data Factory (oder Data Factory in Fabric) verschiebt und transformiert Daten zwischen Speichern.",
+    "options": [
+      {
+        "text": "Azure Data Factory",
+        "rationale": "Data Factory baut Pipelines für Extrahieren, Transformieren und Laden."
+      },
+      {
+        "text": "Azure Cosmos DB",
+        "rationale": "Cosmos DB speichert Daten und steuert keine Pipelines."
+      },
+      {
+        "text": "Azure Blob Storage",
+        "rationale": "Blob Storage hält Dateien vor und verschiebt oder transformiert sie nicht."
+      },
+      {
+        "text": "Power BI",
+        "rationale": "Power BI erstellt Berichte über Daten und ist kein ETL-Pipeline-Tool."
+      }
+    ],
+    "id": "1.2-022",
+    "srcHash": "d9dfb81a"
+  },
+  {
+    "stem": "Brightspoke möchte eine einheitliche Analyseplattform als Software as a Service (SaaS) mit einem Lakehouse, einem Warehouse und einer gemeinsamen Speicherschicht namens OneLake. Was solltest du verwenden?",
+    "explanation": "OneLake ist die gemeinsame Speicherschicht von Microsoft Fabric.",
+    "options": [
+      {
+        "text": "Azure Databricks",
+        "rationale": "Databricks ist eine Spark-Plattform, die mit offenen Lakehouse-Formaten arbeitet, und nicht die auf OneLake aufbauende SaaS-Plattform."
+      },
+      {
+        "text": "SQL Server auf einer virtuellen Azure-Maschine",
+        "rationale": "Das ist Infrastruktur, die du selbst verwaltest."
+      },
+      {
+        "text": "Azure Files",
+        "rationale": "Azure Files ist eine Dateifreigabe."
+      },
+      {
+        "text": "Microsoft Fabric",
+        "rationale": "Fabric ist eine einheitliche SaaS-Plattform auf OneLake, die Lakehouse und Warehouse enthält."
+      }
+    ],
+    "id": "1.2-023",
+    "srcHash": "f321738b"
+  },
+  {
+    "stem": "Brightspoke möchte in Azure einen Data Lake aufbauen, indem Dateien in einem verteilten Dateisystem in Ordnern organisiert werden. Welcher Dienst bietet das?",
+    "explanation": "Das Learn-Modul nennt ihn Azure Data Lake Storage Gen2.",
+    "options": [
+      {
+        "text": "Azure Table Storage",
+        "rationale": "Table Storage hält Schlüssel-Wert-Daten vor und keine Ordner mit Dateien."
+      },
+      {
+        "text": "Azure Data Lake Storage, aufgebaut auf Blob Storage mit einem hierarchischen Namespace",
+        "rationale": "Ein hierarchischer Namespace ordnet Dateien in Ordnern an."
+      },
+      {
+        "text": "Azure SQL Managed Instance",
+        "rationale": "Das ist eine gehostete SQL-Server-Instanz, kein Data Lake."
+      },
+      {
+        "text": "Azure Stream Analytics",
+        "rationale": "Stream Analytics verarbeitet Live-Datenströme."
+      }
+    ],
+    "id": "1.2-024",
+    "srcHash": "1b2318c5"
+  },
+  {
+    "stem": "Brightspoke möchte einen verwalteten relationalen Open-Source-Datenbankdienst für eine Routenplanungs-App, die bereits PostgreSQL verwendet. Welchen Azure-Dienst solltest du verwenden?",
+    "explanation": "Azure bietet verwaltete Dienste sowohl für PostgreSQL als auch für MySQL.",
+    "options": [
+      {
+        "text": "Azure Database for MySQL",
+        "rationale": "Das ist ein verwalteter Dienst für MySQL, eine andere Open-Source-Engine."
+      },
+      {
+        "text": "Azure Cosmos DB for Table",
+        "rationale": "Das ist ein NoSQL-Schlüssel-Wert-Dienst und nicht PostgreSQL."
+      },
+      {
+        "text": "Azure Files",
+        "rationale": "Azure Files ist eine Dateifreigabe."
+      },
+      {
+        "text": "Azure Database for PostgreSQL",
+        "rationale": "Er ist ein verwalteter Dienst für die Open-Source-Datenbank PostgreSQL."
+      }
+    ],
+    "id": "1.2-025",
+    "srcHash": "8f4ad699"
+  },
+  {
+    "stem": "Welche zwei Dateiformate sind lesbarer Text, den Menschen direkt öffnen können? Jede richtige Antwort ist eine vollständige Lösung. (Wähle ZWEI aus.)",
+    "explanation": "CSV und JSON ordnen ihre Bytes druckbaren Zeichen zu. Parquet, Avro und Fotos sind binär.",
+    "options": [
+      {
+        "text": "CSV",
+        "rationale": "Durch Trennzeichen getrennter reiner Text, den jeder Texteditor anzeigt."
+      },
+      {
+        "text": "Ein JPEG-Foto",
+        "rationale": "Ein Foto ist ein Blob aus rohen Bytes, kein lesbarer Text."
+      },
+      {
+        "text": "JSON",
+        "rationale": "Lesbarer Text mit benannten Attributen, den jeder Texteditor anzeigt."
+      },
+      {
+        "text": "Avro",
+        "rationale": "Datensätze liegen in Binärblöcken, die eine Anwendung erst entschlüsseln muss."
+      },
+      {
+        "text": "Parquet",
+        "rationale": "Ein optimiertes Binärformat, das Menschen nicht direkt lesen können."
+      }
+    ],
+    "id": "1.2-026",
+    "srcHash": "4be1bee2"
+  },
+  {
+    "stem": "Welche zwei Formate sind Apache-Projekte, die für Speicherung und Verarbeitung optimiert sind? Jede richtige Antwort ist eine vollständige Lösung. (Wähle ZWEI aus.)",
+    "explanation": "Parquet und Avro bringen beide Komprimierung und eine effiziente Struktur mit.",
+    "options": [
+      {
+        "text": "CSV",
+        "rationale": "Reiner Text mit Trennzeichen ist lesbar, aber weder auf Speicherplatz noch auf Geschwindigkeit optimiert."
+      },
+      {
+        "text": "Avro",
+        "rationale": "Ein Apache-Projekt, das Datensätze Zeile für Zeile speichert und den Bedarf an Speicherplatz und Netzwerk klein hält."
+      },
+      {
+        "text": "XML",
+        "rationale": "Eine lesbare Auszeichnungssprache, kein optimiertes Speicherformat."
+      },
+      {
+        "text": "Parquet",
+        "rationale": "Ein Apache-Projekt, das Daten Spalte für Spalte speichert und effizient komprimiert."
+      },
+      {
+        "text": "JSON",
+        "rationale": "Ein lesbares Textformat, das praktisch, aber nicht optimiert ist."
+      }
+    ],
+    "id": "1.2-027",
+    "srcHash": "e8c6e663"
+  },
+  {
+    "stem": "Welche drei Fähigkeiten ergänzt Delta Lake bei Dateien in einem Data Lake? Jede richtige Antwort ist ein Teil der Lösung. (Wähle DREI aus.)",
+    "explanation": "Delta Lake ist Parquet plus ein Transaktionsprotokoll.",
+    "options": [
+      {
+        "text": "Ein in JSON geschriebener Header, der die Struktur beschreibt",
+        "rationale": "Das beschreibt Avro, nicht Delta Lake."
+      },
+      {
+        "text": "Tags in spitzen Klammern, die Elemente definieren",
+        "rationale": "Das beschreibt XML, nicht Delta Lake."
+      },
+      {
+        "text": "ACID-Transaktionen",
+        "rationale": "Das Transaktionsprotokoll sorgt für zuverlässige Änderungen nach dem Alles-oder-nichts-Prinzip."
+      },
+      {
+        "text": "Zuverlässige Aktualisierungen",
+        "rationale": "Durch das Protokoll werden Aktualisierungen an Lake-Dateien zuverlässig."
+      },
+      {
+        "text": "Datenversionierung",
+        "rationale": "Das Protokoll hält die Versionen der Daten fest."
+      }
+    ],
+    "id": "1.2-028",
+    "srcHash": "ae9e17a5"
+  },
+  {
+    "stem": "Welche drei sind Arten nicht relationaler (NoSQL-)Datenbanken? Jede richtige Antwort ist ein Teil der Lösung. (Wähle DREI aus.)",
+    "explanation": "Die vier Arten sind Schlüssel-Wert-Speicher (key-value store), Dokumentdatenbank (document database), Spaltenfamiliendatenbank (column-family database) und Graphdatenbank.",
+    "options": [
+      {
+        "text": "Graphdatenbank",
+        "rationale": "Entitäten sind Knoten, und Verbindungen legen die Beziehungen fest."
+      },
+      {
+        "text": "Dokumentdatenbank",
+        "rationale": "Jeder Wert ist ein JSON-Dokument, das das System abfragen kann."
+      },
+      {
+        "text": "Spaltenfamiliendatenbank",
+        "rationale": "Zeilen enthalten Spalten, die zu Spaltenfamilien zusammengefasst sind."
+      },
+      {
+        "text": "Data Warehouse",
+        "rationale": "Ein Data Warehouse ist ein relationaler Analysespeicher und keine Art nicht relationaler Datenbank."
+      },
+      {
+        "text": "Relationale Datenbank",
+        "rationale": "Eine relationale Datenbank wendet ein Tabellenschema an und gehört deshalb nicht zu den nicht relationalen Datenbanken."
+      }
+    ],
+    "id": "1.2-029",
+    "srcHash": "55957aac"
+  },
+  {
+    "stem": "Welche zwei Aussagen beschreiben ein Data Lakehouse? Jede richtige Antwort ist eine vollständige Lösung. (Wähle ZWEI aus.)",
+    "explanation": "Ein Lakehouse vereint Lake und Warehouse.",
+    "options": [
+      {
+        "text": "Es ist ein nicht relationaler Schlüssel-Wert-Speicher",
+        "rationale": "Ein Lakehouse ist ein Analysespeicher und kein Schlüssel-Wert-Speicher."
+      },
+      {
+        "text": "Es kann nur unstrukturierte Daten wie Fotos enthalten",
+        "rationale": "Ein Lakehouse bietet Tabellen über Dateien und enthält deshalb auch strukturierte Daten."
+      },
+      {
+        "text": "Es ersetzt den Dateispeicher durch eine Transaktionsdatenbank",
+        "rationale": "Es behält seine Dateien im Lake und legt Tabellen darüber."
+      },
+      {
+        "text": "Es verwendet tabellarische Abstraktionen über den Dateien im Lake",
+        "rationale": "Tabellen liegen über den Dateien im Lake, damit diese abgefragt werden können."
+      },
+      {
+        "text": "Es verbindet die Speicherung eines Lakes mit den relationalen Abfragen eines Warehouse",
+        "rationale": "Das ist der Kerngedanke eines Lakehouse."
+      }
+    ],
+    "id": "1.2-030",
+    "srcHash": "9d0932ef"
+  },
+  {
+    "stem": "Welche zwei Optionen gehören zu Azure Storage? Jede richtige Antwort ist eine vollständige Lösung. (Wähle ZWEI aus.)",
+    "explanation": "Azure Storage umfasst Blobs, Dateifreigaben und Tabellen.",
+    "options": [
+      {
+        "text": "Blob-Container",
+        "rationale": "Skalierbarer, kostengünstiger Speicher für Binärdateien."
+      },
+      {
+        "text": "Azure Stream Analytics",
+        "rationale": "Eine Engine für Streamverarbeitung in Echtzeit und kein Teil von Azure Storage."
+      },
+      {
+        "text": "Dateifreigaben",
+        "rationale": "Dateifreigaben, wie es sie in Firmennetzwerken gibt."
+      },
+      {
+        "text": "Azure SQL-Datenbank",
+        "rationale": "Ein eigener Dienst für relationale Datenbanken und kein Teil von Azure Storage."
+      },
+      {
+        "text": "Azure Cosmos DB",
+        "rationale": "Ein eigener NoSQL-Datenbankdienst und kein Teil von Azure Storage."
+      }
+    ],
+    "id": "1.2-031",
+    "srcHash": "5ddb5771"
+  },
+  {
+    "stem": "Welche zwei Dienste verschieben und transformieren Daten mit Pipelines? Jede richtige Antwort ist eine vollständige Lösung. (Wähle ZWEI aus.)",
+    "explanation": "Beide Versionen von Data Factory führen Pipelines aus.",
+    "options": [
+      {
+        "text": "Power BI",
+        "rationale": "Power BI visualisiert Daten und führt keine ETL-Pipelines aus."
+      },
+      {
+        "text": "Data Factory in Microsoft Fabric",
+        "rationale": "Sie gilt als die nächste Generation von Azure Data Factory und führt ebenfalls Pipelines aus."
+      },
+      {
+        "text": "Azure Files",
+        "rationale": "Das ist eine Dateifreigabe im Netzwerk und führt keine Pipelines aus."
+      },
+      {
+        "text": "Azure Data Factory",
+        "rationale": "Sie erstellt Pipelines für Extrahieren, Transformieren und Laden (ETL)."
+      },
+      {
+        "text": "Azure Cosmos DB",
+        "rationale": "Sie speichert NoSQL-Daten und führt keine Pipelines aus."
+      }
+    ],
+    "id": "1.2-032",
+    "srcHash": "6757b05d"
+  },
+  {
+    "stem": "Welche drei Azure-Dienste sind verwaltete relationale Optionen für Transaktionsdaten? Jede richtige Antwort ist eine vollständige Lösung. (Wähle DREI aus.)",
+    "explanation": "Die Dienste Azure SQL, PostgreSQL und MySQL hosten alle relationale Datenbanken.",
+    "options": [
+      {
+        "text": "Azure Blob Storage",
+        "rationale": "Er speichert Dateien, keine relationalen Tabellen."
+      },
+      {
+        "text": "Azure Table Storage",
+        "rationale": "Ein Schlüssel-Wert-Speicher, keine relationale Datenbank."
+      },
+      {
+        "text": "Azure SQL-Datenbank",
+        "rationale": "Eine vollständig verwaltete relationale Datenbank."
+      },
+      {
+        "text": "Azure Database for MySQL",
+        "rationale": "Ein verwalteter relationaler Dienst für MySQL."
+      },
+      {
+        "text": "Azure Database for PostgreSQL",
+        "rationale": "Ein verwalteter relationaler Dienst für PostgreSQL."
+      }
+    ],
+    "id": "1.2-033",
+    "srcHash": "f820ec8c"
+  },
+  {
+    "stem": "Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“.",
+    "explanation": "Parquet ist spaltenweise, Avro ist zeilenweise.",
+    "statements": [
+      {
+        "text": "Parquet speichert die Werte jeder Spalte zusammen.",
+        "rationale": "Parquet ist ein spaltenorientiertes Format, deshalb liegt jede Spalte zusammen."
+      },
+      {
+        "text": "Avro speichert Datensätze Zeile für Zeile.",
+        "rationale": "Avro ist ein zeilenorientiertes Format, in dem ein Datensatz nach dem anderen gespeichert wird."
+      },
+      {
+        "text": "CSV ist ein optimiertes Binärformat.",
+        "rationale": "CSV ist lesbarer reiner Text und kein optimiertes Binärformat."
+      }
+    ],
+    "id": "1.2-034",
+    "srcHash": "687de553"
+  },
+  {
+    "stem": "Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“.",
+    "explanation": "Table Storage und Cosmos DB for Table teilen dieselben Schlüssel-Wert-Konzepte. Microsoft hält Table Storage weiter bereit, der Dienst wurde also nicht eingestellt.",
+    "statements": [
+      {
+        "text": "Azure Table Storage wurde eingestellt.",
+        "rationale": "Microsoft hält Azure Table Storage weiter bereit. Cosmos DB for Table ist lediglich der neuere Dienst."
+      },
+      {
+        "text": "Azure Cosmos DB for Table ist der neuere Dienst mit denselben Konzepten.",
+        "rationale": "Es ist der neuere Dienst und verwendet dieselben Schlüssel-Wert-Konzepte wie Table Storage."
+      },
+      {
+        "text": "Azure Table Storage ist ein Schlüssel-Wert-Speicher (key-value store) innerhalb von Azure Storage.",
+        "rationale": "Tabellen sind neben Blobs und Dateifreigaben eine der Optionen von Azure Storage."
+      }
+    ],
+    "id": "1.2-035",
+    "srcHash": "34914738"
+  },
+  {
+    "stem": "Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“.",
+    "explanation": "Ein Warehouse hat eine relationale SQL-Engine, ein Lake enthält Dateien statt eines relationalen Schemas, und Rohdaten, so wie sie angekommen sind, liegen in Bronze und nicht in Silber.",
+    "statements": [
+      {
+        "text": "Ein Data Warehouse hat keine relationale SQL-Engine.",
+        "rationale": "Ein Warehouse hat eine vollständig relationale SQL-Engine."
+      },
+      {
+        "text": "Ein Data Lake ist ein vollständig relationaler, auf Abfragen optimierter Speicher.",
+        "rationale": "Ein Lake enthält dateibasierte Daten. Der relationale, auf Lesezugriffe optimierte Speicher ist das Warehouse."
+      },
+      {
+        "text": "Die Silberschicht einer Medallion-Architektur enthält Rohdaten, so wie sie angekommen sind.",
+        "rationale": "Rohdaten, so wie sie angekommen sind, liegen in Bronze. Silber ist bereinigt."
+      }
+    ],
+    "id": "1.2-036",
+    "srcHash": "6801510c"
+  },
+  {
+    "stem": "Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“.",
+    "explanation": "SQL Server auf virtuellen Azure-Computern bietet volle Kontrolle und volle Verwaltungspflicht. Fabric ist SaaS ohne Installation, und Azure SQL-Datenbank ist PaaS, also verwaltet Microsoft die Server.",
+    "statements": [
+      {
+        "text": "Bei SQL Server auf virtuellen Azure-Computern bist du für die Verwaltung des Servers verantwortlich.",
+        "rationale": "Ein virtueller Computer bietet volle Konfigurierbarkeit und volle Verantwortung für die Verwaltung."
+      },
+      {
+        "text": "Microsoft Fabric muss auf deinen eigenen Servern installiert werden.",
+        "rationale": "Fabric ist eine SaaS-Plattform, deshalb muss nichts installiert werden."
+      },
+      {
+        "text": "Azure SQL-Datenbank ist ein vollständig verwalteter PaaS-Dienst.",
+        "rationale": "Bei diesem PaaS-Dienst übernimmt Microsoft die Verwaltung der Server sowie Updates und Sicherungen."
+      }
+    ],
+    "id": "1.2-037",
+    "srcHash": "843a9864"
+  },
+  {
+    "stem": "Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“.",
+    "explanation": "Schlüssel-Wert ist allgemein, Dokument ist spezifisch.",
+    "statements": [
+      {
+        "text": "Spaltenorientiert und Spaltenfamilie bedeuten dasselbe.",
+        "rationale": "Spaltenorientiert beschreibt, wie eine Datei wie Parquet Werte speichert. Eine Spaltenfamilie ist eine Art von Datenbank."
+      },
+      {
+        "text": "In einer Dokumentdatenbank (document database) ist der Wert ein JSON-Dokument, das das System abfragen kann.",
+        "rationale": "Das System ist darauf optimiert, den JSON-Wert zu analysieren und abzufragen."
+      },
+      {
+        "text": "In einem Schlüssel-Wert-Speicher (key-value store) kann der Wert jedes beliebige Format haben.",
+        "rationale": "Ein einfacher Schlüssel-Wert-Speicher schränkt das Format des Werts nicht ein."
+      }
+    ],
+    "id": "1.2-038",
+    "srcHash": "39091b0d"
+  },
+  {
+    "stem": "Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“.",
+    "explanation": "Databricks ist eine Spark-Analyseplattform, Data Explorer fragt Protokoll- und Telemetriedaten ab, und Stream Analytics verarbeitet Live-Streams, statt Dateien langfristig zu speichern.",
+    "statements": [
+      {
+        "text": "Azure Databricks ist eine relationale Datenbank-Engine auf Basis von SQL Server.",
+        "rationale": "Databricks ist eine Cloud-Analyseplattform auf Basis von Apache Spark."
+      },
+      {
+        "text": "Azure Data Explorer dient zum Abfragen von Protokoll- und IoT-Telemetriedaten.",
+        "rationale": "Es ist eine vollständig verwaltete Plattform zum Abfragen von Protokoll- und IoT-Telemetriedaten."
+      },
+      {
+        "text": "Azure Stream Analytics speichert Dateien zur langfristigen Nutzung in einem Data Lake.",
+        "rationale": "Stream Analytics ist eine Engine für Streamverarbeitung in Echtzeit und kein Dateispeicher für die langfristige Ablage."
+      }
+    ],
+    "id": "1.2-039",
+    "srcHash": "6791c9b6"
+  },
+  {
+    "stem": "Vervollständige den Satz.",
+    "template": "Parquet ist ein {{1}} Format, Avro ist ein {{2}} Format, und Delta Lake ergänzt Parquet-Dateien um {{3}}.",
+    "explanation": "Parquet ist spaltenweise, Avro ist zeilenweise, und Delta Lake ist Parquet plus ein Transaktionsprotokoll.",
+    "blanks": [
+      {
+        "options": [
+          "spaltenorientiertes",
+          "zeilenorientiertes",
+          "festbreitenorientiertes"
+        ]
+      },
+      {
+        "options": [
+          "zeilenorientiertes",
+          "spaltenorientiertes",
+          "tagbasiertes"
+        ]
+      },
+      {
+        "options": [
+          "ein Transaktionsprotokoll",
+          "einen JSON-Header",
+          "einen Primärschlüssel"
+        ]
+      }
+    ],
+    "id": "1.2-040",
+    "srcHash": "18f79926"
+  },
+  {
+    "stem": "Vervollständige den Satz.",
+    "template": "Brightspoke speichert Kundenprofile in {{1}}, Zahlungen in {{2}} und das Netzwerk aus Kundinnen, Kunden und Stationen in {{3}}.",
+    "explanation": "Profile, die sich unterscheiden, passen zu einer Dokumentdatenbank (document database), Zahlungen mit strengen Regeln zu einer relationalen Datenbank, und verbundene Kundinnen, Kunden und Stationen zu einer Graphdatenbank.",
+    "blanks": [
+      {
+        "options": [
+          "einer Dokumentdatenbank",
+          "einer relationalen Datenbank",
+          "einer Graphdatenbank"
+        ]
+      },
+      {
+        "options": [
+          "einer relationalen Datenbank",
+          "einer Dokumentdatenbank",
+          "einer Graphdatenbank"
+        ]
+      },
+      {
+        "options": [
+          "einer Graphdatenbank",
+          "einer relationalen Datenbank",
+          "einer Dokumentdatenbank"
+        ]
+      }
+    ],
+    "id": "1.2-041",
+    "srcHash": "baf45833"
+  },
+  {
+    "stem": "Vervollständige den Satz.",
+    "template": "{{1}} enthält große Mengen dateibasierter Daten, {{2}} speichert Daten in einem relationalen, auf Lesezugriffe optimierten Schema, und {{3}} vereint die Stärken von beiden.",
+    "explanation": "Ein Lake hält Dateien in großen Mengen, ein Warehouse ist ein relationales, auf Lesezugriffe optimiertes Schema, und ein Lakehouse legt relationale Tabellen über Lake-Dateien und vereint so beides.",
+    "blanks": [
+      {
+        "options": [
+          "Ein Data Lake",
+          "Ein Data Warehouse",
+          "Ein Data Lakehouse"
+        ]
+      },
+      {
+        "options": [
+          "ein Data Warehouse",
+          "ein Data Lake",
+          "ein Data Lakehouse"
+        ]
+      },
+      {
+        "options": [
+          "ein Data Lakehouse",
+          "ein Data Lake",
+          "ein Data Warehouse"
+        ]
+      }
+    ],
+    "id": "1.2-042",
+    "srcHash": "ed124a5d"
+  },
+  {
+    "stem": "Vervollständige den Satz.",
+    "template": "Azure Cosmos DB ist eine global skalierbare {{1}}, Azure SQL-Datenbank ist ein vollständig verwalteter {{2}}, und Microsoft Fabric ist eine einheitliche {{3}}.",
+    "explanation": "Cosmos DB ist NoSQL, SQL-Datenbank ist PaaS und Fabric ist SaaS.",
+    "blanks": [
+      {
+        "options": [
+          "NoSQL-Datenbank",
+          "relationale Datenbank",
+          "dateibasierte Datenbank"
+        ]
+      },
+      {
+        "options": [
+          "PaaS-Dienst",
+          "IaaS-Dienst",
+          "SaaS-Dienst"
+        ]
+      },
+      {
+        "options": [
+          "SaaS-Plattform",
+          "PaaS-Plattform",
+          "IaaS-Plattform"
+        ]
+      }
+    ],
+    "id": "1.2-043",
+    "srcHash": "de8e9b4e"
+  },
+  {
+    "stem": "Ordne jedem Dateiformat seine Beschreibung zu.",
+    "explanation": "Jedes Format hat ein eigenes Layout oder Merkmal.",
+    "pairs": [
+      {
+        "target": "CSV",
+        "value": "Reiner Text mit Kommas zwischen den Feldern und einem Datensatz pro Zeile"
+      },
+      {
+        "target": "JSON",
+        "value": "Benannte Attribute in geschweiften Klammern, die verschachtelt sein können"
+      },
+      {
+        "target": "Parquet",
+        "value": "Spaltenorientiertes Format, das häufig in Data Lakes verwendet wird"
+      },
+      {
+        "target": "Avro",
+        "value": "Zeilenorientiertes Format mit einem JSON-Header"
+      },
+      {
+        "target": "Delta Lake",
+        "value": "Parquet-Dateien plus ein Transaktionsprotokoll"
+      }
+    ],
+    "id": "1.2-044",
+    "srcHash": "bf5847d3"
+  },
+  {
+    "stem": "Ordne jedem Brightspoke-Bedarf die passende Azure-Storage-Option zu.",
+    "explanation": "Blobs enthalten Fotos, Dateifreigaben lassen sich wie ein Netzlaufwerk öffnen, und Tabellen enthalten Schlüssel-Wert-Daten (key-value). Azure SQL Managed Instance ist ein Datenbankdienst und keine Option von Azure Storage.",
+    "pairs": [
+      {
+        "target": "Wartungsfotos",
+        "value": "Blob-Container"
+      },
+      {
+        "target": "Betriebsdokumente, die wie ein Netzlaufwerk geöffnet werden",
+        "value": "Dateifreigabe"
+      },
+      {
+        "target": "Schnelle Abfragen einfacher Schlüssel-Wert-Daten",
+        "value": "Tabelle"
+      }
+    ],
+    "distractors": [
+      "Azure SQL Managed Instance"
+    ],
+    "id": "1.2-045",
+    "srcHash": "934ec955"
+  },
+  {
+    "stem": "Ordne jedem Bedarf den passenden Azure-Dienst zu.",
+    "explanation": "Jeder Bedarf gehört zu einem Dienst: Live-Streams zu Stream Analytics, Abfragen von Protokoll- und Telemetriedaten zu Data Explorer, ETL zu Data Factory, Spark zu Databricks und Berichte zu Power BI. Azure Files ist eine Dateifreigabe und passt zu keinem davon.",
+    "pairs": [
+      {
+        "target": "Live-Datenströme verarbeiten",
+        "value": "Azure Stream Analytics"
+      },
+      {
+        "target": "Protokoll- und Telemetriedaten abfragen",
+        "value": "Azure Data Explorer"
+      },
+      {
+        "target": "ETL-Pipelines ausführen",
+        "value": "Azure Data Factory"
+      },
+      {
+        "target": "Data Engineering in großem Umfang mit Spark",
+        "value": "Azure Databricks"
+      },
+      {
+        "target": "Berichte und Dashboards erstellen",
+        "value": "Power BI"
+      }
+    ],
+    "distractors": [
+      "Azure Files"
+    ],
+    "id": "1.2-046",
+    "srcHash": "e299cfeb"
+  },
+  {
+    "stem": "Ordne jeder Art nicht relationaler Datenbank einen Anwendungsfall bei Brightspoke zu.",
+    "explanation": "Schlüssel-Wert passt zu Abfragen über den Schlüssel, Dokument zu abfragbarem JSON, Graph zu verbundenen Entitäten und Spaltenfamilie zu Datensätzen, die in zusammengehörigen Spaltengruppen gelesen werden.",
+    "pairs": [
+      {
+        "target": "Schlüssel-Wert-Speicher (key-value store)",
+        "value": "Letzter Sperrstatus, abgefragt über die E-Bike-ID"
+      },
+      {
+        "target": "Dokumentdatenbank (document database)",
+        "value": "Kundenprofile, deren JSON-Felder abgefragt werden können"
+      },
+      {
+        "target": "Graphdatenbank",
+        "value": "Ein Netzwerk aus Kundinnen, Kunden, Stationen und Routen"
+      },
+      {
+        "target": "Spaltenfamiliendatenbank (column-family database)",
+        "value": "Breite Datensätze, die in zusammengehörigen Spaltengruppen gelesen werden"
+      }
+    ],
+    "id": "1.2-047",
+    "srcHash": "651cff51"
+  },
+  {
+    "stem": "Bringe die Schichten der Medallion-Architektur in die Reihenfolge, in der die Daten sie durchlaufen.",
+    "explanation": "Die Daten kommen roh an, werden bereinigt und dann aggregiert.",
+    "steps": [
+      "Bronze: Rohdaten genau so, wie sie angekommen sind",
+      "Silber: bereinigte Daten ohne Duplikate",
+      "Gold: aggregierte Daten, bereit für Berichte"
+    ],
+    "id": "1.2-048",
+    "srcHash": "2f7fdd8a"
+  },
+  {
+    "stem": "Bringe die Phasen eines gängigen analytischen Datenflusses in die richtige Reihenfolge.",
+    "explanation": "Die Daten fließen vom Lake in Tabellen, in ein Modell und in Berichte.",
+    "steps": [
+      "Die Daten werden extrahiert, transformiert und in einen Data Lake geladen",
+      "Die Daten werden in ein Schema aus Tabellen in einem Lakehouse oder Warehouse geladen",
+      "Die Daten werden in einem Semantikmodell (semantic model) aggregiert",
+      "Aus dem Modell entstehen Berichte und Dashboards"
+    ],
+    "id": "1.2-049",
+    "srcHash": "c0dc2ab5"
+  },
+  {
+    "stem": "Bringe die Stationen des Wegs eines Brightspoke-Fahrtdatensatzes in die richtige Reihenfolge.",
+    "explanation": "Eine Fahrt beginnt in der operativen Datenbank und endet in einem Bericht.",
+    "steps": [
+      "Eine Zeile in der relationalen Buchungsdatenbank",
+      "Eine Parquet-Datei im Data Lake",
+      "Eine Tabelle im Fabric-Lakehouse",
+      "Ein Visual in einem Power-BI-Bericht"
+    ],
+    "id": "1.2-050",
+    "srcHash": "1e1db37c"
+  },
+  {
+    "scenario": [
+      {
+        "heading": "Überblick",
+        "body": "Brightspoke startet in einer neuen Stadt, und Priya Nair legt fest, wo in Azure welche Art von Daten liegen soll."
+      },
+      {
+        "heading": "Daten",
+        "body": "Fahrten, Zahlungen und Mitgliedschaften brauchen eine relationale Datenbank auf Basis von SQL Server. Betriebsdokumente öffnet das Team wie ein Netzlaufwerk. Fahrtexporte liegen als CSV- und Parquet-Dateien vor."
+      },
+      {
+        "heading": "Anforderungen",
+        "body": "Verwende vollständig verwaltete Dienste und halte den Verwaltungsaufwand so gering wie möglich."
+      }
+    ],
+    "parts": [
+      {
+        "stem": "Welcher Dienst soll Fahrten, Zahlungen und Mitgliedschaften hosten?",
+        "explanation": "Azure SQL-Datenbank erfordert den geringsten Verwaltungsaufwand.",
+        "options": [
+          {
+            "text": "SQL Server auf virtuellen Azure-Computern",
+            "rationale": "Ein virtueller Computer erfordert den höchsten Verwaltungsaufwand und verletzt damit die Anforderung."
+          },
+          {
+            "text": "Azure SQL-Datenbank",
+            "rationale": "Sie ist eine vollständig verwaltete relationale PaaS-Datenbank auf Basis von SQL Server."
+          },
+          {
+            "text": "Azure Files",
+            "rationale": "Das ist eine Dateifreigabe und keine relationale Datenbank."
+          },
+          {
+            "text": "Azure Table Storage",
+            "rationale": "Das ist ein Schlüssel-Wert-Speicher und keine relationale Datenbank."
+          }
+        ]
+      },
+      {
+        "stem": "Welcher Dienst soll die Betriebsdokumente hosten?",
+        "explanation": "Dateifreigaben funktionieren wie ein Netzlaufwerk.",
+        "options": [
+          {
+            "text": "Azure Cosmos DB",
+            "rationale": "Cosmos DB speichert NoSQL-Daten. Es ist keine Dateifreigabe, die sich wie ein Netzlaufwerk öffnen lässt."
+          },
+          {
+            "text": "Azure Stream Analytics",
+            "rationale": "Das ist eine Engine für Streamverarbeitung und keine Dateifreigabe."
+          },
+          {
+            "text": "Azure Files",
+            "rationale": "Dateifreigaben, wie es sie in Firmennetzwerken gibt."
+          },
+          {
+            "text": "Power BI",
+            "rationale": "Power BI erstellt Berichte und ist keine Dateifreigabe."
+          }
+        ]
+      },
+      {
+        "stem": "Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“.",
+        "explanation": "CSV ist lesbar, und Parquet ist spaltenorientiert.",
+        "statements": [
+          {
+            "text": "Eine CSV-Datei ist für Menschen lesbarer reiner Text.",
+            "rationale": "CSV ist Text mit Trennzeichen, den jeder Texteditor anzeigen kann."
+          },
+          {
+            "text": "Eine Parquet-Datei wird Spalte für Spalte gespeichert.",
+            "rationale": "Parquet speichert die Werte Spalte für Spalte."
+          },
+          {
+            "text": "Avro ist spaltenorientiert.",
+            "rationale": "Avro ist zeilenorientiert und nicht spaltenorientiert."
+          }
+        ]
+      },
+      {
+        "stem": "Vervollständige den Satz.",
+        "template": "Die Fahrthistorie für Analystinnen und Analysten liegt in {{1}}, und {{2}} verbindet den Lake mit relationalen Abfragen.",
+        "explanation": "Der Lake ist für Dateien, das Lakehouse für relationale Abfragen darüber.",
+        "blanks": [
+          {
+            "options": [
+              "einem Data Lake",
+              "einem Schlüssel-Wert-Speicher",
+              "einer Dateifreigabe"
+            ]
+          },
+          {
+            "options": [
+              "ein Data Lakehouse",
+              "eine Graphdatenbank",
+              "eine Dokumentdatenbank"
+            ]
+          }
+        ]
+      }
+    ],
+    "id": "1.2-051",
+    "srcHash": "58f91ba2"
+  }
+]

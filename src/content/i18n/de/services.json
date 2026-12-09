@@ -38,7 +38,7 @@
   {
     "id": "azure-storage",
     "name": "Azure Storage",
-    "oneLiner": "Der Speicherkontodienst, der Blobcontainer, Dateifreigaben und Tabellen enthält.",
+    "oneLiner": "Der Speicherkontodienst, der Blob-Container, Dateifreigaben und Tabellen enthält.",
     "srcHash": "fa5c4ccc"
   },
   {

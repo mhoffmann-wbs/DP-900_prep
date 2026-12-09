@@ -113,3 +113,12 @@ and fix every error. Warnings that say "still in English" are fine only for text
 stays English (SQL, product names). Repeat until there are 0 errors.
 
 Report: files written, items translated, concerns by severity, the final checker line.
+
+## Rulings from waves 1.1 and 1.2, binding
+
+- key-value store → always "Schlüssel-Wert-Speicher" (der), never "Schlüssel-Wert-Datenbank".
+- "nicht relational" as two words; "operative Datenbank"; "Blob-Container"; "das Blob"; Avro/rows "zeilenorientiert".
+- log data → "Protokolldaten"; "limit" → "Grenze" (Einschränkung is reserved for Constraint); bike id → "E-Bike-Nummer".
+- Product + German noun takes a hyphen after the product name: "Power BI-Bericht", "SQL Server-Instanz" (Microsoft style).
+- Anonymous groups of people: pair forms or neutral words ("Analystinnen und Analysten", "die Verantwortlichen"). A single
+  unnamed person: neutral ("jemand aus der Werkstatt"). Named staff: no pronouns (see Style).
