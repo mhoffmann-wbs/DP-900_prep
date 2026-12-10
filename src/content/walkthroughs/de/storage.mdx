@@ -1,0 +1,118 @@
+export const meta = {
+  id: 'storage',
+  title: 'Blobs, eine Dateifreigabe und eine Tabelle in einem Speicherkonto',
+  summary: 'Erstelle ein Azure-Speicherkonto für Brightspoke, lade eine Datei in Blob Storage hoch und verschiebe sie zwischen Zugriffsebenen, erstelle eine Dateifreigabe, füge einer Tabelle zwei Entitäten hinzu und finde die Einstellung für den hierarchischen Namespace.',
+  updated: '2026-11-29',
+  groups: ['3.1'],
+  minutes: 30,
+  needs: 'Ein Azure-Abonnement, in dem du Ressourcen erstellen kannst (ein kostenloses Azure-Konto genügt), einen Webbrowser und eine winzige Textdatei, die du selbst erstellst.',
+  cost: 'Azure Storage wird nach Verbrauch abgerechnet: gespeicherte Daten (pro GB und Monat) und Vorgänge (pro 10.000). Ein paar Byte Daten kosten fast nichts, daher sollte eine Übung, die weniger als eine Stunde dauert und danach alles löscht, höchstens Cent-Beträge kosten. Microsoft Learn nennt keine kostenlose Menge an Blob Storage, behandle das hier also als Übung für Cent-Beträge, nicht als kostenlose.',
+  stayCheap: 'Wähle die Leistung Standard und lokal redundanten Speicher (LRS), lasse beim Erstellen der Dateifreigabe „Backup aktivieren“ (Enable backup) ausgeschaltet, lade nur eine winzige Datei hoch und lösche die Ressourcengruppe, wenn du fertig bist.',
+  steps: [
+    'Das Speicherkonto erstellen',
+    'Die Einstellung für den hierarchischen Namespace finden und das Konto erstellen',
+    'Eine Datei in einen Blob-Container hochladen',
+    'Die Zugriffsebene des Blobs ändern',
+    'Eine Dateifreigabe erstellen',
+    'Eine Tabelle und zwei Entitäten hinzufügen',
+    'Die Ressourcengruppe löschen',
+    'Prüfen, dass nichts übrig ist',
+  ],
+  links: [
+    { title: 'Azure-Speicherkonto erstellen', url: 'https://learn.microsoft.com/de-de/azure/storage/common/storage-account-create' },
+    { title: 'Schnellstart: Blobs im Azure-Portal hochladen, herunterladen und auflisten', url: 'https://learn.microsoft.com/de-de/azure/storage/blobs/storage-quickstart-blobs-portal' },
+    { title: 'Zugriffsebenen für Blobdaten', url: 'https://learn.microsoft.com/de-de/azure/storage/blobs/access-tiers-overview' },
+    { title: 'Die Zugriffsebene eines Blobs festlegen', url: 'https://learn.microsoft.com/de-de/azure/storage/blobs/access-tiers-online-manage' },
+    { title: 'Eine klassische Azure-Dateifreigabe erstellen', url: 'https://learn.microsoft.com/de-de/azure/storage/files/create-classic-file-share' },
+    { title: 'Eine Tabelle im Azure-Portal erstellen', url: 'https://learn.microsoft.com/de-de/azure/storage/tables/table-storage-quickstart-portal' },
+    { title: 'Preise für Azure Blob Storage', url: 'https://azure.microsoft.com/de-de/pricing/details/storage/blobs/' },
+  ],
+}
+
+## Bevor du anfängst
+
+- Ein Azure-Abonnement, in dem du Ressourcen erstellen darfst. Falls du keines hast, erstelle zuerst ein kostenloses Konto (laut Microsoft braucht es für die Identitätsprüfung eine Telefonnummer und eine Karte).
+- Brightspoke bewahrt Wartungsfotos, Tabellenkalkulationen aus den Depots und eine Nachschlageliste zum Dockstatus auf. Tomás Herrera möchte alle drei Speicherdienste nebeneinander in einem **Speicherkonto** sehen, dem übergeordneten Azure-Container für Speicherdaten. Das machst du jetzt auch.
+- Alles kommt in eine **Ressourcengruppe** (ein Ordner für zusammengehörige Azure-Ressourcen), damit das Aufräumen eine einzige Aktion ist.
+- Erstelle auf deinem Computer eine winzige Textdatei namens `bike-17-note.txt`. Schreibe eine Zeile hinein, etwa `Bike 17: rear tyre replaced at Harbour Square.`
+
+Diese Übung folgt Lektion [3.1](/learn/3.1). Die Menüs im Portal ändern sich von Zeit zu Zeit. Wenn eine Bezeichnung leicht von dem abweicht, was du hier liest, suche nach der ähnlichsten.
+
+## Schritte
+
+### Das Speicherkonto erstellen
+
+Melde dich im Azure-Portal an. Suche nach **Speicherkonten** (Storage accounts), öffne **Speicherkonten** (Storage accounts) unter **Services** und wähle **Erstellen** (Create). Die Seite **Speicherkonto erstellen** (Create a storage account) öffnet sich, mit einer Registerkarte für jede Gruppe von Einstellungen.
+
+Auf der Registerkarte **Grundlagen** (Basics):
+
+- **Ressourcengruppe** (Resource group): Wähle **Neu erstellen** (Create new) und nenne sie `brightspoke-storage-rg`.
+- **Speicherkontoname** (Storage account name): Der Name muss 3 bis 24 Zeichen lang sein, nur Ziffern und Kleinbuchstaben enthalten und in ganz Azure eindeutig sein. Probiere `brightspokedocs` plus deine Initialen oder ein paar Ziffern.
+- **Region**: eine Region in deiner Nähe.
+- **Bevorzugter Speichertyp** (Preferred storage type): Wähle **Blob Storage oder Azure Data Lake Storage (ADLS) Gen 2** (Blob storage or Azure Data Lake Storage (ADLS) Gen 2). Das passt nur die Hinweise an, du kannst trotzdem die anderen Dienste nutzen.
+- **Leistung** (Performance): **Standard**.
+- **Redundanz** (Redundancy): **LRS** (lokal redundanter Speicher). Dabei bleiben die Kopien in einem Rechenzentrum.
+
+### Die Einstellung für den hierarchischen Namespace finden und das Konto erstellen
+
+Wähle die Registerkarte **Erweitert** (Advanced). Suche den Abschnitt **Data Lake Storage** und das Kontrollkästchen **Enable hierarchical namespace**. Diese eine Einstellung macht aus Blob Storage Azure Data Lake Storage Gen2, mit echten Ordnern. Sieh es dir an, aber **lasse es deaktiviert**, denn du willst hier gewöhnliches Blob Storage.
+
+Scrolle zum Abschnitt **Blob Storage** (Blob storage) und suche **Zugriffsebene** (Access tier). Sie steht auf **Hot**, der Standardebene für häufig genutzte Daten. Lasse sie so.
+
+Wähle **Überprüfen + erstellen** (Review + create), warte, bis die Validierung erfolgreich ist, und wähle dann **Erstellen** (Create). Wenn die Bereitstellung abgeschlossen ist, wähle **Zu Ressource wechseln** (Go to resource).
+
+### Eine Datei in einen Blob-Container hochladen
+
+Wähle im linken Menü des Speicherkontos unter **Datenspeicher** (Data storage) die Option **Container** (Containers) und dann **+ Container**. Nenne ihn `maintenance-photos`. Lasse die Ebene für anonymen Zugriff auf **Privat (kein anonymer Zugriff)** (Private (no anonymous access)) und wähle dann **Erstellen** (Create).
+
+Öffne den Container und wähle **Hochladen** (Upload). Wähle deine Datei `bike-17-note.txt`. Klappe **Erweitert** (Advanced) auf und sieh dir die Dropdownliste **Zugriffsebene** (Access tier) an. Wähle **Cool** und dann **Hochladen** (Upload).
+
+Die hochgeladene Datei ist ein **Blockblob (block blob)**, der Typ für gewöhnliche Dateien.
+
+### Die Zugriffsebene des Blobs ändern
+
+Sieh dir im Container die Spalte **Zugriffsebene** (Access tier) deines Blobs an. Sie zeigt **Cool**, weil du die kalte Zugriffsebene (Cool) beim Hochladen ausdrücklich gewählt hast. (Ein Blob, das der Standardebene des Kontos folgt, würde stattdessen **Hot (inferred)** zeigen.)
+
+Wähle das Blob, dann **Ebene ändern** (Change tier), wähle **Hot** und wähle **Speichern** (Save). Der Wechsel von der kalten zur heißen Zugriffsebene (Hot) erfolgt sofort. Azure kennt auch die Archivzugriffsebene (Archive). Nutze sie hier nicht. Archive ist offline, und um ein archiviertes Blob zu lesen, musst du es zuerst rehydrieren (rehydrating), was bis zu 15 Stunden dauern kann.
+
+Für Blobs in der kalten Zugriffsebene (Cool) und der Zugriffsebene „Cold“ gilt eine Mindestverweildauer (30 und 90 Tage). Wenn du sie früher verschiebst oder löschst, kann eine anteilige Gebühr für frühzeitiges Löschen anfallen. Bei einer Datei von wenigen Byte ist das vernachlässigbar.
+
+### Eine Dateifreigabe erstellen
+
+Wähle zurück im Speicherkonto unter **Datenspeicher** (Data storage) die Option **Klassische Dateifreigaben** (Classic file shares) und dann **+ Classic-Dateifreigabe** (+ Classic file share). Nenne sie auf der Registerkarte **Grundlagen** (Basics) `depot-documents`. **Zugriffsstufe** (Access tier) steht standardmäßig auf **Transaktionsoptimiert** (Transaction optimized). Lasse das so.
+
+Wähle die Registerkarte **Backup**. **Backup aktivieren** (Enable backup) ist für SMB-Freigaben standardmäßig eingeschaltet und würde einen Sicherungstresor und eine Richtlinie hinzufügen. Deaktiviere das Kontrollkästchen **Backup aktivieren** (Clear Enable backup), um zusätzliche Kosten zu vermeiden. Wähle **Überprüfen + erstellen** (Review + create) und dann **Erstellen** (Create).
+
+Öffne die Freigabe und füge mit der Schaltfläche zum Hochladen in ihrer Symbolleiste dieselbe Textdatei hinzu. Eine Dateifreigabe enthält echte Ordner und Dateien, die Computer über SMB einbinden können, anders als Blobs, auf die Anwendungen über eine API zugreifen.
+
+### Eine Tabelle und zwei Entitäten hinzufügen
+
+Wähle zurück im Speicherkonto im linken Menü **Speicherbrowser** (Storage browser). Wähle in der Struktur **Tabellen** (Tables) und dann **Tabelle hinzufügen** (Add table). Nenne sie `DockStatus` und wähle **OK** (Ok).
+
+Wähle die Tabelle und dann **Entität hinzufügen** (Add entity). Gib im Dialog **Entität hinzufügen** (Add entity) einen Partitionsschlüssel und einen Zeilenschlüssel ein und füge dann weitere Eigenschaften hinzu:
+
+| Partitionsschlüssel | Zeilenschlüssel | Zusätzliche Eigenschaft |
+|---|---|---|
+| Harbourside | Dock-01 | status = ok |
+| Harbourside | Dock-02 | status = broken, freeDocks weggelassen |
+
+Füge die zweite Entität auf dieselbe Weise hinzu. Vergleiche beide: Die beiden Zeilen brauchen nicht dieselben Spalten, und genau das macht Table Storage semistrukturiert und nicht zu einer relationalen Tabelle.
+
+## Was das für die Prüfung zeigt
+
+- **Ein Speicherkonto, mehrere Dienste**: Blobs, Dateien, Warteschlangen und Tabellen liegen alle in einem Speicherkonto. Blob Storage hält unstrukturierte Dateien in Containern. Azure Files bietet Dateifreigaben im Netzwerk. Table Storage speichert Schlüssel-Wert-Zeilen. Siehe Lektion [3.1](/learn/3.1).
+- **Blockblob (block blob)**: die gewöhnliche Datei, die du hochgeladen hast. Seitenblobs (page blobs) liegen den Datenträgern virtueller Computer zugrunde, und Anfügeblobs (append blobs) eignen sich für wachsende Protokolle.
+- **Zugriffsebenen**: Die heiße Zugriffsebene (Hot), die kalte Zugriffsebene (Cool), die Zugriffsebene „Cold“ und die Archivzugriffsebene (Archive) wägen Speicherkosten gegen Zugriffskosten und Verzögerung ab. Das Konto hat eine Standardebene, und jedes Blockblob kann sie überschreiben. Archive ist offline.
+- **Hierarchischer Namespace (hierarchical namespace)**: das eine Kontrollkästchen, das ein Konto zu Data Lake Storage Gen2 macht, mit echten Ordnern und ACLs. Die Lektion weist darauf hin, dass das Hochstufen eines bestehenden Kontos nur in eine Richtung geht.
+- **Partitionsschlüssel plus Zeilenschlüssel**: der zweiteilige Schlüssel einer Tabellenzeile. Zeilen in derselben Partition werden zusammen gespeichert, und Zeilen können unterschiedliche Eigenschaften haben.
+- **Kostenmodell**: Du zahlst für Kapazität und für Vorgänge, und deshalb gibt es Ebenen.
+
+## Aufräumen
+
+### Die Ressourcengruppe löschen
+
+Suche im Azure-Portal nach **Ressourcengruppen** (Resource groups) und öffne `brightspoke-storage-rg`. Wähle **Ressourcengruppe löschen** (Delete resource group), gib zur Bestätigung den Namen der Gruppe ein und wähle **Löschen** (Delete). Damit werden das Speicherkonto, der Container und das Blob, die Dateifreigabe und die Tabelle entfernt.
+
+### Prüfen, dass nichts übrig ist
+
+Öffne nach einer Minute noch einmal **Ressourcengruppen** (Resource groups) und prüfe, ob `brightspoke-storage-rg` verschwunden ist. Falls du trotz des Hinweises oben die Sicherung für die Dateifreigabe eingeschaltet hast, prüfe außerdem, dass in deinem Abonnement kein Sicherungstresor übrig ist. Das Speicherkonto selbst wird nicht mehr abgerechnet, sobald es gelöscht ist.

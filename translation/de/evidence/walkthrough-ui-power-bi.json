@@ -1,0 +1,402 @@
+[
+  {
+    "en": "CSV",
+    "findings": [
+      {
+        "de": "CSV",
+        "url": "https://learn.microsoft.com/de-de/power-bi/connect-data/service-comma-separated-value-files",
+        "quote": "Wählen Sie im daraufhin angezeigten Fenster **CSV** aus.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Kept as CSV."
+  },
+  {
+    "en": "Card",
+    "findings": [
+      {
+        "de": "Karte",
+        "url": "https://learn.microsoft.com/de-de/power-bi/visuals/power-bi-visualization-card",
+        "quote": "Wählen Sie im Bereich **Visualisierungen** die Registerkarte **Erstellung visueller Elemente** aus, und wählen Sie dann in der Visual-Galerie das visuelle Element **Karte** aus.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Kartenvisual",
+        "url": "https://learn.microsoft.com/de-de/power-bi/visuals/power-bi-visualization-card",
+        "quote": "Das **Kartenvisual** in Power BI zeigt wichtige Metriken in einem flexiblen, visuell ansprechenden Format an.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "The visuals overview page lists it as 'Kartendarstellungen' / 'Visuelle Karten' (section headings, not the pane label)."
+  },
+  {
+    "en": "Clustered bar chart",
+    "findings": [
+      {
+        "de": "Gruppiertes Balkendiagramm",
+        "url": "https://learn.microsoft.com/de-de/power-bi/transform-model/desktop-analytics-pane",
+        "quote": "| Konstante Linie auf der X-Achse | Vertikale Bezugslinie bei einem festen X-Achsenwert | Flächendiagramm, Gruppiertes Balkendiagramm, Gruppiertes Säulendiagramm, Liniendiagramm, ... |",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Name taken from the Analytics pane table of supported visuals, not a Visualizations-pane instruction. The column-chart page confirms the sibling label 'Gruppiertes Säulendiagramm' (bold list: 'Gestapeltes Säulendiagramm', 'Gruppiertes Säulendiagramm', 'Gestapeltes Säulendiagramm (100 %)'). The de-de bar-chart page (power-bi-visualization-bar-charts) returned 404, so no step-by-step quote for the bar chart exists."
+  },
+  {
+    "en": "Create a report",
+    "findings": [
+      {
+        "de": "Bericht erstellen",
+        "url": "https://learn.microsoft.com/de-de/power-bi/connect-data/service-comma-separated-value-files",
+        "quote": "Wählen Sie **\"Bericht** erstellen\" aus, um einen Bericht basierend auf Ihren Daten zu erstellen, oder wählen Sie **\"Erstellen eines semantischen Modells\" aus, um ein semantisches Modell** ohne Bericht zu erstellen.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Data",
+    "findings": [
+      {
+        "de": "Daten",
+        "url": "https://learn.microsoft.com/de-de/power-bi/fundamentals/service-get-started",
+        "quote": "Der Zeichenbereich für die neue Berichtsseite ist leer und zeigt die Bereiche **Filter**, **Visualisierungen** und **Daten** an.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Datenbereich",
+        "url": "https://learn.microsoft.com/de-de/power-bi/visuals/power-bi-visualization-column-charts",
+        "quote": "Wählen Sie Felder und Messungen aus dem **Datenbereich** aus, um Ihrem Säulendiagramm Daten hinzuzufügen.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Pane name. In the Desktop left navigation 'Daten' is also the Data view: 'Sie können zwischen **Berichts**-, **Daten**- und **Modellansichten** wechseln' (desktop-report-view)."
+  },
+  {
+    "en": "Delete",
+    "findings": [
+      {
+        "de": "Löschen",
+        "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/single-database-create-quickstart?view=azuresql",
+        "quote": "und wählen Sie anschließend **Löschen** aus.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Löschen",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/storage-quickstart-blobs-portal",
+        "quote": "Wählen Sie die Schaltfläche **\"Löschen** \" aus, um die ausgewählten BLOBs zu löschen.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Löschen",
+        "url": "https://learn.microsoft.com/de-de/power-bi/fundamentals/service-get-started",
+        "quote": "Wählen Sie **Weitere Optionen(...)**>**Löschen** aus.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Get data",
+    "findings": [
+      {
+        "de": "Daten abrufen",
+        "url": "https://learn.microsoft.com/de-de/power-query/connectors/text-csv",
+        "quote": "Wählen Sie die Option **\"Text/CSV** \" in **\"Daten abrufen**\" aus.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Daten abrufen",
+        "url": "https://learn.microsoft.com/de-de/power-bi/transform-model/desktop-create-and-manage-relationships",
+        "quote": "Sie können die Daten dann mithilfe der Option **Daten abrufen** in Power BI Desktop importieren.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Line chart",
+    "findings": [
+      {
+        "de": "Liniendiagramm",
+        "url": "https://learn.microsoft.com/de-de/power-bi/visuals/power-bi-line-chart",
+        "quote": "Wählen Sie im Bereich **\"Visualisierungen** \" das **Liniendiagrammsymbol** aus, um dem Zeichenbereich einen visuellen Platzhalter hinzuzufügen.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Liniendiagramm",
+        "url": "https://learn.microsoft.com/de-de/power-bi/visuals/power-bi-line-chart",
+        "quote": "Power BI bietet vier Liniendiagrammvarianten: - **Liniendiagramm**",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Load",
+    "findings": [
+      {
+        "de": "Laden",
+        "url": "https://learn.microsoft.com/de-de/power-query/connectors/text-csv",
+        "quote": "oder die Daten laden, indem Sie **\"Laden\"** auswählen.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Laden",
+        "url": "https://learn.microsoft.com/de-de/power-bi/transform-model/desktop-create-and-manage-relationships",
+        "quote": "Wählen Sie die beiden Tabellen als Datenquelle aus, und klicken Sie dann auf **Laden**.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Many to one",
+    "findings": [
+      {
+        "de": "Viele-zu-Eine (n:1)",
+        "url": "https://learn.microsoft.com/de-de/power-bi/transform-model/desktop-create-and-manage-relationships",
+        "quote": "**Viele-zu-Eine (n:1)**: Eine Viele-zu-Eine-Beziehung ist der am häufigsten verwendete Standardtyp für eine Beziehung.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Viele-zu-Eine",
+        "url": "https://learn.microsoft.com/de-de/power-bi/transform-model/desktop-create-and-manage-relationships",
+        "quote": "Für die Option **Kardinalität** ist eine der folgenden Einstellungen möglich:",
+        "sourceRank": 3
+      }
+    ],
+    "note": "The same page spells it 'Viele-zu-Eine' (in prose 'Viele-zu-Eine-Beziehung', also 'n:1-Beziehung')."
+  },
+  {
+    "en": "Model view",
+    "findings": [
+      {
+        "de": "Modellansicht",
+        "url": "https://learn.microsoft.com/de-de/power-bi/transform-model/desktop-create-and-manage-relationships",
+        "quote": "Alternativ können Sie in den Diagrammlayouts der **Modellansicht** eine Spalte aus einer Tabelle in eine Spalte in einer anderen Tabelle ziehen und ablegen, um eine Beziehung zu erstellen.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Modellansichten",
+        "url": "https://learn.microsoft.com/de-de/power-bi/create-reports/desktop-report-view",
+        "quote": "Sie können zwischen **Berichts**-, **Daten**- und **Modellansichten** wechseln, indem Sie die Symbole im linken Navigationsbereich auswählen:",
+        "sourceRank": 3
+      }
+    ],
+    "note": "The relationships page also calls the diagram 'Beziehungsansicht' ('In der **Beziehungsansicht** in Power BI Desktop werden alle Beziehungen in Ihrem Modell ... angezeigt'): conflict, an older name."
+  },
+  {
+    "en": "More options (...)",
+    "findings": [
+      {
+        "de": "Weitere Optionen (...)",
+        "url": "https://learn.microsoft.com/de-de/power-bi/fundamentals/service-get-started",
+        "quote": "Wählen Sie auf der Kachel *Durchschnittlicher Umsatz***Weitere Optionen (...)**>**Details bearbeiten** aus.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Weitere Optionen (...)",
+        "url": "https://learn.microsoft.com/de-de/power-bi/connect-data/service-comma-separated-value-files",
+        "quote": "Wählen Sie **Weitere Optionen (...)**aus, und wählen Sie dann im Menü eine Option aus.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "My workspace",
+    "findings": [
+      {
+        "de": "Mein Arbeitsbereich",
+        "url": "https://learn.microsoft.com/de-de/power-bi/fundamentals/service-get-started",
+        "quote": "Wählen Sie im Navigationsbereich **Mein Arbeitsbereich** aus.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "New item",
+    "findings": [
+      {
+        "de": "Neues Element",
+        "url": "https://learn.microsoft.com/de-de/power-bi/connect-data/service-comma-separated-value-files",
+        "quote": "Wählen Sie in einem Power BI-Arbeitsbereich **\"Neues Element\"** aus.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Neues Element",
+        "url": "https://learn.microsoft.com/de-de/power-bi/fundamentals/service-get-started",
+        "quote": "Wählen Sie **\"Neues Elementsemantikmodell>**\" aus, um den Importvorgang zu initiieren.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Next",
+    "findings": [
+      {
+        "de": "Weiter",
+        "url": "https://learn.microsoft.com/de-de/power-bi/connect-data/service-comma-separated-value-files",
+        "quote": "Wählen Sie **Weiter**aus.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Weiter",
+        "url": "https://learn.microsoft.com/de-de/power-query/connectors/text-csv",
+        "quote": "Wählen Sie **Weiter**aus.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Power BI Desktop",
+    "findings": [
+      {
+        "de": "Power BI Desktop",
+        "url": "https://learn.microsoft.com/de-de/power-bi/fundamentals/desktop-get-the-desktop",
+        "quote": "Nachdem Sie die **Power BI Desktopseite** des Microsoft Store angezeigt haben, wählen Sie **\"Installieren\"** aus.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Product name, unchanged."
+  },
+  {
+    "en": "Power BI service",
+    "findings": [
+      {
+        "de": "Power BI-Dienst",
+        "url": "https://learn.microsoft.com/de-de/power-bi/fundamentals/service-get-started",
+        "quote": "Dieses Tutorial bietet eine Einführung in einige Features des *Power BI-Diensts*.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Product name in German pages: 'Power BI-Dienst'."
+  },
+  {
+    "en": "Report view",
+    "findings": [
+      {
+        "de": "Berichtsansicht",
+        "url": "https://learn.microsoft.com/de-de/power-bi/create-reports/desktop-report-view",
+        "quote": "Wenn Sie Daten zum ersten Mal in Power BI Desktop laden, wird die Berichtsansicht mit einem leeren Zeichenbereich mit Links angezeigt.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Berichtsansicht",
+        "url": "https://learn.microsoft.com/de-de/power-bi/transform-model/desktop-create-and-manage-relationships",
+        "quote": "Führen Sie in der **Berichtsansicht** eine der folgenden Aktionen aus:",
+        "sourceRank": 3
+      }
+    ],
+    "note": "In the Power BI service 'Leseansicht' / 'Bearbeitungsansicht' (Reading/Editing view) are separate terms (service-get-started)."
+  },
+  {
+    "en": "Semantic model",
+    "findings": [
+      {
+        "de": "semantisches Modell",
+        "url": "https://learn.microsoft.com/de-de/power-bi/fundamentals/service-get-started",
+        "quote": "Wir erstellen ein semantisches Modell aus einer einfachen Microsoft Excel-Datei, die beispielhafte Finanzdaten enthält.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Semantikmodell",
+        "url": "https://learn.microsoft.com/de-de/power-bi/fundamentals/service-get-started",
+        "quote": "Der Power BI-Dienst importiert die Beispieldaten aus der Excel-Datei als Semantikmodell",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Concept/item type; the page mixes 'semantisches Modell' and 'Semantikmodell'. Menu entry in the csv page: 'das Semantikmodell' (under Daten speichern)."
+  },
+  {
+    "en": "Store data",
+    "findings": [
+      {
+        "de": "Daten speichern",
+        "url": "https://learn.microsoft.com/de-de/power-bi/connect-data/service-comma-separated-value-files",
+        "quote": "Wählen Sie unter **\"Daten speichern**\" **das Semantikmodell aus**.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Text/CSV",
+    "findings": [
+      {
+        "de": "Text/CSV",
+        "url": "https://learn.microsoft.com/de-de/power-query/connectors/text-csv",
+        "quote": "Wählen Sie die Option **\"Text/CSV** \" in **\"Daten abrufen**\" aus.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Trial",
+    "findings": [
+      {
+        "de": "Kostenlose Testversion",
+        "url": "https://learn.microsoft.com/de-de/power-bi/fundamentals/service-get-started",
+        "quote": "Öffnen Sie den Power BI-Dienst (app.powerbi.com), und wählen Sie das **Konto-Manager-Symbol** aus. Wählen Sie **\"Kostenlose Testversion\"** aus.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Testversion starten",
+        "url": "https://learn.microsoft.com/de-de/power-bi/fundamentals/service-self-service-signup-purchase-for-power-bi",
+        "quote": "Öffnen Sie Ihren Konto-Manager, und wählen Sie \" **Testversion starten\"** aus.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Two different button wordings across pages ('Kostenlose Testversion' vs 'Testversion starten'); both are button labels, the exact one depends on the licence state."
+  },
+  {
+    "en": "Upload file",
+    "findings": [
+      {
+        "de": "Datei hochladen",
+        "url": "https://learn.microsoft.com/de-de/power-bi/connect-data/service-comma-separated-value-files",
+        "quote": "Navigieren Sie zu der Datei, die Sie aus OneDrive oder SharePoint importieren möchten, oder wählen Sie **\"Datei hochladen** \" aus, um eine Datei von Ihrem Computer zu importieren.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Visualizations",
+    "findings": [
+      {
+        "de": "Visualisierungen",
+        "url": "https://learn.microsoft.com/de-de/power-bi/fundamentals/service-get-started",
+        "quote": "Wählen Sie bei aktivem Visual im Bereich **Visualisierungen** die Option **Liniendiagramm** aus.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Visualisierungen",
+        "url": "https://learn.microsoft.com/de-de/power-bi/create-reports/desktop-report-view",
+        "quote": "wählen Sie dann einen neuen Typ in **\"Visualisierungen\"** aus.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "X-axis",
+    "findings": [
+      {
+        "de": "X-Achse",
+        "url": "https://learn.microsoft.com/de-de/power-bi/visuals/power-bi-line-chart",
+        "quote": "Ziehen Sie **Tag** in den **X-Achse**-Bereich.",
+        "sourceRank": 3
+      },
+      {
+        "de": "X-Achse",
+        "url": "https://learn.microsoft.com/de-de/power-bi/visuals/power-bi-visualization-column-charts",
+        "quote": "Mindestens ein Datenfeld auf der **X-Achse** und ein Maß auf der **Y-Achse**.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "work or school email account",
+    "findings": [
+      {
+        "de": "Geschäfts-, Schul- oder Uni-E-Mail-Konto",
+        "url": "https://learn.microsoft.com/de-de/power-bi/fundamentals/service-self-service-signup-purchase-for-power-bi",
+        "quote": "Um sich für den Power BI-Dienst zu registrieren, benötigen Sie ein Geschäfts-, Schul- oder Uni-E-Mail-Konto.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Not a UI label, a requirement. The Fabric docs may use 'Geschäfts- oder Schulkonto'."
+  }
+]

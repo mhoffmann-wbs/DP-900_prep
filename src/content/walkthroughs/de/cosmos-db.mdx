@@ -1,0 +1,139 @@
+export const meta = {
+  id: 'cosmos-db',
+  title: 'Kundenprofile in Azure Cosmos DB speichern',
+  summary: 'Erstelle ein Azure Cosmos DB for NoSQL-Konto im kostenlosen Tarif, lege im Daten-Explorer einen Container mit Partitionsschlüssel an, füge drei Kundenprofile als JSON-Dokumente hinzu und frage sie ab.',
+  updated: '2026-11-29',
+  groups: ['3.2'],
+  minutes: 30,
+  needs: 'Ein Azure-Abonnement, in dem du Ressourcen erstellen kannst, und einen Webbrowser. Du musst keine Software installieren. Der kostenlose Tarif erlaubt ein Konto pro Abonnement. Er ist für dich also nicht kostenlos, wenn dieses Abonnement bereits ein Cosmos DB-Konto im kostenlosen Tarif enthält.',
+  cost: 'Kostenlos mit dem kostenlosen Tarif von Azure Cosmos DB: Die ersten 1.000 RU/s Durchsatz und 25 GB Speicher im Konto sind für die gesamte Lebensdauer des Kontos kostenlos. Alles darüber hinaus wird zu den regulären Preisen abgerechnet.',
+  stayCheap: 'Wähle beim Erstellen des Kontos die Option für den kostenlosen Tarif (sie lässt sich später nicht mehr einschalten), wähle nicht „serverlos“ (serverless; der kostenlose Tarif ist für serverlose Konten nicht verfügbar) und halte den Durchsatz des Containers bei höchstens 1.000 RU/s. Räume danach auf.',
+  steps: [
+    'Das Konto mit dem kostenlosen Tarif erstellen',
+    'Eine Datenbank und einen Container erstellen',
+    'Drei Kundenprofile hinzufügen',
+    'Die Profile abfragen',
+    'Ansehen, wie der Partitionsschlüssel genutzt wurde',
+    'Die Ressourcengruppe löschen',
+  ],
+  links: [
+    { title: 'Kostenloser Tarif mit lebenslanger Gültigkeit für Azure Cosmos DB', url: 'https://learn.microsoft.com/de-de/azure/cosmos-db/free-tier' },
+    { title: 'Schnellstart: Erstellen eines Azure Cosmos DB for NoSQL-Kontos im Azure-Portal', url: 'https://learn.microsoft.com/de-de/azure/cosmos-db/quickstart-portal' },
+    { title: 'Learn: Grundlagen von Azure Cosmos DB (mit der Übung des Moduls)', url: 'https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/' },
+  ],
+}
+
+## Bevor du anfängst
+
+- Die Kunden-App von Brightspoke soll das Profil einer Kundin oder eines Kunden, die Einstellungen und die gespeicherten Strecken in einer einzigen schnellen Anfrage laden. Tomás Herrera, Data Engineer bei Brightspoke, wählt **Azure Cosmos DB for NoSQL**. Der Dienst speichert jedes Profil als flexibles JSON-**Dokument** (Lektion [3.2](/learn/3.2)).
+- Ein Konto im **kostenlosen Tarif** (free tier) gibt dir 1.000 RU/s und 25 GB ohne Gebühr. Eine **Anforderungseinheit pro Sekunde** (request unit per second, **RU/s**) ist das Maß, mit dem Cosmos DB Kapazität misst: Eine Anforderungseinheit (RU) entspricht ungefähr den Kosten, ein 1 KB großes Element über seine ID zu lesen.
+- Laut Microsoft ist der kostenlose Tarif für **serverlose** (serverless) Konten nicht verfügbar. Diese Übung nutzt deshalb bereitgestellten Durchsatz und nicht „serverlos“.
+- Alles kommt in eine neue Ressourcengruppe, `brightspoke-cosmos-rg`.
+
+## Schritte
+
+### Das Konto mit dem kostenlosen Tarif erstellen
+
+1. Suche im Azure-Portal nach **Azure Cosmos DB** und wähle es unter **Services** aus.
+2. Wähle **Erstellen** (Create) und dann **Azure Cosmos DB for NoSQL**.
+3. Wähle auf der Registerkarte **Grundlagen** (Basics) dein **Abonnement** (Subscription). Wähle neben **Ressourcengruppe** (Resource Group) die Option **Neu erstellen** (Create new) und nenne sie `brightspoke-cosmos-rg`.
+4. Gib bei **Kontoname** (Account Name) einen weltweit eindeutigen Namen ein, etwa `brightspoke-cosmos-` plus deine Initialen und ein paar Ziffern. Wähle eine **Location**, die in deiner Nähe liegt und von deinem Abonnement unterstützt wird. Stelle **Verfügbarkeitszonen** (Availability Zones) auf **Disable**, wie es die Schnellstartanleitung von Microsoft tut.
+5. Stelle **Apply Free Tier Discount** auf **Anwenden** (Apply). Wenn die Option ausgegraut ist, hat dein Abonnement bereits ein Konto im kostenlosen Tarif: Lösche oder nutze dieses.
+6. Wähle **Überprüfen + erstellen** (Review + create), warte auf die Validierung und wähle dann **Erstellen** (Create). Wenn die Bereitstellung abgeschlossen ist, wähle **Zu Ressource wechseln** (Go to resource).
+
+### Eine Datenbank und einen Container erstellen
+
+Wähle im linken Menü des Kontos **Daten-Explorer** (Data Explorer) und dann **Neuer Container** (New Container). Fülle den Dialog aus:
+
+| Einstellung | Wert |
+|---|---|
+| **Datenbank-ID** (Database id) | Neu erstellen: `brightspoke` |
+| **Share throughput across containers** (Durchsatz zwischen Containern freigeben) | Nicht ankreuzen |
+| **Container-ID** (Container id) | `riders` |
+| **Partitionsschlüssel** (Partition key) | `/riderId` |
+| **Containerdurchsatz (Automatische Skalierung)** (Container throughput) | Autoscale, **Container max. RU/s** (Container Max RU/s) `1000` (der Wert, den die Schnellstartanleitung von Microsoft verwendet, innerhalb der kostenlosen Menge) |
+
+Wähle **OK**. Der **Partitionsschlüssel** (partition key) ist die Eigenschaft, mit der Cosmos DB Dokumente auf Computer verteilt. Dokumente mit demselben Wert für `riderId` bilden eine **logische Partition**. Eine Kundennummer hat viele verschiedene Werte, was die Last gleichmäßig verteilt, wie Lektion 3.2 erklärt.
+
+### Drei Kundenprofile hinzufügen
+
+Klappe `riders` auf und wähle **Elemente** (Items) und dann **Neues Element** (New Item). Ersetze den Beispiel-JSON-Code durch das erste Profil und wähle **Speichern** (Save):
+
+```json
+{
+  "id": "1",
+  "riderId": "1",
+  "name": { "first": "Amara", "last": "Okafor" },
+  "email": "amara.okafor@example.com",
+  "joinedOn": "2024-04-02",
+  "homeStation": "University Gate",
+  "savedRoutes": ["Gate to Harbour", "Gate to Market"]
+}
+```
+
+Füge ein zweites mit derselben Form hinzu:
+
+```json
+{
+  "id": "2",
+  "riderId": "2",
+  "name": { "first": "Ben", "last": "Lindqvist" },
+  "email": "ben.lindqvist@example.com",
+  "joinedOn": "2024-05-19",
+  "homeStation": "Old Mill Lane",
+  "savedRoutes": ["Mill to Central"]
+}
+```
+
+Nun ein drittes mit einer anderen Form: einer zusätzlichen Eigenschaft und ohne `savedRoutes`. Cosmos DB akzeptiert es, denn niemand muss zuvor eine Tabellendefinition ändern.
+
+```json
+{
+  "id": "3",
+  "riderId": "3",
+  "name": { "first": "Chen", "last": "Wei" },
+  "email": "chen.wei@example.com",
+  "joinedOn": "2024-07-08",
+  "homeStation": "Central Station",
+  "helmetSize": "M"
+}
+```
+
+Cosmos DB fügt beim Speichern außerdem eigene Systemeigenschaften hinzu (Namen, die mit einem Unterstrich beginnen). Ignoriere sie.
+
+### Die Profile abfragen
+
+Wähle im Menü des Daten-Explorers **Neue SQL-Abfrage** (New SQL Query). Cosmos DB for NoSQL nutzt eine SQL-ähnliche Abfragesprache über JSON. Ersetze den Text durch:
+
+```sql
+SELECT r.name.first, r.homeStation
+FROM riders r
+WHERE r.joinedOn >= "2024-05-01"
+```
+
+Wähle **Abfrage ausführen** (Execute Query). Das Ergebnis ist ein JSON-Array mit Ben und Chen. Probiere nun eine Abfrage, die eine Kundin oder einen Kunden über den Partitionsschlüssel liest:
+
+```sql
+SELECT * FROM riders r WHERE r.riderId = "1"
+```
+
+### Ansehen, wie der Partitionsschlüssel genutzt wurde
+
+Vergleiche die beiden Abfragen. Die zweite filtert nach `riderId`, dem Partitionsschlüssel, sodass Cosmos DB nur in einer logischen Partition suchen muss. Die erste hat keinen solchen Filter und muss deshalb über mehrere Partitionen hinweg prüfen. Bei drei Dokumenten merkst du keinen Unterschied, aber bei Millionen von Kundinnen und Kunden entscheidet der Schlüssel darüber, wie günstig eine Abfrage in Anforderungseinheiten (RUs) ist. Sieh dir nach einer Abfrage die Abfragestatistik an, die das Portal für die Anforderungsgebühr zeigt.
+
+## Was das für die Prüfung zeigt
+
+- **Cosmos DB for NoSQL speichert JSON-Dokumente**, die nicht dieselbe Form haben müssen (das Profil von Chen). Das ist die **semistrukturierte** Idee hinter Lektion [3.2](/learn/3.2).
+- **Konto, Datenbank, Container, Element.** Du hast jede Ebene erstellt, und Partitionsschlüssel und Durchsatz werden am Container festgelegt.
+- **Der Partitionsschlüssel** verteilt Daten auf Partitionen. Ein guter Schlüssel hat viele verschiedene Werte und verteilt die Last gleichmäßig.
+- **Anforderungseinheiten** (request units) messen die Kosten jedes Vorgangs, sodass eine Zahl Leistung und Preis abdeckt. Der kostenlose Tarif gibt dir die ersten 1.000 RU/s.
+- **Die API wird beim Erstellen des Kontos gewählt.** Du hast NoSQL gewählt (die SQL-ähnliche Abfragesprache). Andere APIs wie MongoDB, Table, Cassandra und Gremlin sind eigene Kontotypen.
+- **Nicht für alles geeignet:** Komplexe Verknüpfungen (Joins) über viele Tabellen passen besser zu Azure SQL-Datenbank, wie die [Azure SQL-Übung](/explore/walkthroughs/azure-sql) zeigt.
+
+## Aufräumen
+
+### Die Ressourcengruppe löschen
+
+Suche im Azure-Portal nach **Ressourcengruppen** (Resource groups) und öffne `brightspoke-cosmos-rg`. Wähle **Ressourcengruppe löschen** (Delete resource group), gib zur Bestätigung den Namen ein und wähle **Löschen** (Delete). Damit werden das Konto, die Datenbank, der Container und alle drei Dokumente entfernt.
+
+Laut Microsoft kannst du den kostenlosen Tarif auf ein neues Konto im selben Abonnement anwenden, wenn du ein Konto im kostenlosen Tarif löschst. Prüfe ein paar Minuten später unter **Ressourcengruppen** (Resource groups), dass die Gruppe verschwunden ist.

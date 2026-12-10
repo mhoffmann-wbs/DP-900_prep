@@ -10,7 +10,8 @@ import { LESSONS, LESSONS_DE, REQUIRED_SECTIONS_DE } from '../content/lessons'
 import { WALKTHROUGH_BY_ID, WALKTHROUGHS_DE } from '../content/walkthroughs'
 
 /** A link target, with the German Learn locale treated as the English page. */
-const target = (url: string) => url.replace('//learn.microsoft.com/de-de/', '//learn.microsoft.com/en-us/')
+/** German pages link the de-de version of the same Microsoft page (Learn and azure.microsoft.com). */
+const target = (url: string) => url.replace(/\/\/(learn|azure)\.microsoft\.com\/de-de\//, '//$1.microsoft.com/en-us/')
 const targets = (links: { url: string }[]) => links.map((l) => target(l.url))
 
 /** `###` headings of the `n`th `## ` section (0-based), whatever its German title. */

@@ -1,0 +1,106 @@
+export const meta = {
+  id: 'fabric-lakehouse',
+  title: 'Ein Fabric-Lakehouse für Brightspoke-Fahrten',
+  summary: 'Lade eine kleine CSV-Datei mit Brightspoke-Fahrten in ein Microsoft Fabric-Lakehouse, lade sie als Delta-Tabelle und frage sie mit dem SQL-Analyseendpunkt ab.',
+  updated: '2026-11-29',
+  groups: ['4.1'],
+  minutes: 30,
+  needs: 'Ein Microsoft Fabric-Konto (eine Anmeldung mit Geschäfts-, Schul- oder Unikonto über Microsoft Entra ID), mit dem du die kostenlose Fabric-Testversion starten kannst, einen Browser und einen Texteditor, um eine CSV-Datei zu speichern. Wenn du nur eine private E-Mail-Adresse hast, dokumentiert Microsoft einen Weg über ein kostenloses Azure-Konto und einen Microsoft Entra ID-Benutzer.',
+  cost: 'Kostenlos in der Fabric-Testversion, die laut Microsoft kostenlosen Zugriff für 60 Tage mit bis zu 1 TB OneLake-Speicher bietet. Für diese Schritte ist keine Zahlung nötig. Wenn dir die Testversion nicht zur Verfügung steht, würde eine kostenpflichtige Fabric-Kapazität Kosten verursachen, also höre dann auf.',
+  stayCheap: 'Nutze nur die Testkapazität, halte alles in einem Arbeitsbereich und lösche den Arbeitsbereich am Ende. Kaufe oder verbinde für diese Übung niemals eine kostenpflichtige Kapazität.',
+  steps: [
+    'Die Fabric-Testversion starten',
+    'Einen Arbeitsbereich auf der Testkapazität erstellen',
+    'Ein Lakehouse erstellen',
+    'Die Fahrten-Datei hochladen',
+    'Die Datei in eine Delta-Tabelle laden',
+    'Mit dem SQL-Analyseendpunkt abfragen',
+    'Den Arbeitsbereich löschen',
+    'Entscheiden, was mit der Testversion geschieht',
+  ],
+  links: [
+    { title: 'Microsoft Fabric-Testkapazität', url: 'https://learn.microsoft.com/de-de/fabric/fundamentals/fabric-trial' },
+    { title: 'Eine kostenlose Fabric-Testversion mit einer privaten E-Mail-Adresse starten', url: 'https://learn.microsoft.com/de-de/fabric/fundamentals/free-trial-account-personal-email' },
+    { title: 'Lakehouse-Tutorial: Einen Arbeitsbereich erstellen', url: 'https://learn.microsoft.com/de-de/fabric/data-engineering/tutorial-lakehouse-get-started' },
+    { title: 'Schnellstart: Daten in OneLake abrufen', url: 'https://learn.microsoft.com/de-de/fabric/onelake/quickstart-get-data' },
+    { title: 'Was ist der SQL-Analyseendpunkt für ein Lakehouse?', url: 'https://learn.microsoft.com/de-de/fabric/data-engineering/lakehouse-sql-analytics-endpoint' },
+    { title: 'Lakehouse-Tutorial: Ressourcen bereinigen', url: 'https://learn.microsoft.com/de-de/fabric/data-engineering/tutorial-lakehouse-clean-up' },
+  ],
+}
+
+## Bevor du anfängst
+
+Brightspoke hält seine Buchungen in einer relationalen Datenbank, aber die Analysefragen von Mei Lin laufen besser auf einer Kopie in einem **Lakehouse**: Dateien und Tabellen an einem Ort, im einzigen Data Lake von Microsoft Fabric, **OneLake**. In dieser Anleitung schlüpfst du in die Rolle von Tomás Herrera, dem Data Engineer, und legst eine kleine Fahrten-Datei in einem Lakehouse ab.
+
+- Du brauchst eine Fabric-Anmeldung, mit der du die kostenlose **Fabric-Testversion** (Fabric trial) starten kannst. Laut Microsoft gibt die Testversion 60 Tage kostenlosen Zugriff und bis zu 1 TB OneLake-Speicher. Sie läuft auf einer kleinen Test-**Kapazität** (capacity; dem Pool an Rechenleistung, den sich Fabric-Elemente teilen) und braucht eine Lizenz pro Benutzer, die die kostenlose Fabric-Lizenz abdeckt.
+- Testversionen können vom Fabric-Administrator einer Organisation abgeschaltet werden, und Microsoft begrenzt, wie viele Testversionen ein Mandant bekommt. Wenn du **Testversion starten** (Start trial) nicht siehst, lies die Seite zur Testversion in den Links.
+- Die Daten sind ein Auszug von 12 Fahrten aus der Seed-Datenbank von Brightspoke, sie passen also zur [SQL-Spielwiese](/explore/sql). Speichere diese Zeilen als `brightspoke_rides.csv`, ohne Leerzeilen vor der Kopfzeile:
+
+```text
+ride_id,start_station,district,rider_id,started_at,duration_min,distance_km,amount
+1,University Gate,Northfield,7,2026-09-01 07:00:00,17,4.25,3.55
+2,Hilltop Library,Northfield,12,2026-09-01 14:13:00,28,7.00,5.20
+3,Old Mill Lane,Millbrook,2,2026-09-01 21:26:00,39,9.75,6.85
+4,Riverside Park,Harbourside,8,2026-09-02 04:39:00,15,3.75,3.25
+5,Ferry Pier,Harbourside,13,2026-09-02 11:52:00,26,6.50,4.90
+6,Central Station,City Centre,3,2026-09-02 19:05:00,37,9.25,6.55
+7,Market Hall,City Centre,9,2026-09-03 02:18:00,13,3.25,2.95
+8,Harbour Square,Harbourside,14,2026-09-03 09:31:00,24,6.00,4.60
+9,University Gate,Northfield,4,2026-09-03 16:44:00,35,8.75,6.25
+10,Hilltop Library,Northfield,10,2026-09-03 23:57:00,11,2.75,2.65
+11,Old Mill Lane,Millbrook,15,2026-09-04 07:10:00,22,5.50,4.30
+12,Riverside Park,Harbourside,6,2026-09-04 14:23:00,33,8.25,5.95
+```
+
+## Schritte
+
+### Die Fabric-Testversion starten
+
+Melde dich beim Fabric-Portal unter `app.fabric.microsoft.com` an. Wähle oben rechts dein Profilbild, um den **Konto-Manager** (Account manager) zu öffnen, und wähle dann **Testversion starten** (Start trial). Behalte im Feld **Activate your 60-day free Fabric trial capacity** die Standardregion bei (Microsoft empfiehlt die Region, in der deine anderen Ressourcen liegen, und der Standard ist meist deine Heimatregion), stimme den Bedingungen zu und wähle **Aktivieren** (Activate). Wenn im **Konto-Manager** (Account manager) schon ein **Teststatus** (Trial status) steht, läuft bereits eine Testversion, und du kannst diesen Schritt überspringen.
+
+### Einen Arbeitsbereich auf der Testkapazität erstellen
+
+Ein **Arbeitsbereich** (workspace) ist der ordnerähnliche Ort, an dem Fabric-Elemente liegen. Wähle **Arbeitsbereiche** (Workspaces) und dann **+ Neuer Arbeitsbereich** (+ New workspace). Nenne ihn `brightspoke-analytics` und hänge deine Initialen oder ein paar Ziffern an. Öffne **Erweitert** (Advanced), stelle **Arbeitsbereichstyp** (Workspace type; den Lizenzmodus) auf **Fabric-Testversion** (Fabric Trial) und wähle **Anwenden** (Apply).
+
+### Ein Lakehouse erstellen
+
+Wähle im Arbeitsbereich **Neues Element** (New item), suche nach **Lakehouse** und wähle es aus. Nenne es `brightspoke_lakehouse` und wähle **Erstellen** (Create). Das Lakehouse öffnet sich in der Ansicht **Explorer** mit leeren Bereichen **Tabellen** (Tables) und **Dateien** (Files). **Dateien** nimmt jede Datei so auf, wie sie ist. **Tabellen** enthält strukturierte Tabellen. Jedes Lakehouse bekommt außerdem automatisch einen SQL-Analyseendpunkt.
+
+### Die Fahrten-Datei hochladen
+
+Wähle im Menü des Lakehouse **Daten abrufen** (Get data) und dann **Dateien hochladen** (Upload files). Wähle das Ordnersymbol, suche `brightspoke_rides.csv` aus, wähle **Hochladen** (Upload) und schließe den Bereich. Öffne den Ordner **Dateien** (Files) und wähle die Datei aus, um eine Vorschau zu sehen. Es ist noch immer nur eine rohe CSV-Datei: SQL kann sie noch nicht als Tabelle abfragen.
+
+### Die Datei in eine Delta-Tabelle laden
+
+Fahre in **Dateien** (Files) mit der Maus über `brightspoke_rides.csv`, wähle das Menü mit weiteren Optionen (**...**), dann **Load to Tables** und **New table**. Gib im Dialog **Load to table** als Tabellennamen `rides` ein, belasse die Standardwerte und wähle **Laden** (Load). Wenn der Vorgang fertig ist, erweitere **Tabellen** (Tables) und wähle `rides`, um die Zeilen in der Vorschau zu sehen. Fabric hat die CSV-Datei gelesen, die Spaltentypen ermittelt und eine **Delta**-Tabelle (Parquet-Dateien plus ein Transaktionsprotokoll) in OneLake geschrieben. Die CSV-Datei in **Dateien** (Files) bleibt unverändert.
+
+### Mit dem SQL-Analyseendpunkt abfragen
+
+Öffne oben rechts im Lakehouse das Dropdown, das **Lakehouse** anzeigt, und wechsle zu **SQL-Analyseendpunkt** (SQL analytics endpoint). Starte eine neue SQL-Abfrage (die genaue Beschriftung der Schaltfläche kann sich zwischen Portalversionen unterscheiden), füge Folgendes ein und wähle **Ausführen** (Run):
+
+```sql
+SELECT district, COUNT(*) AS rides, SUM(amount) AS revenue
+FROM rides
+GROUP BY district
+ORDER BY revenue DESC;
+```
+
+Du solltest vier Zeilen sehen: Harbourside mit 4 Fahrten und 18.70 Umsatz, Northfield mit 4 und 17.65, Millbrook mit 2 und 11.15 und City Centre mit 2 und 9.50. Der Endpunkt spricht **T-SQL** und ist für Tabellen **schreibgeschützt**: Laut Microsoft kannst du darüber nichts einfügen, aktualisieren oder löschen. Um die Daten zu ändern, gehst du zurück zum Lakehouse und nutzt Spark.
+
+## Was das für die Prüfung zeigt
+
+- Ein **Lakehouse** hält rohe Dateien (**Dateien**) und Delta-Tabellen (**Tabellen**) an einem Ort und verbindet so die Flexibilität eines Data Lake mit SQL-Abfragen. Siehe Lektion [4.1](/learn/4.1).
+- **OneLake** ist der einzige Data Lake von Fabric für den ganzen Mandanten, und **Delta** ist das Tabellenformat auf den Parquet-Dateien.
+- Eine CSV-Datei in eine Tabelle zu laden ist ein kleiner **ELT**-Schritt: erst kopieren, dann die Daten dort formen, wo sie liegen.
+- Der **SQL-Analyseendpunkt** stellt die Delta-Tabellen automatisch für T-SQL bereit. Das ist die Hälfte der Lakehouse-Idee, die „SQL über einem Lake“ heißt.
+- Fabric ist **SaaS**: Du hast nie einen Server erstellt, nur einen Arbeitsbereich und Elemente auf einer Kapazität.
+
+## Aufräumen
+
+### Den Arbeitsbereich löschen
+
+Das Löschen des Arbeitsbereichs entfernt das Lakehouse, die hochgeladene Datei, die Delta-Tabelle und den SQL-Analyseendpunkt in einem Schritt. Öffne den Arbeitsbereich, wähle **Arbeitsbereichseinstellungen** (Workspace settings), dann **Sonstige** (Other; in manchen Portalversionen der Tab **Allgemeine Einstellungen** (General)) und wähle **Diesen Arbeitsbereich entfernen** (Remove this workspace). Bestätige mit **Löschen** (Delete). Du musst Administrator des Arbeitsbereichs sein, und das bist du, weil du ihn erstellt hast.
+
+### Entscheiden, was mit der Testversion geschieht
+
+Die Testversion ist eine Kapazität und kein Arbeitsbereich, deshalb beendet das Löschen des Arbeitsbereichs sie nicht. Sie endet von selbst nach 60 Tagen. Um sie jetzt zu beenden, öffne den **Konto-Manager** (Account manager) und wähle **Testversion kündigen** (Cancel trial). Laut Microsoft werden Fabric-Elemente, die nicht zu Power BI gehören, nach dem Ende einer Testversion unbrauchbar und können nach sieben Tagen gelöscht werden. Das ist ein weiterer Grund, zuerst deine eigenen Elemente zu löschen. Möglicherweise hast du keinen Anspruch auf eine zweite Testversion, also kündige nur, wenn du sicher bist, dass du fertig bist.

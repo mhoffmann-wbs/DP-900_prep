@@ -1,0 +1,683 @@
+[
+  {
+    "en": "Storage accounts",
+    "findings": [
+      {
+        "de": "Speicherkonten",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/common/storage-account-create",
+        "quote": "Im Suchfeld oben im Azure-Portal suchen und wählen Sie **Speicherkonten**.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Speicherkonten",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/files/create-classic-file-share",
+        "quote": "Wählen Sie unter **Services** **Speicherkonten** aus.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Services",
+    "findings": [
+      {
+        "de": "Services",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/files/create-classic-file-share",
+        "quote": "Wählen Sie unter **Services** **Speicherkonten** aus.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Page keeps the English word 'Services'."
+  },
+  {
+    "en": "Create a storage account",
+    "findings": [
+      {
+        "de": "Speicherkonto erstellen",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/common/storage-account-create",
+        "quote": "Auf der Seite \" **Speicherkonto erstellen** \" werden Optionen für Ihr neues Speicherkonto in Registerkarten organisiert.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Create",
+    "findings": [
+      {
+        "de": "Erstellen",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/common/storage-account-create",
+        "quote": "Wählen Sie auf der Seite **Speicherkonten** die Option **Erstellen** aus.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Basics",
+    "findings": [
+      {
+        "de": "Grundlagen",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/common/storage-account-create",
+        "quote": "Geben Sie auf der Registerkarte \" **Grundlagen** \" die wesentlichen Informationen für Ihr Speicherkonto ein.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Basics",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/files/create-classic-file-share",
+        "quote": "Der **Tab Basics** enthält die erforderlichen Einstellungen für das Speicherkonto.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Grundlagen",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/files/create-classic-file-share",
+        "quote": "Auf dem **Reiter Grundlagen** auf der **Seite „Neue klassische Dateifreigabe“** füllen Sie diese Felder aus:",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Conflict: the classic-file-share page keeps 'Basics' in one heading and says 'Grundlagen' later; the storage-account page says Grundlagen."
+  },
+  {
+    "en": "Resource group",
+    "findings": [
+      {
+        "de": "Ressourcengruppe",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/common/storage-account-create",
+        "quote": "Projektdetails | Ressourcengruppe | Erforderlich | Erstellen Sie eine neue Ressourcengruppe für dieses Speicherkonto oder wählen Sie eine vorhandene Ressourcengruppe aus.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Create new",
+    "findings": [
+      {
+        "de": "Neu erstellen",
+        "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/single-database-create-quickstart?view=azuresql",
+        "quote": "Wählen Sie bei **Ressourcengruppe** die Option **Neu erstellen** aus, geben Sie *myResourceGroup* ein, und wählen Sie **OK** aus.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "From the Azure SQL quickstart (same portal button); the storage pages do not show it."
+  },
+  {
+    "en": "Storage account name",
+    "findings": [
+      {
+        "de": "Speicherkontoname",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/common/storage-account-create",
+        "quote": "Instanzendetails | Speicherkontoname | Erforderlich | Wählen Sie einen eindeutigen Namen für Ihr Speicherkonto aus.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Region",
+    "findings": [
+      {
+        "de": "Region",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/common/storage-account-create",
+        "quote": "Instanzendetails | Region | Erforderlich | Wählen Sie die passende Region für Ihr Speicherkonto aus.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Preferred storage type",
+    "findings": [
+      {
+        "de": "Bevorzugter Speichertyp",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/common/storage-account-create",
+        "quote": "Instanzendetails | Bevorzugter Speichertyp | Erforderlich | Der bevorzugte Speichertyp ermöglicht es Azure, relevante Anleitungen für die Kontoerstellung basierend auf Ihrem ausgewählten Speichertyp bereitzustellen.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Other page uses 'Primärer Dienst' for a similar field in the Azure Files flow (create-classic-file-share), a different portal variant."
+  },
+  {
+    "en": "Blob storage or Azure Data Lake Storage (ADLS) Gen 2",
+    "findings": [
+      {
+        "de": "Blob Storage oder Azure Data Lake Storage (ADLS) Gen 2",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/common/storage-account-create",
+        "quote": "Wählen Sie aus vier Speichertypen: Blob Storage oder Azure Data Lake Storage (ADLS) Gen 2, Azure Files, Tabellen und Warteschlangen.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Azure Blob Storage oder Azure Data Lake Storage",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/files/create-classic-file-share",
+        "quote": "Primärer Dienst | - Azure Blob Storage oder Azure Data Lake Storage<br>- Azure Files<br>- Andere (Tabellen und Warteschlangen)",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Blob storage",
+    "findings": [
+      {
+        "de": "Blob Storage",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/common/storage-account-create",
+        "quote": "Blob Storage | Zugriffsebene | Erforderlich | Mit Blobzugriffsebenen können Sie Blobdaten basierend auf der Nutzung auf die kostengünstigste Weise speichern.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Performance",
+    "findings": [
+      {
+        "de": "Leistung",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/common/storage-account-create",
+        "quote": "Instanzendetails | Leistung | Erforderlich | Wählen Sie **Standard** performance for general-purpose v2 storage accounts (default)",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Standard",
+    "findings": [
+      {
+        "de": "Standard",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/common/storage-account-create",
+        "quote": "Wählen Sie **Standard** performance for general-purpose v2 storage accounts (default)",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Redundancy",
+    "findings": [
+      {
+        "de": "Redundanz",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/common/storage-account-create",
+        "quote": "Instanzendetails | Redundanz | Erforderlich | Wählen Sie die gewünschte Redundanzkonfiguration aus.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "LRS",
+    "findings": [
+      {
+        "de": "LRS",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/common/storage-account-create",
+        "quote": "Standard, Universell V2 | LRS / GRS / RA-GRS / ZRS / GZRS / RA-GZRS | StorageV2",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Abbreviation, unchanged."
+  },
+  {
+    "en": "Advanced",
+    "findings": [
+      {
+        "de": "Erweitert",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/common/storage-account-create",
+        "quote": "Registerkarte „Erweitert“",
+        "sourceRank": 3
+      },
+      {
+        "de": "Erweitert",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/storage-quickstart-blobs-portal",
+        "quote": "Optional kannst du den **Abschnitt Erweitert** erweitern, um weitere Einstellungen für die Upload-Operation zu konfigurieren.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "On the same page the Upload pane's 'Advanced' section is also Erweitert."
+  },
+  {
+    "en": "Data Lake Storage",
+    "findings": [
+      {
+        "de": "Data Lake Storage",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/common/storage-account-create",
+        "quote": "Data Lake Storage | Aktivieren Sie hierarchische Namespace | Optional",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Section name stays English."
+  },
+  {
+    "en": "Enable hierarchical namespace",
+    "findings": [
+      {
+        "de": "Aktivieren Sie hierarchische Namespace",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/common/storage-account-create",
+        "quote": "Data Lake Storage | Aktivieren Sie hierarchische Namespace | Optional | Um dieses Speicherkonto für Azure Data Lake Storage Workloads zu verwenden, konfigurieren Sie einen hierarchischen Namespace.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Table cell as printed (grammatically odd; it is Microsoft's text)."
+  },
+  {
+    "en": "Hierarchical namespace",
+    "findings": [
+      {
+        "de": "hierarchischer Namespace",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/common/storage-account-create",
+        "quote": "konfigurieren Sie einen hierarchischen Namespace.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Concept term in running text."
+  },
+  {
+    "en": "Access tier",
+    "findings": [
+      {
+        "de": "Zugriffsebene",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/common/storage-account-create",
+        "quote": "Blob Storage | Zugriffsebene | Erforderlich",
+        "sourceRank": 3
+      },
+      {
+        "de": "Zugriffsebene",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/access-tiers-online-manage",
+        "quote": "Legen Sie die **Zugriffsebene** auf der Registerkarte **Erweitert** unter **Blob Storage** auf *Heiß*, *Cool* oder *Kalt* fest.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Zugriffsstufe (Azure Files share)",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/files/create-classic-file-share",
+        "quote": "**Zugriffsstufe**: Die Zugriffsstufe der Dateifreigabe.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Conflict: blob access tier is 'Zugriffsebene'; the classic-file-share page calls the share's field 'Zugriffsstufe'."
+  },
+  {
+    "en": "Access tiers",
+    "findings": [
+      {
+        "de": "Zugriffsebenen",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/common/storage-account-create",
+        "quote": "Zugriffsebenen „Heiß“, „Kalt“ und „Archiv“ für Blobdaten",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Link title in running text. Concept term."
+  },
+  {
+    "en": "Hot",
+    "findings": [
+      {
+        "de": "Heiß",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/access-tiers-online-manage",
+        "quote": "Legen Sie die **Zugriffsebene** auf der Registerkarte **Erweitert** unter **Blob Storage** auf *Heiß*, *Cool* oder *Kalt* fest. Die Standardeinstellung ist *Heiß*.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Same page also prints the English 'Hot (abgeleitet)' (see 'Hot (inferred)')."
+  },
+  {
+    "en": "Cool",
+    "findings": [
+      {
+        "de": "Cool",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/access-tiers-online-manage",
+        "quote": "Legen Sie die **Zugriffsebene** auf der Registerkarte **Erweitert** unter **Blob Storage** auf *Heiß*, *Cool* oder *Kalt* fest.",
+        "sourceRank": 3
+      },
+      {
+        "de": "kalte Ebene",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/common/storage-account-create",
+        "quote": "Wählen Sie die kalte Zugriffsebene für Daten aus, auf die selten zugegriffen wird.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Conflict: Microsoft's German keeps 'Cool' for the tier name in the portal steps but also uses 'kalt/Kalt' for the same tier in prose; 'Cold' is a separate fourth tier ('Cold'). Don't pick."
+  },
+  {
+    "en": "Archive",
+    "findings": [
+      {
+        "de": "Archiv",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/access-tiers-online-manage",
+        "quote": "Sie können ein Blob auf der heißen Ebene, der kalten Ebene, der Ebene „Cold“ oder der Archivebene erstellen.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Concept wording; the portal drop-down label itself for Archive is not quoted on the fetched pages."
+  },
+  {
+    "en": "Hot (inferred)",
+    "findings": [
+      {
+        "de": "Hot (abgeleitet)",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/access-tiers-online-manage",
+        "quote": "zeigt das Azure Portal die Zugriffsstufe als **Hot (abgeleitet)**, **Cool (abgeleitet)** oder **Cold (abgeleitet)** an.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Page keeps Hot/Cool/Cold in English here and translates only 'inferred'."
+  },
+  {
+    "en": "Data storage",
+    "findings": [
+      {
+        "de": "Datenspeicher",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/storage-quickstart-blobs-portal",
+        "quote": "Scrollen Sie im linken Menü für das Speicherkonto zum Abschnitt \" **Datenspeicher** \", und wählen Sie dann **\"Container\"** aus.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Containers",
+    "findings": [
+      {
+        "de": "Container",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/storage-quickstart-blobs-portal",
+        "quote": "Scrollen Sie im linken Menü für das Speicherkonto zum Abschnitt \" **Datenspeicher** \", und wählen Sie dann **\"Container\"** aus.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "+ Container",
+    "findings": [
+      {
+        "de": "+ Container",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/storage-quickstart-blobs-portal",
+        "quote": "Wählen Sie die Schaltfläche **+ Container**.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Private (no anonymous access)",
+    "findings": [
+      {
+        "de": "Privat (kein anonymer Zugriff)",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/storage-quickstart-blobs-portal",
+        "quote": "Die Standardebene ist **\"Privat\" (kein anonymer Zugriff).**",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Upload",
+    "findings": [
+      {
+        "de": "Hochladen",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/storage-quickstart-blobs-portal",
+        "quote": "Wählen Sie die Schaltfläche **Hochladen** aus, um das Blob hochzuladen.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Block blob",
+    "findings": [
+      {
+        "de": "Blockblob",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/storage-quickstart-blobs-portal",
+        "quote": "## Hochladen eines Blockblobs",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Heading text, not a UI label; the page also writes 'Block-BLOB' in running text."
+  },
+  {
+    "en": "block blob",
+    "findings": [
+      {
+        "de": "Blockblob",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/storage-quickstart-blobs-portal",
+        "quote": "Blockblobs bestehen aus Datenblöcken, die zusammengefügt wurden, um ein Blob zu erstellen.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Concept term."
+  },
+  {
+    "en": "Change tier",
+    "findings": [
+      {
+        "de": "Ebene ändern",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/access-tiers-online-manage",
+        "quote": "Wählen Sie das Blob und dann die Schaltfläche **Ebene ändern** aus.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Save",
+    "findings": [
+      {
+        "de": "Speichern",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/access-tiers-online-manage",
+        "quote": "Wählen Sie die Schaltfläche **Speichern** aus.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Classic file shares",
+    "findings": [
+      {
+        "de": "Klassische Dateifreigaben",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/files/create-classic-file-share",
+        "quote": "Wählen Sie im Menü \"Dienst\" unter **\"Datenspeicher** **\" die Option \"Klassische Dateifreigaben**\" aus.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "+ Classic file share",
+    "findings": [
+      {
+        "de": "+ Classic-Dateifreigabe",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/files/create-classic-file-share",
+        "quote": "Wählen Sie **+ Classic-Dateifreigabe** aus.",
+        "sourceRank": 3
+      },
+      {
+        "de": "+ Erstellen (storage account list)",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/files/create-classic-file-share",
+        "quote": "Wählen Sie **+ Erstellen**, um die Seite **Speicherkonto erstellen** zu öffnen.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Page headline for the pane is 'Neue klassische Dateifreigabe'."
+  },
+  {
+    "en": "Transaction optimized",
+    "findings": [
+      {
+        "de": "Transaktionsoptimiert",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/files/create-classic-file-share",
+        "quote": "Die Standardeinstellung ist **Transaktionsoptimiert**.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Backup",
+    "findings": [
+      {
+        "de": "Backup",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/files/create-classic-file-share",
+        "quote": "Wählen Sie den **Reiter Backup** aus.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Tab name stays English."
+  },
+  {
+    "en": "Enable backup",
+    "findings": [
+      {
+        "de": "Backup aktivieren",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/files/create-classic-file-share",
+        "quote": "Um es zu deaktivieren, entfernen Sie **Backup aktivieren**.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Clear Enable backup",
+    "findings": [
+      {
+        "de": "Backup aktivieren",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/files/create-classic-file-share",
+        "quote": "Um es zu deaktivieren, entfernen Sie **Backup aktivieren**.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "The page says 'entfernen Sie' for 'clear'; the label is Backup aktivieren."
+  },
+  {
+    "en": "Review + create",
+    "findings": [
+      {
+        "de": "Überprüfen + erstellen",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/common/storage-account-create",
+        "quote": "Sie können **Überprüfen + erstellen** auswählen, um die Standardoptionen zu übernehmen und mit der Überprüfung und Erstellung des Kontos fortzufahren.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Überprüfen und erstellen",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/files/create-classic-file-share",
+        "quote": "Klicken Sie auf **Überprüfen und erstellen** und dann auf **Erstellen**.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Überprüfen und erstellen",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/access-tiers-online-manage",
+        "quote": "Wählen Sie **Überprüfen und erstellen** aus, um die Einstellungen zu überprüfen und das Speicherkonto zu erstellen.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Conflict: '+' vs 'und' between pages (and within the classic-file-share page, which also has the heading 'Bewerten + erstellen')."
+  },
+  {
+    "en": "Go to resource",
+    "findings": [
+      {
+        "de": "zu Ressource wechseln",
+        "url": "https://learn.microsoft.com/de-de/azure/azure-resource-manager/templates/quickstart-create-templates-use-the-portal",
+        "quote": "wählen Sie **zu Ressource wechseln** aus, um das Speicherkonto anzuzeigen.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Not on the cited storage pages; from a generic portal quickstart."
+  },
+  {
+    "en": "Storage browser",
+    "findings": [
+      {
+        "de": "Speicherbrowser",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/tables/table-storage-quickstart-portal",
+        "quote": "Wählen Sie im linken Navigationsbereich den **Speicherbrowser** aus.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Tables",
+    "findings": [
+      {
+        "de": "Tabellen",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/tables/table-storage-quickstart-portal",
+        "quote": "Wählen Sie in der Struktur des Speicherbrowsers **\"Tabellen\" aus**.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Add table",
+    "findings": [
+      {
+        "de": "Tabelle hinzufügen",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/tables/table-storage-quickstart-portal",
+        "quote": "Wählen Sie die Schaltfläche \" **Tabelle hinzufügen** \" aus, um eine neue Tabelle hinzuzufügen.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Ok",
+    "findings": [
+      {
+        "de": "OK",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/tables/table-storage-quickstart-portal",
+        "quote": "Wählen Sie **\"OK\"** aus, um die neue Tabelle zu erstellen.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Add entity",
+    "findings": [
+      {
+        "de": "Entität hinzufügen",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/tables/table-storage-quickstart-portal",
+        "quote": "Wählen Sie die Schaltfläche \" **Entität hinzufügen** \" aus, um eine neue Entität hinzuzufügen.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Dialog is also 'Entität hinzufügen'."
+  },
+  {
+    "en": "Partition key plus row key",
+    "findings": [
+      {
+        "de": "Partitionsschlüssel und Zeilenschlüssel",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/tables/table-storage-quickstart-portal",
+        "quote": "Geben Sie im Dialogfeld **Entität hinzufügen** einen Partitionsschlüssel und einen Zeilenschlüssel an, und fügen Sie dann weitere Eigenschaften für Daten hinzu",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Not bold in the source; concept wording."
+  },
+  {
+    "en": "Resource groups",
+    "findings": [
+      {
+        "de": "Ressourcengruppen",
+        "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/single-database-create-quickstart?view=azuresql",
+        "quote": "Suchen Sie im Portal nach **Ressourcengruppen**, und wählen Sie die Option aus.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Ressourcengruppe",
+        "url": "https://learn.microsoft.com/de-de/azure/azure-resource-manager/templates/quickstart-create-templates-use-the-portal",
+        "quote": "Wählen Sie im Azure-Portals im linken Menü **Ressourcengruppe**.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Conflict: plural vs singular for the left-menu entry/search result."
+  },
+  {
+    "en": "Delete resource group",
+    "findings": [
+      {
+        "de": "Ressourcengruppe löschen",
+        "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/single-database-create-quickstart?view=azuresql",
+        "quote": "Wählen Sie auf der Ressourcengruppenseite die Option **Ressourcengruppe löschen** aus.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Ressourcengruppe löschen",
+        "url": "https://learn.microsoft.com/de-de/azure/azure-resource-manager/templates/quickstart-create-templates-use-the-portal",
+        "quote": "Klicken Sie im oberen Menü auf **Ressourcengruppe löschen**.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Delete",
+    "findings": [
+      {
+        "de": "Löschen",
+        "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/single-database-create-quickstart?view=azuresql",
+        "quote": "und wählen Sie anschließend **Löschen** aus.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Löschen",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/storage-quickstart-blobs-portal",
+        "quote": "Wählen Sie die Schaltfläche **\"Löschen** \" aus, um die ausgewählten BLOBs zu löschen.",
+        "sourceRank": 3
+      }
+    ]
+  }
+]

@@ -1,0 +1,155 @@
+export const meta = {
+  id: 'azure-sql',
+  title: 'Eine Azure SQL-Datenbank erstellen und abfragen',
+  summary: 'Erstelle eine Azure SQL-Datenbank im kostenlosen Angebot für Brightspoke, öffne den Abfrage-Editor im Azure-Portal, lege zwei kleine Tabellen an und führe SELECT-, JOIN- und TOP-Abfragen in T-SQL aus.',
+  updated: '2026-11-29',
+  groups: ['2.1', '2.2'],
+  minutes: 35,
+  needs: 'Ein Azure-Abonnement, in dem du Ressourcen erstellen kannst (das kostenlose Angebot gibt es bei den meisten Abonnementtypen, aber nicht bei Azure for Students Starter), und einen Browser. Du musst keine Software installieren.',
+  cost: 'Kostenlos mit dem kostenlosen Angebot für Azure SQL-Datenbank: Du erhältst jeden Monat 100.000 vCore-Sekunden Rechenleistung, 32 GB Daten und 32 GB Sicherungsspeicher pro Datenbank, solange dein Abonnement besteht. Microsoft Learn beschreibt das Angebot als ohne SLA.',
+  stayCheap: 'Wähle die Option „Automatisches Anhalten der Datenbank bis zum nächsten Monat“ (Auto-pause the database until next month), wenn das Portal fragt, was beim Erreichen der kostenlosen Grenze geschehen soll, damit du nie Mehrkosten zahlst. Trenne die Verbindung zum Abfrage-Editor oder schließe ihn, wenn du fertig bist, denn offene Verbindungen können verhindern, dass die Datenbank automatisch angehalten wird, und verbrauchen dann weiter kostenlose Sekunden. Räume danach auf.',
+  steps: [
+    'Die kostenlose Datenbank erstellen',
+    'Den Abfrage-Editor öffnen und anmelden',
+    'Die Tabellen stations und rides erstellen',
+    'Die Tabellen füllen',
+    'Die Daten mit SELECT lesen',
+    'Die beiden Tabellen verknüpfen',
+    'Den T-SQL-Dialekt mit TOP ausprobieren',
+    'Die Ressourcengruppe löschen',
+  ],
+  links: [
+    { title: 'Kostenloses Angebot für Azure SQL-Datenbank', url: 'https://learn.microsoft.com/de-de/azure/azure-sql/database/free-tier?view=azuresql' },
+    { title: 'Abfrage-Editor im Azure-Portal für Azure SQL-Datenbank', url: 'https://learn.microsoft.com/de-de/azure/azure-sql/database/query-editor?view=azuresql' },
+    { title: 'Learn: Azure SQL-Dienste und -Funktionen beschreiben', url: 'https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql' },
+  ],
+}
+
+## Bevor du anfängst
+
+- Priya Nair, Database Administrator bei Brightspoke, möchte eine neue Cloud-Datenbank für Stationen und Fahrten, bei der keine Server gepatcht werden müssen. Das ist **Azure SQL-Datenbank**, die PaaS-Variante aus Lektion [2.2](/learn/2.2).
+- Du nutzt das **kostenlose Angebot**. Laut Microsoft ist es für neue Entwicklungs- und Proof-of-Concept-Datenbanken gedacht, du kannst also keine bestehende Datenbank darauf umstellen. Das Kontingent wird jeden Kalendermonat zurückgesetzt.
+- Eine Datenbank im kostenlosen Angebot **hält sich nach 15 Minuten ohne Nutzung selbst an**. Die erste Verbindung nach einer Pause kann etwa eine Minute dauern, bis die Datenbank aufwacht. Das ist normal.
+- Alles kommt in eine neue Ressourcengruppe, `brightspoke-sql-rg`, damit das Aufräumen eine einzige Aktion ist.
+
+## Schritte
+
+### Die kostenlose Datenbank erstellen
+
+1. Melde dich im Azure-Portal an und öffne den Azure SQL hub unter `aka.ms/azuresqlhub`.
+2. Wähle im Bereich **Datenbank erstellen** (Create a database) die Option **Kostenlos starten** (Start free).
+3. Wähle auf der Registerkarte **Grundlagen** (Basics) neben **Ressourcengruppe** (Resource group) die Option **Neu erstellen** (Create new) und nenne sie `brightspoke-sql-rg`.
+4. Behalte unter **Datenbankdetails** (Database details) den vorgeschlagenen **Datenbanknamen** (Database name) bei oder verwende `brightspoke-db`. Erstelle für **Server** einen neuen **logischen Server** (die Verwaltungseinheit deiner Datenbanken). Gib ihm einen global eindeutigen Namen, etwa `brightspoke-sql-` plus deine Initialen und ein paar Ziffern, wähle eine Region in deiner Nähe und lege eine Administratoranmeldung mit einem starken Kennwort fest. Notiere beides.
+5. Prüfe, ob die **Kostenübersicht** (Cost summary) geschätzte Kosten von 0 pro Monat zeigt. Behalte das Standardverhalten bei, die Datenbank anzuhalten, wenn die kostenlose Grenze erreicht ist.
+6. Wähle **Überprüfen + erstellen** (Review + create) und dann **Erstellen** (Create). Wenn die Bereitstellung abgeschlossen ist, wähle **Zu Ressource wechseln** (Go to resource).
+
+### Den Abfrage-Editor öffnen und anmelden
+
+Wähle im linken Menü der Datenbank **Abfrage-Editor** (Query editor). Wähle **SQL-Authentifizierung** (SQL authentication), gib deine Administratoranmeldung und dein Kennwort ein und wähle **OK**.
+
+Wenn der Editor meldet, dass dein Computer den Server nicht erreichen darf, füge deine öffentliche IP-Adresse zu den Firewallregeln des Servers hinzu, wie die Seite zum Abfrage-Editor auf Microsoft Learn erklärt, und versuche es erneut. Wenn er meldet, dass die Datenbank nicht verfügbar ist, ist sie angehalten: Wähle die Anmeldeoption noch einmal, warte etwa eine Minute und aktualisiere die Seite.
+
+### Die Tabellen stations und rides erstellen
+
+Der Editor zeigt nur das Ergebnis der **letzten** SQL-Anweisung an, wenn du mehrere auf einmal ausführst. Führe deshalb jeden Block unten einzeln aus. Füge den ersten Block ein und wähle **Ausführen** (Run):
+
+```sql
+CREATE TABLE stations (
+  station_id INT           NOT NULL PRIMARY KEY,
+  name       NVARCHAR(60)  NOT NULL,
+  district   NVARCHAR(40)  NOT NULL,
+  capacity   INT           NOT NULL
+);
+```
+
+Ersetze ihn dann durch den zweiten Block und führe ihn aus:
+
+```sql
+CREATE TABLE rides (
+  ride_id          INT           NOT NULL PRIMARY KEY,
+  start_station_id INT           NOT NULL REFERENCES stations (station_id),
+  distance_km      DECIMAL(5,2)  NOT NULL
+);
+```
+
+Die Teile `PRIMARY KEY` und `REFERENCES` sind die Schlüssel aus Lektion [2.1](/learn/2.1): Jede Zeile erhält eine eindeutige Nummer, und jede Fahrt verweist auf eine vorhandene Station.
+
+### Die Tabellen füllen
+
+Führe diesen Block aus, um die acht Stationen von Brightspoke hinzuzufügen:
+
+```sql
+INSERT INTO stations (station_id, name, district, capacity) VALUES
+  (1, 'Harbour Square',  'Harbourside', 24),
+  (2, 'Old Mill Lane',   'Millbrook',   16),
+  (3, 'Central Station', 'City Centre', 30),
+  (4, 'University Gate', 'Northfield',  20),
+  (5, 'Riverside Park',  'Harbourside', 18),
+  (6, 'Market Hall',     'City Centre', 22),
+  (7, 'Hilltop Library', 'Northfield',  12),
+  (8, 'Ferry Pier',      'Harbourside', 14);
+```
+
+Füge dann sechs Fahrten hinzu. Die Stationen 1 und 6 haben absichtlich keine Fahrten:
+
+```sql
+INSERT INTO rides (ride_id, start_station_id, distance_km) VALUES
+  (1, 4, 4.25),
+  (2, 7, 7.00),
+  (3, 2, 9.75),
+  (4, 5, 3.75),
+  (5, 8, 6.50),
+  (6, 3, 9.25);
+```
+
+### Die Daten mit SELECT lesen
+
+```sql
+SELECT name, district, capacity
+FROM stations
+WHERE district = 'Harbourside'
+ORDER BY name;
+```
+
+Du solltest die drei Stationen in Harbourside sehen. Ändere die Zeile mit `WHERE` zum Beispiel in `capacity >= 20` und führe die Abfrage noch einmal aus.
+
+### Die beiden Tabellen verknüpfen
+
+Eine **Verknüpfung (Join)** kombiniert Zeilen aus zwei Tabellen über den passenden Schlüssel. Führe aus:
+
+```sql
+SELECT s.name, r.ride_id, r.distance_km
+FROM rides AS r
+JOIN stations AS s ON s.station_id = r.start_station_id
+ORDER BY r.ride_id;
+```
+
+Jede Fahrt zeigt jetzt den Namen der Station statt einer bloßen Nummer. Ändere `JOIN` in `RIGHT JOIN` und führe die Abfrage noch einmal aus: Harbour Square und Market Hall erscheinen jetzt mit leeren Fahrtspalten, weil die rechte Tabelle (stations) jede ihrer Zeilen behält.
+
+### Den T-SQL-Dialekt mit TOP ausprobieren
+
+Azure SQL spricht **T-SQL**. Wo PostgreSQL `LIMIT 3` schreibt, schreibt T-SQL `TOP 3`:
+
+```sql
+SELECT TOP 3 ride_id, distance_km
+FROM rides
+ORDER BY distance_km DESC;
+```
+
+Das ist der Dialektpunkt aus Lektion 2.1: Die Kernanweisungen gleichen sich in allen Datenbanken, die Details unterscheiden sich. Führe dieselbe Abfrage mit `TOP 3` in der [SQL-Spielwiese](/explore/sql) aus, und sie schlägt fehl, weil diese Spielwiese PostgreSQL ausführt.
+
+## Was das für die Prüfung zeigt
+
+- **Azure SQL-Datenbank ist PaaS.** Du hast eine Datenbank erstellt, ohne etwas zu installieren oder zu patchen, wie Lektion [2.2](/learn/2.2) beschreibt. Der logische Server ist nur die Verwaltungseinheit.
+- **Relational heißt Tabellen, Schlüssel und Verknüpfungen.** Die Schritte mit `PRIMARY KEY`, `REFERENCES` und `JOIN` zeigen die Ideen aus Lektion [2.1](/learn/2.1).
+- **SQL-Anweisungen gehören zu Gruppen.** `CREATE TABLE` legt die Struktur fest (DDL), `INSERT` ändert Daten (DML) und `SELECT` liest sie.
+- **T-SQL ist der Dialekt von SQL Server**, und Azure SQL-Datenbank, die verwaltete Instanz und SQL Server auf einem virtuellen Computer verwenden ihn alle.
+- **Serverlose Computeebenen werden bei Leerlauf angehalten.** Deine kostenlose Datenbank hat das nach 15 Minuten getan. Lektion 2.2 behandelt die serverlose Computeebene einer Einzeldatenbank.
+
+## Aufräumen
+
+### Die Ressourcengruppe löschen
+
+Trenne die Verbindung zum Abfrage-Editor und schließe ihn. Suche im Azure-Portal nach **Ressourcengruppen** (Resource groups), öffne `brightspoke-sql-rg` und wähle **Ressourcengruppe löschen** (Delete resource group). Gib zur Bestätigung den Namen der Gruppe ein und wähle **Löschen** (Delete). Damit werden die Datenbank und der logische Server entfernt.
+
+Das kostenlose Kontingent gehört zu deinem Abonnement und nicht zu dieser Datenbank, du verlierst durch das Löschen also nichts. Prüfe einige Minuten später unter **Ressourcengruppen** (Resource groups), ob sie verschwunden ist.

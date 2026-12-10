@@ -1,0 +1,252 @@
+[
+  {
+    "en": "Microsoft Fabric",
+    "de": "Microsoft Fabric",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Azure Event Hubs",
+    "de": "Azure Event Hubs",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Power BI",
+    "de": "Power BI",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Eventstream",
+    "de": "Eventstream",
+    "rule": "keep-en",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Eventhouse",
+    "de": "Eventhouse",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Lakehouse",
+    "de": "Lakehouse",
+    "rule": "keep-en",
+    "article": "das",
+    "avoid": [
+      "Seehaus",
+      "Seehäuser"
+    ],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Real-Time Intelligence",
+    "de": "Real-Time Intelligence",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": "Training module titles translate it as \"Echtzeitintelligenz\".",
+    "kind": "product"
+  },
+  {
+    "en": "Real-Time hub",
+    "de": "Echtzeit-Hub",
+    "rule": "both",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "database",
+    "de": "Datenbank",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "table",
+    "de": "Tabelle",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "query",
+    "de": "Abfrage",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "Structured Query Language (SQL)",
+    "de": "SQL (Structured Query Language)",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "Software as a service (SaaS)",
+    "de": "SaaS (Software-as-a-Service)",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "data ingestion",
+    "de": "Datenerfassung",
+    "rule": "official",
+    "article": "die",
+    "avoid": [
+      "Dateningestion"
+    ],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "stream processing",
+    "de": "Streamverarbeitung",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "streaming data",
+    "de": "Streamingdaten",
+    "rule": "official",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "event",
+    "de": "Ereignis",
+    "rule": "official",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "report",
+    "de": "Bericht",
+    "rule": "official",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "workspace",
+    "de": "Arbeitsbereich",
+    "rule": "official",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "capacity",
+    "de": "Kapazität",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "exam",
+    "de": "Prüfung",
+    "rule": "official",
+    "article": "die",
+    "avoid": [
+      "Examen"
+    ],
+    "note": null,
+    "kind": "exam-term"
+  },
+  {
+    "en": "bike (Brightspoke e-bike)",
+    "de": "E-Bike",
+    "rule": "official",
+    "article": "das",
+    "avoid": [],
+    "note": "Brightspoke rents e-bikes: \"E-Bike\", plural \"E-Bikes\"; \"Rad\" where it reads better. Not \"Bike\" alone. The table name `bikes` stays.",
+    "kind": "ui"
+  },
+  {
+    "en": "item (Cosmos DB item, Fabric item)",
+    "de": "Element",
+    "rule": "official",
+    "article": "das",
+    "avoid": [],
+    "note": "Plural \"Elemente\". A Cosmos DB item and a Fabric item (lakehouse, warehouse …) are both \"Element\". Not \"Artikel\" or \"Gegenstand\".",
+    "kind": "concept"
+  },
+  {
+    "en": "Kusto Query Language (KQL)",
+    "de": "Kusto Query Language (KQL)",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": "\"die KQL-Datenbank\", \"das KQL-Abfrageset\".",
+    "kind": "concept"
+  },
+  {
+    "en": "publish",
+    "de": "veröffentlichen",
+    "rule": "official",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "app (Power BI app)",
+    "de": "App",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": "The docs now say \"Arbeitsbereichs-App\"; the DP-900 module says \"App\".",
+    "kind": "feature"
+  },
+  {
+    "en": "sink (stream processing)",
+    "de": "Senke",
+    "rule": "both",
+    "article": "die",
+    "avoid": [],
+    "note": "Plural \"Senken\". Not \"Sink\" alone; first use \"Senke (Sink)\". The module also says \"Ausgabeziel\".",
+    "kind": "concept"
+  }
+]

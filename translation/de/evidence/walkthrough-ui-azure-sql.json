@@ -1,0 +1,333 @@
+[
+  {
+    "en": "Basics",
+    "findings": [
+      {
+        "de": "Grundlagen",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/common/storage-account-create",
+        "quote": "Registerkarte „Grundlagen“",
+        "sourceRank": 3
+      },
+      {
+        "de": "Grundlagen",
+        "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/free-tier?view=azuresql",
+        "quote": "Auf der Registerkarte \"**Grundlagen**\":",
+        "sourceRank": 3
+      },
+      {
+        "de": "Grundeinstellungen",
+        "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/single-database-create-quickstart?view=azuresql",
+        "quote": "Wählen Sie auf der Registerkarte **Grundeinstellungen** des Formulars **SQL-Datenbank erstellen** unter **Projektdetails** das gewünschte **Abonnement** für Azure aus.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Conflict: the cited free-tier page and the storage page say Grundlagen; the single-database quickstart says Grundeinstellungen (its image alt text says Allgemein)."
+  },
+  {
+    "en": "Create a database",
+    "findings": [
+      {
+        "de": "Datenbank erstellen",
+        "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/free-tier?view=azuresql",
+        "quote": "Wählen Sie im Bereich **\"Datenbank erstellen**\" die Option **\"Kostenlos starten**\" aus.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Start free",
+    "findings": [
+      {
+        "de": "Kostenlos starten",
+        "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/free-tier?view=azuresql",
+        "quote": "Wählen Sie im Bereich **\"Datenbank erstellen**\" die Option **\"Kostenlos starten**\" aus.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Start (kostenloser Link)",
+        "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/free-tier?view=azuresql",
+        "quote": "Wählen Sie im Bereich **\"Datenbank erstellen** \" den **kostenlosen Link \"Start\"** aus.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Conflict inside the same page: the Tip says kostenlosen Link \"Start\", the steps say Kostenlos starten. Steps wording is the fuller one but I don't pick."
+  },
+  {
+    "en": "Resource group",
+    "findings": [
+      {
+        "de": "Ressourcengruppe",
+        "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/free-tier?view=azuresql",
+        "quote": "Eine vorhandene **Ressourcengruppe** ist bereits ausgewählt.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Create new",
+    "findings": [
+      {
+        "de": "Neu erstellen",
+        "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/single-database-create-quickstart?view=azuresql",
+        "quote": "Wählen Sie bei **Ressourcengruppe** die Option **Neu erstellen** aus, geben Sie *myResourceGroup* ein, und wählen Sie **OK** aus.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "The free-tier page does not show this button; the quickstart does."
+  },
+  {
+    "en": "Database details",
+    "findings": [
+      {
+        "de": "Datenbankdetails",
+        "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/free-tier?view=azuresql",
+        "quote": "Unter **Datenbankdetails**:",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Database name",
+    "findings": [
+      {
+        "de": "Datenbankname",
+        "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/free-tier?view=azuresql",
+        "quote": "Verwenden Sie den automatisch erstellten eindeutigen **Datenbanknamen** oder geben Sie einen neuen Namen an.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Datenbankname",
+        "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/single-database-create-quickstart?view=azuresql",
+        "quote": "Geben Sie für **Datenbankname** den Namen *mySampleDatabase* ein.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Server",
+    "findings": [
+      {
+        "de": "Server",
+        "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/single-database-create-quickstart?view=azuresql",
+        "quote": "Wählen Sie unter **Server** die Option **Neu erstellen** aus, und füllen Sie das Formular **Neuer Server** mit den folgenden Werten aus:",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "logical server",
+    "findings": [
+      {
+        "de": "logischer Server",
+        "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/free-tier?view=azuresql",
+        "quote": "Ein vorhandener logischer **Server** ist bereits ausgewählt.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Concept term in running text; the field is Server."
+  },
+  {
+    "en": "Cost summary",
+    "findings": [
+      {
+        "de": "Kostenübersicht",
+        "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/free-tier?view=azuresql",
+        "quote": "Die **Kostenübersicht** auf der rechten Seite zeigt **geschätzte Kosten pro Monat** von null.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Review + create",
+    "findings": [
+      {
+        "de": "Überprüfen + erstellen",
+        "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/free-tier?view=azuresql",
+        "quote": "Klicken Sie auf **Überprüfen + erstellen**.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Überprüfen + erstellen",
+        "url": "https://learn.microsoft.com/de-de/azure/azure-resource-manager/templates/quickstart-create-templates-use-the-portal",
+        "quote": "wählen Sie **Überprüfen + erstellen** aus.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Überprüfen + erstellen",
+        "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/single-database-create-quickstart?view=azuresql",
+        "quote": "Klicken Sie auf **Überprüfen + erstellen**.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Überprüfen und erstellen",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/access-tiers-online-manage",
+        "quote": "Wählen Sie **Überprüfen und erstellen** aus, um die Einstellungen zu überprüfen und das Speicherkonto zu erstellen.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Conflict: three pages (incl. the cited free-tier page) use 'Überprüfen + erstellen'; the storage access-tier page uses 'Überprüfen und erstellen'."
+  },
+  {
+    "en": "Create",
+    "findings": [
+      {
+        "de": "Erstellen",
+        "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/free-tier?view=azuresql",
+        "quote": "Überprüfen Sie die Angaben, und wählen Sie **Erstellen** aus.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Go to resource",
+    "findings": [
+      {
+        "de": "zu Ressource wechseln",
+        "url": "https://learn.microsoft.com/de-de/azure/azure-resource-manager/templates/quickstart-create-templates-use-the-portal",
+        "quote": "wählen Sie **zu Ressource wechseln** aus, um das Speicherkonto anzuzeigen.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Not on the cited Azure SQL pages; found on a generic portal quickstart (lower-case 'zu' as printed there). Not SQL-specific."
+  },
+  {
+    "en": "SQL authentication",
+    "findings": [
+      {
+        "de": "SQL-Authentifizierung",
+        "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/query-editor?view=azuresql",
+        "quote": "Um die **SQL-Authentifizierung** zum Herstellen einer Verbindung mit einer Azure SQL-Datenbank über den Abfrage-Editor zu verwenden",
+        "sourceRank": 3
+      },
+      {
+        "de": "SQL-Authentifizierung verwenden",
+        "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/single-database-create-quickstart?view=azuresql",
+        "quote": "**Authentifizierungsmethode:** Wählen Sie **SQL-Authentifizierung verwenden** aus.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "The query-editor page names the method 'SQL-Authentifizierung'; the quickstart also shows a field value 'SQL-Authentifizierung verwenden' (server creation). The login screen has a different label in the quickstart: 'SQL Server-Authentifizierungsserver'."
+  },
+  {
+    "en": "OK",
+    "findings": [
+      {
+        "de": "OK",
+        "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/query-editor?view=azuresql",
+        "quote": "Geben Sie Ihren Benutzernamen und Ihr Kennwort ein, und wählen Sie dann **\"OK**\" aus.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Query editor",
+    "findings": [
+      {
+        "de": "Abfrage-Editor",
+        "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/query-editor?view=azuresql",
+        "quote": "Wählen Sie im Ressourcenmenü **den Abfrage-Editor (Vorschau) aus**.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Abfrage-Editor (Vorschau)",
+        "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/single-database-create-quickstart?view=azuresql",
+        "quote": "Wählen Sie im Ressourcenmenü **den Abfrage-Editor (Vorschau) aus**.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Quickstart adds '(Vorschau)'; the query-editor page itself says 'Abfrage-Editor' without it."
+  },
+  {
+    "en": "Run",
+    "findings": [
+      {
+        "de": "Ausführen",
+        "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/single-database-create-quickstart?view=azuresql",
+        "quote": "Klicken Sie auf **Ausführen**, und sehen Sie sich dann die Abfrageergebnisse im Bereich **Ergebnisse** an.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Resource groups",
+    "findings": [
+      {
+        "de": "Ressourcengruppen",
+        "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/single-database-create-quickstart?view=azuresql",
+        "quote": "Suchen Sie im Portal nach **Ressourcengruppen**, und wählen Sie die Option aus.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Another page prints the singular 'Ressourcengruppe' for the left-menu entry (ARM quickstart: 'Wählen Sie im Azure-Portals im linken Menü **Ressourcengruppe**.')."
+  },
+  {
+    "en": "Delete resource group",
+    "findings": [
+      {
+        "de": "Ressourcengruppe löschen",
+        "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/single-database-create-quickstart?view=azuresql",
+        "quote": "Wählen Sie auf der Ressourcengruppenseite die Option **Ressourcengruppe löschen** aus.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Delete",
+    "findings": [
+      {
+        "de": "Löschen",
+        "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/single-database-create-quickstart?view=azuresql",
+        "quote": "Geben Sie unter **Geben Sie den Ressourcengruppennamen ein** den Namen *myResourceGroup* ein, und wählen Sie anschließend **Löschen** aus.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "T-SQL",
+    "findings": [
+      {
+        "de": "T-SQL",
+        "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/query-editor?view=azuresql",
+        "quote": "Der Query-Editor ist ein Werkzeug, um T-SQL-Abfragen im Azure-Portal im Browser gegen die Azure SQL-Datenbank auszuführen.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Product/language name, stays T-SQL (not a UI label)."
+  },
+  {
+    "en": "Azure SQL Database",
+    "findings": [
+      {
+        "de": "Azure SQL-Datenbank",
+        "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/free-tier?view=azuresql",
+        "quote": "Baue und teste relationale und KI-gestützte Anwendungen mit [Azure SQL-Datenbank]",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Product name; the German pages write 'Azure SQL-Datenbank' (also in the portal resource menu: 'Erweitern Sie im Ressourcenmenü **Azure SQL-Datenbank**'). Check against the glossary product ruling."
+  },
+  {
+    "en": "[unbolded] Overview page / Übersicht",
+    "findings": [
+      {
+        "de": "Übersicht",
+        "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/free-tier?view=azuresql",
+        "quote": "Auf der Registerkarte **Übersicht** für die Datenbank wird der Eintrag **Kostenlose monatliche Menge an vCore-Sekunden** angezeigt.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Non-bold UI element, if the walkthrough names it."
+  },
+  {
+    "en": "[unbolded] Auto-pause option at the free limit",
+    "findings": [
+      {
+        "de": "Automatisches Anhalten der Datenbank bis zum nächsten Monat",
+        "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/free-tier?view=azuresql",
+        "quote": "**Automatisches Anhalten der Datenbank bis zum nächsten Monat** stoppt die Gebühren, aber die Datenbank ist nicht zugänglich, bis das Kontingent zu Beginn des nächsten Kalendermonats zurückgesetzt wird.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "The walkthrough's stayCheap quotes the English 'Auto-pause the database until next month'. Not in labels.json as bold."
+  }
+]

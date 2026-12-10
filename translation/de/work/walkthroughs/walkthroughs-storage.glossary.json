@@ -1,0 +1,309 @@
+[
+  {
+    "en": "Azure Storage",
+    "de": "Azure Storage",
+    "rule": "keep-en",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Azure Blob Storage",
+    "de": "Azure Blob Storage",
+    "rule": "keep-en",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Azure Data Lake Storage Gen2",
+    "de": "Azure Data Lake Storage Gen2",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Azure Files",
+    "de": "Azure Files",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [
+      "Azure-Dateien",
+      "Azure Dateispeicher"
+    ],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "data store",
+    "de": "Datenspeicher",
+    "rule": "official",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "table",
+    "de": "Tabelle",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "row",
+    "de": "Zeile",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "column",
+    "de": "Spalte",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "backup",
+    "de": "Sicherung",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "blob",
+    "de": "Blob",
+    "rule": "keep-en",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "block blob",
+    "de": "Blockblob",
+    "rule": "both",
+    "article": "das",
+    "avoid": [
+      "Blockieren von Blobs",
+      "Blobs anfügen"
+    ],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "page blob",
+    "de": "Seitenblob",
+    "rule": "both",
+    "article": "das",
+    "avoid": [
+      "Blockieren von Blobs",
+      "Blobs anfügen"
+    ],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "append blob",
+    "de": "Anfügeblob",
+    "rule": "both",
+    "article": "das",
+    "avoid": [
+      "Blockieren von Blobs",
+      "Blobs anfügen"
+    ],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "container",
+    "de": "Container",
+    "rule": "keep-en",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "storage account",
+    "de": "Speicherkonto",
+    "rule": "official",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "hierarchical namespace",
+    "de": "hierarchischer Namespace",
+    "rule": "official",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "file share",
+    "de": "Dateifreigabe",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "Server Message Block (SMB) / Network File System (NFS)",
+    "de": "Server Message Block (SMB) / Network File System (NFS)",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "partition key",
+    "de": "Partitionsschlüssel",
+    "rule": "official",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "row key",
+    "de": "Zeilenschlüssel",
+    "rule": "official",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "entity",
+    "de": "Entität",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "API",
+    "de": "API",
+    "rule": "keep-en",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "data lake",
+    "de": "Data Lake",
+    "rule": "keep-en",
+    "article": "der",
+    "avoid": [
+      "Datensee",
+      "Datenseen"
+    ],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "card",
+    "de": "Karte",
+    "rule": "both",
+    "article": "die",
+    "avoid": [],
+    "note": "\"Karte\" means both the map and the card visual; the English name settles it.",
+    "kind": "concept"
+  },
+  {
+    "en": "capacity",
+    "de": "Kapazität",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "exam",
+    "de": "Prüfung",
+    "rule": "official",
+    "article": "die",
+    "avoid": [
+      "Examen"
+    ],
+    "note": null,
+    "kind": "exam-term"
+  },
+  {
+    "en": "bike (Brightspoke e-bike)",
+    "de": "E-Bike",
+    "rule": "official",
+    "article": "das",
+    "avoid": [],
+    "note": "Brightspoke rents e-bikes: \"E-Bike\", plural \"E-Bikes\"; \"Rad\" where it reads better. Not \"Bike\" alone. The table name `bikes` stays.",
+    "kind": "ui"
+  },
+  {
+    "en": "locally redundant storage (LRS)",
+    "de": "lokal redundanter Speicher (LRS)",
+    "rule": "official",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "feature"
+  },
+  {
+    "en": "redundancy",
+    "de": "Redundanz",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": "\"Redundanzoption\" for the setting.",
+    "kind": "concept"
+  },
+  {
+    "en": "access control list (ACL)",
+    "de": "Zugriffssteuerungsliste (ACL)",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "media tier (Azure Files)",
+    "de": "Medienebene",
+    "rule": "official",
+    "article": "die",
+    "avoid": [
+      "Medienstufe"
+    ],
+    "note": "\"Medienebene SSD\", \"Medienebene HDD\".",
+    "kind": "concept"
+  },
+  {
+    "en": "app (Power BI app)",
+    "de": "App",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": "The docs now say \"Arbeitsbereichs-App\"; the DP-900 module says \"App\".",
+    "kind": "feature"
+  }
+]

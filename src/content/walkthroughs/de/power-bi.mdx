@@ -1,0 +1,133 @@
+export const meta = {
+  id: 'power-bi',
+  title: 'Dein erster Power BI-Bericht',
+  summary: 'Lade zwei kleine CSV-Dateien von Brightspoke in Power BI Desktop, verbinde sie über eine Beziehung und erstelle eine Karte (card), ein Balkendiagramm und ein Liniendiagramm. Alternativ gehst du im Power BI-Dienst (service) im Browser vor, wenn du keinen Windows-Computer hast.',
+  updated: '2026-11-29',
+  groups: ['4.3'],
+  minutes: 30,
+  needs: 'Entweder einen Windows-Computer für Power BI Desktop (eine kostenlose Anwendung, kein Azure-Abonnement nötig) oder ein Geschäfts-, Schul- oder Unikonto, mit dem du dich im Browser beim Power BI-Dienst anmelden kannst (zum Beispiel auf einem Mac).',
+  cost: 'Power BI Desktop ist kostenlos herunterzuladen und zu nutzen. Die Browser-Variante funktioniert mit einer kostenlosen Power BI-Lizenz (Fabric) im Arbeitsbereich „Mein Arbeitsbereich“. Um einen Bericht mit anderen zu teilen, brauchst du eine Pro- oder Premium Per User-Lizenz, und diese Übung teilt nichts. Wenn du kein Geschäfts-, Schul- oder Unikonto hast, braucht die Microsoft 365-Testversion, auf die Microsoft verweist, eine Kreditkarte und muss vor Ablauf von 30 Tagen gekündigt werden, damit keine Kosten entstehen.',
+  stayCheap: 'Bleibe in Power BI Desktop oder in „Mein Arbeitsbereich“ mit einer kostenlosen Lizenz. Veröffentliche nicht in einem gemeinsam genutzten Arbeitsbereich. Wenn du eine Microsoft 365-Testversion nur für diese Übung startest, kündige sie, wenn du fertig bist.',
+  steps: [
+    'Die beiden CSV-Dateien speichern',
+    'Power BI Desktop installieren und die Dateien laden',
+    'Die beiden Tabellen in Beziehung setzen',
+    'Eine Karte (card) hinzufügen',
+    'Ein Balkendiagramm hinzufügen',
+    'Ein Liniendiagramm hinzufügen',
+    'Optional: den Bericht stattdessen im Browser erstellen',
+    'Entfernen, was du erstellt hast',
+  ],
+  links: [
+    { title: 'Power BI Desktop herunterladen (kostenlos, und seine Anforderungen)', url: 'https://learn.microsoft.com/de-de/power-bi/fundamentals/desktop-get-the-desktop' },
+    { title: 'Power Query-Connector für Text/CSV', url: 'https://learn.microsoft.com/de-de/power-query/connectors/text-csv' },
+    { title: 'Erstellen und Verwalten von Beziehungen in Power BI Desktop', url: 'https://learn.microsoft.com/de-de/power-bi/transform-model/desktop-create-and-manage-relationships' },
+    { title: 'Tutorial: Erste Schritte beim Erstellen im Power BI-Dienst', url: 'https://learn.microsoft.com/de-de/power-bi/fundamentals/service-get-started' },
+    { title: 'Abrufen von Daten aus CSV-Dateien im Power BI-Dienst', url: 'https://learn.microsoft.com/de-de/power-bi/connect-data/service-comma-separated-value-files' },
+    { title: 'Als Einzelperson für Power BI registrieren oder Power BI erwerben', url: 'https://learn.microsoft.com/de-de/power-bi/fundamentals/service-self-service-signup-purchase-for-power-bi' },
+  ],
+}
+
+## Bevor du anfängst
+
+- **Windows-Variante**: Power BI Desktop ist ein kostenloser Download. Die Mindestanforderungen von Microsoft nennen Windows 10 (oder Windows Server 2016) oder neuer, 2 GB Arbeitsspeicher (4 GB oder mehr empfohlen) und einen Bildschirm mit mindestens 1440x900 oder 1600x900. Eine Mac-Version steht nicht in der Liste der Anforderungen.
+- **Browser-Variante**: Der Power BI-Dienst (Power BI service) läuft im Browser auf jedem Computer. Für die Registrierung brauchst du ein **geschäftliches oder schulisches E-Mail-Konto**. Laut Microsoft kannst du private E-Mail-Adressen wie Gmail oder Hotmail nicht direkt verwenden. Mit einer kostenlosen Power BI-Lizenz (Fabric) kannst du Berichte in **Mein Arbeitsbereich** erstellen. Wenn du kein Geschäfts-, Schul- oder Unikonto hast, empfiehlt Microsoft eine Microsoft 365-Testversion, die dir eines erstellt.
+- Mei Lin, Data Analyst bei Brightspoke, möchte einen einseitigen Bericht für den Stadtrat: Gesamtumsatz, Fahrten pro Bezirk und Fahrten pro Tag. Du erstellst eine kleine Version aus 12 Fahrten. Alles hier ist aus Lektion [4.3](/learn/4.3) abgeleitet.
+
+## Schritte
+
+### Die beiden CSV-Dateien speichern
+
+Öffne einen einfachen Texteditor und speichere jeden der folgenden Blöcke als eigene Datei, genau wie geschrieben (die erste Zeile ist die Kopfzeile).
+
+`stations.csv`:
+
+```
+station_id,station_name,district,capacity
+1,Harbour Square,Harbourside,24
+2,Old Mill Lane,Millbrook,16
+3,Central Station,City Centre,30
+4,University Gate,Northfield,20
+5,Riverside Park,Harbourside,18
+6,Market Hall,City Centre,22
+7,Hilltop Library,Northfield,12
+8,Ferry Pier,Harbourside,14
+```
+
+`rides.csv`:
+
+```
+ride_id,ride_date,station_id,distance_km,amount
+1,2026-09-01,4,4.25,3.55
+2,2026-09-01,7,7.00,5.20
+3,2026-09-01,2,9.75,6.85
+4,2026-09-02,5,3.75,3.25
+5,2026-09-02,8,6.50,4.90
+6,2026-09-02,3,9.25,6.55
+7,2026-09-03,6,3.25,2.95
+8,2026-09-03,1,6.00,4.60
+9,2026-09-03,4,8.75,6.25
+10,2026-09-03,7,2.75,2.65
+11,2026-09-04,2,5.50,4.30
+12,2026-09-04,5,8.25,5.95
+```
+
+Hier ist `rides` eine **Faktentabelle** (fact table; eine Zeile pro Fahrt, mit Zahlen) und `stations` eine **Dimensionstabelle** (dimension table; Beschreibungen, nach denen du gruppierst).
+
+### Power BI Desktop installieren und die Dateien laden
+
+Hole dir **Power BI Desktop** aus dem Microsoft Store oder lade das Installationsprogramm aus dem Microsoft Download Center herunter und wähle die 64-Bit-Version. Öffne es.
+
+Wähle **Daten abrufen** (Get data) und dann **Text/CSV**. Wähle `rides.csv`, prüfe die Vorschau und wähle **Laden** (Load). Wiederhole das für `stations.csv`. Beide Tabellen erscheinen nun rechts im Bereich **Daten** (Data).
+
+### Die beiden Tabellen in Beziehung setzen
+
+Möglicherweise hat Power BI die Tabellen schon in Beziehung gesetzt, weil beide eine Spalte `station_id` haben. Prüfe das in der **Modellansicht** (Model view; das Diagrammsymbol am linken Rand). Wenn zwischen `rides` und `stations` keine Linie verläuft, ziehe `station_id` aus `rides` auf `station_id` in `stations`.
+
+Doppelklicke auf die Linie, um die Beziehung zu öffnen. Sie sollte **Viele-zu-Eine (n:1)** (Many to one) lauten, mit der „Viele“-Seite bei `rides`: Jede Station kommt in vielen Fahrten vor, aber jede Fahrt hat genau eine Startstation. Das ist ein winziges **Sternschema** (star schema).
+
+### Eine Karte (card) hinzufügen
+
+Gehe zurück zur **Berichtsansicht** (Report view; das Symbol mit den Balken). Hake im Bereich **Daten** (Data) `amount` in `rides` an. Power BI wählt ein Standard-Visual. Wähle es aus und dann im Bereich **Visualisierungen** (Visualizations) **Karte** (Card). Es sollte **57** anzeigen, die Summe aller 12 Fahrtbeträge. Eine **Karte (card)** zeigt eine wichtige Zahl.
+
+### Ein Balkendiagramm hinzufügen
+
+Klicke auf eine leere Stelle der Zeichenfläche. Hake `district` in `stations` und `ride_id` in `rides` an. Wähle im Bereich **Visualisierungen** (Visualizations) **Gruppiertes Balkendiagramm** (Clustered bar chart). Achte darauf, dass der Wert **Count of ride_id** anzeigt (ändere ihn mit dem Pfeil neben dem Feld im Bereich **X-Achse** (X-axis) vom Standard).
+
+Du solltest vier Balken sehen: Harbourside 4, Northfield 4, City Centre 2 und Millbrook 2. Die Beziehung hat die Arbeit erledigt: Fahrten wurden nach einer Spalte gezählt, die in einer anderen Tabelle liegt.
+
+### Ein Liniendiagramm hinzufügen
+
+Klicke wieder auf eine leere Stelle der Zeichenfläche. Hake `ride_date` und `ride_id` an und wähle dann **Liniendiagramm** (Line chart). Wenn die Achse eine Datumshierarchie (Jahr, Quartal, Monat, Tag) zeigt, stelle sie mit dem Pfeil neben dem Feld auf **ride_date** um. Setze den Wert auf **Count of ride_id**.
+
+Du solltest 3 Fahrten am 1. und 2. September sehen, 4 am 3. September und 2 am 4. September. Eine Linie zeigt die Veränderung über die Zeit.
+
+Klicke auf einen Balken, etwa Harbourside. Die anderen Visuals werden hervorgehoben oder gefiltert, sodass sie dazu passen. Diese Verknüpfung ist eingebaut.
+
+### Optional: den Bericht stattdessen im Browser erstellen
+
+Mache das, wenn du keinen Windows-Computer hast. Du brauchst dafür das oben beschriebene Geschäfts-, Schul- oder Unikonto.
+
+1. Öffne den Power BI-Dienst (Power BI service, app.powerbi.com) und melde dich an. Wenn du kein Konto hast, nutze den Registrierungsweg in dem Link „Als Einzelperson für Power BI registrieren oder Power BI erwerben“ oben.
+2. Wähle im Navigationsbereich **Mein Arbeitsbereich** (My workspace) und dann **Neues Element** (New item). Wähle unter **Daten speichern** (Store data) **Semantikmodell** (Semantic model) und dann **CSV**.
+3. Wähle **Datei hochladen** (Upload file), wähle `rides.csv` und wähle **Weiter** (Next). Sieh dir die Daten in der Vorschau an, wähle **Weiter** (Next), dann **Bericht erstellen** (Create a report) und gib dem Modell einen Namen.
+4. Hake im Berichtseditor `amount` an, wähle dann **Karte** (Card) und füge ein Liniendiagramm von `ride_date` gegen eine Anzahl von `ride_id` hinzu.
+
+Das Balkendiagramm nach Bezirken ist in dieser Variante nicht enthalten, weil es eine zweite Tabelle und eine Beziehung bräuchte. Laut dem Kurs von Microsoft ist die Bearbeitung im Web im Vergleich zu Desktop eingeschränkt, und das ist der Punkt für die Prüfung.
+
+## Was das für die Prüfung zeigt
+
+- **Desktop und Dienst**: Du hast in **Power BI Desktop** modelliert und gebaut, einer Windows-Anwendung. Der **Power BI-Dienst** (Power BI service) ist die Cloud, in der Berichte veröffentlicht und gelesen werden, und die Browser-Variante zeigt die einfache Bearbeitung im Web, die Microsoft beschreibt. Siehe Lektion [4.3](/learn/4.3).
+- **Fakten- und Dimensionstabellen**: `rides` enthält die Ereignisse und Zahlen. `stations` enthält die Attribute, nach denen du aufteilst.
+- **Beziehung und Sternschema**: Eine Dimensionstabelle ist über einen Schlüssel mit einer Faktentabelle verbunden, viele zu eins. Dadurch konntest du Fahrten nach Bezirk darstellen.
+- **Measure und Dimension**: Betrag und Fahrtenanzahl sind Measures (measures), Bezirk und Datum sind Dimensionen.
+- **Das passende Visual wählen**: eine Karte (card) für eine wichtige Zahl, Balken zum Vergleichen von Kategorien, eine Linie für einen Trend über die Zeit.
+- **Interaktive Berichte**: Visuals in einem Bericht sind miteinander verbunden, sodass die Auswahl in einem die anderen filtert.
+
+## Aufräumen
+
+### Entfernen, was du erstellt hast
+
+- **Desktop**: Schließe Power BI Desktop. Du hast nie veröffentlicht, also existiert in der Cloud nichts. Lösche die beiden CSV-Dateien und jede `.pbix`-Datei, die du gespeichert hast. Du kannst Desktop deinstallieren, wenn du es nicht behalten möchtest.
+- **Browser-Variante**: Öffne **Mein Arbeitsbereich** (My workspace), suche das Semantikmodell, das du erstellt hast, und wähle **Weitere Optionen (...)** (More options (...)) und dann **Löschen** (Delete). Power BI warnt, dass dadurch auch die Berichte und Dashboardkacheln gelöscht werden, die es verwenden.
+- **Testversion**: Wenn du eine Microsoft 365-Testversion nur für diese Übung gestartet hast, kündige sie vor Ablauf der 30 Tage. Laut Microsoft braucht die Testversion eine Kreditkarte.

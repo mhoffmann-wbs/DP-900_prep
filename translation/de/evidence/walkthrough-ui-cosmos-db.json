@@ -1,0 +1,532 @@
+[
+  {
+    "en": "Account Name",
+    "findings": [
+      {
+        "de": "Kontoname",
+        "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/quickstart-portal",
+        "quote": "| **Kontoname** | Geben Sie einen global eindeutigen Namen an. |",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Apply",
+    "findings": [
+      {
+        "de": "Apply",
+        "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/free-tier",
+        "quote": "Legen Sie beim Erstellen des Kontos mithilfe des Azure Portals die Option **Apply Free Tier Discount** auf **Apply** fest.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Page keeps 'Apply' in English."
+  },
+  {
+    "en": "Apply Free Tier Discount",
+    "findings": [
+      {
+        "de": "Apply Free Tier Discount",
+        "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/free-tier",
+        "quote": "Legen Sie beim Erstellen des Kontos mithilfe des Azure Portals die Option **Apply Free Tier Discount** auf **Apply** fest.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Page keeps the label in English. The prose elsewhere says 'Option zum Anwenden des tarifspezifischen Rabatts für den Free-Tarif' (not bold, a description, not a label)."
+  },
+  {
+    "en": "Availability Zones",
+    "findings": [
+      {
+        "de": "Verfügbarkeitszonen",
+        "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/quickstart-portal",
+        "quote": "| **Verfügbarkeitszonen** | *Disable* |",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Azure Cosmos DB",
+    "findings": [
+      {
+        "de": "Azure Cosmos DB",
+        "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/quickstart-portal",
+        "quote": "Wählen Sie in **Services** **Azure Cosmos DB** aus.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Product name, unchanged."
+  },
+  {
+    "en": "Azure Cosmos DB for NoSQL",
+    "findings": [
+      {
+        "de": "Azure Cosmos DB für NoSQL",
+        "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/quickstart-portal",
+        "quote": "Wählen Sie im Bereich **Azure Cosmos DB** **Erstellen** und dann **Azure Cosmos DB für NoSQL** aus.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "The page also writes 'Azure Cosmos DB for NoSQL-Konto' in prose."
+  },
+  {
+    "en": "Basics",
+    "findings": [
+      {
+        "de": "Grundlagen",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/common/storage-account-create",
+        "quote": "Geben Sie auf der Registerkarte \" **Grundlagen** \" die wesentlichen Informationen für Ihr Speicherkonto ein.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Basics",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/files/create-classic-file-share",
+        "quote": "Der **Tab Basics** enthält die erforderlichen Einstellungen für das Speicherkonto.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Grundlagen",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/files/create-classic-file-share",
+        "quote": "Auf dem **Reiter Grundlagen** auf der **Seite „Neue klassische Dateifreigabe“** füllen Sie diese Felder aus:",
+        "sourceRank": 3
+      },
+      {
+        "de": "Allgemeine Informationen",
+        "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/quickstart-portal",
+        "quote": "Konfigurieren Sie im Bereich **Allgemeine Informationen** die folgenden Optionen, und wählen Sie dann **Bewertung + Create**:",
+        "sourceRank": 3
+      },
+      {
+        "de": "Grundlagen (screenshot alt text only)",
+        "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/quickstart-portal",
+        "quote": "Screenshot des Bereichs „Grundlagen“ zur Erstellung von Azure Cosmos DB für NoSQL-Ressourcen.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Conflict: the Cosmos DB quickstart calls the pane 'Allgemeine Informationen' in the step but 'Grundlagen' in the screenshot alt text; the storage pages say 'Grundlagen' (one keeps 'Basics')."
+  },
+  {
+    "en": "Container Max RU/s",
+    "findings": [
+      {
+        "de": "Container max. RU/s",
+        "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/quickstart-portal",
+        "quote": "| **Container max. RU/s** | `1000` |",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Container id",
+    "findings": [
+      {
+        "de": "Container-ID",
+        "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/quickstart-portal",
+        "quote": "| **Container-ID** | `employees` |",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Container throughput",
+    "findings": [
+      {
+        "de": "Containerdurchsatz (Automatische Skalierung)",
+        "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/quickstart-portal",
+        "quote": "| **Containerdurchsatz (Automatische Skalierung)** | *Autoscale* |",
+        "sourceRank": 3
+      }
+    ],
+    "note": "The page keeps the value 'Autoscale' in English."
+  },
+  {
+    "en": "Create",
+    "findings": [
+      {
+        "de": "Erstellen",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/common/storage-account-create",
+        "quote": "Wählen Sie auf der Seite **Speicherkonten** die Option **Erstellen** aus.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Create",
+        "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/quickstart-portal",
+        "quote": "Warten Sie im Bereich **Bewertung + Create**, bis die Validierung Ihres Kontos erfolgreich abgeschlossen ist, und wählen Sie dann **Create**.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Erstellen",
+        "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/quickstart-portal",
+        "quote": "Wählen Sie im Bereich **Azure Cosmos DB** **Erstellen** und dann **Azure Cosmos DB für NoSQL** aus.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Conflict inside the Cosmos DB quickstart: 'Erstellen' on the Azure Cosmos DB page, but 'Create' on the final review pane."
+  },
+  {
+    "en": "Create new",
+    "findings": [
+      {
+        "de": "Neu erstellen",
+        "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/single-database-create-quickstart?view=azuresql",
+        "quote": "Wählen Sie bei **Ressourcengruppe** die Option **Neu erstellen** aus, geben Sie *myResourceGroup* ein, und wählen Sie **OK** aus.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Neu erstellen",
+        "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/quickstart-portal",
+        "quote": "| **Datenbank** | *Neu erstellen* |",
+        "sourceRank": 3
+      }
+    ],
+    "note": "From the Azure SQL quickstart (same portal button); the storage pages do not show it."
+  },
+  {
+    "en": "Data Explorer",
+    "findings": [
+      {
+        "de": "Daten-Explorer",
+        "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/quickstart-portal",
+        "quote": "Wählen Sie im Kontoressourcenbereich im Dienstmenü die Option **Daten-Explorer**.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Data Explorer",
+        "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/quickstart-portal",
+        "quote": "Beobachten Sie die neu erstellte Datenbank und den neu erstellten Container in der Hierarchie des Data Explorer.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Conflict within the page: 'Daten-Explorer' (bold menu option) vs. 'Data Explorer' (prose and intro, 'Data Explorer Erfahrung')."
+  },
+  {
+    "en": "Database id",
+    "findings": [
+      {
+        "de": "Datenbank-ID",
+        "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/quickstart-portal",
+        "quote": "| **Datenbank-ID** | `cosmicworks` |",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Delete",
+    "findings": [
+      {
+        "de": "Löschen",
+        "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/single-database-create-quickstart?view=azuresql",
+        "quote": "und wählen Sie anschließend **Löschen** aus.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Löschen",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/storage-quickstart-blobs-portal",
+        "quote": "Wählen Sie die Schaltfläche **\"Löschen** \" aus, um die ausgewählten BLOBs zu löschen.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Delete resource group",
+    "findings": [
+      {
+        "de": "Ressourcengruppe löschen",
+        "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/single-database-create-quickstart?view=azuresql",
+        "quote": "Wählen Sie auf der Ressourcengruppenseite die Option **Ressourcengruppe löschen** aus.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Ressourcengruppe löschen",
+        "url": "https://learn.microsoft.com/de-de/azure/azure-resource-manager/templates/quickstart-create-templates-use-the-portal",
+        "quote": "Klicken Sie im oberen Menü auf **Ressourcengruppe löschen**.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Disable",
+    "findings": [
+      {
+        "de": "Disable",
+        "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/quickstart-portal",
+        "quote": "| **Verfügbarkeitszonen** | *Disable* |",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Value kept in English (italic, not bold)."
+  },
+  {
+    "en": "Execute Query",
+    "findings": [
+      {
+        "de": "Abfrage ausführen",
+        "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/quickstart-portal",
+        "quote": "Führen Sie die Abfrage aus, indem Sie **Abfrage ausführen** wählen:",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Go to resource",
+    "findings": [
+      {
+        "de": "zu Ressource wechseln",
+        "url": "https://learn.microsoft.com/de-de/azure/azure-resource-manager/templates/quickstart-create-templates-use-the-portal",
+        "quote": "wählen Sie **zu Ressource wechseln** aus, um das Speicherkonto anzuzeigen.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Gehe zu Ressource",
+        "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/quickstart-portal",
+        "quote": "Sobald die Bereitstellung abgeschlossen ist, wählen Sie **Gehe zu Ressource**, um zum neuen Azure Cosmos DB for NoSQL-Konto zu navigieren.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Conflict: storage page 'zu Ressource wechseln' vs. Cosmos DB quickstart 'Gehe zu Ressource'."
+  },
+  {
+    "en": "Items",
+    "findings": [
+      {
+        "de": "Artikel",
+        "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/quickstart-portal",
+        "quote": "Erweitern Sie den Knoten für den Container **Mitarbeiter** im Baum des Data Explorer. Wählen Sie dann die Option **Artikel**.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Machine-translation artefact: 'Items' is rendered 'Artikel', while 'New Item' is 'Neues Element' on the same page. The screenshot alt for New Item says 'Neues Element'."
+  },
+  {
+    "en": "Location",
+    "findings": [
+      {
+        "de": "Location",
+        "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/quickstart-portal",
+        "quote": "| **Location** | Wählen Sie eine unterstützte Azure-Region für Ihre Subscription |",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Page keeps 'Location' in English (and 'Subscription' in the same cell); the storage page uses 'Region' for the storage account field."
+  },
+  {
+    "en": "New Container",
+    "findings": [
+      {
+        "de": "Neuer Container",
+        "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/quickstart-portal",
+        "quote": "Wählen Sie im Bereich **Daten-Explorer** die Option **Neuer Container**.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "New Item",
+    "findings": [
+      {
+        "de": "Neues Element",
+        "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/quickstart-portal",
+        "quote": "Wählen Sie im Menü des Daten-Explorer die Option **Neues Element**.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "New SQL Query",
+    "findings": [
+      {
+        "de": "Neue SQL-Abfrage",
+        "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/quickstart-portal",
+        "quote": "Wählen Sie im Menü des Daten-Explorer die Option **Neue SQL-Abfrage**.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "OK",
+    "findings": [
+      {
+        "de": "OK",
+        "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/quickstart-portal",
+        "quote": "Konfigurieren Sie im Dialogfeld **Neuer Container** die folgenden Werte und wählen Sie dann **OK**:",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Partition key",
+    "findings": [
+      {
+        "de": "Partitionsschlüssel",
+        "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/quickstart-portal",
+        "quote": "| **Partitionsschlüssel** | `department/name` |",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "RU/s",
+    "findings": [
+      {
+        "de": "RU/s",
+        "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/quickstart-portal",
+        "quote": "auf 1.000 Abfrageeinheiten pro Sekunde (RU/s) begrenzt wird",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Abbreviation kept as RU/s."
+  },
+  {
+    "en": "Request units",
+    "findings": [
+      {
+        "de": "Abfrageeinheiten",
+        "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/quickstart-portal",
+        "quote": "auf 1.000 Abfrageeinheiten pro Sekunde (RU/s) begrenzt wird",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Concept/pricing term, not a portal label; the page uses 'Abfrageeinheiten' (check the glossary ruling)."
+  },
+  {
+    "en": "Resource Group",
+    "findings": [
+      {
+        "de": "Ressourcengruppe",
+        "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/quickstart-portal",
+        "quote": "| **Ressourcengruppe** | Erstellen Sie eine neue Ressourcengruppe, oder wählen Sie eine vorhandene Ressourcengruppe aus |",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Resource groups",
+    "findings": [
+      {
+        "de": "Ressourcengruppen",
+        "url": "https://learn.microsoft.com/de-de/azure/azure-sql/database/single-database-create-quickstart?view=azuresql",
+        "quote": "Suchen Sie im Portal nach **Ressourcengruppen**, und wählen Sie die Option aus.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Ressourcengruppe",
+        "url": "https://learn.microsoft.com/de-de/azure/azure-resource-manager/templates/quickstart-create-templates-use-the-portal",
+        "quote": "Wählen Sie im Azure-Portals im linken Menü **Ressourcengruppe**.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Conflict: plural vs singular for the left-menu entry/search result."
+  },
+  {
+    "en": "Review + create",
+    "findings": [
+      {
+        "de": "Überprüfen + erstellen",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/common/storage-account-create",
+        "quote": "Sie können **Überprüfen + erstellen** auswählen, um die Standardoptionen zu übernehmen und mit der Überprüfung und Erstellung des Kontos fortzufahren.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Überprüfen und erstellen",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/files/create-classic-file-share",
+        "quote": "Klicken Sie auf **Überprüfen und erstellen** und dann auf **Erstellen**.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Überprüfen und erstellen",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/access-tiers-online-manage",
+        "quote": "Wählen Sie **Überprüfen und erstellen** aus, um die Einstellungen zu überprüfen und das Speicherkonto zu erstellen.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Bewertung + Create",
+        "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/quickstart-portal",
+        "quote": "Konfigurieren Sie im Bereich **Allgemeine Informationen** die folgenden Optionen, und wählen Sie dann **Bewertung + Create**:",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Conflict: Cosmos DB quickstart 'Bewertung + Create' (half English) vs. storage pages 'Überprüfen + erstellen' / 'Überprüfen und erstellen'."
+  },
+  {
+    "en": "Save",
+    "findings": [
+      {
+        "de": "Speichern",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/blobs/access-tiers-online-manage",
+        "quote": "Wählen Sie die Schaltfläche **Speichern** aus.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Speichern",
+        "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/quickstart-portal",
+        "quote": "Fügen Sie nun das folgende JSON für ein neues Element in den **Mitarbeiter**-Container ein und wählen Sie dann **Speichern**:",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Services",
+    "findings": [
+      {
+        "de": "Services",
+        "url": "https://learn.microsoft.com/de-de/azure/storage/files/create-classic-file-share",
+        "quote": "Wählen Sie unter **Services** **Speicherkonten** aus.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Page keeps the English word 'Services'."
+  },
+  {
+    "en": "Share throughput across containers",
+    "findings": [
+      {
+        "de": "Share throughput across containers (Durchsatz zwischen Containern freigeben)",
+        "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/quickstart-portal",
+        "quote": "| **Share throughput across containers** (Durchsatz zwischen Containern freigeben) | Nicht auswählen |",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Page keeps the English label and adds a German gloss in parentheses (not bold)."
+  },
+  {
+    "en": "Subscription",
+    "findings": [
+      {
+        "de": "Abonnement",
+        "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/quickstart-portal",
+        "quote": "| **Abonnement** | Wählen Sie Ihr Azure-Abonnement aus. |",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "free tier",
+    "findings": [
+      {
+        "de": "Free-Tarif",
+        "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/free-tier",
+        "quote": "Der Free-Tarif ist derzeit nicht für serverlose Konten verfügbar.",
+        "sourceRank": 3
+      },
+      {
+        "de": "kostenlose Stufe",
+        "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/free-tier",
+        "quote": "Wenn die kostenlose Stufe für ein Konto aktiviert ist, erhalten Sie die ersten 1000 RU/s und 25 GB Speicherplatz im Konto kostenlos.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Concept, not a UI label. The page mixes 'Free-Tarif' and 'kostenlose Stufe' (title: 'Lebenslanger Free-Tarif'). Quickstart tip says 'die kostenlose Stufe aktivieren'. Check glossary."
+  },
+  {
+    "en": "serverless",
+    "findings": [
+      {
+        "de": "serverlos",
+        "url": "https://learn.microsoft.com/de-de/azure/cosmos-db/free-tier",
+        "quote": "Der Free-Tarif ist derzeit nicht für serverlose Konten verfügbar.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Concept; the page says 'serverlose Konten'."
+  }
+]

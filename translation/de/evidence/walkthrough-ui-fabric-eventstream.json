@@ -1,0 +1,766 @@
+[
+  {
+    "en": "+ New item",
+    "findings": [
+      {
+        "de": "+ Neues Element",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/tutorial-1-resources",
+        "quote": "Wählen Sie **+ Neues Element** aus.",
+        "sourceRank": 3
+      },
+      {
+        "de": "+ Neues Element",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/event-streams/transform-sample-data-and-route-to-kql",
+        "quote": "Wählen Sie auf der Seite **Mein Arbeitsbereich** auf der Befehlsleiste die Option **+ Neues Element** aus.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "+ New workspace",
+    "findings": [
+      {
+        "de": "+Neuer Arbeitsbereich",
+        "url": "https://learn.microsoft.com/de-de/fabric/data-engineering/tutorial-lakehouse-get-started",
+        "quote": "Wählen Sie **\"Arbeitsbereiche\"** und dann **\"+Neuer Arbeitsbereich\"** aus.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Account manager",
+    "findings": [
+      {
+        "de": "Account Manager",
+        "url": "https://learn.microsoft.com/de-de/fabric/fundamentals/fabric-trial",
+        "quote": "Um Ihren Account Manager zu öffnen, wählen Sie das winzige Foto in der oberen rechten Ecke der [Fabric-Homepage] aus.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Konto-Manager",
+        "url": "https://learn.microsoft.com/de-de/fabric/fundamentals/fabric-trial",
+        "quote": "Wählen Sie im Konto-Manager die Option **\"Testversion starten\"** aus.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Conflict inside one page: English \"Account Manager\" and German \"Konto-Manager\" (also \"Kontomanager\" in the cancel step). Neither is bold."
+  },
+  {
+    "en": "Activate",
+    "findings": [
+      {
+        "de": "Aktivieren",
+        "url": "https://learn.microsoft.com/de-de/fabric/fundamentals/fabric-trial",
+        "quote": "stimmen Sie den Allgemeinen Geschäftsbedingungen zu, und wählen Sie dann **\"Aktivieren\" aus**.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Activate ingestion after adding the data",
+    "findings": [
+      {
+        "de": "Aufnahme aktivieren\" nach dem Hinzufügen der Daten",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/tutorial-2-get-real-time-events",
+        "quote": "Vergewissern Sie sich, dass das Feld **\"Aufnahme aktivieren\" nach dem Hinzufügen der Daten** aktiviert ist.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Datenerfassung aktivieren",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/tutorial-2-get-real-time-events",
+        "quote": "[Screenshot mit ausgewählter Option „Datenerfassung aktivieren“.]",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Text and image alt of the same step differ (\"Aufnahme aktivieren ...\" vs. \"Datenerfassung aktivieren\"). The bold span is cut off in the page text; the full German option name is not shown cleanly."
+  },
+  {
+    "en": "Add data",
+    "findings": [
+      {
+        "de": "Daten hinzufügen",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/tutorial-2-get-real-time-events",
+        "quote": "Wähle oben rechts auf der Seite **Daten hinzufügen**, scrolle nach unten und wähle die **Fahrradverleih**-Kachel.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Advanced",
+    "findings": [
+      {
+        "de": "Erweitert",
+        "url": "https://learn.microsoft.com/de-de/fabric/data-engineering/tutorial-lakehouse-get-started",
+        "quote": "**Erweitert**: Wählen Sie unter **Arbeitsbereichstyp** **die Fabric-Testkapazität** aus.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Apply",
+    "findings": [
+      {
+        "de": "Anwenden",
+        "url": "https://learn.microsoft.com/de-de/fabric/data-engineering/tutorial-lakehouse-get-started",
+        "quote": "Wählen Sie **Anwenden** aus, um den Arbeitsbereich zu erstellen und zu öffnen.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Übernehmen",
+        "url": "https://learn.microsoft.com/de-de/fabric/fundamentals/fabric-trial",
+        "quote": "Wählen Sie die **Fabric-Testversion** als Arbeitsbereichstyp und dann **\"Übernehmen\"** aus.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Conflict: Anwenden (create-workspace step, lakehouse tutorial) vs. Übernehmen (workspace type step, trial page). The cosmos-db evidence file records the Azure page keeping English \"Apply\"."
+  },
+  {
+    "en": "Azure Event Hubs",
+    "findings": [],
+    "note": "not found on any of the cited de-de pages (product name)",
+    "de": null
+  },
+  {
+    "en": "Bicycle rentals",
+    "findings": [
+      {
+        "de": "Fahrradverleih",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/tutorial-2-get-real-time-events",
+        "quote": "wähle die **Fahrradverleih**-Kachel.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Fahrräder",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/event-streams/add-source-sample-data",
+        "quote": "- **Fahrräder**: Beispieldaten für Fahrräder mit einem vorgefertigten Schema, das Felder wie **BikepointID,** **Street**, **Neighborhood** und **Latitude** umfasst.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Bicycles",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/event-streams/transform-sample-data-and-route-to-kql",
+        "quote": "Geben Sie der Quelle einen Namen, und wählen Sie **Bicycles** als Beispieldaten aus.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Three wordings of the same sample dataset: tile \"Fahrradverleih\" (Real-Time hub, tutorial 2), \"Fahrräder\" (sample data pane page), \"Bicycles\" (transform page). Not recorded in English as \"Bicycle rentals\" on the de-de pages. Keep as data per caller."
+  },
+  {
+    "en": "Cancel trial",
+    "findings": [
+      {
+        "de": "Testversion kündigen",
+        "url": "https://learn.microsoft.com/de-de/fabric/fundamentals/fabric-trial",
+        "quote": "Öffne deinen Kontomanager, und wähle **Testversion kündigen** aus.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Connect",
+    "findings": [
+      {
+        "de": "Verbinden",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/tutorial-2-get-real-time-events",
+        "quote": "Überprüfen Sie auf der Seite **\"Überprüfen + Verbinden** \" die Einstellungen, und wählen Sie **\"Verbinden\"** aus.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Connect data source",
+    "findings": [
+      {
+        "de": "Datenquelle verbinden",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/tutorial-2-get-real-time-events",
+        "quote": "Geben Sie auf der Seite **\"Datenquelle verbinden** \" für den **Quellnamen** **\"TutorialSource\"** ein.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Create",
+    "findings": [
+      {
+        "de": "Erstellen",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/tutorial-1-resources",
+        "quote": "Geben Sie *\"Tutorial\"* als Ereignishausnamen ein, und klicken Sie auf **\"Erstellen\"**.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Create new",
+    "findings": [
+      {
+        "de": "Neu erstellen",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/tutorial-2-get-real-time-events",
+        "quote": "| **Zieltabelle** | *Neu erstellen -* *RawData* als Tabellenname eingeben |",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Also \"Neu erstellen\" in walkthrough-ui-azure-sql.json (Azure portal button)."
+  },
+  {
+    "en": "Data ingestion mode",
+    "findings": [
+      {
+        "de": "Datenaufnahmemodus",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/tutorial-2-get-real-time-events",
+        "quote": "| **Datenaufnahmemodus** | *Ereignisverarbeitung vor der Aufnahme* |",
+        "sourceRank": 3
+      },
+      {
+        "de": "Datenerfassungsmodus",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/event-streams/transform-sample-data-and-route-to-kql",
+        "quote": "- **Datenerfassungsmodus:**Es gibt zwei Möglichkeiten zum Erfassen von Daten in der KQL-Datenbank:",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Conflict: Aufnahme (tutorial 2) vs. Erfassung (transform page)."
+  },
+  {
+    "en": "Delete",
+    "findings": [
+      {
+        "de": "Löschen",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/tutorial-9-clean-up-resources",
+        "quote": "Wählen Sie im geöffneten Warndialogfeld **\"Löschen\" aus**.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Destination name",
+    "findings": [
+      {
+        "de": "Zielname",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/tutorial-2-get-real-time-events",
+        "quote": "| **Zielname** | *TutorialDestination* |",
+        "sourceRank": 3
+      },
+      {
+        "de": "Name des Ziels",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/event-streams/transform-sample-data-and-route-to-kql",
+        "quote": "- **Name des Ziels**: Geben Sie einen Namen für das Eventstream-Ziel ein",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Two wordings."
+  },
+  {
+    "en": "Destination table",
+    "findings": [
+      {
+        "de": "Zieltabelle",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/tutorial-2-get-real-time-events",
+        "quote": "| **Zieltabelle** | *Neu erstellen -* *RawData* als Tabellenname eingeben |",
+        "sourceRank": 3
+      },
+      {
+        "de": "Zieltabelle",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/event-streams/transform-sample-data-and-route-to-kql",
+        "quote": "- **Zieltabelle**: Name Ihrer KQL-Tabelle.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Destinations",
+    "findings": [],
+    "note": "not found as a pane or section label; R2 keeps \"Destination\" in English in \"**Destination**&gt;**Eventhouse**\" and TR says \"Neues Ziel\".",
+    "de": null
+  },
+  {
+    "en": "Direct ingestion",
+    "findings": [
+      {
+        "de": "Direkte Erfassung",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/event-streams/transform-sample-data-and-route-to-kql",
+        "quote": "- **Direkte Erfassung:** Daten werden direkt in einer KQL-Tabelle ohne Transformation erfasst.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Edit",
+    "findings": [
+      {
+        "de": "Bearbeiten",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/tutorial-2-get-real-time-events",
+        "quote": "Wählen Sie im Menüband **\"Bearbeiten\"** aus.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Event processing before ingestion",
+    "findings": [
+      {
+        "de": "Ereignisverarbeitung vor der Aufnahme",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/tutorial-2-get-real-time-events",
+        "quote": "| **Datenaufnahmemodus** | *Ereignisverarbeitung vor der Aufnahme* |",
+        "sourceRank": 3
+      },
+      {
+        "de": "Ereignisverarbeitung vor der Erfassung",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/event-streams/transform-sample-data-and-route-to-kql",
+        "quote": "- **Ereignisverarbeitung vor der Erfassung:** Transformieren Sie die Daten mit dem Ereignisprozessor, bevor Sie sie an eine KQL-Tabelle senden.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Aufnahme vs. Erfassung conflict."
+  },
+  {
+    "en": "Eventhouse",
+    "findings": [
+      {
+        "de": "Eventhouse",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/tutorial-2-get-real-time-events",
+        "quote": "Wählen Sie **Destination**&gt;**Eventhouse** aus, um ein Ziel zu erstellen.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Eventhouse",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/tutorial-1-resources",
+        "quote": "Geben Sie im Suchfeld **Nach Elementtyp filtern** **Eventhouse** ein.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Item name stays Eventhouse (R1 running text also uses \"Ereignishaus\")."
+  },
+  {
+    "en": "Eventstream",
+    "findings": [
+      {
+        "de": "Eventstream",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/event-streams/transform-sample-data-and-route-to-kql",
+        "quote": "Suchen Sie auf der Seite **Neues Element** nach **Eventstream**, und wählen Sie dann **Eventstream** aus.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Fabric Trial",
+    "findings": [
+      {
+        "de": "Fabric-Testversion",
+        "url": "https://learn.microsoft.com/de-de/fabric/fundamentals/fabric-trial",
+        "quote": "Wählen Sie die **Fabric-Testversion** als Arbeitsbereichstyp und dann **\"Übernehmen\"** aus.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Fabric-Testkapazität",
+        "url": "https://learn.microsoft.com/de-de/fabric/data-engineering/tutorial-lakehouse-get-started",
+        "quote": "Wählen Sie unter **Arbeitsbereichstyp** **die Fabric-Testkapazität** aus.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Two wordings for the same Workspace type option: Fabric-Testversion (trial page) vs. Fabric-Testkapazität (lakehouse tutorial)."
+  },
+  {
+    "en": "Fabric trial",
+    "findings": [
+      {
+        "de": "Fabric-Testversion",
+        "url": "https://learn.microsoft.com/de-de/fabric/fundamentals/fabric-trial",
+        "quote": "Wählen Sie die **Fabric-Testversion** als Arbeitsbereichstyp und dann **\"Übernehmen\"** aus.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Fabric-Testkapazität",
+        "url": "https://learn.microsoft.com/de-de/fabric/data-engineering/tutorial-lakehouse-get-started",
+        "quote": "Wählen Sie unter **Arbeitsbereichstyp** **die Fabric-Testkapazität** aus.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Two wordings for the same Workspace type option: Fabric-Testversion (trial page) vs. Fabric-Testkapazität (lakehouse tutorial)."
+  },
+  {
+    "en": "General",
+    "findings": [
+      {
+        "de": "Allgemeine Einstellungen",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/tutorial-9-clean-up-resources",
+        "quote": "Scrollen Sie im Bereich **\"Allgemeine** Einstellungen\" nach unten zum Abschnitt \" **Arbeitsbereich löschen** \".",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Page says \"Allgemeine Einstellungen\" (pane) in prose, not bold in the exact label sense."
+  },
+  {
+    "en": "Get started",
+    "findings": [
+      {
+        "de": "Erste Schritte",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/tutorial-1-resources",
+        "quote": "klicken Sie im Willkommensfenster auf **\"Erste Schritte** \".",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Input data format",
+    "findings": [
+      {
+        "de": "Eingabedatenformat",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/tutorial-2-get-real-time-events",
+        "quote": "| **Eingabedatenformat** | *Json* |",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "IoT Hub",
+    "findings": [],
+    "note": "not found on any of the cited de-de pages (product name)",
+    "de": null
+  },
+  {
+    "en": "Json",
+    "findings": [
+      {
+        "de": "Json",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/tutorial-2-get-real-time-events",
+        "quote": "| **Eingabedatenformat** | *Json* |",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Format name; TR writes \"JSON\"."
+  },
+  {
+    "en": "KQL",
+    "findings": [],
+    "note": "language name, skipped",
+    "de": null
+  },
+  {
+    "en": "KQL Database",
+    "findings": [
+      {
+        "de": "KQL-Datenbank",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/tutorial-2-get-real-time-events",
+        "quote": "| **KQL-Datenbank** | *Tutorium* |",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Translated tutorium value in table is a machine-translation artefact (\"Tutorial\" is typed)."
+  },
+  {
+    "en": "KQL database",
+    "findings": [
+      {
+        "de": "KQL-Datenbank",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/event-streams/transform-sample-data-and-route-to-kql",
+        "quote": "- **KQL-Datenbank**: Name Ihrer KQL-Datenbank",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "KQL queryset",
+    "findings": [
+      {
+        "de": "KQL-Abfragesets",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/tutorial-9-clean-up-resources",
+        "quote": "Sie können Ereignisstream-, Eventhouse-, KQL-Abfragesets, Real-Time-Dashboard-, Fabric-Aktivator- und Power-BI-Berichtselemente einzeln löschen",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Only the plural in running text; no step names the item type as a label."
+  },
+  {
+    "en": "Next",
+    "findings": [
+      {
+        "de": "Weiter",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/tutorial-2-get-real-time-events",
+        "quote": "und wählen Sie dann **\"Weiter\"** aus.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Open Eventstream",
+    "findings": [
+      {
+        "de": "Eventstream öffnen",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/tutorial-2-get-real-time-events",
+        "quote": "wählen Sie auf der Seite **\"Überprüfen + Verbinden** \" die Option **\"Eventstream öffnen\"** aus.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Open Eventstream",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/tutorial-2-get-real-time-events",
+        "quote": "indem Sie den Datenstrom und dann **\"Open Eventstream\"** auswählen.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Conflict inside one page: \"Eventstream öffnen\" vs. English \"Open Eventstream\"."
+  },
+  {
+    "en": "Other",
+    "findings": [
+      {
+        "de": "Sonstige",
+        "url": "https://learn.microsoft.com/de-de/fabric/data-engineering/tutorial-lakehouse-clean-up",
+        "quote": "Wählen Sie **\"Sonstige** \" aus, und **entfernen Sie diesen Arbeitsbereich**.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Publish",
+    "findings": [
+      {
+        "de": "Veröffentlichen",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/tutorial-2-get-real-time-events",
+        "quote": "Wählen Sie im Menüband die Option **\"Veröffentlichen\" aus**.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Veröffentlichen",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/event-streams/add-source-sample-data",
+        "quote": "Wählen Sie zum Implementieren dieser neu hinzugefügten Beispieldaten **Veröffentlichen** aus.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Real-Time",
+    "findings": [
+      {
+        "de": "Echtzeit",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/tutorial-2-get-real-time-events",
+        "quote": "Wählen Sie in der linken Navigationsleiste **\"Echtzeit\"** aus.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "The page calls the screen \"Real-Time Hub\" / \"Echtzeit-Hub\" (title) but the nav item is \"Echtzeit\"."
+  },
+  {
+    "en": "Real-Time Intelligence",
+    "findings": [
+      {
+        "de": "Real-Time Intelligence",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/tutorial-2-get-real-time-events",
+        "quote": "Lernprogramm Real-Time Intelligence Teil 2: Abrufen von Daten im Echtzeit-Hub",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Product/workload name; R1 and the trial page use \"Echtzeit-Intelligenz\" / \"Echtzeitanalysen\". Not a click label."
+  },
+  {
+    "en": "Remove this workspace",
+    "findings": [
+      {
+        "de": "Diesen Arbeitsbereich entfernen",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/tutorial-9-clean-up-resources",
+        "quote": "Wählen Sie **\"Diesen Arbeitsbereich entfernen\"** aus.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Diesen Arbeitsbereich entfernen",
+        "url": "https://learn.microsoft.com/de-de/fabric/data-engineering/tutorial-lakehouse-clean-up",
+        "quote": "Wählen Sie **\"Sonstige** \" aus, und **entfernen Sie diesen Arbeitsbereich**.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "R9 also names the section \"Arbeitsbereich löschen\" under \"Allgemeine Einstellungen\"; the lakehouse clean-up page says \"Sonstige\" for the section (see Other)."
+  },
+  {
+    "en": "Review + connect",
+    "findings": [
+      {
+        "de": "Überprüfen + Verbinden",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/tutorial-2-get-real-time-events",
+        "quote": "Überprüfen Sie auf der Seite **\"Überprüfen + Verbinden** \" die Einstellungen, und wählen Sie **\"Verbinden\"** aus.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Save",
+    "findings": [
+      {
+        "de": "Speichern",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/tutorial-2-get-real-time-events",
+        "quote": "Wählen Sie **Speichern**.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Shift + Enter",
+    "findings": [],
+    "note": "not found",
+    "de": null
+  },
+  {
+    "en": "Source name",
+    "findings": [
+      {
+        "de": "Quellname",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/tutorial-2-get-real-time-events",
+        "quote": "Geben Sie auf der Seite **\"Datenquelle verbinden** \" für den **Quellnamen** **\"TutorialSource\"** ein.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Quellnamenwert",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/event-streams/add-source-sample-data",
+        "quote": "Geben Sie im Bereich **\"Beispieldaten** \" einen **Quellnamenwert** ein.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Start trial",
+    "findings": [
+      {
+        "de": "Testversion starten",
+        "url": "https://learn.microsoft.com/de-de/fabric/fundamentals/fabric-trial",
+        "quote": "Wählen Sie im Konto-Manager die Option **\"Testversion starten\"** aus.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "The same page also mentions \"Kostenlose Testversion\" as an alternative button label, and the personal-email page says \"Kostenlose Testversion\" in the profile menu."
+  },
+  {
+    "en": "Stream details",
+    "findings": [
+      {
+        "de": "Stream-Details",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/tutorial-2-get-real-time-events",
+        "quote": "Wählen Sie im Abschnitt **\"Stream-Details** \" die Stiftschaltfläche aus.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Workspace settings",
+    "findings": [
+      {
+        "de": "Arbeitsbereichseinstellungen",
+        "url": "https://learn.microsoft.com/de-de/fabric/data-engineering/tutorial-lakehouse-clean-up",
+        "quote": "Wählen Sie **Arbeitsbereichseinstellungen** aus.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Arbeitsbereichseinstellungen",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/tutorial-9-clean-up-resources",
+        "quote": "Wählen Sie im Menüband \" **Arbeitsbereichseinstellungen\"** aus.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Workspace type",
+    "findings": [
+      {
+        "de": "Arbeitsbereichstyp",
+        "url": "https://learn.microsoft.com/de-de/fabric/fundamentals/fabric-trial",
+        "quote": "Wählen Sie **\"Arbeitsbereichseinstellungen\"** und dann **\"Arbeitsbereichstyp\"** aus.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Workspaces",
+    "findings": [
+      {
+        "de": "Arbeitsbereiche",
+        "url": "https://learn.microsoft.com/de-de/fabric/data-engineering/tutorial-lakehouse-get-started",
+        "quote": "Wählen Sie **\"Arbeitsbereiche\"** und dann **\"+Neuer Arbeitsbereich\"** aus.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Workspace",
+    "findings": [
+      {
+        "de": "Arbeitsbereich",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/tutorial-2-get-real-time-events",
+        "quote": "| **Arbeitsbereich** | Wählen Sie den Arbeitsbereich aus, in dem Sie die Ressourcen erstellt haben. |",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "stream processing",
+    "findings": [],
+    "note": "concept, skipped",
+    "de": null
+  },
+  {
+    "en": "Add source",
+    "findings": [
+      {
+        "de": "Neue Quelle",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/event-streams/transform-sample-data-and-route-to-kql",
+        "quote": "Klappen Sie auf dem Eventstream-Canvas **Neue Quelle** aus und wählen Sie **Beispieldaten** aus.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Quellbeispieldaten hinzufügen",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/event-streams/add-source-sample-data",
+        "quote": "Wählen Sie im Menüband \"**Quellbeispieldaten**&gt;**hinzufügen\"**aus.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Extra (not in labels.json, named in the request). The literal \"Add source\" is not shown; the nearest German labels are \"Neue Quelle\" and a garbled \"Quelle hinzufügen > Beispieldaten\" ribbon path."
+  },
+  {
+    "en": "Sample data",
+    "findings": [
+      {
+        "de": "Beispieldaten verwenden",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/event-streams/add-source-sample-data",
+        "quote": "Wählen Sie auf der Seite \"Erste Schritte **\" die Option \"Beispieldaten verwenden\"** aus.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Beispieldaten",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/event-streams/transform-sample-data-and-route-to-kql",
+        "quote": "Klappen Sie auf dem Eventstream-Canvas **Neue Quelle** aus und wählen Sie **Beispieldaten** aus.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Extra (named in the request). Two tile/menu wordings."
+  },
+  {
+    "en": "Add destination",
+    "findings": [
+      {
+        "de": "Neues Ziel",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/event-streams/transform-sample-data-and-route-to-kql",
+        "quote": "Erweitern Sie im Eventstream-Zeichenbereich das Dropdownmenü \" **Neues Ziel** \", und wählen Sie **\"KQL-Datenbank\"** aus.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Destination",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/tutorial-2-get-real-time-events",
+        "quote": "Wählen Sie **Destination**&gt;**Eventhouse** aus, um ein Ziel zu erstellen.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Extra (named in the request). R2 keeps \"Destination\" in English; the same page also says \"Transformieren Sie Events oder Ziel hinzufügen\" for a canvas tile."
+  },
+  {
+    "en": "Real-Time hub",
+    "findings": [
+      {
+        "de": "Echtzeit-Hub",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/tutorial-2-get-real-time-events",
+        "quote": "Lernprogramm Real-Time Intelligence Teil 2: Abrufen von Daten im Echtzeit-Hub",
+        "sourceRank": 3
+      },
+      {
+        "de": "Real-Time Hub",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/tutorial-2-get-real-time-events",
+        "quote": "In diesem Teil des Lernprogramms wird erläutert, wie Sie den Real-Time Hub durchsuchen",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Extra. Title says \"Echtzeit-Hub\", body \"Real-Time Hub\"; nav item is \"Echtzeit\"."
+  }
+]

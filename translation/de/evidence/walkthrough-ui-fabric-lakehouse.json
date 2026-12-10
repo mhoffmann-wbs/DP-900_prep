@@ -1,0 +1,503 @@
+[
+  {
+    "en": "+ New workspace",
+    "findings": [
+      {
+        "de": "+Neuer Arbeitsbereich",
+        "url": "https://learn.microsoft.com/de-de/fabric/data-engineering/tutorial-lakehouse-get-started",
+        "quote": "Wählen Sie **\"Arbeitsbereiche\"** und dann **\"+Neuer Arbeitsbereich\"** aus.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "...",
+    "findings": [
+      {
+        "de": "...",
+        "url": "https://learn.microsoft.com/de-de/fabric/onelake/quickstart-get-data",
+        "quote": "wählen Sie das Menü \"Weitere Optionen(**...**)\" aus",
+        "sourceRank": 3
+      },
+      {
+        "de": "...",
+        "url": "https://learn.microsoft.com/de-de/fabric/data-engineering/tutorial-lakehouse-clean-up",
+        "quote": "Wählen Sie das Menü **...** (Auslassungspunkte) neben dem Element aus, das Sie löschen möchten",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Shown as \"Weitere Optionen (...)\" or \"Menü ... (Auslassungspunkte)\"."
+  },
+  {
+    "en": "Account manager",
+    "findings": [
+      {
+        "de": "Account Manager",
+        "url": "https://learn.microsoft.com/de-de/fabric/fundamentals/fabric-trial",
+        "quote": "Um Ihren Account Manager zu öffnen, wählen Sie das winzige Foto in der oberen rechten Ecke der [Fabric-Homepage] aus.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Konto-Manager",
+        "url": "https://learn.microsoft.com/de-de/fabric/fundamentals/fabric-trial",
+        "quote": "Wählen Sie im Konto-Manager die Option **\"Testversion starten\"** aus.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Conflict inside one page: English \"Account Manager\" and German \"Konto-Manager\" (also \"Kontomanager\" in the cancel step). Neither is bold."
+  },
+  {
+    "en": "Activate",
+    "findings": [
+      {
+        "de": "Aktivieren",
+        "url": "https://learn.microsoft.com/de-de/fabric/fundamentals/fabric-trial",
+        "quote": "stimmen Sie den Allgemeinen Geschäftsbedingungen zu, und wählen Sie dann **\"Aktivieren\" aus**.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Activate your 60-day free Fabric trial capacity",
+    "findings": [
+      {
+        "de": "Aktivieren ihrer 60-tägigen kostenlosen Fabric-Testkapazität",
+        "url": "https://learn.microsoft.com/de-de/fabric/fundamentals/fabric-trial",
+        "quote": "Überprüfen Sie in der Aufforderung zum **Aktivieren ihrer 60-tägigen kostenlosen Fabric-Testkapazität** die Dropdownauswahl der verfügbaren **Testkapazitätsregionen**.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Advanced",
+    "findings": [
+      {
+        "de": "Erweitert",
+        "url": "https://learn.microsoft.com/de-de/fabric/data-engineering/tutorial-lakehouse-get-started",
+        "quote": "**Erweitert**: Wählen Sie unter **Arbeitsbereichstyp** **die Fabric-Testkapazität** aus.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Apply",
+    "findings": [
+      {
+        "de": "Anwenden",
+        "url": "https://learn.microsoft.com/de-de/fabric/data-engineering/tutorial-lakehouse-get-started",
+        "quote": "Wählen Sie **Anwenden** aus, um den Arbeitsbereich zu erstellen und zu öffnen.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Übernehmen",
+        "url": "https://learn.microsoft.com/de-de/fabric/fundamentals/fabric-trial",
+        "quote": "Wählen Sie die **Fabric-Testversion** als Arbeitsbereichstyp und dann **\"Übernehmen\"** aus.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Conflict: Anwenden (create-workspace step, lakehouse tutorial) vs. Übernehmen (workspace type step, trial page). The cosmos-db evidence file records the Azure page keeping English \"Apply\"."
+  },
+  {
+    "en": "Cancel trial",
+    "findings": [
+      {
+        "de": "Testversion kündigen",
+        "url": "https://learn.microsoft.com/de-de/fabric/fundamentals/fabric-trial",
+        "quote": "Öffne deinen Kontomanager, und wähle **Testversion kündigen** aus.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Create",
+    "findings": [
+      {
+        "de": "Erstellen",
+        "url": "https://learn.microsoft.com/de-de/fabric/onelake/quickstart-get-data",
+        "quote": "Geben Sie einen Namen ein, z `DataLakehouse`. B. und wählen Sie dann **\"Erstellen\"** aus.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Delete",
+    "findings": [
+      {
+        "de": "Löschen",
+        "url": "https://learn.microsoft.com/de-de/fabric/data-engineering/tutorial-lakehouse-clean-up",
+        "quote": "Wählen Sie das Menü **...** (Auslassungspunkte) neben dem Element aus, das Sie löschen möchten, und wählen Sie dann **Löschen** aus.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Delta",
+    "findings": [],
+    "note": "Format name, not a UI label; the page writes \"Delta-Tabelle\" / \"Delta Lake\".",
+    "de": null
+  },
+  {
+    "en": "Explorer",
+    "findings": [
+      {
+        "de": "Explorer-Ansicht",
+        "url": "https://learn.microsoft.com/de-de/fabric/onelake/quickstart-get-data",
+        "quote": "Das Seehaus wird in der **Explorer-Ansicht** geöffnet, in der leere **Tabellen** - und **Dateiabschnitte** angezeigt werden.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Lakehouse-Explorer",
+        "url": "https://learn.microsoft.com/de-de/fabric/onelake/quickstart-get-data",
+        "quote": "Öffnen Sie im Lakehouse-Explorer den Ordner **\"Dateien** \".",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Fabric Trial",
+    "findings": [
+      {
+        "de": "Fabric-Testversion",
+        "url": "https://learn.microsoft.com/de-de/fabric/fundamentals/fabric-trial",
+        "quote": "Wählen Sie die **Fabric-Testversion** als Arbeitsbereichstyp und dann **\"Übernehmen\"** aus.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Fabric-Testkapazität",
+        "url": "https://learn.microsoft.com/de-de/fabric/data-engineering/tutorial-lakehouse-get-started",
+        "quote": "Wählen Sie unter **Arbeitsbereichstyp** **die Fabric-Testkapazität** aus.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Two wordings for the same Workspace type option: Fabric-Testversion (trial page) vs. Fabric-Testkapazität (lakehouse tutorial)."
+  },
+  {
+    "en": "Fabric trial",
+    "findings": [
+      {
+        "de": "Fabric-Testversion",
+        "url": "https://learn.microsoft.com/de-de/fabric/fundamentals/fabric-trial",
+        "quote": "Wählen Sie die **Fabric-Testversion** als Arbeitsbereichstyp und dann **\"Übernehmen\"** aus.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Fabric-Testkapazität",
+        "url": "https://learn.microsoft.com/de-de/fabric/data-engineering/tutorial-lakehouse-get-started",
+        "quote": "Wählen Sie unter **Arbeitsbereichstyp** **die Fabric-Testkapazität** aus.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Two wordings for the same Workspace type option: Fabric-Testversion (trial page) vs. Fabric-Testkapazität (lakehouse tutorial)."
+  },
+  {
+    "en": "Files",
+    "findings": [
+      {
+        "de": "Dateien",
+        "url": "https://learn.microsoft.com/de-de/fabric/onelake/quickstart-get-data",
+        "quote": "Wählen Sie den Ordner **\"Dateien** \" aus, um dessen Inhalt anzuzeigen",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Page also writes \"Tabellen\"/\"Dateien\" for the Explorer sections."
+  },
+  {
+    "en": "Get data",
+    "findings": [
+      {
+        "de": "Daten herunterladen und>Dateien hochladen",
+        "url": "https://learn.microsoft.com/de-de/fabric/onelake/quickstart-get-data",
+        "quote": "Im Lakehouse-Menü wählen Sie Daten **herunterladen und**&gt;**Dateien hochladen**.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "The page text is garbled (machine-translated \"Get data > Upload files\"). It never shows a clean German label for the Get data button; the image alt reads \"im Menü Daten abrufen Dateien hochladen\". walkthrough-ui-power-bi.json has \"Daten abrufen\" for Power BI Desktop and Power Query."
+  },
+  {
+    "en": "Lakehouse",
+    "findings": [
+      {
+        "de": "Lakehouse",
+        "url": "https://learn.microsoft.com/de-de/fabric/onelake/quickstart-get-data",
+        "quote": "Suchen Sie im Bereich **\"Neues Element** \" nach **\"Lakehouse**\", und wählen Sie \"Lakehouse\" aus.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Item type stays Lakehouse; running text uses \"Seehaus\"."
+  },
+  {
+    "en": "Load",
+    "findings": [
+      {
+        "de": "Laden",
+        "url": "https://learn.microsoft.com/de-de/fabric/onelake/quickstart-get-data",
+        "quote": "behalten Sie die Standardwerte bei, und wählen Sie **\"Laden\"** aus.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Load to Tables",
+    "findings": [
+      {
+        "de": "In Tabellen > neu laden",
+        "url": "https://learn.microsoft.com/de-de/fabric/onelake/quickstart-get-data",
+        "quote": "wählen Sie dann \" **In Tabellen**&gt;**neu laden\"** aus.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Garbled machine translation of \"Load to Tables > New table\"; the German portal label is not reliably shown."
+  },
+  {
+    "en": "Load to table",
+    "findings": [
+      {
+        "de": "In Tabellen > neu laden",
+        "url": "https://learn.microsoft.com/de-de/fabric/onelake/quickstart-get-data",
+        "quote": "wählen Sie dann \" **In Tabellen**&gt;**neu laden\"** aus.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Same garbled text as Load to Tables."
+  },
+  {
+    "en": "New table",
+    "findings": [],
+    "note": "not found as a label (\"In Tabellen > neu laden\" is the nearest, see Load to Tables). \"Neue Verknüpfung\" is the shortcut command, a different item.",
+    "de": null
+  },
+  {
+    "en": "New item",
+    "findings": [
+      {
+        "de": "Neues Element",
+        "url": "https://learn.microsoft.com/de-de/fabric/onelake/quickstart-get-data",
+        "quote": "Wählen Sie **Neues Element** aus.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Power BI evidence (walkthrough-ui-power-bi.json) also records \"Neues Element\" for the same Fabric screen; not refetched."
+  },
+  {
+    "en": "OneLake",
+    "findings": [
+      {
+        "de": "OneLake",
+        "url": "https://learn.microsoft.com/de-de/fabric/onelake/quickstart-get-data",
+        "quote": "OneLake ist der einzelne, einheitliche Datensee für Fabric.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Product name, stays OneLake. The trial page also uses \"OneLake-Katalog\"."
+  },
+  {
+    "en": "Other",
+    "findings": [
+      {
+        "de": "Sonstige",
+        "url": "https://learn.microsoft.com/de-de/fabric/data-engineering/tutorial-lakehouse-clean-up",
+        "quote": "Wählen Sie **\"Sonstige** \" aus, und **entfernen Sie diesen Arbeitsbereich**.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Remove this workspace",
+    "findings": [
+      {
+        "de": "Diesen Arbeitsbereich entfernen",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/tutorial-9-clean-up-resources",
+        "quote": "Wählen Sie **\"Diesen Arbeitsbereich entfernen\"** aus.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Diesen Arbeitsbereich entfernen",
+        "url": "https://learn.microsoft.com/de-de/fabric/data-engineering/tutorial-lakehouse-clean-up",
+        "quote": "Wählen Sie **\"Sonstige** \" aus, und **entfernen Sie diesen Arbeitsbereich**.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "R9 also names the section \"Arbeitsbereich löschen\" under \"Allgemeine Einstellungen\"; the lakehouse clean-up page says \"Sonstige\" for the section (see Other)."
+  },
+  {
+    "en": "Run",
+    "findings": [],
+    "note": "not found on the Fabric pages fetched (the SQL analytics endpoint page names no Run button). walkthrough-ui-azure-sql.json has \"Ausführen\" for the Azure portal query editor, a different screen.",
+    "de": null
+  },
+  {
+    "en": "SQL analytics endpoint",
+    "findings": [
+      {
+        "de": "SQL-Analyseendpunkt",
+        "url": "https://learn.microsoft.com/de-de/fabric/data-engineering/lakehouse-sql-analytics-endpoint",
+        "quote": "Der SQL-Analyseendpunkt bietet Ihnen eine schreibgeschützte T-SQL-Abfrageschnittstelle über die Delta-Tabellen in Ihrem Lakehouse.",
+        "sourceRank": 3
+      },
+      {
+        "de": "SQL Analytics-Endpunkt",
+        "url": "https://learn.microsoft.com/de-de/fabric/data-engineering/lakehouse-sql-analytics-endpoint",
+        "quote": "Aus dem Lakehouse-Explorer — Verwenden Sie im oberen rechten Bereich des Ribbons das Dropdown-Feld, um zur SQL-Analytics-Endpunktansicht zu wechseln.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Not bold. Both \"SQL-Analyseendpunkt\" and \"SQL Analytics-Endpunkt\" occur on the same page."
+  },
+  {
+    "en": "New SQL query",
+    "findings": [],
+    "note": "not found. The SQL analytics endpoint page only says \"wird der Abfrageeditor geöffnet\" and never names the button. Appears unbolded in the walkthrough (\"Start a new SQL query\").",
+    "de": null
+  },
+  {
+    "en": "Start trial",
+    "findings": [
+      {
+        "de": "Testversion starten",
+        "url": "https://learn.microsoft.com/de-de/fabric/fundamentals/fabric-trial",
+        "quote": "Wählen Sie im Konto-Manager die Option **\"Testversion starten\"** aus.",
+        "sourceRank": 3
+      }
+    ],
+    "note": "The same page also mentions \"Kostenlose Testversion\" as an alternative button label, and the personal-email page says \"Kostenlose Testversion\" in the profile menu."
+  },
+  {
+    "en": "T-SQL",
+    "findings": [
+      {
+        "de": "T-SQL",
+        "url": "https://learn.microsoft.com/de-de/fabric/data-engineering/lakehouse-sql-analytics-endpoint",
+        "quote": "eine schreibgeschützte T-SQL-Abfrageschnittstelle",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Language name, stays T-SQL."
+  },
+  {
+    "en": "Tables",
+    "findings": [
+      {
+        "de": "Tabellen",
+        "url": "https://learn.microsoft.com/de-de/fabric/onelake/quickstart-get-data",
+        "quote": "Erweitern Sie nach Abschluss des Ladevorgangs **Tabellen** und wählen Sie `dim_products` aus",
+        "sourceRank": 3
+      }
+    ],
+    "note": "The same page also writes \"Tables\" in English in one sentence: \"Wenn Sie eine Datei in den Bereich **Tables** laden\"."
+  },
+  {
+    "en": "Trial status",
+    "findings": [
+      {
+        "de": "Teststatus",
+        "url": "https://learn.microsoft.com/de-de/fabric/fundamentals/fabric-trial",
+        "quote": "Öffnen Sie Ihren Account Manager erneut, und suchen Sie nach dem **Teststatus**.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Upload",
+    "findings": [
+      {
+        "de": "Hochladen",
+        "url": "https://learn.microsoft.com/de-de/fabric/onelake/quickstart-get-data",
+        "quote": "Wählen Sie **\"Hochladen\"** aus, und schließen Sie dann den Uploadbereich.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Upload files",
+    "findings": [
+      {
+        "de": "Dateien hochladen",
+        "url": "https://learn.microsoft.com/de-de/fabric/onelake/quickstart-get-data",
+        "quote": "Wählen Sie im Bereich **\"Dateien hochladen** \" das Ordnersymbol aus",
+        "sourceRank": 3
+      }
+    ],
+    "note": "Pane title \"Dateien hochladen\"; menu path is garbled (see Get data)."
+  },
+  {
+    "en": "Workspace settings",
+    "findings": [
+      {
+        "de": "Arbeitsbereichseinstellungen",
+        "url": "https://learn.microsoft.com/de-de/fabric/data-engineering/tutorial-lakehouse-clean-up",
+        "quote": "Wählen Sie **Arbeitsbereichseinstellungen** aus.",
+        "sourceRank": 3
+      },
+      {
+        "de": "Arbeitsbereichseinstellungen",
+        "url": "https://learn.microsoft.com/de-de/fabric/real-time-intelligence/tutorial-9-clean-up-resources",
+        "quote": "Wählen Sie im Menüband \" **Arbeitsbereichseinstellungen\"** aus.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Workspace type",
+    "findings": [
+      {
+        "de": "Arbeitsbereichstyp",
+        "url": "https://learn.microsoft.com/de-de/fabric/fundamentals/fabric-trial",
+        "quote": "Wählen Sie **\"Arbeitsbereichseinstellungen\"** und dann **\"Arbeitsbereichstyp\"** aus.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "Workspaces",
+    "findings": [
+      {
+        "de": "Arbeitsbereiche",
+        "url": "https://learn.microsoft.com/de-de/fabric/data-engineering/tutorial-lakehouse-get-started",
+        "quote": "Wählen Sie **\"Arbeitsbereiche\"** und dann **\"+Neuer Arbeitsbereich\"** aus.",
+        "sourceRank": 3
+      }
+    ]
+  },
+  {
+    "en": "ELT",
+    "findings": [],
+    "note": "concept, not a UI label; skipped",
+    "de": null
+  },
+  {
+    "en": "SaaS",
+    "findings": [],
+    "note": "concept, skipped",
+    "de": null
+  },
+  {
+    "en": "capacity",
+    "findings": [],
+    "note": "concept (Kapazität), skipped",
+    "de": null
+  },
+  {
+    "en": "lakehouse",
+    "findings": [],
+    "note": "concept, skipped",
+    "de": null
+  },
+  {
+    "en": "read-only",
+    "findings": [
+      {
+        "de": "schreibgeschützt",
+        "url": "https://learn.microsoft.com/de-de/fabric/data-engineering/lakehouse-sql-analytics-endpoint",
+        "quote": "Der SQL-Analyseendpunkt bietet Ihnen eine schreibgeschützte T-SQL-Abfrageschnittstelle",
+        "sourceRank": 3
+      }
+    ],
+    "note": "concept, not a UI label"
+  },
+  {
+    "en": "workspace",
+    "findings": [],
+    "note": "concept (Arbeitsbereich), skipped",
+    "de": null
+  }
+]

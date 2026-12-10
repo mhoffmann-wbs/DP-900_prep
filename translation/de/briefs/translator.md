@@ -175,3 +175,10 @@ Report: files written, items translated, concerns by severity, the final checker
 - Before keeping a term English, search the whole glossary, including plural and compound forms ("shortcut" is "OneLake-Verknüpfung (shortcut)").
 - A role title for named staff appears only where the English gives one; never add it.
 - "virtual machine" → "virtueller Computer"; removing a row is "löschen", removing a table or object "entfernen".
+
+## Rulings from the sims and walkthroughs waves, binding
+
+- Portal labels: **German** (English) from the verified table only; English alone where Microsoft's German is missing or garbled. Never translate a UI label yourself.
+- Relationship (Power BI, data model) → "Beziehung", "in Beziehung setzen"; "verknüpfen/Verknüpfung" only for joins and OneLake shortcuts.
+- limit → "Grenze" (die), never "Limit" or "Einschränkung" (= constraint).
+- A simulator's ids, enum values and seed data are protected by the overlay system; keep seed data (names, columns, JSON) exactly as in English.
