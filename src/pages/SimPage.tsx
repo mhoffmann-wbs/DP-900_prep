@@ -8,7 +8,7 @@ import { SIMS, SIM_BY_ID, simGroups } from '../content/sims'
 import type { Sim } from '../content/schema'
 import { SIM_REGISTRY } from '../sims/registry'
 import { TryItems } from '../sims/TryItems'
-import { useCatalog } from '../i18n/catalog'
+import { localUrl, useCatalog } from '../i18n/catalog'
 
 export default function SimPage() {
   const t = useT()
@@ -53,6 +53,7 @@ function SimList() {
 
 function SimView({ sim }: { sim: Sim }) {
   const t = useT()
+  const lang = useLang()
   const cat = useCatalog()
   const entry = SIM_REGISTRY.get(sim.id)!
   const params = entry.params.safeParse(sim.params)
@@ -103,7 +104,7 @@ function SimView({ sim }: { sim: Sim }) {
             <ul className="mt-1 list-disc pl-5">
               {sim.links.map((l) => (
                 <li key={l.url}>
-                  <a href={l.url} target="_blank" rel="noreferrer" className="text-brand-dark underline">
+                  <a href={localUrl(lang, l.url)} target="_blank" rel="noreferrer" className="text-brand-dark underline">
                     {l.title}
                   </a>
                 </li>

@@ -1,0 +1,294 @@
+[
+  {
+    "english": {
+      "id": "streaming-windows",
+      "title": "Streaming windows",
+      "description": "Watch five minutes of dock events arrive and see a stream answer per minute and over a rolling window, while a batch job waits for all the data.",
+      "intro": "Every time a rider returns a bike, the dock sends an event. Drag the time slider to let the stream arrive. Count the events per interval or over a rolling window, and keep an eye on the batch job at the bottom: it can't answer until the last event is in.",
+      "objectives": [
+        "4.2.1"
+      ],
+      "takeaways": [
+        "Stream processing handles each event as it arrives, so its answers are seconds old. Batch processing waits until all the data is collected, so its answers come later, typically hours later.",
+        "A stream usually looks at the latest data or a time window: a count per minute, or a rolling window such as the last 30 seconds.",
+        "Batch can look at the whole dataset and suits complex analysis. Streaming suits simple aggregates such as counts and rolling averages, alerts and live dashboards.",
+        "Many solutions do both: the stream feeds a live view, and the same events are stored for batch analysis later."
+      ],
+      "tryItems": [
+        "4.2-022",
+        "4.2-005",
+        "4.2-031"
+      ],
+      "links": [
+        {
+          "title": "Learn: Understand batch and stream processing",
+          "url": "https://learn.microsoft.com/en-us/training/modules/explore-fundamentals-stream-processing/2-batch-stream"
+        }
+      ],
+      "params": {
+        "duration": 300,
+        "eventLabel": "a bike returned to a dock",
+        "intervalSizes": [
+          30,
+          60,
+          100
+        ],
+        "rollingSizes": [
+          30,
+          60
+        ],
+        "events": [
+          {
+            "t": 4,
+            "station": "Harbour Square"
+          },
+          {
+            "t": 19,
+            "station": "Market Hall"
+          },
+          {
+            "t": 41,
+            "station": "Ferry Pier"
+          },
+          {
+            "t": 58,
+            "station": "University Gate"
+          },
+          {
+            "t": 71,
+            "station": "Central Station"
+          },
+          {
+            "t": 77,
+            "station": "Old Mill Lane"
+          },
+          {
+            "t": 83,
+            "station": "Central Station"
+          },
+          {
+            "t": 89,
+            "station": "Riverside Park"
+          },
+          {
+            "t": 95,
+            "station": "Market Hall"
+          },
+          {
+            "t": 98,
+            "station": "Central Station"
+          },
+          {
+            "t": 104,
+            "station": "Hilltop Library"
+          },
+          {
+            "t": 109,
+            "station": "University Gate"
+          },
+          {
+            "t": 112,
+            "station": "Central Station"
+          },
+          {
+            "t": 116,
+            "station": "Harbour Square"
+          },
+          {
+            "t": 119,
+            "station": "Market Hall"
+          },
+          {
+            "t": 121,
+            "station": "Central Station"
+          },
+          {
+            "t": 126,
+            "station": "Ferry Pier"
+          },
+          {
+            "t": 133,
+            "station": "University Gate"
+          },
+          {
+            "t": 140,
+            "station": "Riverside Park"
+          },
+          {
+            "t": 152,
+            "station": "Central Station"
+          },
+          {
+            "t": 167,
+            "station": "Old Mill Lane"
+          },
+          {
+            "t": 190,
+            "station": "Harbour Square"
+          },
+          {
+            "t": 219,
+            "station": "Hilltop Library"
+          },
+          {
+            "t": 241,
+            "station": "Market Hall"
+          },
+          {
+            "t": 262,
+            "station": "Ferry Pier"
+          },
+          {
+            "t": 288,
+            "station": "University Gate"
+          }
+        ]
+      }
+    },
+    "german": {
+      "id": "streaming-windows",
+      "title": "Streaming-Zeitfenster",
+      "description": "Sieh fünf Minuten Dock-Ereignisse eintreffen und erlebe, wie ein Stream pro Minute und über ein rollierendes Fenster antwortet, während ein Batch-Auftrag auf alle Daten wartet.",
+      "intro": "Jedes Mal, wenn ein Kunde ein E-Bike zurückgibt, sendet das Dock ein Ereignis. Ziehe den Zeitregler, damit der Stream eintrifft. Zähle die Ereignisse pro Intervall oder über ein rollierendes Fenster und behalte den Batch-Auftrag unten im Blick: Er kann erst antworten, wenn das letzte Ereignis da ist.",
+      "objectives": [
+        "4.2.1"
+      ],
+      "takeaways": [
+        "Die Streamverarbeitung verarbeitet jedes Ereignis, sobald es eintrifft, ihre Antworten sind also nur Sekunden alt. Die Batchverarbeitung wartet, bis alle Daten gesammelt sind, ihre Antworten kommen später, meist Stunden später.",
+        "Ein Stream betrachtet meist die neuesten Daten oder ein Zeitfenster: eine Zahl pro Minute oder ein rollierendes Fenster wie die letzten 30 Sekunden.",
+        "Batch kann den ganzen Datenbestand betrachten und eignet sich für komplexe Analysen. Streaming eignet sich für einfache Aggregate wie Zählungen und gleitende Durchschnitte, für Warnungen und für Live-Dashboards.",
+        "Viele Lösungen tun beides: Der Stream speist eine Live-Ansicht, und dieselben Ereignisse werden für eine spätere Batch-Analyse gespeichert."
+      ],
+      "tryItems": [
+        "4.2-022",
+        "4.2-005",
+        "4.2-031"
+      ],
+      "links": [
+        {
+          "title": "Learn: Understand batch and stream processing",
+          "url": "https://learn.microsoft.com/en-us/training/modules/explore-fundamentals-stream-processing/2-batch-stream"
+        }
+      ],
+      "params": {
+        "duration": 300,
+        "eventLabel": "ein E-Bike an einem Dock zurückgegeben",
+        "intervalSizes": [
+          30,
+          60,
+          100
+        ],
+        "rollingSizes": [
+          30,
+          60
+        ],
+        "events": [
+          {
+            "t": 4,
+            "station": "Harbour Square"
+          },
+          {
+            "t": 19,
+            "station": "Market Hall"
+          },
+          {
+            "t": 41,
+            "station": "Ferry Pier"
+          },
+          {
+            "t": 58,
+            "station": "University Gate"
+          },
+          {
+            "t": 71,
+            "station": "Central Station"
+          },
+          {
+            "t": 77,
+            "station": "Old Mill Lane"
+          },
+          {
+            "t": 83,
+            "station": "Central Station"
+          },
+          {
+            "t": 89,
+            "station": "Riverside Park"
+          },
+          {
+            "t": 95,
+            "station": "Market Hall"
+          },
+          {
+            "t": 98,
+            "station": "Central Station"
+          },
+          {
+            "t": 104,
+            "station": "Hilltop Library"
+          },
+          {
+            "t": 109,
+            "station": "University Gate"
+          },
+          {
+            "t": 112,
+            "station": "Central Station"
+          },
+          {
+            "t": 116,
+            "station": "Harbour Square"
+          },
+          {
+            "t": 119,
+            "station": "Market Hall"
+          },
+          {
+            "t": 121,
+            "station": "Central Station"
+          },
+          {
+            "t": 126,
+            "station": "Ferry Pier"
+          },
+          {
+            "t": 133,
+            "station": "University Gate"
+          },
+          {
+            "t": 140,
+            "station": "Riverside Park"
+          },
+          {
+            "t": 152,
+            "station": "Central Station"
+          },
+          {
+            "t": 167,
+            "station": "Old Mill Lane"
+          },
+          {
+            "t": 190,
+            "station": "Harbour Square"
+          },
+          {
+            "t": 219,
+            "station": "Hilltop Library"
+          },
+          {
+            "t": 241,
+            "station": "Market Hall"
+          },
+          {
+            "t": 262,
+            "station": "Ferry Pier"
+          },
+          {
+            "t": 288,
+            "station": "University Gate"
+          }
+        ]
+      }
+    }
+  }
+]

@@ -1,0 +1,128 @@
+{
+ "cosmos-apis": {
+  "params.existing[1].label": {
+   "english": "MongoDB",
+   "german": "MongoDB"
+  },
+  "params.existing[3].label": {
+   "english": "Apache Cassandra",
+   "german": "Apache Cassandra"
+  }
+ },
+ "sql-chooser": {
+  "params.services[0].name": {
+   "english": "SQL Server on Azure VMs",
+   "german": "SQL Server auf virtuellen Azure-Computern"
+  },
+  "params.services[0].compatibility": {
+   "english": "fully compatible with SQL Server on your own hardware.",
+   "german": "vollständig kompatibel mit SQL Server auf deiner eigenen Hardware."
+  },
+  "params.services[0].manages": {
+   "english": "you update, configure and back up the operating system and SQL Server.",
+   "german": "du aktualisierst, konfigurierst und sicherst das Betriebssystem und SQL Server selbst."
+  },
+  "params.services[0].use": {
+   "english": "Move or extend an existing SQL Server when you need full control.",
+   "german": "Einen vorhandenen SQL Server umziehen oder erweitern, wenn du volle Kontrolle brauchst."
+  },
+  "params.services[1].name": {
+   "english": "Azure SQL Managed Instance",
+   "german": "Azure SQL Managed Instance"
+  },
+  "params.services[1].compatibility": {
+   "english": "near-100% compatible with on-premises SQL Server.",
+   "german": "nahezu 100 % kompatibel mit einem lokalen SQL Server."
+  },
+  "params.services[1].manages": {
+   "english": "Microsoft automates patching, backups and monitoring.",
+   "german": "Microsoft automatisiert Patching, Sicherungen und Überwachung."
+  },
+  "params.services[1].use": {
+   "english": "Move most existing SQL Server databases with minimal changes.",
+   "german": "Die meisten vorhandenen SQL Server-Datenbanken mit minimalen Änderungen umziehen."
+  },
+  "params.services[2].name": {
+   "english": "Azure SQL Database",
+   "german": "Azure SQL-Datenbank"
+  },
+  "params.services[2].compatibility": {
+   "english": "most core database-level features; some features an old app relies on may be missing.",
+   "german": "die meisten Kernfunktionen auf Datenbankebene; manche Funktionen, auf die sich eine alte Anwendung stützt, können fehlen."
+  },
+  "params.services[2].manages": {
+   "english": "Microsoft automates updates, backups and recovery.",
+   "german": "Microsoft automatisiert Updates, Sicherungen und Wiederherstellung."
+  },
+  "params.services[2].use": {
+   "english": "Build a new cloud application with minimal administration.",
+   "german": "Eine neue Cloudanwendung mit minimalem Verwaltungsaufwand entwickeln."
+  },
+  "params.services[3].name": {
+   "english": "Azure Database for PostgreSQL",
+   "german": "Azure Database for PostgreSQL"
+  },
+  "params.services[3].compatibility": {
+   "english": "a managed PostgreSQL; a few extensions and server-level tools aren't available.",
+   "german": "ein verwaltetes PostgreSQL; einige Erweiterungen und Tools auf Serverebene sind nicht verfügbar."
+  },
+  "params.services[3].manages": {
+   "english": "Microsoft handles backups, high availability and failover.",
+   "german": "Microsoft kümmert sich um Sicherungen, Hochverfügbarkeit und Failover."
+  },
+  "params.services[3].use": {
+   "english": "Move a PostgreSQL app without significant changes.",
+   "german": "Eine PostgreSQL-Anwendung ohne wesentliche Änderungen umziehen."
+  },
+  "params.services[4].name": {
+   "english": "Azure Database for MySQL",
+   "german": "Azure Database for MySQL"
+  },
+  "params.services[4].compatibility": {
+   "english": "based on MySQL Community Edition; some security and administration functions aren't available.",
+   "german": "basiert auf MySQL Community Edition; einige Sicherheits- und Verwaltungsfunktionen sind nicht verfügbar."
+  },
+  "params.services[4].manages": {
+   "english": "Microsoft handles backups, high availability and failover.",
+   "german": "Microsoft kümmert sich um Sicherungen, Hochverfügbarkeit und Failover."
+  },
+  "params.services[4].use": {
+   "english": "Move a MySQL app without significant changes.",
+   "german": "Eine MySQL-Anwendung ohne wesentliche Änderungen umziehen."
+  }
+ },
+ "storage-picker": {
+  "params.services[0].name": {
+   "english": "Blob storage",
+   "german": "Azure Blob Storage"
+  },
+  "params.services[0].what": {
+   "english": "Unstructured files in containers, read and written by applications through an API.",
+   "german": "Unstrukturierte Dateien in Containern, die Anwendungen über eine API lesen und schreiben."
+  },
+  "params.services[1].name": {
+   "english": "Data Lake Storage Gen2",
+   "german": "Azure Data Lake Storage Gen2"
+  },
+  "params.services[1].what": {
+   "english": "Blob storage with the hierarchical namespace turned on: real folders, per-folder permissions, ready for analytics tools.",
+   "german": "Blob Storage mit eingeschaltetem hierarchischem Namespace: echte Ordner, Berechtigungen pro Ordner, bereit für Analysewerkzeuge."
+  },
+  "params.services[2].name": {
+   "english": "Azure Files",
+   "german": "Azure Files"
+  },
+  "params.services[2].what": {
+   "english": "Cloud file shares that computers open like a network drive, over SMB or NFS.",
+   "german": "Cloud-Dateifreigaben, die Computer wie ein Netzlaufwerk öffnen, über SMB oder NFS."
+  },
+  "params.services[3].name": {
+   "english": "Table storage",
+   "german": "Azure Table Storage"
+  },
+  "params.services[3].what": {
+   "english": "Key-value rows found by partition key and row key; rows can have different columns.",
+   "german": "Schlüssel-Wert-Zeilen, die über Partitionsschlüssel und Zeilenschlüssel gefunden werden; Zeilen können unterschiedliche Spalten haben."
+  }
+ }
+}

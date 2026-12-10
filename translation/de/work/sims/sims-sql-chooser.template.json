@@ -1,0 +1,83 @@
+[
+  {
+    "title": "Azure SQL chooser",
+    "description": "Describe a database and land on SQL Server on a virtual machine, Azure SQL Managed Instance, Azure SQL Database or a managed open-source service.",
+    "intro": "Every relational service on Azure trades control against work. Start with a new cloud app, then switch to an existing SQL Server and tick \"complete control\" to see the answer move. Then place Brightspoke's own databases.",
+    "takeaways": [
+      "Azure SQL Database (PaaS) is the usual choice for a new cloud application with minimal administration. An elastic pool lets several databases with different busy times share resources.",
+      "Azure SQL Managed Instance (PaaS) is near-100% compatible with on-premises SQL Server, so it suits moving an existing SQL Server with minimal changes while Microsoft automates patching and backups.",
+      "SQL Server on Azure Virtual Machines is the only IaaS member of the family: full control and full compatibility, but you patch and back it up yourself.",
+      "Teams that already use PostgreSQL or MySQL move to Azure Database for PostgreSQL or Azure Database for MySQL without significant changes to their applications."
+    ],
+    "params": {
+      "starts": [
+        {
+          "label": "A new cloud app"
+        },
+        {
+          "label": "An existing SQL Server"
+        },
+        {
+          "label": "An existing PostgreSQL app"
+        },
+        {
+          "label": "An existing MySQL app"
+        }
+      ],
+      "options": [
+        {
+          "name": "Elastic pool",
+          "what": "the databases share one pool of resources and take turns using it."
+        },
+        {
+          "name": "Serverless compute",
+          "what": "compute adjusts automatically and you pay for what's used."
+        },
+        {
+          "name": "Hyperscale tier",
+          "what": "for very large databases, up to 128 TB."
+        }
+      ],
+      "scenarios": [
+        {
+          "text": "A brand-new rider payments system, built for the cloud. Priya Nair wants as little patching as possible.",
+          "why": "A new cloud app with minimal administration is the textbook case for Azure SQL Database."
+        },
+        {
+          "text": "The depot management app, built for SQL Server over many years and relying on advanced SQL Server features. It should move with minimal code changes, and nobody wants to patch servers.",
+          "why": "Managed Instance is near-100% compatible with on-premises SQL Server and is still PaaS, so Microsoft does the patching and backups."
+        },
+        {
+          "text": "An old depot tool whose vendor agent must be installed on the operating system of the machine that runs SQL Server.",
+          "why": "Only a virtual machine gives access to the operating system. The price is that Priya's team patches and backs it up."
+        },
+        {
+          "text": "The route planner, built on PostgreSQL. The developers want to keep their code and tools while Microsoft handles backups and failover.",
+          "why": "Azure Database for PostgreSQL runs PostgreSQL as a managed service, so the app moves without significant changes."
+        },
+        {
+          "text": "A web app inherited from a partner city, written for MySQL.",
+          "why": "Azure Database for MySQL is the managed home for an existing MySQL app. Azure SQL services run SQL Server, a different product."
+        },
+        {
+          "text": "Several small city databases for new regional pilots: one is busy at the start of the month, another mid-month, a third at weekends.",
+          "why": "Azure SQL Database with an elastic pool lets databases with different busy times share one set of resources, which cuts cost."
+        },
+        {
+          "text": "A staging copy of the rides database that is only used during working hours.",
+          "why": "Azure SQL Database's serverless compute adjusts to the load and bills for the compute actually used."
+        },
+        {
+          "text": "A new rides history store expected to grow very large, up to 128 TB, that must scale quickly and back up fast.",
+          "why": "The Hyperscale service tier of Azure SQL Database is designed for very large databases, up to 128 TB."
+        },
+        {
+          "text": "The staff rota database on an on-premises SQL Server. Tomás Herrera wants to lift and shift it without redesigning it, and to stop doing backups by hand.",
+          "why": "Lift and shift of an existing SQL Server with automated backups points to Managed Instance: near-100% compatible and managed."
+        }
+      ]
+    },
+    "id": "sql-chooser",
+    "srcHash": "4c66a0b4"
+  }
+]

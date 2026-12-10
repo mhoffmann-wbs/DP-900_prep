@@ -1,0 +1,1 @@
+{"id": "review-sims-pipeline-1", "item": "pipeline", "field": "params.scenarios[3].brief", "type": "style", "severity": "check", "english": "a message should go to the van crew", "german": "an die Transporterteam", "suggested": "an das Transporterteam", "reason": "Grammar: Transporterteam is neuter, so 'an das'.", "agent": "reviewer-pipeline"}

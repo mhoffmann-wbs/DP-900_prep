@@ -1,0 +1,96 @@
+[
+  {
+    "title": "Storage picker",
+    "description": "Place Brightspoke's photos, backups, exports, shared folders and dock lookups on Blob storage, Data Lake Storage Gen2, Azure Files or Table storage, and choose a blob access tier.",
+    "intro": "One storage account, four ways to use it. Pick what the data is and, for files that apps read, how often they're needed, and watch the recommended service and tier change. Then find a home for each of Brightspoke's data sets.",
+    "takeaways": [
+      "Blob storage holds unstructured files that applications read and write through an API. Folders in a blob name are only virtual.",
+      "Turning on the hierarchical namespace makes the account Data Lake Storage Gen2: real folders, access control lists per file and folder, and compatibility with analytics systems. The upgrade is one-way.",
+      "Azure Files is a cloud network drive that computers open over SMB (Windows, Linux and macOS) or NFS (Linux only).",
+      "Table storage keeps key-value rows identified by a partition key and a row key. Rows can have different columns, and there are no joins or foreign keys.",
+      "Hot, cool and cold blobs are read within milliseconds; archive blobs are offline and must be rehydrated first, which can take up to 15 hours. Minimum stays are 30 days (cool), 90 days (cold) and 180 days (archive)."
+    ],
+    "params": {
+      "kinds": [
+        {
+          "label": "Files an app reads and writes"
+        },
+        {
+          "label": "Analytics files needing real folders"
+        },
+        {
+          "label": "A shared drive people open"
+        },
+        {
+          "label": "Rows looked up by key"
+        }
+      ],
+      "tiers": [
+        {
+          "name": "Hot",
+          "bestFor": "Data used frequently. The default tier.",
+          "minimumStay": "none stated.",
+          "readDelay": "a few milliseconds."
+        },
+        {
+          "name": "Cool",
+          "bestFor": "Data accessed infrequently: cheaper to store, costlier to read than hot.",
+          "minimumStay": "30 days.",
+          "readDelay": "a few milliseconds."
+        },
+        {
+          "name": "Cold",
+          "bestFor": "Data rarely accessed but still needed fast, such as short-term backups.",
+          "minimumStay": "90 days.",
+          "readDelay": "a few milliseconds."
+        },
+        {
+          "name": "Archive",
+          "bestFor": "History you must keep but almost never read: the lowest storage cost. Offline until rehydrated to another tier.",
+          "minimumStay": "180 days.",
+          "readDelay": "up to 15 hours."
+        }
+      ],
+      "scenarios": [
+        {
+          "text": "This month's maintenance photos, uploaded by the mechanics' app and viewed several times a day.",
+          "why": "Photos are unstructured files used by an app, so they're blobs; frequent use calls for the hot tier."
+        },
+        {
+          "text": "Last quarter's invoice PDFs, opened only occasionally, but they must open within milliseconds when someone does.",
+          "why": "Cool is for data accessed infrequently: cheaper to store than hot, still read within milliseconds."
+        },
+        {
+          "text": "Short-term database backups, rarely touched, but a restore has to start straight away when needed.",
+          "why": "The course gives short-term backups as the example for cold: rarely accessed, yet retrievable fast."
+        },
+        {
+          "text": "Seven-year-old database backups that Priya Nair must keep for legal reasons and will almost never read.",
+          "why": "Archive has the lowest storage cost. If a backup is ever needed, it must be rehydrated first, which can take up to 15 hours."
+        },
+        {
+          "text": "Monthly CSV and Parquet ride exports for Mei Lin's analysis, organized in folders by year and month, with permissions per folder.",
+          "why": "Real folders with their own permissions need the hierarchical namespace, which makes the account Data Lake Storage Gen2."
+        },
+        {
+          "text": "Shared operations documents and depot spreadsheets that staff open from their laptops like a normal drive.",
+          "why": "Azure Files gives cloud file shares that computers open over SMB, with real folders, like an office network drive."
+        },
+        {
+          "text": "A Linux analytics server that needs to mount a shared folder using NFS.",
+          "why": "Azure Files supports NFS for Linux clients (on the SSD tier, through a private or service endpoint). Blob storage isn't a mounted drive."
+        },
+        {
+          "text": "A dock status lookup: for each station and dock number, whether it's working and how many bikes are free. No joins, just fast lookups.",
+          "why": "Table storage finds a row by partition key (the station) and row key (the dock) quickly, and rows may lack a value such as free docks."
+        },
+        {
+          "text": "A simple contact list where one row per rider holds all of that rider's phone numbers, and some riders have more numbers than others.",
+          "why": "Table storage keeps denormalized rows whose columns can vary from row to row, looked up by key."
+        }
+      ]
+    },
+    "id": "storage-picker",
+    "srcHash": "1639745a"
+  }
+]

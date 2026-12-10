@@ -1,0 +1,115 @@
+{
+  "title": "Visual-Auswahl",
+  "description": "Wähle für jede Frage von Brightspoke das passende Power BI-Visual und sieh es aus echten Fahrtdaten gezeichnet. Erkunde dann das Sternschema dahinter und führe einen Drilldown vom Jahr bis zum Tag aus.",
+  "intro": "Mei Lin baut den Septemberbericht von Brightspoke. Wähle für jede Frage das Visual, das du verwenden würdest; der Entwurf zeigt dann die Antwort, gezeichnet aus denselben Daten, die du in der SQL-Spielwiese abfragen kannst. Klicke weiter unten im Modell auf eine Dimension, um zu sehen, über welche Beziehung die Zahlen laufen, und führe einen Drilldown durch die Datumshierarchie aus.",
+  "takeaways": [
+    "Wähle das Visual nach der Frage: genaue Werte in einer Tabelle, eine wichtige Kennzahl auf einer Karte (card), Kategorien im Vergleich in einem Balkendiagramm oder Säulendiagramm, Veränderung über die Zeit in einem Liniendiagramm, Anteile eines Ganzen in einem Kreisdiagramm, zwei Measures gegeneinander in einem Punktdiagramm (scatter plot) und Orte auf einer Karte (map).",
+    "Ein Semantikmodell (semantic model) enthält Measures (Zahlen, die du summierst, etwa den Umsatz) und Dimensionen (wonach du sie aufteilst, etwa Tarif, Bezirk oder Datum).",
+    "In einem Sternschema liegt die Faktentabelle in der Mitte und ist über einen Schlüssel mit jeder Dimensionstabelle verbunden. Power BI folgt diesen Beziehungen, wenn du ein Feld auf ein Visual ziehst.",
+    "Mit einer Hierarchie wie Jahr, Monat und Tag können Betrachtende in den Summen nach unten und wieder nach oben navigieren (Drilldown). Sie gehört zum Modell und ist kein Diagrammtyp."
+  ],
+  "links": [
+    {
+      "title": "Learn: Grundkonzepte der Datenmodellierung beschreiben"
+    },
+    {
+      "title": "Learn: Überlegungen zur Datenvisualisierung beschreiben"
+    }
+  ],
+  "params": {
+    "visuals": [
+      {
+        "name": "Tabelle",
+        "bestFor": "Viele zusammengehörige Werte, genau dargestellt"
+      },
+      {
+        "name": "Karte (card)",
+        "bestFor": "Eine wichtige Zahl"
+      },
+      {
+        "name": "Balkendiagramm oder Säulendiagramm",
+        "bestFor": "Zahlen über getrennte Kategorien hinweg vergleichen"
+      },
+      {
+        "name": "Liniendiagramm",
+        "bestFor": "Trends, oft über die Zeit"
+      },
+      {
+        "name": "Kreisdiagramm",
+        "bestFor": "Kategorien als Anteile einer Gesamtsumme"
+      },
+      {
+        "name": "Punktdiagramm",
+        "bestFor": "Zwei numerische Measures gegeneinander, um einen Zusammenhang zu erkennen"
+      },
+      {
+        "name": "Karte (map)",
+        "bestFor": "Werte für Orte oder geografische Gebiete"
+      }
+    ],
+    "questions": [
+      {
+        "text": "Wie hat sich die Zahl der Fahrten pro Tag im September verändert?",
+        "why": "Veränderung über die Zeit ist ein Trend, und ein Liniendiagramm zeigt ihn: die Datumswerte unten, die Fahrten an der Seite."
+      },
+      {
+        "text": "Welcher Bezirk bringt den meisten Umsatz, im direkten Vergleich?",
+        "why": "Eine Zahl über getrennte Kategorien hinweg zu vergleichen, ist das, wofür Balken da sind. Ihre Längen lassen sich leicht vergleichen."
+      },
+      {
+        "text": "Welchen Anteil am Gesamtumsatz bringt jeder Mitgliedstarif?",
+        "why": "Anteile an einem Ganzen sind Teile einer Gesamtsumme, die ein Kreisdiagramm als Segmente zeigt."
+      },
+      {
+        "text": "Wie hoch ist der bisherige Gesamtumsatz, als eine große Zahl oben auf der Seite?",
+        "why": "Eine wichtige Zahl gehört auf eine Karte (card)."
+      },
+      {
+        "text": "Legen längere Fahrten mehr Strecke zurück?",
+        "why": "Zwei Measures gegeneinander (Dauer und Strecke) ergeben ein Punktdiagramm. Hier bilden die Punkte eine gerade Linie: In den Seed-Daten steigt die Strecke genau mit der Dauer."
+      },
+      {
+        "text": "Wo in der Stadt beginnen Fahrten, nach Bezirk?",
+        "why": "Werte für Orte gehören auf eine Karte (map), damit Menschen sehen, wo etwas geschieht."
+      },
+      {
+        "text": "Wie lauten die genauen Fahrtenzahlen und der Umsatz für jede Station?",
+        "why": "Viele zusammengehörige Werte, die Menschen genau brauchen, stehen am besten in einer Tabelle."
+      }
+    ],
+    "model": {
+      "measure": "Umsatz (die Summe von amount)",
+      "dimensions": [
+        {
+          "levels": [
+            {
+              "name": "Jahr"
+            },
+            {
+              "name": "Monat"
+            },
+            {
+              "name": "Tag"
+            }
+          ]
+        },
+        {
+          "levels": [
+            {
+              "name": "Bezirk"
+            }
+          ]
+        },
+        {
+          "levels": [
+            {
+              "name": "Plan"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "id": "visual-chooser",
+  "srcHash": "06b3823e"
+}

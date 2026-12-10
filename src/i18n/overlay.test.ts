@@ -100,4 +100,17 @@ describe('overlays', () => {
     const offered = DRILL_DECKS.filter((deck) => /"(distractors|answer|bucket)"/.test(JSON.stringify(overlayTemplate(deck)))).map((d) => d.id)
     expect(offered).toEqual([])
   })
+
+  it('protects services, needs, access and existing as ids, but translates them when they hold labelled objects', () => {
+    const item = {
+      id: 'x',
+      services: ['azure-sql-database'],
+      params: { services: [{ id: 'blob', name: 'Blob storage' }], needs: [{ id: 'pool', label: 'Several databases' }], existing: 'none' },
+    }
+    expect(overlayTemplate(item)).toEqual({
+      id: 'x',
+      srcHash: textHash(item),
+      params: { services: [{ name: 'Blob storage' }], needs: [{ label: 'Several databases' }] },
+    })
+  })
 })

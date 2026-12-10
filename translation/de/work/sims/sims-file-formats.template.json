@@ -1,0 +1,49 @@
+[
+  {
+    "title": "File format inspector",
+    "description": "See the same six Brightspoke rides as CSV, JSON, XML, Parquet and Avro, and compare readability, row or column layout, where the schema lives and size.",
+    "intro": "These are Brightspoke's first six rides of September, straight from the rides table. Pick a format to see how it stores them. Then tick the columns a question needs and watch how much a row-based file and a columnar file each have to read.",
+    "takeaways": [
+      "CSV, JSON and XML are text that people can open and read. CSV is the simplest for structured data; JSON also handles semi-structured, nested data; XML is the older, wordier alternative to JSON.",
+      "Parquet is columnar: it stores the values of each column together, in row groups described by metadata, so analytics can read just the columns it needs. It's common in data lakes and lakehouses.",
+      "Avro is row-based: a header written in JSON describes the structure, followed by binary blocks of records. It keeps storage and network needs small.",
+      "Optimized formats such as Parquet and Avro aren't readable by people; they trade readability for compression and faster processing. Delta Lake is Parquet plus a transaction log."
+    ],
+    "params": {
+      "formats": [
+        {
+          "name": "CSV (delimited text)",
+          "schema": "Optionally the field names on the first line. Nothing says what type each field is.",
+          "bestFor": "Structured data shared with many tools",
+          "note": "Commas separate the fields and a new line ends each row. TSV, space-delimited and fixed-width files work the same way."
+        },
+        {
+          "name": "JSON",
+          "schema": "Every object names its own fields, so each record describes itself.",
+          "bestFor": "Structured and semi-structured data",
+          "note": "Objects sit in braces, collections in square brackets, and attributes are name:value pairs. A value can itself be an object or a list, so JSON can nest."
+        },
+        {
+          "name": "XML",
+          "schema": "Tags in angle brackets around every value name the elements.",
+          "bestFor": "Older systems that still use it",
+          "note": "Popular in the 1990s and 2000s and largely superseded by the shorter JSON. Count the characters it spends on tags."
+        },
+        {
+          "name": "Parquet",
+          "schema": "Metadata in the file describes the row groups and the columns in each chunk.",
+          "bestFor": "Large analytical data sets",
+          "note": "An Apache project. Values of one column are stored together, so a reader can jump straight to the row groups and columns it needs. It compresses efficiently and handles nested data."
+        },
+        {
+          "name": "Avro",
+          "schema": "A header, written in JSON, describes the structure. The records after it hold only values.",
+          "bestFor": "Compact, row-by-row data",
+          "note": "An Apache project. The data follows the header as binary blocks of records, which an application decodes with the header. It keeps storage and network needs small."
+        }
+      ]
+    },
+    "id": "file-formats",
+    "srcHash": "59011f60"
+  }
+]

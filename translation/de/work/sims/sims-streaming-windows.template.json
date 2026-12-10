@@ -1,0 +1,18 @@
+[
+  {
+    "title": "Streaming windows",
+    "description": "Watch five minutes of dock events arrive and see a stream answer per minute and over a rolling window, while a batch job waits for all the data.",
+    "intro": "Every time a rider returns a bike, the dock sends an event. Drag the time slider to let the stream arrive. Count the events per interval or over a rolling window, and keep an eye on the batch job at the bottom: it can't answer until the last event is in.",
+    "takeaways": [
+      "Stream processing handles each event as it arrives, so its answers are seconds old. Batch processing waits until all the data is collected, so its answers come later, typically hours later.",
+      "A stream usually looks at the latest data or a time window: a count per minute, or a rolling window such as the last 30 seconds.",
+      "Batch can look at the whole dataset and suits complex analysis. Streaming suits simple aggregates such as counts and rolling averages, alerts and live dashboards.",
+      "Many solutions do both: the stream feeds a live view, and the same events are stored for batch analysis later."
+    ],
+    "params": {
+      "eventLabel": "a bike returned to a dock"
+    },
+    "id": "streaming-windows",
+    "srcHash": "ae261e61"
+  }
+]

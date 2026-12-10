@@ -1,0 +1,116 @@
+[
+  {
+    "title": "Cosmos DB API picker",
+    "description": "Match Brightspoke workloads and inherited apps to the five Azure Cosmos DB APIs, and see the same rider as a document, as rows and as a graph.",
+    "intro": "When you create a Cosmos DB account, you choose an API. Say what the app runs on today and whether relationships matter, and see which API fits. Then switch between the APIs to see how each one stores the same rider.",
+    "takeaways": [
+      "The five APIs are NoSQL, MongoDB, Table, Apache Cassandra and Apache Gremlin. The API decides the data format, the query language and the client libraries.",
+      "An existing MongoDB, Apache Cassandra or Azure Table storage app moves to the matching API with minimal code changes.",
+      "Cosmos DB for NoSQL, previously called the SQL API, stores JSON documents and is the native choice for a new app.",
+      "Gremlin stores a graph of vertices and edges, for when the connections between items matter as much as the items.",
+      "Cosmos DB for PostgreSQL is not one of the five APIs: it's a separate offering on a retirement path."
+    ],
+    "params": {
+      "relationshipsLabel": "The connections between items matter as much as the items",
+      "apis": [
+        {
+          "name": "Cosmos DB for NoSQL",
+          "model": "JSON documents",
+          "language": "a SQL-like syntax",
+          "pickWhen": "A new app, or the native API. It was previously called the SQL API.",
+          "view": {
+            "text": "{\n  \"id\": \"rider-0007\",\n  \"displayName\": \"Amara\",\n  \"homeStation\": \"University Gate\",\n  \"preferences\": { \"unit\": \"km\", \"notifications\": true },\n  \"savedRoutes\": [\n    { \"name\": \"To work\", \"from\": \"University Gate\", \"to\": \"Market Hall\" }\n  ]\n}"
+          }
+        },
+        {
+          "name": "Cosmos DB for MongoDB",
+          "model": "documents stored as BSON (Binary JSON), shown here as JSON",
+          "language": "the MongoDB Query Language (MQL)",
+          "pickWhen": "The team has MongoDB skills or an existing MongoDB app.",
+          "view": {
+            "text": "{\n  \"_id\": \"rider-0007\",\n  \"displayName\": \"Amara\",\n  \"homeStation\": \"University Gate\",\n  \"savedRoutes\": [\n    { \"name\": \"To work\", \"from\": \"University Gate\", \"to\": \"Market Hall\" }\n  ]\n}"
+          }
+        },
+        {
+          "name": "Cosmos DB for Table",
+          "model": "key-value rows, each identified by PartitionKey plus RowKey",
+          "language": "REST-style access, as in Azure Table storage",
+          "pickWhen": "An Azure Table storage app needs more scale, global distribution or automatic indexing."
+        },
+        {
+          "name": "Cosmos DB for Apache Cassandra",
+          "model": "column-family tables, whose rows needn't share the same columns",
+          "language": "the Cassandra Query Language (CQL), which is similar to SQL",
+          "pickWhen": "An Apache Cassandra workload is moving to a managed cloud database."
+        },
+        {
+          "name": "Cosmos DB for Apache Gremlin",
+          "model": "a graph of vertices (nodes) joined by edges",
+          "language": "Gremlin, a language for traversing the graph",
+          "pickWhen": "The connections between items matter as much as the items.",
+          "view": {
+            "vertices": [
+              {
+                "label": "rider"
+              },
+              {
+                "label": "station"
+              },
+              {
+                "label": "station"
+              }
+            ],
+            "edges": [
+              {
+                "label": "home station"
+              },
+              {
+                "label": "rides from"
+              },
+              {
+                "label": "route to"
+              }
+            ]
+          }
+        }
+      ],
+      "notAnApi": "Not on the list: Azure Cosmos DB for PostgreSQL is a separate offering, not one of the five APIs. It's on a retirement path and no longer recommended for new projects; Microsoft points to Azure Database for PostgreSQL or Cosmos DB for NoSQL.",
+      "scenarios": [
+        {
+          "text": "A brand-new version of the rider app that stores each rider's profile, preferences and saved routes as one JSON document.",
+          "why": "A new app storing JSON documents uses the native API, Cosmos DB for NoSQL."
+        },
+        {
+          "text": "A partner's booking app built with MongoDB drivers that should move to Azure with minimal code changes.",
+          "why": "Cosmos DB for MongoDB lets an existing MongoDB app keep its drivers and query language."
+        },
+        {
+          "text": "A depot app already on Azure Table storage that now needs more scale, global distribution and automatic secondary indexes.",
+          "why": "Cosmos DB for Table uses the same key-value model as Table storage and adds higher performance, global distribution and automatic indexing."
+        },
+        {
+          "text": "An existing Apache Cassandra workload, queried with CQL, that should move to a managed cloud database.",
+          "why": "Cosmos DB for Apache Cassandra accepts the existing column-family tables and CQL queries."
+        },
+        {
+          "text": "A new map of which stations connect to each other, with stations as vertices and the rides between them as edges.",
+          "why": "Vertices and edges are a graph, and Gremlin is the graph API."
+        },
+        {
+          "text": "A new recommendation feature: \"riders who take your routes also ride with…\", built on who rides with whom.",
+          "why": "Recommendations based on relationships between riders are a typical graph workload."
+        },
+        {
+          "text": "A new operational store for bikes reporting their location and battery every few seconds, as small JSON messages.",
+          "why": "IoT and telemetry is a typical Cosmos DB fit, and a new app with JSON items uses Cosmos DB for NoSQL."
+        },
+        {
+          "text": "A new online shop for helmets and locks, where each product has different properties.",
+          "why": "Catalogs whose items differ suit JSON documents, and a new app uses the native NoSQL API."
+        }
+      ]
+    },
+    "id": "cosmos-apis",
+    "srcHash": "6fdb2753"
+  }
+]

@@ -1,0 +1,144 @@
+[
+  {
+    "id": "file-formats",
+    "title": "File format inspector",
+    "description": "See the same six Brightspoke rides as CSV, JSON, XML, Parquet and Avro, and compare readability, row or column layout, where the schema lives and size.",
+    "intro": "These are Brightspoke's first six rides of September, straight from the rides table. Pick a format to see how it stores them. Then tick the columns a question needs and watch how much a row-based file and a columnar file each have to read.",
+    "objectives": [
+      "1.2.1"
+    ],
+    "takeaways": [
+      "CSV, JSON and XML are text that people can open and read. CSV is the simplest for structured data; JSON also handles semi-structured, nested data; XML is the older, wordier alternative to JSON.",
+      "Parquet is columnar: it stores the values of each column together, in row groups described by metadata, so analytics can read just the columns it needs. It's common in data lakes and lakehouses.",
+      "Avro is row-based: a header written in JSON describes the structure, followed by binary blocks of records. It keeps storage and network needs small.",
+      "Optimized formats such as Parquet and Avro aren't readable by people; they trade readability for compression and faster processing. Delta Lake is Parquet plus a transaction log."
+    ],
+    "tryItems": [
+      "1.2-002",
+      "1.2-003",
+      "1.2-007"
+    ],
+    "links": [
+      {
+        "title": "Learn: Identify data formats",
+        "url": "https://learn.microsoft.com/en-us/training/modules/explore-core-data-concepts/2-data-formats"
+      }
+    ],
+    "params": {
+      "columns": [
+        {
+          "name": "ride_id",
+          "type": "int"
+        },
+        {
+          "name": "rider_id",
+          "type": "int"
+        },
+        {
+          "name": "start_station_id",
+          "type": "int"
+        },
+        {
+          "name": "started_at",
+          "type": "string"
+        },
+        {
+          "name": "distance_km",
+          "type": "double"
+        }
+      ],
+      "rows": [
+        [
+          "1",
+          "7",
+          "4",
+          "2026-09-01 07:00",
+          "4.25"
+        ],
+        [
+          "2",
+          "12",
+          "7",
+          "2026-09-01 14:13",
+          "7.00"
+        ],
+        [
+          "3",
+          "2",
+          "2",
+          "2026-09-01 21:26",
+          "9.75"
+        ],
+        [
+          "4",
+          "8",
+          "5",
+          "2026-09-02 04:39",
+          "3.75"
+        ],
+        [
+          "5",
+          "13",
+          "8",
+          "2026-09-02 11:52",
+          "6.50"
+        ],
+        [
+          "6",
+          "3",
+          "3",
+          "2026-09-02 19:05",
+          "9.25"
+        ]
+      ],
+      "rowGroupSize": 3,
+      "formats": [
+        {
+          "id": "csv",
+          "name": "CSV (delimited text)",
+          "readable": true,
+          "layout": "row",
+          "schema": "Optionally the field names on the first line. Nothing says what type each field is.",
+          "bestFor": "Structured data shared with many tools",
+          "note": "Commas separate the fields and a new line ends each row. TSV, space-delimited and fixed-width files work the same way."
+        },
+        {
+          "id": "json",
+          "name": "JSON",
+          "readable": true,
+          "layout": "row",
+          "schema": "Every object names its own fields, so each record describes itself.",
+          "bestFor": "Structured and semi-structured data",
+          "note": "Objects sit in braces, collections in square brackets, and attributes are name:value pairs. A value can itself be an object or a list, so JSON can nest."
+        },
+        {
+          "id": "xml",
+          "name": "XML",
+          "readable": true,
+          "layout": "row",
+          "schema": "Tags in angle brackets around every value name the elements.",
+          "bestFor": "Older systems that still use it",
+          "note": "Popular in the 1990s and 2000s and largely superseded by the shorter JSON. Count the characters it spends on tags."
+        },
+        {
+          "id": "parquet",
+          "name": "Parquet",
+          "readable": false,
+          "layout": "column",
+          "schema": "Metadata in the file describes the row groups and the columns in each chunk.",
+          "bestFor": "Large analytical data sets",
+          "note": "An Apache project. Values of one column are stored together, so a reader can jump straight to the row groups and columns it needs. It compresses efficiently and handles nested data."
+        },
+        {
+          "id": "avro",
+          "name": "Avro",
+          "readable": false,
+          "layout": "row",
+          "schema": "A header, written in JSON, describes the structure. The records after it hold only values.",
+          "bestFor": "Compact, row-by-row data",
+          "note": "An Apache project. The data follows the header as binary blocks of records, which an application decodes with the header. It keeps storage and network needs small."
+        }
+      ]
+    }
+  }
+]

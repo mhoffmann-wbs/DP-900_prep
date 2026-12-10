@@ -1,0 +1,136 @@
+{
+  "title": "Auswahl der Cosmos DB-API",
+  "description": "Ordne Workloads und bestehende Apps von Brightspoke den fünf Azure Cosmos DB-APIs zu und sieh denselben Kundendatensatz als Dokument, als Zeilen und als Graph.",
+  "intro": "Beim Erstellen eines Cosmos DB-Kontos wählst du eine API. Gib an, worauf die App heute läuft und ob Beziehungen wichtig sind, und sieh, welche API passt. Wechsle dann zwischen den APIs und sieh, wie jede denselben Kunden speichert.",
+  "takeaways": [
+    "Die fünf APIs sind NoSQL, MongoDB, Table, Apache Cassandra und Apache Gremlin. Die API bestimmt das Datenformat, die Abfragesprache und die Clientbibliotheken.",
+    "Eine bestehende MongoDB-, Apache Cassandra- oder Azure Table Storage-App zieht mit minimalen Codeänderungen auf die passende API um.",
+    "Cosmos DB for NoSQL, früher SQL-API genannt, speichert JSON-Dokumente und ist die native Wahl für eine neue App.",
+    "Gremlin speichert einen Graphen aus Knoten (vertices) und Kanten (edges), wenn die Verbindungen zwischen den Elementen genauso wichtig sind wie die Elemente.",
+    "Cosmos DB for PostgreSQL gehört nicht zu den fünf APIs: Es ist ein eigenes Angebot auf dem Weg zur Einstellung."
+  ],
+  "links": [
+    {
+      "title": "Learn: Azure Cosmos DB-APIs identifizieren"
+    },
+    {
+      "title": "Learn: Azure Cosmos DB beschreiben"
+    }
+  ],
+  "params": {
+    "existing": [
+      {
+        "label": "Noch nichts: eine neue App"
+      },
+      {
+        "label": "MongoDB"
+      },
+      {
+        "label": "Azure Table Storage"
+      },
+      {
+        "label": "Apache Cassandra"
+      }
+    ],
+    "relationshipsLabel": "Die Verbindungen zwischen den Elementen sind genauso wichtig wie die Elemente",
+    "apis": [
+      {
+        "name": "Cosmos DB for NoSQL",
+        "model": "JSON-Dokumente",
+        "language": "eine SQL-ähnliche Syntax",
+        "pickWhen": "Eine neue App oder die native API. Sie hieß früher SQL-API.",
+        "view": {
+          "text": "{\n  \"id\": \"rider-0007\",\n  \"displayName\": \"Amara\",\n  \"homeStation\": \"University Gate\",\n  \"preferences\": { \"unit\": \"km\", \"notifications\": true },\n  \"savedRoutes\": [\n    { \"name\": \"To work\", \"from\": \"University Gate\", \"to\": \"Market Hall\" }\n  ]\n}"
+        }
+      },
+      {
+        "name": "Cosmos DB for MongoDB",
+        "model": "Dokumente, die als BSON (Binary JSON) gespeichert werden, hier als JSON dargestellt",
+        "language": "die MongoDB Query Language (MQL)",
+        "pickWhen": "Das Team hat MongoDB-Kenntnisse oder eine bestehende MongoDB-App.",
+        "view": {
+          "text": "{\n  \"_id\": \"rider-0007\",\n  \"displayName\": \"Amara\",\n  \"homeStation\": \"University Gate\",\n  \"savedRoutes\": [\n    { \"name\": \"To work\", \"from\": \"University Gate\", \"to\": \"Market Hall\" }\n  ]\n}"
+        }
+      },
+      {
+        "name": "Cosmos DB for Table",
+        "model": "Schlüssel-Wert-Zeilen, die jeweils über PartitionKey plus RowKey identifiziert werden",
+        "language": "Zugriff im REST-Stil, wie bei Azure Table Storage",
+        "pickWhen": "Eine Azure Table Storage-App braucht mehr Skalierung, globale Verteilung oder automatische Indizierung."
+      },
+      {
+        "name": "Cosmos DB for Apache Cassandra",
+        "model": "Spaltenfamilien-Tabellen, deren Zeilen nicht dieselben Spalten haben müssen",
+        "language": "die Cassandra Query Language (CQL), die SQL ähnelt",
+        "pickWhen": "Eine Apache Cassandra-Workload zieht in eine verwaltete Clouddatenbank um."
+      },
+      {
+        "name": "Cosmos DB for Apache Gremlin",
+        "model": "ein Graph aus Knoten (vertices), die durch Kanten (edges) verbunden sind",
+        "language": "Gremlin, eine Sprache zum Durchlaufen des Graphen",
+        "pickWhen": "Die Verbindungen zwischen den Elementen sind genauso wichtig wie die Elemente.",
+        "view": {
+          "vertices": [
+            {
+              "label": "Kunde"
+            },
+            {
+              "label": "Station"
+            },
+            {
+              "label": "Station"
+            }
+          ],
+          "edges": [
+            {
+              "label": "Heimatstation"
+            },
+            {
+              "label": "fährt ab von"
+            },
+            {
+              "label": "Route nach"
+            }
+          ]
+        }
+      }
+    ],
+    "notAnApi": "Nicht in der Liste: Azure Cosmos DB for PostgreSQL ist ein eigenes Angebot und keine der fünf APIs. Es befindet sich auf dem Weg zur Einstellung und wird für neue Projekte nicht mehr empfohlen; Microsoft verweist auf Azure Database for PostgreSQL oder Cosmos DB for NoSQL.",
+    "scenarios": [
+      {
+        "text": "Eine brandneue Version der Kunden-App, die Profil, Einstellungen und gespeicherte Routen jedes Kunden als ein JSON-Dokument speichert.",
+        "why": "Eine neue App, die JSON-Dokumente speichert, nutzt die native API, Cosmos DB for NoSQL."
+      },
+      {
+        "text": "Die Buchungs-App eines Partners, gebaut mit MongoDB-Treibern, die mit minimalen Codeänderungen nach Azure umziehen soll.",
+        "why": "Cosmos DB for MongoDB lässt eine bestehende MongoDB-App ihre Treiber und ihre Abfragesprache behalten."
+      },
+      {
+        "text": "Eine Depot-App, die bereits auf Azure Table Storage läuft und jetzt mehr Skalierung, globale Verteilung und automatische sekundäre Indizes braucht.",
+        "why": "Cosmos DB for Table nutzt dasselbe Schlüssel-Wert-Modell wie Table Storage und ergänzt höhere Leistung, globale Verteilung und automatische Indizierung."
+      },
+      {
+        "text": "Eine bestehende Apache Cassandra-Workload, die mit CQL abgefragt wird und in eine verwaltete Clouddatenbank umziehen soll.",
+        "why": "Cosmos DB for Apache Cassandra übernimmt die vorhandenen Spaltenfamilien-Tabellen und CQL-Abfragen."
+      },
+      {
+        "text": "Eine neue Karte (map) davon, welche Stationen miteinander verbunden sind, mit Stationen als Knoten (vertices) und den Fahrten dazwischen als Kanten (edges).",
+        "why": "Knoten und Kanten bilden einen Graphen, und Gremlin ist die Graph-API."
+      },
+      {
+        "text": "Eine neue Empfehlungsfunktion: „Kundinnen und Kunden, die deine Routen nehmen, fahren auch mit …“, aufgebaut darauf, wer mit wem fährt.",
+        "why": "Empfehlungen auf Grundlage von Beziehungen zwischen Kundinnen und Kunden sind eine typische Graph-Workload."
+      },
+      {
+        "text": "Ein neuer operativer Speicher für E-Bikes, die alle paar Sekunden ihren Standort und Akkustand als kleine JSON-Nachrichten melden.",
+        "why": "IoT und Telemetrie sind ein typischer Anwendungsfall für Cosmos DB, und eine neue App mit JSON-Elementen nutzt Cosmos DB for NoSQL."
+      },
+      {
+        "text": "Ein neuer Onlineshop für Helme und Schlösser, in dem jedes Produkt andere Eigenschaften hat.",
+        "why": "Kataloge mit unterschiedlichen Elementen eignen sich für JSON-Dokumente, und eine neue App nutzt die native NoSQL-API."
+      }
+    ]
+  },
+  "id": "cosmos-apis",
+  "srcHash": "81426f1b"
+}

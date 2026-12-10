@@ -1,0 +1,49 @@
+[
+  {
+    "title": "Dateiformate untersuchen",
+    "description": "Sieh dir dieselben sechs Fahrten von Brightspoke als CSV, JSON, XML, Parquet und Avro an und vergleiche Lesbarkeit, zeilen- oder spaltenweisen Aufbau, den Ort des Schemas und die Größe.",
+    "intro": "Das sind die ersten sechs Fahrten von Brightspoke im September, direkt aus der Tabelle rides. Wähle ein Format, um zu sehen, wie es sie speichert. Hake dann die Spalten an, die eine Frage braucht, und sieh, wie viel eine zeilenbasierte und eine spaltenbasierte Datei jeweils lesen müssen.",
+    "takeaways": [
+      "CSV, JSON und XML sind Text, den Menschen öffnen und lesen können. CSV ist am einfachsten für strukturierte Daten; JSON verarbeitet auch halbstrukturierte, verschachtelte Daten; XML ist die ältere, wortreichere Alternative zu JSON.",
+      "Parquet ist spaltenorientiert: Es speichert die Werte jeder Spalte zusammen, in Zeilengruppen, die Metadaten beschreiben, damit Analysen nur die Spalten lesen können, die sie brauchen. Es ist in Data Lakes und Lakehouses verbreitet.",
+      "Avro ist zeilenbasiert: Ein in JSON geschriebener Header beschreibt die Struktur, danach folgen binäre Blöcke mit Datensätzen. Es hält den Bedarf an Speicher und Netzwerk klein.",
+      "Optimierte Formate wie Parquet und Avro sind für Menschen nicht lesbar; sie tauschen Lesbarkeit gegen Komprimierung und schnellere Verarbeitung. Delta Lake ist Parquet plus ein Transaktionsprotokoll."
+    ],
+    "params": {
+      "formats": [
+        {
+          "name": "CSV (getrennter Text)",
+          "schema": "Optional die Feldnamen in der ersten Zeile. Nichts sagt, welchen Typ jedes Feld hat.",
+          "bestFor": "Strukturierte Daten, die mit vielen Tools geteilt werden",
+          "note": "Kommas trennen die Felder, und ein Zeilenumbruch beendet jede Zeile. TSV-, leerzeichengetrennte und Dateien mit fester Breite funktionieren genauso."
+        },
+        {
+          "name": "JSON",
+          "schema": "Jedes Objekt nennt seine eigenen Felder, daher beschreibt sich jeder Datensatz selbst.",
+          "bestFor": "Strukturierte und halbstrukturierte Daten",
+          "note": "Objekte stehen in geschweiften Klammern, Sammlungen in eckigen Klammern, und Attribute sind Name:Wert-Paare. Ein Wert kann selbst ein Objekt oder eine Liste sein, JSON kann also verschachteln."
+        },
+        {
+          "name": "XML",
+          "schema": "Tags in spitzen Klammern um jeden Wert benennen die Elemente.",
+          "bestFor": "Ältere Systeme, die es noch nutzen",
+          "note": "In den 1990er- und 2000er-Jahren beliebt und weitgehend vom kürzeren JSON abgelöst. Zähle die Zeichen, die es für Tags aufwendet."
+        },
+        {
+          "name": "Parquet",
+          "schema": "Metadaten in der Datei beschreiben die Zeilengruppen und die Spalten in jedem Abschnitt.",
+          "bestFor": "Große analytische Datenmengen",
+          "note": "Ein Apache-Projekt. Die Werte einer Spalte werden zusammen gespeichert, ein Leser kann also direkt zu den Zeilengruppen und Spalten springen, die er braucht. Es komprimiert effizient und verarbeitet verschachtelte Daten."
+        },
+        {
+          "name": "Avro",
+          "schema": "Ein in JSON geschriebener Header beschreibt die Struktur. Die Datensätze danach enthalten nur Werte.",
+          "bestFor": "Kompakte Daten, Zeile für Zeile",
+          "note": "Ein Apache-Projekt. Die Daten folgen dem Header als binäre Blöcke mit Datensätzen, die eine Anwendung anhand des Headers entschlüsselt. Es hält den Bedarf an Speicher und Netzwerk klein."
+        }
+      ]
+    },
+    "id": "file-formats",
+    "srcHash": "59011f60"
+  }
+]

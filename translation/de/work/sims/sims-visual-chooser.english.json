@@ -1,0 +1,649 @@
+[
+  {
+    "id": "visual-chooser",
+    "title": "Visual chooser",
+    "description": "Pick the Power BI visual for each Brightspoke question and see it drawn from real ride data, then explore the star-schema model behind it and drill from year to day.",
+    "intro": "Mei Lin is building Brightspoke's September report. For each question, choose the visual you'd use; the mock-up then shows the answer drawn from the same data you can query in the SQL playground. Below, click a dimension in the model to see which relationship the numbers travel along, and drill through the date hierarchy.",
+    "objectives": [
+      "4.3.2",
+      "4.3.3"
+    ],
+    "takeaways": [
+      "Choose the visual from the question: exact values in a table, one key figure on a card, categories compared in a bar or column chart, change over time in a line chart, parts of a whole in a pie chart, two measures against each other in a scatter plot, and places on a map.",
+      "A semantic model holds measures (numbers you add up, such as revenue) and dimensions (what you slice them by, such as plan, district or date).",
+      "In a star schema the fact table sits in the middle and relates to each dimension table through a key. Power BI follows these relationships when you drop a field on a visual.",
+      "A hierarchy such as year, month and day lets viewers drill down and back up through the totals. It's part of the model, not a chart type."
+    ],
+    "tryItems": [
+      "4.3-001",
+      "4.3-003",
+      "4.3-032"
+    ],
+    "links": [
+      {
+        "title": "Learn: Describe core concepts of data modeling",
+        "url": "https://learn.microsoft.com/en-us/training/modules/explore-fundamentals-data-visualization/3-data-modeling"
+      },
+      {
+        "title": "Learn: Describe considerations for data visualization",
+        "url": "https://learn.microsoft.com/en-us/training/modules/explore-fundamentals-data-visualization/4-data-visualizations"
+      }
+    ],
+    "params": {
+      "visuals": [
+        {
+          "id": "table",
+          "name": "Table",
+          "bestFor": "Many related values, shown exactly"
+        },
+        {
+          "id": "card",
+          "name": "Card",
+          "bestFor": "One important figure"
+        },
+        {
+          "id": "bar",
+          "name": "Bar or column chart",
+          "bestFor": "Comparing numbers across separate categories"
+        },
+        {
+          "id": "line",
+          "name": "Line chart",
+          "bestFor": "Trends, often over time"
+        },
+        {
+          "id": "pie",
+          "name": "Pie chart",
+          "bestFor": "Categories as proportions of a total"
+        },
+        {
+          "id": "scatter",
+          "name": "Scatter plot",
+          "bestFor": "Two numeric measures against each other, to spot a relationship"
+        },
+        {
+          "id": "map",
+          "name": "Map",
+          "bestFor": "Values for places or geographic areas"
+        }
+      ],
+      "datasets": {
+        "daily": {
+          "query": "SELECT d.full_date, count(*) AS rides FROM fact_ride AS f JOIN dim_date AS d ON d.date_key = f.date_key GROUP BY d.full_date ORDER BY d.full_date",
+          "columns": [
+            "full_date",
+            "rides"
+          ],
+          "rows": [
+            [
+              "2026-09-01",
+              "3"
+            ],
+            [
+              "2026-09-02",
+              "3"
+            ],
+            [
+              "2026-09-03",
+              "4"
+            ],
+            [
+              "2026-09-04",
+              "3"
+            ],
+            [
+              "2026-09-05",
+              "3"
+            ],
+            [
+              "2026-09-06",
+              "3"
+            ],
+            [
+              "2026-09-07",
+              "4"
+            ],
+            [
+              "2026-09-08",
+              "3"
+            ],
+            [
+              "2026-09-09",
+              "3"
+            ],
+            [
+              "2026-09-10",
+              "4"
+            ],
+            [
+              "2026-09-11",
+              "3"
+            ],
+            [
+              "2026-09-12",
+              "3"
+            ],
+            [
+              "2026-09-13",
+              "4"
+            ],
+            [
+              "2026-09-14",
+              "3"
+            ],
+            [
+              "2026-09-15",
+              "3"
+            ],
+            [
+              "2026-09-16",
+              "4"
+            ],
+            [
+              "2026-09-17",
+              "3"
+            ],
+            [
+              "2026-09-18",
+              "3"
+            ],
+            [
+              "2026-09-19",
+              "1"
+            ]
+          ]
+        },
+        "districtRevenue": {
+          "query": "SELECT s.district, sum(f.amount) AS revenue FROM fact_ride AS f JOIN dim_station AS s ON s.station_key = f.start_station_key GROUP BY s.district ORDER BY revenue DESC, s.district",
+          "columns": [
+            "district",
+            "revenue"
+          ],
+          "rows": [
+            [
+              "Harbourside",
+              "92.50"
+            ],
+            [
+              "Northfield",
+              "74.20"
+            ],
+            [
+              "City Centre",
+              "69.65"
+            ],
+            [
+              "Millbrook",
+              "35.90"
+            ]
+          ]
+        },
+        "planRevenue": {
+          "query": "SELECT r.plan, sum(f.amount) AS revenue FROM fact_ride AS f JOIN dim_rider AS r ON r.rider_key = f.rider_key GROUP BY r.plan ORDER BY revenue DESC, r.plan",
+          "columns": [
+            "plan",
+            "revenue"
+          ],
+          "rows": [
+            [
+              "Pay as you go",
+              "104.75"
+            ],
+            [
+              "Commuter",
+              "97.20"
+            ],
+            [
+              "Unlimited",
+              "70.30"
+            ]
+          ]
+        },
+        "total": {
+          "query": "SELECT sum(amount) AS revenue FROM fact_ride",
+          "columns": [
+            "revenue"
+          ],
+          "rows": [
+            [
+              "272.25"
+            ]
+          ]
+        },
+        "scatter": {
+          "query": "SELECT DISTINCT duration_min, distance_km FROM fact_ride ORDER BY duration_min, distance_km",
+          "columns": [
+            "duration_min",
+            "distance_km"
+          ],
+          "rows": [
+            [
+              "6",
+              "1.50"
+            ],
+            [
+              "7",
+              "1.75"
+            ],
+            [
+              "8",
+              "2.00"
+            ],
+            [
+              "9",
+              "2.25"
+            ],
+            [
+              "10",
+              "2.50"
+            ],
+            [
+              "11",
+              "2.75"
+            ],
+            [
+              "12",
+              "3.00"
+            ],
+            [
+              "13",
+              "3.25"
+            ],
+            [
+              "14",
+              "3.50"
+            ],
+            [
+              "15",
+              "3.75"
+            ],
+            [
+              "16",
+              "4.00"
+            ],
+            [
+              "17",
+              "4.25"
+            ],
+            [
+              "18",
+              "4.50"
+            ],
+            [
+              "19",
+              "4.75"
+            ],
+            [
+              "20",
+              "5.00"
+            ],
+            [
+              "21",
+              "5.25"
+            ],
+            [
+              "22",
+              "5.50"
+            ],
+            [
+              "23",
+              "5.75"
+            ],
+            [
+              "24",
+              "6.00"
+            ],
+            [
+              "25",
+              "6.25"
+            ],
+            [
+              "26",
+              "6.50"
+            ],
+            [
+              "27",
+              "6.75"
+            ],
+            [
+              "28",
+              "7.00"
+            ],
+            [
+              "29",
+              "7.25"
+            ],
+            [
+              "30",
+              "7.50"
+            ],
+            [
+              "31",
+              "7.75"
+            ],
+            [
+              "32",
+              "8.00"
+            ],
+            [
+              "33",
+              "8.25"
+            ],
+            [
+              "34",
+              "8.50"
+            ],
+            [
+              "35",
+              "8.75"
+            ],
+            [
+              "36",
+              "9.00"
+            ],
+            [
+              "37",
+              "9.25"
+            ],
+            [
+              "38",
+              "9.50"
+            ],
+            [
+              "39",
+              "9.75"
+            ],
+            [
+              "40",
+              "10.00"
+            ]
+          ]
+        },
+        "districtRides": {
+          "query": "SELECT s.district, count(*) AS rides FROM fact_ride AS f JOIN dim_station AS s ON s.station_key = f.start_station_key GROUP BY s.district ORDER BY s.district",
+          "columns": [
+            "district",
+            "rides"
+          ],
+          "rows": [
+            [
+              "City Centre",
+              "14"
+            ],
+            [
+              "Harbourside",
+              "22"
+            ],
+            [
+              "Millbrook",
+              "8"
+            ],
+            [
+              "Northfield",
+              "16"
+            ]
+          ]
+        },
+        "stations": {
+          "query": "SELECT s.name, count(*) AS rides, sum(f.amount) AS revenue FROM fact_ride AS f JOIN dim_station AS s ON s.station_key = f.start_station_key GROUP BY s.name ORDER BY s.name",
+          "columns": [
+            "name",
+            "rides",
+            "revenue"
+          ],
+          "rows": [
+            [
+              "Central Station",
+              "7",
+              "39.55"
+            ],
+            [
+              "Ferry Pier",
+              "7",
+              "28.00"
+            ],
+            [
+              "Harbour Square",
+              "7",
+              "25.90"
+            ],
+            [
+              "Hilltop Library",
+              "8",
+              "33.20"
+            ],
+            [
+              "Market Hall",
+              "7",
+              "30.10"
+            ],
+            [
+              "Old Mill Lane",
+              "8",
+              "35.90"
+            ],
+            [
+              "Riverside Park",
+              "8",
+              "38.60"
+            ],
+            [
+              "University Gate",
+              "8",
+              "41.00"
+            ]
+          ]
+        },
+        "year": {
+          "query": "SELECT d.year, sum(f.amount) AS revenue FROM fact_ride AS f JOIN dim_date AS d ON d.date_key = f.date_key GROUP BY d.year ORDER BY d.year",
+          "columns": [
+            "year",
+            "revenue"
+          ],
+          "rows": [
+            [
+              "2026",
+              "272.25"
+            ]
+          ]
+        },
+        "month": {
+          "query": "SELECT d.month_name, sum(f.amount) AS revenue FROM fact_ride AS f JOIN dim_date AS d ON d.date_key = f.date_key GROUP BY d.month_name ORDER BY d.month_name",
+          "columns": [
+            "month_name",
+            "revenue"
+          ],
+          "rows": [
+            [
+              "September",
+              "272.25"
+            ]
+          ]
+        },
+        "day": {
+          "query": "SELECT d.full_date, sum(f.amount) AS revenue FROM fact_ride AS f JOIN dim_date AS d ON d.date_key = f.date_key GROUP BY d.full_date ORDER BY d.full_date",
+          "columns": [
+            "full_date",
+            "revenue"
+          ],
+          "rows": [
+            [
+              "2026-09-01",
+              "15.60"
+            ],
+            [
+              "2026-09-02",
+              "14.70"
+            ],
+            [
+              "2026-09-03",
+              "16.45"
+            ],
+            [
+              "2026-09-04",
+              "12.60"
+            ],
+            [
+              "2026-09-05",
+              "11.70"
+            ],
+            [
+              "2026-09-06",
+              "16.05"
+            ],
+            [
+              "2026-09-07",
+              "18.25"
+            ],
+            [
+              "2026-09-08",
+              "13.95"
+            ],
+            [
+              "2026-09-09",
+              "13.05"
+            ],
+            [
+              "2026-09-10",
+              "16.00"
+            ],
+            [
+              "2026-09-11",
+              "10.95"
+            ],
+            [
+              "2026-09-12",
+              "15.30"
+            ],
+            [
+              "2026-09-13",
+              "19.00"
+            ],
+            [
+              "2026-09-14",
+              "13.20"
+            ],
+            [
+              "2026-09-15",
+              "12.30"
+            ],
+            [
+              "2026-09-16",
+              "16.75"
+            ],
+            [
+              "2026-09-17",
+              "15.45"
+            ],
+            [
+              "2026-09-18",
+              "14.55"
+            ],
+            [
+              "2026-09-19",
+              "6.40"
+            ]
+          ]
+        }
+      },
+      "questions": [
+        {
+          "id": "trend",
+          "text": "How did the number of rides per day change across September?",
+          "answer": "line",
+          "dataset": "daily",
+          "why": "Change over time is a trend, and a line chart shows it: dates along the bottom, rides up the side."
+        },
+        {
+          "id": "districts",
+          "text": "Which district brings in the most revenue, compared side by side?",
+          "answer": "bar",
+          "dataset": "districtRevenue",
+          "why": "Comparing a number across separate categories is what bars are for. Their lengths are easy to compare."
+        },
+        {
+          "id": "plans",
+          "text": "What share of total revenue comes from each membership plan?",
+          "answer": "pie",
+          "dataset": "planRevenue",
+          "why": "Shares of one whole are proportions of a total, which a pie chart shows as slices."
+        },
+        {
+          "id": "total",
+          "text": "What is the total revenue so far, as one big number at the top of the page?",
+          "answer": "card",
+          "dataset": "total",
+          "why": "One important figure goes on a card."
+        },
+        {
+          "id": "distance",
+          "text": "Do longer rides cover more distance?",
+          "answer": "scatter",
+          "dataset": "scatter",
+          "why": "Two measures against each other (duration and distance) is a scatter plot. Here the dots form a straight line: in the seed data, distance rises exactly with duration."
+        },
+        {
+          "id": "where",
+          "text": "Where in the city do rides start, by district?",
+          "answer": "map",
+          "dataset": "districtRides",
+          "why": "Values for places belong on a map, so people can see where things happen."
+        },
+        {
+          "id": "stations",
+          "text": "What are the exact ride count and revenue for every station?",
+          "answer": "table",
+          "dataset": "stations",
+          "why": "Many related values that people need exactly are best in a table."
+        }
+      ],
+      "model": {
+        "fact": "fact_ride",
+        "measure": "Revenue (the sum of amount)",
+        "dimensions": [
+          {
+            "table": "dim_date",
+            "factKey": "date_key",
+            "key": "date_key",
+            "levels": [
+              {
+                "name": "Year",
+                "dataset": "year"
+              },
+              {
+                "name": "Month",
+                "dataset": "month"
+              },
+              {
+                "name": "Day",
+                "dataset": "day"
+              }
+            ]
+          },
+          {
+            "table": "dim_station",
+            "factKey": "start_station_key",
+            "key": "station_key",
+            "levels": [
+              {
+                "name": "District",
+                "dataset": "districtRevenue"
+              }
+            ]
+          },
+          {
+            "table": "dim_rider",
+            "factKey": "rider_key",
+            "key": "rider_key",
+            "levels": [
+              {
+                "name": "Plan",
+                "dataset": "planRevenue"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+]

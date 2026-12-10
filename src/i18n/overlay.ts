@@ -10,9 +10,7 @@ export const PROTECTED_KEYS = new Set([
   'kind',
   'objectives',
   'objectiveId',
-  'services',
   'sourceLinks',
-  'links',
   'url',
   'href',
   'slug',
@@ -27,11 +25,8 @@ export const PROTECTED_KEYS = new Set([
   'solution',
   'check',
   // Simulator params: ids and enum values the sim code matches on, and seed data shown as the database has it.
-  'existing',
   'stage',
   'start',
-  'needs',
-  'access',
   'answers',
   'dataset',
   'table',
@@ -51,14 +46,23 @@ export const PROTECTED_KEYS = new Set([
   'firstName',
   'lastName',
   'fileName',
+  'tryItems', // question ids from the bank
 ])
 
 /** In a code drop-down (`code: true`) the template and blanks are SQL, so they stay English. */
 const CODE_KEYS = new Set(['template', 'blanks'])
 
+/**
+ * Keys that hold ids (a string or a list of strings) in one place and labelled objects in another:
+ * question `services` are catalogue ids, a sim's `params.services` are option objects with text.
+ */
+const ID_WHEN_STRINGS = new Set(['services', 'existing', 'needs', 'access'])
+const isIds = (value: unknown) => typeof value === 'string' || (Array.isArray(value) && value.every((v) => typeof v === 'string'))
+
 /** Whether `key` of the English object `owner` is off limits for translation. */
 function isProtected(owner: unknown, key: string): boolean {
   if (PROTECTED_KEYS.has(key)) return true
+  if (ID_WHEN_STRINGS.has(key)) return !!owner && typeof owner === 'object' && isIds((owner as Record<string, unknown>)[key])
   // A "which service?" drill card (it has a prompt) lists distractor service ids; in match and order items they are text.
   if (key === 'distractors' && !!owner && typeof owner === 'object' && 'prompt' in owner) return true
   return CODE_KEYS.has(key) && !!owner && typeof owner === 'object' && (owner as { code?: unknown }).code === true

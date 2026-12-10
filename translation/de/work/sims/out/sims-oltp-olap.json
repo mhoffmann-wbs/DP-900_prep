@@ -1,0 +1,61 @@
+[
+  {
+    "title": "OLTP vs. OLAP",
+    "description": "Führe die kleinen transaktionalen Lese- und Schreibvorgänge der App aus, beantworte dann Fragen eines Managers auf den operativen Tabellen und auf dem Sternschema und vergleiche die Form der Arbeit.",
+    "intro": "Beide Hälften laufen auf einer echten Kopie der Datenbank von Brightspoke in deinem Browser. Erledige zuerst etwas von der alltäglichen Arbeit der App. Wähle dann eine Frage eines Managers und führe sie auf beide Arten aus: auf den normalisierten Tabellen, in die die App schreibt, und auf dem Sternschema, das das Analyseteam liest.",
+    "takeaways": [
+      "Transaktionale Arbeit (OLTP) besteht aus vielen kleinen Lese- und Schreibvorgängen auf aktuellen, detaillierten Datensätzen: erstellen, lesen, ändern und löschen, jeweils für eine Zeile oder zwei, geschützt durch ACID-Transaktionen.",
+      "Analytische Arbeit (OLAP) besteht aus selteneren, größeren, rein lesenden Abfragen über die Historie: Sie lesen jede relevante Zeile und fassen sie mit GROUP BY, SUM, COUNT und AVG zusammen.",
+      "Operative Datenbanken sind normalisiert, damit jede Tatsache nur einmal gespeichert wird. Analytische Speicher wie ein Sternschema halten Measures in einer Faktentabelle und Beschreibungen in Dimensionstabellen. Sie nehmen etwas Duplikation in Kauf, damit Berichte weniger Verknüpfungen (Joins) und zur Abfragezeit weniger Arbeit brauchen.",
+      "Wer beides trennt, verhindert, dass umfangreiche Berichte die App ausbremsen, während Kundinnen und Kunden gerade bezahlen wollen."
+    ],
+    "params": {
+      "operations": [
+        {
+          "label": "Eine Kundin oder ein Kunde öffnet den Beleg für Fahrt 12",
+          "note": "Eine Punktabfrage: einen Datensatz über seinen Schlüssel finden, und das schnell."
+        },
+        {
+          "label": "Jemand aus der Werkstatt nimmt E-Bike 5 außer Betrieb",
+          "note": "Einen aktuellen Datensatz ändern. Wer als Nächstes nach einem E-Bike sucht, sieht den neuen Status sofort."
+        },
+        {
+          "label": "Eine Fahrt endet und wird bezahlt",
+          "note": "Zwei kleine Schreibvorgänge in einer Transaktion: Entweder werden beide gespeichert oder keiner."
+        }
+      ],
+      "questions": [
+        {
+          "label": "Wie viel Umsatz bringt jeder Bezirk?",
+          "oltp": {
+            "note": "Der Betrag steht in payments und der Bezirk in stations, die Abfrage muss also beide mit jeder Fahrt verknüpfen."
+          },
+          "star": {
+            "note": "Die Faktentabelle trägt den Betrag jeder Fahrt bereits, eine Verknüpfung mit der Stationsdimension genügt also."
+          }
+        },
+        {
+          "label": "Welcher Wochentag ist am stärksten ausgelastet?",
+          "oltp": {
+            "note": "Die Tabelle rides hat nur Zeitstempel, die Abfrage ermittelt den Wochentag jeder Fahrt also erst während der Ausführung."
+          },
+          "star": {
+            "note": "Die Datumsdimension kennt den Wochentag jedes Datums bereits, einmal berechnet beim Laden des Warehouse."
+          }
+        },
+        {
+          "label": "Wie lang sind die Fahrten in den einzelnen Mitgliedschaftstarifen?",
+          "oltp": {
+            "note": "Drei Tabellen, ein Filter auf die aktuelle Mitgliedschaft und die Minuten, die für jede Fahrt aus zwei Zeitstempeln berechnet werden."
+          },
+          "star": {
+            "note": "Die Kundendimension enthält den Tarif jeder Kundin und jedes Kunden bereits, und die Faktentabelle speichert die Dauer als Measure."
+          }
+        }
+      ],
+      "scopeSql": "SELECT count(*) FROM fact_ride;"
+    },
+    "id": "oltp-olap",
+    "srcHash": "6fe75c52"
+  }
+]

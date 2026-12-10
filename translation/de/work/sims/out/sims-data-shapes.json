@@ -1,0 +1,108 @@
+[
+  {
+    "title": "Datenformen sortieren",
+    "description": "Sortiere Fahrten, App-Profile, Kataloge, Fotos und Aufnahmen von Brightspoke in strukturierte, halbstrukturierte und unstrukturierte Daten und sieh dir jede Art in ihrer eigenen Form an.",
+    "intro": "Die Daten von Brightspoke kommen in allen Formen vor. Entscheide für jedes Artefakt unten, wie viel feste Form es hat. Sobald du es eingeordnet hast, siehst du es so, wie es gespeichert ist: als Zeilen und Spalten, als selbstbeschreibender Text oder als Datei, die als Ganzes geöffnet werden muss.",
+    "takeaways": [
+      "Strukturierte Daten folgen einem festen Schema: Jede Zeile hat dieselben Spalten. Sie liegen meist in einer relationalen Datenbank.",
+      "Halbstrukturierte Daten beschreiben sich selbst und dürfen sich von Element zu Element unterscheiden, etwa JSON mit optionalen oder verschachtelten Feldern. XML ist eine weitere Schreibweise dafür.",
+      "Unstrukturierte Daten haben keine vordefinierte Struktur: Dokumente, Bilder, Audio, Video und Binärdateien. Sie werden als Ganzes gespeichert, als Blob.",
+      "Das Format ist nicht die Art der Daten: Eine CSV-Datei ist reiner Text, die Daten darin sind aber strukturiert, weil jede Zeile dieselben Spalten hat."
+    ],
+    "params": {
+      "shapes": [
+        {
+          "label": "Strukturiert",
+          "test": "In jedem Element dieselben festen Felder, in Zeilen und Spalten.",
+          "store": "einer relationalen Datenbank wie Azure SQL-Datenbank"
+        },
+        {
+          "label": "Halbstrukturiert",
+          "test": "Selbstbeschreibende Elemente, die sich unterscheiden dürfen, etwa JSON mit optionalen Feldern.",
+          "store": "einer Dokumentdatenbank (document database) wie Azure Cosmos DB"
+        },
+        {
+          "label": "Unstrukturiert",
+          "test": "Keine vordefinierte Struktur: Fotos, Audio, Video, gescannte oder frei formulierte Dokumente.",
+          "store": "einem Objektspeicher wie Azure Blob Storage"
+        }
+      ],
+      "artefacts": [
+        {
+          "name": "Die Tabelle rides in der Buchungsdatenbank",
+          "why": "Jede Fahrt hat genau dieselben Spalten, und die Datenbank weist eine Zeile ab, die nicht zum Schema passt."
+        },
+        {
+          "name": "Das Profil einer Kundin oder eines Kunden in der mobilen App",
+          "why": "Jedes Profil nennt seine eigenen Felder, und Profile unterscheiden sich: Dieses hat Lieblingsstationen und ein verschachteltes Objekt für Benachrichtigungen, das im Profil einer anderen Person fehlen könnte.",
+          "view": {
+            "format": "JSON-Dokument",
+            "text": "{\n  \"riderId\": 14,\n  \"displayName\": \"Gabriel\",\n  \"language\": \"pt\",\n  \"favoriteStations\": [\"University Gate\", \"Market Hall\"],\n  \"notifications\": { \"rideReceipts\": true, \"promotions\": false }\n}"
+          }
+        },
+        {
+          "name": "Das Foto eines Mechanikers von einem verbogenen Rad",
+          "why": "Ein Bild hat keine Felder, in die man hineinschauen könnte. Damit „Schadensart“ zu einer Spalte wird, muss zuerst etwa ein KI-Modell sie herauslesen.",
+          "view": {
+            "size": "3,1 MB",
+            "note": "Wird als ganze Datei gespeichert und bewegt. Nur ein Bildbetrachter zeigt, was darin steckt."
+          }
+        },
+        {
+          "name": "Der tägliche Fahrtenexport, den Analystinnen und Analysten herunterladen",
+          "why": "Es ist eine reine Textdatei, aber jede Zeile hat dieselben Spalten in derselben Reihenfolge. Das Format ist Text, die Daten sind strukturiert.",
+          "view": {
+            "format": "CSV-Datei",
+            "text": "ride_id,rider_id,start_station_id,started_at,distance_km\n1,7,4,2026-09-01 07:00,4.25\n2,12,7,2026-09-01 14:13,7.00\n3,2,2,2026-09-01 21:26,9.75"
+          }
+        },
+        {
+          "name": "Die Rechnung eines Lieferanten, als PDF gescannt",
+          "why": "Ein Scan ist ein Bild einer Seite. Der Betrag steckt darin, aber nicht als Feld, das eine Datenbank lesen kann.",
+          "view": {
+            "size": "820 KB",
+            "note": "Eine gescannte Seite. Die Summe zu lesen, erfordert einen Menschen oder eine KI zum Lesen von Dokumenten."
+          }
+        },
+        {
+          "name": "Der Katalog eines Teilelieferanten",
+          "why": "Jedes Teil führt nur die Eigenschaften auf, die für es gelten: Der Reifen hat eine Breite, der Akku eine Kapazität. Die Tags beschreiben die Daten, aber die Elemente unterscheiden sich.",
+          "view": {
+            "format": "XML-Datei",
+            "text": "<catalog>\n  <part sku=\"T-700\">\n    <name>City tyre</name>\n    <widthMm>40</widthMm>\n  </part>\n  <part sku=\"B-36\">\n    <name>Battery pack</name>\n    <capacityWh>360</capacityWh>\n    <chargeHours>4</chargeHours>\n  </part>\n</catalog>"
+          }
+        },
+        {
+          "name": "Ein aufgezeichnetes Support-Gespräch mit einer Kundin oder einem Kunden",
+          "why": "Audio hat keine vordefinierte Struktur. Eine Spracherkennung könnte es in Text verwandeln, aber die Aufnahme selbst ist nur Klang.",
+          "view": {
+            "size": "5,4 MB",
+            "note": "Eine Audiodatei. Du kannst sie abspielen, aber nicht abfragen."
+          }
+        },
+        {
+          "name": "Die Tabelle payments",
+          "why": "Eine Zeile pro Zahlung, jedes Mal dieselben Spalten, jede mit festem Typ: Der Betrag muss eine Zahl sein."
+        },
+        {
+          "name": "Ereignisse, die die App protokolliert, während Kundinnen und Kunden sie nutzen",
+          "why": "Jedes Ereignis nennt seine Felder, aber verschiedene Ereignisse tragen verschiedene Felder: Ein Entsperren hat ein E-Bike, eine Suche hat eine Abfrage.",
+          "view": {
+            "format": "JSON, ein Ereignis pro Zeile",
+            "text": "{\"event\": \"unlock\", \"riderId\": 2, \"bikeId\": 10, \"at\": \"2026-09-01T21:26\"}\n{\"event\": \"search\", \"riderId\": 7, \"query\": \"Ferry Pier\", \"at\": \"2026-09-02T08:02\"}\n{\"event\": \"rating\", \"riderId\": 2, \"stars\": 5, \"comment\": \"Smooth ride\"}"
+          }
+        },
+        {
+          "name": "Das Startvideo des Marketingteams",
+          "why": "Video gehört im Kurs zu den Beispielen für unstrukturierte Daten, neben Dokumenten, Bildern und Audio.",
+          "view": {
+            "size": "184 MB",
+            "note": "Eine Videodatei, als Ganzes als Blob gespeichert."
+          }
+        }
+      ]
+    },
+    "id": "data-shapes",
+    "srcHash": "cc789cdd"
+  }
+]

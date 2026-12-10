@@ -1,0 +1,108 @@
+[
+  {
+    "title": "Data shape sorter",
+    "description": "Sort Brightspoke's rides, app profiles, catalogs, photos and recordings into structured, semi-structured and unstructured data, and see each one in its own form.",
+    "intro": "Brightspoke's data comes in every shape. For each artefact below, decide how much fixed shape it has. Once you've placed it, you see it the way it's stored: rows and columns, self-describing text, or a file that has to be opened as a whole.",
+    "takeaways": [
+      "Structured data follows a fixed schema: every row has the same columns. It usually lives in a relational database.",
+      "Semi-structured data describes itself and lets items differ, as in JSON with optional or nested fields. XML is another way to write it.",
+      "Unstructured data has no predefined structure: documents, images, audio, video and binary files. It's stored whole, as a blob.",
+      "The format isn't the kind: a CSV file is plain text, but the data in it is structured because every row has the same columns."
+    ],
+    "params": {
+      "shapes": [
+        {
+          "label": "Structured",
+          "test": "The same fixed fields in every item, in rows and columns.",
+          "store": "a relational database such as Azure SQL Database"
+        },
+        {
+          "label": "Semi-structured",
+          "test": "Self-describing items that can differ, such as JSON with optional fields.",
+          "store": "a document database such as Azure Cosmos DB"
+        },
+        {
+          "label": "Unstructured",
+          "test": "No predefined structure: photos, audio, video, scanned or free-form documents.",
+          "store": "object storage such as Azure Blob Storage"
+        }
+      ],
+      "artefacts": [
+        {
+          "name": "The rides table in the booking database",
+          "why": "Every ride has exactly the same columns, and the database rejects a row that doesn't fit the schema."
+        },
+        {
+          "name": "A rider's profile in the mobile app",
+          "why": "Each profile names its own fields, and profiles differ: this one has favorite stations and a nested notifications object that another rider's profile might not have.",
+          "view": {
+            "format": "JSON document",
+            "text": "{\n  \"riderId\": 14,\n  \"displayName\": \"Gabriel\",\n  \"language\": \"pt\",\n  \"favoriteStations\": [\"University Gate\", \"Market Hall\"],\n  \"notifications\": { \"rideReceipts\": true, \"promotions\": false }\n}"
+          }
+        },
+        {
+          "name": "A mechanic's photo of a bent wheel",
+          "why": "An image has no fields to look into. To get \"damage type\" as a column, something such as an AI model has to extract it first.",
+          "view": {
+            "size": "3.1 MB",
+            "note": "Stored and moved as a whole file. Only an image viewer can show what's in it."
+          }
+        },
+        {
+          "name": "The daily ride export that analysts download",
+          "why": "It's a plain text file, but every line has the same columns in the same order. The format is text; the data is structured.",
+          "view": {
+            "format": "CSV file",
+            "text": "ride_id,rider_id,start_station_id,started_at,distance_km\n1,7,4,2026-09-01 07:00,4.25\n2,12,7,2026-09-01 14:13,7.00\n3,2,2,2026-09-01 21:26,9.75"
+          }
+        },
+        {
+          "name": "A supplier's invoice, scanned to PDF",
+          "why": "A scan is a picture of a page. The amount is in there, but not as a field a database can read.",
+          "view": {
+            "size": "820 KB",
+            "note": "A scanned page. Reading the total needs a person or a document-reading AI."
+          }
+        },
+        {
+          "name": "A parts supplier's catalog",
+          "why": "Each part lists only the properties that apply to it: the tyre has a width, the battery a capacity. The tags describe the data, but items differ.",
+          "view": {
+            "format": "XML file",
+            "text": "<catalog>\n  <part sku=\"T-700\">\n    <name>City tyre</name>\n    <widthMm>40</widthMm>\n  </part>\n  <part sku=\"B-36\">\n    <name>Battery pack</name>\n    <capacityWh>360</capacityWh>\n    <chargeHours>4</chargeHours>\n  </part>\n</catalog>"
+          }
+        },
+        {
+          "name": "A recorded support call with a rider",
+          "why": "Audio has no predefined structure. Speech-to-text could turn it into text, but the recording itself is just sound.",
+          "view": {
+            "size": "5.4 MB",
+            "note": "An audio file. You can play it, not query it."
+          }
+        },
+        {
+          "name": "The payments table",
+          "why": "One row per payment, the same columns every time, each with a fixed type: the amount must be a number."
+        },
+        {
+          "name": "Events the app logs as riders use it",
+          "why": "Every event names its fields, but different events carry different fields: an unlock has a bike, a search has a query.",
+          "view": {
+            "format": "JSON, one event per line",
+            "text": "{\"event\": \"unlock\", \"riderId\": 2, \"bikeId\": 10, \"at\": \"2026-09-01T21:26\"}\n{\"event\": \"search\", \"riderId\": 7, \"query\": \"Ferry Pier\", \"at\": \"2026-09-02T08:02\"}\n{\"event\": \"rating\", \"riderId\": 2, \"stars\": 5, \"comment\": \"Smooth ride\"}"
+          }
+        },
+        {
+          "name": "The marketing team's launch video",
+          "why": "Video is one of the course's examples of unstructured data, along with documents, images and audio.",
+          "view": {
+            "size": "184 MB",
+            "note": "A video file, stored whole as a blob."
+          }
+        }
+      ]
+    },
+    "id": "data-shapes",
+    "srcHash": "cc789cdd"
+  }
+]

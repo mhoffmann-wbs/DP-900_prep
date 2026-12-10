@@ -1,0 +1,69 @@
+{
+  "title": "Normalisierung Schritt für Schritt",
+  "description": "Zerlege eine flache Tabellenkalkulation mit Fahrten in Kunden, Stationen und Fahrten und sieh zu, wie die Probleme beim Ändern, Einfügen und Löschen verschwinden.",
+  "intro": "Stell dir vor, Brightspoke hätte mit einer einzigen Tabellenkalkulation für Fahrten angefangen. Probiere die drei Änderungen zuerst an der flachen Tabelle aus und sieh, was schiefgeht. Normalisiere sie dann Schritt für Schritt und probiere sie erneut aus.",
+  "takeaways": [
+    "Die Normalisierung minimiert doppelte Daten und setzt die Datenintegrität durch: Jede Tatsache wird nur einmal gespeichert, an einer einzigen Stelle.",
+    "Die praktischen Regeln: jede Entität in einer eigenen Tabelle, jedes Attribut in einer eigenen Spalte, ein Primärschlüssel für jede Zeile und Fremdschlüssel, die verwandte Tabellen verbinden.",
+    "Bei einem flachen Entwurf bedeutet das Ändern einer Tatsache, viele Zeilen zu ändern (übersiehst du eine, widersprechen sich die Daten), ein neues Element lässt sich nicht für sich allein erfassen, und das Löschen einer Zeile kann Tatsachen über etwas anderes vernichten.",
+    "Der Preis der Normalisierung sind Verknüpfungen (Joins): Eine Abfrage setzt die Tabellen wieder zusammen. Das passt zu transaktionalen Systemen; analytische Speicher nehmen oft stattdessen etwas Duplikation in Kauf."
+  ],
+  "links": [
+    {
+      "title": "Learn: Grundlagen der Normalisierung"
+    }
+  ],
+  "params": {
+    "stations": [
+      {
+        "name": "Old Mill Lane"
+      },
+      {
+        "name": "University Gate"
+      },
+      {
+        "name": "Market Hall"
+      },
+      {
+        "name": "Ferry Pier"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Die flache Tabellenkalkulation",
+        "text": "Eine Zeile pro Fahrt, mit allem über die Kundin oder den Kunden und über die Station, in jeder Zeile erneut eingetippt. Zähle, wie oft die E-Mail-Adresse von Gabriel und University Gate vorkommen."
+      },
+      {
+        "title": "Kunden bekommen eine eigene Tabelle",
+        "rules": [
+          "Jede Entität in einer eigenen Tabelle: Die Kundendaten ziehen aus den Fahrten um.",
+          "Jedes Attribut in einer eigenen Spalte: Aus dem Namen werden first_name und last_name.",
+          "Ein Primärschlüssel für jede Zeile: rider_id.",
+          "Ein Fremdschlüssel verbindet die Tabellen: Jede Fahrt speichert nur die rider_id."
+        ],
+        "text": "Die Angaben jeder Kundin und jedes Kunden stehen jetzt nur einmal. Eine Fahrt verweist per Nummer auf ihre Kundin oder ihren Kunden, und eine Verknüpfung (Join) holt den Namen zurück, wenn ein Bericht ihn braucht."
+      },
+      {
+        "title": "Stationen bekommen eine eigene Tabelle",
+        "rules": [
+          "Jede Entität in einer eigenen Tabelle: Auch die Stationen ziehen um.",
+          "Ein Primärschlüssel für jede Zeile: station_id.",
+          "Ein Fremdschlüssel verbindet die Tabellen: Jede Fahrt speichert die start_station_id."
+        ],
+        "text": "Jetzt enthält die Tabelle rides nur noch Tatsachen über Fahrten, dazu die Schlüssel, die jede Fahrt mit ihrer Kundin oder ihrem Kunden und ihrer Station verbinden."
+      }
+    ],
+    "update": {
+      "label": "Gabriel Costa ändert die E-Mail-Adresse"
+    },
+    "insert": {
+      "name": "Canal Bridge",
+      "label": "Erfasse die neue Station Canal Bridge, bevor jemand dort losfährt"
+    },
+    "delete": {
+      "label": "Lösche Fahrt 9, die einzige Fahrt von Dalia Haddad in dieser Tabelle"
+    }
+  },
+  "id": "normalization",
+  "srcHash": "2f8c6aa2"
+}

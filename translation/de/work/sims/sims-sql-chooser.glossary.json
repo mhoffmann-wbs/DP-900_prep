@@ -1,0 +1,264 @@
+[
+  {
+    "en": "Azure SQL Database",
+    "de": "Azure SQL-Datenbank",
+    "rule": "official",
+    "article": "die",
+    "avoid": [
+      "Azure SQL Datenbank",
+      "Azure-SQL-Datenbank"
+    ],
+    "note": "Microsoft translates this product name. Note the hyphen.",
+    "kind": "product"
+  },
+  {
+    "en": "Azure SQL Managed Instance",
+    "de": "Azure SQL Managed Instance",
+    "rule": "keep-en",
+    "article": "die",
+    "avoid": [],
+    "note": "Product name stays English; \"verwaltete Instanz\" is the generic term.",
+    "kind": "product"
+  },
+  {
+    "en": "SQL Server on Azure Virtual Machines",
+    "de": "SQL Server auf virtuellen Azure-Computern",
+    "rule": "official",
+    "article": "der",
+    "avoid": [
+      "SQL Server auf Azure virtuellen Computern"
+    ],
+    "note": "Wording from the German study guide; training modules also say \"SQL Server auf Azure-VMs\".",
+    "kind": "product"
+  },
+  {
+    "en": "Azure Database for PostgreSQL",
+    "de": "Azure Database for PostgreSQL",
+    "rule": "keep-en",
+    "article": "der",
+    "avoid": [
+      "Azure-Datenbank für PostgreSQL"
+    ],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Azure Database for MySQL",
+    "de": "Azure Database for MySQL",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [
+      "Azure-Datenbank für MySQL"
+    ],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "database",
+    "de": "Datenbank",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "high availability",
+    "de": "Hochverfügbarkeit",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "open-source database",
+    "de": "Open-Source-Datenbank",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "Structured Query Language (SQL)",
+    "de": "SQL (Structured Query Language)",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "Infrastructure as a service (IaaS)",
+    "de": "IaaS (Infrastructure-as-a-Service)",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "Platform as a service (PaaS)",
+    "de": "PaaS (Platform-as-a-Service)",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "managed instance",
+    "de": "verwaltete Instanz",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "elastic pool",
+    "de": "Pool für elastische Datenbanken",
+    "rule": "official",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "serverless",
+    "de": "serverlos",
+    "rule": "both",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "backup",
+    "de": "Sicherung",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "objective",
+    "de": "Ziel",
+    "rule": "official",
+    "article": "das",
+    "avoid": [],
+    "note": "The study guide's word for the items inside each group. The app's objectives 1.1 to 4.3 are these.",
+    "kind": "exam-term"
+  },
+  {
+    "en": "module",
+    "de": "Modul",
+    "rule": "official",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "exam-term"
+  },
+  {
+    "en": "rider (Brightspoke customer)",
+    "de": "Kunde",
+    "rule": "official",
+    "article": "der",
+    "avoid": [
+      "Rider",
+      "Ridern",
+      "Riders",
+      "Ridernummer",
+      "Ridernummern",
+      "Fahrende",
+      "Fahrenden",
+      "Fahrender",
+      "Fahrer",
+      "Fahrern",
+      "Fahrers"
+    ],
+    "note": "Brightspoke riders are its customers: \"Kunde\", \"Kundinnen und Kunden\", \"Kundschaft\". The table name `riders` stays.",
+    "kind": "ui"
+  },
+  {
+    "en": "General Purpose (service tier)",
+    "de": "General Purpose",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": "Service tier of Azure SQL. The de-de pages use the English name and also „Universell“, „Allgemeiner Zweck“, „Allzweck“; the German exam may use any of them.",
+    "kind": "feature"
+  },
+  {
+    "en": "Business Critical (service tier)",
+    "de": "Business Critical",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": "Service tier of Azure SQL. The de-de pages use the English name and also „Unternehmenskritisch“, „Geschäftskritisch“; the German exam may use any of them.",
+    "kind": "feature"
+  },
+  {
+    "en": "Hyperscale (service tier)",
+    "de": "Hyperscale",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [
+      "Hyperskalierung"
+    ],
+    "note": null,
+    "kind": "feature"
+  },
+  {
+    "en": "service tier",
+    "de": "Dienstebene",
+    "rule": "official",
+    "article": "die",
+    "avoid": [
+      "Service-Ebene",
+      "Serviceebene"
+    ],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "lift and shift",
+    "de": "Lift & Shift",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [
+      "Lift and Shift"
+    ],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "on-premises",
+    "de": "lokal",
+    "rule": "official",
+    "article": null,
+    "avoid": [],
+    "note": "\"lokal\", \"lokale SQL Server-Installationen\", \"in der lokalen Umgebung\". \"On-Premises\" also occurs; prefer \"lokal\".",
+    "kind": "concept"
+  },
+  {
+    "en": "failover",
+    "de": "Failover",
+    "rule": "keep-en",
+    "article": "das",
+    "avoid": [],
+    "note": "\"serviceverwaltetes Failover\".",
+    "kind": "concept"
+  },
+  {
+    "en": "app (Power BI app)",
+    "de": "App",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": "The docs now say \"Arbeitsbereichs-App\"; the DP-900 module says \"App\".",
+    "kind": "feature"
+  }
+]

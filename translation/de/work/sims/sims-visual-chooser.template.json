@@ -1,0 +1,109 @@
+[
+  {
+    "title": "Visual chooser",
+    "description": "Pick the Power BI visual for each Brightspoke question and see it drawn from real ride data, then explore the star-schema model behind it and drill from year to day.",
+    "intro": "Mei Lin is building Brightspoke's September report. For each question, choose the visual you'd use; the mock-up then shows the answer drawn from the same data you can query in the SQL playground. Below, click a dimension in the model to see which relationship the numbers travel along, and drill through the date hierarchy.",
+    "takeaways": [
+      "Choose the visual from the question: exact values in a table, one key figure on a card, categories compared in a bar or column chart, change over time in a line chart, parts of a whole in a pie chart, two measures against each other in a scatter plot, and places on a map.",
+      "A semantic model holds measures (numbers you add up, such as revenue) and dimensions (what you slice them by, such as plan, district or date).",
+      "In a star schema the fact table sits in the middle and relates to each dimension table through a key. Power BI follows these relationships when you drop a field on a visual.",
+      "A hierarchy such as year, month and day lets viewers drill down and back up through the totals. It's part of the model, not a chart type."
+    ],
+    "params": {
+      "visuals": [
+        {
+          "name": "Table",
+          "bestFor": "Many related values, shown exactly"
+        },
+        {
+          "name": "Card",
+          "bestFor": "One important figure"
+        },
+        {
+          "name": "Bar or column chart",
+          "bestFor": "Comparing numbers across separate categories"
+        },
+        {
+          "name": "Line chart",
+          "bestFor": "Trends, often over time"
+        },
+        {
+          "name": "Pie chart",
+          "bestFor": "Categories as proportions of a total"
+        },
+        {
+          "name": "Scatter plot",
+          "bestFor": "Two numeric measures against each other, to spot a relationship"
+        },
+        {
+          "name": "Map",
+          "bestFor": "Values for places or geographic areas"
+        }
+      ],
+      "questions": [
+        {
+          "text": "How did the number of rides per day change across September?",
+          "why": "Change over time is a trend, and a line chart shows it: dates along the bottom, rides up the side."
+        },
+        {
+          "text": "Which district brings in the most revenue, compared side by side?",
+          "why": "Comparing a number across separate categories is what bars are for. Their lengths are easy to compare."
+        },
+        {
+          "text": "What share of total revenue comes from each membership plan?",
+          "why": "Shares of one whole are proportions of a total, which a pie chart shows as slices."
+        },
+        {
+          "text": "What is the total revenue so far, as one big number at the top of the page?",
+          "why": "One important figure goes on a card."
+        },
+        {
+          "text": "Do longer rides cover more distance?",
+          "why": "Two measures against each other (duration and distance) is a scatter plot. Here the dots form a straight line: in the seed data, distance rises exactly with duration."
+        },
+        {
+          "text": "Where in the city do rides start, by district?",
+          "why": "Values for places belong on a map, so people can see where things happen."
+        },
+        {
+          "text": "What are the exact ride count and revenue for every station?",
+          "why": "Many related values that people need exactly are best in a table."
+        }
+      ],
+      "model": {
+        "measure": "Revenue (the sum of amount)",
+        "dimensions": [
+          {
+            "levels": [
+              {
+                "name": "Year"
+              },
+              {
+                "name": "Month"
+              },
+              {
+                "name": "Day"
+              }
+            ]
+          },
+          {
+            "levels": [
+              {
+                "name": "District"
+              }
+            ]
+          },
+          {
+            "levels": [
+              {
+                "name": "Plan"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "id": "visual-chooser",
+    "srcHash": "106e11d9"
+  }
+]

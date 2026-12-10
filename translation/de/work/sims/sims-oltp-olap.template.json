@@ -1,0 +1,61 @@
+[
+  {
+    "title": "OLTP vs. OLAP",
+    "description": "Run the app's small transactional reads and writes, then answer a manager's questions on the operational tables and on the star schema, and compare the shape of the work.",
+    "intro": "Both halves run on a real copy of Brightspoke's database in your browser. First do some of the app's everyday work. Then pick a manager's question and run it both ways: on the normalized tables the app writes to, and on the star schema the analytics team reads from.",
+    "takeaways": [
+      "Transactional work (OLTP) is many small reads and writes of current, detailed records: create, read, update and delete, each touching a row or two, protected by ACID transactions.",
+      "Analytical work (OLAP) is fewer, larger, read-only queries over history: they read every relevant row and summarize it with GROUP BY, SUM, COUNT and AVG.",
+      "Operational databases are normalized so each fact is stored once. Analytical stores such as a star schema keep measures in a fact table and descriptions in dimension tables, accepting some duplication so reports need fewer joins and less work at query time.",
+      "Keeping the two apart stops heavy reports from slowing the app down while riders are trying to pay."
+    ],
+    "params": {
+      "operations": [
+        {
+          "label": "A rider opens the receipt for ride 12",
+          "note": "A point lookup: find one record by its key, fast."
+        },
+        {
+          "label": "A mechanic takes bike 5 out of service",
+          "note": "Change one current record. The next rider who looks for a bike sees the new status straight away."
+        },
+        {
+          "label": "A ride ends and is paid",
+          "note": "Two small writes in one transaction: both are saved, or neither is."
+        }
+      ],
+      "questions": [
+        {
+          "label": "How much revenue does each district bring in?",
+          "oltp": {
+            "note": "The amount lives in payments and the district in stations, so the query has to join both to every ride."
+          },
+          "star": {
+            "note": "The fact table already carries each ride's amount, so one join to the station dimension is enough."
+          }
+        },
+        {
+          "label": "Which weekday is busiest?",
+          "oltp": {
+            "note": "The rides table only has timestamps, so the query works out each ride's weekday while it runs."
+          },
+          "star": {
+            "note": "The date dimension already knows every date's weekday, worked out once when the warehouse was loaded."
+          }
+        },
+        {
+          "label": "How long are rides on each membership plan?",
+          "oltp": {
+            "note": "Three tables, a filter for the current membership, and the minutes worked out from two timestamps for every ride."
+          },
+          "star": {
+            "note": "The rider dimension already holds each rider's plan, and the fact table stores the duration as a measure."
+          }
+        }
+      ],
+      "scopeSql": "SELECT count(*) FROM fact_ride;"
+    },
+    "id": "oltp-olap",
+    "srcHash": "6fe75c52"
+  }
+]

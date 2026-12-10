@@ -1,0 +1,466 @@
+[
+  {
+    "english": {
+      "id": "pipeline",
+      "title": "Pipeline builder",
+      "description": "Assemble ingest, process, store and serve for Brightspoke's batch reporting and live telemetry, choosing ETL or ELT, a warehouse, lakehouse or Eventhouse, and how the results reach people.",
+      "intro": "Pick a scenario, then choose one option at each of the four stages and press Check pipeline. A wrong choice tells you what that option is really for. Try every scenario: the batch ones differ in where the transform happens and where the data lands, the streaming ones in what happens at the end.",
+      "objectives": [
+        "4.1.1",
+        "4.1.2",
+        "4.2.1"
+      ],
+      "takeaways": [
+        "Every analytics solution moves data through the same stages: ingest it, process it, store it in an analytical store, and serve it to people or actions.",
+        "ETL transforms data before it lands in the analytical store; ELT loads it first and transforms it inside the store. The letters follow the order of the steps.",
+        "A warehouse suits structured data, a SQL-writing team and schema enforced on write. A lakehouse keeps files as Delta tables and exposes them to SQL, which suits mixed or semi-structured data and machine learning. A data lake keeps files and applies a schema when they're read.",
+        "Batch processing waits for the data and handles it in one go, typically hours later. Stream processing handles each event as it arrives, within seconds, and feeds live dashboards and alerts.",
+        "In Fabric, Data Factory pipelines are the starting point for scheduled loads, notebooks cover sources with no built-in connector, and an Eventstream takes in streaming events and lands them in an Eventhouse."
+      ],
+      "tryItems": [
+        "4.1-002",
+        "4.1-017",
+        "4.2-002"
+      ],
+      "links": [
+        {
+          "title": "Learn: Explore data ingestion pipelines",
+          "url": "https://learn.microsoft.com/en-us/training/modules/examine-components-of-modern-data-warehouse/3-data-ingestion-pipelines"
+        },
+        {
+          "title": "Learn: Explore analytical data stores",
+          "url": "https://learn.microsoft.com/en-us/training/modules/examine-components-of-modern-data-warehouse/4-analytical-data-stores"
+        },
+        {
+          "title": "Learn: Understand batch and stream processing",
+          "url": "https://learn.microsoft.com/en-us/training/modules/explore-fundamentals-stream-processing/2-batch-stream"
+        },
+        {
+          "title": "Learn: Explore Microsoft Fabric Real-Time Intelligence",
+          "url": "https://learn.microsoft.com/en-us/training/modules/explore-fundamentals-stream-processing/4-fabric-real-time-intelligence"
+        }
+      ],
+      "params": {
+        "stages": [
+          {
+            "id": "ingest",
+            "label": "Ingest",
+            "question": "How does the data get in?"
+          },
+          {
+            "id": "process",
+            "label": "Process",
+            "question": "When is it cleaned and reshaped?"
+          },
+          {
+            "id": "store",
+            "label": "Store",
+            "question": "Where does it land for analysis?"
+          },
+          {
+            "id": "serve",
+            "label": "Serve",
+            "question": "How does it reach people?"
+          }
+        ],
+        "options": [
+          {
+            "id": "pipeline",
+            "stage": "ingest",
+            "name": "Data Factory pipeline",
+            "fits": "Scheduled, multi-step loads from many sources. It's the recommended starting point for pipeline-based ingestion in Fabric."
+          },
+          {
+            "id": "notebook",
+            "stage": "ingest",
+            "name": "Fabric notebook",
+            "fits": "Code running on Apache Spark, for a source with no built-in connector or when custom logic is needed."
+          },
+          {
+            "id": "shortcut",
+            "stage": "ingest",
+            "name": "OneLake shortcut",
+            "fits": "A live reference to data that must stay where it is. Nothing is copied, so nothing is reshaped on the way in."
+          },
+          {
+            "id": "mirroring",
+            "stage": "ingest",
+            "name": "Mirroring",
+            "fits": "Continuous near-real-time replication of an external database into OneLake, with no pipeline to write."
+          },
+          {
+            "id": "eventstream",
+            "stage": "ingest",
+            "name": "Eventstream",
+            "fits": "Takes in streaming events, for example from Azure Event Hubs, routes and filters them, and lands them in a lakehouse or an Eventhouse."
+          },
+          {
+            "id": "etl",
+            "stage": "process",
+            "name": "Transform, then load (ETL)",
+            "fits": "The data is cleaned and reshaped before it lands in the analytical store."
+          },
+          {
+            "id": "elt",
+            "stage": "process",
+            "name": "Load, then transform (ELT)",
+            "fits": "The data is copied into the store as it is, and reshaped there afterwards."
+          },
+          {
+            "id": "stream",
+            "stage": "process",
+            "name": "Process each event as it arrives",
+            "fits": "Stream processing: each event is handled within seconds, usually with simple calculations over a recent time window."
+          },
+          {
+            "id": "lake",
+            "stage": "store",
+            "name": "Data lake",
+            "fits": "Files on distributed storage with the schema applied when they're read, queried by engines such as Apache Spark rather than with SQL."
+          },
+          {
+            "id": "warehouse",
+            "stage": "store",
+            "name": "Warehouse",
+            "fits": "Relational tables with the schema enforced on write, queried with SQL. Best for structured data, SQL-writing teams and many simultaneous users."
+          },
+          {
+            "id": "lakehouse",
+            "stage": "store",
+            "name": "Lakehouse",
+            "fits": "Files kept as Delta tables in OneLake, with Spark notebooks and a SQL analytics endpoint. Best for mixed or semi-structured data and machine learning."
+          },
+          {
+            "id": "eventhouse",
+            "stage": "store",
+            "name": "Eventhouse",
+            "fits": "A database optimized for time-series and event data, queried with KQL for fast questions about recent telemetry."
+          },
+          {
+            "id": "report",
+            "stage": "serve",
+            "name": "Power BI report",
+            "fits": "Reports and dashboards on stored history, published to the Power BI service and refreshed on a schedule."
+          },
+          {
+            "id": "dashboard",
+            "stage": "serve",
+            "name": "Real-Time Dashboard",
+            "fits": "A live visualization of streaming data that people watch."
+          },
+          {
+            "id": "activator",
+            "stage": "serve",
+            "name": "Activator",
+            "fits": "Triggers an automated action, such as an alert, when streaming data meets a condition. Nobody has to watch a screen."
+          }
+        ],
+        "scenarios": [
+          {
+            "id": "finance",
+            "title": "Monthly finance reports",
+            "kind": "batch",
+            "brief": "Each night, Tomás Herrera loads rides and payments from the booking database and two other systems. They're reshaped into the star schema on the way, so only finished tables arrive. The finance team writes SQL, needs the schema strictly enforced and reads Power BI reports the next morning.",
+            "answers": {
+              "ingest": "pipeline",
+              "process": "etl",
+              "store": "warehouse",
+              "serve": "report"
+            },
+            "why": {
+              "ingest": "A nightly, scheduled load from several sources is what Data Factory pipelines are for.",
+              "process": "The data is reshaped before it lands, so the transform comes first: ETL.",
+              "store": "Structured tables, a SQL-writing team and strict schema enforcement point to a warehouse.",
+              "serve": "Next-morning reports on stored history are Power BI reports."
+            }
+          },
+          {
+            "id": "partner",
+            "title": "Partner data for the data science team",
+            "kind": "batch",
+            "brief": "A partner's station-usage data arrives through a source with no built-in Fabric connector, as a mix of CSV files and JSON. It's copied in as it is and cleaned later inside the store with Spark. The data science team trains models on it, and Mei Lin also queries it with SQL for a weekly Power BI report.",
+            "answers": {
+              "ingest": "notebook",
+              "process": "elt",
+              "store": "lakehouse",
+              "serve": "report"
+            },
+            "why": {
+              "ingest": "No built-in connector means custom code: a Fabric notebook on Spark.",
+              "process": "The data lands raw and is transformed afterwards, inside the store: ELT.",
+              "store": "Mixed and semi-structured files, machine learning and SQL queries through an endpoint: a lakehouse. A plain data lake has no SQL analytics endpoint.",
+              "serve": "A weekly report on stored data is a Power BI report."
+            }
+          },
+          {
+            "id": "live-map",
+            "title": "Live map of empty docks",
+            "kind": "stream",
+            "brief": "Every bike and dock sends telemetry every few seconds to Azure Event Hubs. Operations wants a live map of empty docks and low batteries that is never more than a few seconds behind, and Tomás Herrera wants to query the last hour of telemetry quickly with KQL.",
+            "answers": {
+              "ingest": "eventstream",
+              "process": "stream",
+              "store": "eventhouse",
+              "serve": "dashboard"
+            },
+            "why": {
+              "ingest": "Streaming events are taken in and routed by an Eventstream.",
+              "process": "Seconds of delay at most means each event is processed as it arrives.",
+              "store": "Fast KQL queries over recent telemetry are what an Eventhouse is for.",
+              "serve": "A live map that people watch is a Real-Time Dashboard."
+            }
+          },
+          {
+            "id": "full-dock",
+            "title": "Alert when a dock is full",
+            "kind": "stream",
+            "brief": "The same telemetry stream, kept in an Eventhouse for KQL queries. This time Priya Nair's team doesn't want to watch any screen: when a dock reports that it's full, a message should go to the van crew automatically, within seconds.",
+            "answers": {
+              "ingest": "eventstream",
+              "process": "stream",
+              "store": "eventhouse",
+              "serve": "activator"
+            },
+            "why": {
+              "ingest": "Streaming events come in through an Eventstream.",
+              "process": "Within seconds means stream processing.",
+              "store": "The telemetry is kept in an Eventhouse for KQL queries.",
+              "serve": "An automatic action when the data meets a condition, with nobody watching, is Activator."
+            }
+          }
+        ]
+      }
+    },
+    "german": {
+      "id": "pipeline",
+      "title": "Pipeline-Baukasten",
+      "description": "Stelle Datenerfassung, Verarbeitung, Speicherung und Bereitstellung für das Batch-Reporting und die Live-Telemetrie von Brightspoke zusammen: Wähle ETL oder ELT, ein Warehouse, ein Lakehouse oder ein Eventhouse und wie die Ergebnisse die Menschen erreichen.",
+      "intro": "Wähle ein Szenario, entscheide dich dann in jeder der vier Phasen für eine Option und klicke auf „Pipeline prüfen“. Eine falsche Wahl zeigt dir, wofür die Option eigentlich gedacht ist. Probiere jedes Szenario aus: Die Batch-Szenarien unterscheiden sich darin, wo die Transformation stattfindet und wo die Daten landen, die Streaming-Szenarien darin, was am Ende passiert.",
+      "objectives": [
+        "4.1.1",
+        "4.1.2",
+        "4.2.1"
+      ],
+      "takeaways": [
+        "Jede Analyselösung bewegt Daten durch dieselben Phasen: erfassen, verarbeiten, in einem analytischen Speicher ablegen und für Menschen oder Aktionen bereitstellen.",
+        "ETL transformiert die Daten, bevor sie im analytischen Speicher landen; ELT lädt sie zuerst und transformiert sie im Speicher. Die Buchstaben folgen der Reihenfolge der Schritte.",
+        "Ein Warehouse eignet sich für strukturierte Daten, ein Team, das SQL schreibt, und ein Schema, das beim Schreiben erzwungen wird. Ein Lakehouse hält Dateien als Delta-Tabellen und macht sie für SQL verfügbar, was zu gemischten oder halbstrukturierten Daten und zu maschinellem Lernen passt. Ein Data Lake hält Dateien und wendet das Schema erst beim Lesen an.",
+        "Die Batchverarbeitung wartet auf die Daten und verarbeitet sie in einem Durchgang, meist Stunden später. Die Streamverarbeitung verarbeitet jedes Ereignis, sobald es eintrifft, innerhalb von Sekunden, und speist Live-Dashboards und Warnungen.",
+        "In Fabric sind Data Factory-Pipelines der Ausgangspunkt für geplante Ladevorgänge, Notebooks decken Quellen ohne integrierten Connector ab, und ein Eventstream nimmt Streamingereignisse auf und legt sie in einem Eventhouse ab."
+      ],
+      "tryItems": [
+        "4.1-002",
+        "4.1-017",
+        "4.2-002"
+      ],
+      "links": [
+        {
+          "title": "Learn: Explore data ingestion pipelines",
+          "url": "https://learn.microsoft.com/en-us/training/modules/examine-components-of-modern-data-warehouse/3-data-ingestion-pipelines"
+        },
+        {
+          "title": "Learn: Explore analytical data stores",
+          "url": "https://learn.microsoft.com/en-us/training/modules/examine-components-of-modern-data-warehouse/4-analytical-data-stores"
+        },
+        {
+          "title": "Learn: Understand batch and stream processing",
+          "url": "https://learn.microsoft.com/en-us/training/modules/explore-fundamentals-stream-processing/2-batch-stream"
+        },
+        {
+          "title": "Learn: Explore Microsoft Fabric Real-Time Intelligence",
+          "url": "https://learn.microsoft.com/en-us/training/modules/explore-fundamentals-stream-processing/4-fabric-real-time-intelligence"
+        }
+      ],
+      "params": {
+        "stages": [
+          {
+            "id": "ingest",
+            "label": "Erfassen",
+            "question": "Wie kommen die Daten herein?"
+          },
+          {
+            "id": "process",
+            "label": "Verarbeiten",
+            "question": "Wann werden sie bereinigt und umgeformt?"
+          },
+          {
+            "id": "store",
+            "label": "Speichern",
+            "question": "Wo landen sie für die Analyse?"
+          },
+          {
+            "id": "serve",
+            "label": "Bereitstellen",
+            "question": "Wie erreichen sie die Menschen?"
+          }
+        ],
+        "options": [
+          {
+            "id": "pipeline",
+            "stage": "ingest",
+            "name": "Data Factory-Pipeline",
+            "fits": "Geplante Ladevorgänge aus vielen Quellen mit mehreren Schritten. In Fabric der empfohlene Ausgangspunkt für die Datenerfassung per Pipeline."
+          },
+          {
+            "id": "notebook",
+            "stage": "ingest",
+            "name": "Fabric-Notebook",
+            "fits": "Code, der auf Apache Spark läuft, für eine Quelle ohne integrierten Connector oder wenn eigene Logik nötig ist."
+          },
+          {
+            "id": "shortcut",
+            "stage": "ingest",
+            "name": "OneLake-Verknüpfung (shortcut)",
+            "fits": "Ein Live-Verweis auf Daten, die dort bleiben müssen, wo sie sind. Nichts wird kopiert, also wird auf dem Weg herein auch nichts umgeformt."
+          },
+          {
+            "id": "mirroring",
+            "stage": "ingest",
+            "name": "Spiegelung (Mirroring)",
+            "fits": "Fortlaufende Replikation einer externen Datenbank nach OneLake in nahezu Echtzeit, ohne dass eine Pipeline geschrieben werden muss."
+          },
+          {
+            "id": "eventstream",
+            "stage": "ingest",
+            "name": "Eventstream",
+            "fits": "Nimmt Streamingereignisse auf, zum Beispiel aus Azure Event Hubs, leitet und filtert sie und legt sie in einem Lakehouse oder einem Eventhouse ab."
+          },
+          {
+            "id": "etl",
+            "stage": "process",
+            "name": "Erst transformieren, dann laden (ETL)",
+            "fits": "Die Daten werden bereinigt und umgeformt, bevor sie im analytischen Speicher landen."
+          },
+          {
+            "id": "elt",
+            "stage": "process",
+            "name": "Erst laden, dann transformieren (ELT)",
+            "fits": "Die Daten werden unverändert in den Speicher kopiert und danach dort umgeformt."
+          },
+          {
+            "id": "stream",
+            "stage": "process",
+            "name": "Jedes Ereignis bei Eintreffen verarbeiten",
+            "fits": "Streamverarbeitung: Jedes Ereignis wird innerhalb von Sekunden verarbeitet, meist mit einfachen Berechnungen über ein aktuelles Zeitfenster."
+          },
+          {
+            "id": "lake",
+            "stage": "store",
+            "name": "Data Lake",
+            "fits": "Dateien auf verteiltem Speicher, deren Schema erst beim Lesen angewendet wird und die von Engines wie Apache Spark statt mit SQL abgefragt werden."
+          },
+          {
+            "id": "warehouse",
+            "stage": "store",
+            "name": "Warehouse",
+            "fits": "Relationale Tabellen, deren Schema beim Schreiben erzwungen wird und die mit SQL abgefragt werden. Am besten für strukturierte Daten, Teams, die SQL schreiben, und viele gleichzeitige Nutzende."
+          },
+          {
+            "id": "lakehouse",
+            "stage": "store",
+            "name": "Lakehouse",
+            "fits": "Dateien, die als Delta-Tabellen in OneLake liegen, mit Spark-Notebooks und einem SQL-Analyseendpunkt. Am besten für gemischte oder halbstrukturierte Daten und maschinelles Lernen."
+          },
+          {
+            "id": "eventhouse",
+            "stage": "store",
+            "name": "Eventhouse",
+            "fits": "Eine Datenbank, optimiert für Zeitreihen- und Ereignisdaten, die mit KQL abgefragt wird, um schnell Fragen zu aktueller Telemetrie zu beantworten."
+          },
+          {
+            "id": "report",
+            "stage": "serve",
+            "name": "Power BI-Bericht",
+            "fits": "Berichte und Dashboards zur gespeicherten Historie, die im Power BI-Dienst veröffentlicht und nach Zeitplan aktualisiert werden."
+          },
+          {
+            "id": "dashboard",
+            "stage": "serve",
+            "name": "Echtzeitdashboard (Real-Time Dashboard)",
+            "fits": "Eine Live-Visualisierung von Streamingdaten, die Menschen beobachten."
+          },
+          {
+            "id": "activator",
+            "stage": "serve",
+            "name": "Activator",
+            "fits": "Löst eine automatische Aktion aus, etwa eine Warnung, wenn Streamingdaten eine Bedingung erfüllen. Niemand muss einen Bildschirm beobachten."
+          }
+        ],
+        "scenarios": [
+          {
+            "id": "finance",
+            "title": "Monatliche Finanzberichte",
+            "kind": "batch",
+            "brief": "Jede Nacht lädt Tomás Herrera Fahrten und Zahlungen aus der Buchungsdatenbank und zwei weiteren Systemen. Sie werden unterwegs in das Sternschema umgeformt, sodass nur fertige Tabellen ankommen. Das Finanzteam schreibt SQL, braucht ein streng erzwungenes Schema und liest am nächsten Morgen Power BI-Berichte.",
+            "answers": {
+              "ingest": "pipeline",
+              "process": "etl",
+              "store": "warehouse",
+              "serve": "report"
+            },
+            "why": {
+              "ingest": "Ein nächtlicher, geplanter Ladevorgang aus mehreren Quellen ist genau das, wofür es Data Factory-Pipelines gibt.",
+              "process": "Die Daten werden umgeformt, bevor sie landen, die Transformation kommt also zuerst: ETL.",
+              "store": "Strukturierte Tabellen, ein Team, das SQL schreibt, und ein streng erzwungenes Schema sprechen für ein Warehouse.",
+              "serve": "Berichte am nächsten Morgen zur gespeicherten Historie sind Power BI-Berichte."
+            }
+          },
+          {
+            "id": "partner",
+            "title": "Partnerdaten für das Data-Science-Team",
+            "kind": "batch",
+            "brief": "Die Stationsnutzungsdaten eines Partners kommen über eine Quelle ohne integrierten Fabric-Connector an, als Mischung aus CSV-Dateien und JSON. Sie werden unverändert kopiert und später im Speicher mit Spark bereinigt. Das Data-Science-Team trainiert Modelle damit, und Mei Lin fragt sie außerdem mit SQL für einen wöchentlichen Power BI-Bericht ab.",
+            "answers": {
+              "ingest": "notebook",
+              "process": "elt",
+              "store": "lakehouse",
+              "serve": "report"
+            },
+            "why": {
+              "ingest": "Kein integrierter Connector heißt eigener Code: ein Fabric-Notebook auf Spark.",
+              "process": "Die Daten landen roh und werden danach im Speicher transformiert: ELT.",
+              "store": "Gemischte und halbstrukturierte Dateien, maschinelles Lernen und SQL-Abfragen über einen Endpunkt: ein Lakehouse. Ein einfacher Data Lake hat keinen SQL-Analyseendpunkt.",
+              "serve": "Ein wöchentlicher Bericht zu gespeicherten Daten ist ein Power BI-Bericht."
+            }
+          },
+          {
+            "id": "live-map",
+            "title": "Live-Karte (map) der leeren Docks",
+            "kind": "stream",
+            "brief": "Jedes E-Bike und jedes Dock sendet alle paar Sekunden Telemetrie an Azure Event Hubs. Der Betrieb will eine Live-Karte (map) der leeren Docks und schwachen Akkus, die nie mehr als wenige Sekunden hinterherhinkt, und Tomás Herrera will die Telemetrie der letzten Stunde schnell mit KQL abfragen.",
+            "answers": {
+              "ingest": "eventstream",
+              "process": "stream",
+              "store": "eventhouse",
+              "serve": "dashboard"
+            },
+            "why": {
+              "ingest": "Streamingereignisse werden von einem Eventstream aufgenommen und weitergeleitet.",
+              "process": "Höchstens Sekunden Verzögerung bedeuten, dass jedes Ereignis bei Eintreffen verarbeitet wird.",
+              "store": "Schnelle KQL-Abfragen über aktuelle Telemetrie sind das, wofür es ein Eventhouse gibt.",
+              "serve": "Eine Live-Karte (map), die Menschen beobachten, ist ein Echtzeitdashboard (Real-Time Dashboard)."
+            }
+          },
+          {
+            "id": "full-dock",
+            "title": "Warnung, wenn ein Dock voll ist",
+            "kind": "stream",
+            "brief": "Derselbe Telemetriestrom, in einem Eventhouse für KQL-Abfragen gehalten. Diesmal will das Team von Priya Nair keinen Bildschirm beobachten: Meldet ein Dock, dass es voll ist, soll automatisch innerhalb von Sekunden eine Nachricht an die Transporterteam gehen.",
+            "answers": {
+              "ingest": "eventstream",
+              "process": "stream",
+              "store": "eventhouse",
+              "serve": "activator"
+            },
+            "why": {
+              "ingest": "Streamingereignisse kommen über einen Eventstream herein.",
+              "process": "Innerhalb von Sekunden bedeutet Streamverarbeitung.",
+              "store": "Die Telemetrie wird für KQL-Abfragen in einem Eventhouse gehalten.",
+              "serve": "Eine automatische Aktion, wenn die Daten eine Bedingung erfüllen, ohne dass jemand zuschaut, ist Activator."
+            }
+          }
+        ]
+      }
+    }
+  }
+]

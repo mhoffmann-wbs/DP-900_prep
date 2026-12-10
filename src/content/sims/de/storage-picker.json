@@ -1,0 +1,140 @@
+{
+  "title": "Speicherauswahl",
+  "description": "Ordne Fotos, Sicherungen, Exporte, Dateifreigaben und Dock-Abfragen von Brightspoke Blob Storage, Data Lake Storage Gen2, Azure Files oder Table Storage zu und wähle eine Zugriffsebene für Blobs.",
+  "intro": "Ein Speicherkonto, vier Einsatzarten. Wähle, um was für Daten es sich handelt und wie oft Dateien, die Apps lesen, gebraucht werden, und beobachte, wie sich der empfohlene Dienst und die Zugriffsebene ändern. Finde danach für jeden Datenbestand von Brightspoke ein Zuhause.",
+  "takeaways": [
+    "Blob Storage enthält unstrukturierte Dateien, die Anwendungen über eine API lesen und schreiben. Ordner in einem Blob-Namen sind nur virtuell.",
+    "Wer den hierarchischen Namespace einschaltet, macht das Speicherkonto zu Data Lake Storage Gen2: echte Ordner, Zugriffssteuerungslisten (ACLs) pro Datei und Ordner und Kompatibilität mit Analysesystemen. Das Upgrade ist eine Einbahnstraße.",
+    "Azure Files ist ein Netzlaufwerk in der Cloud, das Computer über SMB (Windows, Linux und macOS) oder NFS (nur Linux) öffnen.",
+    "Table Storage speichert Schlüssel-Wert-Zeilen, die über einen Partitionsschlüssel und einen Zeilenschlüssel identifiziert werden. Die Zeilen können unterschiedliche Spalten haben, und es gibt weder Verknüpfungen (Joins) noch Fremdschlüssel.",
+    "Blobs der heißen und der kalten Zugriffsebene (Hot, Cool) sowie der Zugriffsebene „Cold“ werden innerhalb von Millisekunden gelesen; Blobs der Archivzugriffsebene (Archive) sind offline und müssen zuerst rehydriert werden, was bis zu 15 Stunden dauern kann. Die Mindestverweildauer beträgt 30 Tage (Cool), 90 Tage (Cold) und 180 Tage (Archive)."
+  ],
+  "links": [
+    {
+      "title": "Learn: Azure Blob Storage kennenlernen"
+    },
+    {
+      "title": "Learn: Azure Data Lake Storage Gen2 kennenlernen"
+    },
+    {
+      "title": "Learn: Azure Files kennenlernen"
+    },
+    {
+      "title": "Learn: Azure Tables kennenlernen"
+    }
+  ],
+  "params": {
+    "kinds": [
+      {
+        "label": "Dateien, die eine App liest und schreibt"
+      },
+      {
+        "label": "Analysedateien, die echte Ordner brauchen"
+      },
+      {
+        "label": "Ein gemeinsames Laufwerk, das Personen öffnen"
+      },
+      {
+        "label": "Zeilen, die über einen Schlüssel nachgeschlagen werden"
+      }
+    ],
+    "access": [
+      {
+        "label": "Oft"
+      },
+      {
+        "label": "Gelegentlich"
+      },
+      {
+        "label": "Selten, aber bei Bedarf schnell"
+      },
+      {
+        "label": "Fast nie"
+      }
+    ],
+    "services": [
+      {
+        "name": "Blob Storage",
+        "what": "Unstrukturierte Dateien in Containern, die Anwendungen über eine API lesen und schreiben."
+      },
+      {
+        "name": "Data Lake Storage Gen2",
+        "what": "Blob Storage mit eingeschaltetem hierarchischem Namespace: echte Ordner, Berechtigungen pro Ordner, bereit für Analysewerkzeuge."
+      },
+      {
+        "name": "Azure Files",
+        "what": "Cloud-Dateifreigaben, die Computer wie ein Netzlaufwerk öffnen, über SMB oder NFS."
+      },
+      {
+        "name": "Table Storage",
+        "what": "Schlüssel-Wert-Zeilen, die über Partitionsschlüssel und Zeilenschlüssel gefunden werden; Zeilen können unterschiedliche Spalten haben."
+      }
+    ],
+    "tiers": [
+      {
+        "name": "Heiße Zugriffsebene (Hot)",
+        "bestFor": "Häufig genutzte Daten. Die Standardebene.",
+        "minimumStay": "keine angegeben.",
+        "readDelay": "wenige Millisekunden."
+      },
+      {
+        "name": "Kalte Zugriffsebene (Cool)",
+        "bestFor": "Selten genutzte Daten: günstiger in der Speicherung, teurer im Zugriff als bei der heißen Zugriffsebene (Hot).",
+        "minimumStay": "30 Tage.",
+        "readDelay": "wenige Millisekunden."
+      },
+      {
+        "name": "Zugriffsebene „Cold“",
+        "bestFor": "Daten, auf die selten zugegriffen wird, die aber schnell verfügbar sein müssen, etwa kurzfristige Sicherungen.",
+        "minimumStay": "90 Tage.",
+        "readDelay": "wenige Millisekunden."
+      },
+      {
+        "name": "Archivzugriffsebene (Archive)",
+        "bestFor": "Historie, die aufbewahrt werden muss, aber fast nie gelesen wird: die niedrigsten Speicherkosten. Offline, bis sie in eine andere Ebene rehydriert wird.",
+        "minimumStay": "180 Tage.",
+        "readDelay": "bis zu 15 Stunden."
+      }
+    ],
+    "scenarios": [
+      {
+        "text": "Die Wartungsfotos dieses Monats, von der App der Mechanikerinnen und Mechaniker hochgeladen und mehrmals täglich angesehen.",
+        "why": "Fotos sind unstrukturierte Dateien, die eine App nutzt, also Blobs. Häufige Nutzung spricht für die heiße Zugriffsebene (Hot)."
+      },
+      {
+        "text": "Die Rechnungs-PDFs des letzten Quartals, die nur gelegentlich geöffnet werden, sich dann aber innerhalb von Millisekunden öffnen müssen.",
+        "why": "Die kalte Zugriffsebene (Cool) ist für selten genutzte Daten gedacht: günstiger in der Speicherung als die heiße Zugriffsebene (Hot) und trotzdem innerhalb von Millisekunden lesbar."
+      },
+      {
+        "text": "Kurzfristige Datenbanksicherungen, die selten angefasst werden, bei denen eine Wiederherstellung im Bedarfsfall aber sofort beginnen muss.",
+        "why": "Der Kurs nennt kurzfristige Sicherungen als Beispiel für die Zugriffsebene „Cold“: selten genutzt, aber schnell abrufbar."
+      },
+      {
+        "text": "Sieben Jahre alte Datenbanksicherungen, die Priya Nair aus rechtlichen Gründen aufbewahren muss und fast nie lesen wird.",
+        "why": "Die Archivzugriffsebene (Archive) hat die niedrigsten Speicherkosten. Wird eine Sicherung doch einmal gebraucht, muss sie zuerst rehydriert werden, was bis zu 15 Stunden dauern kann."
+      },
+      {
+        "text": "Monatliche CSV- und Parquet-Exporte der Fahrten für die Analyse von Mei Lin, nach Jahr und Monat in Ordnern organisiert, mit Berechtigungen pro Ordner.",
+        "why": "Echte Ordner mit eigenen Berechtigungen brauchen den hierarchischen Namespace, der das Speicherkonto zu Data Lake Storage Gen2 macht."
+      },
+      {
+        "text": "Gemeinsam genutzte Betriebsdokumente und Depot-Tabellen, die das Personal von seinen Laptops aus wie ein normales Laufwerk öffnet.",
+        "why": "Azure Files bietet Cloud-Dateifreigaben, die Computer über SMB öffnen, mit echten Ordnern, wie ein Netzlaufwerk im Büro."
+      },
+      {
+        "text": "Ein Linux-Analyseserver, der einen freigegebenen Ordner über NFS einbinden muss.",
+        "why": "Azure Files unterstützt NFS für Linux-Clients (auf der SSD-Medienebene, über einen privaten Endpunkt oder einen Dienstendpunkt). Blob Storage ist kein eingebundenes Laufwerk."
+      },
+      {
+        "text": "Eine Dock-Status-Abfrage: ob ein Dock je Station und Dock-Nummer funktioniert und wie viele E-Bikes frei sind. Keine Verknüpfungen (Joins), nur schnelle Nachschlagevorgänge.",
+        "why": "Table Storage findet eine Zeile über den Partitionsschlüssel (die Station) und den Zeilenschlüssel (das Dock) schnell, und Zeilen dürfen einen Wert wie die freien Docks auslassen."
+      },
+      {
+        "text": "Eine einfache Kontaktliste, in der eine Zeile pro Kunde alle Telefonnummern dieses Kunden enthält und manche Kunden mehr Nummern haben als andere.",
+        "why": "Table Storage speichert denormalisierte Zeilen, deren Spalten sich von Zeile zu Zeile unterscheiden können und die über einen Schlüssel nachgeschlagen werden."
+      }
+    ]
+  },
+  "id": "storage-picker",
+  "srcHash": "0885e166"
+}

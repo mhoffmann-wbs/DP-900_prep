@@ -1,0 +1,140 @@
+{
+  "title": "Azure SQL-Auswahlhilfe",
+  "description": "Beschreibe eine Datenbank und lande bei SQL Server auf einem virtuellen Computer, Azure SQL Managed Instance, Azure SQL-Datenbank oder einem verwalteten Open-Source-Dienst.",
+  "intro": "Jeder relationale Dienst auf Azure tauscht Kontrolle gegen Aufwand. Beginne mit einer neuen Cloud-App, wechsle dann zu einem bestehenden SQL Server und hake „vollständige Kontrolle“ an, um zu sehen, wie sich die Antwort verschiebt. Ordne danach die eigenen Datenbanken von Brightspoke zu.",
+  "takeaways": [
+    "Azure SQL-Datenbank (PaaS) ist die übliche Wahl für eine neue Cloud-Anwendung mit minimalem Verwaltungsaufwand. Ein Pool für elastische Datenbanken lässt mehrere Datenbanken mit unterschiedlichen Spitzenzeiten Ressourcen teilen.",
+    "Azure SQL Managed Instance (PaaS) ist nahezu zu 100 % mit einem lokalen SQL Server kompatibel und eignet sich daher, um einen bestehenden SQL Server mit minimalen Änderungen umzuziehen, während Microsoft Patching und Sicherungen automatisiert.",
+    "SQL Server auf virtuellen Azure-Computern ist das einzige IaaS-Mitglied der Familie: volle Kontrolle und volle Kompatibilität, aber du patchst und sicherst selbst.",
+    "Teams, die bereits PostgreSQL oder MySQL nutzen, wechseln zu Azure Database for PostgreSQL oder Azure Database for MySQL, ohne ihre Anwendungen wesentlich zu ändern."
+  ],
+  "links": [
+    {
+      "title": "Learn: Azure SQL-Dienste und -Funktionen beschreiben"
+    },
+    {
+      "title": "Learn: Azure-Dienste für Open-Source-Datenbanken beschreiben"
+    }
+  ],
+  "params": {
+    "starts": [
+      {
+        "label": "Eine neue Cloud-App"
+      },
+      {
+        "label": "Ein bestehender SQL Server"
+      },
+      {
+        "label": "Eine bestehende PostgreSQL-App"
+      },
+      {
+        "label": "Eine bestehende MySQL-App"
+      }
+    ],
+    "needs": [
+      {
+        "label": "Braucht Zugriff auf das Betriebssystem des Servers oder vollständige Kontrolle über SQL Server"
+      },
+      {
+        "label": "Mehrere kleine Datenbanken mit unterschiedlichen Spitzenzeiten"
+      },
+      {
+        "label": "Wird nur gelegentlich genutzt, daher soll sich die Rechenleistung an die Last anpassen"
+      },
+      {
+        "label": "Wird sehr groß (bis zu 128 TB) und muss schnell skalieren und schnell gesichert werden"
+      }
+    ],
+    "options": [
+      {
+        "name": "Pool für elastische Datenbanken",
+        "what": "die Datenbanken teilen sich einen gemeinsamen Ressourcenvorrat und nutzen ihn abwechselnd."
+      },
+      {
+        "name": "Serverlose Computeebene",
+        "what": "die Rechenleistung passt sich automatisch an, und du zahlst für das, was genutzt wird."
+      },
+      {
+        "name": "Dienstebene Hyperscale",
+        "what": "für sehr große Datenbanken, bis zu 128 TB."
+      }
+    ],
+    "services": [
+      {
+        "name": "SQL Server auf virtuellen Azure-Computern",
+        "model": "IaaS",
+        "compatibility": "vollständig kompatibel mit SQL Server auf deiner eigenen Hardware.",
+        "manages": "du aktualisierst, konfigurierst und sicherst das Betriebssystem und SQL Server selbst.",
+        "use": "Einen vorhandenen SQL Server umziehen oder erweitern, wenn du volle Kontrolle brauchst."
+      },
+      {
+        "name": "Azure SQL Managed Instance",
+        "model": "PaaS",
+        "compatibility": "nahezu 100 % kompatibel mit einem lokalen SQL Server.",
+        "manages": "Microsoft automatisiert Patching, Sicherungen und Überwachung.",
+        "use": "Die meisten vorhandenen SQL Server-Datenbanken mit minimalen Änderungen umziehen."
+      },
+      {
+        "name": "Azure SQL-Datenbank",
+        "model": "PaaS",
+        "compatibility": "die meisten Kernfunktionen auf Datenbankebene; manche Funktionen, auf die sich eine alte Anwendung stützt, können fehlen.",
+        "manages": "Microsoft automatisiert Updates, Sicherungen und Wiederherstellung.",
+        "use": "Eine neue Cloudanwendung mit minimalem Verwaltungsaufwand entwickeln."
+      },
+      {
+        "name": "Azure Database for PostgreSQL",
+        "model": "PaaS",
+        "compatibility": "ein verwaltetes PostgreSQL; einige Erweiterungen und Tools auf Serverebene sind nicht verfügbar.",
+        "manages": "Microsoft kümmert sich um Sicherungen, Hochverfügbarkeit und Failover.",
+        "use": "Eine PostgreSQL-Anwendung ohne wesentliche Änderungen umziehen."
+      },
+      {
+        "name": "Azure Database for MySQL",
+        "model": "PaaS",
+        "compatibility": "basiert auf MySQL Community Edition; einige Sicherheits- und Verwaltungsfunktionen sind nicht verfügbar.",
+        "manages": "Microsoft kümmert sich um Sicherungen, Hochverfügbarkeit und Failover.",
+        "use": "Eine MySQL-Anwendung ohne wesentliche Änderungen umziehen."
+      }
+    ],
+    "scenarios": [
+      {
+        "text": "Ein brandneues Zahlungssystem für Kundinnen und Kunden, für die Cloud gebaut. Priya Nair will so wenig Patching wie möglich.",
+        "why": "Eine neue Cloud-App mit minimalem Verwaltungsaufwand ist der Paradefall für Azure SQL-Datenbank."
+      },
+      {
+        "text": "Die Depotverwaltungs-App, über viele Jahre für SQL Server gebaut und auf erweiterte SQL Server-Funktionen angewiesen. Sie soll mit minimalen Codeänderungen umziehen, und niemand will Server patchen.",
+        "why": "Managed Instance ist nahezu zu 100 % mit einem lokalen SQL Server kompatibel und trotzdem PaaS, Microsoft übernimmt also Patching und Sicherungen."
+      },
+      {
+        "text": "Ein altes Depot-Tool, dessen Hersteller-Agent auf dem Betriebssystem des Computers installiert sein muss, auf dem SQL Server läuft.",
+        "why": "Nur ein virtueller Computer bietet Zugriff auf das Betriebssystem. Der Preis: Das Team von Priya Nair patcht und sichert ihn."
+      },
+      {
+        "text": "Der Routenplaner, gebaut auf PostgreSQL. Die Entwicklungsteams wollen ihren Code und ihre Tools behalten, während Microsoft Sicherungen und Failover übernimmt.",
+        "why": "Azure Database for PostgreSQL betreibt PostgreSQL als verwalteten Dienst, die App zieht also ohne wesentliche Änderungen um."
+      },
+      {
+        "text": "Eine Web-App, übernommen von einer Partnerstadt, geschrieben für MySQL.",
+        "why": "Azure Database for MySQL ist das verwaltete Zuhause für eine bestehende MySQL-App. Azure SQL-Dienste betreiben SQL Server, ein anderes Produkt."
+      },
+      {
+        "text": "Mehrere kleine Stadtdatenbanken für neue regionale Pilotprojekte: Eine ist am Monatsanfang stark ausgelastet, eine andere in der Monatsmitte, eine dritte an den Wochenenden.",
+        "why": "Mit einem Pool für elastische Datenbanken lassen sich bei Azure SQL-Datenbank Ressourcen zwischen Datenbanken mit unterschiedlichen Spitzenzeiten teilen, was die Kosten senkt."
+      },
+      {
+        "text": "Eine Staging-Kopie der Fahrtendatenbank, die nur während der Arbeitszeit genutzt wird.",
+        "why": "Die serverlose Computeebene von Azure SQL-Datenbank passt sich der Last an und rechnet die tatsächlich genutzte Rechenleistung ab."
+      },
+      {
+        "text": "Ein neuer Speicher für die Fahrtenhistorie, der voraussichtlich sehr groß wird, bis zu 128 TB, schnell skalieren und schnell gesichert werden muss.",
+        "why": "Die Dienstebene Hyperscale von Azure SQL-Datenbank ist für sehr große Datenbanken bis zu 128 TB ausgelegt."
+      },
+      {
+        "text": "Die Dienstplan-Datenbank auf einem lokalen SQL Server. Tomás Herrera will sie per Lift & Shift umziehen, ohne sie neu zu entwerfen, und die Sicherungen nicht mehr von Hand erledigen.",
+        "why": "Lift & Shift eines bestehenden SQL Servers mit automatisierten Sicherungen führt zu Managed Instance: nahezu zu 100 % kompatibel und verwaltet."
+      }
+    ]
+  },
+  "id": "sql-chooser",
+  "srcHash": "9fe18513"
+}

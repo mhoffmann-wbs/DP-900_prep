@@ -1,0 +1,18 @@
+[
+  {
+    "title": "Streaming-Zeitfenster",
+    "description": "Sieh fünf Minuten Dock-Ereignisse eintreffen und erlebe, wie ein Stream pro Minute und über ein rollierendes Fenster antwortet, während ein Batch-Auftrag auf alle Daten wartet.",
+    "intro": "Jedes Mal, wenn ein Kunde ein E-Bike zurückgibt, sendet das Dock ein Ereignis. Ziehe den Zeitregler, damit der Stream eintrifft. Zähle die Ereignisse pro Intervall oder über ein rollierendes Fenster und behalte den Batch-Auftrag unten im Blick: Er kann erst antworten, wenn das letzte Ereignis da ist.",
+    "takeaways": [
+      "Die Streamverarbeitung verarbeitet jedes Ereignis, sobald es eintrifft, ihre Antworten sind also nur Sekunden alt. Die Batchverarbeitung wartet, bis alle Daten gesammelt sind, ihre Antworten kommen später, meist Stunden später.",
+      "Ein Stream betrachtet meist die neuesten Daten oder ein Zeitfenster: eine Zahl pro Minute oder ein rollierendes Fenster wie die letzten 30 Sekunden.",
+      "Batch kann den ganzen Datenbestand betrachten und eignet sich für komplexe Analysen. Streaming eignet sich für einfache Aggregate wie Zählungen und gleitende Durchschnitte, für Warnungen und für Live-Dashboards.",
+      "Viele Lösungen tun beides: Der Stream speist eine Live-Ansicht, und dieselben Ereignisse werden für eine spätere Batch-Analyse gespeichert."
+    ],
+    "params": {
+      "eventLabel": "ein E-Bike an einem Dock zurückgegeben"
+    },
+    "id": "streaming-windows",
+    "srcHash": "ae261e61"
+  }
+]

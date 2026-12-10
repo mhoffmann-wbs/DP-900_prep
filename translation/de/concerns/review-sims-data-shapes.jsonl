@@ -1,0 +1,1 @@
+{"id": "review-sims-data-shapes-1", "item": "data-shapes", "field": "params.artefacts[2].name", "type": "style", "severity": "nit", "english": "A mechanic's photo", "german": "Das Foto eines Mechanikers", "suggested": "Das Foto einer Person aus der Werkstatt", "reason": "Single unnamed person: neutral wording (translator brief).", "agent": "reviewer-data-shapes"}

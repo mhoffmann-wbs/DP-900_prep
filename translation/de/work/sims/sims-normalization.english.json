@@ -1,0 +1,151 @@
+[
+  {
+    "id": "normalization",
+    "title": "Normalization step-through",
+    "description": "Take a flat spreadsheet of rides apart into riders, stations and rides, and watch the update, insert and delete problems go away.",
+    "intro": "Imagine Brightspoke had started with one spreadsheet of rides. Try the three changes on the flat sheet first and see what goes wrong. Then normalize it one step at a time and try them again.",
+    "objectives": [
+      "2.1.1",
+      "2.1.2"
+    ],
+    "takeaways": [
+      "Normalization minimizes data duplication and enforces data integrity: each fact is stored once, in one place.",
+      "The practical rules: each entity in its own table, each attribute in its own column, a primary key for every row, and foreign keys to link related tables.",
+      "In a flat design, changing one fact means changing many rows (miss one and the data contradicts itself), a new item can't be recorded on its own, and deleting a row can lose facts about something else.",
+      "The price of normalizing is joins: a query puts the tables back together. That suits transactional systems; analytical stores often accept some duplication instead."
+    ],
+    "tryItems": [
+      "2.1-012",
+      "2.1-013",
+      "2.1-023"
+    ],
+    "links": [
+      {
+        "title": "Learn: Understand normalization",
+        "url": "https://learn.microsoft.com/en-us/training/modules/explore-relational-data-offerings/3-normalization"
+      }
+    ],
+    "params": {
+      "riders": [
+        {
+          "id": 2,
+          "firstName": "Ben",
+          "lastName": "Lindqvist",
+          "email": "ben.lindqvist@example.com"
+        },
+        {
+          "id": 4,
+          "firstName": "Dalia",
+          "lastName": "Haddad",
+          "email": "dalia.haddad@example.com"
+        },
+        {
+          "id": 7,
+          "firstName": "Gabriel",
+          "lastName": "Costa",
+          "email": "gabriel.costa@example.com"
+        }
+      ],
+      "stations": [
+        {
+          "id": 2,
+          "name": "Old Mill Lane",
+          "district": "Millbrook"
+        },
+        {
+          "id": 4,
+          "name": "University Gate",
+          "district": "Northfield"
+        },
+        {
+          "id": 6,
+          "name": "Market Hall",
+          "district": "City Centre"
+        },
+        {
+          "id": 8,
+          "name": "Ferry Pier",
+          "district": "Harbourside"
+        }
+      ],
+      "rides": [
+        {
+          "id": 1,
+          "riderId": 7,
+          "stationId": 4,
+          "minutes": 17
+        },
+        {
+          "id": 3,
+          "riderId": 2,
+          "stationId": 2,
+          "minutes": 39
+        },
+        {
+          "id": 9,
+          "riderId": 4,
+          "stationId": 4,
+          "minutes": 35
+        },
+        {
+          "id": 15,
+          "riderId": 7,
+          "stationId": 6,
+          "minutes": 31
+        },
+        {
+          "id": 17,
+          "riderId": 2,
+          "stationId": 4,
+          "minutes": 18
+        },
+        {
+          "id": 29,
+          "riderId": 7,
+          "stationId": 8,
+          "minutes": 10
+        }
+      ],
+      "steps": [
+        {
+          "title": "The flat spreadsheet",
+          "rules": [],
+          "text": "One row per ride, with everything about the rider and the station typed out again on every row. Count how often Gabriel's email and University Gate appear."
+        },
+        {
+          "title": "Riders get their own table",
+          "rules": [
+            "Each entity in its own table: riders move out of the rides.",
+            "Each attribute in its own column: the name becomes first_name and last_name.",
+            "A primary key for every row: rider_id.",
+            "A foreign key links the tables: each ride stores only the rider_id."
+          ],
+          "text": "Each rider's details are now stored once. A ride points at its rider by number, and a join puts the name back when a report needs it."
+        },
+        {
+          "title": "Stations get their own table",
+          "rules": [
+            "Each entity in its own table: stations move out too.",
+            "A primary key for every row: station_id.",
+            "A foreign key links the tables: each ride stores the start_station_id."
+          ],
+          "text": "Now the rides table holds only facts about rides, plus the keys that link each ride to its rider and its station."
+        }
+      ],
+      "update": {
+        "riderId": 7,
+        "newEmail": "gabriel.costa@example.net",
+        "label": "Gabriel Costa changes email address"
+      },
+      "insert": {
+        "name": "Canal Bridge",
+        "district": "Millbrook",
+        "label": "Record the new Canal Bridge station before anyone rides from it"
+      },
+      "delete": {
+        "rideId": 9,
+        "label": "Delete ride 9, the only ride of Dalia Haddad in this sheet"
+      }
+    }
+  }
+]

@@ -1,0 +1,448 @@
+[
+  {
+    "english": {
+      "id": "storage-picker",
+      "title": "Storage picker",
+      "description": "Place Brightspoke's photos, backups, exports, shared folders and dock lookups on Blob storage, Data Lake Storage Gen2, Azure Files or Table storage, and choose a blob access tier.",
+      "intro": "One storage account, four ways to use it. Pick what the data is and, for files that apps read, how often they're needed, and watch the recommended service and tier change. Then find a home for each of Brightspoke's data sets.",
+      "objectives": [
+        "3.1.1",
+        "3.1.2",
+        "3.1.3"
+      ],
+      "takeaways": [
+        "Blob storage holds unstructured files that applications read and write through an API. Folders in a blob name are only virtual.",
+        "Turning on the hierarchical namespace makes the account Data Lake Storage Gen2: real folders, access control lists per file and folder, and compatibility with analytics systems. The upgrade is one-way.",
+        "Azure Files is a cloud network drive that computers open over SMB (Windows, Linux and macOS) or NFS (Linux only).",
+        "Table storage keeps key-value rows identified by a partition key and a row key. Rows can have different columns, and there are no joins or foreign keys.",
+        "Hot, cool and cold blobs are read within milliseconds; archive blobs are offline and must be rehydrated first, which can take up to 15 hours. Minimum stays are 30 days (cool), 90 days (cold) and 180 days (archive)."
+      ],
+      "tryItems": [
+        "3.1-008",
+        "3.1-019",
+        "3.1-027"
+      ],
+      "links": [
+        {
+          "title": "Learn: Explore Azure blob storage",
+          "url": "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage"
+        },
+        {
+          "title": "Learn: Explore Azure Data Lake Storage Gen2",
+          "url": "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/3-azure-data-lake-gen2"
+        },
+        {
+          "title": "Learn: Explore Azure Files",
+          "url": "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/4-azure-files"
+        },
+        {
+          "title": "Learn: Explore Azure Tables",
+          "url": "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/5-azure-tables"
+        }
+      ],
+      "params": {
+        "kinds": [
+          {
+            "id": "app-files",
+            "label": "Files an app reads and writes"
+          },
+          {
+            "id": "lake-files",
+            "label": "Analytics files needing real folders"
+          },
+          {
+            "id": "shared-drive",
+            "label": "A shared drive people open"
+          },
+          {
+            "id": "key-value",
+            "label": "Rows looked up by key"
+          }
+        ],
+        "access": [
+          {
+            "id": "often",
+            "label": "Often"
+          },
+          {
+            "id": "sometimes",
+            "label": "Now and then"
+          },
+          {
+            "id": "rarely-fast",
+            "label": "Rarely, but fast when needed"
+          },
+          {
+            "id": "almost-never",
+            "label": "Almost never"
+          }
+        ],
+        "services": [
+          {
+            "id": "blob",
+            "name": "Blob storage",
+            "what": "Unstructured files in containers, read and written by applications through an API."
+          },
+          {
+            "id": "adls",
+            "name": "Data Lake Storage Gen2",
+            "what": "Blob storage with the hierarchical namespace turned on: real folders, per-folder permissions, ready for analytics tools."
+          },
+          {
+            "id": "files",
+            "name": "Azure Files",
+            "what": "Cloud file shares that computers open like a network drive, over SMB or NFS."
+          },
+          {
+            "id": "table",
+            "name": "Table storage",
+            "what": "Key-value rows found by partition key and row key; rows can have different columns."
+          }
+        ],
+        "tiers": [
+          {
+            "id": "hot",
+            "name": "Hot",
+            "bestFor": "Data used frequently. The default tier.",
+            "minimumStay": "none stated.",
+            "readDelay": "a few milliseconds."
+          },
+          {
+            "id": "cool",
+            "name": "Cool",
+            "bestFor": "Data accessed infrequently: cheaper to store, costlier to read than hot.",
+            "minimumStay": "30 days.",
+            "readDelay": "a few milliseconds."
+          },
+          {
+            "id": "cold",
+            "name": "Cold",
+            "bestFor": "Data rarely accessed but still needed fast, such as short-term backups.",
+            "minimumStay": "90 days.",
+            "readDelay": "a few milliseconds."
+          },
+          {
+            "id": "archive",
+            "name": "Archive",
+            "bestFor": "History you must keep but almost never read: the lowest storage cost. Offline until rehydrated to another tier.",
+            "minimumStay": "180 days.",
+            "readDelay": "up to 15 hours."
+          }
+        ],
+        "scenarios": [
+          {
+            "id": "photos",
+            "text": "This month's maintenance photos, uploaded by the mechanics' app and viewed several times a day.",
+            "kind": "app-files",
+            "access": "often",
+            "answer": {
+              "service": "blob",
+              "tier": "hot"
+            },
+            "why": "Photos are unstructured files used by an app, so they're blobs; frequent use calls for the hot tier."
+          },
+          {
+            "id": "old-invoices",
+            "text": "Last quarter's invoice PDFs, opened only occasionally, but they must open within milliseconds when someone does.",
+            "kind": "app-files",
+            "access": "sometimes",
+            "answer": {
+              "service": "blob",
+              "tier": "cool"
+            },
+            "why": "Cool is for data accessed infrequently: cheaper to store than hot, still read within milliseconds."
+          },
+          {
+            "id": "short-backups",
+            "text": "Short-term database backups, rarely touched, but a restore has to start straight away when needed.",
+            "kind": "app-files",
+            "access": "rarely-fast",
+            "answer": {
+              "service": "blob",
+              "tier": "cold"
+            },
+            "why": "The course gives short-term backups as the example for cold: rarely accessed, yet retrievable fast."
+          },
+          {
+            "id": "legal-backups",
+            "text": "Seven-year-old database backups that Priya Nair must keep for legal reasons and will almost never read.",
+            "kind": "app-files",
+            "access": "almost-never",
+            "answer": {
+              "service": "blob",
+              "tier": "archive"
+            },
+            "why": "Archive has the lowest storage cost. If a backup is ever needed, it must be rehydrated first, which can take up to 15 hours."
+          },
+          {
+            "id": "exports",
+            "text": "Monthly CSV and Parquet ride exports for Mei Lin's analysis, organized in folders by year and month, with permissions per folder.",
+            "kind": "lake-files",
+            "answer": {
+              "service": "adls"
+            },
+            "why": "Real folders with their own permissions need the hierarchical namespace, which makes the account Data Lake Storage Gen2."
+          },
+          {
+            "id": "depot-docs",
+            "text": "Shared operations documents and depot spreadsheets that staff open from their laptops like a normal drive.",
+            "kind": "shared-drive",
+            "answer": {
+              "service": "files"
+            },
+            "why": "Azure Files gives cloud file shares that computers open over SMB, with real folders, like an office network drive."
+          },
+          {
+            "id": "linux-share",
+            "text": "A Linux analytics server that needs to mount a shared folder using NFS.",
+            "kind": "shared-drive",
+            "answer": {
+              "service": "files"
+            },
+            "why": "Azure Files supports NFS for Linux clients (on the SSD tier, through a private or service endpoint). Blob storage isn't a mounted drive."
+          },
+          {
+            "id": "dock-status",
+            "text": "A dock status lookup: for each station and dock number, whether it's working and how many bikes are free. No joins, just fast lookups.",
+            "kind": "key-value",
+            "answer": {
+              "service": "table"
+            },
+            "why": "Table storage finds a row by partition key (the station) and row key (the dock) quickly, and rows may lack a value such as free docks."
+          },
+          {
+            "id": "rider-phones",
+            "text": "A simple contact list where one row per rider holds all of that rider's phone numbers, and some riders have more numbers than others.",
+            "kind": "key-value",
+            "answer": {
+              "service": "table"
+            },
+            "why": "Table storage keeps denormalized rows whose columns can vary from row to row, looked up by key."
+          }
+        ]
+      }
+    },
+    "german": {
+      "id": "storage-picker",
+      "title": "Speicherauswahl",
+      "description": "Ordne Fotos, Sicherungen, Exporte, Dateifreigaben und Dock-Abfragen von Brightspoke Blob Storage, Data Lake Storage Gen2, Azure Files oder Table Storage zu und wähle eine Zugriffsebene für Blobs.",
+      "intro": "Ein Speicherkonto, vier Einsatzarten. Wähle, um was für Daten es sich handelt und wie oft Dateien, die Apps lesen, gebraucht werden, und beobachte, wie sich der empfohlene Dienst und die Zugriffsebene ändern. Finde danach für jeden Datenbestand von Brightspoke ein Zuhause.",
+      "objectives": [
+        "3.1.1",
+        "3.1.2",
+        "3.1.3"
+      ],
+      "takeaways": [
+        "Blob Storage enthält unstrukturierte Dateien, die Anwendungen über eine API lesen und schreiben. Ordner in einem Blob-Namen sind nur virtuell.",
+        "Wer den hierarchischen Namespace einschaltet, macht das Speicherkonto zu Data Lake Storage Gen2: echte Ordner, Zugriffssteuerungslisten (ACLs) pro Datei und Ordner und Kompatibilität mit Analysesystemen. Das Upgrade ist eine Einbahnstraße.",
+        "Azure Files ist ein Netzlaufwerk in der Cloud, das Computer über SMB (Windows, Linux und macOS) oder NFS (nur Linux) öffnen.",
+        "Table Storage speichert Schlüssel-Wert-Zeilen, die über einen Partitionsschlüssel und einen Zeilenschlüssel identifiziert werden. Die Zeilen können unterschiedliche Spalten haben, und es gibt weder Verknüpfungen (Joins) noch Fremdschlüssel.",
+        "Blobs der heißen und der kalten Zugriffsebene (Hot, Cool) sowie der Zugriffsebene „Cold“ werden innerhalb von Millisekunden gelesen; Blobs der Archivzugriffsebene (Archive) sind offline und müssen zuerst rehydriert werden, was bis zu 15 Stunden dauern kann. Die Mindestverweildauer beträgt 30 Tage (Cool), 90 Tage (Cold) und 180 Tage (Archive)."
+      ],
+      "tryItems": [
+        "3.1-008",
+        "3.1-019",
+        "3.1-027"
+      ],
+      "links": [
+        {
+          "title": "Learn: Explore Azure blob storage",
+          "url": "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/2-azure-blob-storage"
+        },
+        {
+          "title": "Learn: Explore Azure Data Lake Storage Gen2",
+          "url": "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/3-azure-data-lake-gen2"
+        },
+        {
+          "title": "Learn: Explore Azure Files",
+          "url": "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/4-azure-files"
+        },
+        {
+          "title": "Learn: Explore Azure Tables",
+          "url": "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/5-azure-tables"
+        }
+      ],
+      "params": {
+        "kinds": [
+          {
+            "id": "app-files",
+            "label": "Dateien, die eine App liest und schreibt"
+          },
+          {
+            "id": "lake-files",
+            "label": "Analysedateien, die echte Ordner brauchen"
+          },
+          {
+            "id": "shared-drive",
+            "label": "Ein gemeinsames Laufwerk, das Personen öffnen"
+          },
+          {
+            "id": "key-value",
+            "label": "Zeilen, die über einen Schlüssel nachgeschlagen werden"
+          }
+        ],
+        "access": [
+          {
+            "id": "often",
+            "label": "Often"
+          },
+          {
+            "id": "sometimes",
+            "label": "Now and then"
+          },
+          {
+            "id": "rarely-fast",
+            "label": "Rarely, but fast when needed"
+          },
+          {
+            "id": "almost-never",
+            "label": "Almost never"
+          }
+        ],
+        "services": [
+          {
+            "id": "blob",
+            "name": "Blob storage",
+            "what": "Unstructured files in containers, read and written by applications through an API."
+          },
+          {
+            "id": "adls",
+            "name": "Data Lake Storage Gen2",
+            "what": "Blob storage with the hierarchical namespace turned on: real folders, per-folder permissions, ready for analytics tools."
+          },
+          {
+            "id": "files",
+            "name": "Azure Files",
+            "what": "Cloud file shares that computers open like a network drive, over SMB or NFS."
+          },
+          {
+            "id": "table",
+            "name": "Table storage",
+            "what": "Key-value rows found by partition key and row key; rows can have different columns."
+          }
+        ],
+        "tiers": [
+          {
+            "id": "hot",
+            "name": "Heiße Zugriffsebene (Hot)",
+            "bestFor": "Häufig genutzte Daten. Die Standardebene.",
+            "minimumStay": "keine angegeben.",
+            "readDelay": "wenige Millisekunden."
+          },
+          {
+            "id": "cool",
+            "name": "Kalte Zugriffsebene (Cool)",
+            "bestFor": "Selten genutzte Daten: günstiger in der Speicherung, teurer im Zugriff als bei der heißen Zugriffsebene (Hot).",
+            "minimumStay": "30 Tage.",
+            "readDelay": "wenige Millisekunden."
+          },
+          {
+            "id": "cold",
+            "name": "Zugriffsebene „Cold“",
+            "bestFor": "Daten, auf die selten zugegriffen wird, die aber schnell verfügbar sein müssen, etwa kurzfristige Sicherungen.",
+            "minimumStay": "90 Tage.",
+            "readDelay": "wenige Millisekunden."
+          },
+          {
+            "id": "archive",
+            "name": "Archivzugriffsebene (Archive)",
+            "bestFor": "Historie, die aufbewahrt werden muss, aber fast nie gelesen wird: die niedrigsten Speicherkosten. Offline, bis sie in eine andere Ebene rehydriert wird.",
+            "minimumStay": "180 Tage.",
+            "readDelay": "bis zu 15 Stunden."
+          }
+        ],
+        "scenarios": [
+          {
+            "id": "photos",
+            "text": "Die Wartungsfotos dieses Monats, von der App der Mechanikerinnen und Mechaniker hochgeladen und mehrmals täglich angesehen.",
+            "kind": "app-files",
+            "access": "often",
+            "answer": {
+              "service": "blob",
+              "tier": "hot"
+            },
+            "why": "Fotos sind unstrukturierte Dateien, die eine App nutzt, also Blobs. Häufige Nutzung spricht für die heiße Zugriffsebene (Hot)."
+          },
+          {
+            "id": "old-invoices",
+            "text": "Die Rechnungs-PDFs des letzten Quartals, die nur gelegentlich geöffnet werden, sich dann aber innerhalb von Millisekunden öffnen müssen.",
+            "kind": "app-files",
+            "access": "sometimes",
+            "answer": {
+              "service": "blob",
+              "tier": "cool"
+            },
+            "why": "Die kalte Zugriffsebene (Cool) ist für selten genutzte Daten gedacht: günstiger in der Speicherung als die heiße Zugriffsebene (Hot) und trotzdem innerhalb von Millisekunden lesbar."
+          },
+          {
+            "id": "short-backups",
+            "text": "Kurzfristige Datenbanksicherungen, die selten angefasst werden, bei denen eine Wiederherstellung im Bedarfsfall aber sofort beginnen muss.",
+            "kind": "app-files",
+            "access": "rarely-fast",
+            "answer": {
+              "service": "blob",
+              "tier": "cold"
+            },
+            "why": "Der Kurs nennt kurzfristige Sicherungen als Beispiel für die Zugriffsebene „Cold“: selten genutzt, aber schnell abrufbar."
+          },
+          {
+            "id": "legal-backups",
+            "text": "Sieben Jahre alte Datenbanksicherungen, die Priya Nair aus rechtlichen Gründen aufbewahren muss und fast nie lesen wird.",
+            "kind": "app-files",
+            "access": "almost-never",
+            "answer": {
+              "service": "blob",
+              "tier": "archive"
+            },
+            "why": "Die Archivzugriffsebene (Archive) hat die niedrigsten Speicherkosten. Wird eine Sicherung doch einmal gebraucht, muss sie zuerst rehydriert werden, was bis zu 15 Stunden dauern kann."
+          },
+          {
+            "id": "exports",
+            "text": "Monatliche CSV- und Parquet-Exporte der Fahrten für die Analyse von Mei Lin, nach Jahr und Monat in Ordnern organisiert, mit Berechtigungen pro Ordner.",
+            "kind": "lake-files",
+            "answer": {
+              "service": "adls"
+            },
+            "why": "Echte Ordner mit eigenen Berechtigungen brauchen den hierarchischen Namespace, der das Speicherkonto zu Data Lake Storage Gen2 macht."
+          },
+          {
+            "id": "depot-docs",
+            "text": "Gemeinsam genutzte Betriebsdokumente und Depot-Tabellen, die das Personal von seinen Laptops aus wie ein normales Laufwerk öffnet.",
+            "kind": "shared-drive",
+            "answer": {
+              "service": "files"
+            },
+            "why": "Azure Files bietet Cloud-Dateifreigaben, die Computer über SMB öffnen, mit echten Ordnern, wie ein Netzlaufwerk im Büro."
+          },
+          {
+            "id": "linux-share",
+            "text": "Ein Linux-Analyseserver, der einen freigegebenen Ordner über NFS einbinden muss.",
+            "kind": "shared-drive",
+            "answer": {
+              "service": "files"
+            },
+            "why": "Azure Files unterstützt NFS für Linux-Clients (auf der SSD-Medienebene, über einen privaten Endpunkt oder einen Dienstendpunkt). Blob Storage ist kein eingebundenes Laufwerk."
+          },
+          {
+            "id": "dock-status",
+            "text": "Eine Dock-Status-Abfrage: ob ein Dock je Station und Dock-Nummer funktioniert und wie viele E-Bikes frei sind. Keine Verknüpfungen (Joins), nur schnelle Nachschlagevorgänge.",
+            "kind": "key-value",
+            "answer": {
+              "service": "table"
+            },
+            "why": "Table Storage findet eine Zeile über den Partitionsschlüssel (die Station) und den Zeilenschlüssel (das Dock) schnell, und Zeilen dürfen einen Wert wie die freien Docks auslassen."
+          },
+          {
+            "id": "rider-phones",
+            "text": "Eine einfache Kontaktliste, in der eine Zeile pro Kunde alle Telefonnummern dieses Kunden enthält und manche Kunden mehr Nummern haben als andere.",
+            "kind": "key-value",
+            "answer": {
+              "service": "table"
+            },
+            "why": "Table Storage speichert denormalisierte Zeilen, deren Spalten sich von Zeile zu Zeile unterscheiden können und die über einen Schlüssel nachgeschlagen werden."
+          }
+        ]
+      }
+    }
+  }
+]
