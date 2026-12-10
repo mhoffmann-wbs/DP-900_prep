@@ -6,7 +6,7 @@ import { RouterProvider, createMemoryRouter } from 'react-router'
 import { routes } from '../app/routes'
 import { ITEMS } from '../content/bank'
 import { setLang } from '../progress/store'
-import { setOverlaysForTest } from './content'
+import { setOverlaysForTest, translatedOnly } from './content'
 import { type Overlay, overlayTemplate } from './overlay'
 
 /** A fake German overlay: every text gets a "DE " prefix, so we can see which version is on screen. */
@@ -50,5 +50,10 @@ describe('German content overlays on the page', () => {
     const note = await screen.findByText('Nur auf Englisch verfügbar')
     expect(note.closest('article')).toHaveAttribute('lang', 'en')
     expect(screen.getByText(other.stem, { exact: false })).toBeInTheDocument()
+  })
+
+  it('keeps only translated items for a German pool, and every item in English', () => {
+    expect(translatedOnly('de', 'questions', ITEMS).map((i) => i.id)).toEqual([dropdown.id])
+    expect(translatedOnly('en', 'questions', ITEMS)).toBe(ITEMS)
   })
 })

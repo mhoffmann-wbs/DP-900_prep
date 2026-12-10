@@ -3,12 +3,12 @@ import { Link } from 'react-router'
 import { ExtendedKindsToggle } from '../components/ExtendedKindsToggle'
 import { EXAM_FORMAT, MOCK } from '../content/blueprint'
 import { ITEMS } from '../content/bank'
-import { useLocalize } from '../i18n/content'
+import { translatedOnly, useLocalize } from '../i18n/content'
 import { type Item, scoredCount } from '../content/schema'
 import { getProgress, recordAnswer, recordMockResult, useProgress } from '../progress/store'
 import { freshResponse } from '../quiz/answer'
 import { type Response, grade, isAnswered, scoreParts } from '../quiz/grade'
-import { formatNumber, interpolate, useLang, useT } from '../i18n/lang'
+import { type Lang, formatNumber, interpolate, useLang, useT } from '../i18n/lang'
 import { ItemView } from '../quiz/ItemView'
 import { type MockScore, scoreMock } from '../quiz/results'
 import { type MockExam, buildMockExam } from '../quiz/sampler'
@@ -21,7 +21,8 @@ type Answers = Record<string, Response>
 /** Items the learner has answered before, so a new mock prefers fresh ones. */
 const seenItems = () => new Set(Object.entries(getProgress().items).flatMap(([id, s]) => (s.attempts > 0 ? [id] : [])))
 
-const newExam = (): MockExam => buildMockExam(ITEMS, getProgress().extendedInMock, seenItems())
+/** A German mock draws only from items with a current German version. */
+const newExam = (lang: Lang): MockExam => buildMockExam(translatedOnly(lang, 'questions', ITEMS), getProgress().extendedInMock, seenItems())
 
 export default function MockExamPage() {
   const [exam, setExam] = useState<MockExam | null>(null)
@@ -30,9 +31,10 @@ export default function MockExamPage() {
   const [attempt, setAttempt] = useState(0)
   // An exam keeps the language it started in, so answers are graded on the items shown.
   const loc = useLocalize('questions')
+  const lang = useLang()
 
   function start() {
-    const fresh = newExam()
+    const fresh = newExam(lang)
     setExam({ ...fresh, items: fresh.items.map((i) => loc(i)) })
     setResult(null)
     setAttempt((a) => a + 1)
@@ -70,7 +72,7 @@ function MockIntro({ onStart }: { onStart: () => void }) {
   const t = useT()
   const lang = useLang()
   useProgress() // re-render when the extended-kinds toggle changes
-  const preview = newExam()
+  const preview = newExam(lang)
   return (
     <div className="max-w-2xl space-y-4">
       <h1 className="text-3xl font-bold">{t('check.mock.title')}</h1>

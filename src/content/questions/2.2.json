@@ -482,14 +482,15 @@
         "rationale": "It is for building reports, not for checking database migration readiness."
       },
       {
-        "text": "Azure Migrate",
+        "text": "Azure Catalyst (formerly Azure Migrate)",
         "correct": true,
-        "rationale": "It is named in the module as a way to assess how ready your databases are before the move."
+        "rationale": "The module names it, under its old name Azure Migrate, as a way to assess how ready your databases are before the move."
       }
     ],
-    "explanation": "Azure Migrate (or SQL Server enabled by Azure Arc) reports on readiness before moving.",
+    "explanation": "Azure Catalyst, which the module still calls Azure Migrate (Microsoft renamed it in November 2026), or SQL Server enabled by Azure Arc reports on readiness before moving.",
     "sourceLinks": [
-      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql"
+      "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql",
+      "https://learn.microsoft.com/en-us/azure/migrate/migrate-services-overview"
     ]
   },
   {
@@ -1868,7 +1869,7 @@
     ],
     "stem": "Brightspoke is moving an existing SQL Server database to Azure. Put these steps in a sensible order.",
     "steps": [
-      "Assess how ready the databases are, for example with Azure Migrate",
+      "Assess how ready the databases are, for example with Azure Catalyst (formerly Azure Migrate)",
       "Choose the Azure SQL service that matches the features the assessment shows are needed",
       "Move the databases with Azure Database Migration Service"
     ],

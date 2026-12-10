@@ -59,6 +59,11 @@ export function localize<T extends { id: string }>(lang: Lang, area: OverlayArea
   return hit as { value: T; translated: boolean }
 }
 
+/** The items that exist in `lang` (all of them in English): a German mock exam never mixes in English items. */
+export function translatedOnly<T extends { id: string }>(lang: Lang, area: OverlayArea, items: readonly T[]): readonly T[] {
+  return lang === 'en' ? items : items.filter((item) => localize(lang, area, item).translated)
+}
+
 /** loc(item) gives the item in the learner's language; loc.translated(item) says if it is. */
 export function useLocalize(area: OverlayArea) {
   const lang = useLang()

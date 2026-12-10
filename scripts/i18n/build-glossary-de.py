@@ -339,9 +339,9 @@ e('compute-tier', 'compute tier; serverless compute tier; provisioned compute', 
 e('logical-server', 'logical server (Azure SQL Database)', 'logical server', 'logischer Server', 'concept', 'official', 'verified', 'der')
 e('single-database', 'single database (Azure SQL Database deployment option)', 'single database', 'Einzeldatenbank', 'concept', 'official', 'verified', 'die', concerns=W(5))
 e('zone-redundancy', 'zone redundancy / zone-redundant', 'zone redundancy', 'Zonenredundanz', 'concept', 'official', 'verified', 'die', note='Adjective: "zonenredundant".')
-e('azure-migrate', 'Azure Migrate', 'Azure Migrate', 'Azure Migrate', 'product', 'keep-en', 'verified', None,
-  note='Microsoft retitled the overview page "Azure Catalyst (früher Azure Migrate)" in November 2026. The app follows its English content, which still says Azure Migrate.',
-  d='Keep in step with the English items; the rename is an English-content question for Markus.', concerns=W(6))
+e('azure-migrate', 'Azure Migrate', 'Azure Catalyst (formerly Azure Migrate)', 'Azure Catalyst (früher Azure Migrate)', 'product', 'keep-en', 'verified', None,
+  note='Microsoft renamed Azure Migrate to Azure Catalyst in November 2026 and writes "Azure Catalyst (früher Azure Migrate)". The DP-900 module still says Azure Migrate, so the app names both.',
+  d='Markus, 2026-12-10: follow the rename and keep the old name mentioned.', concerns=W(6))
 e('sql-server-azure-arc', 'SQL Server enabled by Azure Arc', 'SQL Server enabled by Azure Arc', 'SQL Server enabled by Azure Arc', 'product', 'keep-en', 'verified', None,
   note='The de-de pages render this name six different ways; the page title keeps it English.', concerns=W(7))
 e('defender-for-sql', 'Microsoft Defender for SQL', 'Microsoft Defender for SQL', 'Microsoft Defender for SQL', 'product', 'keep-en', 'decided', None,

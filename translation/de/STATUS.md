@@ -43,9 +43,10 @@ Consequences:
 
 The exam demo (https://aka.ms/examdemo) exists only in English (Markus, 2026-12-09), and the practice assessment can't be read by fetch. No German exam instruction wording is publicly available, so those entries are `decided` (own wording, "du"), with English alongside where useful.
 
-## Open question for Markus
+## Decided questions
 
-- Microsoft retitled Azure Migrate as "Azure Catalyst (früher Azure Migrate)" on its overview page (en-us and de-de, November 2026; evidence/terms-w2.2.json). The English items (e.g. 2.2-013) still say Azure Migrate. Decide whether to update the English content; the German follows it.
+- Azure Migrate → Azure Catalyst (Markus, 2026-12-10): English and German follow the rename and keep the old name: "Azure Catalyst (formerly Azure Migrate)" / "Azure Catalyst (früher Azure Migrate)" (2.2-013, 2.2-050, lesson 2.2, glossary).
+- German mock exam (Markus, 2026-12-10): draws only from items with a current German version (`translatedOnly()`).
 
 ## Next steps (as of 2026-12-10)
 
@@ -53,7 +54,7 @@ The exam demo (https://aka.ms/examdemo) exists only in English (Markus, 2026-12-
 2. Plumbing, before the pilot:
    - Done 2026-12-09: blueprint and service catalog in German. `src/i18n/catalog-items.ts` projects domains, groups, bullets, modules and services onto overlay items; `src/content/i18n/de/blueprint.json` (54) and `services.json` (43) hold the German; `useCatalog()` / `catalogFor(lang)` in `src/i18n/catalog.ts` is used wherever titles, bullets, module links or service text are shown, and Learn links go to de-de. Reviewed by a Sonnet reviewer (`concerns/review-catalog.jsonl`, 0 blockers), adjudicated (decisions catalog-1…3, review-catalog).
    - Done 2026-12-09: `src/i18n/mdx.de.test.ts` checks German lessons, guides and walkthroughs against English meta (objectives, link targets, groups, minutes, step count) and the walkthrough steps against the German `###` headings.
-   - Open: German mock exam. Decide whether it draws only from translated items (skill says yes) once enough exist; today it mixes, with the English-only note.
+   - Done 2026-12-10: the German mock exam draws only from translated items.
    - Open: sim overlays translate `params` text too. Check each sim's template for strings the model compares before translating a sim.
 3. Pilot (objective 2.1) done 2026-12-09, awaiting Markus's verdict. What it taught is now binding in `briefs/translator.md` ("Lessons from the pilot") and `briefs/reviewer.md`: rider → Kunde, bike → E-Bike, zero never "null", DELETE "löschen" vs DROP "entfernen", fix grammar around replaced words, no English bracket on the key only. Tooling for the next waves: `node scripts/i18n/wave.ts prepare|lesson|review <wave> …` and `node scripts/i18n/check-overlay.ts <english> <overlay> --all`, and `python3 scripts/i18n/apply-concerns.py <concerns.jsonl> <target> [rejected ids]` to apply accepted review concerns. Done: 1.1, 1.2, 1.3, 1.4 (all of domain 1) and 2.1. Done also: 2.2 (domain 2 complete). Done also: 3.1, 3.2 (domain 3 complete). Done also: 4.1, 4.2, 4.3 (2026-12-10): all 11 objectives' lessons, questions and flashcards are translated. Next, one area per wave: SQL exercises (21), drills (13 decks), guides (cheat sheet, exam day), walkthroughs (6), sims (10, params check first).
 4. Glossary: the UI rulings in decisions.jsonl (ui-terms-*) feed into full term mining.

@@ -1,12 +1,13 @@
 export const meta = {
   groupId: '2.2',
-  updated: '2026-11-27',
+  updated: '2026-12-10',
   tldr: 'Azure SQL is a family of three SQL Server based services: Azure SQL Database (a new cloud database, PaaS), Azure SQL Managed Instance (a near-complete SQL Server in the cloud, PaaS) and SQL Server on Azure Virtual Machines (your own server, IaaS). Azure also offers managed PostgreSQL and MySQL for teams that already use those open-source databases.',
   objectivesCovered: ['2.2.1', '2.2.2'],
   links: [
     { title: 'Learn: Explore relational database services in Azure, introduction', url: 'https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-relational-database-offerings-azure/1-introduction' },
     { title: 'Learn: Describe Azure SQL services and capabilities', url: 'https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql' },
     { title: 'Learn: Describe Azure services for open-source databases', url: 'https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-relational-database-offerings-azure/3-azure-database-open-source' },
+    { title: 'Learn: About Azure Catalyst (formerly Azure Migrate)', url: 'https://learn.microsoft.com/en-us/azure/migrate/migrate-services-overview' },
     { title: 'Learn: Module summary', url: 'https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-relational-database-offerings-azure/6-summary' },
   ],
 }
@@ -61,7 +62,7 @@ The trade-off is compatibility: some SQL Server features an existing application
 
 **Azure SQL Managed Instance** runs a whole SQL Server **instance** (the server software that can host many databases) in the cloud as PaaS. You can create several databases on it and have instance-level control much like an on-premises server, while Microsoft automates patching, backups, monitoring and similar chores. You still control security and resource allocation for your databases.
 
-Its selling point is compatibility: "near-100%" with on-premises SQL Server (the module says with Enterprise Edition). If an existing solution uses advanced SQL Server features, Managed Instance is the better cloud landing spot than SQL Database, and you avoid the work of running a virtual machine. It supports both classic SQL logins (username and password) and **Microsoft Entra ID** sign-in, which allows single sign-on. Before moving, you can run an assessment (the module mentions Azure Migrate and SQL Server enabled by Azure Arc) that reports how ready your databases are, and the Azure Database Migration Service helps move most databases with few code changes.
+Its selling point is compatibility: "near-100%" with on-premises SQL Server (the module says with Enterprise Edition). If an existing solution uses advanced SQL Server features, Managed Instance is the better cloud landing spot than SQL Database, and you avoid the work of running a virtual machine. It supports both classic SQL logins (username and password) and **Microsoft Entra ID** sign-in, which allows single sign-on. Before moving, you can run an assessment (the module mentions Azure Migrate, which Microsoft renamed Azure Catalyst in November 2026, and SQL Server enabled by Azure Arc) that reports how ready your databases are, and the Azure Database Migration Service helps move most databases with few code changes.
 
 ### SQL Server on Azure Virtual Machines
 

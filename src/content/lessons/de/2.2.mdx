@@ -1,12 +1,13 @@
 export const meta = {
   groupId: '2.2',
-  updated: '2026-11-27',
+  updated: '2026-12-10',
   tldr: 'Azure SQL ist eine Familie aus drei Diensten auf Basis von SQL Server: Azure SQL-Datenbank (eine neue Cloud-Datenbank, PaaS), Azure SQL Managed Instance (ein nahezu vollständiger SQL Server in der Cloud, PaaS) und SQL Server auf virtuellen Azure-Computern (dein eigener Server, IaaS). Azure bietet außerdem verwaltetes PostgreSQL und MySQL für Teams, die diese Open-Source-Datenbanken bereits nutzen.',
   objectivesCovered: ['2.2.1', '2.2.2'],
   links: [
     { title: 'Learn: Relationale Datenbankdienste in Azure kennenlernen, Einführung', url: 'https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/1-introduction' },
     { title: 'Learn: Azure SQL-Dienste und -Funktionen beschreiben', url: 'https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/2-azure-sql' },
     { title: 'Learn: Azure-Dienste für Open-Source-Datenbanken beschreiben', url: 'https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/3-azure-database-open-source' },
+    { title: 'Learn: Informationen zu Azure Catalyst (früher Azure Migrate)', url: 'https://learn.microsoft.com/de-de/azure/migrate/migrate-services-overview' },
     { title: 'Learn: Modulzusammenfassung', url: 'https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/6-summary' },
   ],
 }
@@ -61,7 +62,7 @@ Der Preis dafür ist die Kompatibilität: Manche SQL Server-Funktionen, auf die 
 
 **Azure SQL Managed Instance** betreibt eine ganze SQL Server-**Instanz (instance)** (die Serversoftware, die viele Datenbanken beherbergen kann) als PaaS in der Cloud. Du kannst darauf mehrere Datenbanken anlegen und hast ähnlich wie bei einem lokalen Server Kontrolle auf Instanzebene, während Microsoft Patching, Sicherungen, Überwachung und ähnliche Aufgaben automatisiert. Sicherheit und Ressourcenzuteilung für deine Datenbanken steuerst du weiterhin selbst.
 
-Das Verkaufsargument ist die Kompatibilität: „nahezu 100 %“ mit einem lokalen SQL Server (laut Modul mit der Enterprise Edition). Nutzt eine bestehende Lösung erweiterte SQL Server-Funktionen, ist Azure SQL Managed Instance das bessere Ziel in der Cloud als Azure SQL-Datenbank, und du sparst dir die Arbeit, einen virtuellen Computer zu betreiben. Der Dienst unterstützt sowohl klassische SQL-Anmeldungen (Benutzername und Kennwort) als auch die Anmeldung mit **Microsoft Entra ID**, die Single Sign-on ermöglicht. Vor dem Umzug kannst du eine Bewertung durchführen (das Modul nennt Azure Migrate und SQL Server enabled by Azure Arc), die berichtet, wie bereit deine Datenbanken sind, und der Azure Database Migration Service hilft dabei, die meisten Datenbanken mit wenigen Codeänderungen zu verschieben.
+Das Verkaufsargument ist die Kompatibilität: „nahezu 100 %“ mit einem lokalen SQL Server (laut Modul mit der Enterprise Edition). Nutzt eine bestehende Lösung erweiterte SQL Server-Funktionen, ist Azure SQL Managed Instance das bessere Ziel in der Cloud als Azure SQL-Datenbank, und du sparst dir die Arbeit, einen virtuellen Computer zu betreiben. Der Dienst unterstützt sowohl klassische SQL-Anmeldungen (Benutzername und Kennwort) als auch die Anmeldung mit **Microsoft Entra ID**, die Single Sign-on ermöglicht. Vor dem Umzug kannst du eine Bewertung durchführen (das Modul nennt Azure Migrate, das Microsoft im November 2026 in Azure Catalyst umbenannt hat, und SQL Server enabled by Azure Arc), die berichtet, wie bereit deine Datenbanken sind, und der Azure Database Migration Service hilft dabei, die meisten Datenbanken mit wenigen Codeänderungen zu verschieben.
 
 ### SQL Server auf virtuellen Azure-Computern
 

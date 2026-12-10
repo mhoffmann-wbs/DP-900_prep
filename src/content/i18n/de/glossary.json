@@ -6200,8 +6200,8 @@
  },
  {
   "id": "azure-migrate",
-  "en": "Azure Migrate",
-  "de": "Azure Migrate",
+  "en": "Azure Catalyst (formerly Azure Migrate)",
+  "de": "Azure Catalyst (früher Azure Migrate)",
   "kind": "product",
   "rule": "keep-en",
   "article": null,
@@ -6216,8 +6216,8 @@
    }
   ],
   "status": "verified",
-  "note": "Microsoft retitled the overview page \"Azure Catalyst (früher Azure Migrate)\" in November 2026. The app follows its English content, which still says Azure Migrate.",
-  "decision": "Keep in step with the English items; the rename is an English-content question for Markus.",
+  "note": "Microsoft renamed Azure Migrate to Azure Catalyst in November 2026 and writes \"Azure Catalyst (früher Azure Migrate)\". The DP-900 module still says Azure Migrate, so the app names both.",
+  "decision": "Markus, 2026-12-10: follow the rename and keep the old name mentioned.",
   "concerns": [
    "terms-w2.2-6"
   ],

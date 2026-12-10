@@ -303,13 +303,13 @@
         "rationale": "Es dient zum Erstellen von Berichten, nicht zum Prüfen der Migrationsbereitschaft von Datenbanken."
       },
       {
-        "text": "Azure Migrate",
-        "rationale": "Das Modul nennt es als Möglichkeit, vor dem Umzug zu bewerten, wie bereit deine Datenbanken sind."
+        "text": "Azure Catalyst (früher Azure Migrate)",
+        "rationale": "Das Modul nennt es unter seinem alten Namen Azure Migrate als Möglichkeit, vor dem Umzug zu bewerten, wie bereit deine Datenbanken sind."
       }
     ],
-    "explanation": "Azure Migrate (oder SQL Server enabled by Azure Arc) liefert vor dem Umzug einen Bericht zur Bereitschaft.",
+    "explanation": "Azure Catalyst, im Modul noch Azure Migrate genannt (Microsoft hat es im November 2026 umbenannt), oder SQL Server enabled by Azure Arc liefert vor dem Umzug einen Bericht zur Bereitschaft.",
     "id": "2.2-013",
-    "srcHash": "60e115d9"
+    "srcHash": "e77cc951"
   },
   {
     "stem": "Welcher Azure-Dienst hilft dabei, die meisten Datenbanken mit wenigen Codeänderungen zu Azure SQL Managed Instance zu verschieben?",
@@ -1192,7 +1192,7 @@
   {
     "stem": "Brightspoke zieht eine bestehende SQL Server-Datenbank nach Azure um. Bringe diese Schritte in eine sinnvolle Reihenfolge.",
     "steps": [
-      "Die Datenbanken auf ihre Eignung prüfen, zum Beispiel mit Azure Migrate",
+      "Die Datenbanken auf ihre Eignung prüfen, zum Beispiel mit Azure Catalyst (früher Azure Migrate)",
       "Den Azure SQL-Dienst wählen, der zu den Funktionen passt, die laut Prüfung gebraucht werden",
       "Die Datenbanken mit Azure Database Migration Service verschieben"
     ],
@@ -1201,7 +1201,7 @@
     ],
     "explanation": "Erst prüfen, dann anhand der Erkenntnisse das Ziel wählen, dann verschieben. Die Quellen vor einer Kontrolle zu löschen, wäre riskant.",
     "id": "2.2-050",
-    "srcHash": "b55e5b8d"
+    "srcHash": "79b2ea38"
   },
   {
     "scenario": [
