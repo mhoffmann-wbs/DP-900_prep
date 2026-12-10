@@ -1,0 +1,174 @@
+export const meta = {
+  groupId: '4.3',
+  updated: '2026-11-27',
+  tldr: 'Power BI ist eine Sammlung von Tools und Diensten für interaktive Visualisierungen: Du modellierst Daten und erstellst Berichte in Power BI Desktop, veröffentlichst sie im Power BI-Dienst und liest sie im Browser oder in der Power BI-Smartphone-App. Ein Semantikmodell (semantic model) legt die Tabellen, Beziehungen, Measures und Hierarchien hinter den Berichten fest, meist als Sternschema. Wähle das Diagramm nach der Frage: Tabellen für genaue Werte, Balken zum Vergleichen, Linien für Trends, Kreise für Anteile eines Ganzen, Punktdiagramme für Zusammenhänge, Karten (map) für Orte.',
+  objectivesCovered: ['4.3.1', '4.3.2', '4.3.3'],
+  links: [
+    { title: 'Learn: Power BI-Tools und -Workflow beschreiben', url: 'https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/2-power-bi' },
+    { title: 'Learn: Grundkonzepte der Datenmodellierung beschreiben', url: 'https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/3-data-modeling' },
+    { title: 'Learn: Überlegungen zur Datenvisualisierung beschreiben', url: 'https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/4-data-visualizations' },
+    { title: 'Learn: Einführung (Modul zur Datenvisualisierung)', url: 'https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/1-introduction' },
+    { title: 'Learn: Zusammenfassung (Modul zur Datenvisualisierung)', url: 'https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/7-summary' },
+  ],
+}
+
+## Das Wichtigste in Kürze
+
+Rohe Datenzeilen helfen einem Mitglied des Stadtrats nicht bei einer Entscheidung. Ein Bild der Daten schon. **Datenvisualisierung (data visualization)** macht aus Zahlen Diagramme, Karten (map) und Tabellen, die Berichte und Entscheidungen unterstützen. Sie ist der letzte Schritt einer Business-Intelligence-Lösung (BI): Die Daten sind gesammelt, bereinigt und gespeichert, und jetzt sollen Menschen sie sehen.
+
+Bei Brightspoke ist Mei Lin Data Analyst und erstellt die Berichte, die Führungskräfte und der Stadtrat lesen: Fahrten pro Station, Umsatz pro Plan, Trends im Lauf des Monats. Mei Lin arbeitet dafür mit **Power BI**. Der Microsoft-Kurs beschreibt Power BI als Sammlung von Tools und Diensten, die zu den Kernworkloads von Microsoft Fabric gehört und von Analystinnen und Analysten genutzt wird, um interaktive Visualisierungen für Fachanwenderinnen und Fachanwender zu erstellen.
+
+Dieses Ziel umfasst:
+
+1. **Was Power BI leisten kann**: Tools, Workflow und KI-Unterstützung.
+2. **Datenmodelle**: wie Tabellen aufgebaut sind, damit ein Bericht sie zusammenfassen kann.
+3. **Visualisierungen auswählen**: welches Diagramm zu welcher Frage passt.
+
+## Wichtige Konzepte
+
+### Möglichkeiten von Power BI
+
+Power BI besteht aus mehreren Bausteinen, die in einer typischen Reihenfolge zusammenarbeiten:
+
+| Schritt | Tool | Was passiert |
+|---|---|---|
+| 1. Erstellen | **Power BI Desktop** | Eine Windows-Anwendung, in der du Daten aus vielen Quellen importierst, zu einem Datenmodell kombinierst und ordnest und Berichte mit interaktiven Visuals erstellst |
+| 2. Veröffentlichen und teilen | **Power BI-Dienst (service)** | Ein Clouddienst, in dem Berichte veröffentlicht werden und Fachanwenderinnen und Fachanwender mit ihnen arbeiten. Er kann Aktualisierungen der zugrunde liegenden Daten planen, Berichte teilen und zusammengehörige Berichte zu Dashboards und Apps bündeln |
+| 3. Nutzen | Browser oder **Power BI-Smartphone-App** | Nutzende öffnen Berichte, Dashboards und Apps im Dienst über einen Webbrowser oder auf einem Mobilgerät mit der Smartphone-App |
+
+Etwas Modellierung und Berichtsbearbeitung ist auch direkt im Dienst im Browser möglich, doch laut Kurs ist das im Vergleich zu Desktop eingeschränkt. Die Hauptarbeit bleibt in Desktop.
+
+**Power BI in Microsoft Fabric.** Power BI ist Teil von Fabric, der einheitlichen Analyseplattform von Microsoft. Laut Kurs gilt innerhalb von Fabric:
+
+- Power BI-Inhalte liegen in gemeinsamen **Arbeitsbereichen (workspaces)** neben Elementen für Data Engineering und Analyse, alle gestützt auf den **OneLake**-Speicher. Ein Arbeitsbereich ist ein gemeinsamer Ort, an dem ein Team im Browser an Berichten und Semantikmodellen arbeitet.
+- Ein **Semantikmodell (semantic model)** (siehe unten) kann von mehreren Berichten gemeinsam genutzt werden.
+- Der Modus **Direct Lake** lädt Daten direkt aus Delta-Tabellen in OneLake in den Arbeitsspeicher (siehe nächster Abschnitt).
+- Die **webbasierte Berichtsbearbeitung** erlaubt es Analystinnen und Analysten, Berichte im Browser zu erstellen und zu aktualisieren, ohne Desktop zu installieren.
+
+**KI-Unterstützung in Power BI.** Der Kurs nennt diese Funktionen:
+
+- **Copilot in Power BI** kann einen Bericht in natürlicher Sprache zusammenfassen, Berichtsseiten erstellen (und passende Diagrammtypen anhand deiner Daten und deiner Eingabe wählen) und DAX (die Formelsprache für Measures) aus einer Beschreibung in natürlicher Sprache schreiben. Es steht in Desktop und im Dienst zur Verfügung. Laut Kurs braucht Copilot einen Arbeitsbereich mit kostenpflichtiger Fabric-Kapazität (F2 oder höher) oder Power BI Premium-Kapazität (P1 oder höher) oder eine Fabric Copilot-Kapazität.
+- **Smart Narrative** (das Visual „Narrative“) erzeugt eine Textzusammenfassung dessen, was die Daten zeigen, und aktualisiert sie, wenn sich die Daten ändern. Laut Kurs ist das benutzerdefinierte Smart Narrative ohne Copilot-Lizenz verfügbar, der Copilot-Modus des Narrative-Visuals dagegen erfordert eine.
+- **„Wichtige Einflussfaktoren“ (key influencers)** zeigt, welche Faktoren eine gewählte Metrik am stärksten beeinflussen.
+- Der **Analysebaum (decomposition tree)** lässt dich über mehrere Dimensionen hinweg einen Drilldown ausführen, um zu sehen, was zu einem Wert beiträgt.
+
+Das Q&A-Visual, mit dem Nutzende Fragen eintippen konnten, wird im Februar 2027 eingestellt, und der Kurs nennt Copilot als empfohlenen Ersatz.
+
+### Merkmale von Datenmodellen in Power BI
+
+Ein **Semantikmodell (semantic model)** (auch analytisches Modell genannt) strukturiert Daten so, dass sie analysiert werden können. Es besteht aus verknüpften Tabellen und legt zwei Arten von Dingen fest:
+
+- **Measures**: die numerischen Werte, die du analysieren willst, etwa Umsatz oder Menge.
+- **Dimensionen**: die Entitäten, nach denen du diese Zahlen gruppierst oder filterst, etwa Produkt, Kundschaft oder Zeit.
+
+Ein solches Modell erlaubt es, ein Measure über Dimensionen hinweg zu summieren: Umsatz pro Kunde oder verkaufte Artikel pro Produkt und Monat.
+
+**Dimensionstabellen und Faktentabellen.**
+
+| Tabellentyp | Enthält | Beispiel bei Brightspoke |
+|---|---|---|
+| **Dimension** | Entitäten zum Gruppieren oder Filtern. Jede Zeile hat einen eindeutigen Schlüssel, die übrigen Spalten sind Attribute (Namen, Kategorien, Städte) | `dim_station` (Name, Bezirk), `dim_rider` (Name, Plan), `dim_date` |
+| **Fakt** | Die Zahlen, die analysiert werden. Jede Zeile ist ein aufgezeichnetes Ereignis | `fact_ride`: eine Zeile pro Fahrt, mit Dauer, Strecke und Betrag |
+
+Die meisten Modelle enthalten eine **Zeitdimension**, damit du über Zeiträume hinweg aggregieren kannst. Faktentabellen sind über Schlüssel mit Dimensionen **verknüpft**. Eine **Beziehung (relationship)** ist die Verbindung zwischen zwei Tabellen (der Schlüssel in der Faktentabelle passt zum Schlüssel in der Dimension), und du legst sie in der **Modellansicht (Model view)** von Power BI Desktop an.
+
+Wenn eine Faktentabelle mit einer oder mehreren Dimensionstabellen in Beziehung steht, heißt der Entwurf **Sternschema (star schema)**: die Faktentabelle in der Mitte, die Dimensionen darum herum. Wenn die Dimensionstabellen weiter mit zusätzlichen Detailtabellen in Beziehung stehen (etwa eine Kategorietabelle, die mit einer Produkttabelle verbunden ist), ist es ein **Schneeflockenschema (snowflake schema)**. Die Seed-Datenbank von Brightspoke hat ein Sternschema. Jede Zeile von `fact_ride` verweist auf ein Datum, eine Station und einen Kunden.
+
+Hier ist ein Measure (Gesamtumsatz), aggregiert nach einem Dimensionsattribut. Genau das würde ein Balkendiagramm „Umsatz pro Plan“ zeigen:
+
+<SqlCell sql={`SELECT dr.plan, sum(fr.amount) AS total_revenue
+FROM fact_ride AS fr
+JOIN dim_rider AS dr ON dr.rider_key = fr.rider_key
+GROUP BY dr.plan
+ORDER BY total_revenue DESC, dr.plan;`} />
+
+Die Abfrage verknüpft die Faktentabelle mit einer Dimension, gruppiert nach einem Attribut und summiert ein Measure. Power BI übernimmt dieses Gruppieren für dich, wenn du ein Feld auf ein Diagramm ziehst, und nutzt dafür die Beziehungen im Modell. Tauschst du `dim_station` und `district` ein, erhältst du stattdessen die Fahrten pro Bezirk:
+
+<SqlCell sql={`SELECT ds.district, count(*) AS rides
+FROM fact_ride AS fr
+JOIN dim_station AS ds ON ds.station_key = fr.start_station_key
+GROUP BY ds.district
+ORDER BY rides DESC, ds.district;`} />
+
+**Hierarchien.** Eine Hierarchie ist eine Reihe von Ebenen in einer Dimension, mit der du in den aggregierten Zahlen nach oben oder unten navigieren kannst. Beispiele aus dem Kurs: Produkte unter Kategorien, Kundschaft nach Stadt und in der Zeitdimension Tage zu Monaten und Monate zu Jahren. Bei Brightspoke kann ein Mitglied des Stadtrats den Umsatz pro Monat ansehen und dann bis auf jeden Tag hinunterspringen. In `dim_date` findest du die Zutaten dafür: ein Datum, seinen Tagesnamen, seinen Monat und sein Jahr. Das Modell berechnet die Summen für jede Ebene, wenn der Bericht abgefragt wird.
+
+**Datentypen und Formate.** In der Modellansicht legst du außerdem für jede Spalte den **Datentyp** fest (ganze Zahl, Dezimalzahl, Text, Datum und so weiter) und ihr **Anzeigeformat** (zum Beispiel Währung oder eine Datumsform), dazu weitere Eigenschaften, die das Modell für die Analyse zuschneiden.
+
+**Speichermodi.** So bekommt das Modell seine Daten:
+
+| Modus | So stellt der Kurs ihn dar |
+|---|---|
+| **Importmodus (Import)** | Die Daten werden in das Semantikmodell importiert und in einem effizienten spaltenbasierten Speicher im Arbeitsspeicher gehalten (die VertiPaq-Engine). Summen werden zur Abfragezeit berechnet, was schnelle Analysen ergibt |
+| **Direct Lake** | Für Daten in OneLake: lädt Delta-Tabellen direkt aus dem Lake in den Arbeitsspeicher des Modells, also Leistung wie im Arbeitsspeicher, ohne die Daten in das Modell zu kopieren. Eine leichtgewichtige Aktualisierung namens **Framing** verweist das Modell auf die neuesten Daten |
+
+Brightspoke hält seine Daten in einem Fabric-Lakehouse und -Warehouse, gestützt auf OneLake. Für genau diese Situation ist Direct Lake gemacht.
+
+### Passende Visualisierungen für Daten
+
+Power BI bringt eine große Auswahl eingebauter Visuals mit und lässt sich um benutzerdefinierte und Visuals von Drittanbietern erweitern. Der Kurs behandelt diese gängigen Visuals und sagt, dass die Liste nicht vollständig ist.
+
+| Visual | Am besten für | Beispiel bei Brightspoke |
+|---|---|---|
+| **Tabelle (table)** | Viele zusammengehörige Werte, genau dargestellt | Fahrten und Umsatz für jede Station |
+| **Karte (card)** (Text) | Eine wichtige Zahl | Gesamtumsatz in diesem Monat |
+| **Balken- oder Säulendiagramm (bar or column chart)** | Zahlen über getrennte Kategorien hinweg vergleichen | Fahrten pro Station |
+| **Liniendiagramm (line chart)** | Trends, oft über die Zeit (kann auch Kategorien vergleichen) | Fahrten pro Tag im Lauf des Monats |
+| **Kreisdiagramm (pie chart)** | Kategorien als Anteile an einer Gesamtsumme | Umsatzanteil pro Plan |
+| **Punktdiagramm (scatter plot)** | Zwei numerische Measures gegeneinander, um einen Zusammenhang zu erkennen | Fahrtstrecke gegen Fahrtdauer |
+| **Karte (map)** | Werte für Orte oder geografische Gebiete | Fahrten pro Bezirk oder Standort der Station |
+
+Die Daten hinter einem Liniendiagramm für den Trend des Monats sind einfach eine Reihe aus Datumsangaben und Zahlen (die erste Abfrage in [Lektion 4.2](/learn/4.2) zeigt eine). Ein Säulendiagramm der Fahrten pro Station braucht eine Zeile pro Kategorie, wie in der Bezirksabfrage oben.
+
+**Interaktive Berichte.** In Power BI sind die Visuals eines Berichts automatisch verknüpft. Klicke in einem Diagramm auf eine Kategorie (etwa einen Bezirk), und die anderen Visuals filtern oder markieren passend dazu. Deshalb kann eine einzige Berichtsseite einem Mitglied des Stadtrats zum zwanglosen Erkunden genügen.
+
+**KI-gestützte Visuals.** Smart Narrative, „Wichtige Einflussfaktoren“ (key influencers), der Analysebaum (decomposition tree) und Copilot (oben behandelt) helfen zu erklären, warum sich eine Zahl bewegt hat, und zeigen sie nicht nur an.
+
+Eine praktische Regel: Wähle das Visual nach der Frage. Genaue Zahlen: Tabelle (table) oder Karte (card). Kategorien vergleichen: Balken. Veränderung über die Zeit: eine Linie. Anteil an einer Gesamtsumme: ein Kreis. Zwei Measures: Punktdiagramm. Ein Ort: Karte (map).
+
+## Bei Brightspoke
+
+So sieht der Berichtsweg von Anfang bis Ende aus:
+
+1. **Daten**: Der nächtliche Batch von Tomás Herrera lädt zusammengefasste Fahrten in das Sternschema im Fabric-Warehouse (gestützt auf OneLake).
+2. **Modell**: Mei Lin verbindet Power BI mit den Daten, setzt `fact_ride` mit den drei Dimensionstabellen in Beziehung, legt Datentypen und Formate fest und definiert Measures wie Gesamtumsatz und Fahrtenzahl. Eine Datumshierarchie erlaubt den Zuschauenden einen Drilldown von Monat auf Tag.
+3. **Bericht**: Mei Lin baut die Visuals in Desktop: eine Karte (card) für den Gesamtumsatz, ein Säulendiagramm (column chart) der Fahrten pro Station, ein Liniendiagramm (line chart) für den Trend des Monats, ein Kreisdiagramm (pie chart) des Umsatzes pro Plan und eine Karte (map) der Bezirke.
+4. **Veröffentlichen**: Der Bericht geht mit geplanten Aktualisierungen in den Power BI-Dienst. Der Stadtrat liest ihn im Browser, Führungskräfte schauen in der Smartphone-App nach.
+5. **Live-Ansicht**: Die Live-Karte (map) freier Docks und schwacher Akkus ist stattdessen ein Echtzeitdashboard (Real-Time Dashboard), behandelt in [Lektion 4.2](/learn/4.2). Power BI taucht dort auch als mögliche Senke (Sink) für Echtzeit-Visuals auf.
+
+Zur Datenplattform drumherum siehe [Lektion 4.1](/learn/4.1). Um die Aggregationen selbst auszuprobieren, öffne die [SQL-Spielwiese](/explore/sql).
+
+## Azure-Dienste
+
+<Services ids={['power-bi', 'power-bi-desktop', 'microsoft-fabric', 'onelake', 'fabric-lakehouse', 'fabric-warehouse', 'power-bi-service']} />
+
+Der Power BI-Dienst, die Smartphone-App und Copilot in Power BI werden von der Power BI-Karte abgedeckt und haben keine eigenen Karten.
+
+## Prüfungsfallen
+
+<Callout title="Desktop oder Dienst">
+Desktop ist die Windows-Anwendung, in der du erstellst: Daten importieren, modellieren, Berichte gestalten. Der Dienst ist die Cloud, in der du veröffentlichst, Aktualisierungen planst, teilst und Berichte im Browser ansiehst. Einfaches Bearbeiten im Dienst gibt es, es ist aber im Vergleich zu Desktop eingeschränkt. Die Smartphone-App dient dem Nutzen von Berichten.
+</Callout>
+
+<Callout title="Measure oder Dimension">
+Ein Measure ist eine Zahl, die du summierst oder mittelst (Umsatz, Fahrten). Eine Dimension ist das, wonach du sie aufteilst (Station, Plan, Datum). Bei „Gesamtumsatz pro Plan“ ist der Umsatz das Measure und der Plan die Dimension.
+</Callout>
+
+<Callout title="Faktentabelle oder Dimensionstabelle">
+Faktentabellen enthalten die Ereignisse mit ihren Zahlen, eine Zeile pro Ereignis. Dimensionstabellen enthalten beschreibende Attribute mit einem eindeutigen Schlüssel pro Zeile. Faktentabelle plus Dimensionen ergibt ein Sternschema. Dimensionen, die mit weiteren Detailtabellen verbunden sind, ergeben ein Schneeflockenschema.
+</Callout>
+
+<Callout title="Importmodus oder Direct Lake">
+Der Importmodus kopiert die Daten in den Arbeitsspeicher des Modells. Direct Lake lädt Delta-Tabellen aus OneLake in den Arbeitsspeicher, ohne sie in das Modell zu kopieren, und das Framing aktualisiert das Modell so, dass es auf die neuesten Daten verweist.
+</Callout>
+
+<Callout title="Welches Diagramm für welche Frage">
+Trend über die Zeit: Linie. Kategorien vergleichen: Balken oder Säulen. Teile einer Gesamtsumme: Kreis. Zusammenhang zwischen zwei Zahlen: Punktdiagramm. Geografie: Karte (map). Genaue Werte: Tabelle (table). Eine Kennzahl im Blick: Karte (card).
+</Callout>
+
+<Callout title="Copilot hat Voraussetzungen, Q&A wird eingestellt">
+Laut Kurs braucht Copilot in Power BI einen Arbeitsbereich mit kostenpflichtiger Fabric-Kapazität (F2 oder höher) oder Power BI Premium-Kapazität (P1 oder höher) oder eine Fabric Copilot-Kapazität. Smart Narrative (benutzerdefiniert) funktioniert ohne Copilot-Lizenz. Das Q&A-Visual wird im Februar 2027 eingestellt, empfohlener Ersatz ist Copilot.
+</Callout>
+
+<Callout title="Hierarchien ermöglichen den Drilldown">
+Eine Hierarchie (Tag, Monat, Jahr; Produkt, Kategorie) macht es möglich, nach oben und unten zu navigieren. Sie ist kein Diagrammtyp.
+</Callout>

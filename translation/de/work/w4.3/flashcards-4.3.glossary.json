@@ -313,5 +313,61 @@
     "avoid": [],
     "note": "Plural \"Elemente\". A Cosmos DB item and a Fabric item (lakehouse, warehouse …) are both \"Element\". Not \"Artikel\" or \"Gegenstand\".",
     "kind": "concept"
+  },
+  {
+    "en": "Copilot in Power BI",
+    "de": "Copilot in Power BI",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "decomposition tree",
+    "de": "Analysebaum",
+    "rule": "both",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "feature"
+  },
+  {
+    "en": "Q&A visual",
+    "de": "Q&A-Visual",
+    "rule": "keep-en",
+    "article": "das",
+    "avoid": [
+      "F&A"
+    ],
+    "note": "Retired in February 2027, with Copilot as the replacement (module and docs).",
+    "kind": "feature"
+  },
+  {
+    "en": "refresh (data refresh)",
+    "de": "Aktualisierung",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": "\"Aktualisierungen planen\", \"Aktualisierungszeitplan\".",
+    "kind": "concept"
+  },
+  {
+    "en": "publish",
+    "de": "veröffentlichen",
+    "rule": "official",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "app (Power BI app)",
+    "de": "App",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": "The docs now say \"Arbeitsbereichs-App\"; the DP-900 module says \"App\".",
+    "kind": "feature"
   }
 ]

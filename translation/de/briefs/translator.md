@@ -163,3 +163,9 @@ Report: files written, items translated, concerns by severity, the final checker
 
 - sink → "Senke (Sink)"; perpetual query → "unbefristete Abfrage (Perpetual Query)"; source → "Quelle".
 - course/lesson → "Kurs"/"Lektion" (never "Lernpfad" unless the English says learning path); record → "Datensatz", dataset → "Dataset".
+
+## Rulings from wave 4.3, binding
+
+- Named staff with their English role title, also in scenarios: "Mei Lin, Data Analyst bei Brightspoke", never "Datenanalyst".
+- "Karte" always carries "(map)" or "(card)"; "das Smart Narrative"; groups of people take pair forms ("Fachanwenderinnen und Fachanwender").
+- Add no sentence the English doesn't have, and no "nur"/"immer" the English doesn't state.

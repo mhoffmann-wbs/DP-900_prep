@@ -468,5 +468,70 @@
     "avoid": [],
     "note": null,
     "kind": "concept"
+  },
+  {
+    "en": "Kusto Query Language (KQL)",
+    "de": "Kusto Query Language (KQL)",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": "\"die KQL-Datenbank\", \"das KQL-Abfrageset\".",
+    "kind": "concept"
+  },
+  {
+    "en": "Copilot in Power BI",
+    "de": "Copilot in Power BI",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "decomposition tree",
+    "de": "Analysebaum",
+    "rule": "both",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "feature"
+  },
+  {
+    "en": "refresh (data refresh)",
+    "de": "Aktualisierung",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": "\"Aktualisierungen planen\", \"Aktualisierungszeitplan\".",
+    "kind": "concept"
+  },
+  {
+    "en": "publish",
+    "de": "veröffentlichen",
+    "rule": "official",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "app (Power BI app)",
+    "de": "App",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": "The docs now say \"Arbeitsbereichs-App\"; the DP-900 module says \"App\".",
+    "kind": "feature"
+  },
+  {
+    "en": "storage mode (Import, DirectQuery, Direct Lake)",
+    "de": "Speichermodus",
+    "rule": "official",
+    "article": "der",
+    "avoid": [
+      "Direkter See"
+    ],
+    "note": "\"Importmodus\", \"DirectQuery\", \"Direct Lake\" (Direct Lake-Modus).",
+    "kind": "concept"
   }
 ]

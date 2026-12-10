@@ -1,0 +1,86 @@
+[
+  {
+    "front": "Power BI Desktop oder Power BI-Dienst: Wo erstellt Mei das Datenmodell und den Bericht, und wo lesen Stadtratsmitglieder ihn?",
+    "back": "Mei erstellt beides in Power BI Desktop, einer Windows-Anwendung zum Importieren von Daten, Modellieren und Gestalten von Berichten. Der Power BI-Dienst ist die Cloud, in der Berichte veröffentlicht, nach Zeitplan aktualisiert, geteilt und im Browser angesehen werden.",
+    "id": "4.3-c01",
+    "srcHash": "8e82bafc"
+  },
+  {
+    "front": "Was leisten Smart Narrative, „Wichtige Einflussfaktoren“ (key influencers) und der Analysebaum (decomposition tree)?",
+    "back": "Smart Narrative schreibt eine Textzusammenfassung der Daten. „Wichtige Einflussfaktoren“ zeigen, welche Faktoren eine gewählte Metrik am stärksten beeinflussen. Der Analysebaum führt über mehrere Dimensionen hinweg einen Drilldown aus und zeigt, was zu einem Wert beiträgt.",
+    "id": "4.3-c02",
+    "srcHash": "d7983609"
+  },
+  {
+    "front": "Wobei hilft Copilot in Power BI, und was setzt es voraus?",
+    "back": "Es kann einen Bericht zusammenfassen, Berichtsseiten erstellen und DAX aus einer Beschreibung in natürlicher Sprache schreiben. Laut Kurs braucht es einen Arbeitsbereich mit kostenpflichtiger Fabric-Kapazität (F2 oder höher), Power BI Premium (P1 oder höher) oder eine Fabric Copilot-Kapazität.",
+    "id": "4.3-c03",
+    "srcHash": "def2f7de"
+  },
+  {
+    "front": "Welches Power BI-Visual wird im Februar 2027 eingestellt, und was ersetzt es?",
+    "back": "Das Q&A-Visual, mit dem Nutzende Fragen eintippen konnten. Der Kurs nennt Copilot als empfohlenen Ersatz. Q&A ist keine gute Antwort für einen langfristigen Entwurf.",
+    "id": "4.3-c04",
+    "srcHash": "acb6636e"
+  },
+  {
+    "front": "Wo liegt ein Power BI-Bericht in Microsoft Fabric, und was teilt seine Modelle?",
+    "back": "In einem gemeinsamen Arbeitsbereich neben anderen Fabric-Elementen, alle gestützt auf OneLake. Ein Semantikmodell (semantic model) kann von mehreren Berichten gemeinsam genutzt werden, und Berichte lassen sich im Browser bearbeiten, ohne Desktop zu installieren.",
+    "id": "4.3-c05",
+    "srcHash": "d3c4c2cc"
+  },
+  {
+    "front": "Measure oder Dimension: „Fahrtenzahl“ und „Plan“ in einem Diagramm der Fahrten pro Plan?",
+    "back": "Die Fahrtenzahl ist das Measure, eine Zahl, die du summierst. Der Plan ist die Dimension, die Entität, nach der du gruppierst oder filterst. Measures werden über Dimensionen hinweg zusammengefasst, etwa Umsatz pro Kunde oder verkaufte Artikel pro Monat.",
+    "id": "4.3-c06",
+    "srcHash": "91aee301"
+  },
+  {
+    "front": "Was ermöglicht eine Hierarchie einem Mitglied des Stadtrats?",
+    "back": "In aggregierten Zahlen nach oben oder unten zu navigieren, etwa von Tagen zu Monaten zu Jahren oder von Produkten unter Kategorien. Eine Hierarchie legt die Ebenen in einer Dimension fest. Sie ist kein Diagrammtyp.",
+    "id": "4.3-c07",
+    "srcHash": "3389bb18"
+  },
+  {
+    "front": "Importmodus oder Direct Lake: Die Daten von Brightspoke liegen in einem Fabric-Lakehouse auf OneLake und sollen nicht in das Modell kopiert werden?",
+    "back": "Direct Lake. Es lädt Delta-Tabellen aus OneLake direkt in den Arbeitsspeicher, und eine leichte Aktualisierung namens Framing verweist das Modell auf die neuesten Daten. Der Importmodus kopiert die Daten in den Arbeitsspeicher des Modells.",
+    "id": "4.3-c08",
+    "srcHash": "0b979d06"
+  },
+  {
+    "front": "Welche Tabelle enthält in einem Power BI-Sternschema die Zahlen und welche die Beschreibungen?",
+    "back": "Die Faktentabelle enthält aufgezeichnete Ereignisse und ihre Zahlen, etwa `fact_ride`. Dimensionstabellen enthalten eindeutige Schlüssel und beschreibende Attribute, auch eine Zeitdimension. Beziehungen verbinden die Schlüssel der Faktentabelle mit den Dimensionen und werden in der Modellansicht festgelegt.",
+    "id": "4.3-c09",
+    "srcHash": "dc14a05d"
+  },
+  {
+    "front": "Welches Visual passt: Fahrten pro Tag im Lauf des Monats?",
+    "back": "Ein Liniendiagramm (line chart), am besten für Trends über die Zeit. Balken- oder Säulendiagramme (bar or column chart) vergleichen getrennte Kategorien, etwa Fahrten pro Station. Ein Kreisdiagramm (pie chart) zeigt Anteile an einer Gesamtsumme.",
+    "id": "4.3-c10",
+    "srcHash": "56e254bc"
+  },
+  {
+    "front": "Welches Visual passt: Fahrtstrecke gegen Fahrtdauer, um einen Zusammenhang zu erkennen?",
+    "back": "Ein Punktdiagramm (scatter plot), das zwei numerische Measures gegeneinander aufträgt. Ein Liniendiagramm (line chart) zeigt Trends über die Zeit, ein Balkendiagramm (bar chart) vergleicht Kategorien.",
+    "id": "4.3-c11",
+    "srcHash": "a408f92d"
+  },
+  {
+    "front": "Welches Visual passt: Umsatzanteil pro Plan, und welches eine einzelne wichtige Zahl?",
+    "back": "Ein Kreisdiagramm (pie chart) zeigt Kategorien als Anteile an einer Gesamtsumme. Eine Karte (card) zeigt eine wichtige Zahl, etwa den Gesamtumsatz in diesem Monat. Eine Tabelle (table) zeigt viele zusammengehörige Werte genau.",
+    "id": "4.3-c12",
+    "srcHash": "2fd3a43e"
+  },
+  {
+    "front": "Welches Visual passt: Fahrten pro Bezirk, dargestellt als Orte in der Stadt?",
+    "back": "Eine Karte (map) für Werte, die an Orte oder geografische Gebiete gebunden sind. Ein Balkendiagramm (bar chart) würde Bezirke als einfache Kategorien vergleichen, ohne zu zeigen, wo sie liegen.",
+    "id": "4.3-c13",
+    "srcHash": "7c380549"
+  },
+  {
+    "front": "Du klickst in einem Power BI-Bericht auf einen Bezirk, und die anderen Diagramme ändern sich. Warum?",
+    "back": "Die Visuals eines Berichts sind automatisch verknüpft, sodass die Auswahl einer Kategorie die anderen filtert oder markiert. Eine einzige Berichtsseite genügt so zum zwanglosen Erkunden, ganz ohne zusätzliche Einrichtung.",
+    "id": "4.3-c14",
+    "srcHash": "2768fe4e"
+  }
+]

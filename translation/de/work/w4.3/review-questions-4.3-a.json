@@ -1,0 +1,1672 @@
+[
+  {
+    "english": {
+      "id": "4.3-001",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.3"
+      ],
+      "services": [
+        "power-bi"
+      ],
+      "stem": "Mei Lin needs a visual that shows how the number of Brightspoke rides per day changed across September. Which visual should Mei Lin use?",
+      "options": [
+        {
+          "text": "Pie chart, which shows categories as proportions of a total",
+          "correct": false,
+          "rationale": "A pie shows shares of one total at a point, not how a value moves from day to day."
+        },
+        {
+          "text": "Line chart, which shows a trend over time",
+          "correct": true,
+          "rationale": "A line chart plots values across dates, so rises and falls over the month are easy to follow."
+        },
+        {
+          "text": "Card, which shows one important figure",
+          "correct": false,
+          "rationale": "A card shows a single number, so it hides the daily pattern."
+        },
+        {
+          "text": "Map, which shows values for places or geographic areas",
+          "correct": false,
+          "rationale": "The question is about change over time, not about where rides happened."
+        }
+      ],
+      "explanation": "A trend over time is a line chart."
+    },
+    "german": {
+      "id": "4.3-001",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.3"
+      ],
+      "services": [
+        "power-bi"
+      ],
+      "stem": "Mei Lin braucht ein Visual, das zeigt, wie sich die Zahl der Brightspoke-Fahrten pro Tag im Lauf des Septembers verändert hat. Welches Visual sollte Mei Lin verwenden?",
+      "options": [
+        {
+          "text": "Kreisdiagramm (pie chart), das Kategorien als Anteile an einer Gesamtsumme zeigt",
+          "correct": false,
+          "rationale": "Ein Kreisdiagramm zeigt Anteile an einer Gesamtsumme zu einem Zeitpunkt, nicht wie sich ein Wert von Tag zu Tag bewegt."
+        },
+        {
+          "text": "Liniendiagramm (line chart), das einen Verlauf über die Zeit zeigt",
+          "correct": true,
+          "rationale": "Ein Liniendiagramm trägt Werte über Datumsangaben ab, sodass Anstiege und Rückgänge im Lauf des Monats leicht zu erkennen sind."
+        },
+        {
+          "text": "Karte (card), die eine wichtige Zahl zeigt",
+          "correct": false,
+          "rationale": "Eine Karte (card) zeigt nur eine einzelne Zahl und verbirgt damit den Verlauf über die Tage."
+        },
+        {
+          "text": "Karte (map), die Werte für Orte oder geografische Gebiete zeigt",
+          "correct": false,
+          "rationale": "Die Frage betrifft die Veränderung über die Zeit, nicht den Ort der Fahrten."
+        }
+      ],
+      "explanation": "Ein Verlauf über die Zeit ist ein Fall für ein Liniendiagramm."
+    }
+  },
+  {
+    "english": {
+      "id": "4.3-002",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.3"
+      ],
+      "services": [
+        "power-bi"
+      ],
+      "stem": "The city council wants to compare the number of rides started at each of 12 stations, side by side. Which visual best fits this requirement?",
+      "options": [
+        {
+          "text": "Card, a single headline figure",
+          "correct": false,
+          "rationale": "A card shows a single figure, not twelve values to compare."
+        },
+        {
+          "text": "Scatter plot, two measures plotted against each other",
+          "correct": false,
+          "rationale": "A scatter plot puts two numeric measures against each other, but the stated need is one count per station."
+        },
+        {
+          "text": "Map, values placed on geographic locations",
+          "correct": false,
+          "rationale": "A map is for geography; the stated requirement is comparing counts across stations, not showing where they are."
+        },
+        {
+          "text": "Bar or column chart, one bar per station",
+          "correct": true,
+          "rationale": "Bars place one value per separate category next to each other, which makes the stations easy to compare."
+        }
+      ],
+      "explanation": "Comparing numbers across separate categories is what bar and column charts are for."
+    },
+    "german": {
+      "id": "4.3-002",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.3"
+      ],
+      "services": [
+        "power-bi"
+      ],
+      "stem": "Der Stadtrat möchte die Zahl der Fahrten, die an jeder von 12 Stationen begonnen haben, nebeneinander vergleichen. Welches Visual passt am besten zu dieser Anforderung?",
+      "options": [
+        {
+          "text": "Karte (card), eine einzelne Kennzahl",
+          "correct": false,
+          "rationale": "Eine Karte (card) zeigt eine einzelne Zahl, nicht zwölf Werte zum Vergleichen."
+        },
+        {
+          "text": "Punktdiagramm (scatter plot), zwei Measures gegeneinander aufgetragen",
+          "correct": false,
+          "rationale": "Ein Punktdiagramm trägt zwei numerische Measures gegeneinander auf, der genannte Bedarf ist aber eine Anzahl pro Station."
+        },
+        {
+          "text": "Karte (map), Werte an geografischen Orten",
+          "correct": false,
+          "rationale": "Eine Karte (map) dient der Geografie; verlangt ist aber der Vergleich von Anzahlen zwischen Stationen, nicht ihr Standort."
+        },
+        {
+          "text": "Balken- oder Säulendiagramm (bar or column chart), ein Balken pro Station",
+          "correct": true,
+          "rationale": "Balken stellen je einen Wert pro getrennter Kategorie nebeneinander, so lassen sich die Stationen leicht vergleichen."
+        }
+      ],
+      "explanation": "Zahlen über getrennte Kategorien hinweg zu vergleichen, ist die Aufgabe von Balken- und Säulendiagrammen."
+    }
+  },
+  {
+    "english": {
+      "id": "4.3-003",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.3"
+      ],
+      "services": [
+        "power-bi"
+      ],
+      "stem": "Brightspoke wants to show what share of total revenue comes from each membership plan, as proportions of one whole. Which visual should be used?",
+      "options": [
+        {
+          "text": "Pie chart, with one slice per plan",
+          "correct": true,
+          "rationale": "A pie shows each category as a proportion of the total."
+        },
+        {
+          "text": "Scatter plot, relating two numeric measures",
+          "correct": false,
+          "rationale": "A scatter plot looks for a relationship between two measures; it doesn't show each plan's share of one total."
+        },
+        {
+          "text": "Card, one headline number",
+          "correct": false,
+          "rationale": "A card shows one headline number, not a split across plans."
+        },
+        {
+          "text": "Table, a listing of exact values",
+          "correct": false,
+          "rationale": "A table lists exact values but doesn't show each plan's proportion of the whole at a glance."
+        }
+      ],
+      "explanation": "Parts of a whole are a pie chart."
+    },
+    "german": {
+      "id": "4.3-003",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.3"
+      ],
+      "services": [
+        "power-bi"
+      ],
+      "stem": "Brightspoke möchte zeigen, welchen Anteil am Gesamtumsatz jeder Mitgliedschaftsplan hat, als Anteile eines Ganzen. Welches Visual sollte verwendet werden?",
+      "options": [
+        {
+          "text": "Kreisdiagramm (pie chart), mit einem Segment pro Plan",
+          "correct": true,
+          "rationale": "Ein Kreisdiagramm zeigt jede Kategorie als Anteil an der Gesamtsumme."
+        },
+        {
+          "text": "Punktdiagramm (scatter plot), das zwei numerische Measures in Beziehung setzt",
+          "correct": false,
+          "rationale": "Ein Punktdiagramm sucht nach einem Zusammenhang zwischen zwei Measures; den Anteil jedes Plans an einer Gesamtsumme zeigt es nicht."
+        },
+        {
+          "text": "Karte (card), eine einzelne Kennzahl",
+          "correct": false,
+          "rationale": "Eine Karte (card) zeigt eine einzelne Kennzahl, keine Aufteilung auf Pläne."
+        },
+        {
+          "text": "Tabelle (table), eine Auflistung genauer Werte",
+          "correct": false,
+          "rationale": "Eine Tabelle listet genaue Werte auf, zeigt aber den Anteil jedes Plans am Ganzen nicht auf einen Blick."
+        }
+      ],
+      "explanation": "Teile eines Ganzen sind ein Fall für ein Kreisdiagramm."
+    }
+  },
+  {
+    "english": {
+      "id": "4.3-004",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.3"
+      ],
+      "services": [
+        "power-bi"
+      ],
+      "stem": "Mei Lin wants to find out whether longer rides tend to cover greater distances by plotting ride duration against ride distance. Which visual shows the relationship between two numeric measures?",
+      "options": [
+        {
+          "text": "Pie chart, dividing one total into shares",
+          "correct": false,
+          "rationale": "A pie divides one total into shares; it can't plot two measures against each other."
+        },
+        {
+          "text": "Card, a single figure",
+          "correct": false,
+          "rationale": "A card holds one figure only."
+        },
+        {
+          "text": "Scatter plot, with one dot per ride",
+          "correct": true,
+          "rationale": "It places two numeric measures against each other so a pattern between them becomes visible."
+        },
+        {
+          "text": "Column chart of rides per station",
+          "correct": false,
+          "rationale": "This compares one number across categories, and doesn't relate duration to distance."
+        }
+      ],
+      "explanation": "Two measures against each other, to spot a relationship, calls for a scatter plot."
+    },
+    "german": {
+      "id": "4.3-004",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.3"
+      ],
+      "services": [
+        "power-bi"
+      ],
+      "stem": "Mei Lin möchte herausfinden, ob längere Fahrten tendenziell auch größere Strecken zurücklegen, indem die Fahrtdauer gegen die Fahrtstrecke aufgetragen wird. Welches Visual zeigt die Beziehung zwischen zwei numerischen Measures?",
+      "options": [
+        {
+          "text": "Kreisdiagramm (pie chart), das eine Gesamtsumme in Anteile aufteilt",
+          "correct": false,
+          "rationale": "Ein Kreisdiagramm teilt eine Gesamtsumme in Anteile auf; zwei Measures gegeneinander auftragen kann es nicht."
+        },
+        {
+          "text": "Karte (card), eine einzelne Zahl",
+          "correct": false,
+          "rationale": "Eine Karte (card) enthält nur eine einzelne Zahl."
+        },
+        {
+          "text": "Punktdiagramm (scatter plot), mit einem Punkt pro Fahrt",
+          "correct": true,
+          "rationale": "Es trägt zwei numerische Measures gegeneinander auf, sodass ein Muster zwischen ihnen sichtbar wird."
+        },
+        {
+          "text": "Säulendiagramm (column chart) der Fahrten pro Station",
+          "correct": false,
+          "rationale": "Es vergleicht eine Zahl über Kategorien hinweg und setzt Dauer und Strecke nicht zueinander in Beziehung."
+        }
+      ],
+      "explanation": "Zwei Measures gegeneinander, um einen Zusammenhang zu erkennen, erfordern ein Punktdiagramm."
+    }
+  },
+  {
+    "english": {
+      "id": "4.3-005",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.3"
+      ],
+      "services": [
+        "power-bi"
+      ],
+      "stem": "The council wants to see where in the city rides start, by district. Which visual is designed to show values for places or geographic areas?",
+      "options": [
+        {
+          "text": "Pie chart, showing shares of a total",
+          "correct": false,
+          "rationale": "A pie shows shares of a total, not positions on a city."
+        },
+        {
+          "text": "Scatter plot, relating two measures",
+          "correct": false,
+          "rationale": "A scatter plot relates two measures, not places."
+        },
+        {
+          "text": "Card, showing one figure",
+          "correct": false,
+          "rationale": "A card holds one figure and shows no geography."
+        },
+        {
+          "text": "Map, plotting values on locations",
+          "correct": true,
+          "rationale": "A map plots values on geographic locations such as districts or stations."
+        }
+      ],
+      "explanation": "Place or area means a map."
+    },
+    "german": {
+      "id": "4.3-005",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.3"
+      ],
+      "services": [
+        "power-bi"
+      ],
+      "stem": "Der Stadtrat möchte sehen, wo in der Stadt Fahrten beginnen, nach Bezirk. Welches Visual ist dafür gedacht, Werte für Orte oder geografische Gebiete darzustellen?",
+      "options": [
+        {
+          "text": "Kreisdiagramm (pie chart), das Anteile einer Gesamtsumme zeigt",
+          "correct": false,
+          "rationale": "Ein Kreisdiagramm zeigt Anteile an einer Gesamtsumme, keine Positionen in einer Stadt."
+        },
+        {
+          "text": "Punktdiagramm (scatter plot), das zwei Measures in Beziehung setzt",
+          "correct": false,
+          "rationale": "Ein Punktdiagramm setzt zwei Measures in Beziehung, nicht Orte."
+        },
+        {
+          "text": "Karte (card), die eine Zahl zeigt",
+          "correct": false,
+          "rationale": "Eine Karte (card) enthält eine einzelne Zahl und zeigt keine Geografie."
+        },
+        {
+          "text": "Karte (map), die Werte an Orten abträgt",
+          "correct": true,
+          "rationale": "Eine Karte (map) trägt Werte an geografischen Orten ab, etwa Bezirken oder Stationen."
+        }
+      ],
+      "explanation": "Ort oder Gebiet bedeutet eine Karte (map)."
+    }
+  },
+  {
+    "english": {
+      "id": "4.3-006",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.3"
+      ],
+      "services": [
+        "power-bi"
+      ],
+      "stem": "A manager wants the total revenue for this month as one big number at the top of the report. Which visual fits?",
+      "options": [
+        {
+          "text": "Card, which shows one figure",
+          "correct": true,
+          "rationale": "A card displays one important figure, such as total revenue."
+        },
+        {
+          "text": "Line chart, which shows a trend",
+          "correct": false,
+          "rationale": "A line chart shows a trend across many points, not one headline number."
+        },
+        {
+          "text": "Scatter plot, which relates two measures",
+          "correct": false,
+          "rationale": "A scatter plot shows relationships between two measures, not a single total."
+        },
+        {
+          "text": "Pie chart, which splits a total into shares",
+          "correct": false,
+          "rationale": "A pie divides a total into categories rather than presenting the total itself."
+        }
+      ],
+      "explanation": "One important figure is a card."
+    },
+    "german": {
+      "id": "4.3-006",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.3"
+      ],
+      "services": [
+        "power-bi"
+      ],
+      "stem": "Eine Führungskraft möchte den gesamten Umsatz dieses Monats als eine große Zahl oben im Bericht sehen. Welches Visual passt?",
+      "options": [
+        {
+          "text": "Karte (card), die eine Zahl zeigt",
+          "correct": true,
+          "rationale": "Eine Karte (card) zeigt eine wichtige Zahl an, etwa den Gesamtumsatz."
+        },
+        {
+          "text": "Liniendiagramm (line chart), das einen Verlauf zeigt",
+          "correct": false,
+          "rationale": "Ein Liniendiagramm zeigt einen Verlauf über viele Punkte, nicht eine einzelne Kennzahl."
+        },
+        {
+          "text": "Punktdiagramm (scatter plot), das zwei Measures in Beziehung setzt",
+          "correct": false,
+          "rationale": "Ein Punktdiagramm zeigt Zusammenhänge zwischen zwei Measures, nicht eine einzelne Gesamtsumme."
+        },
+        {
+          "text": "Kreisdiagramm (pie chart), das eine Gesamtsumme in Anteile aufteilt",
+          "correct": false,
+          "rationale": "Ein Kreisdiagramm teilt eine Gesamtsumme in Kategorien auf, statt die Gesamtsumme selbst darzustellen."
+        }
+      ],
+      "explanation": "Eine wichtige Zahl ist ein Fall für eine Karte (card)."
+    }
+  },
+  {
+    "english": {
+      "id": "4.3-007",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.3"
+      ],
+      "services": [
+        "power-bi"
+      ],
+      "stem": "Operations wants to see the exact number of rides and exact revenue for every station in one listing. Which visual shows many related values exactly?",
+      "options": [
+        {
+          "text": "Pie chart, showing proportions of a total",
+          "correct": false,
+          "rationale": "A pie shows proportions of a total, so exact per-station figures would be hard to read."
+        },
+        {
+          "text": "Scatter plot, relating two measures",
+          "correct": false,
+          "rationale": "A scatter plot spots relationships between two measures; it doesn't list exact values per station."
+        },
+        {
+          "text": "Table, listing many values exactly",
+          "correct": true,
+          "rationale": "A table lists many related values and shows them exactly."
+        },
+        {
+          "text": "Map, showing places geographically",
+          "correct": false,
+          "rationale": "A map is for geographic display, not a listing of exact figures for every station."
+        }
+      ],
+      "explanation": "Exact values for many items are best shown in a table."
+    },
+    "german": {
+      "id": "4.3-007",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.3"
+      ],
+      "services": [
+        "power-bi"
+      ],
+      "stem": "Der Betrieb möchte die genaue Zahl der Fahrten und den genauen Umsatz für jede Station in einer Auflistung sehen. Welches Visual zeigt viele zusammengehörige Werte genau?",
+      "options": [
+        {
+          "text": "Kreisdiagramm (pie chart), das Anteile einer Gesamtsumme zeigt",
+          "correct": false,
+          "rationale": "Ein Kreisdiagramm zeigt Anteile an einer Gesamtsumme, genaue Zahlen pro Station wären darin schwer abzulesen."
+        },
+        {
+          "text": "Punktdiagramm (scatter plot), das zwei Measures in Beziehung setzt",
+          "correct": false,
+          "rationale": "Ein Punktdiagramm erkennt Zusammenhänge zwischen zwei Measures; genaue Werte pro Station listet es nicht auf."
+        },
+        {
+          "text": "Tabelle (table), die viele Werte genau auflistet",
+          "correct": true,
+          "rationale": "Eine Tabelle listet viele zusammengehörige Werte auf und zeigt sie genau."
+        },
+        {
+          "text": "Karte (map), die Orte geografisch zeigt",
+          "correct": false,
+          "rationale": "Eine Karte (map) dient der geografischen Darstellung, nicht einer Auflistung genauer Zahlen für jede Station."
+        }
+      ],
+      "explanation": "Genaue Werte für viele Elemente zeigt man am besten in einer Tabelle."
+    }
+  },
+  {
+    "english": {
+      "id": "4.3-008",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.3"
+      ],
+      "services": [
+        "power-bi"
+      ],
+      "stem": "Which Brightspoke question is best answered with a scatter plot?",
+      "options": [
+        {
+          "text": "How did the number of rides change each day of September?",
+          "correct": false,
+          "rationale": "That is a trend over time, which suits a line chart."
+        },
+        {
+          "text": "Do rides with a greater distance also tend to last longer?",
+          "correct": true,
+          "rationale": "Two measures, distance and duration, are compared to spot a relationship."
+        },
+        {
+          "text": "What share of revenue comes from each membership plan?",
+          "correct": false,
+          "rationale": "That is parts of a whole, which suits a pie chart."
+        },
+        {
+          "text": "What is the total revenue for this month across all plans?",
+          "correct": false,
+          "rationale": "That is a single figure, which suits a card."
+        }
+      ],
+      "explanation": "A scatter plot compares two numeric measures to spot a relationship."
+    },
+    "german": {
+      "id": "4.3-008",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.3"
+      ],
+      "services": [
+        "power-bi"
+      ],
+      "stem": "Welche Brightspoke-Frage lässt sich am besten mit einem Punktdiagramm (scatter plot) beantworten?",
+      "options": [
+        {
+          "text": "Wie hat sich die Zahl der Fahrten an jedem Tag im September verändert?",
+          "correct": false,
+          "rationale": "Das ist ein Verlauf über die Zeit, der zu einem Liniendiagramm passt."
+        },
+        {
+          "text": "Neigen Fahrten mit größerer Strecke auch dazu, länger zu dauern?",
+          "correct": true,
+          "rationale": "Zwei Measures, Strecke und Dauer, werden verglichen, um einen Zusammenhang zu erkennen."
+        },
+        {
+          "text": "Welchen Anteil am Umsatz hat jeder Mitgliedschaftsplan?",
+          "correct": false,
+          "rationale": "Das sind Teile eines Ganzen, was zu einem Kreisdiagramm passt."
+        },
+        {
+          "text": "Wie hoch ist der Gesamtumsatz dieses Monats über alle Pläne?",
+          "correct": false,
+          "rationale": "Das ist eine einzelne Zahl, die zu einer Karte (card) passt."
+        }
+      ],
+      "explanation": "Ein Punktdiagramm vergleicht zwei numerische Measures, um einen Zusammenhang zu erkennen."
+    }
+  },
+  {
+    "english": {
+      "id": "4.3-009",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.3"
+      ],
+      "services": [
+        "power-bi"
+      ],
+      "stem": "Which Brightspoke question is best answered with a line chart?",
+      "options": [
+        {
+          "text": "Which district holds the biggest share of this month's revenue?",
+          "correct": false,
+          "rationale": "This is parts of a whole, which suits a pie chart."
+        },
+        {
+          "text": "How did daily revenue rise and fall across the quarter?",
+          "correct": true,
+          "rationale": "Values across a sequence of dates form a trend, the line chart's strength."
+        },
+        {
+          "text": "Where in the city are the most rides started?",
+          "correct": false,
+          "rationale": "That is a place question, which suits a map."
+        },
+        {
+          "text": "What is the exact revenue at every single station?",
+          "correct": false,
+          "rationale": "That calls for a table of exact values."
+        }
+      ],
+      "explanation": "Change over time is a line chart."
+    },
+    "german": {
+      "id": "4.3-009",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.3"
+      ],
+      "services": [
+        "power-bi"
+      ],
+      "stem": "Welche Brightspoke-Frage lässt sich am besten mit einem Liniendiagramm (line chart) beantworten?",
+      "options": [
+        {
+          "text": "Welcher Bezirk hat den größten Anteil am Umsatz dieses Monats?",
+          "correct": false,
+          "rationale": "Das sind Teile eines Ganzen, was zu einem Kreisdiagramm passt."
+        },
+        {
+          "text": "Wie ist der Tagesumsatz im Lauf des Quartals gestiegen und gefallen?",
+          "correct": true,
+          "rationale": "Werte über eine Folge von Datumsangaben bilden einen Verlauf, die Stärke des Liniendiagramms."
+        },
+        {
+          "text": "Wo in der Stadt beginnen die meisten Fahrten?",
+          "correct": false,
+          "rationale": "Das ist eine Frage nach Orten, die zu einer Karte (map) passt."
+        },
+        {
+          "text": "Wie hoch ist der genaue Umsatz an jeder einzelnen Station?",
+          "correct": false,
+          "rationale": "Dafür braucht es eine Tabelle mit genauen Werten."
+        }
+      ],
+      "explanation": "Veränderung über die Zeit ist ein Fall für ein Liniendiagramm."
+    }
+  },
+  {
+    "english": {
+      "id": "4.3-010",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.3"
+      ],
+      "services": [
+        "power-bi"
+      ],
+      "stem": "A council member clicks the bar for one district in a Power BI report, and the other visuals on the page filter to match. Why does this happen?",
+      "options": [
+        {
+          "text": "Each visual keeps its own copy of the data and must be refreshed separately by the report author",
+          "correct": false,
+          "rationale": "The visuals draw on the same model and respond together; they aren't isolated copies."
+        },
+        {
+          "text": "Only the Power BI phone app links visuals, and a browser view never links them at all",
+          "correct": false,
+          "rationale": "The linking is part of reports in general, not a phone app feature."
+        },
+        {
+          "text": "The report must be exported to a table before any filtering can happen",
+          "correct": false,
+          "rationale": "No export is needed; the filtering occurs live inside the report."
+        },
+        {
+          "text": "Visuals in a Power BI report are linked automatically, so selecting a value in one filters or highlights the others",
+          "correct": true,
+          "rationale": "Interactivity between visuals on a page is built in; no extra design work is needed."
+        }
+      ],
+      "explanation": "Interactive reports automatically link their visuals."
+    },
+    "german": {
+      "id": "4.3-010",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.3"
+      ],
+      "services": [
+        "power-bi"
+      ],
+      "stem": "Ein Ratsmitglied klickt in einem Power BI-Bericht auf den Balken für einen Bezirk, und die anderen Visuals auf der Seite filtern sich passend dazu. Warum passiert das?",
+      "options": [
+        {
+          "text": "Jedes Visual hat eine eigene Kopie der Daten und muss von der Person, die den Bericht erstellt hat, separat aktualisiert werden",
+          "correct": false,
+          "rationale": "Die Visuals greifen auf dasselbe Modell zu und reagieren gemeinsam; es sind keine voneinander getrennten Kopien."
+        },
+        {
+          "text": "Nur die Power BI-Smartphone-App verknüpft Visuals, in einer Browseransicht werden sie nie verknüpft",
+          "correct": false,
+          "rationale": "Die Verknüpfung gehört zu Berichten allgemein und ist keine Funktion der Smartphone-App."
+        },
+        {
+          "text": "Der Bericht muss erst in eine Tabelle exportiert werden, bevor gefiltert werden kann",
+          "correct": false,
+          "rationale": "Es ist kein Export nötig; das Filtern geschieht live im Bericht."
+        },
+        {
+          "text": "Visuals in einem Power BI-Bericht sind automatisch verknüpft, sodass die Auswahl eines Werts in einem Visual die anderen filtert oder hervorhebt",
+          "correct": true,
+          "rationale": "Die Interaktivität zwischen Visuals auf einer Seite ist eingebaut; zusätzlicher Gestaltungsaufwand ist nicht nötig."
+        }
+      ],
+      "explanation": "Interaktive Berichte verknüpfen ihre Visuals automatisch."
+    }
+  },
+  {
+    "english": {
+      "id": "4.3-011",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.3"
+      ],
+      "services": [
+        "power-bi"
+      ],
+      "stem": "Mei Lin wants a visual that shows which factors most strongly drive the number of rides per day, such as weather or day of the week. Which Power BI AI visual helps with this?",
+      "options": [
+        {
+          "text": "Key influencers",
+          "correct": true,
+          "rationale": "It shows which factors most strongly drive a chosen metric."
+        },
+        {
+          "text": "Card, which displays a single figure",
+          "correct": false,
+          "rationale": "A card shows a figure; it doesn't analyze what drives it."
+        },
+        {
+          "text": "Map, which plots geographic locations",
+          "correct": false,
+          "rationale": "A map shows places, not which factors influence a metric."
+        },
+        {
+          "text": "Table, which lists values",
+          "correct": false,
+          "rationale": "A table lists values but doesn't rank what influences a metric."
+        }
+      ],
+      "explanation": "Key influencers explains what drives a metric."
+    },
+    "german": {
+      "id": "4.3-011",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.3"
+      ],
+      "services": [
+        "power-bi"
+      ],
+      "stem": "Mei Lin möchte ein Visual, das zeigt, welche Faktoren, etwa das Wetter oder der Wochentag, die Zahl der Fahrten pro Tag am stärksten beeinflussen. Welches KI-Visual in Power BI hilft dabei?",
+      "options": [
+        {
+          "text": "Wichtige Einflussfaktoren (key influencers)",
+          "correct": true,
+          "rationale": "Es zeigt, welche Faktoren eine gewählte Metrik am stärksten beeinflussen."
+        },
+        {
+          "text": "Karte (card), die eine einzelne Zahl anzeigt",
+          "correct": false,
+          "rationale": "Eine Karte (card) zeigt eine Zahl an; was sie beeinflusst, analysiert sie nicht."
+        },
+        {
+          "text": "Karte (map), die geografische Orte abträgt",
+          "correct": false,
+          "rationale": "Eine Karte (map) zeigt Orte, nicht welche Faktoren eine Metrik beeinflussen."
+        },
+        {
+          "text": "Tabelle (table), die Werte auflistet",
+          "correct": false,
+          "rationale": "Eine Tabelle listet Werte auf, ordnet aber nicht, was eine Metrik beeinflusst."
+        }
+      ],
+      "explanation": "„Wichtige Einflussfaktoren“ (key influencers) erklärt, was eine Metrik antreibt."
+    }
+  },
+  {
+    "english": {
+      "id": "4.3-012",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.3"
+      ],
+      "services": [
+        "power-bi"
+      ],
+      "stem": "Brightspoke wants to drill down across several dimensions, such as district, station and plan, to see what contributes to a revenue figure. Which Power BI AI visual supports this?",
+      "options": [
+        {
+          "text": "Scatter plot of two measures",
+          "correct": false,
+          "rationale": "It shows the relationship between two measures rather than breaking one value into contributors."
+        },
+        {
+          "text": "Pie chart showing one split of a total",
+          "correct": false,
+          "rationale": "A pie shows one split of a total, not a drill-down across several dimensions."
+        },
+        {
+          "text": "Decomposition tree",
+          "correct": true,
+          "rationale": "It lets you drill down across several dimensions to see what contributes to a value."
+        },
+        {
+          "text": "Card showing one figure",
+          "correct": false,
+          "rationale": "A card shows one figure and has no drill-down."
+        }
+      ],
+      "explanation": "A decomposition tree breaks a value into the dimensions that contribute to it."
+    },
+    "german": {
+      "id": "4.3-012",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.3"
+      ],
+      "services": [
+        "power-bi"
+      ],
+      "stem": "Brightspoke möchte über mehrere Dimensionen hinweg, etwa Bezirk, Station und Plan, per Drilldown erkennen, was zu einem Umsatzwert beiträgt. Welches KI-Visual in Power BI unterstützt das?",
+      "options": [
+        {
+          "text": "Punktdiagramm (scatter plot) zweier Measures",
+          "correct": false,
+          "rationale": "Es zeigt die Beziehung zwischen zwei Measures, statt einen Wert in seine Beiträge zu zerlegen."
+        },
+        {
+          "text": "Kreisdiagramm (pie chart), das eine Aufteilung einer Gesamtsumme zeigt",
+          "correct": false,
+          "rationale": "Ein Kreisdiagramm zeigt eine Aufteilung einer Gesamtsumme, keinen Drilldown über mehrere Dimensionen."
+        },
+        {
+          "text": "Analysebaum (decomposition tree)",
+          "correct": true,
+          "rationale": "Damit lässt sich über mehrere Dimensionen hinweg per Drilldown erkennen, was zu einem Wert beiträgt."
+        },
+        {
+          "text": "Karte (card), die eine Zahl zeigt",
+          "correct": false,
+          "rationale": "Eine Karte (card) zeigt eine Zahl und bietet keinen Drilldown."
+        }
+      ],
+      "explanation": "Ein Analysebaum zerlegt einen Wert in die Dimensionen, die zu ihm beitragen."
+    }
+  },
+  {
+    "english": {
+      "id": "4.3-013",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.1"
+      ],
+      "services": [
+        "power-bi-desktop"
+      ],
+      "stem": "Mei Lin needs to import data from several sources, combine it into a data model and design interactive report visuals on a Windows computer. Which Power BI tool is the Windows application for this work?",
+      "options": [
+        {
+          "text": "Power BI phone app",
+          "correct": false,
+          "rationale": "The phone app is for consuming reports on a mobile device, not for building them."
+        },
+        {
+          "text": "A web browser viewing the Power BI service",
+          "correct": false,
+          "rationale": "The service lets users consume reports and do limited editing, but model building is done in Desktop."
+        },
+        {
+          "text": "Fabric Activator",
+          "correct": false,
+          "rationale": "Activator triggers alerts on streaming data and isn't a report authoring tool."
+        },
+        {
+          "text": "Power BI Desktop",
+          "correct": true,
+          "rationale": "It is the Windows application for importing data, building the data model and creating reports."
+        }
+      ],
+      "explanation": "Power BI Desktop is the authoring tool."
+    },
+    "german": {
+      "id": "4.3-013",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.1"
+      ],
+      "services": [
+        "power-bi-desktop"
+      ],
+      "stem": "Mei Lin muss Daten aus mehreren Quellen importieren, zu einem Datenmodell kombinieren und interaktive Berichtsvisuals auf einem Windows-Computer gestalten. Welches Power BI-Tool ist die Windows-Anwendung für diese Arbeit?",
+      "options": [
+        {
+          "text": "Power BI-Smartphone-App",
+          "correct": false,
+          "rationale": "Die Smartphone-App dient dazu, Berichte auf einem Mobilgerät zu lesen, nicht dazu, sie zu erstellen."
+        },
+        {
+          "text": "Ein Webbrowser mit dem Power BI-Dienst",
+          "correct": false,
+          "rationale": "Im Dienst können Benutzende Berichte nutzen und eingeschränkt bearbeiten, das Erstellen von Modellen geschieht aber in Desktop."
+        },
+        {
+          "text": "Fabric Activator",
+          "correct": false,
+          "rationale": "Activator löst Warnungen bei Streamingdaten aus und ist kein Tool zum Erstellen von Berichten."
+        },
+        {
+          "text": "Power BI Desktop",
+          "correct": true,
+          "rationale": "Es ist die Windows-Anwendung zum Importieren von Daten, Erstellen des Datenmodells und Anlegen von Berichten."
+        }
+      ],
+      "explanation": "Power BI Desktop ist das Tool zum Erstellen."
+    }
+  },
+  {
+    "english": {
+      "id": "4.3-014",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.1"
+      ],
+      "services": [
+        "power-bi-service"
+      ],
+      "stem": "After building a report, Mei Lin wants it in the cloud so business users can open it and so its data can be refreshed on a schedule. Where should the report be published?",
+      "options": [
+        {
+          "text": "The Power BI service",
+          "correct": true,
+          "rationale": "It's the cloud service where reports are published, shared and refreshed on a schedule."
+        },
+        {
+          "text": "Power BI Desktop",
+          "correct": false,
+          "rationale": "Desktop is where reports are built; it isn't the cloud location where users consume them."
+        },
+        {
+          "text": "The Power BI phone app",
+          "correct": false,
+          "rationale": "The phone app is for viewing reports, not for publishing them."
+        },
+        {
+          "text": "A Fabric eventstream",
+          "correct": false,
+          "rationale": "An eventstream routes streaming data and doesn't host reports."
+        }
+      ],
+      "explanation": "Publish to the Power BI service."
+    },
+    "german": {
+      "id": "4.3-014",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.1"
+      ],
+      "services": [
+        "power-bi-service"
+      ],
+      "stem": "Nach dem Erstellen eines Berichts möchte Mei Lin ihn in der Cloud bereitstellen, damit Benutzende aus den Fachbereichen ihn öffnen können und seine Daten nach Zeitplan aktualisiert werden. Wohin sollte der Bericht veröffentlicht werden?",
+      "options": [
+        {
+          "text": "In den Power BI-Dienst",
+          "correct": true,
+          "rationale": "Das ist der Clouddienst, in dem Berichte veröffentlicht, geteilt und nach Zeitplan aktualisiert werden."
+        },
+        {
+          "text": "In Power BI Desktop",
+          "correct": false,
+          "rationale": "In Desktop werden Berichte erstellt; es ist nicht der Cloudort, an dem Benutzende sie nutzen."
+        },
+        {
+          "text": "In die Power BI-Smartphone-App",
+          "correct": false,
+          "rationale": "Die Smartphone-App dient zum Ansehen von Berichten, nicht zum Veröffentlichen."
+        },
+        {
+          "text": "In einen Fabric-Eventstream",
+          "correct": false,
+          "rationale": "Ein Eventstream leitet Streamingdaten weiter und hostet keine Berichte."
+        }
+      ],
+      "explanation": "Veröffentlicht wird im Power BI-Dienst."
+    }
+  },
+  {
+    "english": {
+      "id": "4.3-015",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.1"
+      ],
+      "services": [
+        "power-bi"
+      ],
+      "stem": "Brightspoke managers want to read reports and dashboards on their mobile devices while they are in the field. Which Power BI component is meant for this?",
+      "options": [
+        {
+          "text": "Power BI Desktop",
+          "correct": false,
+          "rationale": "Desktop is the Windows authoring application, so it isn't the mobile consumption tool."
+        },
+        {
+          "text": "Azure Event Hubs",
+          "correct": false,
+          "rationale": "Event Hubs ingests event data and doesn't display reports."
+        },
+        {
+          "text": "The Power BI phone app",
+          "correct": true,
+          "rationale": "It lets users open reports, dashboards and apps on a mobile device."
+        },
+        {
+          "text": "Azure Data Lake Storage Gen2",
+          "correct": false,
+          "rationale": "This is storage for data; it doesn't present reports to managers."
+        }
+      ],
+      "explanation": "Consume on a phone with the Power BI phone app."
+    },
+    "german": {
+      "id": "4.3-015",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.1"
+      ],
+      "services": [
+        "power-bi"
+      ],
+      "stem": "Führungskräfte bei Brightspoke möchten Berichte und Dashboards unterwegs auf ihren Mobilgeräten lesen. Welche Power BI-Komponente ist dafür gedacht?",
+      "options": [
+        {
+          "text": "Power BI Desktop",
+          "correct": false,
+          "rationale": "Desktop ist die Windows-Anwendung zum Erstellen und damit nicht das Tool zum Nutzen auf Mobilgeräten."
+        },
+        {
+          "text": "Azure Event Hubs",
+          "correct": false,
+          "rationale": "Event Hubs nimmt Ereignisdaten auf und zeigt keine Berichte an."
+        },
+        {
+          "text": "Die Power BI-Smartphone-App",
+          "correct": true,
+          "rationale": "Damit können Benutzende Berichte, Dashboards und Apps auf einem Mobilgerät öffnen."
+        },
+        {
+          "text": "Azure Data Lake Storage Gen2",
+          "correct": false,
+          "rationale": "Das ist Speicher für Daten; Berichte für Führungskräfte stellt er nicht dar."
+        }
+      ],
+      "explanation": "Auf dem Smartphone nutzt man die Power BI-Smartphone-App."
+    }
+  },
+  {
+    "english": {
+      "id": "4.3-016",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.1"
+      ],
+      "services": [
+        "power-bi-desktop"
+      ],
+      "stem": "Which statement about Power BI Desktop is correct?",
+      "options": [
+        {
+          "text": "It is a web page that runs only inside the Power BI service",
+          "correct": false,
+          "rationale": "Desktop is an installed application, not a web page in the service."
+        },
+        {
+          "text": "It is a Windows application used to build data models and reports",
+          "correct": true,
+          "rationale": "That's how the course describes Desktop."
+        },
+        {
+          "text": "It is a mobile app for reading dashboards on a phone",
+          "correct": false,
+          "rationale": "Reading on a phone is the job of the Power BI phone app."
+        },
+        {
+          "text": "It is a Fabric item that stores time-series event data",
+          "correct": false,
+          "rationale": "That describes an eventhouse, not Power BI Desktop."
+        }
+      ],
+      "explanation": "Desktop is the Windows authoring application."
+    },
+    "german": {
+      "id": "4.3-016",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.1"
+      ],
+      "services": [
+        "power-bi-desktop"
+      ],
+      "stem": "Welche Aussage über Power BI Desktop ist richtig?",
+      "options": [
+        {
+          "text": "Es ist eine Webseite, die nur im Power BI-Dienst läuft",
+          "correct": false,
+          "rationale": "Desktop ist eine installierte Anwendung, keine Webseite im Dienst."
+        },
+        {
+          "text": "Es ist eine Windows-Anwendung zum Erstellen von Datenmodellen und Berichten",
+          "correct": true,
+          "rationale": "So beschreibt der Kurs Desktop."
+        },
+        {
+          "text": "Es ist eine mobile App zum Lesen von Dashboards auf dem Smartphone",
+          "correct": false,
+          "rationale": "Das Lesen auf dem Smartphone ist die Aufgabe der Power BI-Smartphone-App."
+        },
+        {
+          "text": "Es ist ein Fabric-Element, das Zeitreihen-Ereignisdaten speichert",
+          "correct": false,
+          "rationale": "Das beschreibt ein Eventhouse, nicht Power BI Desktop."
+        }
+      ],
+      "explanation": "Desktop ist die Windows-Anwendung zum Erstellen."
+    }
+  },
+  {
+    "english": {
+      "id": "4.3-017",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.1"
+      ],
+      "services": [
+        "power-bi-service"
+      ],
+      "stem": "A Brightspoke analyst edits a report directly in a web browser in the Power BI service. According to the course, how does this editing compare with working in Power BI Desktop?",
+      "options": [
+        {
+          "text": "It is identical to Desktop, so installing Desktop is never needed for any modeling task",
+          "correct": false,
+          "rationale": "The course describes service editing as limited compared with Desktop."
+        },
+        {
+          "text": "Basic modeling and report editing is possible in the service, but it is limited compared with Desktop",
+          "correct": true,
+          "rationale": "The course says the heavy lifting stays in Desktop."
+        },
+        {
+          "text": "It is impossible, because the service can only display reports",
+          "correct": false,
+          "rationale": "Basic editing is supported in the service."
+        },
+        {
+          "text": "It is possible only on the phone app, not in a browser",
+          "correct": false,
+          "rationale": "Browser editing exists; the phone app is for consuming."
+        }
+      ],
+      "explanation": "Basic modeling and editing in the service is limited compared with Desktop."
+    },
+    "german": {
+      "id": "4.3-017",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.1"
+      ],
+      "services": [
+        "power-bi-service"
+      ],
+      "stem": "Jemand im Analyseteam von Brightspoke bearbeitet einen Bericht direkt in einem Webbrowser im Power BI-Dienst. Wie verhält sich dieses Bearbeiten laut Kurs im Vergleich zur Arbeit in Power BI Desktop?",
+      "options": [
+        {
+          "text": "Es ist mit Desktop identisch, sodass Desktop für keine Modellierungsaufgabe je installiert werden muss",
+          "correct": false,
+          "rationale": "Der Kurs beschreibt das Bearbeiten im Dienst als eingeschränkt im Vergleich zu Desktop."
+        },
+        {
+          "text": "Einfaches Modellieren und Bearbeiten von Berichten ist im Dienst möglich, aber im Vergleich zu Desktop eingeschränkt",
+          "correct": true,
+          "rationale": "Laut Kurs bleibt die Hauptarbeit in Desktop."
+        },
+        {
+          "text": "Es ist unmöglich, weil der Dienst Berichte nur anzeigen kann",
+          "correct": false,
+          "rationale": "Einfaches Bearbeiten wird im Dienst unterstützt."
+        },
+        {
+          "text": "Es ist nur in der Smartphone-App möglich, nicht in einem Browser",
+          "correct": false,
+          "rationale": "Das Bearbeiten im Browser gibt es; die Smartphone-App dient zum Nutzen von Berichten."
+        }
+      ],
+      "explanation": "Einfaches Modellieren und Bearbeiten im Dienst ist im Vergleich zu Desktop eingeschränkt."
+    }
+  },
+  {
+    "english": {
+      "id": "4.3-018",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.1"
+      ],
+      "services": [
+        "power-bi-service"
+      ],
+      "stem": "Which Power BI component can bundle related reports into dashboards and apps and share them with business users?",
+      "options": [
+        {
+          "text": "Power BI Desktop",
+          "correct": false,
+          "rationale": "Desktop is the authoring application; it isn't the cloud place where bundles are shared."
+        },
+        {
+          "text": "Azure IoT Hub",
+          "correct": false,
+          "rationale": "IoT Hub ingests device events and has nothing to do with sharing reports."
+        },
+        {
+          "text": "Azure Files",
+          "correct": false,
+          "rationale": "Azure Files shares files over network protocols, not Power BI dashboards or apps."
+        },
+        {
+          "text": "The Power BI service",
+          "correct": true,
+          "rationale": "It publishes reports and can group them into dashboards and apps and share them."
+        }
+      ],
+      "explanation": "Sharing and bundling happen in the Power BI service."
+    },
+    "german": {
+      "id": "4.3-018",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.1"
+      ],
+      "services": [
+        "power-bi-service"
+      ],
+      "stem": "Welche Power BI-Komponente kann zusammengehörige Berichte in Dashboards und Apps bündeln und für Benutzende aus den Fachbereichen freigeben?",
+      "options": [
+        {
+          "text": "Power BI Desktop",
+          "correct": false,
+          "rationale": "Desktop ist die Anwendung zum Erstellen; es ist nicht der Cloudort, an dem Bündel freigegeben werden."
+        },
+        {
+          "text": "Azure IoT Hub",
+          "correct": false,
+          "rationale": "IoT Hub nimmt Ereignisse von Geräten auf und hat mit dem Freigeben von Berichten nichts zu tun."
+        },
+        {
+          "text": "Azure Files",
+          "correct": false,
+          "rationale": "Azure Files stellt Dateien über Netzwerkprotokolle bereit, nicht Power BI-Dashboards oder -Apps."
+        },
+        {
+          "text": "Der Power BI-Dienst",
+          "correct": true,
+          "rationale": "Er veröffentlicht Berichte und kann sie zu Dashboards und Apps gruppieren und freigeben."
+        }
+      ],
+      "explanation": "Freigeben und Bündeln geschieht im Power BI-Dienst."
+    }
+  },
+  {
+    "english": {
+      "id": "4.3-019",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.1"
+      ],
+      "services": [
+        "power-bi"
+      ],
+      "stem": "Mei Lin wants help writing a DAX measure by describing it in plain language. Which Power BI capability can write DAX from a natural-language description?",
+      "options": [
+        {
+          "text": "Copilot in Power BI",
+          "correct": true,
+          "rationale": "It can write DAX from a natural-language description."
+        },
+        {
+          "text": "The key influencers visual",
+          "correct": false,
+          "rationale": "This visual shows which factors drive a metric; it doesn't write formulas."
+        },
+        {
+          "text": "The decomposition tree visual",
+          "correct": false,
+          "rationale": "This visual drills down into contributors; it doesn't create measures."
+        },
+        {
+          "text": "The card visual",
+          "correct": false,
+          "rationale": "A card displays one figure and doesn't write formulas."
+        }
+      ],
+      "explanation": "Copilot in Power BI can write DAX, summarize reports and create report pages."
+    },
+    "german": {
+      "id": "4.3-019",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.1"
+      ],
+      "services": [
+        "power-bi"
+      ],
+      "stem": "Mei Lin möchte Hilfe beim Schreiben eines DAX-Measures, indem das Measure in natürlicher Sprache beschrieben wird. Welche Power BI-Funktion kann aus einer Beschreibung in natürlicher Sprache DAX schreiben?",
+      "options": [
+        {
+          "text": "Copilot in Power BI",
+          "correct": true,
+          "rationale": "Es kann aus einer Beschreibung in natürlicher Sprache DAX schreiben."
+        },
+        {
+          "text": "Das Visual „Wichtige Einflussfaktoren“ (key influencers)",
+          "correct": false,
+          "rationale": "Dieses Visual zeigt, welche Faktoren eine Metrik beeinflussen; Formeln schreibt es nicht."
+        },
+        {
+          "text": "Das Visual „Analysebaum“ (decomposition tree)",
+          "correct": false,
+          "rationale": "Dieses Visual führt per Drilldown zu den Beiträgen; Measures erstellt es nicht."
+        },
+        {
+          "text": "Das Visual „Karte“ (card)",
+          "correct": false,
+          "rationale": "Eine Karte (card) zeigt eine Zahl an und schreibt keine Formeln."
+        }
+      ],
+      "explanation": "Copilot in Power BI kann DAX schreiben, Berichte zusammenfassen und Berichtsseiten erstellen."
+    }
+  },
+  {
+    "english": {
+      "id": "4.3-020",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.1"
+      ],
+      "services": [
+        "power-bi"
+      ],
+      "stem": "Brightspoke wants a text summary of what a chart shows that updates automatically as the underlying data changes. Which Power BI feature generates this?",
+      "options": [
+        {
+          "text": "The key influencers visual",
+          "correct": false,
+          "rationale": "This identifies drivers of a metric rather than writing a running text summary."
+        },
+        {
+          "text": "A table visual",
+          "correct": false,
+          "rationale": "A table shows rows of values and doesn't write a summary."
+        },
+        {
+          "text": "Smart narrative",
+          "correct": true,
+          "rationale": "It creates a text summary of what the data shows and updates as the data changes."
+        },
+        {
+          "text": "A scatter plot visual",
+          "correct": false,
+          "rationale": "A scatter plot shows relationships between two measures and doesn't generate text."
+        }
+      ],
+      "explanation": "Smart narrative (the Narrative visual) writes a summary that tracks the data."
+    },
+    "german": {
+      "id": "4.3-020",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.1"
+      ],
+      "services": [
+        "power-bi"
+      ],
+      "stem": "Brightspoke möchte eine Textzusammenfassung dessen, was ein Diagramm zeigt, die sich automatisch aktualisiert, wenn sich die zugrunde liegenden Daten ändern. Welche Power BI-Funktion erzeugt sie?",
+      "options": [
+        {
+          "text": "Das Visual „Wichtige Einflussfaktoren“ (key influencers)",
+          "correct": false,
+          "rationale": "Es erkennt die Einflussfaktoren einer Metrik, statt eine fortlaufende Textzusammenfassung zu schreiben."
+        },
+        {
+          "text": "Ein Tabellen-Visual (table visual)",
+          "correct": false,
+          "rationale": "Eine Tabelle zeigt Zeilen mit Werten und schreibt keine Zusammenfassung."
+        },
+        {
+          "text": "Smart Narrative",
+          "correct": true,
+          "rationale": "Es erstellt eine Textzusammenfassung dessen, was die Daten zeigen, und aktualisiert sie, wenn sich die Daten ändern."
+        },
+        {
+          "text": "Ein Punktdiagramm-Visual (scatter plot visual)",
+          "correct": false,
+          "rationale": "Ein Punktdiagramm zeigt Beziehungen zwischen zwei Measures und erzeugt keinen Text."
+        }
+      ],
+      "explanation": "Smart Narrative (das Visual „Narrative“) schreibt eine Zusammenfassung, die den Daten folgt."
+    }
+  },
+  {
+    "english": {
+      "id": "4.3-021",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.1"
+      ],
+      "services": [
+        "power-bi"
+      ],
+      "stem": "Which Power BI visual, the one that lets users type questions in plain language, is being retired in February 2027?",
+      "options": [
+        {
+          "text": "The Key influencers visual",
+          "correct": false,
+          "rationale": "This visual isn't named as being retired."
+        },
+        {
+          "text": "The Decomposition tree",
+          "correct": false,
+          "rationale": "This visual isn't named as being retired."
+        },
+        {
+          "text": "The Card visual",
+          "correct": false,
+          "rationale": "The card is one of the basic visuals and isn't being retired."
+        },
+        {
+          "text": "The Q&A visual",
+          "correct": true,
+          "rationale": "The course says Q&A is being retired in February 2027, with Copilot named as the recommended replacement."
+        }
+      ],
+      "explanation": "Q&A is being retired in February 2027.",
+      "sourceLinks": [
+        "https://learn.microsoft.com/en-us/training/modules/explore-fundamentals-data-visualization/2-power-bi"
+      ]
+    },
+    "german": {
+      "id": "4.3-021",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.1"
+      ],
+      "services": [
+        "power-bi"
+      ],
+      "stem": "Welches Power BI-Visual, mit dem Benutzende Fragen in natürlicher Sprache eingeben können, wird im Februar 2027 eingestellt?",
+      "options": [
+        {
+          "text": "Das Visual „Wichtige Einflussfaktoren“ (key influencers)",
+          "correct": false,
+          "rationale": "Dieses Visual wird nicht als eingestellt genannt."
+        },
+        {
+          "text": "Das Visual „Analysebaum“ (decomposition tree)",
+          "correct": false,
+          "rationale": "Dieses Visual wird nicht als eingestellt genannt."
+        },
+        {
+          "text": "Das Visual „Karte“ (card)",
+          "correct": false,
+          "rationale": "Die Karte (card) gehört zu den einfachen Visuals und wird nicht eingestellt."
+        },
+        {
+          "text": "Das Q&A-Visual (Q&A visual)",
+          "correct": true,
+          "rationale": "Laut Kurs wird Q&A im Februar 2027 eingestellt; als empfohlener Ersatz wird Copilot genannt."
+        }
+      ],
+      "explanation": "Q&A wird im Februar 2027 eingestellt.",
+      "sourceLinks": [
+        "https://learn.microsoft.com/en-us/training/modules/explore-fundamentals-data-visualization/2-power-bi"
+      ]
+    }
+  },
+  {
+    "english": {
+      "id": "4.3-022",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.1"
+      ],
+      "services": [
+        "power-bi"
+      ],
+      "stem": "As the course states it, what does Copilot in Power BI need in order to be used?",
+      "options": [
+        {
+          "text": "A workspace on a paid Fabric capacity (F2 or higher) or Power BI Premium capacity (P1 or higher), or a Fabric Copilot capacity",
+          "correct": true,
+          "rationale": "These are the capacity requirements the course lists."
+        },
+        {
+          "text": "Nothing: it works in any workspace with no capacity requirement, because Copilot is built into every license",
+          "correct": false,
+          "rationale": "The course states capacity prerequisites, so this is wrong."
+        },
+        {
+          "text": "Only an installed copy of Power BI Desktop on a Windows laptop",
+          "correct": false,
+          "rationale": "Copilot is available in both Desktop and the service, and the stated requirement is about capacity, not an install."
+        },
+        {
+          "text": "Only the Power BI phone app signed in with a work account",
+          "correct": false,
+          "rationale": "The phone app alone isn't the stated prerequisite; capacity is."
+        }
+      ],
+      "explanation": "The course ties Copilot in Power BI to a paid Fabric or Premium capacity, or a Fabric Copilot capacity.",
+      "sourceLinks": [
+        "https://learn.microsoft.com/en-us/training/modules/explore-fundamentals-data-visualization/2-power-bi"
+      ]
+    },
+    "german": {
+      "id": "4.3-022",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.1"
+      ],
+      "services": [
+        "power-bi"
+      ],
+      "stem": "Was braucht Copilot in Power BI laut Kurs, um verwendet werden zu können?",
+      "options": [
+        {
+          "text": "Einen Arbeitsbereich auf einer kostenpflichtigen Fabric-Kapazität (F2 oder höher) oder Power BI Premium-Kapazität (P1 oder höher) oder eine Fabric Copilot-Kapazität",
+          "correct": true,
+          "rationale": "Das sind die Kapazitätsvoraussetzungen, die der Kurs nennt."
+        },
+        {
+          "text": "Nichts: Es funktioniert in jedem Arbeitsbereich ohne Kapazitätsanforderung, weil Copilot in jeder Lizenz enthalten ist",
+          "correct": false,
+          "rationale": "Der Kurs nennt Kapazitätsvoraussetzungen, daher ist das falsch."
+        },
+        {
+          "text": "Nur eine installierte Kopie von Power BI Desktop auf einem Windows-Laptop",
+          "correct": false,
+          "rationale": "Copilot ist in Desktop und im Dienst verfügbar, und die genannte Voraussetzung betrifft die Kapazität, nicht eine Installation."
+        },
+        {
+          "text": "Nur die Power BI-Smartphone-App mit Anmeldung über ein Geschäftskonto",
+          "correct": false,
+          "rationale": "Die Smartphone-App allein ist nicht die genannte Voraussetzung; die Kapazität ist es."
+        }
+      ],
+      "explanation": "Der Kurs bindet Copilot in Power BI an eine kostenpflichtige Fabric- oder Premium-Kapazität oder eine Fabric Copilot-Kapazität.",
+      "sourceLinks": [
+        "https://learn.microsoft.com/en-us/training/modules/explore-fundamentals-data-visualization/2-power-bi"
+      ]
+    }
+  },
+  {
+    "english": {
+      "id": "4.3-023",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.1"
+      ],
+      "services": [
+        "onelake",
+        "microsoft-fabric"
+      ],
+      "stem": "Within Microsoft Fabric, a team shares Power BI reports and semantic models in a workspace next to data engineering items. Which storage backs the items in these workspaces?",
+      "options": [
+        {
+          "text": "Azure Files",
+          "correct": false,
+          "rationale": "Azure Files is a separate file share service and isn't the Fabric storage layer."
+        },
+        {
+          "text": "Azure Table storage",
+          "correct": false,
+          "rationale": "This is a NoSQL key-value store, not the storage behind Fabric workspaces."
+        },
+        {
+          "text": "OneLake",
+          "correct": true,
+          "rationale": "The course says Power BI content in Fabric lives in shared workspaces backed by OneLake."
+        },
+        {
+          "text": "A local disk on each analyst's computer",
+          "correct": false,
+          "rationale": "Fabric workspaces are shared and cloud-based, not stored on individual computers."
+        }
+      ],
+      "explanation": "OneLake backs Fabric workspace items, including Power BI content."
+    },
+    "german": {
+      "id": "4.3-023",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.1"
+      ],
+      "services": [
+        "onelake",
+        "microsoft-fabric"
+      ],
+      "stem": "In Microsoft Fabric teilt ein Team Power BI-Berichte und Semantikmodelle (semantic models) in einem Arbeitsbereich neben Elementen für Data Engineering. Welcher Speicher liegt den Elementen in diesen Arbeitsbereichen zugrunde?",
+      "options": [
+        {
+          "text": "Azure Files",
+          "correct": false,
+          "rationale": "Azure Files ist ein eigener Dateifreigabedienst und nicht die Speicherschicht von Fabric."
+        },
+        {
+          "text": "Azure Table Storage",
+          "correct": false,
+          "rationale": "Das ist ein nicht relationaler Schlüssel-Wert-Speicher (key-value store), nicht der Speicher hinter Fabric-Arbeitsbereichen."
+        },
+        {
+          "text": "OneLake",
+          "correct": true,
+          "rationale": "Laut Kurs liegen Power BI-Inhalte in Fabric in gemeinsamen Arbeitsbereichen, die auf OneLake basieren."
+        },
+        {
+          "text": "Ein lokaler Datenträger auf dem Computer jedes Teammitglieds",
+          "correct": false,
+          "rationale": "Fabric-Arbeitsbereiche sind gemeinsam genutzt und cloudbasiert, nicht auf einzelnen Computern gespeichert."
+        }
+      ],
+      "explanation": "OneLake liegt den Elementen in Fabric-Arbeitsbereichen zugrunde, auch Power BI-Inhalten."
+    }
+  }
+]

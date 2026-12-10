@@ -1,0 +1,1714 @@
+[
+  {
+    "english": {
+      "id": "4.3-024",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.1"
+      ],
+      "services": [
+        "microsoft-fabric",
+        "power-bi-service"
+      ],
+      "stem": "An analyst without Power BI Desktop installed needs to create and update a report inside Microsoft Fabric. Which Fabric capability allows this?",
+      "options": [
+        {
+          "text": "Direct Lake mode for the model",
+          "correct": false,
+          "rationale": "Direct Lake is a storage mode for loading Delta tables, not a report editing tool."
+        },
+        {
+          "text": "Web-based report editing in the browser",
+          "correct": true,
+          "rationale": "Analysts can create and update reports in the browser without installing Desktop."
+        },
+        {
+          "text": "An Eventstream in Real-Time Intelligence",
+          "correct": false,
+          "rationale": "An eventstream ingests and routes streaming data."
+        },
+        {
+          "text": "The Real-time hub catalog in Fabric",
+          "correct": false,
+          "rationale": "The hub catalogs streaming sources and doesn't edit reports."
+        }
+      ],
+      "explanation": "Fabric offers web-based report editing, so Desktop isn't required for that task."
+    },
+    "german": {
+      "id": "4.3-024",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.1"
+      ],
+      "services": [
+        "microsoft-fabric",
+        "power-bi-service"
+      ],
+      "stem": "Jemand aus dem Analyseteam hat Power BI Desktop nicht installiert und muss in Microsoft Fabric einen Bericht erstellen und aktualisieren. Welche Fabric-Funktion ermöglicht das?",
+      "options": [
+        {
+          "text": "Der Direct Lake-Modus für das Modell",
+          "correct": false,
+          "rationale": "Direct Lake ist ein Speichermodus zum Laden von Delta-Tabellen und kein Werkzeug zum Bearbeiten von Berichten."
+        },
+        {
+          "text": "Das Bearbeiten von Berichten im Webbrowser",
+          "correct": true,
+          "rationale": "Datenanalystinnen und Datenanalysten können Berichte im Browser erstellen und aktualisieren, ohne Desktop zu installieren."
+        },
+        {
+          "text": "Ein Eventstream in Real-Time Intelligence",
+          "correct": false,
+          "rationale": "Ein Eventstream nimmt Streamingdaten auf und leitet sie weiter."
+        },
+        {
+          "text": "Der Katalog des Echtzeit-Hubs (Real-Time hub) in Fabric",
+          "correct": false,
+          "rationale": "Der Hub katalogisiert Streamingquellen und bearbeitet keine Berichte."
+        }
+      ],
+      "explanation": "Fabric bietet das Bearbeiten von Berichten im Web, daher ist Desktop für diese Aufgabe nicht erforderlich."
+    }
+  },
+  {
+    "english": {
+      "id": "4.3-025",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.2"
+      ],
+      "services": [
+        "power-bi"
+      ],
+      "stem": "In the report 'total revenue by membership plan', which element is the measure?",
+      "options": [
+        {
+          "text": "Membership plan",
+          "correct": false,
+          "rationale": "The plan is what you group the numbers by, so it's a dimension."
+        },
+        {
+          "text": "Revenue",
+          "correct": true,
+          "rationale": "A measure is a numeric value you add up or average, and revenue is that number."
+        },
+        {
+          "text": "Rider",
+          "correct": false,
+          "rationale": "A rider is an entity you could group or filter by, so it is a dimension."
+        },
+        {
+          "text": "Date",
+          "correct": false,
+          "rationale": "A date is part of the Time dimension used for grouping, not a measure."
+        }
+      ],
+      "explanation": "Measures are the numbers analyzed; dimensions are the entities used to group or filter them."
+    },
+    "german": {
+      "id": "4.3-025",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.2"
+      ],
+      "services": [
+        "power-bi"
+      ],
+      "stem": "Welches Element ist im Bericht „Gesamtumsatz nach Mitgliedschaftsplan“ das Measure?",
+      "options": [
+        {
+          "text": "Mitgliedschaftsplan",
+          "correct": false,
+          "rationale": "Der Plan ist das, wonach die Zahlen gruppiert werden, also eine Dimension."
+        },
+        {
+          "text": "Umsatz",
+          "correct": true,
+          "rationale": "Ein Measure ist ein numerischer Wert, den man addiert oder mittelt, und der Umsatz ist diese Zahl."
+        },
+        {
+          "text": "Kunde",
+          "correct": false,
+          "rationale": "Ein Kunde ist eine Entität, nach der man gruppieren oder filtern kann, also eine Dimension."
+        },
+        {
+          "text": "Datum",
+          "correct": false,
+          "rationale": "Ein Datum gehört zur Zeitdimension, die zum Gruppieren dient, und ist kein Measure."
+        }
+      ],
+      "explanation": "Measures sind die analysierten Zahlen; Dimensionen sind die Entitäten, nach denen gruppiert oder gefiltert wird."
+    }
+  },
+  {
+    "english": {
+      "id": "4.3-026",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.2"
+      ],
+      "services": [
+        "power-bi"
+      ],
+      "stem": "In a Brightspoke data model, which item is a dimension?",
+      "options": [
+        {
+          "text": "Ride amount, which is added up for revenue",
+          "correct": false,
+          "rationale": "This is a numeric value that is analyzed, so it is a measure."
+        },
+        {
+          "text": "Ride duration, averaged across rides",
+          "correct": false,
+          "rationale": "This numeric value is analyzed, so it is a measure."
+        },
+        {
+          "text": "Ride count, calculated per day",
+          "correct": false,
+          "rationale": "This is a calculated number, so it is a measure."
+        },
+        {
+          "text": "Station district, used to group rides",
+          "correct": true,
+          "rationale": "A dimension is an entity or attribute you group or filter by."
+        }
+      ],
+      "explanation": "District is something you slice by; the others are numbers you analyze."
+    },
+    "german": {
+      "id": "4.3-026",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.2"
+      ],
+      "services": [
+        "power-bi"
+      ],
+      "stem": "Welches Element ist in einem Brightspoke-Datenmodell eine Dimension?",
+      "options": [
+        {
+          "text": "Fahrtbetrag, der für den Umsatz addiert wird",
+          "correct": false,
+          "rationale": "Das ist ein numerischer Wert, der analysiert wird, also ein Measure."
+        },
+        {
+          "text": "Fahrtdauer, über alle Fahrten gemittelt",
+          "correct": false,
+          "rationale": "Dieser numerische Wert wird analysiert, also ist er ein Measure."
+        },
+        {
+          "text": "Fahrtenanzahl, pro Tag berechnet",
+          "correct": false,
+          "rationale": "Das ist eine berechnete Zahl, also ein Measure."
+        },
+        {
+          "text": "Bezirk der Station, nach dem Fahrten gruppiert werden",
+          "correct": true,
+          "rationale": "Eine Dimension ist eine Entität oder ein Attribut, nach dem man gruppiert oder filtert."
+        }
+      ],
+      "explanation": "Der Bezirk ist etwas, nach dem man aufteilt; die anderen sind Zahlen, die man analysiert."
+    }
+  },
+  {
+    "english": {
+      "id": "4.3-027",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.2"
+      ],
+      "services": [
+        "power-bi"
+      ],
+      "stem": "Which type of table in a data model holds the numbers to analyze, with each row recording one event such as a single ride?",
+      "options": [
+        {
+          "text": "Fact table",
+          "correct": true,
+          "rationale": "A fact table holds the events and their numeric values, one row per recorded event."
+        },
+        {
+          "text": "Dimension table",
+          "correct": false,
+          "rationale": "A dimension table holds descriptive attributes with a unique key per row."
+        },
+        {
+          "text": "Time dimension",
+          "correct": false,
+          "rationale": "The time dimension holds dates and periods used for grouping, not the recorded events."
+        },
+        {
+          "text": "Snowflake table",
+          "correct": false,
+          "rationale": "This isn't a table type; a snowflake is a schema shape where dimensions link to further detail tables."
+        }
+      ],
+      "explanation": "Fact tables hold the events and numbers; dimension tables hold what you group by."
+    },
+    "german": {
+      "id": "4.3-027",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.2"
+      ],
+      "services": [
+        "power-bi"
+      ],
+      "stem": "Welche Art von Tabelle in einem Datenmodell enthält die zu analysierenden Zahlen, wobei jede Zeile ein Ereignis wie eine einzelne Fahrt festhält?",
+      "options": [
+        {
+          "text": "Faktentabelle",
+          "correct": true,
+          "rationale": "Eine Faktentabelle enthält die Ereignisse und ihre numerischen Werte, eine Zeile pro erfasstem Ereignis."
+        },
+        {
+          "text": "Dimensionstabelle",
+          "correct": false,
+          "rationale": "Eine Dimensionstabelle enthält beschreibende Attribute mit einem eindeutigen Schlüssel pro Zeile."
+        },
+        {
+          "text": "Zeitdimension",
+          "correct": false,
+          "rationale": "Die Zeitdimension enthält Datumsangaben und Zeiträume zum Gruppieren, nicht die erfassten Ereignisse."
+        },
+        {
+          "text": "Schneeflockentabelle",
+          "correct": false,
+          "rationale": "Das ist keine Tabellenart; eine Schneeflocke ist eine Schemaform, bei der Dimensionen mit weiteren Detailtabellen verknüpft sind."
+        }
+      ],
+      "explanation": "Faktentabellen enthalten die Ereignisse und Zahlen; Dimensionstabellen enthalten das, wonach man gruppiert."
+    }
+  },
+  {
+    "english": {
+      "id": "4.3-028",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.2"
+      ],
+      "services": [
+        "power-bi"
+      ],
+      "stem": "Which statement describes a dimension table in a Power BI data model?",
+      "options": [
+        {
+          "text": "It holds one row per recorded event together with the numeric values to analyze",
+          "correct": false,
+          "rationale": "That describes a fact table."
+        },
+        {
+          "text": "It stores the in-memory copy of the model's data in a columnar format, using VertiPaq",
+          "correct": false,
+          "rationale": "That describes Import mode's storage engine, not a table type."
+        },
+        {
+          "text": "It holds entities to group or filter by, with a unique key per row and other columns as attributes",
+          "correct": true,
+          "rationale": "That is the role of tables such as stations or riders."
+        },
+        {
+          "text": "It points the model at the latest data in OneLake without copying",
+          "correct": false,
+          "rationale": "That describes framing in Direct Lake mode."
+        }
+      ],
+      "explanation": "Dimension tables describe entities with a unique key per row."
+    },
+    "german": {
+      "id": "4.3-028",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.2"
+      ],
+      "services": [
+        "power-bi"
+      ],
+      "stem": "Welche Aussage beschreibt eine Dimensionstabelle in einem Power BI-Datenmodell?",
+      "options": [
+        {
+          "text": "Sie enthält eine Zeile pro erfasstem Ereignis zusammen mit den zu analysierenden numerischen Werten",
+          "correct": false,
+          "rationale": "Das beschreibt eine Faktentabelle."
+        },
+        {
+          "text": "Sie speichert mit VertiPaq die In-Memory-Kopie der Modelldaten in einem spaltenorientierten Format",
+          "correct": false,
+          "rationale": "Das beschreibt die Speicher-Engine des Importmodus, keine Tabellenart."
+        },
+        {
+          "text": "Sie enthält Entitäten zum Gruppieren oder Filtern, mit einem eindeutigen Schlüssel pro Zeile und weiteren Spalten als Attributen",
+          "correct": true,
+          "rationale": "Das ist die Rolle von Tabellen wie Stationen oder Kunden."
+        },
+        {
+          "text": "Sie verweist das Modell ohne Kopieren auf die neuesten Daten in OneLake",
+          "correct": false,
+          "rationale": "Das beschreibt das Framing im Direct Lake-Modus."
+        }
+      ],
+      "explanation": "Dimensionstabellen beschreiben Entitäten mit einem eindeutigen Schlüssel pro Zeile."
+    }
+  },
+  {
+    "english": {
+      "id": "4.3-029",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.2"
+      ],
+      "services": [
+        "power-bi"
+      ],
+      "stem": "A fact table sits in the middle of a model and relates directly to several dimension tables, such as date, station and rider. What is this design called?",
+      "options": [
+        {
+          "text": "Snowflake schema",
+          "correct": false,
+          "rationale": "A snowflake adds further detail tables linked to the dimensions, which isn't described here."
+        },
+        {
+          "text": "Normalized transactional schema",
+          "correct": false,
+          "rationale": "A normalized transactional design splits data into many linked tables to record changes efficiently, with no central fact table."
+        },
+        {
+          "text": "Flat table layout",
+          "correct": false,
+          "rationale": "A flat layout keeps everything in one table, with no separate dimension tables around a fact table."
+        },
+        {
+          "text": "Star schema",
+          "correct": true,
+          "rationale": "A fact table with dimension tables around it is a star schema."
+        }
+      ],
+      "explanation": "Fact table plus dimensions is a star schema."
+    },
+    "german": {
+      "id": "4.3-029",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.2"
+      ],
+      "services": [
+        "power-bi"
+      ],
+      "stem": "Eine Faktentabelle liegt in der Mitte eines Modells und ist direkt mit mehreren Dimensionstabellen verbunden, etwa Datum, Station und Kunde. Wie heißt dieser Entwurf?",
+      "options": [
+        {
+          "text": "Schneeflockenschema",
+          "correct": false,
+          "rationale": "Eine Schneeflocke fügt weitere Detailtabellen an die Dimensionen an, was hier nicht beschrieben ist."
+        },
+        {
+          "text": "Normalisiertes Transaktionsschema",
+          "correct": false,
+          "rationale": "Ein normalisierter Transaktionsentwurf teilt Daten auf viele verknüpfte Tabellen auf, um Änderungen effizient zu erfassen, und hat keine zentrale Faktentabelle."
+        },
+        {
+          "text": "Flaches Tabellenlayout",
+          "correct": false,
+          "rationale": "Ein flaches Layout hält alles in einer Tabelle, ohne getrennte Dimensionstabellen um eine Faktentabelle."
+        },
+        {
+          "text": "Sternschema",
+          "correct": true,
+          "rationale": "Eine Faktentabelle mit Dimensionstabellen darum herum ist ein Sternschema."
+        }
+      ],
+      "explanation": "Faktentabelle plus Dimensionen ist ein Sternschema."
+    }
+  },
+  {
+    "english": {
+      "id": "4.3-030",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.2"
+      ],
+      "services": [
+        "power-bi"
+      ],
+      "stem": "In a data model, a Product dimension table links to a Category table that holds extra detail. What kind of schema is this?",
+      "options": [
+        {
+          "text": "Snowflake schema",
+          "correct": true,
+          "rationale": "Dimension tables that relate further to extra detail tables make a snowflake schema."
+        },
+        {
+          "text": "Star schema",
+          "correct": false,
+          "rationale": "A star has a fact table with dimensions directly around it, without further detail tables off the dimensions."
+        },
+        {
+          "text": "Key-value layout",
+          "correct": false,
+          "rationale": "A key-value layout stores items by key and has no linked detail tables."
+        },
+        {
+          "text": "Delta schema",
+          "correct": false,
+          "rationale": "This isn't a schema design the course describes."
+        }
+      ],
+      "explanation": "A dimension linked to extra detail tables is a snowflake schema."
+    },
+    "german": {
+      "id": "4.3-030",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.2"
+      ],
+      "services": [
+        "power-bi"
+      ],
+      "stem": "In einem Datenmodell ist eine Dimensionstabelle „Produkt“ mit einer Tabelle „Kategorie“ verknüpft, die zusätzliche Details enthält. Um welche Art von Schema handelt es sich?",
+      "options": [
+        {
+          "text": "Schneeflockenschema",
+          "correct": true,
+          "rationale": "Dimensionstabellen, die mit weiteren Detailtabellen verknüpft sind, ergeben ein Schneeflockenschema."
+        },
+        {
+          "text": "Sternschema",
+          "correct": false,
+          "rationale": "Ein Stern hat eine Faktentabelle mit Dimensionen direkt darum, ohne weitere Detailtabellen an den Dimensionen."
+        },
+        {
+          "text": "Schlüssel-Wert-Layout",
+          "correct": false,
+          "rationale": "Ein Schlüssel-Wert-Layout speichert Elemente nach Schlüssel und hat keine verknüpften Detailtabellen."
+        },
+        {
+          "text": "Delta-Schema",
+          "correct": false,
+          "rationale": "Das ist kein Schemaentwurf, den der Kurs beschreibt."
+        }
+      ],
+      "explanation": "Eine Dimension, die mit weiteren Detailtabellen verknüpft ist, ergibt ein Schneeflockenschema."
+    }
+  },
+  {
+    "english": {
+      "id": "4.3-031",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.2"
+      ],
+      "services": [
+        "power-bi-desktop"
+      ],
+      "stem": "Mei Lin wants to link the ride fact table to the station dimension table so that Power BI can total rides by district. Where in Power BI Desktop are these relationships created?",
+      "options": [
+        {
+          "text": "In an Eventstream",
+          "correct": false,
+          "rationale": "An eventstream handles streaming data in Fabric and isn't where table relationships are defined."
+        },
+        {
+          "text": "In the Power BI phone app",
+          "correct": false,
+          "rationale": "The phone app is for consuming reports, not building models."
+        },
+        {
+          "text": "In Model view",
+          "correct": true,
+          "rationale": "The course says relationships between tables are created in Model view."
+        },
+        {
+          "text": "In a KQL queryset",
+          "correct": false,
+          "rationale": "KQL is the language for eventhouses and doesn't define Power BI relationships."
+        }
+      ],
+      "explanation": "Relationships between fact and dimension tables are defined in Power BI Desktop's Model view."
+    },
+    "german": {
+      "id": "4.3-031",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.2"
+      ],
+      "services": [
+        "power-bi-desktop"
+      ],
+      "stem": "Mei Lin möchte die Faktentabelle der Fahrten mit der Dimensionstabelle der Stationen verknüpfen, damit Power BI die Fahrten nach Bezirk summieren kann. Wo werden diese Beziehungen in Power BI Desktop erstellt?",
+      "options": [
+        {
+          "text": "In einem Eventstream",
+          "correct": false,
+          "rationale": "Ein Eventstream verarbeitet Streamingdaten in Fabric und ist nicht der Ort, an dem Tabellenbeziehungen definiert werden."
+        },
+        {
+          "text": "In der Power BI-Smartphone-App",
+          "correct": false,
+          "rationale": "Die Smartphone-App dient zum Ansehen von Berichten, nicht zum Erstellen von Modellen."
+        },
+        {
+          "text": "In der Modellansicht",
+          "correct": true,
+          "rationale": "Laut Kurs werden Beziehungen zwischen Tabellen in der Modellansicht erstellt."
+        },
+        {
+          "text": "In einem KQL-Abfrageset",
+          "correct": false,
+          "rationale": "KQL ist die Sprache für Eventhouses und definiert keine Power BI-Beziehungen."
+        }
+      ],
+      "explanation": "Beziehungen zwischen Fakten- und Dimensionstabellen werden in der Modellansicht von Power BI Desktop definiert."
+    }
+  },
+  {
+    "english": {
+      "id": "4.3-032",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.2"
+      ],
+      "services": [
+        "power-bi"
+      ],
+      "stem": "A council member wants to look at revenue by month and then drill down to see each day. Which data modeling feature enables this?",
+      "options": [
+        {
+          "text": "A scatter plot",
+          "correct": false,
+          "rationale": "A scatter plot is a chart type, not a model feature, and it relates two measures."
+        },
+        {
+          "text": "A hierarchy in the date dimension",
+          "correct": true,
+          "rationale": "A hierarchy is a set of levels, such as year, month and day, that lets users drill up or down."
+        },
+        {
+          "text": "A fact table",
+          "correct": false,
+          "rationale": "A fact table holds events and numbers; it doesn't provide drill levels."
+        },
+        {
+          "text": "A card visual",
+          "correct": false,
+          "rationale": "A card shows one figure and has no levels to drill through."
+        }
+      ],
+      "explanation": "Hierarchies provide the levels you drill through."
+    },
+    "german": {
+      "id": "4.3-032",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.2"
+      ],
+      "services": [
+        "power-bi"
+      ],
+      "stem": "Ein Ratsmitglied möchte den Umsatz nach Monat ansehen und dann bis zu jedem einzelnen Tag aufschlüsseln. Welche Funktion der Datenmodellierung ermöglicht das?",
+      "options": [
+        {
+          "text": "Ein Punktdiagramm (scatter plot)",
+          "correct": false,
+          "rationale": "Ein Punktdiagramm ist ein Diagrammtyp und keine Modellfunktion, und es setzt zwei Measures in Beziehung."
+        },
+        {
+          "text": "Eine Hierarchie in der Datumsdimension",
+          "correct": true,
+          "rationale": "Eine Hierarchie ist eine Folge von Ebenen wie Jahr, Monat und Tag, mit der Nutzende nach oben oder unten navigieren können."
+        },
+        {
+          "text": "Eine Faktentabelle",
+          "correct": false,
+          "rationale": "Eine Faktentabelle enthält Ereignisse und Zahlen; Ebenen zum Aufschlüsseln bietet sie nicht."
+        },
+        {
+          "text": "Eine Karte (card)",
+          "correct": false,
+          "rationale": "Eine Karte (card) zeigt eine einzelne Zahl und hat keine Ebenen zum Aufschlüsseln."
+        }
+      ],
+      "explanation": "Hierarchien liefern die Ebenen, durch die man aufschlüsselt."
+    }
+  },
+  {
+    "english": {
+      "id": "4.3-033",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.2"
+      ],
+      "services": [
+        "power-bi"
+      ],
+      "stem": "Why do most data models include a Time dimension?",
+      "options": [
+        {
+          "text": "So the model can store streaming events in order of arrival",
+          "correct": false,
+          "rationale": "Storing streams is not the role of a Time dimension."
+        },
+        {
+          "text": "So numbers can be aggregated across periods such as days, months and years",
+          "correct": true,
+          "rationale": "The time dimension lets you total measures across periods."
+        },
+        {
+          "text": "So the model can run on a phone instead of Windows",
+          "correct": false,
+          "rationale": "A Time dimension has nothing to do with device support."
+        },
+        {
+          "text": "So the report is refreshed automatically each night",
+          "correct": false,
+          "rationale": "Scheduled refresh is a Power BI service feature, not the purpose of a Time dimension."
+        }
+      ],
+      "explanation": "A Time dimension supports aggregation across periods."
+    },
+    "german": {
+      "id": "4.3-033",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.2"
+      ],
+      "services": [
+        "power-bi"
+      ],
+      "stem": "Warum enthalten die meisten Datenmodelle eine Zeitdimension?",
+      "options": [
+        {
+          "text": "Damit das Modell Streamingereignisse in der Reihenfolge ihres Eintreffens speichern kann",
+          "correct": false,
+          "rationale": "Streams zu speichern ist nicht die Aufgabe einer Zeitdimension."
+        },
+        {
+          "text": "Damit Zahlen über Zeiträume wie Tage, Monate und Jahre aggregiert werden können",
+          "correct": true,
+          "rationale": "Die Zeitdimension erlaubt es, Measures über Zeiträume zu summieren."
+        },
+        {
+          "text": "Damit das Modell auf einem Smartphone statt unter Windows laufen kann",
+          "correct": false,
+          "rationale": "Eine Zeitdimension hat nichts mit der Geräteunterstützung zu tun."
+        },
+        {
+          "text": "Damit der Bericht jede Nacht automatisch aktualisiert wird",
+          "correct": false,
+          "rationale": "Die geplante Aktualisierung ist eine Funktion des Power BI-Diensts, nicht der Zweck einer Zeitdimension."
+        }
+      ],
+      "explanation": "Eine Zeitdimension unterstützt die Aggregation über Zeiträume."
+    }
+  },
+  {
+    "english": {
+      "id": "4.3-034",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.2"
+      ],
+      "services": [
+        "power-bi-desktop"
+      ],
+      "stem": "In Model view, Mei Lin wants the revenue column to be shown as currency instead of a plain number. Which property should be changed?",
+      "options": [
+        {
+          "text": "The storage mode of the model",
+          "correct": false,
+          "rationale": "Storage mode decides how the model gets data, not how a value is displayed."
+        },
+        {
+          "text": "The hierarchy of the Time dimension",
+          "correct": false,
+          "rationale": "A hierarchy defines drill levels, not number formatting."
+        },
+        {
+          "text": "The relationship between fact and dimension",
+          "correct": false,
+          "rationale": "A relationship links tables; it doesn't format a column's values."
+        },
+        {
+          "text": "The display format of the column",
+          "correct": true,
+          "rationale": "Display format controls how values are shown, such as currency or a date style."
+        }
+      ],
+      "explanation": "Data type and display format are properties set in Model view."
+    },
+    "german": {
+      "id": "4.3-034",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.2"
+      ],
+      "services": [
+        "power-bi-desktop"
+      ],
+      "stem": "In der Modellansicht möchte Mei Lin die Umsatzspalte als Währung statt als einfache Zahl anzeigen. Welche Eigenschaft sollte geändert werden?",
+      "options": [
+        {
+          "text": "Der Speichermodus des Modells",
+          "correct": false,
+          "rationale": "Der Speichermodus legt fest, wie das Modell an Daten kommt, nicht wie ein Wert angezeigt wird."
+        },
+        {
+          "text": "Die Hierarchie der Zeitdimension",
+          "correct": false,
+          "rationale": "Eine Hierarchie legt Ebenen zum Aufschlüsseln fest, nicht die Zahlenformatierung."
+        },
+        {
+          "text": "Die Beziehung zwischen Fakten- und Dimensionstabelle",
+          "correct": false,
+          "rationale": "Eine Beziehung verknüpft Tabellen; die Werte einer Spalte formatiert sie nicht."
+        },
+        {
+          "text": "Das Anzeigeformat der Spalte",
+          "correct": true,
+          "rationale": "Das Anzeigeformat steuert, wie Werte dargestellt werden, etwa als Währung oder in einem Datumsstil."
+        }
+      ],
+      "explanation": "Datentyp und Anzeigeformat sind Eigenschaften, die in der Modellansicht festgelegt werden."
+    }
+  },
+  {
+    "english": {
+      "id": "4.3-035",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.2"
+      ],
+      "services": [
+        "onelake",
+        "power-bi"
+      ],
+      "stem": "Brightspoke keeps its data as Delta tables in OneLake. Which storage mode loads those tables directly into the model's memory, giving in-memory performance without copying the data into the model?",
+      "options": [
+        {
+          "text": "Direct Lake storage mode",
+          "correct": true,
+          "rationale": "It loads Delta tables from OneLake straight into memory without copying the data into the model."
+        },
+        {
+          "text": "Import storage mode",
+          "correct": false,
+          "rationale": "Import copies the data into the semantic model's in-memory store."
+        },
+        {
+          "text": "Framing",
+          "correct": false,
+          "rationale": "Framing is the lightweight refresh used by Direct Lake, not a storage mode itself."
+        },
+        {
+          "text": "Snowflake",
+          "correct": false,
+          "rationale": "This is a schema design, not a storage mode."
+        }
+      ],
+      "explanation": "Direct Lake is made for data that already sits in OneLake."
+    },
+    "german": {
+      "id": "4.3-035",
+      "groupId": "4.3",
+      "kind": "single",
+      "objectives": [
+        "4.3.2"
+      ],
+      "services": [
+        "onelake",
+        "power-bi"
+      ],
+      "stem": "Brightspoke hält seine Daten als Delta-Tabellen in OneLake. Welcher Speichermodus lädt diese Tabellen direkt in den Arbeitsspeicher des Modells und liefert In-Memory-Leistung, ohne die Daten in das Modell zu kopieren?",
+      "options": [
+        {
+          "text": "Der Direct Lake-Modus",
+          "correct": true,
+          "rationale": "Er lädt Delta-Tabellen aus OneLake direkt in den Arbeitsspeicher, ohne die Daten in das Modell zu kopieren."
+        },
+        {
+          "text": "Der Importmodus",
+          "correct": false,
+          "rationale": "Der Import kopiert die Daten in den In-Memory-Speicher des Semantikmodells (semantic model)."
+        },
+        {
+          "text": "Framing",
+          "correct": false,
+          "rationale": "Framing ist die leichtgewichtige Aktualisierung, die Direct Lake nutzt, und selbst kein Speichermodus."
+        },
+        {
+          "text": "Schneeflocke",
+          "correct": false,
+          "rationale": "Das ist ein Schemaentwurf, kein Speichermodus."
+        }
+      ],
+      "explanation": "Direct Lake ist für Daten gemacht, die bereits in OneLake liegen."
+    }
+  },
+  {
+    "english": {
+      "id": "4.3-036",
+      "groupId": "4.3",
+      "kind": "multi",
+      "objectives": [
+        "4.3.2"
+      ],
+      "stem": "Which two items in a Brightspoke model are measures? Each correct answer presents part of the solution. (Select TWO.)",
+      "select": 2,
+      "options": [
+        {
+          "text": "Ride count",
+          "correct": true,
+          "rationale": "A numeric value that is counted and analyzed."
+        },
+        {
+          "text": "Total revenue",
+          "correct": true,
+          "rationale": "A numeric value that is added up."
+        },
+        {
+          "text": "Station district",
+          "correct": false,
+          "rationale": "It's an attribute you group by, so it's a dimension."
+        },
+        {
+          "text": "Membership plan",
+          "correct": false,
+          "rationale": "It's an attribute used to group riders, so it's a dimension."
+        },
+        {
+          "text": "Month name",
+          "correct": false,
+          "rationale": "It belongs to the Time dimension, used for grouping."
+        }
+      ],
+      "explanation": "Measures are numbers analyzed; dimensions are what you group or filter by."
+    },
+    "german": {
+      "id": "4.3-036",
+      "groupId": "4.3",
+      "kind": "multi",
+      "objectives": [
+        "4.3.2"
+      ],
+      "stem": "Welche zwei Elemente in einem Brightspoke-Modell sind Measures? Jede richtige Antwort ist ein Teil der Lösung. (Wähle ZWEI aus.)",
+      "select": 2,
+      "options": [
+        {
+          "text": "Fahrtenanzahl",
+          "correct": true,
+          "rationale": "Ein numerischer Wert, der gezählt und analysiert wird."
+        },
+        {
+          "text": "Gesamtumsatz",
+          "correct": true,
+          "rationale": "Ein numerischer Wert, der addiert wird."
+        },
+        {
+          "text": "Bezirk der Station",
+          "correct": false,
+          "rationale": "Das ist ein Attribut, nach dem man gruppiert, also eine Dimension."
+        },
+        {
+          "text": "Mitgliedschaftsplan",
+          "correct": false,
+          "rationale": "Das ist ein Attribut zum Gruppieren der Kunden, also eine Dimension."
+        },
+        {
+          "text": "Monatsname",
+          "correct": false,
+          "rationale": "Er gehört zur Zeitdimension, die zum Gruppieren dient."
+        }
+      ],
+      "explanation": "Measures sind analysierte Zahlen; Dimensionen sind das, wonach man gruppiert oder filtert."
+    }
+  },
+  {
+    "english": {
+      "id": "4.3-037",
+      "groupId": "4.3",
+      "kind": "multi",
+      "objectives": [
+        "4.3.2"
+      ],
+      "stem": "Which two items in a Brightspoke model are dimensions? Each correct answer presents part of the solution. (Select TWO.)",
+      "select": 2,
+      "options": [
+        {
+          "text": "Revenue per ride",
+          "correct": false,
+          "rationale": "A numeric value you analyze, so it's a measure."
+        },
+        {
+          "text": "Station",
+          "correct": true,
+          "rationale": "An entity you group or filter the numbers by."
+        },
+        {
+          "text": "Ride duration in minutes",
+          "correct": false,
+          "rationale": "A numeric value you analyze, so it's a measure."
+        },
+        {
+          "text": "Date",
+          "correct": true,
+          "rationale": "The Time dimension groups numbers by period."
+        },
+        {
+          "text": "Number of rides per day",
+          "correct": false,
+          "rationale": "A calculated number to analyze, so it's a measure."
+        }
+      ],
+      "explanation": "Dimensions are the entities you slice the numbers by."
+    },
+    "german": {
+      "id": "4.3-037",
+      "groupId": "4.3",
+      "kind": "multi",
+      "objectives": [
+        "4.3.2"
+      ],
+      "stem": "Welche zwei Elemente in einem Brightspoke-Modell sind Dimensionen? Jede richtige Antwort ist ein Teil der Lösung. (Wähle ZWEI aus.)",
+      "select": 2,
+      "options": [
+        {
+          "text": "Umsatz pro Fahrt",
+          "correct": false,
+          "rationale": "Ein numerischer Wert, den man analysiert, also ein Measure."
+        },
+        {
+          "text": "Station",
+          "correct": true,
+          "rationale": "Eine Entität, nach der man die Zahlen gruppiert oder filtert."
+        },
+        {
+          "text": "Fahrtdauer in Minuten",
+          "correct": false,
+          "rationale": "Ein numerischer Wert, den man analysiert, also ein Measure."
+        },
+        {
+          "text": "Datum",
+          "correct": true,
+          "rationale": "Die Zeitdimension gruppiert Zahlen nach Zeiträumen."
+        },
+        {
+          "text": "Fahrtenanzahl pro Tag",
+          "correct": false,
+          "rationale": "Eine berechnete Zahl zum Analysieren, also ein Measure."
+        }
+      ],
+      "explanation": "Dimensionen sind die Entitäten, nach denen man die Zahlen aufteilt."
+    }
+  },
+  {
+    "english": {
+      "id": "4.3-038",
+      "groupId": "4.3",
+      "kind": "multi",
+      "objectives": [
+        "4.3.1"
+      ],
+      "stem": "Which two tasks are done in Power BI Desktop? Each correct answer presents part of the solution. (Select TWO.)",
+      "select": 2,
+      "options": [
+        {
+          "text": "Ingest streaming IoT events for KQL queries",
+          "correct": false,
+          "rationale": "That's an eventstream and an eventhouse in Fabric Real-Time Intelligence."
+        },
+        {
+          "text": "Import data from many sources and organize it into a data model",
+          "correct": true,
+          "rationale": "Desktop is where data is imported and modeled."
+        },
+        {
+          "text": "Create reports with interactive visuals",
+          "correct": true,
+          "rationale": "Desktop is the report authoring tool."
+        },
+        {
+          "text": "Read dashboards on a mobile device in the field",
+          "correct": false,
+          "rationale": "That's the Power BI phone app."
+        },
+        {
+          "text": "Schedule refreshes of published data in the cloud",
+          "correct": false,
+          "rationale": "Scheduled refresh is a Power BI service feature."
+        }
+      ],
+      "explanation": "Build in Desktop; publish, schedule and share in the service; consume in a browser or on the phone app.",
+      "services": [
+        "power-bi-desktop"
+      ]
+    },
+    "german": {
+      "id": "4.3-038",
+      "groupId": "4.3",
+      "kind": "multi",
+      "objectives": [
+        "4.3.1"
+      ],
+      "stem": "Welche zwei Aufgaben werden in Power BI Desktop erledigt? Jede richtige Antwort ist ein Teil der Lösung. (Wähle ZWEI aus.)",
+      "select": 2,
+      "options": [
+        {
+          "text": "Streaming-IoT-Ereignisse für KQL-Abfragen aufnehmen",
+          "correct": false,
+          "rationale": "Das erledigen ein Eventstream und ein Eventhouse in Fabric Real-Time Intelligence."
+        },
+        {
+          "text": "Daten aus vielen Quellen importieren und zu einem Datenmodell ordnen",
+          "correct": true,
+          "rationale": "In Desktop werden Daten importiert und modelliert."
+        },
+        {
+          "text": "Berichte mit interaktiven Visuals erstellen",
+          "correct": true,
+          "rationale": "Desktop ist das Werkzeug zum Erstellen von Berichten."
+        },
+        {
+          "text": "Dashboards unterwegs auf einem Mobilgerät lesen",
+          "correct": false,
+          "rationale": "Das ist die Power BI-Smartphone-App."
+        },
+        {
+          "text": "Aktualisierungen veröffentlichter Daten in der Cloud planen",
+          "correct": false,
+          "rationale": "Die geplante Aktualisierung ist eine Funktion des Power BI-Diensts."
+        }
+      ],
+      "explanation": "In Desktop erstellen; im Dienst veröffentlichen, planen und teilen; im Browser oder in der Smartphone-App nutzen.",
+      "services": [
+        "power-bi-desktop"
+      ]
+    }
+  },
+  {
+    "english": {
+      "id": "4.3-039",
+      "groupId": "4.3",
+      "kind": "multi",
+      "objectives": [
+        "4.3.1"
+      ],
+      "stem": "Which two tasks are done in the Power BI service? Each correct answer presents part of the solution. (Select TWO.)",
+      "select": 2,
+      "options": [
+        {
+          "text": "Ingest device telemetry from bikes",
+          "correct": false,
+          "rationale": "That is an Event Hubs, IoT Hub or eventstream job."
+        },
+        {
+          "text": "Read reports offline in a Windows-only application on a laptop",
+          "correct": false,
+          "rationale": "Desktop is a build tool, and the stated tasks are cloud features."
+        },
+        {
+          "text": "Create the first version of the model by importing data from many sources in a Windows application",
+          "correct": false,
+          "rationale": "That's Desktop."
+        },
+        {
+          "text": "Schedule refreshes of the underlying data",
+          "correct": true,
+          "rationale": "The service can refresh data on a schedule."
+        },
+        {
+          "text": "Share reports and bundle them into dashboards and apps",
+          "correct": true,
+          "rationale": "Sharing and bundling are service features."
+        }
+      ],
+      "explanation": "The Power BI service publishes, refreshes and shares.",
+      "services": [
+        "power-bi-service"
+      ]
+    },
+    "german": {
+      "id": "4.3-039",
+      "groupId": "4.3",
+      "kind": "multi",
+      "objectives": [
+        "4.3.1"
+      ],
+      "stem": "Welche zwei Aufgaben werden im Power BI-Dienst erledigt? Jede richtige Antwort ist ein Teil der Lösung. (Wähle ZWEI aus.)",
+      "select": 2,
+      "options": [
+        {
+          "text": "Telemetriedaten der E-Bikes aufnehmen",
+          "correct": false,
+          "rationale": "Das ist eine Aufgabe für Event Hubs, IoT Hub oder einen Eventstream."
+        },
+        {
+          "text": "Berichte offline in einer reinen Windows-Anwendung auf einem Laptop lesen",
+          "correct": false,
+          "rationale": "Desktop ist ein Werkzeug zum Erstellen, und die genannten Aufgaben sind Cloudfunktionen."
+        },
+        {
+          "text": "Die erste Version des Modells durch Importieren von Daten aus vielen Quellen in einer Windows-Anwendung erstellen",
+          "correct": false,
+          "rationale": "Das ist Desktop."
+        },
+        {
+          "text": "Aktualisierungen der zugrunde liegenden Daten planen",
+          "correct": true,
+          "rationale": "Der Dienst kann Daten nach Zeitplan aktualisieren."
+        },
+        {
+          "text": "Berichte teilen und zu Dashboards und Apps bündeln",
+          "correct": true,
+          "rationale": "Teilen und Bündeln sind Funktionen des Dienstes."
+        }
+      ],
+      "explanation": "Der Power BI-Dienst veröffentlicht, aktualisiert und teilt.",
+      "services": [
+        "power-bi-service"
+      ]
+    }
+  },
+  {
+    "english": {
+      "id": "4.3-040",
+      "groupId": "4.3",
+      "kind": "multi",
+      "objectives": [
+        "4.3.1"
+      ],
+      "stem": "Which two capabilities does Copilot in Power BI provide? Each correct answer presents part of the solution. (Select TWO.)",
+      "select": 2,
+      "options": [
+        {
+          "text": "Summarize a report in plain language",
+          "correct": true,
+          "rationale": "This is a capability listed in the course."
+        },
+        {
+          "text": "Ingest streaming events into an eventhouse",
+          "correct": false,
+          "rationale": "Ingestion is an eventstream task in Fabric."
+        },
+        {
+          "text": "Replace the Windows requirement of Power BI Desktop",
+          "correct": false,
+          "rationale": "Copilot doesn't change what Desktop is."
+        },
+        {
+          "text": "Load Delta tables into memory through framing",
+          "correct": false,
+          "rationale": "That belongs to Direct Lake mode."
+        },
+        {
+          "text": "Write DAX from a natural-language description",
+          "correct": true,
+          "rationale": "This is also a listed capability."
+        }
+      ],
+      "explanation": "Copilot can summarize reports, create report pages and write DAX.",
+      "services": [
+        "power-bi"
+      ]
+    },
+    "german": {
+      "id": "4.3-040",
+      "groupId": "4.3",
+      "kind": "multi",
+      "objectives": [
+        "4.3.1"
+      ],
+      "stem": "Welche zwei Funktionen bietet Copilot in Power BI? Jede richtige Antwort ist ein Teil der Lösung. (Wähle ZWEI aus.)",
+      "select": 2,
+      "options": [
+        {
+          "text": "Einen Bericht in natürlicher Sprache zusammenfassen",
+          "correct": true,
+          "rationale": "Das ist eine im Kurs genannte Funktion."
+        },
+        {
+          "text": "Streamingereignisse in ein Eventhouse aufnehmen",
+          "correct": false,
+          "rationale": "Die Aufnahme ist in Fabric eine Aufgabe für einen Eventstream."
+        },
+        {
+          "text": "Die Windows-Voraussetzung von Power BI Desktop ersetzen",
+          "correct": false,
+          "rationale": "Copilot ändert nichts daran, was Desktop ist."
+        },
+        {
+          "text": "Delta-Tabellen per Framing in den Arbeitsspeicher laden",
+          "correct": false,
+          "rationale": "Das gehört zum Direct Lake-Modus."
+        },
+        {
+          "text": "DAX aus einer Beschreibung in natürlicher Sprache schreiben",
+          "correct": true,
+          "rationale": "Auch das ist eine genannte Funktion."
+        }
+      ],
+      "explanation": "Copilot kann Berichte zusammenfassen, Berichtsseiten erstellen und DAX schreiben.",
+      "services": [
+        "power-bi"
+      ]
+    }
+  },
+  {
+    "english": {
+      "id": "4.3-041",
+      "groupId": "4.3",
+      "kind": "multi",
+      "objectives": [
+        "4.3.3"
+      ],
+      "stem": "Which two pairings of question and visual are appropriate? Each correct answer presents part of the solution. (Select TWO.)",
+      "select": 2,
+      "options": [
+        {
+          "text": "Ride distance against duration, shown with a pie chart",
+          "correct": false,
+          "rationale": "A relationship between two measures suits a scatter plot."
+        },
+        {
+          "text": "Rides per day across a month, shown with a line chart",
+          "correct": true,
+          "rationale": "A trend over time suits a line chart."
+        },
+        {
+          "text": "Total revenue this month, shown with a scatter plot",
+          "correct": false,
+          "rationale": "One headline figure suits a card."
+        },
+        {
+          "text": "Rides by district, shown with a card",
+          "correct": false,
+          "rationale": "Values for places suit a map, and a card shows one figure."
+        },
+        {
+          "text": "Share of revenue by plan, shown with a pie chart",
+          "correct": true,
+          "rationale": "Parts of a total suit a pie chart."
+        }
+      ],
+      "explanation": "Match the question to the visual: trend is a line, share is a pie, relationship is a scatter, place is a map, single figure is a card.",
+      "services": [
+        "power-bi"
+      ]
+    },
+    "german": {
+      "id": "4.3-041",
+      "groupId": "4.3",
+      "kind": "multi",
+      "objectives": [
+        "4.3.3"
+      ],
+      "stem": "Welche zwei Zuordnungen von Frage und Visual sind passend? Jede richtige Antwort ist ein Teil der Lösung. (Wähle ZWEI aus.)",
+      "select": 2,
+      "options": [
+        {
+          "text": "Fahrtstrecke gegen Fahrtdauer, dargestellt mit einem Kreisdiagramm (pie chart)",
+          "correct": false,
+          "rationale": "Eine Beziehung zwischen zwei Measures passt zu einem Punktdiagramm (scatter plot)."
+        },
+        {
+          "text": "Fahrten pro Tag im Lauf eines Monats, dargestellt mit einem Liniendiagramm (line chart)",
+          "correct": true,
+          "rationale": "Ein Verlauf über die Zeit passt zu einem Liniendiagramm."
+        },
+        {
+          "text": "Gesamtumsatz in diesem Monat, dargestellt mit einem Punktdiagramm (scatter plot)",
+          "correct": false,
+          "rationale": "Eine einzelne wichtige Zahl passt zu einer Karte (card)."
+        },
+        {
+          "text": "Fahrten nach Bezirk, dargestellt mit einer Karte (card)",
+          "correct": false,
+          "rationale": "Werte für Orte passen zu einer Karte (map), und eine Karte (card) zeigt nur eine Zahl."
+        },
+        {
+          "text": "Umsatzanteil nach Plan, dargestellt mit einem Kreisdiagramm (pie chart)",
+          "correct": true,
+          "rationale": "Anteile an einer Gesamtsumme passen zu einem Kreisdiagramm."
+        }
+      ],
+      "explanation": "Ordne die Frage dem Visual zu: Verlauf ist eine Linie, Anteil ist ein Kreis, Beziehung ist ein Punktdiagramm, Ort ist eine Karte (map), eine einzelne Zahl ist eine Karte (card).",
+      "services": [
+        "power-bi"
+      ]
+    }
+  },
+  {
+    "english": {
+      "id": "4.3-042",
+      "groupId": "4.3",
+      "kind": "multi",
+      "objectives": [
+        "4.3.1"
+      ],
+      "stem": "Which two Power BI features are AI-driven? Each correct answer presents part of the solution. (Select TWO.)",
+      "select": 2,
+      "options": [
+        {
+          "text": "Key influencers",
+          "correct": true,
+          "rationale": "It shows which factors most strongly drive a metric."
+        },
+        {
+          "text": "Card",
+          "correct": false,
+          "rationale": "A card shows one figure and isn't AI-driven."
+        },
+        {
+          "text": "Map",
+          "correct": false,
+          "rationale": "A map shows geography and isn't AI-driven."
+        },
+        {
+          "text": "Decomposition tree",
+          "correct": true,
+          "rationale": "It lets you drill down to see what contributes to a value."
+        },
+        {
+          "text": "Table",
+          "correct": false,
+          "rationale": "A table lists values and isn't AI-driven."
+        }
+      ],
+      "explanation": "Smart narrative, key influencers, the decomposition tree and Copilot are the AI help the course lists.",
+      "services": [
+        "power-bi"
+      ]
+    },
+    "german": {
+      "id": "4.3-042",
+      "groupId": "4.3",
+      "kind": "multi",
+      "objectives": [
+        "4.3.1"
+      ],
+      "stem": "Welche zwei Power BI-Funktionen sind KI-gestützt? Jede richtige Antwort ist ein Teil der Lösung. (Wähle ZWEI aus.)",
+      "select": 2,
+      "options": [
+        {
+          "text": "„Wichtige Einflussfaktoren“ (key influencers)",
+          "correct": true,
+          "rationale": "Es zeigt, welche Faktoren eine Kennzahl am stärksten beeinflussen."
+        },
+        {
+          "text": "Karte (card)",
+          "correct": false,
+          "rationale": "Eine Karte (card) zeigt eine einzelne Zahl und ist nicht KI-gestützt."
+        },
+        {
+          "text": "Karte (map)",
+          "correct": false,
+          "rationale": "Eine Karte (map) zeigt Geografie und ist nicht KI-gestützt."
+        },
+        {
+          "text": "Analysebaum (decomposition tree)",
+          "correct": true,
+          "rationale": "Er erlaubt es, aufzuschlüsseln, was zu einem Wert beiträgt."
+        },
+        {
+          "text": "Tabelle (table)",
+          "correct": false,
+          "rationale": "Eine Tabelle listet Werte auf und ist nicht KI-gestützt."
+        }
+      ],
+      "explanation": "Smart Narrative, „Wichtige Einflussfaktoren“, der Analysebaum und Copilot sind die KI-Hilfen, die der Kurs nennt.",
+      "services": [
+        "power-bi"
+      ]
+    }
+  },
+  {
+    "english": {
+      "id": "4.3-043",
+      "groupId": "4.3",
+      "kind": "multi",
+      "objectives": [
+        "4.3.2"
+      ],
+      "stem": "Which two statements about hierarchies in a data model are true? Each correct answer presents part of the solution. (Select TWO.)",
+      "select": 2,
+      "options": [
+        {
+          "text": "Days grouped into months and months into years form a hierarchy in the Time dimension",
+          "correct": true,
+          "rationale": "This is the course's date example."
+        },
+        {
+          "text": "A hierarchy is a type of chart that plots two measures",
+          "correct": false,
+          "rationale": "A scatter plot does that; a hierarchy isn't a chart."
+        },
+        {
+          "text": "A hierarchy is a set of levels in a dimension that lets users drill up or down",
+          "correct": true,
+          "rationale": "That is the definition."
+        },
+        {
+          "text": "A hierarchy is a numeric value that is added up or averaged",
+          "correct": false,
+          "rationale": "That describes a measure."
+        },
+        {
+          "text": "A hierarchy is the link between a fact table and a dimension table",
+          "correct": false,
+          "rationale": "That is a relationship."
+        }
+      ],
+      "explanation": "A hierarchy gives drill levels, such as year, month and day."
+    },
+    "german": {
+      "id": "4.3-043",
+      "groupId": "4.3",
+      "kind": "multi",
+      "objectives": [
+        "4.3.2"
+      ],
+      "stem": "Welche zwei Aussagen über Hierarchien in einem Datenmodell sind richtig? Jede richtige Antwort ist ein Teil der Lösung. (Wähle ZWEI aus.)",
+      "select": 2,
+      "options": [
+        {
+          "text": "Tage, die zu Monaten gruppiert sind, und Monate, die zu Jahren gruppiert sind, bilden in der Zeitdimension eine Hierarchie",
+          "correct": true,
+          "rationale": "Das ist das Datumsbeispiel aus dem Kurs."
+        },
+        {
+          "text": "Eine Hierarchie ist ein Diagrammtyp, der zwei Measures abträgt",
+          "correct": false,
+          "rationale": "Das leistet ein Punktdiagramm (scatter plot); eine Hierarchie ist kein Diagramm."
+        },
+        {
+          "text": "Eine Hierarchie ist eine Folge von Ebenen in einer Dimension, mit der Nutzende nach oben oder unten navigieren können",
+          "correct": true,
+          "rationale": "Das ist die Definition."
+        },
+        {
+          "text": "Eine Hierarchie ist ein numerischer Wert, der addiert oder gemittelt wird",
+          "correct": false,
+          "rationale": "Das beschreibt ein Measure."
+        },
+        {
+          "text": "Eine Hierarchie ist die Verbindung zwischen einer Faktentabelle und einer Dimensionstabelle",
+          "correct": false,
+          "rationale": "Das ist eine Beziehung."
+        }
+      ],
+      "explanation": "Eine Hierarchie liefert Ebenen zum Aufschlüsseln, etwa Jahr, Monat und Tag."
+    }
+  },
+  {
+    "english": {
+      "id": "4.3-044",
+      "groupId": "4.3",
+      "kind": "multi",
+      "objectives": [
+        "4.3.2"
+      ],
+      "stem": "Which three statements about Direct Lake mode are true? Each correct answer presents part of the solution. (Select THREE.)",
+      "select": 3,
+      "options": [
+        {
+          "text": "It gives in-memory performance without copying the data into the model",
+          "correct": true,
+          "rationale": "The data isn't copied into the model."
+        },
+        {
+          "text": "It loads Delta tables from OneLake directly into memory",
+          "correct": true,
+          "rationale": "That is how the course describes it."
+        },
+        {
+          "text": "It can be used only in the Power BI phone app",
+          "correct": false,
+          "rationale": "Direct Lake is a storage mode for models, not a phone app feature."
+        },
+        {
+          "text": "It works only for data held in Azure Files shares",
+          "correct": false,
+          "rationale": "It's for data in OneLake Delta tables."
+        },
+        {
+          "text": "It copies all the data into an in-memory columnar store called VertiPaq",
+          "correct": false,
+          "rationale": "That describes Import mode."
+        },
+        {
+          "text": "A lightweight refresh called framing points the model at the latest data",
+          "correct": true,
+          "rationale": "Framing is how it picks up new data."
+        }
+      ],
+      "explanation": "Direct Lake reads Delta tables in OneLake straight into memory; Import copies data into VertiPaq.",
+      "services": [
+        "onelake",
+        "power-bi"
+      ]
+    },
+    "german": {
+      "id": "4.3-044",
+      "groupId": "4.3",
+      "kind": "multi",
+      "objectives": [
+        "4.3.2"
+      ],
+      "stem": "Welche drei Aussagen über den Direct Lake-Modus sind richtig? Jede richtige Antwort ist ein Teil der Lösung. (Wähle DREI aus.)",
+      "select": 3,
+      "options": [
+        {
+          "text": "Er liefert In-Memory-Leistung, ohne die Daten in das Modell zu kopieren",
+          "correct": true,
+          "rationale": "Die Daten werden nicht in das Modell kopiert."
+        },
+        {
+          "text": "Er lädt Delta-Tabellen aus OneLake direkt in den Arbeitsspeicher",
+          "correct": true,
+          "rationale": "So beschreibt der Kurs ihn."
+        },
+        {
+          "text": "Er lässt sich nur in der Power BI-Smartphone-App nutzen",
+          "correct": false,
+          "rationale": "Direct Lake ist ein Speichermodus für Modelle, keine Funktion der Smartphone-App."
+        },
+        {
+          "text": "Er funktioniert nur für Daten in Azure Files-Freigaben",
+          "correct": false,
+          "rationale": "Er ist für Daten in Delta-Tabellen in OneLake gedacht."
+        },
+        {
+          "text": "Er kopiert alle Daten in einen spaltenorientierten In-Memory-Speicher namens VertiPaq",
+          "correct": false,
+          "rationale": "Das beschreibt den Importmodus."
+        },
+        {
+          "text": "Eine leichtgewichtige Aktualisierung namens Framing verweist das Modell auf die neuesten Daten",
+          "correct": true,
+          "rationale": "Mit dem Framing nimmt er neue Daten auf."
+        }
+      ],
+      "explanation": "Direct Lake liest Delta-Tabellen in OneLake direkt in den Arbeitsspeicher; der Import kopiert Daten in VertiPaq.",
+      "services": [
+        "onelake",
+        "power-bi"
+      ]
+    }
+  },
+  {
+    "english": {
+      "id": "4.3-045",
+      "groupId": "4.3",
+      "kind": "multi",
+      "objectives": [
+        "4.3.1"
+      ],
+      "stem": "Which three components are the typical Power BI workflow stages: build, publish and share, and consume? Each correct answer presents part of the solution. (Select THREE.)",
+      "select": 3,
+      "options": [
+        {
+          "text": "Fabric Activator",
+          "correct": false,
+          "rationale": "It triggers actions on streaming data and isn't a Power BI stage."
+        },
+        {
+          "text": "A Fabric eventstream",
+          "correct": false,
+          "rationale": "It ingests streaming data and isn't a Power BI stage."
+        },
+        {
+          "text": "Azure Event Hubs",
+          "correct": false,
+          "rationale": "It ingests events and isn't a Power BI stage."
+        },
+        {
+          "text": "Power BI Desktop",
+          "correct": true,
+          "rationale": "Used to build the model and reports."
+        },
+        {
+          "text": "The Power BI phone app",
+          "correct": true,
+          "rationale": "Used to consume reports on a mobile device."
+        },
+        {
+          "text": "The Power BI service",
+          "correct": true,
+          "rationale": "Used to publish, refresh, share and view."
+        }
+      ],
+      "explanation": "Build in Desktop, publish and share in the service, consume in a browser or on the phone app.",
+      "services": [
+        "power-bi"
+      ]
+    },
+    "german": {
+      "id": "4.3-045",
+      "groupId": "4.3",
+      "kind": "multi",
+      "objectives": [
+        "4.3.1"
+      ],
+      "stem": "Welche drei Komponenten sind die typischen Stufen des Power BI-Workflows: Erstellen, Veröffentlichen und Teilen sowie Nutzen? Jede richtige Antwort ist ein Teil der Lösung. (Wähle DREI aus.)",
+      "select": 3,
+      "options": [
+        {
+          "text": "Fabric Activator",
+          "correct": false,
+          "rationale": "Er löst Aktionen auf Streamingdaten aus und ist keine Power BI-Stufe."
+        },
+        {
+          "text": "Ein Fabric-Eventstream",
+          "correct": false,
+          "rationale": "Er nimmt Streamingdaten auf und ist keine Power BI-Stufe."
+        },
+        {
+          "text": "Azure Event Hubs",
+          "correct": false,
+          "rationale": "Es nimmt Ereignisse auf und ist keine Power BI-Stufe."
+        },
+        {
+          "text": "Power BI Desktop",
+          "correct": true,
+          "rationale": "Dient zum Erstellen des Modells und der Berichte."
+        },
+        {
+          "text": "Die Power BI-Smartphone-App",
+          "correct": true,
+          "rationale": "Dient zum Nutzen von Berichten auf einem Mobilgerät."
+        },
+        {
+          "text": "Der Power BI-Dienst",
+          "correct": true,
+          "rationale": "Dient zum Veröffentlichen, Aktualisieren, Teilen und Ansehen."
+        }
+      ],
+      "explanation": "In Desktop erstellen, im Dienst veröffentlichen und teilen, im Browser oder in der Smartphone-App nutzen.",
+      "services": [
+        "power-bi"
+      ]
+    }
+  }
+]

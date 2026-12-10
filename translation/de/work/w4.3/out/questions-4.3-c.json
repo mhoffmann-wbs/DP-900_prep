@@ -1,0 +1,691 @@
+[
+  {
+    "stem": "Welche zwei Aussagen über ein Power BI-Semantikmodell (semantic model) sind richtig? Jede richtige Antwort ist ein Teil der Lösung. (Wähle ZWEI aus.)",
+    "options": [
+      {
+        "text": "Es muss für jede Berichtsseite von Grund auf neu aufgebaut werden",
+        "rationale": "Modelle lassen sich für mehrere Berichte gemeinsam nutzen und müssen nicht pro Seite neu aufgebaut werden."
+      },
+      {
+        "text": "Es kann nur eine einzige Tabelle enthalten",
+        "rationale": "Ein Modell besteht aus miteinander verknüpften Tabellen."
+      },
+      {
+        "text": "Es kann in Microsoft Fabric von mehreren Berichten gemeinsam genutzt werden",
+        "rationale": "Laut Kurs kann ein Semantikmodell von mehreren Berichten gemeinsam genutzt werden."
+      },
+      {
+        "text": "Es ordnet verknüpfte Tabellen so, dass sich die Daten analysieren lassen, und definiert Measures und Hierarchien",
+        "rationale": "Genau das legt das Modell fest."
+      },
+      {
+        "text": "Es ist dasselbe wie ein Echtzeitdashboard (Real-Time Dashboard)",
+        "rationale": "Ein Dashboard zeigt Daten an; ein Semantikmodell strukturiert sie."
+      }
+    ],
+    "explanation": "Ein Semantikmodell besteht aus verknüpften Tabellen plus den Measures und Hierarchien für die Analyse.",
+    "id": "4.3-046",
+    "srcHash": "1d28fc71"
+  },
+  {
+    "stem": "Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“.",
+    "statements": [
+      {
+        "text": "Power BI Desktop ist eine Windows-Anwendung.",
+        "rationale": "So beschreibt der Kurs es."
+      },
+      {
+        "text": "Power BI Desktop ist ein Cloud-Dienst, in dem die Aktualisierung von Berichten geplant wird.",
+        "rationale": "Die geplante Aktualisierung gehört zum Power BI-Dienst."
+      },
+      {
+        "text": "Die Power BI-Smartphone-App dient zum Nutzen von Berichten und Dashboards.",
+        "rationale": "Die Smartphone-App ist zum Ansehen da."
+      }
+    ],
+    "explanation": "Desktop erstellt; der Dienst veröffentlicht und aktualisiert; die Smartphone-App dient zum Nutzen der Berichte.",
+    "id": "4.3-047",
+    "srcHash": "3d122f50"
+  },
+  {
+    "stem": "Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“.",
+    "statements": [
+      {
+        "text": "Der Power BI-Dienst kann die Aktualisierung der Daten hinter veröffentlichten Berichten planen.",
+        "rationale": "Eine Funktion des Dienstes."
+      },
+      {
+        "text": "Der Power BI-Dienst kann zusammengehörige Berichte zu Dashboards und Apps bündeln.",
+        "rationale": "Eine Funktion des Dienstes."
+      },
+      {
+        "text": "Das Bearbeiten eines Berichts im Dienst bietet alles, was Power BI Desktop bietet.",
+        "rationale": "Das Bearbeiten im Dienst ist im Vergleich zu Desktop begrenzt."
+      }
+    ],
+    "explanation": "Der Dienst teilt und aktualisiert; er erlaubt einfache Änderungen, doch Desktop ist das vollständige Werkzeug zum Erstellen.",
+    "id": "4.3-048",
+    "srcHash": "6da791ed"
+  },
+  {
+    "stem": "Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“.",
+    "statements": [
+      {
+        "text": "Ein Measure ist ein numerischer Wert, den man analysieren möchte, etwa der Umsatz.",
+        "rationale": "Das ist die Definition."
+      },
+      {
+        "text": "Eine Dimension ist etwas, wonach man Measures gruppiert oder filtert, etwa die Station.",
+        "rationale": "Das ist die Definition."
+      },
+      {
+        "text": "Eine Faktentabelle enthält beschreibende Attribute mit einem eindeutigen Schlüssel in jeder Zeile.",
+        "rationale": "Das beschreibt eine Dimensionstabelle; eine Faktentabelle erfasst Ereignisse und ihre Zahlen."
+      }
+    ],
+    "explanation": "Measures werden analysiert, Dimensionen teilen sie auf, Faktentabellen enthalten Ereignisse.",
+    "id": "4.3-049",
+    "srcHash": "83e64361"
+  },
+  {
+    "stem": "Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“.",
+    "statements": [
+      {
+        "text": "Eine Faktentabelle, die mit Dimensionstabellen verknüpft ist, bildet ein Sternschema.",
+        "rationale": "Die Fakten liegen in der Mitte, die Dimensionen darum herum."
+      },
+      {
+        "text": "Eine Produktdimension, die mit einer weiteren Kategorietabelle verknüpft ist, ergibt ein Schneeflockenschema.",
+        "rationale": "Dimensionen, die mit zusätzlichen Detailtabellen verknüpft sind, ergeben ein Schneeflockenschema."
+      },
+      {
+        "text": "Ein Sternschema enthält Dimensionstabellen, aber keine Faktentabelle.",
+        "rationale": "Jedes Sternschema hat eine Faktentabelle in der Mitte."
+      }
+    ],
+    "explanation": "Stern- und Schneeflockenschema sind Tabellenanordnungen für Modelle.",
+    "id": "4.3-050",
+    "srcHash": "2492c110"
+  },
+  {
+    "stem": "Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“.",
+    "statements": [
+      {
+        "text": "Tag, Monat und Jahr in der Zeitdimension können eine Hierarchie bilden.",
+        "rationale": "Das ist ein Beispiel aus dem Kurs."
+      },
+      {
+        "text": "Eine Hierarchie ist eine Art von Visual.",
+        "rationale": "Sie besteht aus mehreren Ebenen innerhalb einer Dimension."
+      },
+      {
+        "text": "Beziehungen zwischen Tabellen werden in Power BI Desktop in der Modellansicht angelegt.",
+        "rationale": "Dort werden Fakten- und Dimensionstabellen verbunden."
+      }
+    ],
+    "explanation": "Hierarchien und Beziehungen sind Funktionen der Modellierung, keine Diagramme.",
+    "id": "4.3-051",
+    "srcHash": "69054f7b"
+  },
+  {
+    "stem": "Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“.",
+    "statements": [
+      {
+        "text": "Ein Punktdiagramm (scatter plot) zeigt die Beziehung zwischen zwei numerischen Measures.",
+        "rationale": "Dafür eignet es sich am besten."
+      },
+      {
+        "text": "Ein Kreisdiagramm (pie chart) ist die beste Wahl, um einen Verlauf über die Zeit zu zeigen.",
+        "rationale": "Ein Liniendiagramm (line chart) zeigt Verläufe; ein Kreisdiagramm zeigt Anteile an einer Gesamtsumme."
+      },
+      {
+        "text": "Eine Karte (map) zeigt Werte für Orte oder geografische Gebiete.",
+        "rationale": "Dafür ist sie da."
+      }
+    ],
+    "explanation": "Wähle das Diagramm passend zur Frage.",
+    "id": "4.3-052",
+    "srcHash": "dfb9a7cb"
+  },
+  {
+    "stem": "Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“.",
+    "statements": [
+      {
+        "text": "Der Importmodus legt Daten in einem spaltenorientierten Speicher im Arbeitsspeicher ab, der VertiPaq heißt.",
+        "rationale": "Beim Import werden die Daten in den Speicher des Modells kopiert."
+      },
+      {
+        "text": "Der Direct Lake-Modus kopiert alle Daten in das Semantikmodell (semantic model).",
+        "rationale": "Er lädt Delta-Tabellen aus OneLake in den Arbeitsspeicher, ohne die Daten in das Modell zu kopieren."
+      },
+      {
+        "text": "Framing ist eine leichte Aktualisierung, die ein Direct Lake-Modell auf die neuesten Daten ausrichtet.",
+        "rationale": "So sieht ein Direct Lake-Modell neue Daten."
+      }
+    ],
+    "explanation": "Import kopiert; Direct Lake lädt aus OneLake.",
+    "id": "4.3-053",
+    "srcHash": "f9d06882"
+  },
+  {
+    "stem": "Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“.",
+    "statements": [
+      {
+        "text": "Das Q&A-Visual wird im Februar 2027 eingestellt.",
+        "rationale": "Das sagt der Kurs."
+      },
+      {
+        "text": "Copilot ist der empfohlene Ersatz für das Q&A-Visual.",
+        "rationale": "Der Kurs nennt Copilot als Ersatz."
+      },
+      {
+        "text": "Die benutzerdefinierte Smart Narrative erfordert eine Copilot-Lizenz.",
+        "rationale": "Laut Kurs ist die benutzerdefinierte Smart Narrative ohne Lizenz verfügbar."
+      }
+    ],
+    "explanation": "Q&A wird eingestellt; die benutzerdefinierte Smart Narrative braucht keine Copilot-Lizenz, der Copilot-Modus des Visuals „Narrative“ aber schon.",
+    "id": "4.3-054",
+    "srcHash": "41139db2"
+  },
+  {
+    "stem": "Vervollständige den Satz.",
+    "template": "Mei Lin erstellt Berichte mit {{1}}, einer Windows-Anwendung. Zum Veröffentlichen dient: {{2}}. Dort können Nutzende die Berichte im Browser ansehen. Führungskräfte lesen sie unterwegs mit {{3}}.",
+    "blanks": [
+      {
+        "options": [
+          "Power BI Desktop",
+          "Power BI-Smartphone-App",
+          "Azure Event Hubs"
+        ]
+      },
+      {
+        "options": [
+          "Power BI-Dienst",
+          "Power BI Desktop",
+          "Fabric Eventhouse"
+        ]
+      },
+      {
+        "options": [
+          "Power BI-Smartphone-App",
+          "Power BI Desktop",
+          "Fabric Eventstream"
+        ]
+      }
+    ],
+    "explanation": "Erstellen in Desktop, veröffentlichen im Dienst, nutzen im Browser oder in der Smartphone-App.",
+    "id": "4.3-055",
+    "srcHash": "b5f9d385"
+  },
+  {
+    "stem": "Vervollständige den Satz.",
+    "template": "In „Gesamtumsatz nach Mitgliedschaftsplan“ ist der Umsatz {{1}} und der Plan {{2}}. Eine Tabelle, die jede Fahrt mit ihren Zahlen erfasst, ist {{3}}.",
+    "blanks": [
+      {
+        "options": [
+          "ein Measure",
+          "eine Dimension",
+          "eine Hierarchie"
+        ]
+      },
+      {
+        "options": [
+          "eine Dimension",
+          "ein Measure",
+          "eine Beziehung"
+        ]
+      },
+      {
+        "options": [
+          "eine Faktentabelle",
+          "eine Dimensionstabelle",
+          "eine Zeitdimension"
+        ]
+      }
+    ],
+    "explanation": "Der Umsatz wird analysiert (Measure); der Plan gruppiert ihn (Dimension); Fahrten mit Zahlen bilden eine Faktentabelle.",
+    "id": "4.3-056",
+    "srcHash": "74d37c0e"
+  },
+  {
+    "stem": "Vervollständige den Satz.",
+    "template": "Eine Faktentabelle, die mit Dimensionstabellen verknüpft ist, bildet {{1}}. Sind die Dimensionen mit weiteren Detailtabellen verknüpft, entsteht {{2}}. Tage, die zu Monaten und Jahren gruppiert werden, bilden {{3}}.",
+    "blanks": [
+      {
+        "options": [
+          "ein Sternschema",
+          "ein Schneeflockenschema",
+          "eine flache Tabelle"
+        ]
+      },
+      {
+        "options": [
+          "ein Schneeflockenschema",
+          "ein Sternschema",
+          "ein normalisiertes Schema"
+        ]
+      },
+      {
+        "options": [
+          "eine Hierarchie",
+          "ein Measure",
+          "eine Karte (card)"
+        ]
+      }
+    ],
+    "explanation": "Stern: Fakten plus Dimensionen. Schneeflocke: Dimensionen mit zusätzlichen Detailtabellen. Hierarchie: Ebenen für den Drilldown.",
+    "id": "4.3-057",
+    "srcHash": "3758fa99"
+  },
+  {
+    "stem": "Vervollständige den Satz.",
+    "template": "Um einen Zusammenhang zwischen Fahrstrecke und Fahrdauer zu erkennen, nutzt Mei Lin {{1}}. Für Fahrten pro Bezirk auf einem Stadtplan dient {{2}}. Für eine einzelne Umsatzsumme dient {{3}}.",
+    "blanks": [
+      {
+        "options": [
+          "ein Punktdiagramm (scatter plot)",
+          "ein Kreisdiagramm (pie chart)",
+          "ein Liniendiagramm (line chart)"
+        ]
+      },
+      {
+        "options": [
+          "eine Karte (map)",
+          "eine Tabelle (table)",
+          "eine Karte (card)"
+        ]
+      },
+      {
+        "options": [
+          "eine Karte (card)",
+          "eine Karte (map)",
+          "ein Punktdiagramm (scatter plot)"
+        ]
+      }
+    ],
+    "explanation": "Zwei Measures: Punktdiagramm. Orte: Karte (map). Eine wichtige Zahl: Karte (card).",
+    "id": "4.3-058",
+    "srcHash": "b29a2d9b"
+  },
+  {
+    "stem": "Vervollständige den Satz.",
+    "template": "Der Modus {{1}} kopiert Daten in einen spaltenorientierten Speicher im Arbeitsspeicher. Der Modus {{2}} lädt Delta-Tabellen aus OneLake in den Arbeitsspeicher, ohne sie in das Modell zu kopieren. Die leichte Aktualisierung, die ihn auf die neuesten Daten ausrichtet, heißt {{3}}.",
+    "blanks": [
+      {
+        "options": [
+          "Import",
+          "Direct Lake",
+          "Schneeflockenschema"
+        ]
+      },
+      {
+        "options": [
+          "Direct Lake",
+          "Import",
+          "Sternschema"
+        ]
+      },
+      {
+        "options": [
+          "Framing",
+          "Drilldown",
+          "Zerlegung"
+        ]
+      }
+    ],
+    "explanation": "Import kopiert; Direct Lake liest aus OneLake; Framing aktualisiert den Verweis.",
+    "id": "4.3-059",
+    "srcHash": "ae52bec9"
+  },
+  {
+    "stem": "Vervollständige den Satz.",
+    "template": "Das Visual {{1}} zeigt, welche Faktoren eine Metrik am stärksten beeinflussen, {{2}} erlaubt den Drilldown über mehrere Dimensionen, und {{3}} kann einen Bericht in natürlicher Sprache zusammenfassen.",
+    "blanks": [
+      {
+        "options": [
+          "„Wichtige Einflussfaktoren“ (key influencers)",
+          "Karte (card)",
+          "Karte (map)"
+        ]
+      },
+      {
+        "options": [
+          "der Analysebaum (decomposition tree)",
+          "das Punktdiagramm (scatter plot)",
+          "die Tabelle (table)"
+        ]
+      },
+      {
+        "options": [
+          "Copilot in Power BI",
+          "Azure Event Hubs",
+          "Activator"
+        ]
+      }
+    ],
+    "explanation": "Das sind die KI-Funktionen, die der Kurs für Power BI nennt.",
+    "id": "4.3-060",
+    "srcHash": "779b336b"
+  },
+  {
+    "stem": "Ordne jeder Brightspoke-Frage das Power BI-Visual zu, das am besten passt.",
+    "pairs": [
+      {
+        "target": "Wie hat sich die Zahl der Fahrten pro Tag im September verändert?",
+        "value": "Liniendiagramm (line chart)"
+      },
+      {
+        "target": "Wie unterscheiden sich die Fahrten zwischen den Stationen?",
+        "value": "Balken- oder Säulendiagramm (bar or column chart)"
+      },
+      {
+        "target": "Welchen Anteil am Umsatz bringt jeder Plan?",
+        "value": "Kreisdiagramm (pie chart)"
+      },
+      {
+        "target": "Gehen größere Strecken mit längeren Fahrzeiten einher?",
+        "value": "Punktdiagramm (scatter plot)"
+      },
+      {
+        "target": "Wo werden die meisten Fahrten gestartet?",
+        "value": "Karte (map)"
+      }
+    ],
+    "distractors": [
+      "Karte (card)"
+    ],
+    "explanation": "Jede Frage passt zu dem Visual, das dafür gebaut ist: Verlauf, Vergleich, Anteil, Zusammenhang und Ort. Eine Karte (card) zeigt eine einzelne Zahl, nach der hier keine Frage fragt.",
+    "id": "4.3-061",
+    "srcHash": "6d1f67d4"
+  },
+  {
+    "stem": "Ordne jedem Power BI-Werkzeug die Aufgabe zu, für die es dient.",
+    "pairs": [
+      {
+        "target": "Daten importieren sowie Modell und Bericht erstellen",
+        "value": "Power BI Desktop"
+      },
+      {
+        "target": "Berichte veröffentlichen und Datenaktualisierungen planen",
+        "value": "Power BI-Dienst"
+      },
+      {
+        "target": "Dashboards auf einem Mobilgerät lesen",
+        "value": "Power BI-Smartphone-App"
+      }
+    ],
+    "distractors": [
+      "Fabric Activator"
+    ],
+    "explanation": "Erstellen in Desktop, veröffentlichen und aktualisieren im Dienst, nutzen in der Smartphone-App. Activator ist ein Element von Real-Time Intelligence.",
+    "id": "4.3-062",
+    "srcHash": "8c034a8f"
+  },
+  {
+    "stem": "Ordne jedem Begriff seine Beschreibung zu.",
+    "pairs": [
+      {
+        "target": "Measure",
+        "value": "Ein numerischer Wert, den man analysiert, etwa der Umsatz"
+      },
+      {
+        "target": "Dimension",
+        "value": "Eine Entität, nach der man die Zahlen gruppiert oder filtert, etwa die Station"
+      },
+      {
+        "target": "Faktentabelle",
+        "value": "Eine Zeile pro erfasstem Ereignis, etwa einer Fahrt, mit den zugehörigen Zahlen"
+      },
+      {
+        "target": "Hierarchie",
+        "value": "Eine Folge von Ebenen, mit denen man von Jahr über Monat zu Tag per Drilldown wechselt"
+      },
+      {
+        "target": "Beziehung",
+        "value": "Eine Verbindung zwischen zwei Tabellen über passende Schlüssel"
+      }
+    ],
+    "distractors": [
+      "Ein Diagramm, das zwei Measures gegeneinander aufträgt"
+    ],
+    "explanation": "Die fünf Begriffe sind die Bausteine eines Datenmodells. Die Beschreibung des Punktdiagramms (scatter plot) gehört zu einem Visual, nicht zur Modellierung.",
+    "id": "4.3-063",
+    "srcHash": "879528e5"
+  },
+  {
+    "stem": "Ordne jeder KI-Funktion von Power BI zu, was sie leistet.",
+    "pairs": [
+      {
+        "target": "„Wichtige Einflussfaktoren“ (key influencers)",
+        "value": "Zeigt, welche Faktoren eine gewählte Metrik am stärksten beeinflussen"
+      },
+      {
+        "target": "Analysebaum (decomposition tree)",
+        "value": "Zeigt per Drilldown über mehrere Dimensionen, was zu einem Wert beiträgt"
+      },
+      {
+        "target": "Smart Narrative",
+        "value": "Erzeugt eine Textzusammenfassung, die sich mit den Daten aktualisiert"
+      },
+      {
+        "target": "Copilot in Power BI",
+        "value": "Schreibt DAX aus einer Beschreibung in natürlicher Sprache"
+      }
+    ],
+    "distractors": [
+      "Lässt Nutzende eine Frage eingeben und liefert dazu ein Visual; wird im Februar 2027 eingestellt"
+    ],
+    "explanation": "Jede Funktion hat eine eigene Aufgabe. Die letzte Beschreibung gehört zum Q&A-Visual, das eingestellt wird und zu keiner der vier passt.",
+    "id": "4.3-064",
+    "srcHash": "f3a0f951"
+  },
+  {
+    "stem": "Ordne jedem Teil des Brightspoke-Modells seine Rolle zu.",
+    "pairs": [
+      {
+        "target": "Die Spalte mit dem Fahrtbetrag",
+        "value": "Measure"
+      },
+      {
+        "target": "Die Spalte mit dem Bezirk der Station",
+        "value": "Dimensionsattribut"
+      },
+      {
+        "target": "Die Ebenen Jahr, Monat und Tag in der Datumstabelle",
+        "value": "Hierarchie"
+      },
+      {
+        "target": "Ein Schlüssel in der Fahrttabelle, der zu einem Schlüssel in der Stationstabelle passt",
+        "value": "Beziehung"
+      }
+    ],
+    "distractors": [
+      "Speichermodus"
+    ],
+    "explanation": "Der Betrag wird analysiert, der Bezirk gruppiert, die Datumsebenen ermöglichen den Drilldown, und passende Schlüssel verbinden die Tabellen. Der Speichermodus legt fest, wie das Modell an seine Daten kommt.",
+    "id": "4.3-065",
+    "srcHash": "90d16029"
+  },
+  {
+    "stem": "Bringe den typischen Ablauf in Power BI in die richtige Reihenfolge.",
+    "steps": [
+      "Daten importieren und das Datenmodell in Power BI Desktop erstellen",
+      "Die interaktiven Visuals des Berichts in Desktop erstellen",
+      "Den Bericht im Power BI-Dienst veröffentlichen",
+      "Nutzende öffnen den Bericht im Browser oder in der Smartphone-App"
+    ],
+    "distractors": [
+      "Power BI Desktop auf dem Smartphone installieren"
+    ],
+    "explanation": "Erstellen, veröffentlichen und teilen, dann nutzen. Desktop ist eine Windows-Anwendung und wird nicht auf dem Smartphone installiert.",
+    "id": "4.3-066",
+    "srcHash": "182da82c"
+  },
+  {
+    "stem": "Der Berichtsweg bei Brightspoke beginnt mit Daten im Warehouse. Bringe diese Schritte in die richtige Reihenfolge.",
+    "steps": [
+      "Tomás Herreras nächtlicher Batch lädt zusammengefasste Fahrten in das Sternschema",
+      "Mei Lin verknüpft die Tabellen und definiert Measures im Modell",
+      "Mei Lin erstellt die Visuals in Power BI Desktop",
+      "Der Bericht wird im Power BI-Dienst veröffentlicht"
+    ],
+    "explanation": "Erst die Daten, dann das Modell, die Visuals und zuletzt das Veröffentlichen.",
+    "id": "4.3-067",
+    "srcHash": "d17a5c2c"
+  },
+  {
+    "stem": "Bringe die Ebenen einer Datumshierarchie von der höchsten zur niedrigsten Ebene in die richtige Reihenfolge.",
+    "steps": [
+      "Jahr",
+      "Monat",
+      "Tag"
+    ],
+    "explanation": "Mit einer Hierarchie können Betrachtende per Drilldown von Jahren zu Monaten und Tagen wechseln.",
+    "id": "4.3-068",
+    "srcHash": "702c8a0f"
+  },
+  {
+    "stem": "Die Visualisierung ist der letzte Schritt einer Business-Intelligence-Lösung. Bringe diese Phasen in die richtige Reihenfolge.",
+    "steps": [
+      "Daten werden erfasst",
+      "Daten werden bereinigt",
+      "Daten werden gespeichert",
+      "Daten werden in Power BI visualisiert"
+    ],
+    "explanation": "Laut Kurs folgt die Visualisierung auf das Erfassen, Bereinigen und Speichern der Daten.",
+    "id": "4.3-069",
+    "srcHash": "f16e1fce"
+  },
+  {
+    "scenario": [
+      {
+        "heading": "Überblick",
+        "body": "Brightspoke berichtet jeden Monat an den Stadtrat. Mei Lin, Datenanalyst bei Brightspoke, erstellt die Berichte mit Power BI."
+      },
+      {
+        "heading": "Bestehende Umgebung",
+        "body": "Die Fahrtdaten liegen in einem Sternschema in einem Fabric Warehouse, das auf OneLake basiert. Die Fahrttabelle hat eine Zeile pro Fahrt mit Betrag, Dauer und Strecke. Verknüpfte Tabellen beschreiben Station, Kunde und Datum."
+      },
+      {
+        "heading": "Anforderungen",
+        "body": "Der Stadtrat möchte sehen, wie sich der Umsatz im Monat verändert hat, die Fahrten pro Bezirk auf einer Karte (map) und einen Drilldown vom Monat auf den Tag. Mei Lin arbeitet an einem Windows-Laptop. Führungskräfte wollen den Bericht auf dem Smartphone lesen."
+      }
+    ],
+    "parts": [
+      {
+        "stem": "Welches Visual sollte der Bericht verwenden, um zu zeigen, wie sich der Umsatz an jedem Tag des Monats verändert hat?",
+        "options": [
+          {
+            "text": "Kreisdiagramm (pie chart), das den Anteil jeder Kategorie an einer Gesamtsumme zeigt",
+            "rationale": "Ein Kreisdiagramm zeigt Anteile an einer Gesamtsumme, keine Veränderung über Tage."
+          },
+          {
+            "text": "Karte (card), die eine einzelne Zahl zeigt",
+            "rationale": "Eine Karte (card) zeigt nur eine einzelne Zahl."
+          },
+          {
+            "text": "Liniendiagramm (line chart), das einen Verlauf über die Zeit zeigt",
+            "rationale": "Ein Liniendiagramm zeigt einen Verlauf über die Zeit."
+          },
+          {
+            "text": "Karte (map), die Orte zeigt",
+            "rationale": "Verlangt ist die Zeit, keine Geografie."
+          }
+        ],
+        "explanation": "Eine Veränderung über die Zeit ist ein Fall für ein Liniendiagramm."
+      },
+      {
+        "stem": "Welches Visual sollte die Zahl der in jedem Bezirk gestarteten Fahrten auf einem Stadtplan zeigen?",
+        "options": [
+          {
+            "text": "Liniendiagramm (line chart), das den Verlauf über die Zeit zeigt",
+            "rationale": "Ein Liniendiagramm dient für Verläufe über die Zeit."
+          },
+          {
+            "text": "Punktdiagramm (scatter plot), das zwei Measures in Beziehung setzt",
+            "rationale": "Ein Punktdiagramm setzt zwei Measures in Beziehung; es zeigt keine Bezirke auf einem Stadtplan."
+          },
+          {
+            "text": "Karte (card), die eine einzelne Zahl zeigt",
+            "rationale": "Eine Karte (card) zeigt eine einzelne Zahl."
+          },
+          {
+            "text": "Karte (map), die Werte an Orten abträgt",
+            "rationale": "Eine Karte (map) zeigt Werte für Orte oder geografische Gebiete."
+          }
+        ],
+        "explanation": "Orte verlangen eine Karte (map)."
+      },
+      {
+        "stem": "Wo sollte Mei Lin das Modell und den Bericht erstellen?",
+        "options": [
+          {
+            "text": "Power BI Desktop",
+            "rationale": "Es ist die Windows-Anwendung zum Importieren von Daten, Modellieren und Erstellen von Berichten."
+          },
+          {
+            "text": "Power BI-Smartphone-App",
+            "rationale": "Die Smartphone-App dient zum Nutzen von Berichten."
+          },
+          {
+            "text": "Fabric Eventstream",
+            "rationale": "Ein Eventstream nimmt Streamingdaten auf und erstellt keine Berichte."
+          },
+          {
+            "text": "Fabric Activator",
+            "rationale": "Activator löst Warnungen aus und erstellt keine Berichte."
+          }
+        ],
+        "explanation": "In Desktop werden Berichte erstellt."
+      },
+      {
+        "stem": "Wähle für jede der folgenden Aussagen „Ja“, wenn die Aussage zutrifft. Wähle andernfalls „Nein“.",
+        "statements": [
+          {
+            "text": "Im Bericht „Umsatz nach Plan“ ist der Umsatz ein Measure und der Plan eine Dimension.",
+            "rationale": "Der Umsatz ist die analysierte Zahl; der Plan ist das, wonach sie gruppiert wird."
+          },
+          {
+            "text": "Die Fahrttabelle mit einer Zeile pro Fahrt und ihren Zahlen ist eine Dimensionstabelle.",
+            "rationale": "Sie ist eine Faktentabelle."
+          },
+          {
+            "text": "Die Fahrttabelle, die direkt mit der Datums-, Stations- und Kundentabelle verknüpft ist, bildet ein Sternschema.",
+            "rationale": "Eine Faktentabelle mit Dimensionen darum herum ist ein Sternschema."
+          }
+        ],
+        "explanation": "Die Fahrttabelle ist die Faktentabelle; Station, Kunde und Datum sind Dimensionen."
+      },
+      {
+        "stem": "Vervollständige den Satz.",
+        "template": "Der Stadtrat möchte mit dem Umsatz pro Monat beginnen und per Drilldown zu jedem Tag wechseln, wofür {{1}} in der Datumstabelle nötig ist. Daten in OneLake lassen sich im Modus {{2}} lesen, der das Kopieren der Daten vermeidet und mit {{3}} auf die neuesten Daten zeigt.",
+        "blanks": [
+          {
+            "options": [
+              "eine Hierarchie",
+              "ein Measure",
+              "ein Punktdiagramm (scatter plot)"
+            ]
+          },
+          {
+            "options": [
+              "Direct Lake",
+              "Import",
+              "Schneeflockenschema"
+            ]
+          },
+          {
+            "options": [
+              "Framing",
+              "VertiPaq",
+              "Drilldown"
+            ]
+          }
+        ],
+        "explanation": "Eine Hierarchie ermöglicht den Drilldown; Direct Lake nutzt Framing, um die neuesten Daten zu sehen."
+      }
+    ],
+    "id": "4.3-070",
+    "srcHash": "57cd1d54"
+  }
+]
