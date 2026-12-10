@@ -1,0 +1,118 @@
+[
+  {
+    "title": "Stationen am Hafen",
+    "prompt": "Das Betriebsteam von Brightspoke plant eine Sommerkampagne im Bezirk Harbourside.\n\nListe `name` und `capacity` jeder Station im Bezirk `Harbourside` auf, die größte Station zuerst.",
+    "hints": [
+      "Der Startcode listet alle Stationen auf. Eine WHERE-Klausel behält nur die gewünschten Zeilen.",
+      "Textwerte stehen in einfachen Anführungszeichen: `WHERE district = 'Harbourside'`.",
+      "Sortiere mit `ORDER BY capacity DESC`; DESC bedeutet: größte zuerst."
+    ],
+    "id": "2.1-e1",
+    "srcHash": "3b41ec52"
+  },
+  {
+    "title": "Wer startet an der Old Mill Lane?",
+    "prompt": "Fahrten speichern nur Nummern: `rider_id` und `start_station_id`. Die Namen stehen in den Tabellen `riders` und `stations`.\n\nListe `first_name` und `last_name` jedes Kunden auf, der eine Fahrt an der Station mit dem Namen `Old Mill Lane` gestartet hat. Zeige jeden Kunden nur einmal, sortiert nach Nachname.",
+    "hints": [
+      "Füge ein zweites JOIN zu `stations` hinzu, das `station_id` mit der `start_station_id` der Fahrt verknüpft.",
+      "Filtere mit WHERE nach dem Namen der Station. Ein Kunde mit mehreren Fahrten dort würde mehrfach erscheinen: `SELECT DISTINCT` entfernt Wiederholungen.",
+      "Schließe mit `ORDER BY r.last_name` ab."
+    ],
+    "id": "2.1-e2",
+    "srcHash": "b398f585"
+  },
+  {
+    "title": "Kunden ohne Fahrt",
+    "prompt": "Das Marketing möchte Kundinnen und Kunden zurückgewinnen, die sich angemeldet, aber nie eine Fahrt gemacht haben.\n\nListe `first_name` und `last_name` jedes Kunden ohne eine einzige Fahrt auf.",
+    "hints": [
+      "Ein innerer JOIN behält nur Kunden mit passender Fahrt, die gesuchten Kunden können also nie erscheinen.",
+      "Ein LEFT JOIN behält jeden Kunden. Wo keine passende Fahrt existiert, sind die Spalten der Fahrt NULL.",
+      "Behalte nur diese Zeilen: `WHERE d.ride_id IS NULL`. Beachte: Es heißt `IS NULL`, nicht `= NULL`."
+    ],
+    "id": "2.1-e3",
+    "srcHash": "175403fd"
+  },
+  {
+    "title": "Eine neue Station eröffnen",
+    "prompt": "Brightspoke eröffnet eine Station am Kanal. Füge sie der Tabelle `stations` hinzu:\n\n- `station_id`: 9\n- `name`: Canal Bridge\n- `district`: Millbrook\n- `capacity`: 15\n\nDie Prüfung vergleicht die gesamte Tabelle `stations` nach deiner SQL-Anweisung mit dem Sollzustand.",
+    "hints": [
+      "Die Werte stehen in den Klammern nach VALUES, in derselben Reihenfolge wie die Spaltenliste.",
+      "Zahlen schreibst du, wie sie sind; Text steht in einfachen Anführungszeichen.",
+      "`VALUES (9, 'Canal Bridge', 'Millbrook', 15)`"
+    ],
+    "id": "2.1-e4",
+    "srcHash": "7ab29ebc"
+  },
+  {
+    "title": "E-Bike 3 ist repariert",
+    "prompt": "Die Werkstatt hat E-Bike 3 repariert. Ändere seinen `status` in der Tabelle `bikes` auf `in service` und lass alle anderen E-Bikes unverändert.",
+    "hints": [
+      "Ohne WHERE-Klausel ändert UPDATE jede Zeile der Tabelle.",
+      "Ergänze `WHERE bike_id = 3`, damit sich nur dieses E-Bike ändert."
+    ],
+    "id": "2.1-e5",
+    "srcHash": "8ccded1e"
+  },
+  {
+    "title": "Vorsicht beim Löschen",
+    "prompt": "Die Reparaturen von E-Bike 3 wurden beim falschen E-Bike erfasst und müssen deshalb weg. Lösche alle Zeilen in `repairs` für E-Bike 3 und sonst nichts.\n\nDer Startcode löscht alle Reparaturen. Klicke zuerst auf „Prüfen“, um zu sehen, was ein DELETE ohne WHERE bewirkt, und korrigiere es dann.",
+    "hints": [
+      "DELETE löscht jede Zeile, die zu seiner WHERE-Klausel passt. Ohne WHERE-Klausel passt jede Zeile.",
+      "Ergänze `WHERE bike_id = 3`."
+    ],
+    "id": "2.1-e6",
+    "srcHash": "1c27885c"
+  },
+  {
+    "title": "Eine Tabelle für Helme",
+    "prompt": "Brightspoke beginnt, Helme zu verleihen. Erstelle eine Tabelle mit dem Namen `helmets` mit diesen Spalten, in dieser Reihenfolge:\n\n- `helmet_id`: eine ganze Zahl (`integer`), die der Primärschlüssel ist\n- `size`: Text mit bis zu 5 Zeichen (`varchar(5)`), der immer ausgefüllt sein muss\n- `bike_id`: ein `integer`, der auf das E-Bike verweist, an dem der Helm aufbewahrt wird, als Fremdschlüssel auf `bikes`\n\nDie Prüfung liest Spalten, Typen und Schlüssel der neuen Tabelle aus dem Katalog der Datenbank.",
+    "hints": [
+      "Jede Spalte besteht aus einem Namen und seinem Typ; Spalten werden durch Kommas getrennt.",
+      "`PRIMARY KEY` und `NOT NULL` stehen nach dem Typ der Spalte, für die sie gelten.",
+      "Ein Fremdschlüssel wird als `REFERENCES bikes (bike_id)` nach dem Typ der Spalte geschrieben."
+    ],
+    "id": "2.1-e7",
+    "srcHash": "75ecec58"
+  },
+  {
+    "title": "Kunden bekommen eine Telefonnummer",
+    "prompt": "Das Support-Team möchte Kundinnen und Kunden anrufen. Ändere die bestehende Tabelle `riders` so, dass sie eine neue Spalte `phone` vom Typ `varchar(20)` hat. Wer noch keine Nummer angegeben hat, bekommt keinen Wert; mache die Spalte also nicht zur Pflicht.",
+    "hints": [
+      "Die Struktur einer bereits bestehenden Tabelle zu ändern ist Aufgabe von ALTER TABLE, nicht von CREATE TABLE.",
+      "`ALTER TABLE riders ADD COLUMN …`, gefolgt von Name und Typ der Spalte."
+    ],
+    "id": "2.1-e8",
+    "srcHash": "3f609148"
+  },
+  {
+    "title": "Eine Ansicht der gefragten Stationen",
+    "prompt": "Mei Lin, Data Analyst bei Brightspoke, schreibt immer wieder dieselbe Abfrage, die Fahrten pro Startstation zählt. Speichere sie stattdessen als Ansicht.\n\nErstelle eine Ansicht mit dem Namen `station_starts` mit zwei Spalten: dem `name` der Station und `rides`, der Anzahl der Fahrten, die dort gestartet sind.\n\nDie Prüfung wählt alles aus deiner Ansicht aus und bestätigt, dass es eine Ansicht ist und keine Tabelle.",
+    "hints": [
+      "Der Startcode ist bereits die richtige Abfrage. Eine Ansicht ist eine gespeicherte Abfrage mit einem Namen.",
+      "Setze `CREATE VIEW station_starts AS` vor das SELECT."
+    ],
+    "id": "2.1-e9",
+    "srcHash": "3b481ec0"
+  },
+  {
+    "title": "Ein Index für Zahlungsarten",
+    "prompt": "Die Finanzabteilung sucht Zahlungen oft nach Zahlungsart heraus, zum Beispiel alle Zahlungen per Gutschein. Erstelle einen Index mit dem Namen `idx_payments_method` auf der Spalte `method` der Tabelle `payments`.\n\nDie Prüfung listet die Indizes auf `payments` nach deiner SQL-Anweisung auf.",
+    "hints": [
+      "Ein Index wird mit `CREATE INDEX` erstellt, gefolgt von seinem Namen.",
+      "Danach folgt `ON` mit der Tabelle und der Spalte in Klammern: `ON payments (method)`."
+    ],
+    "id": "2.1-e10",
+    "srcHash": "a0cec7db"
+  },
+  {
+    "title": "Bezirke bekommen eine eigene Tabelle",
+    "prompt": "Bezirksnamen werden für jede Station neu ausgeschrieben, ein Tippfehler könnte also einen Bezirk erzeugen, den es gar nicht gibt. Normalisiere sie in drei Schritten:\n\n1. Erstelle eine Tabelle `districts` mit einer Spalte `name` (`varchar(40)`) als Primärschlüssel.\n2. Fülle sie mit jedem Bezirk, der in `stations` vorkommt, jeweils einmal.\n3. Füge `stations` einen Fremdschlüssel hinzu, sodass die Spalte `district` zu einer Zeile in `districts` passen muss.\n\nDie Prüfung listet die Bezirke auf und zählt die Fremdschlüssel auf `stations`.",
+    "hints": [
+      "Ein INSERT kann seine Zeilen aus einem SELECT statt aus VALUES beziehen: `INSERT INTO districts (name) SELECT …`.",
+      "`SELECT DISTINCT district FROM stations` liefert jeden Bezirk einmal.",
+      "Der letzte Schritt ändert `stations`: `ALTER TABLE stations ADD FOREIGN KEY (district) REFERENCES districts (name);`"
+    ],
+    "id": "2.1-e11",
+    "srcHash": "9fbc6db7"
+  }
+]

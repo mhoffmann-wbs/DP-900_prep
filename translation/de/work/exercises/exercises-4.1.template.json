@@ -1,0 +1,45 @@
+[
+  {
+    "title": "Revenue by district from the star schema",
+    "prompt": "The warehouse keeps rides in a star schema: the fact table `fact_ride` holds the numbers, and dimension tables such as `dim_station` describe them.\n\nShow each `district` with its `revenue` (the sum of `amount` for rides that started there), highest revenue first.",
+    "hints": [
+      "Join the fact table to `dim_station` on `station_key = start_station_key` to get each ride's district.",
+      "Then `GROUP BY s.district` and add up `f.amount`.",
+      "Name the sum `AS revenue` and sort with `ORDER BY revenue DESC`."
+    ],
+    "id": "4.1-e1",
+    "srcHash": "b83137e9"
+  },
+  {
+    "title": "Which weekday is busiest?",
+    "prompt": "The `dim_date` dimension already knows each date's weekday, so the warehouse never has to work it out at query time.\n\nShow each `day_name` with the number of `rides` on that weekday, busiest first. Where two weekdays have the same number of rides, sort them by name.",
+    "hints": [
+      "Group by `d.day_name` and count the rows with `count(*) AS rides`.",
+      "ORDER BY takes several columns, separated by commas: the second one breaks ties in the first.",
+      "`ORDER BY rides DESC, d.day_name`"
+    ],
+    "id": "4.1-e2",
+    "srcHash": "59d490b7"
+  },
+  {
+    "title": "Load a new station into the warehouse",
+    "prompt": "Tomás Herrera, the data engineer, keeps the warehouse in step with the operational database. A new station has opened:\n\n1. Insert it into `stations`: `station_id` 9, `name` Canal Bridge, `district` Millbrook, `capacity` 15.\n2. Load it into the dimension table `dim_station` by copying it from `stations` with `INSERT … SELECT`, so the warehouse takes its data from the source system rather than from typed-in values.\n\nCheck lists `dim_station` after your SQL.",
+    "hints": [
+      "The starter does step 1. Step 2 is a second INSERT whose rows come from a SELECT.",
+      "`dim_station` has the columns `station_key`, `name` and `district`. The key takes the value of `station_id`.",
+      "`INSERT INTO dim_station (station_key, name, district) SELECT station_id, name, district FROM stations WHERE station_id = 9;`"
+    ],
+    "id": "4.1-e3",
+    "srcHash": "c4a89f7e"
+  },
+  {
+    "title": "Build a daily summary table",
+    "prompt": "Reports that run every morning shouldn't add up every ride again. Prepare the answer once, as its own table.\n\nCreate a table named `daily_revenue` from a query, with one row per date: `full_date`, the number of `rides` that day, and that day's `revenue` (the sum of `amount`). Use the star schema: `fact_ride` and `dim_date`.\n\nCheck selects everything from `daily_revenue`.",
+    "hints": [
+      "The starter already computes the right rows. The task is to store them as a table.",
+      "`CREATE TABLE daily_revenue AS` in front of a SELECT creates the table and fills it in one statement."
+    ],
+    "id": "4.1-e4",
+    "srcHash": "25339430"
+  }
+]

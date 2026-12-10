@@ -1,0 +1,230 @@
+[
+  {
+    "id": "2.1-e1",
+    "groupId": "2.1",
+    "objectives": [
+      "2.1.3"
+    ],
+    "title": "Stations by the harbour",
+    "prompt": "Brightspoke's operations team is planning a summer campaign in the Harbourside district.\n\nList the `name` and `capacity` of every station in the `Harbourside` district, biggest station first.",
+    "starter": "SELECT name, capacity\nFROM stations;\n",
+    "solution": "SELECT name, capacity\nFROM stations\nWHERE district = 'Harbourside'\nORDER BY capacity DESC;\n",
+    "hints": [
+      "The starter lists every station. A WHERE clause keeps only the rows you want.",
+      "Text values go in single quotes: `WHERE district = 'Harbourside'`.",
+      "Sort with `ORDER BY capacity DESC`; DESC means largest first."
+    ],
+    "check": {
+      "kind": "query",
+      "ordered": true
+    }
+  },
+  {
+    "id": "2.1-e2",
+    "groupId": "2.1",
+    "objectives": [
+      "2.1.1",
+      "2.1.3"
+    ],
+    "title": "Who starts at Old Mill Lane?",
+    "prompt": "Rides store only id numbers: `rider_id` and `start_station_id`. The names live in the `riders` and `stations` tables.\n\nList the `first_name` and `last_name` of every rider who has started a ride at the station named `Old Mill Lane`. Show each rider once, sorted by last name.",
+    "starter": "SELECT r.first_name, r.last_name\nFROM rides AS d\nJOIN riders AS r ON r.rider_id = d.rider_id;\n",
+    "solution": "SELECT DISTINCT r.first_name, r.last_name\nFROM rides AS d\nJOIN riders AS r ON r.rider_id = d.rider_id\nJOIN stations AS s ON s.station_id = d.start_station_id\nWHERE s.name = 'Old Mill Lane'\nORDER BY r.last_name;\n",
+    "hints": [
+      "Add a second JOIN, to `stations`, matching `station_id` with the ride's `start_station_id`.",
+      "Filter on the station's name with WHERE. A rider with several rides there would appear several times: `SELECT DISTINCT` removes repeats.",
+      "Finish with `ORDER BY r.last_name`."
+    ],
+    "check": {
+      "kind": "query",
+      "ordered": true
+    }
+  },
+  {
+    "id": "2.1-e3",
+    "groupId": "2.1",
+    "objectives": [
+      "2.1.1",
+      "2.1.3"
+    ],
+    "title": "Riders who never rode",
+    "prompt": "Marketing wants to win back riders who signed up but never took a ride.\n\nList the `first_name` and `last_name` of every rider with no rides at all.",
+    "starter": "SELECT r.first_name, r.last_name\nFROM riders AS r\nJOIN rides AS d ON d.rider_id = r.rider_id;\n",
+    "solution": "SELECT r.first_name, r.last_name\nFROM riders AS r\nLEFT JOIN rides AS d ON d.rider_id = r.rider_id\nWHERE d.ride_id IS NULL;\n",
+    "hints": [
+      "An inner JOIN only keeps riders who have a matching ride, so the riders you're looking for can never appear.",
+      "A LEFT JOIN keeps every rider. Where there is no matching ride, the ride's columns are NULL.",
+      "Keep only those rows: `WHERE d.ride_id IS NULL`. Note it's `IS NULL`, not `= NULL`."
+    ],
+    "check": {
+      "kind": "query",
+      "ordered": false
+    }
+  },
+  {
+    "id": "2.1-e4",
+    "groupId": "2.1",
+    "objectives": [
+      "2.1.3"
+    ],
+    "title": "Open a new station",
+    "prompt": "Brightspoke opens a station on the canal. Add it to the `stations` table:\n\n- `station_id`: 9\n- `name`: Canal Bridge\n- `district`: Millbrook\n- `capacity`: 15\n\nCheck compares the whole `stations` table after your SQL with what it should be.",
+    "starter": "INSERT INTO stations (station_id, name, district, capacity)\nVALUES ();\n",
+    "solution": "INSERT INTO stations (station_id, name, district, capacity)\nVALUES (9, 'Canal Bridge', 'Millbrook', 15);\n",
+    "hints": [
+      "The values go inside the brackets after VALUES, in the same order as the column list.",
+      "Numbers are written as they are; text goes in single quotes.",
+      "`VALUES (9, 'Canal Bridge', 'Millbrook', 15)`"
+    ],
+    "check": {
+      "kind": "change",
+      "query": "SELECT station_id, name, district, capacity FROM stations ORDER BY station_id",
+      "ordered": true
+    }
+  },
+  {
+    "id": "2.1-e5",
+    "groupId": "2.1",
+    "objectives": [
+      "2.1.3"
+    ],
+    "title": "Bike 3 is fixed",
+    "prompt": "The workshop has repaired bike 3. Change its `status` in the `bikes` table to `in service`, and leave every other bike as it is.",
+    "starter": "UPDATE bikes\nSET status = 'in service';\n",
+    "solution": "UPDATE bikes\nSET status = 'in service'\nWHERE bike_id = 3;\n",
+    "hints": [
+      "Without a WHERE clause, UPDATE changes every row in the table.",
+      "Add `WHERE bike_id = 3` so only that bike changes."
+    ],
+    "check": {
+      "kind": "change",
+      "query": "SELECT bike_id, status FROM bikes ORDER BY bike_id",
+      "ordered": true
+    }
+  },
+  {
+    "id": "2.1-e6",
+    "groupId": "2.1",
+    "objectives": [
+      "2.1.3"
+    ],
+    "title": "Delete with care",
+    "prompt": "Bike 3's repairs were logged against the wrong bike, so they must go. Delete every row in `repairs` for bike 3, and nothing else.\n\nThe starter deletes every repair. Run Check on it first to see what a DELETE without WHERE does, then fix it.",
+    "starter": "DELETE FROM repairs;\n",
+    "solution": "DELETE FROM repairs\nWHERE bike_id = 3;\n",
+    "hints": [
+      "DELETE removes every row that matches its WHERE clause. With no WHERE clause, every row matches.",
+      "Add `WHERE bike_id = 3`."
+    ],
+    "check": {
+      "kind": "change",
+      "query": "SELECT repair_id, bike_id FROM repairs ORDER BY repair_id",
+      "ordered": true
+    }
+  },
+  {
+    "id": "2.1-e7",
+    "groupId": "2.1",
+    "objectives": [
+      "2.1.1",
+      "2.1.3",
+      "2.1.4"
+    ],
+    "title": "A table for helmets",
+    "prompt": "Brightspoke starts lending helmets. Create a table named `helmets` with these columns, in this order:\n\n- `helmet_id`: a whole number (`integer`) that is the primary key\n- `size`: text of up to 5 characters (`varchar(5)`) that must always be filled in\n- `bike_id`: an `integer` that refers to the bike the helmet is stored on, as a foreign key to `bikes`\n\nCheck reads the new table's columns, types and keys from the database's catalog.",
+    "starter": "CREATE TABLE helmets (\n  helmet_id integer\n);\n",
+    "solution": "CREATE TABLE helmets (\n  helmet_id integer PRIMARY KEY,\n  size      varchar(5) NOT NULL,\n  bike_id   integer REFERENCES bikes (bike_id)\n);\n",
+    "hints": [
+      "Each column is a name followed by its type, and columns are separated by commas.",
+      "`PRIMARY KEY` and `NOT NULL` go after the type of the column they apply to.",
+      "A foreign key is written `REFERENCES bikes (bike_id)` after the column's type."
+    ],
+    "check": {
+      "kind": "change",
+      "query": "SELECT c.column_name, c.data_type, c.is_nullable,\n  (SELECT string_agg(t.constraint_type, ', ' ORDER BY t.constraint_type)\n   FROM information_schema.key_column_usage AS k\n   JOIN information_schema.table_constraints AS t ON t.constraint_name = k.constraint_name AND t.table_name = k.table_name\n   WHERE k.table_name = 'helmets' AND k.column_name = c.column_name) AS keys\nFROM information_schema.columns AS c\nWHERE c.table_name = 'helmets'\nORDER BY c.ordinal_position",
+      "ordered": true
+    }
+  },
+  {
+    "id": "2.1-e8",
+    "groupId": "2.1",
+    "objectives": [
+      "2.1.3"
+    ],
+    "title": "Riders get a phone number",
+    "prompt": "The support team wants to call riders. Change the existing `riders` table so it has a new column `phone` of type `varchar(20)`. Riders who haven't given a number yet will have no value, so don't make it required.",
+    "starter": "",
+    "solution": "ALTER TABLE riders\nADD COLUMN phone varchar(20);\n",
+    "hints": [
+      "Changing the structure of a table that already exists is a job for ALTER TABLE, not CREATE TABLE.",
+      "`ALTER TABLE riders ADD COLUMN …` followed by the column's name and type."
+    ],
+    "check": {
+      "kind": "change",
+      "query": "SELECT column_name, data_type, is_nullable FROM information_schema.columns WHERE table_name = 'riders' ORDER BY ordinal_position",
+      "ordered": true
+    }
+  },
+  {
+    "id": "2.1-e9",
+    "groupId": "2.1",
+    "objectives": [
+      "2.1.4"
+    ],
+    "title": "A view of busy stations",
+    "prompt": "Mei Lin, the data analyst, keeps writing the same query to count rides per start station. Save it as a view instead.\n\nCreate a view named `station_starts` with two columns: the station's `name` and `rides`, the number of rides that started there.\n\nCheck selects everything from your view and confirms that it is a view, not a table.",
+    "starter": "SELECT s.name, count(*) AS rides\nFROM stations AS s\nJOIN rides AS d ON d.start_station_id = s.station_id\nGROUP BY s.name;\n",
+    "solution": "CREATE VIEW station_starts AS\nSELECT s.name, count(*) AS rides\nFROM stations AS s\nJOIN rides AS d ON d.start_station_id = s.station_id\nGROUP BY s.name;\n",
+    "hints": [
+      "The starter is already the right query. A view is a saved query with a name.",
+      "Put `CREATE VIEW station_starts AS` in front of the SELECT."
+    ],
+    "check": {
+      "kind": "change",
+      "query": "SELECT v.name, v.rides, (SELECT table_type FROM information_schema.tables WHERE table_name = 'station_starts') AS object_type FROM station_starts AS v ORDER BY v.name",
+      "ordered": true
+    }
+  },
+  {
+    "id": "2.1-e10",
+    "groupId": "2.1",
+    "objectives": [
+      "2.1.4"
+    ],
+    "title": "An index for payment methods",
+    "prompt": "Finance often looks up payments by method, for example every voucher payment. Create an index named `idx_payments_method` on the `method` column of the `payments` table.\n\nCheck lists the indexes on `payments` after your SQL.",
+    "starter": "",
+    "solution": "CREATE INDEX idx_payments_method ON payments (method);\n",
+    "hints": [
+      "An index is created with `CREATE INDEX`, followed by its name.",
+      "Then `ON` the table, with the column in brackets: `ON payments (method)`."
+    ],
+    "check": {
+      "kind": "change",
+      "query": "SELECT indexname, indexdef FROM pg_indexes WHERE tablename = 'payments' ORDER BY indexname",
+      "ordered": true
+    }
+  },
+  {
+    "id": "2.1-e11",
+    "groupId": "2.1",
+    "objectives": [
+      "2.1.1",
+      "2.1.2"
+    ],
+    "title": "Give districts their own table",
+    "prompt": "District names are typed out again for every station, so a typo could create a district that doesn't exist. Normalize them in three steps:\n\n1. Create a table `districts` with one column, `name` (`varchar(40)`), as its primary key.\n2. Fill it with each district that appears in `stations`, once.\n3. Add a foreign key to `stations` so its `district` column must match a row in `districts`.\n\nCheck lists the districts and counts the foreign keys on `stations`.",
+    "starter": "CREATE TABLE districts (\n  name varchar(40) PRIMARY KEY\n);\n",
+    "solution": "CREATE TABLE districts (\n  name varchar(40) PRIMARY KEY\n);\n\nINSERT INTO districts (name)\nSELECT DISTINCT district FROM stations;\n\nALTER TABLE stations\nADD FOREIGN KEY (district) REFERENCES districts (name);\n",
+    "hints": [
+      "An INSERT can take its rows from a SELECT instead of VALUES: `INSERT INTO districts (name) SELECT …`.",
+      "`SELECT DISTINCT district FROM stations` returns each district once.",
+      "The last step changes `stations`: `ALTER TABLE stations ADD FOREIGN KEY (district) REFERENCES districts (name);`"
+    ],
+    "check": {
+      "kind": "change",
+      "query": "SELECT d.name, (SELECT count(*) FROM information_schema.table_constraints WHERE table_name = 'stations' AND constraint_type = 'FOREIGN KEY') AS station_foreign_keys FROM districts AS d ORDER BY d.name",
+      "ordered": true
+    }
+  }
+]

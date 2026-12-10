@@ -1,0 +1,24 @@
+[
+  {
+    "title": "The numbers behind a card visual",
+    "prompt": "A Power BI card visual shows a single number, and a report page often starts with a row of them. Compute the numbers for three cards, as one row:\n\n- `rides`: the number of rides\n- `revenue`: the sum of `amount`\n- `avg_km`: the average `distance_km`, rounded to 2 decimal places\n\nUse the fact table `fact_ride`.",
+    "hints": [
+      "Several aggregates can go in one SELECT, separated by commas.",
+      "`sum(amount) AS revenue` and `avg(distance_km)` give the other two numbers.",
+      "Round the average with `round(avg(distance_km), 2) AS avg_km`."
+    ],
+    "id": "4.3-e1",
+    "srcHash": "a7bf59e8"
+  },
+  {
+    "title": "Ride length by plan, for a bar chart",
+    "prompt": "In a Power BI data model, a dimension such as `dim_rider` slices a measure from the fact table. Mei Lin wants a bar chart of average ride length per membership plan.\n\nShow each `plan` with `avg_minutes`, the average `duration_min` of its riders' rides rounded to 1 decimal place, longest first.",
+    "hints": [
+      "One bar per plan means one row per plan: `GROUP BY r.plan`.",
+      "`round(avg(f.duration_min), 1) AS avg_minutes`",
+      "Sort with `ORDER BY avg_minutes DESC`."
+    ],
+    "id": "4.3-e2",
+    "srcHash": "03294a47"
+  }
+]

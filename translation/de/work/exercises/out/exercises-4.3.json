@@ -1,0 +1,24 @@
+[
+  {
+    "title": "Die Zahlen hinter einem Karten-Visual (card)",
+    "prompt": "Ein Power BI-Visual vom Typ Karte (card) zeigt eine einzelne Zahl, und eine Berichtsseite beginnt oft mit einer Reihe davon. Berechne die Zahlen für drei Karten (cards) als eine Zeile:\n\n- `rides`: die Anzahl der Fahrten\n- `revenue`: die Summe von `amount`\n- `avg_km`: der Durchschnitt von `distance_km`, auf 2 Dezimalstellen gerundet\n\nVerwende die Faktentabelle `fact_ride`.",
+    "hints": [
+      "Mehrere Aggregatfunktionen können in einem SELECT stehen, durch Kommas getrennt.",
+      "`sum(amount) AS revenue` und `avg(distance_km)` liefern die beiden anderen Zahlen.",
+      "Runde den Durchschnitt mit `round(avg(distance_km), 2) AS avg_km`."
+    ],
+    "id": "4.3-e1",
+    "srcHash": "a7bf59e8"
+  },
+  {
+    "title": "Fahrtdauer pro Tarif, für ein Balkendiagramm",
+    "prompt": "In einem Power BI-Datenmodell unterteilt eine Dimension wie `dim_rider` ein Measure aus der Faktentabelle. Mei Lin möchte ein Balkendiagramm mit der durchschnittlichen Fahrtdauer pro Mitgliedschaftstarif.\n\nZeige jeden `plan` mit `avg_minutes`, der durchschnittlichen `duration_min` der Fahrten seiner Kunden, auf 1 Dezimalstelle gerundet, die längste zuerst.",
+    "hints": [
+      "Ein Balken pro Tarif bedeutet eine Zeile pro Tarif: `GROUP BY r.plan`.",
+      "`round(avg(f.duration_min), 1) AS avg_minutes`",
+      "Sortiere mit `ORDER BY avg_minutes DESC`."
+    ],
+    "id": "4.3-e2",
+    "srcHash": "03294a47"
+  }
+]

@@ -1,0 +1,154 @@
+[
+  {
+    "en": "Warehouse",
+    "de": "Warehouse",
+    "rule": "keep-en",
+    "article": "das",
+    "avoid": [
+      "Lagerhaus",
+      "Lagerhäuser"
+    ],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "database",
+    "de": "Datenbank",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "data engineer",
+    "de": "Data Engineer",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [
+      "Dateningenieur",
+      "Datentechniker"
+    ],
+    "note": "The German study guide keeps the English title.",
+    "kind": "role"
+  },
+  {
+    "en": "table",
+    "de": "Tabelle",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "row",
+    "de": "Zeile",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "column",
+    "de": "Spalte",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "query",
+    "de": "Abfrage",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "statement",
+    "de": "SQL-Anweisung",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "Structured Query Language (SQL)",
+    "de": "SQL (Structured Query Language)",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "join",
+    "de": "Verknüpfung",
+    "rule": "both",
+    "article": null,
+    "avoid": [],
+    "note": "The DP-900 module says \"Verknüpfungen\" and \"JOIN-Klausel\"; the keyword JOIN stays. First use \"Verknüpfung (Join)\".",
+    "kind": "concept"
+  },
+  {
+    "en": "star schema",
+    "de": "Sternschema",
+    "rule": "official",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "fact table",
+    "de": "Faktentabelle",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "dimension table",
+    "de": "Dimensionstabelle",
+    "rule": "official",
+    "article": "die",
+    "avoid": [
+      "Bemaßungstabelle"
+    ],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "report",
+    "de": "Bericht",
+    "rule": "official",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "capacity",
+    "de": "Kapazität",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "objective",
+    "de": "Ziel",
+    "rule": "official",
+    "article": "das",
+    "avoid": [],
+    "note": "The study guide's word for the items inside each group. The app's objectives 1.1 to 4.3 are these.",
+    "kind": "exam-term"
+  }
+]

@@ -1,0 +1,174 @@
+[
+  {
+    "english": {
+      "id": "4.1-e1",
+      "groupId": "4.1",
+      "objectives": [
+        "4.1.2"
+      ],
+      "title": "Revenue by district from the star schema",
+      "prompt": "The warehouse keeps rides in a star schema: the fact table `fact_ride` holds the numbers, and dimension tables such as `dim_station` describe them.\n\nShow each `district` with its `revenue` (the sum of `amount` for rides that started there), highest revenue first.",
+      "starter": "SELECT f.amount, f.start_station_key\nFROM fact_ride AS f;\n",
+      "solution": "SELECT s.district, sum(f.amount) AS revenue\nFROM fact_ride AS f\nJOIN dim_station AS s ON s.station_key = f.start_station_key\nGROUP BY s.district\nORDER BY revenue DESC;\n",
+      "hints": [
+        "Join the fact table to `dim_station` on `station_key = start_station_key` to get each ride's district.",
+        "Then `GROUP BY s.district` and add up `f.amount`.",
+        "Name the sum `AS revenue` and sort with `ORDER BY revenue DESC`."
+      ],
+      "check": {
+        "kind": "query",
+        "ordered": true
+      }
+    },
+    "german": {
+      "id": "4.1-e1",
+      "groupId": "4.1",
+      "objectives": [
+        "4.1.2"
+      ],
+      "title": "Umsatz pro Bezirk aus dem Sternschema",
+      "prompt": "Das Data Warehouse speichert Fahrten in einem Sternschema: Die Faktentabelle `fact_ride` enthält die Zahlen, und Dimensionstabellen wie `dim_station` beschreiben sie.\n\nZeige jeden `district` mit seinem `revenue` (der Summe von `amount` für Fahrten, die dort gestartet sind), der höchste Umsatz zuerst.",
+      "starter": "SELECT f.amount, f.start_station_key\nFROM fact_ride AS f;\n",
+      "solution": "SELECT s.district, sum(f.amount) AS revenue\nFROM fact_ride AS f\nJOIN dim_station AS s ON s.station_key = f.start_station_key\nGROUP BY s.district\nORDER BY revenue DESC;\n",
+      "hints": [
+        "Verknüpfe (Join) die Faktentabelle über `station_key = start_station_key` mit `dim_station`, um den Bezirk jeder Fahrt zu erhalten.",
+        "Gruppiere dann mit `GROUP BY s.district` und addiere `f.amount`.",
+        "Benenne die Summe mit `AS revenue` und sortiere mit `ORDER BY revenue DESC`."
+      ],
+      "check": {
+        "kind": "query",
+        "ordered": true
+      }
+    }
+  },
+  {
+    "english": {
+      "id": "4.1-e2",
+      "groupId": "4.1",
+      "objectives": [
+        "4.1.2"
+      ],
+      "title": "Which weekday is busiest?",
+      "prompt": "The `dim_date` dimension already knows each date's weekday, so the warehouse never has to work it out at query time.\n\nShow each `day_name` with the number of `rides` on that weekday, busiest first. Where two weekdays have the same number of rides, sort them by name.",
+      "starter": "SELECT d.day_name\nFROM fact_ride AS f\nJOIN dim_date AS d ON d.date_key = f.date_key;\n",
+      "solution": "SELECT d.day_name, count(*) AS rides\nFROM fact_ride AS f\nJOIN dim_date AS d ON d.date_key = f.date_key\nGROUP BY d.day_name\nORDER BY rides DESC, d.day_name;\n",
+      "hints": [
+        "Group by `d.day_name` and count the rows with `count(*) AS rides`.",
+        "ORDER BY takes several columns, separated by commas: the second one breaks ties in the first.",
+        "`ORDER BY rides DESC, d.day_name`"
+      ],
+      "check": {
+        "kind": "query",
+        "ordered": true
+      }
+    },
+    "german": {
+      "id": "4.1-e2",
+      "groupId": "4.1",
+      "objectives": [
+        "4.1.2"
+      ],
+      "title": "Welcher Wochentag ist am stärksten ausgelastet?",
+      "prompt": "Die Dimension `dim_date` kennt den Wochentag jedes Datums bereits, das Warehouse muss ihn also nie zur Abfragezeit berechnen.\n\nZeige jeden `day_name` mit der Anzahl `rides` der Fahrten an diesem Wochentag, den am stärksten ausgelasteten zuerst. Haben zwei Wochentage gleich viele Fahrten, sortiere sie nach Namen.",
+      "starter": "SELECT d.day_name\nFROM fact_ride AS f\nJOIN dim_date AS d ON d.date_key = f.date_key;\n",
+      "solution": "SELECT d.day_name, count(*) AS rides\nFROM fact_ride AS f\nJOIN dim_date AS d ON d.date_key = f.date_key\nGROUP BY d.day_name\nORDER BY rides DESC, d.day_name;\n",
+      "hints": [
+        "Gruppiere nach `d.day_name` und zähle die Zeilen mit `count(*) AS rides`.",
+        "ORDER BY akzeptiert mehrere Spalten, durch Kommas getrennt: Die zweite entscheidet bei Gleichstand in der ersten.",
+        "`ORDER BY rides DESC, d.day_name`"
+      ],
+      "check": {
+        "kind": "query",
+        "ordered": true
+      }
+    }
+  },
+  {
+    "english": {
+      "id": "4.1-e3",
+      "groupId": "4.1",
+      "objectives": [
+        "4.1.1"
+      ],
+      "title": "Load a new station into the warehouse",
+      "prompt": "Tomás Herrera, the data engineer, keeps the warehouse in step with the operational database. A new station has opened:\n\n1. Insert it into `stations`: `station_id` 9, `name` Canal Bridge, `district` Millbrook, `capacity` 15.\n2. Load it into the dimension table `dim_station` by copying it from `stations` with `INSERT … SELECT`, so the warehouse takes its data from the source system rather than from typed-in values.\n\nCheck lists `dim_station` after your SQL.",
+      "starter": "INSERT INTO stations (station_id, name, district, capacity)\nVALUES (9, 'Canal Bridge', 'Millbrook', 15);\n",
+      "solution": "INSERT INTO stations (station_id, name, district, capacity)\nVALUES (9, 'Canal Bridge', 'Millbrook', 15);\n\nINSERT INTO dim_station (station_key, name, district)\nSELECT station_id, name, district\nFROM stations\nWHERE station_id = 9;\n",
+      "hints": [
+        "The starter does step 1. Step 2 is a second INSERT whose rows come from a SELECT.",
+        "`dim_station` has the columns `station_key`, `name` and `district`. The key takes the value of `station_id`.",
+        "`INSERT INTO dim_station (station_key, name, district) SELECT station_id, name, district FROM stations WHERE station_id = 9;`"
+      ],
+      "check": {
+        "kind": "change",
+        "query": "SELECT station_key, name, district FROM dim_station ORDER BY station_key",
+        "ordered": true
+      }
+    },
+    "german": {
+      "id": "4.1-e3",
+      "groupId": "4.1",
+      "objectives": [
+        "4.1.1"
+      ],
+      "title": "Eine neue Station ins Warehouse laden",
+      "prompt": "Tomás Herrera, Data Engineer bei Brightspoke, hält das Warehouse mit der operativen Datenbank im Gleichklang. Eine neue Station wurde eröffnet:\n\n1. Füge sie in `stations` ein: `station_id` 9, `name` Canal Bridge, `district` Millbrook, `capacity` 15.\n2. Lade sie in die Dimensionstabelle `dim_station`, indem du sie mit `INSERT … SELECT` aus `stations` kopierst, damit das Warehouse seine Daten aus dem Quellsystem übernimmt und nicht aus eingetippten Werten.\n\nDie Prüfung listet `dim_station` nach deiner SQL-Anweisung auf.",
+      "starter": "INSERT INTO stations (station_id, name, district, capacity)\nVALUES (9, 'Canal Bridge', 'Millbrook', 15);\n",
+      "solution": "INSERT INTO stations (station_id, name, district, capacity)\nVALUES (9, 'Canal Bridge', 'Millbrook', 15);\n\nINSERT INTO dim_station (station_key, name, district)\nSELECT station_id, name, district\nFROM stations\nWHERE station_id = 9;\n",
+      "hints": [
+        "Der Startcode erledigt Schritt 1. Schritt 2 ist ein zweites INSERT, dessen Zeilen aus einem SELECT stammen.",
+        "`dim_station` hat die Spalten `station_key`, `name` und `district`. Der Schlüssel erhält den Wert von `station_id`.",
+        "`INSERT INTO dim_station (station_key, name, district) SELECT station_id, name, district FROM stations WHERE station_id = 9;`"
+      ],
+      "check": {
+        "kind": "change",
+        "query": "SELECT station_key, name, district FROM dim_station ORDER BY station_key",
+        "ordered": true
+      }
+    }
+  },
+  {
+    "english": {
+      "id": "4.1-e4",
+      "groupId": "4.1",
+      "objectives": [
+        "4.1.1",
+        "4.1.2"
+      ],
+      "title": "Build a daily summary table",
+      "prompt": "Reports that run every morning shouldn't add up every ride again. Prepare the answer once, as its own table.\n\nCreate a table named `daily_revenue` from a query, with one row per date: `full_date`, the number of `rides` that day, and that day's `revenue` (the sum of `amount`). Use the star schema: `fact_ride` and `dim_date`.\n\nCheck selects everything from `daily_revenue`.",
+      "starter": "SELECT d.full_date, count(*) AS rides, sum(f.amount) AS revenue\nFROM fact_ride AS f\nJOIN dim_date AS d ON d.date_key = f.date_key\nGROUP BY d.full_date;\n",
+      "solution": "CREATE TABLE daily_revenue AS\nSELECT d.full_date, count(*) AS rides, sum(f.amount) AS revenue\nFROM fact_ride AS f\nJOIN dim_date AS d ON d.date_key = f.date_key\nGROUP BY d.full_date;\n",
+      "hints": [
+        "The starter already computes the right rows. The task is to store them as a table.",
+        "`CREATE TABLE daily_revenue AS` in front of a SELECT creates the table and fills it in one statement."
+      ],
+      "check": {
+        "kind": "change",
+        "query": "SELECT * FROM daily_revenue ORDER BY full_date",
+        "ordered": true
+      }
+    },
+    "german": {
+      "id": "4.1-e4",
+      "groupId": "4.1",
+      "objectives": [
+        "4.1.1",
+        "4.1.2"
+      ],
+      "title": "Eine tägliche Zusammenfassungstabelle bauen",
+      "prompt": "Berichte, die jeden Morgen laufen, sollten nicht jedes Mal alle Fahrten neu addieren. Bereite die Antwort einmal vor, als eigene Tabelle.\n\nErstelle aus einer Abfrage eine Tabelle mit dem Namen `daily_revenue` mit einer Zeile pro Datum: `full_date`, der Anzahl `rides` an diesem Tag und dem `revenue` dieses Tages (der Summe von `amount`). Verwende das Sternschema: `fact_ride` und `dim_date`.\n\nDie Prüfung wählt alles aus `daily_revenue` aus.",
+      "starter": "SELECT d.full_date, count(*) AS rides, sum(f.amount) AS revenue\nFROM fact_ride AS f\nJOIN dim_date AS d ON d.date_key = f.date_key\nGROUP BY d.full_date;\n",
+      "solution": "CREATE TABLE daily_revenue AS\nSELECT d.full_date, count(*) AS rides, sum(f.amount) AS revenue\nFROM fact_ride AS f\nJOIN dim_date AS d ON d.date_key = f.date_key\nGROUP BY d.full_date;\n",
+      "hints": [
+        "Der Startcode berechnet bereits die richtigen Zeilen. Die Aufgabe ist, sie als Tabelle zu speichern.",
+        "`CREATE TABLE daily_revenue AS` vor einem SELECT erstellt die Tabelle und füllt sie in einer einzigen Anweisung."
+      ],
+      "check": {
+        "kind": "change",
+        "query": "SELECT * FROM daily_revenue ORDER BY full_date",
+        "ordered": true
+      }
+    }
+  }
+]

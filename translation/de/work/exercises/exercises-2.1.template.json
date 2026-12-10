@@ -1,0 +1,118 @@
+[
+  {
+    "title": "Stations by the harbour",
+    "prompt": "Brightspoke's operations team is planning a summer campaign in the Harbourside district.\n\nList the `name` and `capacity` of every station in the `Harbourside` district, biggest station first.",
+    "hints": [
+      "The starter lists every station. A WHERE clause keeps only the rows you want.",
+      "Text values go in single quotes: `WHERE district = 'Harbourside'`.",
+      "Sort with `ORDER BY capacity DESC`; DESC means largest first."
+    ],
+    "id": "2.1-e1",
+    "srcHash": "3b41ec52"
+  },
+  {
+    "title": "Who starts at Old Mill Lane?",
+    "prompt": "Rides store only id numbers: `rider_id` and `start_station_id`. The names live in the `riders` and `stations` tables.\n\nList the `first_name` and `last_name` of every rider who has started a ride at the station named `Old Mill Lane`. Show each rider once, sorted by last name.",
+    "hints": [
+      "Add a second JOIN, to `stations`, matching `station_id` with the ride's `start_station_id`.",
+      "Filter on the station's name with WHERE. A rider with several rides there would appear several times: `SELECT DISTINCT` removes repeats.",
+      "Finish with `ORDER BY r.last_name`."
+    ],
+    "id": "2.1-e2",
+    "srcHash": "b398f585"
+  },
+  {
+    "title": "Riders who never rode",
+    "prompt": "Marketing wants to win back riders who signed up but never took a ride.\n\nList the `first_name` and `last_name` of every rider with no rides at all.",
+    "hints": [
+      "An inner JOIN only keeps riders who have a matching ride, so the riders you're looking for can never appear.",
+      "A LEFT JOIN keeps every rider. Where there is no matching ride, the ride's columns are NULL.",
+      "Keep only those rows: `WHERE d.ride_id IS NULL`. Note it's `IS NULL`, not `= NULL`."
+    ],
+    "id": "2.1-e3",
+    "srcHash": "175403fd"
+  },
+  {
+    "title": "Open a new station",
+    "prompt": "Brightspoke opens a station on the canal. Add it to the `stations` table:\n\n- `station_id`: 9\n- `name`: Canal Bridge\n- `district`: Millbrook\n- `capacity`: 15\n\nCheck compares the whole `stations` table after your SQL with what it should be.",
+    "hints": [
+      "The values go inside the brackets after VALUES, in the same order as the column list.",
+      "Numbers are written as they are; text goes in single quotes.",
+      "`VALUES (9, 'Canal Bridge', 'Millbrook', 15)`"
+    ],
+    "id": "2.1-e4",
+    "srcHash": "7ab29ebc"
+  },
+  {
+    "title": "Bike 3 is fixed",
+    "prompt": "The workshop has repaired bike 3. Change its `status` in the `bikes` table to `in service`, and leave every other bike as it is.",
+    "hints": [
+      "Without a WHERE clause, UPDATE changes every row in the table.",
+      "Add `WHERE bike_id = 3` so only that bike changes."
+    ],
+    "id": "2.1-e5",
+    "srcHash": "8ccded1e"
+  },
+  {
+    "title": "Delete with care",
+    "prompt": "Bike 3's repairs were logged against the wrong bike, so they must go. Delete every row in `repairs` for bike 3, and nothing else.\n\nThe starter deletes every repair. Run Check on it first to see what a DELETE without WHERE does, then fix it.",
+    "hints": [
+      "DELETE removes every row that matches its WHERE clause. With no WHERE clause, every row matches.",
+      "Add `WHERE bike_id = 3`."
+    ],
+    "id": "2.1-e6",
+    "srcHash": "1c27885c"
+  },
+  {
+    "title": "A table for helmets",
+    "prompt": "Brightspoke starts lending helmets. Create a table named `helmets` with these columns, in this order:\n\n- `helmet_id`: a whole number (`integer`) that is the primary key\n- `size`: text of up to 5 characters (`varchar(5)`) that must always be filled in\n- `bike_id`: an `integer` that refers to the bike the helmet is stored on, as a foreign key to `bikes`\n\nCheck reads the new table's columns, types and keys from the database's catalog.",
+    "hints": [
+      "Each column is a name followed by its type, and columns are separated by commas.",
+      "`PRIMARY KEY` and `NOT NULL` go after the type of the column they apply to.",
+      "A foreign key is written `REFERENCES bikes (bike_id)` after the column's type."
+    ],
+    "id": "2.1-e7",
+    "srcHash": "75ecec58"
+  },
+  {
+    "title": "Riders get a phone number",
+    "prompt": "The support team wants to call riders. Change the existing `riders` table so it has a new column `phone` of type `varchar(20)`. Riders who haven't given a number yet will have no value, so don't make it required.",
+    "hints": [
+      "Changing the structure of a table that already exists is a job for ALTER TABLE, not CREATE TABLE.",
+      "`ALTER TABLE riders ADD COLUMN …` followed by the column's name and type."
+    ],
+    "id": "2.1-e8",
+    "srcHash": "3f609148"
+  },
+  {
+    "title": "A view of busy stations",
+    "prompt": "Mei Lin, the data analyst, keeps writing the same query to count rides per start station. Save it as a view instead.\n\nCreate a view named `station_starts` with two columns: the station's `name` and `rides`, the number of rides that started there.\n\nCheck selects everything from your view and confirms that it is a view, not a table.",
+    "hints": [
+      "The starter is already the right query. A view is a saved query with a name.",
+      "Put `CREATE VIEW station_starts AS` in front of the SELECT."
+    ],
+    "id": "2.1-e9",
+    "srcHash": "3b481ec0"
+  },
+  {
+    "title": "An index for payment methods",
+    "prompt": "Finance often looks up payments by method, for example every voucher payment. Create an index named `idx_payments_method` on the `method` column of the `payments` table.\n\nCheck lists the indexes on `payments` after your SQL.",
+    "hints": [
+      "An index is created with `CREATE INDEX`, followed by its name.",
+      "Then `ON` the table, with the column in brackets: `ON payments (method)`."
+    ],
+    "id": "2.1-e10",
+    "srcHash": "a0cec7db"
+  },
+  {
+    "title": "Give districts their own table",
+    "prompt": "District names are typed out again for every station, so a typo could create a district that doesn't exist. Normalize them in three steps:\n\n1. Create a table `districts` with one column, `name` (`varchar(40)`), as its primary key.\n2. Fill it with each district that appears in `stations`, once.\n3. Add a foreign key to `stations` so its `district` column must match a row in `districts`.\n\nCheck lists the districts and counts the foreign keys on `stations`.",
+    "hints": [
+      "An INSERT can take its rows from a SELECT instead of VALUES: `INSERT INTO districts (name) SELECT …`.",
+      "`SELECT DISTINCT district FROM stations` returns each district once.",
+      "The last step changes `stations`: `ALTER TABLE stations ADD FOREIGN KEY (district) REFERENCES districts (name);`"
+    ],
+    "id": "2.1-e11",
+    "srcHash": "9fbc6db7"
+  }
+]

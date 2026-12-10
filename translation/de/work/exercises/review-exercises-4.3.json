@@ -1,0 +1,88 @@
+[
+  {
+    "english": {
+      "id": "4.3-e1",
+      "groupId": "4.3",
+      "objectives": [
+        "4.3.3"
+      ],
+      "title": "The numbers behind a card visual",
+      "prompt": "A Power BI card visual shows a single number, and a report page often starts with a row of them. Compute the numbers for three cards, as one row:\n\n- `rides`: the number of rides\n- `revenue`: the sum of `amount`\n- `avg_km`: the average `distance_km`, rounded to 2 decimal places\n\nUse the fact table `fact_ride`.",
+      "starter": "SELECT count(*) AS rides\nFROM fact_ride;\n",
+      "solution": "SELECT count(*) AS rides, sum(amount) AS revenue, round(avg(distance_km), 2) AS avg_km\nFROM fact_ride;\n",
+      "hints": [
+        "Several aggregates can go in one SELECT, separated by commas.",
+        "`sum(amount) AS revenue` and `avg(distance_km)` give the other two numbers.",
+        "Round the average with `round(avg(distance_km), 2) AS avg_km`."
+      ],
+      "check": {
+        "kind": "query",
+        "ordered": false
+      }
+    },
+    "german": {
+      "id": "4.3-e1",
+      "groupId": "4.3",
+      "objectives": [
+        "4.3.3"
+      ],
+      "title": "Die Zahlen hinter einem Karten-Visual (card)",
+      "prompt": "Ein Power BI-Visual vom Typ Karte (card) zeigt eine einzelne Zahl, und eine Berichtsseite beginnt oft mit einer Reihe davon. Berechne die Zahlen für drei Karten (cards) als eine Zeile:\n\n- `rides`: die Anzahl der Fahrten\n- `revenue`: die Summe von `amount`\n- `avg_km`: der Durchschnitt von `distance_km`, auf 2 Dezimalstellen gerundet\n\nVerwende die Faktentabelle `fact_ride`.",
+      "starter": "SELECT count(*) AS rides\nFROM fact_ride;\n",
+      "solution": "SELECT count(*) AS rides, sum(amount) AS revenue, round(avg(distance_km), 2) AS avg_km\nFROM fact_ride;\n",
+      "hints": [
+        "Mehrere Aggregatfunktionen können in einem SELECT stehen, durch Kommas getrennt.",
+        "`sum(amount) AS revenue` und `avg(distance_km)` liefern die beiden anderen Zahlen.",
+        "Runde den Durchschnitt mit `round(avg(distance_km), 2) AS avg_km`."
+      ],
+      "check": {
+        "kind": "query",
+        "ordered": false
+      }
+    }
+  },
+  {
+    "english": {
+      "id": "4.3-e2",
+      "groupId": "4.3",
+      "objectives": [
+        "4.3.2",
+        "4.3.3"
+      ],
+      "title": "Ride length by plan, for a bar chart",
+      "prompt": "In a Power BI data model, a dimension such as `dim_rider` slices a measure from the fact table. Mei Lin wants a bar chart of average ride length per membership plan.\n\nShow each `plan` with `avg_minutes`, the average `duration_min` of its riders' rides rounded to 1 decimal place, longest first.",
+      "starter": "SELECT r.plan, f.duration_min\nFROM fact_ride AS f\nJOIN dim_rider AS r ON r.rider_key = f.rider_key;\n",
+      "solution": "SELECT r.plan, round(avg(f.duration_min), 1) AS avg_minutes\nFROM fact_ride AS f\nJOIN dim_rider AS r ON r.rider_key = f.rider_key\nGROUP BY r.plan\nORDER BY avg_minutes DESC;\n",
+      "hints": [
+        "One bar per plan means one row per plan: `GROUP BY r.plan`.",
+        "`round(avg(f.duration_min), 1) AS avg_minutes`",
+        "Sort with `ORDER BY avg_minutes DESC`."
+      ],
+      "check": {
+        "kind": "query",
+        "ordered": true
+      }
+    },
+    "german": {
+      "id": "4.3-e2",
+      "groupId": "4.3",
+      "objectives": [
+        "4.3.2",
+        "4.3.3"
+      ],
+      "title": "Fahrtdauer pro Tarif, für ein Balkendiagramm",
+      "prompt": "In einem Power BI-Datenmodell unterteilt eine Dimension wie `dim_rider` ein Measure aus der Faktentabelle. Mei Lin möchte ein Balkendiagramm mit der durchschnittlichen Fahrtdauer pro Mitgliedschaftstarif.\n\nZeige jeden `plan` mit `avg_minutes`, der durchschnittlichen `duration_min` der Fahrten seiner Kunden, auf 1 Dezimalstelle gerundet, die längste zuerst.",
+      "starter": "SELECT r.plan, f.duration_min\nFROM fact_ride AS f\nJOIN dim_rider AS r ON r.rider_key = f.rider_key;\n",
+      "solution": "SELECT r.plan, round(avg(f.duration_min), 1) AS avg_minutes\nFROM fact_ride AS f\nJOIN dim_rider AS r ON r.rider_key = f.rider_key\nGROUP BY r.plan\nORDER BY avg_minutes DESC;\n",
+      "hints": [
+        "Ein Balken pro Tarif bedeutet eine Zeile pro Tarif: `GROUP BY r.plan`.",
+        "`round(avg(f.duration_min), 1) AS avg_minutes`",
+        "Sortiere mit `ORDER BY avg_minutes DESC`."
+      ],
+      "check": {
+        "kind": "query",
+        "ordered": true
+      }
+    }
+  }
+]

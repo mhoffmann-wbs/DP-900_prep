@@ -1,0 +1,45 @@
+[
+  {
+    "title": "Look up one payment",
+    "prompt": "A rider calls support about ride 12. Transactional systems answer questions like this all day: find one record, fast.\n\nShow the `amount`, `method` and `paid_at` of the payment for ride 12.",
+    "hints": [
+      "The starter returns every payment. Narrow it to one with WHERE.",
+      "Payments have a `ride_id` column: `WHERE ride_id = 12`."
+    ],
+    "id": "1.3-e1",
+    "srcHash": "0e274532"
+  },
+  {
+    "title": "A ride and its payment, all or nothing",
+    "prompt": "When a ride ends, the app records the ride and its payment. If only one of the two were saved, the books wouldn't balance, so both go in one transaction.\n\nBetween `BEGIN` and `COMMIT`, insert ride 61 and its payment:\n\n- ride: `ride_id` 61, `rider_id` 3, `bike_id` 2, from station 3 to station 6, started `2026-09-19 08:00`, ended `2026-09-19 08:20`, `distance_km` 5.00\n- payment: `payment_id` 61 for ride 61, `amount` 4.00, `method` card, `paid_at` `2026-09-19 08:20`",
+    "hints": [
+      "Fill in the ride's VALUES in the order of its column list. Dates and times go in single quotes.",
+      "Add a second INSERT, into `payments (payment_id, ride_id, amount, method, paid_at)`, before COMMIT.",
+      "The ride must come first: the payment's `ride_id` is a foreign key to `rides`."
+    ],
+    "id": "1.3-e2",
+    "srcHash": "12c75022"
+  },
+  {
+    "title": "Revenue by payment method",
+    "prompt": "Analytical queries read many rows and summarize them. Finance wants to know how riders pay.\n\nFor each payment `method`, show the `total` amount paid, highest total first.",
+    "hints": [
+      "`GROUP BY method` turns all the payments into one row per method.",
+      "Add them up with `sum(amount)`, and name the column with `AS total`.",
+      "Sort with `ORDER BY total DESC`."
+    ],
+    "id": "1.3-e3",
+    "srcHash": "594666c9"
+  },
+  {
+    "title": "Rides per day",
+    "prompt": "Operations wants a daily trend. `started_at` holds a date and a time, so turn it into a date first.\n\nShow each `ride_date` with the number of `rides` that started that day, in date order.",
+    "hints": [
+      "The starter already turns each start time into a date. Now group the rows by that date.",
+      "`count(*) AS rides` counts the rows in each group.",
+      "`GROUP BY CAST(started_at AS date) ORDER BY ride_date`."
+    ],
+    "id": "1.3-e4",
+    "srcHash": "e390dd67"
+  }
+]

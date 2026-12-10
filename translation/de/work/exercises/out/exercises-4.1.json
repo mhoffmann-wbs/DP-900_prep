@@ -1,0 +1,45 @@
+[
+  {
+    "title": "Umsatz pro Bezirk aus dem Sternschema",
+    "prompt": "Das Data Warehouse speichert Fahrten in einem Sternschema: Die Faktentabelle `fact_ride` enthält die Zahlen, und Dimensionstabellen wie `dim_station` beschreiben sie.\n\nZeige jeden `district` mit seinem `revenue` (der Summe von `amount` für Fahrten, die dort gestartet sind), der höchste Umsatz zuerst.",
+    "hints": [
+      "Verknüpfe (Join) die Faktentabelle über `station_key = start_station_key` mit `dim_station`, um den Bezirk jeder Fahrt zu erhalten.",
+      "Gruppiere dann mit `GROUP BY s.district` und addiere `f.amount`.",
+      "Benenne die Summe mit `AS revenue` und sortiere mit `ORDER BY revenue DESC`."
+    ],
+    "id": "4.1-e1",
+    "srcHash": "b83137e9"
+  },
+  {
+    "title": "Welcher Wochentag ist am stärksten ausgelastet?",
+    "prompt": "Die Dimension `dim_date` kennt den Wochentag jedes Datums bereits, das Warehouse muss ihn also nie zur Abfragezeit berechnen.\n\nZeige jeden `day_name` mit der Anzahl `rides` der Fahrten an diesem Wochentag, den am stärksten ausgelasteten zuerst. Haben zwei Wochentage gleich viele Fahrten, sortiere sie nach Namen.",
+    "hints": [
+      "Gruppiere nach `d.day_name` und zähle die Zeilen mit `count(*) AS rides`.",
+      "ORDER BY akzeptiert mehrere Spalten, durch Kommas getrennt: Die zweite entscheidet bei Gleichstand in der ersten.",
+      "`ORDER BY rides DESC, d.day_name`"
+    ],
+    "id": "4.1-e2",
+    "srcHash": "59d490b7"
+  },
+  {
+    "title": "Eine neue Station ins Warehouse laden",
+    "prompt": "Tomás Herrera, Data Engineer bei Brightspoke, hält das Warehouse mit der operativen Datenbank im Gleichklang. Eine neue Station wurde eröffnet:\n\n1. Füge sie in `stations` ein: `station_id` 9, `name` Canal Bridge, `district` Millbrook, `capacity` 15.\n2. Lade sie in die Dimensionstabelle `dim_station`, indem du sie mit `INSERT … SELECT` aus `stations` kopierst, damit das Warehouse seine Daten aus dem Quellsystem übernimmt und nicht aus eingetippten Werten.\n\nDie Prüfung listet `dim_station` nach deiner SQL-Anweisung auf.",
+    "hints": [
+      "Der Startcode erledigt Schritt 1. Schritt 2 ist ein zweites INSERT, dessen Zeilen aus einem SELECT stammen.",
+      "`dim_station` hat die Spalten `station_key`, `name` und `district`. Der Schlüssel erhält den Wert von `station_id`.",
+      "`INSERT INTO dim_station (station_key, name, district) SELECT station_id, name, district FROM stations WHERE station_id = 9;`"
+    ],
+    "id": "4.1-e3",
+    "srcHash": "c4a89f7e"
+  },
+  {
+    "title": "Eine tägliche Zusammenfassungstabelle bauen",
+    "prompt": "Berichte, die jeden Morgen laufen, sollten nicht jedes Mal alle Fahrten neu addieren. Bereite die Antwort einmal vor, als eigene Tabelle.\n\nErstelle aus einer Abfrage eine Tabelle mit dem Namen `daily_revenue` mit einer Zeile pro Datum: `full_date`, der Anzahl `rides` an diesem Tag und dem `revenue` dieses Tages (der Summe von `amount`). Verwende das Sternschema: `fact_ride` und `dim_date`.\n\nDie Prüfung wählt alles aus `daily_revenue` aus.",
+    "hints": [
+      "Der Startcode berechnet bereits die richtigen Zeilen. Die Aufgabe ist, sie als Tabelle zu speichern.",
+      "`CREATE TABLE daily_revenue AS` vor einem SELECT erstellt die Tabelle und füllt sie in einer einzigen Anweisung."
+    ],
+    "id": "4.1-e4",
+    "srcHash": "25339430"
+  }
+]
