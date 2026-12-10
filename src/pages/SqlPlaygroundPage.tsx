@@ -1,6 +1,7 @@
 import { type RefObject, useEffect, useRef, useState } from 'react'
 import type { PGliteInterface } from '@electric-sql/pglite'
 import { interpolate, useT } from '../i18n/lang'
+import type { UiKey } from '../i18n/ui'
 import examples from '../content/sql/examples.json'
 import { freshDatabase } from '../sql/engine'
 import { type SqlOutcome, runSql } from '../sql/run'
@@ -92,7 +93,7 @@ export default function SqlPlaygroundPage() {
           <div className="flex flex-wrap gap-2" role="group" aria-label={t('sql.pg.examples')}>
             {examples.map((ex) => (
               <button
-                key={ex.title}
+                key={ex.id}
                 type="button"
                 onClick={() => {
                   setCode(ex.sql)
@@ -100,7 +101,7 @@ export default function SqlPlaygroundPage() {
                 }}
                 className="rounded border border-slate-300 bg-white px-2 py-1 text-xs hover:border-brand"
               >
-                {ex.title}
+                {t(`sql.pg.example.${ex.id}` as UiKey)}
               </button>
             ))}
           </div>

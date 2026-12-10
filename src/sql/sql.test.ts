@@ -3,6 +3,7 @@
 import { describe, expect, it } from 'vitest'
 import { ITEMS } from '../content/bank'
 import examples from '../content/sql/examples.json'
+import { UI } from '../i18n/ui'
 import { DROPDOWN, SINGLE } from '../test/fixtures'
 import { freshDatabase } from './engine'
 import { lastResultSet, runSql, sameResult } from './run'
@@ -108,7 +109,12 @@ describe('SQL artefacts', () => {
 })
 
 describe('playground examples', () => {
-  it.each(examples.map((e) => [e.title, e.sql]))('%s runs', async (title, sql) => {
-    expect(await checkArtefact(freshDatabase, { source: title, query: sql, expect: {} })).toEqual([])
+  it.each(examples.map((e) => [e.id, e.sql]))('%s runs', async (id, sql) => {
+    expect(await checkArtefact(freshDatabase, { source: id, query: sql, expect: {} })).toEqual([])
+  })
+
+  it.each(examples.map((e) => e.id))('%s has a button label in both languages', (id) => {
+    expect(UI.en).toHaveProperty([`sql.pg.example.${id}`])
+    expect(UI.de).toHaveProperty([`sql.pg.example.${id}`])
   })
 })
