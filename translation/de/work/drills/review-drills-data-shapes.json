@@ -1,0 +1,270 @@
+[
+  {
+    "english": {
+      "id": "data-shapes",
+      "kind": "sort",
+      "title": "Structured, semi-structured or unstructured?",
+      "description": "Sort Brightspoke data by how much fixed shape it has.",
+      "groups": [
+        "1.1"
+      ],
+      "buckets": [
+        {
+          "id": "structured",
+          "label": "Structured"
+        },
+        {
+          "id": "semi",
+          "label": "Semi-structured"
+        },
+        {
+          "id": "unstructured",
+          "label": "Unstructured"
+        }
+      ],
+      "items": [
+        {
+          "id": "data-shapes-01",
+          "text": "The rides table: every ride has a ride ID, rider, bike, stations, start and end time.",
+          "bucket": "structured",
+          "why": "Every row follows the same fixed columns, which is structured data."
+        },
+        {
+          "id": "data-shapes-02",
+          "text": "Photos that the maintenance crew takes of damaged bikes.",
+          "bucket": "unstructured",
+          "why": "Photos have no predefined structure, so they are unstructured."
+        },
+        {
+          "id": "data-shapes-03",
+          "text": "A rider's app profile as JSON, where only some riders have a helmet size or saved routes.",
+          "bucket": "semi",
+          "why": "The items have named fields but can differ from one another, which is semi-structured."
+        },
+        {
+          "id": "data-shapes-04",
+          "text": "A daily CSV export of rides in which every row has the same columns.",
+          "bucket": "structured",
+          "why": "A CSV is plain text, but the data has one fixed layout of rows and columns, so it is structured."
+        },
+        {
+          "id": "data-shapes-05",
+          "text": "Recordings of customer-support phone calls.",
+          "bucket": "unstructured",
+          "why": "Audio is stored as whole files with no fields to look into, so it is unstructured."
+        },
+        {
+          "id": "data-shapes-06",
+          "text": "Two JSON documents for stations where one lists a repair history and the other does not.",
+          "bucket": "semi",
+          "why": "JSON items that describe themselves and differ in their fields are semi-structured."
+        },
+        {
+          "id": "data-shapes-07",
+          "text": "The stations table with station_id, name, district and capacity.",
+          "bucket": "structured",
+          "why": "One fixed schema with the same four fields for every station is structured."
+        },
+        {
+          "id": "data-shapes-08",
+          "text": "Scanned supplier invoices saved as PDF files.",
+          "bucket": "unstructured",
+          "why": "A scanned document is stored as a whole file with no fields to query, so it is unstructured."
+        },
+        {
+          "id": "data-shapes-09",
+          "text": "A legacy supplier's parts catalog written in XML, where some parts carry extra attributes.",
+          "bucket": "semi",
+          "why": "XML is another way to write semi-structured data: tagged, self-describing items that can vary."
+        },
+        {
+          "id": "data-shapes-10",
+          "text": "The payments table with amount, method and paid_at for every payment.",
+          "bucket": "structured",
+          "why": "Fixed columns with fixed data types are structured."
+        },
+        {
+          "id": "data-shapes-11",
+          "text": "Voice notes that the repair team records while fixing bikes.",
+          "bucket": "unstructured",
+          "why": "Audio is a binary file with no predefined structure."
+        },
+        {
+          "id": "data-shapes-12",
+          "text": "A rider profile with a nested notifications object and a list of saved routes inside it.",
+          "bucket": "semi",
+          "why": "Nested objects and lists inside a flexible JSON item are typical of semi-structured data."
+        },
+        {
+          "id": "data-shapes-13",
+          "text": "The fact_ride table in the analytics warehouse, with one row per ride and the same measure columns.",
+          "bucket": "structured",
+          "why": "A warehouse fact table is rows and columns with a fixed schema."
+        },
+        {
+          "id": "data-shapes-14",
+          "text": "Video clips from a camera at a depot.",
+          "bucket": "unstructured",
+          "why": "Video is a binary file with no defined fields."
+        },
+        {
+          "id": "data-shapes-15",
+          "text": "A product catalog for helmets and locks, stored as JSON, where each product type has different properties.",
+          "bucket": "semi",
+          "why": "Different products carry different properties, so the structure is loose but recognizable."
+        },
+        {
+          "id": "data-shapes-16",
+          "text": "The memberships table linking each rider to a plan.",
+          "bucket": "structured",
+          "why": "Every membership row has the same columns, so it is structured."
+        },
+        {
+          "id": "data-shapes-17",
+          "text": "Free-form notes that the depot team type into a shared document, with no defined fields.",
+          "bucket": "unstructured",
+          "why": "A free-form document has no defined layout of fields, so it is unstructured."
+        },
+        {
+          "id": "data-shapes-18",
+          "text": "Each document in the Cosmos DB riders container, which can have different properties from its neighbor.",
+          "bucket": "semi",
+          "why": "Cosmos DB items stored together don't have to share a structure, which is semi-structured."
+        }
+      ]
+    },
+    "german": {
+      "id": "data-shapes",
+      "kind": "sort",
+      "title": "Strukturiert, halbstrukturiert oder unstrukturiert?",
+      "description": "Ordne Brightspoke-Daten danach ein, wie viel feste Struktur sie haben.",
+      "groups": [
+        "1.1"
+      ],
+      "buckets": [
+        {
+          "id": "structured",
+          "label": "Strukturiert"
+        },
+        {
+          "id": "semi",
+          "label": "Halbstrukturiert"
+        },
+        {
+          "id": "unstructured",
+          "label": "Unstrukturiert"
+        }
+      ],
+      "items": [
+        {
+          "id": "data-shapes-01",
+          "text": "Die Tabelle rides: Jede Fahrt hat eine Fahrtnummer, einen Kunden, ein E-Bike, Stationen sowie Start- und Endzeit.",
+          "bucket": "structured",
+          "why": "Jede Zeile folgt denselben festen Spalten, das sind strukturierte Daten."
+        },
+        {
+          "id": "data-shapes-02",
+          "text": "Fotos, die das Wartungsteam von beschädigten E-Bikes macht.",
+          "bucket": "unstructured",
+          "why": "Fotos haben keine vordefinierte Struktur, also sind sie unstrukturiert."
+        },
+        {
+          "id": "data-shapes-03",
+          "text": "Das App-Profil eines Kunden als JSON, wobei nur einige Kunden eine Helmgröße oder gespeicherte Routen haben.",
+          "bucket": "semi",
+          "why": "Die Elemente haben benannte Felder, können sich aber voneinander unterscheiden, das ist halbstrukturiert."
+        },
+        {
+          "id": "data-shapes-04",
+          "text": "Ein täglicher CSV-Export der Fahrten, in dem jede Zeile dieselben Spalten hat.",
+          "bucket": "structured",
+          "why": "Eine CSV-Datei ist reiner Text, aber die Daten haben ein festes Layout aus Zeilen und Spalten, also sind sie strukturiert."
+        },
+        {
+          "id": "data-shapes-05",
+          "text": "Aufzeichnungen von Telefonaten mit dem Kundendienst.",
+          "bucket": "unstructured",
+          "why": "Audio wird als ganze Dateien gespeichert, ohne Felder, in die man hineinsehen kann, also ist es unstrukturiert."
+        },
+        {
+          "id": "data-shapes-06",
+          "text": "Zwei JSON-Dokumente für Stationen, von denen eines eine Reparaturhistorie enthält und das andere nicht.",
+          "bucket": "semi",
+          "why": "JSON-Elemente, die sich selbst beschreiben und sich in ihren Feldern unterscheiden, sind halbstrukturiert."
+        },
+        {
+          "id": "data-shapes-07",
+          "text": "Die Tabelle stations mit station_id, name, district und capacity.",
+          "bucket": "structured",
+          "why": "Ein festes Schema mit denselben vier Feldern für jede Station ist strukturiert."
+        },
+        {
+          "id": "data-shapes-08",
+          "text": "Eingescannte Rechnungen von Lieferanten, gespeichert als PDF-Dateien.",
+          "bucket": "unstructured",
+          "why": "Ein gescanntes Dokument wird als ganze Datei ohne abfragbare Felder gespeichert, also ist es unstrukturiert."
+        },
+        {
+          "id": "data-shapes-09",
+          "text": "Der Teilekatalog eines älteren Lieferanten in XML, in dem einige Teile zusätzliche Attribute haben.",
+          "bucket": "semi",
+          "why": "XML ist eine weitere Möglichkeit, halbstrukturierte Daten zu schreiben: Elemente mit Tags, die sich selbst beschreiben und variieren können."
+        },
+        {
+          "id": "data-shapes-10",
+          "text": "Die Tabelle payments mit amount, method und paid_at für jede Zahlung.",
+          "bucket": "structured",
+          "why": "Feste Spalten mit festen Datentypen sind strukturiert."
+        },
+        {
+          "id": "data-shapes-11",
+          "text": "Sprachnotizen, die das Reparaturteam beim Reparieren von E-Bikes aufnimmt.",
+          "bucket": "unstructured",
+          "why": "Audio ist eine Binärdatei ohne vordefinierte Struktur."
+        },
+        {
+          "id": "data-shapes-12",
+          "text": "Ein Kundenprofil mit einem verschachtelten Objekt für Benachrichtigungen und einer Liste gespeicherter Routen darin.",
+          "bucket": "semi",
+          "why": "Verschachtelte Objekte und Listen in einem flexiblen JSON-Element sind typisch für halbstrukturierte Daten."
+        },
+        {
+          "id": "data-shapes-13",
+          "text": "Die Tabelle fact_ride im Analyse-Warehouse, mit einer Zeile pro Fahrt und denselben Measure-Spalten.",
+          "bucket": "structured",
+          "why": "Eine Faktentabelle im Warehouse besteht aus Zeilen und Spalten mit einem festen Schema."
+        },
+        {
+          "id": "data-shapes-14",
+          "text": "Videoclips einer Kamera in einem Depot.",
+          "bucket": "unstructured",
+          "why": "Video ist eine Binärdatei ohne definierte Felder."
+        },
+        {
+          "id": "data-shapes-15",
+          "text": "Ein Produktkatalog für Helme und Schlösser, gespeichert als JSON, in dem jede Produktart andere Eigenschaften hat.",
+          "bucket": "semi",
+          "why": "Verschiedene Produkte haben verschiedene Eigenschaften, die Struktur ist also locker, aber erkennbar."
+        },
+        {
+          "id": "data-shapes-16",
+          "text": "Die Tabelle memberships, die jeden Kunden mit einem Tarif verknüpft.",
+          "bucket": "structured",
+          "why": "Jede Zeile in memberships hat dieselben Spalten, also ist sie strukturiert."
+        },
+        {
+          "id": "data-shapes-17",
+          "text": "Freie Notizen, die das Depotteam in ein gemeinsames Dokument tippt, ohne definierte Felder.",
+          "bucket": "unstructured",
+          "why": "Ein freies Dokument hat kein definiertes Layout aus Feldern, also ist es unstrukturiert."
+        },
+        {
+          "id": "data-shapes-18",
+          "text": "Jedes Dokument im Cosmos DB-Container riders, das andere Eigenschaften haben kann als sein Nachbar.",
+          "bucket": "semi",
+          "why": "Cosmos DB-Elemente, die zusammen gespeichert sind, müssen keine gemeinsame Struktur haben, das ist halbstrukturiert."
+        }
+      ]
+    }
+  }
+]

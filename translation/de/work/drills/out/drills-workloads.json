@@ -1,0 +1,89 @@
+[
+  {
+    "title": "Transaktional oder analytisch?",
+    "description": "Ordne jede Brightspoke-Aufgabe danach ein, ob sie Geschäftsereignisse erfasst oder die Historie auswertet.",
+    "groups": [
+      "1.3"
+    ],
+    "buckets": [
+      {
+        "label": "Transaktional (OLTP)"
+      },
+      {
+        "label": "Analytisch"
+      }
+    ],
+    "items": [
+      {
+        "text": "Eine beendete Fahrt und ihre Zahlung speichern.",
+        "why": "Ein Geschäftsereignis schnell und sicher zu erfassen ist eine Transaktion."
+      },
+      {
+        "text": "Der Gesamtumsatz pro Bezirk und Tag für das vergangene Jahr.",
+        "why": "Eine große, rein lesende Abfrage, die die Historie zusammenfasst, ist analytisch."
+      },
+      {
+        "text": "Einem Kunden in der App die letzten fünf Fahrten anzeigen.",
+        "why": "Ein kleiner, schneller Lesezugriff auf aktuelle Datensätze ist typisch für OLTP."
+      },
+      {
+        "text": "Für den Stadtrat vergleichen, wie sich die Fahrtzahlen im Lauf des Sommers verändert haben.",
+        "why": "Viel Historie zu lesen, um ein Muster zu finden, ist analytisch."
+      },
+      {
+        "text": "Den Status eines E-Bikes auf „in Reparatur“ setzen.",
+        "why": "Eine einzelne kleine Änderung an einem aktuellen Datensatz ist transaktional."
+      },
+      {
+        "text": "Eine gespeicherte Fahrt zurückrollen, weil ihre Zahlung nicht gespeichert werden konnte.",
+        "why": "Atomarität, alles oder nichts, ist eine ACID-Regel für Transaktionen."
+      },
+      {
+        "text": "Die Tabelle fact_ride abfragen, verknüpft mit dim_date und dim_station und gruppiert nach district.",
+        "why": "Fakten- und Dimensionstabellen in einem Sternschema sind für analytische Lesezugriffe gebaut."
+      },
+      {
+        "text": "Eine stornierte Buchung entfernen.",
+        "why": "Einen Datensatz zu löschen ist eine CRUD-Operation eines transaktionalen Systems."
+      },
+      {
+        "text": "Die Fahrten des Tages in einen Data Lake kopieren und über Nacht umformen.",
+        "why": "Operative Daten in einen Lake oder ein Warehouse aufzunehmen speist die Analyse."
+      },
+      {
+        "text": "Tausende Kunden entsperren im selben Moment E-Bikes, jedes Mal als kleiner Schreibvorgang gespeichert.",
+        "why": "Viele kleine, gleichzeitige Lese- und Schreibvorgänge sind OLTP mit hohem Volumen."
+      },
+      {
+        "text": "Ein Semantikmodell bauen, das den Umsatz nach Datum, Station und Tarif vorab summiert, sodass ein Bericht vom Bezirk bis zur Station aufschlüsseln kann.",
+        "why": "Ein vorab aggregiertes Semantikmodell (OLAP) unterstützt die Analyse."
+      },
+      {
+        "text": "Eine Zahlung wird festgeschrieben und ist nach einem Neustart des Servers noch vorhanden.",
+        "why": "Dauerhaftigkeit ist das D in ACID und gehört zu Transaktionen."
+      },
+      {
+        "text": "Der Power BI-Bericht von Mei Lin im Dashboard für den Betrieb.",
+        "why": "Berichte und Dashboards über historische Daten sind das nutzende Ende der Analyse."
+      },
+      {
+        "text": "Die Mitgliedschaft eines neuen Kunden anlegen, während er sich registriert.",
+        "why": "Einen Datensatz anzulegen, während ein Ereignis eintritt, ist transaktional."
+      },
+      {
+        "text": "Rohdateien unverändert in einer Bronzeschicht behalten und daraus bereinigte Silber- und Goldschichten neu aufbauen.",
+        "why": "Die Medallion-Schichten ordnen Daten in einem Lakehouse für die Analyse."
+      },
+      {
+        "text": "Fahrttabellen mit bewusster Duplizierung umformen, damit Berichte weniger Verknüpfungen (Joins) brauchen.",
+        "why": "Daten zu denormalisieren, damit Abfragen schneller laufen, passt zu analytischer, leselastiger Arbeit."
+      },
+      {
+        "text": "Die Zahlungen von zwei Kunden werden gleichzeitig gespeichert, ohne dass einer den halbfertigen Zustand des anderen sieht.",
+        "why": "Isolation verhindert, dass sich gleichzeitige Transaktionen gegenseitig stören."
+      }
+    ],
+    "id": "workloads",
+    "srcHash": "57931ade"
+  }
+]

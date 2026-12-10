@@ -1,0 +1,89 @@
+[
+  {
+    "title": "Transactional or analytical?",
+    "description": "Sort each Brightspoke task by whether it records business events or studies history.",
+    "groups": [
+      "1.3"
+    ],
+    "buckets": [
+      {
+        "label": "Transactional (OLTP)"
+      },
+      {
+        "label": "Analytical"
+      }
+    ],
+    "items": [
+      {
+        "text": "Save a finished ride and its payment.",
+        "why": "Recording one business event quickly and safely is a transaction."
+      },
+      {
+        "text": "Total revenue per district per day for the past year.",
+        "why": "A large read-only query that summarizes history is analytical."
+      },
+      {
+        "text": "Show a rider the last five rides in the app.",
+        "why": "A small, fast read of current records is typical OLTP work."
+      },
+      {
+        "text": "Compare how ride numbers changed across the summer for the city council.",
+        "why": "Reading lots of history to find a pattern is analytical."
+      },
+      {
+        "text": "Set a bike's status to \"in repair\".",
+        "why": "A single small update to a current record is transactional."
+      },
+      {
+        "text": "Roll back a saved ride because its payment could not be saved.",
+        "why": "Atomicity, all or nothing, is an ACID rule of transactions."
+      },
+      {
+        "text": "Query the fact_ride table joined to dim_date and dim_station and grouped by district.",
+        "why": "Fact and dimension tables in a star schema are built for analytical reads."
+      },
+      {
+        "text": "Remove a canceled booking.",
+        "why": "Deleting one record is a CRUD operation of a transactional system."
+      },
+      {
+        "text": "Copy the day's rides into a data lake and reshape them overnight.",
+        "why": "Ingesting operational data into a lake or warehouse feeds analytics."
+      },
+      {
+        "text": "Thousands of riders unlock bikes at the same moment, each saved as a small write.",
+        "why": "Many small, simultaneous reads and writes are high-volume OLTP."
+      },
+      {
+        "text": "Build a semantic model that pre-adds revenue by date, station and plan so a report can drill from district to station.",
+        "why": "A pre-aggregated semantic model (OLAP) supports analysis."
+      },
+      {
+        "text": "A payment is committed and still there after the server restarts.",
+        "why": "Durability is the D in ACID, which belongs to transactions."
+      },
+      {
+        "text": "Mei Lin's Power BI report on the operations dashboard.",
+        "why": "Reports and dashboards over historical data are the consuming end of analytics."
+      },
+      {
+        "text": "Add a new rider's membership as the rider signs up.",
+        "why": "Creating a record as an event happens is transactional."
+      },
+      {
+        "text": "Keep raw files unchanged in a Bronze layer and rebuild cleaned Silver and Gold layers from them.",
+        "why": "The medallion layers organize data in a lakehouse for analytics."
+      },
+      {
+        "text": "Reshape ride tables with some deliberate duplication so reports need fewer joins.",
+        "why": "Denormalizing data so queries run faster suits analytical, read-heavy work."
+      },
+      {
+        "text": "Two riders' payments being saved at once without either seeing a half-finished state of the other.",
+        "why": "Isolation stops concurrent transactions from interfering with each other."
+      }
+    ],
+    "id": "workloads",
+    "srcHash": "57931ade"
+  }
+]

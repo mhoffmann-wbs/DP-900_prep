@@ -1,0 +1,62 @@
+[
+  {
+    "title": "Welcher Speicherdienst?",
+    "description": "Wähle den Azure-Speicherdienst, der zu jedem Datei- oder Datenbedarf von Brightspoke passt, von Blob und Data Lake über Dateifreigaben und Tabellen bis OneLake.",
+    "groups": [
+      "3.1",
+      "1.2"
+    ],
+    "cards": [
+      {
+        "prompt": "Speichere Millionen Wartungsfotos, die die App über eine API hochlädt und liest. Niemand muss sie wie Dateien auf einem Laufwerk öffnen.",
+        "why": "Blob Storage speichert unstrukturierte Dateien wie Fotos, und Anwendungen greifen über die Blob-API darauf zu."
+      },
+      {
+        "prompt": "Depot-Laptops mit Windows, Linux und macOS müssen die gemeinsamen Betriebsdokumente wie ein normales Netzlaufwerk öffnen können.",
+        "why": "Azure Files ist eine Cloud-Dateifreigabe, die Clients über SMB einbinden, daher verhält sie sich wie ein normales Laufwerk."
+      },
+      {
+        "prompt": "Ein Depot-Server soll lokal zwischengespeicherte Kopien der Dateien der Cloud-Dateifreigabe mit der Freigabe abgleichen.",
+        "why": "Die Azure-Dateisynchronisierung hält lokal zwischengespeicherte Kopien freigegebener Dateien mit der Azure Files-Freigabe synchron."
+      },
+      {
+        "prompt": "Speichere monatliche CSV- und Parquet-Exporte in echten Ordnern, nach Jahr und Monat geordnet, mit Berechtigungen für jeden Ordner.",
+        "why": "Mit eingeschaltetem hierarchischem Namespace wird Blob Storage zu Data Lake Storage Gen2, das echte Ordner und Zugriffssteuerungslisten hat. Ordner in einfachem Blob Storage sind nur Teil des Namens."
+      },
+      {
+        "prompt": "Speichere den Status der Docks als einfache Schlüssel-Wert-Zeilen. Die Station ist der Partitionsschlüssel, die Dock-Nummer ist der Zeilenschlüssel, und es sind keine Verknüpfungen (Joins) nötig.",
+        "why": "Table Storage speichert Schlüssel-Wert-Zeilen, die über einen Partitionsschlüssel plus einen Zeilenschlüssel adressiert werden."
+      },
+      {
+        "prompt": "Speichere das App-Profil jedes Kunden als flexibles JSON-Dokument, das die App mit geringer Latenz für Kunden in vielen Städten liest.",
+        "why": "Cosmos DB ist die global verteilte, schemaunabhängige NoSQL-Datenbank für Profile. Table Storage speichert einfache Schlüssel-Wert-Zeilen, keine JSON-Dokumente."
+      },
+      {
+        "prompt": "Bewahre alte nächtliche Datenbanksicherungen jahrelang zu den niedrigsten Speicherkosten auf. Es ist in Ordnung, wenn das Lesen einer Sicherung Stunden dauert.",
+        "why": "Die Archivzugriffsebene (Archive) von Blob Storage hat die niedrigsten Speicherkosten, und ein Blob muss rehydriert werden, bevor du es lesen kannst, was bis zu 15 Stunden dauern kann."
+      },
+      {
+        "prompt": "Gib dem ganzen Unternehmen einen einzigen logischen Data Lake für Analysedaten. Er wird mit jedem Microsoft Fabric-Mandanten automatisch angelegt.",
+        "why": "OneLake gehört automatisch zu jedem Fabric-Mandanten. Er basiert auf Data Lake Storage Gen2, aber du legst ihn nicht in einem Speicherkonto an."
+      },
+      {
+        "prompt": "Brightspoke hat bereits ein Speicherkonto mit flachem Blob Storage, möchte jetzt aber echte Ordner und Berechtigungen auf Dateiebene. Welcher Dienst entsteht, wenn die Einstellung für den hierarchischen Namespace eingeschaltet wird?",
+        "why": "Wenn du den hierarchischen Namespace einschaltest, wird Blob Storage zu Data Lake Storage Gen2. Das Upgrade ist nicht umkehrbar."
+      },
+      {
+        "prompt": "Azure Databricks muss jahrelange Parquet-Fahrtenhistorie in großem Umfang aus einem Speicher mit hierarchischem Dateisystem lesen und verarbeiten.",
+        "why": "Data Lake Storage Gen2 verbindet die Größenordnung und Kostenkontrolle von Blob Storage mit einem hierarchischen Dateisystem, an das sich Analysesysteme wie Databricks anbinden."
+      },
+      {
+        "prompt": "E-Bikes melden alle paar Sekunden ihren Standort und Akkustand in eine Datenbank, die eine App mit geringer Latenz liest und schreibt.",
+        "why": "Das Cosmos DB-Modul nennt IoT und Telemetrie als typischen Anwendungsfall, weil Cosmos DB hochfrequente Gerätedaten schnell aufnimmt."
+      },
+      {
+        "prompt": "Kurzzeitige Datenbanksicherungen werden selten angefasst, müssen bei Bedarf aber trotzdem innerhalb von Millisekunden zurückkommen, zu einem niedrigeren Speicherpreis als die Kalte Zugriffsebene (Cool).",
+        "why": "Die Zugriffsebene „Cold“ von Blob Storage ist für selten genutzte Daten, die trotzdem schnell abrufbar sein müssen, und die Speicherung ist günstiger als bei Cool."
+      }
+    ],
+    "id": "storage-services",
+    "srcHash": "0273f080"
+  }
+]

@@ -1,0 +1,298 @@
+[
+  {
+    "english": {
+      "id": "cosmos-apis",
+      "kind": "which",
+      "title": "Which Cosmos DB API, or not Cosmos DB?",
+      "description": "Choose the Cosmos DB API that matches an app or data model, and spot the jobs where Cosmos DB is not the right tool.",
+      "groups": [
+        "3.2"
+      ],
+      "sourceLinks": [
+        "https://learn.microsoft.com/en-us/training/modules/explore-non-relational-data-stores-azure/2-describe-azure-cosmos-db",
+        "https://learn.microsoft.com/en-us/training/modules/explore-non-relational-data-stores-azure/3-cosmos-db-apis"
+      ],
+      "cards": [
+        {
+          "id": "cosmos-apis-01",
+          "prompt": "Build a brand-new rider app that stores profiles as JSON documents and queries them with SQL-like syntax. There is no existing database to bring along.",
+          "answer": "cosmos-db-nosql",
+          "distractors": [
+            "cosmos-db-mongodb",
+            "cosmos-db-table",
+            "cosmos-db-cassandra"
+          ],
+          "why": "Cosmos DB for NoSQL is the native API for JSON documents with SQL-like queries, and the usual pick for a new app."
+        },
+        {
+          "id": "cosmos-apis-02",
+          "prompt": "A partner's existing app already uses MongoDB and the MongoDB Query Language. Point it at Cosmos DB with minimal code changes.",
+          "answer": "cosmos-db-mongodb",
+          "distractors": [
+            "cosmos-db-nosql",
+            "cosmos-db-cassandra",
+            "cosmos-db-gremlin"
+          ],
+          "why": "Cosmos DB for MongoDB lets an existing MongoDB app move with few changes."
+        },
+        {
+          "id": "cosmos-apis-03",
+          "prompt": "An existing Azure Table storage app needs more scale, global distribution and automatic secondary indexes.",
+          "answer": "cosmos-db-table",
+          "distractors": [
+            "azure-table-storage",
+            "cosmos-db-nosql",
+            "cosmos-db-gremlin"
+          ],
+          "why": "Cosmos DB for Table keeps the same key-value model but adds higher performance, global distribution and automatic secondary indexes."
+        },
+        {
+          "id": "cosmos-apis-04",
+          "prompt": "Move an existing Apache Cassandra workload to a managed cloud database while keeping its column-family tables.",
+          "answer": "cosmos-db-cassandra",
+          "distractors": [
+            "cosmos-db-nosql",
+            "cosmos-db-mongodb",
+            "cosmos-db-table"
+          ],
+          "why": "Cosmos DB for Apache Cassandra uses column-family tables and Cassandra Query Language, so a Cassandra workload can move over."
+        },
+        {
+          "id": "cosmos-apis-05",
+          "prompt": "Brightspoke wants to answer \"which riders share the same favorite stations?\", where the connections between riders and stations matter as much as the data itself.",
+          "answer": "cosmos-db-gremlin",
+          "distractors": [
+            "cosmos-db-nosql",
+            "cosmos-db-cassandra",
+            "cosmos-db-table"
+          ],
+          "why": "Cosmos DB for Apache Gremlin stores a graph of vertices joined by edges, which suits relationship questions."
+        },
+        {
+          "id": "cosmos-apis-06",
+          "prompt": "Rides, payments and memberships need complex joins and transactions across many linked tables.",
+          "answer": "azure-sql-database",
+          "distractors": [
+            "cosmos-db-nosql",
+            "cosmos-db-table",
+            "cosmos-db-mongodb"
+          ],
+          "why": "The Cosmos DB module says complex joins across many tables belong in Azure SQL Database, a relational service."
+        },
+        {
+          "id": "cosmos-apis-07",
+          "prompt": "Mei Lin needs large-scale analytical reports over years of ride history.",
+          "answer": "microsoft-fabric",
+          "distractors": [
+            "cosmos-db-nosql",
+            "cosmos-db-gremlin",
+            "azure-table-storage"
+          ],
+          "why": "Cosmos DB serves operational apps. For large-scale analytics Microsoft points to Microsoft Fabric."
+        },
+        {
+          "id": "cosmos-apis-08",
+          "prompt": "A new app needs a 99.999% availability SLA, instant autoscale and automatic multi-region failover, using the API Microsoft recommends for high-scale scenarios.",
+          "answer": "cosmos-db-nosql",
+          "distractors": [
+            "cosmos-db-mongodb",
+            "cosmos-db-cassandra",
+            "cosmos-db-table"
+          ],
+          "why": "Microsoft recommends the NoSQL API for high-scale scenarios that need those features."
+        },
+        {
+          "id": "cosmos-apis-09",
+          "prompt": "Spot a group of accounts that share payment cards and devices. The links between the accounts are the clue, so the data is stored as vertices and edges and traversed.",
+          "answer": "cosmos-db-gremlin",
+          "distractors": [
+            "cosmos-db-mongodb",
+            "cosmos-db-cassandra",
+            "cosmos-db-table"
+          ],
+          "why": "Fraud detection is a typical graph use case, and Gremlin is the language for traversing the graph."
+        },
+        {
+          "id": "cosmos-apis-10",
+          "prompt": "An app runs queries such as SELECT * FROM riders r WHERE r.id = \"rider-0007\" and gets JSON documents back.",
+          "answer": "cosmos-db-nosql",
+          "distractors": [
+            "cosmos-db-mongodb",
+            "cosmos-db-cassandra",
+            "cosmos-db-gremlin"
+          ],
+          "why": "The NoSQL API reads like SQL but returns JSON documents. MongoDB uses MQL, Cassandra uses CQL and Gremlin traverses graphs."
+        },
+        {
+          "id": "cosmos-apis-11",
+          "prompt": "A partner's app stores documents as BSON and is written for the MongoDB wire protocol and its query language.",
+          "answer": "cosmos-db-mongodb",
+          "distractors": [
+            "cosmos-db-nosql",
+            "cosmos-db-table",
+            "cosmos-db-gremlin"
+          ],
+          "why": "Cosmos DB for MongoDB stores documents as BSON and speaks the MongoDB query language."
+        },
+        {
+          "id": "cosmos-apis-12",
+          "prompt": "A partner's tool speaks Cassandra Query Language, which is similar to SQL, against tables whose rows needn't share the same columns.",
+          "answer": "cosmos-db-cassandra",
+          "distractors": [
+            "cosmos-db-nosql",
+            "cosmos-db-mongodb",
+            "cosmos-db-gremlin"
+          ],
+          "why": "CQL and column-family tables are the signature of the Cosmos DB for Apache Cassandra API."
+        }
+      ]
+    },
+    "german": {
+      "id": "cosmos-apis",
+      "kind": "which",
+      "title": "Welche Cosmos DB-API, oder gar nicht Cosmos DB?",
+      "description": "Wähle die Cosmos DB-API, die zu einer App oder einem Datenmodell passt, und erkenne die Aufgaben, für die Cosmos DB nicht das richtige Werkzeug ist.",
+      "groups": [
+        "3.2"
+      ],
+      "sourceLinks": [
+        "https://learn.microsoft.com/en-us/training/modules/explore-non-relational-data-stores-azure/2-describe-azure-cosmos-db",
+        "https://learn.microsoft.com/en-us/training/modules/explore-non-relational-data-stores-azure/3-cosmos-db-apis"
+      ],
+      "cards": [
+        {
+          "id": "cosmos-apis-01",
+          "prompt": "Baue eine brandneue Kunden-App, die Profile als JSON-Dokumente speichert und sie mit SQL-ähnlicher Syntax abfragt. Es gibt keine vorhandene Datenbank, die mitgenommen werden müsste.",
+          "answer": "cosmos-db-nosql",
+          "distractors": [
+            "cosmos-db-mongodb",
+            "cosmos-db-table",
+            "cosmos-db-cassandra"
+          ],
+          "why": "Cosmos DB for NoSQL ist die native API für JSON-Dokumente mit SQL-ähnlichen Abfragen und die übliche Wahl für eine neue App."
+        },
+        {
+          "id": "cosmos-apis-02",
+          "prompt": "Die vorhandene App eines Partners nutzt bereits MongoDB und die MongoDB Query Language. Richte sie mit minimalen Codeänderungen auf Cosmos DB aus.",
+          "answer": "cosmos-db-mongodb",
+          "distractors": [
+            "cosmos-db-nosql",
+            "cosmos-db-cassandra",
+            "cosmos-db-gremlin"
+          ],
+          "why": "Mit Cosmos DB for MongoDB lässt sich eine vorhandene MongoDB-App mit wenigen Änderungen umziehen."
+        },
+        {
+          "id": "cosmos-apis-03",
+          "prompt": "Eine vorhandene App für Azure Table Storage braucht mehr Skalierung, globale Verteilung und automatische sekundäre Indizes.",
+          "answer": "cosmos-db-table",
+          "distractors": [
+            "azure-table-storage",
+            "cosmos-db-nosql",
+            "cosmos-db-gremlin"
+          ],
+          "why": "Cosmos DB for Table behält dasselbe Schlüssel-Wert-Modell, bietet aber höhere Leistung, globale Verteilung und automatische sekundäre Indizes."
+        },
+        {
+          "id": "cosmos-apis-04",
+          "prompt": "Verschiebe eine vorhandene Apache Cassandra-Arbeitslast in eine verwaltete Cloud-Datenbank und behalte dabei ihre Tabellen mit Spaltenfamilien.",
+          "answer": "cosmos-db-cassandra",
+          "distractors": [
+            "cosmos-db-nosql",
+            "cosmos-db-mongodb",
+            "cosmos-db-table"
+          ],
+          "why": "Cosmos DB for Apache Cassandra nutzt Tabellen mit Spaltenfamilien und die Cassandra Query Language, daher kann eine Cassandra-Arbeitslast umziehen."
+        },
+        {
+          "id": "cosmos-apis-05",
+          "prompt": "Brightspoke möchte die Frage „Welche Kunden teilen dieselben Lieblingsstationen?“ beantworten, wobei die Verbindungen zwischen Kunden und Stationen genauso wichtig sind wie die Daten selbst.",
+          "answer": "cosmos-db-gremlin",
+          "distractors": [
+            "cosmos-db-nosql",
+            "cosmos-db-cassandra",
+            "cosmos-db-table"
+          ],
+          "why": "Cosmos DB for Apache Gremlin speichert einen Graphen aus Knoten, die durch Kanten verbunden sind, was zu Fragen über Beziehungen passt."
+        },
+        {
+          "id": "cosmos-apis-06",
+          "prompt": "Fahrten, Zahlungen und Mitgliedschaften brauchen komplexe Verknüpfungen (Joins) und Transaktionen über viele verknüpfte Tabellen hinweg.",
+          "answer": "azure-sql-database",
+          "distractors": [
+            "cosmos-db-nosql",
+            "cosmos-db-table",
+            "cosmos-db-mongodb"
+          ],
+          "why": "Laut Cosmos DB-Modul gehören komplexe Verknüpfungen über viele Tabellen in Azure SQL-Datenbank, einen relationalen Dienst."
+        },
+        {
+          "id": "cosmos-apis-07",
+          "prompt": "Mei Lin braucht Berichte für umfangreiche Analysen über die Fahrtenhistorie mehrerer Jahre.",
+          "answer": "microsoft-fabric",
+          "distractors": [
+            "cosmos-db-nosql",
+            "cosmos-db-gremlin",
+            "azure-table-storage"
+          ],
+          "why": "Cosmos DB bedient operative Apps. Für Analysen in großem Umfang verweist Microsoft auf Microsoft Fabric."
+        },
+        {
+          "id": "cosmos-apis-08",
+          "prompt": "Eine neue App braucht eine SLA mit 99,999 % Verfügbarkeit, sofortige Autoskalierung und automatisches Failover über mehrere Regionen, und zwar mit der API, die Microsoft für Szenarien mit hoher Skalierung empfiehlt.",
+          "answer": "cosmos-db-nosql",
+          "distractors": [
+            "cosmos-db-mongodb",
+            "cosmos-db-cassandra",
+            "cosmos-db-table"
+          ],
+          "why": "Microsoft empfiehlt die NoSQL-API für Szenarien mit hoher Skalierung, die diese Funktionen brauchen."
+        },
+        {
+          "id": "cosmos-apis-09",
+          "prompt": "Erkenne eine Gruppe von Konten, die sich Zahlungskarten und Geräte teilen. Die Verbindungen zwischen den Konten sind der Hinweis, daher werden die Daten als Knoten und Kanten gespeichert und durchlaufen.",
+          "answer": "cosmos-db-gremlin",
+          "distractors": [
+            "cosmos-db-mongodb",
+            "cosmos-db-cassandra",
+            "cosmos-db-table"
+          ],
+          "why": "Betrugserkennung ist ein typischer Graph-Anwendungsfall, und Gremlin ist die Sprache, mit der der Graph durchlaufen wird."
+        },
+        {
+          "id": "cosmos-apis-10",
+          "prompt": "Eine App führt Abfragen aus wie SELECT * FROM riders r WHERE r.id = \"rider-0007\" und erhält JSON-Dokumente zurück.",
+          "answer": "cosmos-db-nosql",
+          "distractors": [
+            "cosmos-db-mongodb",
+            "cosmos-db-cassandra",
+            "cosmos-db-gremlin"
+          ],
+          "why": "Die NoSQL-API liest sich wie SQL, liefert aber JSON-Dokumente zurück. MongoDB nutzt MQL, Cassandra nutzt CQL, und Gremlin durchläuft Graphen."
+        },
+        {
+          "id": "cosmos-apis-11",
+          "prompt": "Die App eines Partners speichert Dokumente als BSON und ist für das MongoDB-Wire-Protokoll und dessen Abfragesprache geschrieben.",
+          "answer": "cosmos-db-mongodb",
+          "distractors": [
+            "cosmos-db-nosql",
+            "cosmos-db-table",
+            "cosmos-db-gremlin"
+          ],
+          "why": "Cosmos DB for MongoDB speichert Dokumente als BSON und versteht die MongoDB-Abfragesprache."
+        },
+        {
+          "id": "cosmos-apis-12",
+          "prompt": "Ein Tool eines Partners spricht die Cassandra Query Language, die SQL ähnelt, auf Tabellen, deren Zeilen nicht dieselben Spalten haben müssen.",
+          "answer": "cosmos-db-cassandra",
+          "distractors": [
+            "cosmos-db-nosql",
+            "cosmos-db-mongodb",
+            "cosmos-db-gremlin"
+          ],
+          "why": "CQL und Tabellen mit Spaltenfamilien sind das Kennzeichen der Cosmos DB for Apache Cassandra-API."
+        }
+      ]
+    }
+  }
+]

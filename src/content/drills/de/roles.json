@@ -1,0 +1,94 @@
+{
+  "title": "Welche Datenrolle?",
+  "description": "Ordne jede Aufgabe der Datenrolle zu, die sie bei Brightspoke verantwortet.",
+  "groups": [
+    "1.4"
+  ],
+  "buckets": [
+    {
+      "label": "Datenbankadministrator"
+    },
+    {
+      "label": "Data Engineer"
+    },
+    {
+      "label": "Datenanalyst"
+    }
+  ],
+  "items": [
+    {
+      "text": "Die Buchungsdatenbank nach einem Ausfall wiederherstellen.",
+      "why": "Sicherung und Wiederherstellung gehören zum Datenbankadministrator."
+    },
+    {
+      "text": "Eine Pipeline bauen, die Fahrtdaten bereinigt und das Fabric-Lakehouse lädt.",
+      "why": "Pipelines zur Datenaufnahme und die Bereinigung gehören zum Data Engineering."
+    },
+    {
+      "text": "Einen Bericht entwerfen, der zeigt, wie sich die Fahrten im Lauf des Monats verändert haben.",
+      "why": "Berichte und Visualisierungen, die Trends zeigen, sind die Arbeit des Datenanalysten."
+    },
+    {
+      "text": "Dem Konto der mobilen App das Recht geben, Fahrten per SELECT zu lesen und per INSERT einzufügen, aber niemals etwas per DROP zu entfernen.",
+      "why": "Zugriff auf die Daten zu erteilen und zu verweigern ist Aufgabe des Datenbankadministrators."
+    },
+    {
+      "text": "Die nächtlichen Pipelines überwachen, damit das Laden am Morgen rechtzeitig fertig wird.",
+      "why": "Datenpipelines zu verwalten und zu überwachen ist eine Aufgabe des Data Engineers."
+    },
+    {
+      "text": "Die Fahrtdaten untersuchen, um herauszufinden, welche Bezirke am stärksten ausgelastet sind.",
+      "why": "Daten auf Trends und Zusammenhänge zu untersuchen ist, was Datenanalysten tun."
+    },
+    {
+      "text": "Den Sicherungsplan und den Wiederherstellungsplan für die Buchungsdatenbank festlegen.",
+      "why": "Der Datenbankadministrator erarbeitet mit den Beteiligten die Richtlinien für Sicherung und Wiederherstellung."
+    },
+    {
+      "text": "Telemetriedaten und Cosmos DB-Profile in den Data Lake kopieren.",
+      "why": "Daten aus vielen Quellen in analytische Speicher zu bringen ist die Aufgabe des Data Engineers."
+    },
+    {
+      "text": "Das Power BI-Dashboard für den Betrieb für die Führungskräfte bauen.",
+      "why": "Dashboards für Fachanwenderinnen und Fachanwender zu bauen ist das Ergebnis der Arbeit des Datenanalysten."
+    },
+    {
+      "text": "Eine langsame Abfrage optimieren, damit die Kunden-App schnell bleibt.",
+      "why": "Verfügbarkeit und Leistung von Datenbanken gehören zum Datenbankadministrator."
+    },
+    {
+      "text": "Regeln zur Data Governance festlegen und dafür sorgen, dass der Datenschutz in lokalen Speichern und Cloudspeichern gewahrt bleibt.",
+      "why": "Governance und Datenschutz über Speicher hinweg gehören zu den aufgeführten Aufgaben des Data Engineers."
+    },
+    {
+      "text": "Ein analytisches Modell, etwa ein Semantikmodell, für den Bericht an den Stadtrat entwerfen und bauen.",
+      "why": "Analytische Modelle für Berichte zu bauen ist eine Aufgabe des Datenanalysten."
+    },
+    {
+      "text": "Die Azure SQL-Datenbank hinter der Kunden-App bereitstellen und verwalten.",
+      "why": "Der Datenbankadministrator stellt die transaktionalen Datenbanksysteme bereit und verwaltet sie."
+    },
+    {
+      "text": "Den Datenspeicher für Analyseworkloads entwerfen, etwa ein Warehouse für das Sternschema.",
+      "why": "Data Engineers entwerfen und implementieren Speicher für Analyseworkloads."
+    },
+    {
+      "text": "Die Daten untersuchen, um Zusammenhänge zwischen Fahrtstrecke und Fahrtdauer zu finden.",
+      "why": "Zusammenhänge in Daten zu suchen ist Arbeit des Datenanalysten."
+    },
+    {
+      "text": "Die transaktionale Datenbank am Laufen halten, mit gleichbleibender Leistung.",
+      "why": "Datenbanken verfügbar zu halten und leistungsfähig zu betreiben ist die Kernaufgabe des Datenbankadministrators."
+    },
+    {
+      "text": "Die Pipelines definieren und planen, die Daten aus den operativen Datenbanken in die Analyse bewegen.",
+      "why": "Pipelines zu definieren und zu planen ist die Arbeit des Data Engineers."
+    },
+    {
+      "text": "Rohe Fahrtdaten in Erkenntnisse verwandeln, die zu den fachlichen Fragen des Stadtrats passen.",
+      "why": "Der Datenanalyst macht aus Daten Erkenntnisse, die auf den fachlichen Anforderungen beruhen."
+    }
+  ],
+  "id": "roles",
+  "srcHash": "2a2ec12b"
+}

@@ -47,10 +47,11 @@ concerns = [json.loads(l) for l in open(concerns_file) if l.strip()]
 problems = 0
 if target.endswith('.json'):
     data = json.loads(path.read_text())
-    by_id = {o['id']: o for o in data}
+    overlays = data if isinstance(data, list) else [data]  # drill decks and sims hold one overlay
+    by_id = {o['id']: o for o in overlays}
     for c in concerns:
         if c['id'] in rejected: continue
-        item = by_id.get(c['item'])
+        item = by_id.get(c['item']) or (overlays[0] if len(overlays) == 1 else None)
         if item is None: print(f"SKIP {c['id']}: no item {c['item']}"); problems += 1; continue
         hit = resolve(item, c.get('field', '')) if c.get('field') else None
         if hit:

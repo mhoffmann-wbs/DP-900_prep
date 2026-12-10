@@ -1,0 +1,96 @@
+[
+  {
+    "title": "Which data role?",
+    "description": "Sort each task by the data role that owns it at Brightspoke.",
+    "groups": [
+      "1.4"
+    ],
+    "buckets": [
+      {
+        "label": "Database administrator"
+      },
+      {
+        "label": "Data engineer"
+      },
+      {
+        "label": "Data analyst"
+      }
+    ],
+    "items": [
+      {
+        "text": "Restore the booking database after a failure.",
+        "why": "Backup and recovery belong to the database administrator."
+      },
+      {
+        "text": "Build a pipeline that cleans ride data and loads the Fabric lakehouse.",
+        "why": "Ingestion pipelines and cleansing are data engineering."
+      },
+      {
+        "text": "Design a report that shows how rides changed over the month.",
+        "why": "Reports and visualizations that show trends are the analyst's work."
+      },
+      {
+        "text": "Grant the mobile app's account permission to SELECT and INSERT rides, but never DROP anything.",
+        "why": "Granting and denying access to the data is the DBA's job."
+      },
+      {
+        "text": "Monitor the nightly pipelines so the morning load finishes on time.",
+        "why": "Managing and monitoring data pipelines is a data engineer duty."
+      },
+      {
+        "text": "Explore the ride data to find which districts are busiest.",
+        "why": "Exploring data for trends and relationships is what analysts do."
+      },
+      {
+        "text": "Set the backup schedule and recovery plan for the booking database.",
+        "why": "The DBA works out backup and recovery policies with stakeholders."
+      },
+      {
+        "text": "Copy telemetry and Cosmos DB profiles into the data lake.",
+        "why": "Bringing data from many sources into analytical stores is the engineer's job."
+      },
+      {
+        "text": "Build the Power BI operations dashboard for managers.",
+        "why": "Building dashboards for business users is the analyst's output."
+      },
+      {
+        "text": "Tune a slow query so the rider app stays fast.",
+        "why": "Availability and performance of databases belong to the DBA."
+      },
+      {
+        "text": "Identify data governance rules and make sure privacy is kept across on-premises and cloud stores.",
+        "why": "Governance and privacy across stores are listed among the engineer's duties."
+      },
+      {
+        "text": "Design and build an analytical model, such as a semantic model, for the city council report.",
+        "why": "Building analytical models for reporting is an analyst duty."
+      },
+      {
+        "text": "Provision and manage the Azure SQL Database behind the rider app.",
+        "why": "The DBA provisions and manages the transactional database systems."
+      },
+      {
+        "text": "Design the data store for analytical workloads, such as a warehouse for the star schema.",
+        "why": "Data engineers design and implement stores for analytical workloads."
+      },
+      {
+        "text": "Explore the data to find relationships between ride distance and ride duration.",
+        "why": "Looking for relationships in data is analyst work."
+      },
+      {
+        "text": "Keep the transactional database up and running with consistent performance.",
+        "why": "Keeping databases available and performing well is the DBA's core duty."
+      },
+      {
+        "text": "Define and schedule the pipelines that move data from the operational databases into analytics.",
+        "why": "Defining and scheduling pipelines is the data engineer's work."
+      },
+      {
+        "text": "Turn raw ride data into insights that match the council's business questions.",
+        "why": "The analyst turns data into insights based on business requirements."
+      }
+    ],
+    "id": "roles",
+    "srcHash": "2a2ec12b"
+  }
+]

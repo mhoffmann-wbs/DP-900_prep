@@ -1,0 +1,61 @@
+[
+  {
+    "title": "Welcher Echtzeitdienst?",
+    "description": "Ordne eine Streamingaufgabe von Brightspoke dem Teil von Fabric Real-Time Intelligence oder dem Azure-Dienst zu, der sie übernimmt.",
+    "groups": [
+      "4.2"
+    ],
+    "cards": [
+      {
+        "prompt": "Nimm die Telemetriedaten von E-Bikes und Docks innerhalb von Microsoft Fabric auf, filtere und leite sie weiter, und sende sie dann an ein Lakehouse oder ein Eventhouse.",
+        "why": "Ein Eventstream bewegt Daten: Er nimmt Streamingereignisse auf, leitet sie weiter und transformiert sie."
+      },
+      {
+        "prompt": "Speichere aktuelle Telemetriedaten in einer Datenbank, die für Zeitreihen- und Ereignisdaten gebaut ist und mit KQL abgefragt wird.",
+        "why": "Ein Eventhouse speichert Ereignisdaten und wird mit der Kusto Query Language abgefragt."
+      },
+      {
+        "prompt": "Sende automatisch eine Warnung, wenn ein Dock meldet, dass es voll ist.",
+        "why": "Activator löst automatische Aktionen aus, wenn Streamingdaten von dir festgelegte Bedingungen erfüllen."
+      },
+      {
+        "prompt": "Zeige dem Betrieb eine Live-Karte (map) mit leeren Docks und niedrigen Akkuständen.",
+        "why": "Echtzeitdashboards (Real-Time Dashboards) sind der Teil von Real-Time Intelligence für die Live-Visualisierung."
+      },
+      {
+        "prompt": "Gib anderen Teams einen zentralen Katalog, in dem sie die Streamingdatenquellen der Organisation finden, erkunden und teilen können.",
+        "why": "Der Echtzeit-Hub (Real-Time hub) ist der zentrale Katalog der Streamingdatenquellen."
+      },
+      {
+        "prompt": "Führe einen Streamingauftrag außerhalb von Fabric aus, mit einer Streamingquelle, einer unbefristeten Abfrage (Perpetual Query) und einer Ausgabe. Es ist ein PaaS-Dienst.",
+        "why": "Azure Stream Analytics ist der PaaS-Dienst für Streamingaufträge aus Eingabe, Abfrage und Ausgabe und lässt sich außerhalb von Fabric nutzen."
+      },
+      {
+        "prompt": "Nimm eine große Menge an Ereignissen der Fahrten-App aus dem eigenen Backend von Brightspoke auf, nicht von Geräten, und liefere die Ereignisse innerhalb einer Partition in der richtigen Reihenfolge.",
+        "why": "Event Hubs nimmt große Mengen an Ereignisdaten auf. IoT Hub ist der Dienst, der für IoT-Geräte optimiert ist."
+      },
+      {
+        "prompt": "Nimm Ereignisse der E-Bike- und Dock-Sensoren von Brightspoke mit einer Quelle auf, die für Internet-of-Things-Geräte optimiert ist.",
+        "why": "IoT Hub ähnelt Event Hubs, ist aber für Ereignisdaten von IoT-Geräten optimiert. Er ist eine Quelle, keine Verarbeitungs-Engine."
+      },
+      {
+        "prompt": "Das Team von Tomás Herrera schreibt bereits Apache Spark-Code und möchte die Telemetriedaten mit Structured Streaming wie eine Tabelle behandeln, die ständig weiterwächst.",
+        "why": "Spark Structured Streaming läuft auf Spark-basierten Diensten wie Azure Databricks und passt zu Teams, die bereits Spark nutzen."
+      },
+      {
+        "prompt": "Decke die gesamte Strecke ab, vom Eintreffen der Daten bis zur Live-Visualisierung und automatischen Aktion, in einem Fabric-Arbeitsbereich.",
+        "why": "Real-Time Intelligence ist das integrierte Fabric-Toolset von der Datenaufnahme bis zu Visualisierung und Aktion."
+      },
+      {
+        "prompt": "Tomás Herrera möchte die Telemetriedaten der letzten Stunde schnell mit der Kusto Query Language abfragen.",
+        "why": "KQL-Abfragen laufen auf einem Eventhouse, der Datenbank für Zeitreihen- und Ereignisdaten."
+      },
+      {
+        "prompt": "Wenn der Akkustand eines E-Bikes unter einen festgelegten Wert fällt, benachrichtige automatisch das Reparaturteam, ohne dass jemand auf einen Bildschirm schauen muss.",
+        "why": "Activator handelt auf Streamingdaten, wenn deine Bedingung erfüllt ist. Dashboards zeigen Daten nur an, und Eventstream leitet sie nur weiter."
+      }
+    ],
+    "id": "real-time-services",
+    "srcHash": "ddafcb27"
+  }
+]

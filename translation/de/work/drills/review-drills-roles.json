@@ -1,0 +1,270 @@
+[
+  {
+    "english": {
+      "id": "roles",
+      "kind": "sort",
+      "title": "Which data role?",
+      "description": "Sort each task by the data role that owns it at Brightspoke.",
+      "groups": [
+        "1.4"
+      ],
+      "buckets": [
+        {
+          "id": "dba",
+          "label": "Database administrator"
+        },
+        {
+          "id": "engineer",
+          "label": "Data engineer"
+        },
+        {
+          "id": "analyst",
+          "label": "Data analyst"
+        }
+      ],
+      "items": [
+        {
+          "id": "roles-01",
+          "text": "Restore the booking database after a failure.",
+          "bucket": "dba",
+          "why": "Backup and recovery belong to the database administrator."
+        },
+        {
+          "id": "roles-02",
+          "text": "Build a pipeline that cleans ride data and loads the Fabric lakehouse.",
+          "bucket": "engineer",
+          "why": "Ingestion pipelines and cleansing are data engineering."
+        },
+        {
+          "id": "roles-03",
+          "text": "Design a report that shows how rides changed over the month.",
+          "bucket": "analyst",
+          "why": "Reports and visualizations that show trends are the analyst's work."
+        },
+        {
+          "id": "roles-04",
+          "text": "Grant the mobile app's account permission to SELECT and INSERT rides, but never DROP anything.",
+          "bucket": "dba",
+          "why": "Granting and denying access to the data is the DBA's job."
+        },
+        {
+          "id": "roles-05",
+          "text": "Monitor the nightly pipelines so the morning load finishes on time.",
+          "bucket": "engineer",
+          "why": "Managing and monitoring data pipelines is a data engineer duty."
+        },
+        {
+          "id": "roles-06",
+          "text": "Explore the ride data to find which districts are busiest.",
+          "bucket": "analyst",
+          "why": "Exploring data for trends and relationships is what analysts do."
+        },
+        {
+          "id": "roles-07",
+          "text": "Set the backup schedule and recovery plan for the booking database.",
+          "bucket": "dba",
+          "why": "The DBA works out backup and recovery policies with stakeholders."
+        },
+        {
+          "id": "roles-08",
+          "text": "Copy telemetry and Cosmos DB profiles into the data lake.",
+          "bucket": "engineer",
+          "why": "Bringing data from many sources into analytical stores is the engineer's job."
+        },
+        {
+          "id": "roles-09",
+          "text": "Build the Power BI operations dashboard for managers.",
+          "bucket": "analyst",
+          "why": "Building dashboards for business users is the analyst's output."
+        },
+        {
+          "id": "roles-10",
+          "text": "Tune a slow query so the rider app stays fast.",
+          "bucket": "dba",
+          "why": "Availability and performance of databases belong to the DBA."
+        },
+        {
+          "id": "roles-11",
+          "text": "Identify data governance rules and make sure privacy is kept across on-premises and cloud stores.",
+          "bucket": "engineer",
+          "why": "Governance and privacy across stores are listed among the engineer's duties."
+        },
+        {
+          "id": "roles-12",
+          "text": "Design and build an analytical model, such as a semantic model, for the city council report.",
+          "bucket": "analyst",
+          "why": "Building analytical models for reporting is an analyst duty."
+        },
+        {
+          "id": "roles-13",
+          "text": "Provision and manage the Azure SQL Database behind the rider app.",
+          "bucket": "dba",
+          "why": "The DBA provisions and manages the transactional database systems."
+        },
+        {
+          "id": "roles-14",
+          "text": "Design the data store for analytical workloads, such as a warehouse for the star schema.",
+          "bucket": "engineer",
+          "why": "Data engineers design and implement stores for analytical workloads."
+        },
+        {
+          "id": "roles-15",
+          "text": "Explore the data to find relationships between ride distance and ride duration.",
+          "bucket": "analyst",
+          "why": "Looking for relationships in data is analyst work."
+        },
+        {
+          "id": "roles-16",
+          "text": "Keep the transactional database up and running with consistent performance.",
+          "bucket": "dba",
+          "why": "Keeping databases available and performing well is the DBA's core duty."
+        },
+        {
+          "id": "roles-17",
+          "text": "Define and schedule the pipelines that move data from the operational databases into analytics.",
+          "bucket": "engineer",
+          "why": "Defining and scheduling pipelines is the data engineer's work."
+        },
+        {
+          "id": "roles-18",
+          "text": "Turn raw ride data into insights that match the council's business questions.",
+          "bucket": "analyst",
+          "why": "The analyst turns data into insights based on business requirements."
+        }
+      ]
+    },
+    "german": {
+      "id": "roles",
+      "kind": "sort",
+      "title": "Welche Datenrolle?",
+      "description": "Ordne jede Aufgabe der Datenrolle zu, die sie bei Brightspoke verantwortet.",
+      "groups": [
+        "1.4"
+      ],
+      "buckets": [
+        {
+          "id": "dba",
+          "label": "Datenbankadministrator"
+        },
+        {
+          "id": "engineer",
+          "label": "Data Engineer"
+        },
+        {
+          "id": "analyst",
+          "label": "Datenanalyst"
+        }
+      ],
+      "items": [
+        {
+          "id": "roles-01",
+          "text": "Die Buchungsdatenbank nach einem Ausfall wiederherstellen.",
+          "bucket": "dba",
+          "why": "Sicherung und Wiederherstellung gehören zum Datenbankadministrator."
+        },
+        {
+          "id": "roles-02",
+          "text": "Eine Pipeline bauen, die Fahrtdaten bereinigt und das Fabric-Lakehouse lädt.",
+          "bucket": "engineer",
+          "why": "Pipelines zur Datenaufnahme und die Bereinigung gehören zum Data Engineering."
+        },
+        {
+          "id": "roles-03",
+          "text": "Einen Bericht entwerfen, der zeigt, wie sich die Fahrten im Lauf des Monats verändert haben.",
+          "bucket": "analyst",
+          "why": "Berichte und Visualisierungen, die Trends zeigen, sind die Arbeit des Datenanalysten."
+        },
+        {
+          "id": "roles-04",
+          "text": "Dem Konto der mobilen App das Recht geben, Fahrten per SELECT zu lesen und per INSERT einzufügen, aber niemals etwas per DROP zu entfernen.",
+          "bucket": "dba",
+          "why": "Zugriff auf die Daten zu erteilen und zu verweigern ist Aufgabe des Datenbankadministrators."
+        },
+        {
+          "id": "roles-05",
+          "text": "Die nächtlichen Pipelines überwachen, damit das Laden am Morgen rechtzeitig fertig wird.",
+          "bucket": "engineer",
+          "why": "Datenpipelines zu verwalten und zu überwachen ist eine Aufgabe des Data Engineers."
+        },
+        {
+          "id": "roles-06",
+          "text": "Die Fahrtdaten untersuchen, um herauszufinden, welche Bezirke am stärksten ausgelastet sind.",
+          "bucket": "analyst",
+          "why": "Daten auf Trends und Zusammenhänge zu untersuchen ist, was Datenanalysten tun."
+        },
+        {
+          "id": "roles-07",
+          "text": "Den Sicherungsplan und den Wiederherstellungsplan für die Buchungsdatenbank festlegen.",
+          "bucket": "dba",
+          "why": "Der Datenbankadministrator erarbeitet mit den Beteiligten die Richtlinien für Sicherung und Wiederherstellung."
+        },
+        {
+          "id": "roles-08",
+          "text": "Telemetriedaten und Cosmos DB-Profile in den Data Lake kopieren.",
+          "bucket": "engineer",
+          "why": "Daten aus vielen Quellen in analytische Speicher zu bringen ist die Aufgabe des Data Engineers."
+        },
+        {
+          "id": "roles-09",
+          "text": "Das Power BI-Dashboard für den Betrieb für die Führungskräfte bauen.",
+          "bucket": "analyst",
+          "why": "Dashboards für Fachanwenderinnen und Fachanwender zu bauen ist das Ergebnis der Arbeit des Datenanalysten."
+        },
+        {
+          "id": "roles-10",
+          "text": "Eine langsame Abfrage optimieren, damit die Kunden-App schnell bleibt.",
+          "bucket": "dba",
+          "why": "Verfügbarkeit und Leistung von Datenbanken gehören zum Datenbankadministrator."
+        },
+        {
+          "id": "roles-11",
+          "text": "Regeln zur Data Governance festlegen und dafür sorgen, dass der Datenschutz in lokalen Speichern und Cloudspeichern gewahrt bleibt.",
+          "bucket": "engineer",
+          "why": "Governance und Datenschutz über Speicher hinweg gehören zu den aufgeführten Aufgaben des Data Engineers."
+        },
+        {
+          "id": "roles-12",
+          "text": "Ein analytisches Modell, etwa ein Semantikmodell, für den Bericht an den Stadtrat entwerfen und bauen.",
+          "bucket": "analyst",
+          "why": "Analytische Modelle für Berichte zu bauen ist eine Aufgabe des Datenanalysten."
+        },
+        {
+          "id": "roles-13",
+          "text": "Die Azure SQL-Datenbank hinter der Kunden-App bereitstellen und verwalten.",
+          "bucket": "dba",
+          "why": "Der Datenbankadministrator stellt die transaktionalen Datenbanksysteme bereit und verwaltet sie."
+        },
+        {
+          "id": "roles-14",
+          "text": "Den Datenspeicher für Analyseworkloads entwerfen, etwa ein Warehouse für das Sternschema.",
+          "bucket": "engineer",
+          "why": "Data Engineers entwerfen und implementieren Speicher für Analyseworkloads."
+        },
+        {
+          "id": "roles-15",
+          "text": "Die Daten untersuchen, um Zusammenhänge zwischen Fahrtstrecke und Fahrtdauer zu finden.",
+          "bucket": "analyst",
+          "why": "Zusammenhänge in Daten zu suchen ist Arbeit des Datenanalysten."
+        },
+        {
+          "id": "roles-16",
+          "text": "Die transaktionale Datenbank am Laufen halten, mit gleichbleibender Leistung.",
+          "bucket": "dba",
+          "why": "Datenbanken verfügbar zu halten und leistungsfähig zu betreiben ist die Kernaufgabe des Datenbankadministrators."
+        },
+        {
+          "id": "roles-17",
+          "text": "Die Pipelines definieren und planen, die Daten aus den operativen Datenbanken in die Analyse bewegen.",
+          "bucket": "engineer",
+          "why": "Pipelines zu definieren und zu planen ist die Arbeit des Data Engineers."
+        },
+        {
+          "id": "roles-18",
+          "text": "Rohe Fahrtdaten in Erkenntnisse verwandeln, die zu den fachlichen Fragen des Stadtrats passen.",
+          "bucket": "analyst",
+          "why": "Der Datenanalyst macht aus Daten Erkenntnisse, die auf den fachlichen Anforderungen beruhen."
+        }
+      ]
+    }
+  }
+]

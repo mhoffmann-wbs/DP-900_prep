@@ -169,3 +169,9 @@ Report: files written, items translated, concerns by severity, the final checker
 - Named staff with their English role title, also in scenarios: "Mei Lin, Data Analyst bei Brightspoke", never "Datenanalyst".
 - "Karte" always carries "(map)" or "(card)"; "das Smart Narrative"; groups of people take pair forms ("Fachanwenderinnen und Fachanwender").
 - Add no sentence the English doesn't have, and no "nur"/"immer" the English doesn't state.
+
+## Rulings from the drills wave, binding
+
+- Before keeping a term English, search the whole glossary, including plural and compound forms ("shortcut" is "OneLake-Verknüpfung (shortcut)").
+- A role title for named staff appears only where the English gives one; never add it.
+- "virtual machine" → "virtueller Computer"; removing a row is "löschen", removing a table or object "entfernen".

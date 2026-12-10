@@ -1,0 +1,154 @@
+[
+  {
+    "en": "Warehouse",
+    "de": "Warehouse",
+    "rule": "keep-en",
+    "article": "das",
+    "avoid": [
+      "Lagerhaus",
+      "Lagerhäuser"
+    ],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "structured data",
+    "de": "strukturierte Daten",
+    "rule": "official",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "semi-structured data",
+    "de": "halbstrukturierte Daten",
+    "rule": "official",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "table",
+    "de": "Tabelle",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "row",
+    "de": "Zeile",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "column",
+    "de": "Spalte",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "query",
+    "de": "Abfrage",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "container",
+    "de": "Container",
+    "rule": "keep-en",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "fact table",
+    "de": "Faktentabelle",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "measure",
+    "de": "Measure",
+    "rule": "both",
+    "article": "das",
+    "avoid": [
+      "Maßnahme"
+    ],
+    "note": "Power BI shows \"Measure\"; some pages say \"Kennzahl\".",
+    "kind": "concept"
+  },
+  {
+    "en": "capacity",
+    "de": "Kapazität",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "rider (Brightspoke customer)",
+    "de": "Kunde",
+    "rule": "official",
+    "article": "der",
+    "avoid": [
+      "Rider",
+      "Ridern",
+      "Riders",
+      "Ridernummer",
+      "Ridernummern",
+      "Fahrende",
+      "Fahrenden",
+      "Fahrender",
+      "Fahrer",
+      "Fahrern",
+      "Fahrers"
+    ],
+    "note": "Brightspoke riders are its customers: \"Kunde\", \"Kundinnen und Kunden\", \"Kundschaft\". The table name `riders` stays.",
+    "kind": "ui"
+  },
+  {
+    "en": "bike (Brightspoke e-bike)",
+    "de": "E-Bike",
+    "rule": "official",
+    "article": "das",
+    "avoid": [],
+    "note": "Brightspoke rents e-bikes: \"E-Bike\", plural \"E-Bikes\"; \"Rad\" where it reads better. Not \"Bike\" alone. The table name `bikes` stays.",
+    "kind": "ui"
+  },
+  {
+    "en": "item (Cosmos DB item, Fabric item)",
+    "de": "Element",
+    "rule": "official",
+    "article": "das",
+    "avoid": [],
+    "note": "Plural \"Elemente\". A Cosmos DB item and a Fabric item (lakehouse, warehouse …) are both \"Element\". Not \"Artikel\" or \"Gegenstand\".",
+    "kind": "concept"
+  },
+  {
+    "en": "app (Power BI app)",
+    "de": "App",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": "The docs now say \"Arbeitsbereichs-App\"; the DP-900 module says \"App\".",
+    "kind": "feature"
+  }
+]

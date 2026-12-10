@@ -1,0 +1,91 @@
+[
+  {
+    "title": "Welches Diagramm für welche Frage?",
+    "description": "Ordne jeden Brightspoke-Berichtsbedarf dem Diagrammtyp zu, den Power BI dafür empfiehlt.",
+    "groups": [
+      "4.3"
+    ],
+    "buckets": [
+      {
+        "label": "Liniendiagramm"
+      },
+      {
+        "label": "Balken- oder Säulendiagramm"
+      },
+      {
+        "label": "Kreisdiagramm"
+      },
+      {
+        "label": "Karte (map)"
+      }
+    ],
+    "items": [
+      {
+        "text": "Wie sich die Zahl der Fahrten pro Tag im Lauf des Monats verändert hat.",
+        "why": "Veränderung über die Zeit ist ein Trend, und der passt zu einem Liniendiagramm."
+      },
+      {
+        "text": "Die Zahl der Fahrten an jeder Station vergleichen, um zu sehen, welche am stärksten genutzt wird.",
+        "why": "Zahlen über getrennte Kategorien hinweg zu vergleichen passt zu Balken oder Säulen."
+      },
+      {
+        "text": "Welchen Anteil am Gesamtumsatz jeder Mitgliedschaftstarif beiträgt.",
+        "why": "Kategorien als Anteile an einer Gesamtmenge passen zu einem Kreisdiagramm."
+      },
+      {
+        "text": "Die Fahrten, die in jedem Bezirk gestartet sind, auf einem Stadtumriss zeigen.",
+        "why": "Werte für Orte oder geografische Gebiete passen zu einer Karte (map)."
+      },
+      {
+        "text": "Wie sich der Wochenumsatz über das ganze Jahr entwickelt hat.",
+        "why": "Umsatz, der über die Zeit aufgetragen wird, ist ein Trend, und der passt zu einem Liniendiagramm."
+      },
+      {
+        "text": "Die Zahl der Reparaturen für jede Art von Defekt vergleichen.",
+        "why": "Getrennte Kategorien, die über eine Zahl verglichen werden, passen zu Balken- oder Säulendiagrammen."
+      },
+      {
+        "text": "Der Anteil aller Fahrten, der auf jeden Tarif entfällt, als Stücke eines Ganzen.",
+        "why": "Teile eines Ganzen werden als Stücke eines Kreises dargestellt."
+      },
+      {
+        "text": "Wo die Stationen von Brightspoke liegen und wie viele Fahrten jeder Standort bekommt.",
+        "why": "Die Frage betrifft den Ort, also nimmst du eine Karte (map)."
+      },
+      {
+        "text": "Der Trend bei neuen Mitgliedschaften im Lauf des Sommers.",
+        "why": "Veränderung über Datumswerte hinweg zeigt eine Linie."
+      },
+      {
+        "text": "Die durchschnittliche Fahrtdauer zwischen den Bezirken vergleichen.",
+        "why": "Eine Zahl, die über Kategorien hinweg verglichen wird, passt zu Balken."
+      },
+      {
+        "text": "Wie sich die gesamten Reparaturkosten auf die Arten von Defekten verteilen, als Prozentanteile des Ganzen.",
+        "why": "Anteile an einer Gesamtmenge passen zu einem Kreisdiagramm."
+      },
+      {
+        "text": "Hervorheben, in welchen Gebieten der Stadt die meisten E-Bikes mit schwachem Akku stehen.",
+        "why": "Geografische Gebiete mit einem Wert verlangen eine Karte (map)."
+      },
+      {
+        "text": "Verfolgen, wie sich der durchschnittliche Akkustand im Lauf des Tages Stunde für Stunde verändert hat.",
+        "why": "Veränderung Stunde für Stunde ist ein Trend, also nimmst du eine Linie."
+      },
+      {
+        "text": "Die Stationen nach der Zahl der Fahrten ordnen, nebeneinander.",
+        "why": "Getrennte Kategorien nebeneinander zu vergleichen passt zu einem Säulen- oder Balkendiagramm."
+      },
+      {
+        "text": "Der Anteil jedes Bezirks an allen Fahrten der Stadt.",
+        "why": "Ein Anteil an einer Gesamtmenge ist ein Verhältnis, und das passt zu einem Kreisdiagramm."
+      },
+      {
+        "text": "Zeigen, wo in der Stadt die am stärksten genutzten Stationen liegen.",
+        "why": "Eine Frage nach dem Ort verlangt eine Karte (map)."
+      }
+    ],
+    "id": "visuals",
+    "srcHash": "88dea723"
+  }
+]

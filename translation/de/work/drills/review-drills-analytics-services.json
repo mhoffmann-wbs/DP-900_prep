@@ -1,0 +1,300 @@
+[
+  {
+    "english": {
+      "id": "analytics-services",
+      "kind": "which",
+      "title": "Which analytics service?",
+      "description": "Match a Brightspoke analytics task to the Fabric feature or Azure service that does it, from ingestion to reporting.",
+      "groups": [
+        "4.1",
+        "1.2"
+      ],
+      "sourceLinks": [
+        "https://learn.microsoft.com/en-us/training/modules/examine-components-of-modern-data-warehouse/3-data-ingestion-pipelines",
+        "https://learn.microsoft.com/en-us/training/modules/examine-components-of-modern-data-warehouse/4-analytical-data-stores"
+      ],
+      "cards": [
+        {
+          "id": "analytics-services-01",
+          "prompt": "Continuously replicate the Azure SQL booking database into OneLake in near-real-time, with no pipeline to write.",
+          "answer": "fabric-mirroring",
+          "distractors": [
+            "fabric-data-factory",
+            "onelake-shortcuts",
+            "azure-data-factory"
+          ],
+          "why": "Mirroring continuously replicates an external database into OneLake without a pipeline to build."
+        },
+        {
+          "id": "analytics-services-02",
+          "prompt": "A partner's files must stay in the partner's own storage, but Fabric should be able to query them without copying them.",
+          "answer": "onelake-shortcuts",
+          "distractors": [
+            "fabric-mirroring",
+            "fabric-data-factory",
+            "azure-databricks"
+          ],
+          "why": "A shortcut is a live reference to external storage, so nothing is copied."
+        },
+        {
+          "id": "analytics-services-03",
+          "prompt": "Inside a Fabric workspace, build the scheduled nightly pipeline that copies rides from several sources and reshapes them.",
+          "answer": "fabric-data-factory",
+          "distractors": [
+            "onelake-shortcuts",
+            "fabric-mirroring",
+            "power-bi"
+          ],
+          "why": "Fabric Data Factory is the recommended starting point for scheduled, pipeline-based ingestion and transformation."
+        },
+        {
+          "id": "analytics-services-04",
+          "prompt": "Use the standalone Azure service, outside Fabric, to build pipelines that load Azure SQL Database from on-premises sources.",
+          "answer": "azure-data-factory",
+          "distractors": [
+            "azure-databricks",
+            "onelake-shortcuts",
+            "microsoft-purview"
+          ],
+          "why": "Azure Data Factory is the standalone integration service, pointed to for Azure SQL Database destinations and hybrid on-premises sources."
+        },
+        {
+          "id": "analytics-services-05",
+          "prompt": "Hold Brightspoke's tidy star schema in a store with strong schema enforcement, queried with T-SQL by a SQL-writing team with many simultaneous users.",
+          "answer": "fabric-warehouse",
+          "distractors": [
+            "fabric-lakehouse",
+            "onelake-shortcuts",
+            "azure-databricks"
+          ],
+          "why": "A Fabric warehouse is for structured data, T-SQL teams and strong schema enforcement."
+        },
+        {
+          "id": "analytics-services-06",
+          "prompt": "Land raw and semi-structured telemetry as Delta tables in OneLake, with Spark notebooks for data science and an automatic SQL endpoint.",
+          "answer": "fabric-lakehouse",
+          "distractors": [
+            "fabric-warehouse",
+            "power-bi",
+            "azure-data-factory"
+          ],
+          "why": "A Fabric lakehouse suits mixed or semi-structured data and machine learning, with Delta tables and Spark notebooks."
+        },
+        {
+          "id": "analytics-services-07",
+          "prompt": "Tomás Herrera's team wants code-first Apache Spark workflows with multicloud portability and already has Spark expertise.",
+          "answer": "azure-databricks",
+          "distractors": [
+            "power-bi",
+            "fabric-warehouse",
+            "microsoft-purview"
+          ],
+          "why": "Azure Databricks is a Spark-based platform, a common choice for code-first work, multicloud portability and existing Spark skills."
+        },
+        {
+          "id": "analytics-services-08",
+          "prompt": "Enforce data governance across the whole organization and protect the integrity of data used for analytics.",
+          "answer": "microsoft-purview",
+          "distractors": [
+            "fabric-data-factory",
+            "power-bi",
+            "onelake"
+          ],
+          "why": "Microsoft Purview is the governance service that data engineers use across the organization."
+        },
+        {
+          "id": "analytics-services-09",
+          "prompt": "Mei Lin wants to build interactive reports and dashboards on a semantic model for the city council.",
+          "answer": "power-bi",
+          "distractors": [
+            "fabric-warehouse",
+            "azure-databricks",
+            "microsoft-purview"
+          ],
+          "why": "Power BI is the visualization service for interactive reports, dashboards and semantic models."
+        },
+        {
+          "id": "analytics-services-10",
+          "prompt": "Give the data teams one unified SaaS analytics platform where pipelines, lakehouse, warehouse and BI share one browser workspace and one storage layer.",
+          "answer": "microsoft-fabric",
+          "distractors": [
+            "azure-databricks",
+            "azure-data-factory",
+            "azure-data-lake-storage"
+          ],
+          "why": "Microsoft Fabric is the unified software-as-a-service platform built on OneLake."
+        },
+        {
+          "id": "analytics-services-11",
+          "prompt": "Build a low-code, visual transformation for partner data, using Power Query, as part of Fabric ingestion (Dataflows Gen2).",
+          "answer": "fabric-data-factory",
+          "distractors": [
+            "fabric-mirroring",
+            "onelake-shortcuts",
+            "fabric-lakehouse"
+          ],
+          "why": "Dataflows Gen2 is part of Fabric Data Factory, next to its pipelines."
+        },
+        {
+          "id": "analytics-services-12",
+          "prompt": "Copy the rider profiles from Cosmos DB for NoSQL into OneLake without writing a pipeline and without using the app's request units.",
+          "answer": "fabric-mirroring",
+          "distractors": [
+            "azure-data-factory",
+            "fabric-data-factory",
+            "azure-databricks"
+          ],
+          "why": "Cosmos DB for NoSQL supports Fabric mirroring, which replicates data into Fabric with no pipeline and no request units."
+        }
+      ]
+    },
+    "german": {
+      "id": "analytics-services",
+      "kind": "which",
+      "title": "Welcher Analysedienst?",
+      "description": "Ordne eine Analyseaufgabe von Brightspoke dem Fabric-Feature oder Azure-Dienst zu, der sie erledigt, von der Datenaufnahme bis zum Reporting.",
+      "groups": [
+        "4.1",
+        "1.2"
+      ],
+      "sourceLinks": [
+        "https://learn.microsoft.com/en-us/training/modules/examine-components-of-modern-data-warehouse/3-data-ingestion-pipelines",
+        "https://learn.microsoft.com/en-us/training/modules/examine-components-of-modern-data-warehouse/4-analytical-data-stores"
+      ],
+      "cards": [
+        {
+          "id": "analytics-services-01",
+          "prompt": "Repliziere die Azure SQL-Buchungsdatenbank fortlaufend in nahezu Echtzeit in OneLake, ohne dass eine Pipeline geschrieben werden muss.",
+          "answer": "fabric-mirroring",
+          "distractors": [
+            "fabric-data-factory",
+            "onelake-shortcuts",
+            "azure-data-factory"
+          ],
+          "why": "Die Spiegelung (Mirroring) repliziert eine externe Datenbank fortlaufend in OneLake, ohne dass eine Pipeline gebaut werden muss."
+        },
+        {
+          "id": "analytics-services-02",
+          "prompt": "Die Dateien eines Partners müssen im eigenen Speicher des Partners bleiben, aber Fabric soll sie abfragen können, ohne sie zu kopieren.",
+          "answer": "onelake-shortcuts",
+          "distractors": [
+            "fabric-mirroring",
+            "fabric-data-factory",
+            "azure-databricks"
+          ],
+          "why": "Eine OneLake-Verknüpfung (shortcut) ist ein Live-Verweis auf externen Speicher, daher wird nichts kopiert."
+        },
+        {
+          "id": "analytics-services-03",
+          "prompt": "Baue in einem Fabric-Arbeitsbereich die geplante nächtliche Pipeline, die Fahrten aus mehreren Quellen kopiert und umformt.",
+          "answer": "fabric-data-factory",
+          "distractors": [
+            "onelake-shortcuts",
+            "fabric-mirroring",
+            "power-bi"
+          ],
+          "why": "Fabric Data Factory ist der empfohlene Ausgangspunkt für geplante, pipelinebasierte Datenaufnahme und Transformation."
+        },
+        {
+          "id": "analytics-services-04",
+          "prompt": "Nutze den eigenständigen Azure-Dienst außerhalb von Fabric, um Pipelines zu bauen, die Azure SQL-Datenbank aus lokalen Quellen laden.",
+          "answer": "azure-data-factory",
+          "distractors": [
+            "azure-databricks",
+            "onelake-shortcuts",
+            "microsoft-purview"
+          ],
+          "why": "Azure Data Factory ist der eigenständige Integrationsdienst, auf den für Ziele in Azure SQL-Datenbank und hybride lokale Quellen verwiesen wird."
+        },
+        {
+          "id": "analytics-services-05",
+          "prompt": "Speichere das aufgeräumte Sternschema von Brightspoke in einem Speicher mit strenger Schemaerzwingung, der von einem Team mit SQL-Kenntnissen und vielen gleichzeitigen Nutzenden per T-SQL abgefragt wird.",
+          "answer": "fabric-warehouse",
+          "distractors": [
+            "fabric-lakehouse",
+            "onelake-shortcuts",
+            "azure-databricks"
+          ],
+          "why": "Ein Fabric Warehouse ist für strukturierte Daten, T-SQL-Teams und strenge Schemaerzwingung gedacht."
+        },
+        {
+          "id": "analytics-services-06",
+          "prompt": "Lege rohe und halbstrukturierte Telemetriedaten als Delta-Tabellen in OneLake ab, mit Spark-Notebooks für Data Science und einem automatischen SQL-Endpunkt.",
+          "answer": "fabric-lakehouse",
+          "distractors": [
+            "fabric-warehouse",
+            "power-bi",
+            "azure-data-factory"
+          ],
+          "why": "Ein Fabric Lakehouse passt zu gemischten oder halbstrukturierten Daten und maschinellem Lernen, mit Delta-Tabellen und Spark-Notebooks."
+        },
+        {
+          "id": "analytics-services-07",
+          "prompt": "Das Team von Tomás Herrera möchte codebasierte Apache Spark-Workflows mit Multicloud-Portabilität und hat bereits Spark-Erfahrung.",
+          "answer": "azure-databricks",
+          "distractors": [
+            "power-bi",
+            "fabric-warehouse",
+            "microsoft-purview"
+          ],
+          "why": "Azure Databricks ist eine Spark-basierte Plattform und eine übliche Wahl für codebasiertes Arbeiten, Multicloud-Portabilität und vorhandene Spark-Kenntnisse."
+        },
+        {
+          "id": "analytics-services-08",
+          "prompt": "Setze die Data Governance in der gesamten Organisation durch und schütze die Integrität der Daten, die für Analysen genutzt werden.",
+          "answer": "microsoft-purview",
+          "distractors": [
+            "fabric-data-factory",
+            "power-bi",
+            "onelake"
+          ],
+          "why": "Microsoft Purview ist der Governance-Dienst, den Data Engineers in der gesamten Organisation nutzen."
+        },
+        {
+          "id": "analytics-services-09",
+          "prompt": "Mei Lin möchte für den Stadtrat interaktive Berichte und Dashboards auf einem Semantikmodell (semantic model) bauen.",
+          "answer": "power-bi",
+          "distractors": [
+            "fabric-warehouse",
+            "azure-databricks",
+            "microsoft-purview"
+          ],
+          "why": "Power BI ist der Visualisierungsdienst für interaktive Berichte, Dashboards und Semantikmodelle."
+        },
+        {
+          "id": "analytics-services-10",
+          "prompt": "Gib den Datenteams eine einheitliche SaaS-Analyseplattform, auf der Pipelines, Lakehouse, Warehouse und BI einen Arbeitsbereich im Browser und eine Speicherschicht teilen.",
+          "answer": "microsoft-fabric",
+          "distractors": [
+            "azure-databricks",
+            "azure-data-factory",
+            "azure-data-lake-storage"
+          ],
+          "why": "Microsoft Fabric ist die einheitliche Software-as-a-Service-Plattform, die auf OneLake aufbaut."
+        },
+        {
+          "id": "analytics-services-11",
+          "prompt": "Baue mit Power Query eine visuelle Low-Code-Transformation für Partnerdaten als Teil der Fabric-Datenaufnahme (Dataflows Gen2).",
+          "answer": "fabric-data-factory",
+          "distractors": [
+            "fabric-mirroring",
+            "onelake-shortcuts",
+            "fabric-lakehouse"
+          ],
+          "why": "Dataflows Gen2 ist Teil von Fabric Data Factory, neben dessen Pipelines."
+        },
+        {
+          "id": "analytics-services-12",
+          "prompt": "Kopiere die Kundenprofile aus Cosmos DB for NoSQL in OneLake, ohne eine Pipeline zu schreiben und ohne die Anforderungseinheiten der App zu verbrauchen.",
+          "answer": "fabric-mirroring",
+          "distractors": [
+            "azure-data-factory",
+            "fabric-data-factory",
+            "azure-databricks"
+          ],
+          "why": "Cosmos DB for NoSQL unterstützt die Fabric-Spiegelung, die Daten ohne Pipeline und ohne Anforderungseinheiten nach Fabric repliziert."
+        }
+      ]
+    }
+  }
+]

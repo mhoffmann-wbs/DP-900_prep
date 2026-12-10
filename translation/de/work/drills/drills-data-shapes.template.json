@@ -1,0 +1,96 @@
+[
+  {
+    "title": "Structured, semi-structured or unstructured?",
+    "description": "Sort Brightspoke data by how much fixed shape it has.",
+    "groups": [
+      "1.1"
+    ],
+    "buckets": [
+      {
+        "label": "Structured"
+      },
+      {
+        "label": "Semi-structured"
+      },
+      {
+        "label": "Unstructured"
+      }
+    ],
+    "items": [
+      {
+        "text": "The rides table: every ride has a ride ID, rider, bike, stations, start and end time.",
+        "why": "Every row follows the same fixed columns, which is structured data."
+      },
+      {
+        "text": "Photos that the maintenance crew takes of damaged bikes.",
+        "why": "Photos have no predefined structure, so they are unstructured."
+      },
+      {
+        "text": "A rider's app profile as JSON, where only some riders have a helmet size or saved routes.",
+        "why": "The items have named fields but can differ from one another, which is semi-structured."
+      },
+      {
+        "text": "A daily CSV export of rides in which every row has the same columns.",
+        "why": "A CSV is plain text, but the data has one fixed layout of rows and columns, so it is structured."
+      },
+      {
+        "text": "Recordings of customer-support phone calls.",
+        "why": "Audio is stored as whole files with no fields to look into, so it is unstructured."
+      },
+      {
+        "text": "Two JSON documents for stations where one lists a repair history and the other does not.",
+        "why": "JSON items that describe themselves and differ in their fields are semi-structured."
+      },
+      {
+        "text": "The stations table with station_id, name, district and capacity.",
+        "why": "One fixed schema with the same four fields for every station is structured."
+      },
+      {
+        "text": "Scanned supplier invoices saved as PDF files.",
+        "why": "A scanned document is stored as a whole file with no fields to query, so it is unstructured."
+      },
+      {
+        "text": "A legacy supplier's parts catalog written in XML, where some parts carry extra attributes.",
+        "why": "XML is another way to write semi-structured data: tagged, self-describing items that can vary."
+      },
+      {
+        "text": "The payments table with amount, method and paid_at for every payment.",
+        "why": "Fixed columns with fixed data types are structured."
+      },
+      {
+        "text": "Voice notes that the repair team records while fixing bikes.",
+        "why": "Audio is a binary file with no predefined structure."
+      },
+      {
+        "text": "A rider profile with a nested notifications object and a list of saved routes inside it.",
+        "why": "Nested objects and lists inside a flexible JSON item are typical of semi-structured data."
+      },
+      {
+        "text": "The fact_ride table in the analytics warehouse, with one row per ride and the same measure columns.",
+        "why": "A warehouse fact table is rows and columns with a fixed schema."
+      },
+      {
+        "text": "Video clips from a camera at a depot.",
+        "why": "Video is a binary file with no defined fields."
+      },
+      {
+        "text": "A product catalog for helmets and locks, stored as JSON, where each product type has different properties.",
+        "why": "Different products carry different properties, so the structure is loose but recognizable."
+      },
+      {
+        "text": "The memberships table linking each rider to a plan.",
+        "why": "Every membership row has the same columns, so it is structured."
+      },
+      {
+        "text": "Free-form notes that the depot team type into a shared document, with no defined fields.",
+        "why": "A free-form document has no defined layout of fields, so it is unstructured."
+      },
+      {
+        "text": "Each document in the Cosmos DB riders container, which can have different properties from its neighbor.",
+        "why": "Cosmos DB items stored together don't have to share a structure, which is semi-structured."
+      }
+    ],
+    "id": "data-shapes",
+    "srcHash": "4213dda4"
+  }
+]

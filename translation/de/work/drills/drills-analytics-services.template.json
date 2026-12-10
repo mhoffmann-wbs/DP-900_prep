@@ -1,0 +1,62 @@
+[
+  {
+    "title": "Which analytics service?",
+    "description": "Match a Brightspoke analytics task to the Fabric feature or Azure service that does it, from ingestion to reporting.",
+    "groups": [
+      "4.1",
+      "1.2"
+    ],
+    "cards": [
+      {
+        "prompt": "Continuously replicate the Azure SQL booking database into OneLake in near-real-time, with no pipeline to write.",
+        "why": "Mirroring continuously replicates an external database into OneLake without a pipeline to build."
+      },
+      {
+        "prompt": "A partner's files must stay in the partner's own storage, but Fabric should be able to query them without copying them.",
+        "why": "A shortcut is a live reference to external storage, so nothing is copied."
+      },
+      {
+        "prompt": "Inside a Fabric workspace, build the scheduled nightly pipeline that copies rides from several sources and reshapes them.",
+        "why": "Fabric Data Factory is the recommended starting point for scheduled, pipeline-based ingestion and transformation."
+      },
+      {
+        "prompt": "Use the standalone Azure service, outside Fabric, to build pipelines that load Azure SQL Database from on-premises sources.",
+        "why": "Azure Data Factory is the standalone integration service, pointed to for Azure SQL Database destinations and hybrid on-premises sources."
+      },
+      {
+        "prompt": "Hold Brightspoke's tidy star schema in a store with strong schema enforcement, queried with T-SQL by a SQL-writing team with many simultaneous users.",
+        "why": "A Fabric warehouse is for structured data, T-SQL teams and strong schema enforcement."
+      },
+      {
+        "prompt": "Land raw and semi-structured telemetry as Delta tables in OneLake, with Spark notebooks for data science and an automatic SQL endpoint.",
+        "why": "A Fabric lakehouse suits mixed or semi-structured data and machine learning, with Delta tables and Spark notebooks."
+      },
+      {
+        "prompt": "Tomás Herrera's team wants code-first Apache Spark workflows with multicloud portability and already has Spark expertise.",
+        "why": "Azure Databricks is a Spark-based platform, a common choice for code-first work, multicloud portability and existing Spark skills."
+      },
+      {
+        "prompt": "Enforce data governance across the whole organization and protect the integrity of data used for analytics.",
+        "why": "Microsoft Purview is the governance service that data engineers use across the organization."
+      },
+      {
+        "prompt": "Mei Lin wants to build interactive reports and dashboards on a semantic model for the city council.",
+        "why": "Power BI is the visualization service for interactive reports, dashboards and semantic models."
+      },
+      {
+        "prompt": "Give the data teams one unified SaaS analytics platform where pipelines, lakehouse, warehouse and BI share one browser workspace and one storage layer.",
+        "why": "Microsoft Fabric is the unified software-as-a-service platform built on OneLake."
+      },
+      {
+        "prompt": "Build a low-code, visual transformation for partner data, using Power Query, as part of Fabric ingestion (Dataflows Gen2).",
+        "why": "Dataflows Gen2 is part of Fabric Data Factory, next to its pipelines."
+      },
+      {
+        "prompt": "Copy the rider profiles from Cosmos DB for NoSQL into OneLake without writing a pipeline and without using the app's request units.",
+        "why": "Cosmos DB for NoSQL supports Fabric mirroring, which replicates data into Fabric with no pipeline and no request units."
+      }
+    ],
+    "id": "analytics-services",
+    "srcHash": "2e32dacd"
+  }
+]

@@ -1,0 +1,297 @@
+[
+  {
+    "en": "Azure Databricks",
+    "de": "Azure Databricks",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Microsoft Fabric",
+    "de": "Microsoft Fabric",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Azure Stream Analytics",
+    "de": "Azure Stream Analytics",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Eventstream",
+    "de": "Eventstream",
+    "rule": "keep-en",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Eventhouse",
+    "de": "Eventhouse",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Lakehouse",
+    "de": "Lakehouse",
+    "rule": "keep-en",
+    "article": "das",
+    "avoid": [
+      "Seehaus",
+      "Seehäuser"
+    ],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Real-Time Intelligence",
+    "de": "Real-Time Intelligence",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": "Training module titles translate it as \"Echtzeitintelligenz\".",
+    "kind": "product"
+  },
+  {
+    "en": "Real-Time hub",
+    "de": "Echtzeit-Hub",
+    "rule": "both",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Activator",
+    "de": "Activator",
+    "rule": "both",
+    "article": null,
+    "avoid": [
+      "Aktivierer"
+    ],
+    "note": "German pages also call it \"Aktivator\".",
+    "kind": "product"
+  },
+  {
+    "en": "Real-Time Dashboard",
+    "de": "Echtzeitdashboard",
+    "rule": "both",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "feature"
+  },
+  {
+    "en": "database",
+    "de": "Datenbank",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "table",
+    "de": "Tabelle",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "query",
+    "de": "Abfrage",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "Platform as a service (PaaS)",
+    "de": "PaaS (Platform-as-a-Service)",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "trigger",
+    "de": "Trigger",
+    "rule": "keep-en",
+    "article": "der",
+    "avoid": [
+      "Auslöser"
+    ],
+    "note": "The DP-900 module says \"gespeicherter Prozeduren und Trigger\".",
+    "kind": "concept"
+  },
+  {
+    "en": "pipeline",
+    "de": "Pipeline",
+    "rule": "keep-en",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "Apache Spark",
+    "de": "Apache Spark",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "streaming data",
+    "de": "Streamingdaten",
+    "rule": "official",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "event",
+    "de": "Ereignis",
+    "rule": "official",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "report",
+    "de": "Bericht",
+    "rule": "official",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "dashboard",
+    "de": "Dashboard",
+    "rule": "keep-en",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "visualization",
+    "de": "Visualisierung",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "visual",
+    "de": "Visual",
+    "rule": "keep-en",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "map",
+    "de": "Karte",
+    "rule": "both",
+    "article": "die",
+    "avoid": [],
+    "note": "\"Karte\" means both the map and the card visual; the English name settles it.",
+    "kind": "concept"
+  },
+  {
+    "en": "card",
+    "de": "Karte",
+    "rule": "both",
+    "article": "die",
+    "avoid": [],
+    "note": "\"Karte\" means both the map and the card visual; the English name settles it.",
+    "kind": "concept"
+  },
+  {
+    "en": "workspace",
+    "de": "Arbeitsbereich",
+    "rule": "official",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "module",
+    "de": "Modul",
+    "rule": "official",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "exam-term"
+  },
+  {
+    "en": "bike (Brightspoke e-bike)",
+    "de": "E-Bike",
+    "rule": "official",
+    "article": "das",
+    "avoid": [],
+    "note": "Brightspoke rents e-bikes: \"E-Bike\", plural \"E-Bikes\"; \"Rad\" where it reads better. Not \"Bike\" alone. The table name `bikes` stays.",
+    "kind": "ui"
+  },
+  {
+    "en": "Kusto Query Language (KQL)",
+    "de": "Kusto Query Language (KQL)",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": "\"die KQL-Datenbank\", \"das KQL-Abfrageset\".",
+    "kind": "concept"
+  },
+  {
+    "en": "Spark Structured Streaming",
+    "de": "Spark Structured Streaming",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": "Doc bodies keep the English name; some titles translate it.",
+    "kind": "feature"
+  },
+  {
+    "en": "app (Power BI app)",
+    "de": "App",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": "The docs now say \"Arbeitsbereichs-App\"; the DP-900 module says \"App\".",
+    "kind": "feature"
+  },
+  {
+    "en": "perpetual query",
+    "de": "unbefristete Abfrage",
+    "rule": "both",
+    "article": "die",
+    "avoid": [],
+    "note": "Write \"unbefristete Abfrage (Perpetual Query)\" on first use.",
+    "kind": "concept"
+  }
+]

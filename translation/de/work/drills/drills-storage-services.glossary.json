@@ -1,0 +1,314 @@
+[
+  {
+    "en": "Azure Storage",
+    "de": "Azure Storage",
+    "rule": "keep-en",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Azure Files",
+    "de": "Azure Files",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [
+      "Azure-Dateien",
+      "Azure Dateispeicher"
+    ],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Azure File Sync",
+    "de": "Azure-Dateisynchronisierung",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Azure Databricks",
+    "de": "Azure Databricks",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Microsoft Fabric",
+    "de": "Microsoft Fabric",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "OneLake",
+    "de": "OneLake",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "database",
+    "de": "Datenbank",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "table",
+    "de": "Tabelle",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "row",
+    "de": "Zeile",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "backup",
+    "de": "Sicherung",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "join",
+    "de": "Verknüpfung",
+    "rule": "both",
+    "article": null,
+    "avoid": [],
+    "note": "The DP-900 module says \"Verknüpfungen\" and \"JOIN-Klausel\"; the keyword JOIN stays. First use \"Verknüpfung (Join)\".",
+    "kind": "concept"
+  },
+  {
+    "en": "NoSQL",
+    "de": "NoSQL",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "blob",
+    "de": "Blob",
+    "rule": "keep-en",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "storage account",
+    "de": "Speicherkonto",
+    "rule": "official",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "cold access tier",
+    "de": "Zugriffsebene „Cold“",
+    "rule": "both",
+    "article": "die",
+    "avoid": [
+      "Kaltleiste"
+    ],
+    "note": "Always read the English tier name: German \"kalt\" means Cool, and Cold keeps its English name.",
+    "kind": "concept"
+  },
+  {
+    "en": "hierarchical namespace",
+    "de": "hierarchischer Namespace",
+    "rule": "official",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "file share",
+    "de": "Dateifreigabe",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "Server Message Block (SMB) / Network File System (NFS)",
+    "de": "Server Message Block (SMB) / Network File System (NFS)",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "partition key",
+    "de": "Partitionsschlüssel",
+    "rule": "official",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "row key",
+    "de": "Zeilenschlüssel",
+    "rule": "official",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "API",
+    "de": "API",
+    "rule": "keep-en",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "data lake",
+    "de": "Data Lake",
+    "rule": "keep-en",
+    "article": "der",
+    "avoid": [
+      "Datensee",
+      "Datenseen"
+    ],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "report",
+    "de": "Bericht",
+    "rule": "official",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "card",
+    "de": "Karte",
+    "rule": "both",
+    "article": "die",
+    "avoid": [],
+    "note": "\"Karte\" means both the map and the card visual; the English name settles it.",
+    "kind": "concept"
+  },
+  {
+    "en": "tenant",
+    "de": "Mandant",
+    "rule": "official",
+    "article": "der",
+    "avoid": [
+      "Mieter"
+    ],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "module",
+    "de": "Modul",
+    "rule": "official",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "exam-term"
+  },
+  {
+    "en": "rider (Brightspoke customer)",
+    "de": "Kunde",
+    "rule": "official",
+    "article": "der",
+    "avoid": [
+      "Rider",
+      "Ridern",
+      "Riders",
+      "Ridernummer",
+      "Ridernummern",
+      "Fahrende",
+      "Fahrenden",
+      "Fahrender",
+      "Fahrer",
+      "Fahrern",
+      "Fahrers"
+    ],
+    "note": "Brightspoke riders are its customers: \"Kunde\", \"Kundinnen und Kunden\", \"Kundschaft\". The table name `riders` stays.",
+    "kind": "ui"
+  },
+  {
+    "en": "bike (Brightspoke e-bike)",
+    "de": "E-Bike",
+    "rule": "official",
+    "article": "das",
+    "avoid": [],
+    "note": "Brightspoke rents e-bikes: \"E-Bike\", plural \"E-Bikes\"; \"Rad\" where it reads better. Not \"Bike\" alone. The table name `bikes` stays.",
+    "kind": "ui"
+  },
+  {
+    "en": "access control list (ACL)",
+    "de": "Zugriffssteuerungsliste (ACL)",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "media tier (Azure Files)",
+    "de": "Medienebene",
+    "rule": "official",
+    "article": "die",
+    "avoid": [
+      "Medienstufe"
+    ],
+    "note": "\"Medienebene SSD\", \"Medienebene HDD\".",
+    "kind": "concept"
+  },
+  {
+    "en": "latency",
+    "de": "Latenz",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": "\"im einstelligen Millisekundenbereich\" for single-digit millisecond.",
+    "kind": "concept"
+  },
+  {
+    "en": "app (Power BI app)",
+    "de": "App",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": "The docs now say \"Arbeitsbereichs-App\"; the DP-900 module says \"App\".",
+    "kind": "feature"
+  }
+]

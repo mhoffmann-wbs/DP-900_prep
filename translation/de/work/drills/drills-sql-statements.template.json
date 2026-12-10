@@ -1,0 +1,96 @@
+[
+  {
+    "title": "DDL, DML or DCL?",
+    "description": "Sort each SQL statement by what it acts on: objects, rows or permissions.",
+    "groups": [
+      "2.1"
+    ],
+    "buckets": [
+      {
+        "label": "DDL (objects)"
+      },
+      {
+        "label": "DML (rows)"
+      },
+      {
+        "label": "DCL (permissions)"
+      }
+    ],
+    "items": [
+      {
+        "text": "CREATE TABLE helmets (helmet_id integer PRIMARY KEY, size varchar(2) NOT NULL);",
+        "why": "CREATE defines an object, here a table, so it is DDL."
+      },
+      {
+        "text": "SELECT name, capacity FROM stations WHERE district = 'Harbourside';",
+        "why": "SELECT reads rows, and reading is still DML."
+      },
+      {
+        "text": "GRANT SELECT, INSERT ON stations TO ops_app;",
+        "why": "GRANT gives a permission, which is DCL."
+      },
+      {
+        "text": "ALTER TABLE helmets ADD COLUMN colour varchar(20);",
+        "why": "ALTER changes the structure of an object."
+      },
+      {
+        "text": "INSERT INTO stations (station_id, name, district, capacity) VALUES (9, 'Tram Depot', 'Millbrook', 10);",
+        "why": "INSERT adds a row to a table."
+      },
+      {
+        "text": "REVOKE INSERT ON stations FROM ops_app;",
+        "why": "REVOKE takes a granted permission away."
+      },
+      {
+        "text": "DROP TABLE helmets;",
+        "why": "DROP removes the object itself, along with its rows and its definition."
+      },
+      {
+        "text": "UPDATE stations SET name = 'Tram Depot East' WHERE station_id = 9;",
+        "why": "UPDATE changes existing rows."
+      },
+      {
+        "text": "DENY DELETE ON rides TO ops_app;",
+        "why": "In T-SQL, DENY explicitly forbids a permission, which is DCL."
+      },
+      {
+        "text": "CREATE VIEW long_rides AS SELECT ride_id, rider_id, distance_km FROM rides WHERE distance_km >= 9;",
+        "why": "A view is an object, so creating it is DDL."
+      },
+      {
+        "text": "DELETE FROM helmets;",
+        "why": "DELETE removes rows and leaves the empty table behind, so it is DML."
+      },
+      {
+        "text": "GRANT SELECT ON active_members TO support_team;",
+        "why": "A permission on a view is still managed with DCL."
+      },
+      {
+        "text": "SELECT r.ride_id, ri.first_name FROM rides AS r JOIN riders AS ri ON ri.rider_id = r.rider_id;",
+        "why": "A join is part of reading rows with SELECT."
+      },
+      {
+        "text": "CREATE PROCEDURE RetireBike @BikeID INT AS UPDATE bikes SET status = 'retired' WHERE bike_id = @BikeID;",
+        "why": "CREATE PROCEDURE defines a stored procedure, which is an object."
+      },
+      {
+        "text": "Take back the permission a user was given earlier on the rides table.",
+        "why": "Removing a granted permission is what REVOKE does, which is DCL."
+      },
+      {
+        "text": "DELETE FROM rides WHERE ride_id = 61;",
+        "why": "DELETE with a WHERE clause removes the rows it matches, which is DML."
+      },
+      {
+        "text": "CREATE INDEX idx_rides_bike ON rides (bike_id);",
+        "why": "An index is an object, so creating it is DDL."
+      },
+      {
+        "text": "Explicitly forbid a user from reading the payments table.",
+        "why": "Managing who may access data is DCL, using DENY in T-SQL."
+      }
+    ],
+    "id": "sql-statements",
+    "srcHash": "c2fb840a"
+  }
+]

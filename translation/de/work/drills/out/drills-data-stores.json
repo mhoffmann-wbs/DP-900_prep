@@ -1,0 +1,91 @@
+[
+  {
+    "title": "Welche Art von Datenspeicher?",
+    "description": "Ordne Brightspoke-Datenbeispiele der Datenbankart zu, die am besten passt.",
+    "groups": [
+      "1.2"
+    ],
+    "buckets": [
+      {
+        "label": "Relational"
+      },
+      {
+        "label": "Dokument"
+      },
+      {
+        "label": "Schlüssel-Wert"
+      },
+      {
+        "label": "Graph"
+      }
+    ],
+    "items": [
+      {
+        "text": "Fahrten und Zahlungen, die über Schlüssel verknüpft sind, sodass eine Zahlungszeile auf ihre Fahrt verweist.",
+        "why": "Tabellen, deren Zeilen über Schlüssel aufeinander verweisen, sind das Einsatzgebiet einer relationalen Datenbank."
+      },
+      {
+        "text": "Das App-Profil eines Kunden mit verschachtelten Einstellungen und gespeicherten Routen, durchsuchbar nach Feldern darin.",
+        "why": "Eine Dokumentdatenbank speichert JSON-Dokumente, die sie lesen und abfragen kann."
+      },
+      {
+        "text": "Den letzten Schlosstatus eines E-Bikes über seine E-Bike-Nummer nachschlagen, und sonst nichts.",
+        "why": "Ein eindeutiger Schlüssel liefert einen Wert, und keine Abfrage sieht in den Wert hinein."
+      },
+      {
+        "text": "„Welche Kunden haben dieselben Lieblingsstationen?“, gefragt an einem Netz aus Kunden, Stationen und Routen.",
+        "why": "Entitäten als Knoten und die Verbindungen dazwischen als Beziehungen sind ein Graph."
+      },
+      {
+        "text": "Mitgliedschaften, Tarife und Kunden, bei denen ein Fremdschlüssel immer zu einem vorhandenen Primärschlüssel passen muss.",
+        "why": "Referenzielle Integrität zwischen Tabellen ist ein Merkmal relationaler Datenbanken."
+      },
+      {
+        "text": "Katalogeinträge für Helme und Schlösser mit jeweils anderen Eigenschaften, gelesen als ein in sich geschlossener JSON-Datensatz.",
+        "why": "Datensätze, die sich in ihrer Form unterscheiden und als JSON gespeichert werden, passen zu einer Dokumentdatenbank."
+      },
+      {
+        "text": "Zeilen mit dem Status von Andockplätzen, adressiert über die Station als Partitionsschlüssel und die Platznummer als Zeilenschlüssel.",
+        "why": "Zeilen, die über ihren Schlüssel abgerufen werden, sind Schlüssel-Wert-Speicherung."
+      },
+      {
+        "text": "Die Kunden finden, die über gemeinsame Routen mit einem Kunden verbunden sind, indem man den Verbindungen von Knoten zu Knoten folgt.",
+        "why": "Beziehungen zwischen Entitäten zu folgen ist die Stärke einer Graphdatenbank."
+      },
+      {
+        "text": "Eine Tabelle repairs mit Spalten für Defekt, Datum und Kosten, in der die Kosten leer (NULL) sein dürfen, bis sie bekannt sind.",
+        "why": "Feste Spalten mit Datentypen und NULL für fehlende Werte sind relational."
+      },
+      {
+        "text": "Zwei Profile, von denen eines favoriteStations und das andere helmetSize hat, im selben Container.",
+        "why": "Dokumente in einem Container können unterschiedliche Felder haben, was eine Dokumentdatenbank zulässt."
+      },
+      {
+        "text": "Eine winzige Zuordnung von Stations-ID zu einer Zahl, die immer über die ID abgerufen und nie nach etwas anderem durchsucht wird.",
+        "why": "Einen Wert allein über seinen Schlüssel abzurufen ist das Schlüssel-Wert-Muster."
+      },
+      {
+        "text": "Eine Karte (map), welche Stationen mit welchen verbunden sind, bei der die Verbindungen so wichtig sind wie die Stationen.",
+        "why": "Wenn die Beziehungen im Mittelpunkt stehen, speichert man Entitäten als Knoten und Verbindungen als Kanten."
+      },
+      {
+        "text": "Zahlungen, die zusammen mit ihrer Fahrt gespeichert werden müssen, oder gar nicht, in verknüpften Tabellen.",
+        "why": "Transaktionen über verknüpfte Tabellen hinweg sind eine Stärke relationaler Datenbanken."
+      },
+      {
+        "text": "Eine Liste gespeicherter Routen, die im Profil statt in einer eigenen Tabelle liegt.",
+        "why": "Zusammengehörige Daten in einem JSON-Dokument zu verschachteln ist das Dokumentmodell."
+      },
+      {
+        "text": "Der aktuelle Akkustand eines E-Bikes, gelesen über die E-Bike-Nummer, wobei der Wert in jedem Format gespeichert sein kann.",
+        "why": "In einem Schlüssel-Wert-Speicher kann der Wert ein beliebiges Format haben, und er wird über seinen eindeutigen Schlüssel abgerufen."
+      },
+      {
+        "text": "Eine Empfehlung anzeigen, indem man den Verbindungen von einem Kunden zu seinen Lieblingsstationen und weiter zu anderen Kunden folgt, die dieselben haben.",
+        "why": "Empfehlungen, die Beziehungen folgen, sind ein klassischer Einsatz für einen Graphen."
+      }
+    ],
+    "id": "data-stores",
+    "srcHash": "66c50c66"
+  }
+]

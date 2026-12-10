@@ -1,0 +1,125 @@
+[
+  {
+    "id": "workloads",
+    "kind": "sort",
+    "title": "Transactional or analytical?",
+    "description": "Sort each Brightspoke task by whether it records business events or studies history.",
+    "groups": [
+      "1.3"
+    ],
+    "buckets": [
+      {
+        "id": "transactional",
+        "label": "Transactional (OLTP)"
+      },
+      {
+        "id": "analytical",
+        "label": "Analytical"
+      }
+    ],
+    "items": [
+      {
+        "id": "workloads-01",
+        "text": "Save a finished ride and its payment.",
+        "bucket": "transactional",
+        "why": "Recording one business event quickly and safely is a transaction."
+      },
+      {
+        "id": "workloads-02",
+        "text": "Total revenue per district per day for the past year.",
+        "bucket": "analytical",
+        "why": "A large read-only query that summarizes history is analytical."
+      },
+      {
+        "id": "workloads-03",
+        "text": "Show a rider the last five rides in the app.",
+        "bucket": "transactional",
+        "why": "A small, fast read of current records is typical OLTP work."
+      },
+      {
+        "id": "workloads-04",
+        "text": "Compare how ride numbers changed across the summer for the city council.",
+        "bucket": "analytical",
+        "why": "Reading lots of history to find a pattern is analytical."
+      },
+      {
+        "id": "workloads-05",
+        "text": "Set a bike's status to \"in repair\".",
+        "bucket": "transactional",
+        "why": "A single small update to a current record is transactional."
+      },
+      {
+        "id": "workloads-06",
+        "text": "Roll back a saved ride because its payment could not be saved.",
+        "bucket": "transactional",
+        "why": "Atomicity, all or nothing, is an ACID rule of transactions."
+      },
+      {
+        "id": "workloads-07",
+        "text": "Query the fact_ride table joined to dim_date and dim_station and grouped by district.",
+        "bucket": "analytical",
+        "why": "Fact and dimension tables in a star schema are built for analytical reads."
+      },
+      {
+        "id": "workloads-08",
+        "text": "Remove a canceled booking.",
+        "bucket": "transactional",
+        "why": "Deleting one record is a CRUD operation of a transactional system."
+      },
+      {
+        "id": "workloads-09",
+        "text": "Copy the day's rides into a data lake and reshape them overnight.",
+        "bucket": "analytical",
+        "why": "Ingesting operational data into a lake or warehouse feeds analytics."
+      },
+      {
+        "id": "workloads-10",
+        "text": "Thousands of riders unlock bikes at the same moment, each saved as a small write.",
+        "bucket": "transactional",
+        "why": "Many small, simultaneous reads and writes are high-volume OLTP."
+      },
+      {
+        "id": "workloads-11",
+        "text": "Build a semantic model that pre-adds revenue by date, station and plan so a report can drill from district to station.",
+        "bucket": "analytical",
+        "why": "A pre-aggregated semantic model (OLAP) supports analysis."
+      },
+      {
+        "id": "workloads-12",
+        "text": "A payment is committed and still there after the server restarts.",
+        "bucket": "transactional",
+        "why": "Durability is the D in ACID, which belongs to transactions."
+      },
+      {
+        "id": "workloads-13",
+        "text": "Mei Lin's Power BI report on the operations dashboard.",
+        "bucket": "analytical",
+        "why": "Reports and dashboards over historical data are the consuming end of analytics."
+      },
+      {
+        "id": "workloads-14",
+        "text": "Add a new rider's membership as the rider signs up.",
+        "bucket": "transactional",
+        "why": "Creating a record as an event happens is transactional."
+      },
+      {
+        "id": "workloads-15",
+        "text": "Keep raw files unchanged in a Bronze layer and rebuild cleaned Silver and Gold layers from them.",
+        "bucket": "analytical",
+        "why": "The medallion layers organize data in a lakehouse for analytics."
+      },
+      {
+        "id": "workloads-16",
+        "text": "Reshape ride tables with some deliberate duplication so reports need fewer joins.",
+        "bucket": "analytical",
+        "why": "Denormalizing data so queries run faster suits analytical, read-heavy work."
+      },
+      {
+        "id": "workloads-17",
+        "text": "Two riders' payments being saved at once without either seeing a half-finished state of the other.",
+        "bucket": "transactional",
+        "why": "Isolation stops concurrent transactions from interfering with each other."
+      }
+    ]
+  }
+]

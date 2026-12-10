@@ -1,0 +1,63 @@
+{
+  "title": "Welcher relationale Datenbankdienst?",
+  "description": "Ordne einen Datenbankbedarf von Brightspoke dem relationalen Azure-Dienst zu, der dazu passt, von Azure SQL bis zu verwaltetem PostgreSQL und MySQL.",
+  "groups": [
+    "2.2"
+  ],
+  "cards": [
+    {
+      "prompt": "Hoste die Datenbank für Fahrten und Zahlungen der brandneuen Kunden-App. Sie braucht verknüpfte Tabellen und T-SQL, und Priya Nair möchte, dass Microsoft Patches und Sicherungen übernimmt.",
+      "why": "Azure SQL-Datenbank ist die vollständig verwaltete PaaS-Wahl für eine neue Cloudanwendung, mit automatischen Updates und Sicherungen."
+    },
+    {
+      "prompt": "Die alte Depot-Verwaltungs-App wurde über viele Jahre auf fortgeschrittenen SQL Server-Funktionen aufgebaut. Bringe sie mit minimalen Codeänderungen nach Azure, und Microsoft soll weiterhin die Patches einspielen.",
+      "why": "Managed Instance ist fast zu 100 % kompatibel mit lokalem SQL Server und ist PaaS. Azure SQL-Datenbank hat möglicherweise Funktionen nicht, auf die sich die alte App verlässt."
+    },
+    {
+      "prompt": "Ein kleines altes Depot-Tool braucht direkten Zugriff auf das Betriebssystem des Servers. Brightspoke nimmt in Kauf, dass das eigene Team Patches und Sicherungen übernimmt.",
+      "why": "Nur SQL Server auf einem virtuellen Azure-Computer bietet Zugriff auf das Betriebssystem, und der Preis dafür ist, dass du die Wartung selbst übernimmst."
+    },
+    {
+      "prompt": "Die Entwicklungsteams haben die Routenplanung auf PostgreSQL aufgebaut. Sie möchten ihren Code und ihre Tools behalten, aber Microsoft soll Sicherungen und Failover übernehmen.",
+      "why": "Azure Database for PostgreSQL ist ein verwaltetes PostgreSQL, daher lässt sich eine vorhandene PostgreSQL-App ohne größere Änderungen übernehmen."
+    },
+    {
+      "prompt": "Der Merchandise-Webshop von Brightspoke läuft bereits auf MySQL, einer verbreiteten Wahl für Webanwendungen. MySQL soll bleiben, aber der Server soll nicht mehr selbst betrieben werden.",
+      "why": "Azure Database for MySQL ist die verwaltete PaaS-Version von MySQL, daher behält der Shop seine Engine ohne Änderungen."
+    },
+    {
+      "prompt": "Brightspoke zieht vorhandene Datenbanken in Azure SQL Managed Instance um. Welcher Dienst hilft, den Umzug mit wenigen Codeänderungen durchzuführen?",
+      "why": "Der Azure Database Migration Service hilft, die meisten Datenbanken mit wenigen Codeänderungen zu verschieben. Data Factory baut Datenpipelines, das ist eine andere Aufgabe."
+    },
+    {
+      "prompt": "Mehrere kleine Datenbanken der Pilotstädte sind zu unterschiedlichen Zeiten im Monat stark ausgelastet. Brightspoke möchte, dass sie sich einen gemeinsamen Ressourcenpool teilen, um Kosten zu sparen.",
+      "why": "Ein Pool für elastische Datenbanken ist eine Option von Azure SQL-Datenbank, bei der sich Datenbanken mit unterschiedlichen Spitzenzeiten Arbeitsspeicher, Speicher und Rechenleistung teilen."
+    },
+    {
+      "prompt": "Eine ruhige, auf SQL Server basierende Staging-Kopie der Fahrtendatenbank wird nur während der Arbeitszeit genutzt. Brightspoke möchte nur für die tatsächlich genutzte Rechenleistung zahlen, und die Datenbank soll im Leerlauf pausieren.",
+      "why": "Die serverlose Computeebene von Azure SQL-Datenbank passt die Rechenleistung automatisch an und kann pausieren, wenn niemand sie nutzt."
+    },
+    {
+      "prompt": "Verschiebe mehrere vorhandene SQL Server-Datenbanken gemeinsam. Das Team wünscht sich Kontrolle auf Instanzebene wie bei einem lokalen Server, aber ohne einen virtuellen Computer zu betreiben.",
+      "why": "Managed Instance ist eine komplette SQL Server-Instanz als PaaS, daher behältst du die Kontrolle auf Instanzebene, während Microsoft die Wartung automatisiert."
+    },
+    {
+      "prompt": "Das alte Programm eines Lieferanten kann in keiner Weise geändert werden und braucht genau den SQL Server, für den es gebaut wurde, mit allen Funktionen. Brightspoke übernimmt Patches und Sicherungen selbst.",
+      "why": "Ein virtueller Computer mit SQL Server ist vollständig kompatibel mit lokalem SQL Server, was zu einer Anwendung passt, die sich überhaupt nicht ändern lässt."
+    },
+    {
+      "prompt": "Die Entwicklungsteams möchten eine verwaltete Open-Source-Datenbank, deren Engine objektrelational ist und benutzerdefinierte Datentypen sowie geometrische Formen wie Polygone für Stationszonen speichern kann.",
+      "why": "PostgreSQL ist eine objektrelationale Datenbank, die benutzerdefinierte Typen und geometrische Daten verarbeitet, und Azure betreibt sie als verwalteten Dienst."
+    },
+    {
+      "prompt": "Die Datenbank mit der Fahrtenhistorie wird sehr groß. Priya Nair möchte eine vollständig verwaltete Dienstebene, die schnell skaliert und unabhängig von der Größe schnell gesichert wird.",
+      "why": "Die Dienstebene Hyperscale von Azure SQL-Datenbank ist für sehr große Datenbanken gemacht, die schnell skalieren und schnell gesichert werden."
+    },
+    {
+      "prompt": "Fahrten und Zahlungen sind eng verknüpfte Tabellen, und die neue App braucht Verknüpfungen (Joins) und Transaktionen über beide hinweg. Welcher dieser Dienste ist dafür gebaut?",
+      "why": "Verknüpfte Tabellen, Verknüpfungen und Transaktionen sind Stärken relationaler Datenbanken. Cosmos DB, Table Storage und Blob Storage sind nicht relationale Speicher."
+    }
+  ],
+  "id": "relational-services",
+  "srcHash": "ba9c5bb5"
+}

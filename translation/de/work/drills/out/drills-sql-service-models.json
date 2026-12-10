@@ -1,0 +1,89 @@
+[
+  {
+    "title": "IaaS oder PaaS?",
+    "description": "Ordne jede Azure SQL-Option und jede Zuständigkeit danach ein, ob sie Infrastructure as a Service oder Platform as a Service ist.",
+    "groups": [
+      "2.2"
+    ],
+    "buckets": [
+      {
+        "label": "IaaS"
+      },
+      {
+        "label": "PaaS"
+      }
+    ],
+    "items": [
+      {
+        "text": "SQL Server auf virtuellen Azure-Computern.",
+        "why": "Es ist das einzige Mitglied der Azure SQL-Familie, das IaaS ist."
+      },
+      {
+        "text": "Azure SQL-Datenbank.",
+        "why": "Eine vollständig verwaltete PaaS-Datenbank."
+      },
+      {
+        "text": "Das Team von Brightspoke installiert die Updates für das Betriebssystem und für SQL Server.",
+        "why": "Bei einem virtuellen Computer verwaltest du das Betriebssystem und SQL Server selbst."
+      },
+      {
+        "text": "Microsoft spielt Patches und automatische Sicherungen ein, sodass Priya Nair die Datenbank einfach nutzt.",
+        "why": "Bei PaaS betreibt Microsoft die Computer, das Betriebssystem und die Datenbanksoftware."
+      },
+      {
+        "text": "Azure SQL Managed Instance.",
+        "why": "Eine ganze SQL Server-Instanz in der Cloud, deren Wartung Microsoft automatisiert."
+      },
+      {
+        "text": "Volle Kontrolle über das Betriebssystem und die Datenbankeinstellungen.",
+        "why": "Kontrolle bis hinunter zum Betriebssystem erhält man, wenn man einen eigenen virtuellen Computer betreibt."
+      },
+      {
+        "text": "Azure Database for PostgreSQL.",
+        "why": "Ein verwalteter Dienst, den Microsoft betreibt."
+      },
+      {
+        "text": "Priya Nair plant und führt die Sicherungen und die Wiederherstellung durch.",
+        "why": "Auf einem virtuellen Computer mit SQL Server sind Sicherung und Wiederherstellung deine Aufgabe."
+      },
+      {
+        "text": "Azure Database for MySQL.",
+        "why": "Ein verwalteter MySQL-Dienst mit integrierter Hochverfügbarkeit und automatischen Sicherungen."
+      },
+      {
+        "text": "Ein Pool für elastische Datenbanken, in dem sich mehrere Datenbanken einen gemeinsamen Ressourcenpool teilen.",
+        "why": "Pools für elastische Datenbanken sind eine Option der Azure SQL-Datenbank."
+      },
+      {
+        "text": "Arbeitsspeicher, CPU und Datenträger des virtuellen Computers vergrößern oder verkleinern, ohne SQL Server neu zu installieren.",
+        "why": "Die Größe eines virtuellen Computers änderst du bei IaaS selbst."
+      },
+      {
+        "text": "Eine serverlose Computeebene, die sich automatisch anpasst und bei Leerlauf pausieren kann.",
+        "why": "Serverlos ist eine Computeoption der Azure SQL-Datenbank."
+      },
+      {
+        "text": "Ein hybrider Aufbau, bei dem ein Teil des Systems lokal und ein Teil auf einem virtuellen Computer mit SQL Server in Azure läuft.",
+        "why": "Hybride Aufbauten werden als Grund genannt, SQL Server auf einem virtuellen Computer zu wählen."
+      },
+      {
+        "text": "Eine vollständig verwaltete Datenbank mit automatischen Updates, Zeitpunktwiederherstellung und integrierter Verschlüsselung.",
+        "why": "Das sind Aufgaben, die Microsoft in einem PaaS-Dienst übernimmt."
+      },
+      {
+        "text": "Eine Anwendung, die Betriebssystemfunktionen braucht, die PaaS nicht unterstützt.",
+        "why": "Wer das Betriebssystem braucht, landet bei einem virtuellen Computer."
+      },
+      {
+        "text": "Die Verfügbarkeitsgarantie gilt für die virtuellen Computer, nicht für die SQL Server-Software darauf.",
+        "why": "Bei IaaS liegt die Verantwortung für die Software auf dem Computer bei dir."
+      },
+      {
+        "text": "Automatisches Patchen und Überwachen auf einer Instanz mit nahezu 100 % SQL Server-Kompatibilität.",
+        "why": "Managed Instance ist PaaS mit automatisierten Wartungsaufgaben."
+      }
+    ],
+    "id": "sql-service-models",
+    "srcHash": "c894fe91"
+  }
+]

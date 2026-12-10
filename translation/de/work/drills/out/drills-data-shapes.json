@@ -1,0 +1,96 @@
+[
+  {
+    "title": "Strukturiert, halbstrukturiert oder unstrukturiert?",
+    "description": "Ordne Brightspoke-Daten danach ein, wie viel feste Struktur sie haben.",
+    "groups": [
+      "1.1"
+    ],
+    "buckets": [
+      {
+        "label": "Strukturiert"
+      },
+      {
+        "label": "Halbstrukturiert"
+      },
+      {
+        "label": "Unstrukturiert"
+      }
+    ],
+    "items": [
+      {
+        "text": "Die Tabelle rides: Jede Fahrt hat eine Fahrtnummer, einen Kunden, ein E-Bike, Stationen sowie Start- und Endzeit.",
+        "why": "Jede Zeile folgt denselben festen Spalten, das sind strukturierte Daten."
+      },
+      {
+        "text": "Fotos, die das Wartungsteam von beschädigten E-Bikes macht.",
+        "why": "Fotos haben keine vordefinierte Struktur, also sind sie unstrukturiert."
+      },
+      {
+        "text": "Das App-Profil eines Kunden als JSON, wobei nur einige Kunden eine Helmgröße oder gespeicherte Routen haben.",
+        "why": "Die Elemente haben benannte Felder, können sich aber voneinander unterscheiden, das ist halbstrukturiert."
+      },
+      {
+        "text": "Ein täglicher CSV-Export der Fahrten, in dem jede Zeile dieselben Spalten hat.",
+        "why": "Eine CSV-Datei ist reiner Text, aber die Daten haben ein festes Layout aus Zeilen und Spalten, also sind sie strukturiert."
+      },
+      {
+        "text": "Aufzeichnungen von Telefonaten mit dem Kundendienst.",
+        "why": "Audio wird als ganze Dateien gespeichert, ohne Felder, in die man hineinsehen kann, also ist es unstrukturiert."
+      },
+      {
+        "text": "Zwei JSON-Dokumente für Stationen, von denen eines eine Reparaturhistorie enthält und das andere nicht.",
+        "why": "JSON-Elemente, die sich selbst beschreiben und sich in ihren Feldern unterscheiden, sind halbstrukturiert."
+      },
+      {
+        "text": "Die Tabelle stations mit station_id, name, district und capacity.",
+        "why": "Ein festes Schema mit denselben vier Feldern für jede Station ist strukturiert."
+      },
+      {
+        "text": "Eingescannte Rechnungen von Lieferanten, gespeichert als PDF-Dateien.",
+        "why": "Ein gescanntes Dokument wird als ganze Datei ohne abfragbare Felder gespeichert, also ist es unstrukturiert."
+      },
+      {
+        "text": "Der Teilekatalog eines älteren Lieferanten in XML, in dem einige Teile zusätzliche Attribute haben.",
+        "why": "XML ist eine weitere Möglichkeit, halbstrukturierte Daten zu schreiben: Elemente mit Tags, die sich selbst beschreiben und variieren können."
+      },
+      {
+        "text": "Die Tabelle payments mit amount, method und paid_at für jede Zahlung.",
+        "why": "Feste Spalten mit festen Datentypen sind strukturiert."
+      },
+      {
+        "text": "Sprachnotizen, die das Reparaturteam beim Reparieren von E-Bikes aufnimmt.",
+        "why": "Audio ist eine Binärdatei ohne vordefinierte Struktur."
+      },
+      {
+        "text": "Ein Kundenprofil mit einem verschachtelten Objekt für Benachrichtigungen und einer Liste gespeicherter Routen darin.",
+        "why": "Verschachtelte Objekte und Listen in einem flexiblen JSON-Element sind typisch für halbstrukturierte Daten."
+      },
+      {
+        "text": "Die Tabelle fact_ride im Analyse-Warehouse, mit einer Zeile pro Fahrt und denselben Measure-Spalten.",
+        "why": "Eine Faktentabelle im Warehouse besteht aus Zeilen und Spalten mit einem festen Schema."
+      },
+      {
+        "text": "Videoclips einer Kamera in einem Depot.",
+        "why": "Video ist eine Binärdatei ohne definierte Felder."
+      },
+      {
+        "text": "Ein Produktkatalog für Helme und Schlösser, gespeichert als JSON, in dem jede Produktart andere Eigenschaften hat.",
+        "why": "Verschiedene Produkte haben verschiedene Eigenschaften, die Struktur ist also locker, aber erkennbar."
+      },
+      {
+        "text": "Die Tabelle memberships, die jeden Kunden mit einem Tarif verknüpft.",
+        "why": "Jede Zeile in memberships hat dieselben Spalten, also ist sie strukturiert."
+      },
+      {
+        "text": "Freie Notizen, die das Depotteam in ein gemeinsames Dokument tippt, ohne definierte Felder.",
+        "why": "Ein freies Dokument hat kein definiertes Layout aus Feldern, also ist es unstrukturiert."
+      },
+      {
+        "text": "Jedes Dokument im Cosmos DB-Container riders, das andere Eigenschaften haben kann als sein Nachbar.",
+        "why": "Cosmos DB-Elemente, die zusammen gespeichert sind, müssen keine gemeinsame Struktur haben, das ist halbstrukturiert."
+      }
+    ],
+    "id": "data-shapes",
+    "srcHash": "4213dda4"
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "title": "Welcher Analysedienst?",
+    "description": "Ordne eine Analyseaufgabe von Brightspoke dem Fabric-Feature oder Azure-Dienst zu, der sie erledigt, von der Datenaufnahme bis zum Reporting.",
+    "groups": [
+      "4.1",
+      "1.2"
+    ],
+    "cards": [
+      {
+        "prompt": "Repliziere die Azure SQL-Buchungsdatenbank fortlaufend in nahezu Echtzeit in OneLake, ohne dass eine Pipeline geschrieben werden muss.",
+        "why": "Die Spiegelung (Mirroring) repliziert eine externe Datenbank fortlaufend in OneLake, ohne dass eine Pipeline gebaut werden muss."
+      },
+      {
+        "prompt": "Die Dateien eines Partners müssen im eigenen Speicher des Partners bleiben, aber Fabric soll sie abfragen können, ohne sie zu kopieren.",
+        "why": "Eine OneLake-Verknüpfung (shortcut) ist ein Live-Verweis auf externen Speicher, daher wird nichts kopiert."
+      },
+      {
+        "prompt": "Baue in einem Fabric-Arbeitsbereich die geplante nächtliche Pipeline, die Fahrten aus mehreren Quellen kopiert und umformt.",
+        "why": "Fabric Data Factory ist der empfohlene Ausgangspunkt für geplante, pipelinebasierte Datenaufnahme und Transformation."
+      },
+      {
+        "prompt": "Nutze den eigenständigen Azure-Dienst außerhalb von Fabric, um Pipelines zu bauen, die Azure SQL-Datenbank aus lokalen Quellen laden.",
+        "why": "Azure Data Factory ist der eigenständige Integrationsdienst, auf den für Ziele in Azure SQL-Datenbank und hybride lokale Quellen verwiesen wird."
+      },
+      {
+        "prompt": "Speichere das aufgeräumte Sternschema von Brightspoke in einem Speicher mit strenger Schemaerzwingung, der von einem Team mit SQL-Kenntnissen und vielen gleichzeitigen Nutzenden per T-SQL abgefragt wird.",
+        "why": "Ein Fabric Warehouse ist für strukturierte Daten, T-SQL-Teams und strenge Schemaerzwingung gedacht."
+      },
+      {
+        "prompt": "Lege rohe und halbstrukturierte Telemetriedaten als Delta-Tabellen in OneLake ab, mit Spark-Notebooks für Data Science und einem automatischen SQL-Endpunkt.",
+        "why": "Ein Fabric Lakehouse passt zu gemischten oder halbstrukturierten Daten und maschinellem Lernen, mit Delta-Tabellen und Spark-Notebooks."
+      },
+      {
+        "prompt": "Das Team von Tomás Herrera möchte codebasierte Apache Spark-Workflows mit Multicloud-Portabilität und hat bereits Spark-Erfahrung.",
+        "why": "Azure Databricks ist eine Spark-basierte Plattform und eine übliche Wahl für codebasiertes Arbeiten, Multicloud-Portabilität und vorhandene Spark-Kenntnisse."
+      },
+      {
+        "prompt": "Setze die Data Governance in der gesamten Organisation durch und schütze die Integrität der Daten, die für Analysen genutzt werden.",
+        "why": "Microsoft Purview ist der Governance-Dienst, den Data Engineers in der gesamten Organisation nutzen."
+      },
+      {
+        "prompt": "Mei Lin möchte für den Stadtrat interaktive Berichte und Dashboards auf einem Semantikmodell (semantic model) bauen.",
+        "why": "Power BI ist der Visualisierungsdienst für interaktive Berichte, Dashboards und Semantikmodelle."
+      },
+      {
+        "prompt": "Gib den Datenteams eine einheitliche SaaS-Analyseplattform, auf der Pipelines, Lakehouse, Warehouse und BI einen Arbeitsbereich im Browser und eine Speicherschicht teilen.",
+        "why": "Microsoft Fabric ist die einheitliche Software-as-a-Service-Plattform, die auf OneLake aufbaut."
+      },
+      {
+        "prompt": "Baue mit Power Query eine visuelle Low-Code-Transformation für Partnerdaten als Teil der Fabric-Datenaufnahme (Dataflows Gen2).",
+        "why": "Dataflows Gen2 ist Teil von Fabric Data Factory, neben dessen Pipelines."
+      },
+      {
+        "prompt": "Kopiere die Kundenprofile aus Cosmos DB for NoSQL in OneLake, ohne eine Pipeline zu schreiben und ohne die Anforderungseinheiten der App zu verbrauchen.",
+        "why": "Cosmos DB for NoSQL unterstützt die Fabric-Spiegelung, die Daten ohne Pipeline und ohne Anforderungseinheiten nach Fabric repliziert."
+      }
+    ],
+    "id": "analytics-services",
+    "srcHash": "2e32dacd"
+  }
+]

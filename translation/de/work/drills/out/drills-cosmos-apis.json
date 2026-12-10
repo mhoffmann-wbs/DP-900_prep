@@ -1,0 +1,61 @@
+[
+  {
+    "title": "Welche Cosmos DB-API, oder gar nicht Cosmos DB?",
+    "description": "Wähle die Cosmos DB-API, die zu einer App oder einem Datenmodell passt, und erkenne die Aufgaben, für die Cosmos DB nicht das richtige Werkzeug ist.",
+    "groups": [
+      "3.2"
+    ],
+    "cards": [
+      {
+        "prompt": "Baue eine brandneue Kunden-App, die Profile als JSON-Dokumente speichert und sie mit SQL-ähnlicher Syntax abfragt. Es gibt keine vorhandene Datenbank, die mitgenommen werden müsste.",
+        "why": "Cosmos DB for NoSQL ist die native API für JSON-Dokumente mit SQL-ähnlichen Abfragen und die übliche Wahl für eine neue App."
+      },
+      {
+        "prompt": "Die vorhandene App eines Partners nutzt bereits MongoDB und die MongoDB Query Language. Richte sie mit minimalen Codeänderungen auf Cosmos DB aus.",
+        "why": "Mit Cosmos DB for MongoDB lässt sich eine vorhandene MongoDB-App mit wenigen Änderungen umziehen."
+      },
+      {
+        "prompt": "Eine vorhandene App für Azure Table Storage braucht mehr Skalierung, globale Verteilung und automatische sekundäre Indizes.",
+        "why": "Cosmos DB for Table behält dasselbe Schlüssel-Wert-Modell, bietet aber höhere Leistung, globale Verteilung und automatische sekundäre Indizes."
+      },
+      {
+        "prompt": "Verschiebe eine vorhandene Apache Cassandra-Arbeitslast in eine verwaltete Cloud-Datenbank und behalte dabei ihre Tabellen mit Spaltenfamilien.",
+        "why": "Cosmos DB for Apache Cassandra nutzt Tabellen mit Spaltenfamilien und die Cassandra Query Language, daher kann eine Cassandra-Arbeitslast umziehen."
+      },
+      {
+        "prompt": "Brightspoke möchte die Frage „Welche Kunden teilen dieselben Lieblingsstationen?“ beantworten, wobei die Verbindungen zwischen Kunden und Stationen genauso wichtig sind wie die Daten selbst.",
+        "why": "Cosmos DB for Apache Gremlin speichert einen Graphen aus Knoten, die durch Kanten verbunden sind, was zu Fragen über Beziehungen passt."
+      },
+      {
+        "prompt": "Fahrten, Zahlungen und Mitgliedschaften brauchen komplexe Verknüpfungen (Joins) und Transaktionen über viele verknüpfte Tabellen hinweg.",
+        "why": "Laut Cosmos DB-Modul gehören komplexe Verknüpfungen über viele Tabellen in Azure SQL-Datenbank, einen relationalen Dienst."
+      },
+      {
+        "prompt": "Mei Lin braucht Berichte für umfangreiche Analysen über die Fahrtenhistorie mehrerer Jahre.",
+        "why": "Cosmos DB bedient operative Apps. Für Analysen in großem Umfang verweist Microsoft auf Microsoft Fabric."
+      },
+      {
+        "prompt": "Eine neue App braucht eine SLA mit 99,999 % Verfügbarkeit, sofortige Autoskalierung und automatisches Failover über mehrere Regionen, und zwar mit der API, die Microsoft für Szenarien mit hoher Skalierung empfiehlt.",
+        "why": "Microsoft empfiehlt die NoSQL-API für Szenarien mit hoher Skalierung, die diese Funktionen brauchen."
+      },
+      {
+        "prompt": "Erkenne eine Gruppe von Konten, die sich Zahlungskarten und Geräte teilen. Die Verbindungen zwischen den Konten sind der Hinweis, daher werden die Daten als Knoten und Kanten gespeichert und durchlaufen.",
+        "why": "Betrugserkennung ist ein typischer Graph-Anwendungsfall, und Gremlin ist die Sprache, mit der der Graph durchlaufen wird."
+      },
+      {
+        "prompt": "Eine App führt Abfragen aus wie SELECT * FROM riders r WHERE r.id = \"rider-0007\" und erhält JSON-Dokumente zurück.",
+        "why": "Die NoSQL-API liest sich wie SQL, liefert aber JSON-Dokumente zurück. MongoDB nutzt MQL, Cassandra nutzt CQL, und Gremlin durchläuft Graphen."
+      },
+      {
+        "prompt": "Die App eines Partners speichert Dokumente als BSON und ist für das MongoDB-Wire-Protokoll und dessen Abfragesprache geschrieben.",
+        "why": "Cosmos DB for MongoDB speichert Dokumente als BSON und versteht die MongoDB-Abfragesprache."
+      },
+      {
+        "prompt": "Ein Tool eines Partners spricht die Cassandra Query Language, die SQL ähnelt, auf Tabellen, deren Zeilen nicht dieselben Spalten haben müssen.",
+        "why": "CQL und Tabellen mit Spaltenfamilien sind das Kennzeichen der Cosmos DB for Apache Cassandra-API."
+      }
+    ],
+    "id": "cosmos-apis",
+    "srcHash": "8d322a7d"
+  }
+]

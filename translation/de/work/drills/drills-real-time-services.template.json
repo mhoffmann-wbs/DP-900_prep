@@ -1,0 +1,61 @@
+[
+  {
+    "title": "Which real-time service?",
+    "description": "Match a Brightspoke streaming task to the Fabric Real-Time Intelligence part or Azure service that handles it.",
+    "groups": [
+      "4.2"
+    ],
+    "cards": [
+      {
+        "prompt": "Ingest, filter and route the bike and dock telemetry inside Microsoft Fabric, then send it on to a lakehouse or an Eventhouse.",
+        "why": "An Eventstream moves data: it ingests, routes and transforms streaming events."
+      },
+      {
+        "prompt": "Store recent telemetry in a database built for time-series and event data, queried with KQL.",
+        "why": "An Eventhouse stores event data and is queried with Kusto Query Language."
+      },
+      {
+        "prompt": "Send an alert automatically when a dock reports that it is full.",
+        "why": "Activator triggers automated actions when streaming data meets conditions you define."
+      },
+      {
+        "prompt": "Show operations a live map of empty docks and low batteries.",
+        "why": "Real-Time Dashboards are the live visualization part of Real-Time Intelligence."
+      },
+      {
+        "prompt": "Give other teams one central catalog where they can find, explore and share the organization's streaming data sources.",
+        "why": "The Real-Time hub is the central catalog of streaming data sources."
+      },
+      {
+        "prompt": "Run a streaming job outside Fabric with a streaming source, a perpetual query and an output. It is a PaaS service.",
+        "why": "Azure Stream Analytics is the PaaS service for streaming jobs of input, query and output, usable outside Fabric."
+      },
+      {
+        "prompt": "Take in a high volume of ride-app events from Brightspoke's own backend, not from devices, delivering events in order within a partition.",
+        "why": "Event Hubs ingests high volumes of event data. IoT Hub is the one optimized for IoT devices."
+      },
+      {
+        "prompt": "Take in events from Brightspoke's bike and dock sensors with a source that is optimized for Internet-of-things devices.",
+        "why": "IoT Hub is similar to Event Hubs but optimized for event data from IoT devices. It is a source, not a processing engine."
+      },
+      {
+        "prompt": "Tomás Herrera's team already writes Apache Spark code and wants to treat the telemetry as a table that keeps growing, using Structured Streaming.",
+        "why": "Spark Structured Streaming runs on Spark-based services such as Azure Databricks, and suits teams that already use Spark."
+      },
+      {
+        "prompt": "Cover the whole pipeline from data arriving to live visualization and automated action in one Fabric workspace.",
+        "why": "Real-Time Intelligence is the integrated Fabric toolset from ingestion to visualization and action."
+      },
+      {
+        "prompt": "Tomás Herrera wants to query the last hour of telemetry quickly using Kusto Query Language.",
+        "why": "KQL queries run on an Eventhouse, the database for time-series and event data."
+      },
+      {
+        "prompt": "When a bike's battery drops below a set level, automatically notify the repair team without anyone watching a screen.",
+        "why": "Activator acts on streaming data when your condition is met. Dashboards only display data, and Eventstream only routes it."
+      }
+    ],
+    "id": "real-time-services",
+    "srcHash": "ddafcb27"
+  }
+]

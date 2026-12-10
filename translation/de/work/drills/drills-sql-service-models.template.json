@@ -1,0 +1,89 @@
+[
+  {
+    "title": "IaaS or PaaS?",
+    "description": "Sort each Azure SQL option or responsibility by whether it is infrastructure as a service or platform as a service.",
+    "groups": [
+      "2.2"
+    ],
+    "buckets": [
+      {
+        "label": "IaaS"
+      },
+      {
+        "label": "PaaS"
+      }
+    ],
+    "items": [
+      {
+        "text": "SQL Server on Azure Virtual Machines.",
+        "why": "It is the only Azure SQL family member that is IaaS."
+      },
+      {
+        "text": "Azure SQL Database.",
+        "why": "A fully managed PaaS database."
+      },
+      {
+        "text": "Brightspoke's team installs the operating system updates and SQL Server updates.",
+        "why": "With a virtual machine you manage the operating system and SQL Server."
+      },
+      {
+        "text": "Microsoft applies patches and automated backups so Priya Nair just uses the database.",
+        "why": "In PaaS Microsoft runs the machines, the operating system and the database software."
+      },
+      {
+        "text": "Azure SQL Managed Instance.",
+        "why": "A whole SQL Server instance in the cloud, with Microsoft automating maintenance."
+      },
+      {
+        "text": "Full control of the operating system and database settings.",
+        "why": "Control down to the operating system comes with running your own virtual machine."
+      },
+      {
+        "text": "Azure Database for PostgreSQL.",
+        "why": "A managed service run by Microsoft."
+      },
+      {
+        "text": "Priya Nair plans and runs the backups and recovery.",
+        "why": "On a SQL Server virtual machine, backups and recovery are your job."
+      },
+      {
+        "text": "Azure Database for MySQL.",
+        "why": "A managed MySQL service with built-in high availability and automatic backups."
+      },
+      {
+        "text": "An elastic pool where several databases share one pool of resources.",
+        "why": "Elastic pools are an Azure SQL Database option."
+      },
+      {
+        "text": "Resize the virtual machine's memory, CPU and disk without reinstalling SQL Server.",
+        "why": "Resizing a virtual machine is something you do yourself in IaaS."
+      },
+      {
+        "text": "A serverless compute tier that adjusts automatically and can pause when idle.",
+        "why": "Serverless is a compute option of Azure SQL Database."
+      },
+      {
+        "text": "A hybrid setup with part of the system on-premises and part in a SQL Server virtual machine in Azure.",
+        "why": "Hybrid setups are listed as a reason to choose SQL Server on a virtual machine."
+      },
+      {
+        "text": "A fully managed database with automatic updates, point-in-time restore and encryption built in.",
+        "why": "These are chores that Microsoft handles in a PaaS service."
+      },
+      {
+        "text": "An application that needs operating-system features PaaS does not support.",
+        "why": "Needing the operating system points to a virtual machine."
+      },
+      {
+        "text": "The availability guarantee covers the virtual machines, not the SQL Server software on them.",
+        "why": "With IaaS, the software on the machine is your responsibility."
+      },
+      {
+        "text": "Automated patching and monitoring on an instance with near-100% SQL Server compatibility.",
+        "why": "Managed Instance is PaaS with automated chores."
+      }
+    ],
+    "id": "sql-service-models",
+    "srcHash": "c894fe91"
+  }
+]

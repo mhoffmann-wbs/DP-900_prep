@@ -1,0 +1,254 @@
+[
+  {
+    "english": {
+      "id": "visuals",
+      "kind": "sort",
+      "title": "Which chart for the question?",
+      "description": "Sort each Brightspoke reporting need into the chart type Power BI recommends for it.",
+      "groups": [
+        "4.3"
+      ],
+      "buckets": [
+        {
+          "id": "line",
+          "label": "Line chart"
+        },
+        {
+          "id": "bar",
+          "label": "Bar or column chart"
+        },
+        {
+          "id": "pie",
+          "label": "Pie chart"
+        },
+        {
+          "id": "map",
+          "label": "Map"
+        }
+      ],
+      "items": [
+        {
+          "id": "visuals-01",
+          "text": "How the number of rides per day changed across the month.",
+          "bucket": "line",
+          "why": "Change over time is a trend, which suits a line chart."
+        },
+        {
+          "id": "visuals-02",
+          "text": "Compare the number of rides at each station to see which is busiest.",
+          "bucket": "bar",
+          "why": "Comparing numbers across separate categories suits bars or columns."
+        },
+        {
+          "id": "visuals-03",
+          "text": "What share of total revenue each membership plan contributes.",
+          "bucket": "pie",
+          "why": "Categories as proportions of a total suit a pie chart."
+        },
+        {
+          "id": "visuals-04",
+          "text": "Show the rides that started in each district on a city outline.",
+          "bucket": "map",
+          "why": "Values for places or geographic areas suit a map."
+        },
+        {
+          "id": "visuals-05",
+          "text": "How weekly revenue moved over the whole year.",
+          "bucket": "line",
+          "why": "Revenue plotted over time is a trend, which suits a line chart."
+        },
+        {
+          "id": "visuals-06",
+          "text": "Compare the number of repairs for each type of fault.",
+          "bucket": "bar",
+          "why": "Separate categories compared by a number suit bar or column charts."
+        },
+        {
+          "id": "visuals-07",
+          "text": "The portion of all rides taken by each plan, as slices of the whole.",
+          "bucket": "pie",
+          "why": "Parts of a whole are shown as slices of a pie."
+        },
+        {
+          "id": "visuals-08",
+          "text": "Where Brightspoke's stations are and how many rides each location gets.",
+          "bucket": "map",
+          "why": "The question is about location, so use a map."
+        },
+        {
+          "id": "visuals-09",
+          "text": "The trend in new memberships over the summer.",
+          "bucket": "line",
+          "why": "Change across dates is shown by a line."
+        },
+        {
+          "id": "visuals-10",
+          "text": "Compare average ride length between the districts.",
+          "bucket": "bar",
+          "why": "A number compared across categories suits bars."
+        },
+        {
+          "id": "visuals-11",
+          "text": "How the total repair cost divides between the types of fault, as percentages of the whole.",
+          "bucket": "pie",
+          "why": "Proportions of a total suit a pie chart."
+        },
+        {
+          "id": "visuals-12",
+          "text": "Highlight which areas of the city have the most low-battery bikes.",
+          "bucket": "map",
+          "why": "Geographic areas with a value call for a map."
+        },
+        {
+          "id": "visuals-13",
+          "text": "Track how the average battery level changed hour by hour through the day.",
+          "bucket": "line",
+          "why": "Hour-by-hour change is a trend, so use a line."
+        },
+        {
+          "id": "visuals-14",
+          "text": "Rank the stations by number of rides, side by side.",
+          "bucket": "bar",
+          "why": "Comparing separate categories side by side suits a column or bar chart."
+        },
+        {
+          "id": "visuals-15",
+          "text": "Each district's share of the city's total rides.",
+          "bucket": "pie",
+          "why": "A share of a total is a proportion, which suits a pie."
+        },
+        {
+          "id": "visuals-16",
+          "text": "Show where in the city the busiest stations are located.",
+          "bucket": "map",
+          "why": "A place-based question calls for a map."
+        }
+      ]
+    },
+    "german": {
+      "id": "visuals",
+      "kind": "sort",
+      "title": "Welches Diagramm für welche Frage?",
+      "description": "Ordne jeden Brightspoke-Berichtsbedarf dem Diagrammtyp zu, den Power BI dafür empfiehlt.",
+      "groups": [
+        "4.3"
+      ],
+      "buckets": [
+        {
+          "id": "line",
+          "label": "Liniendiagramm"
+        },
+        {
+          "id": "bar",
+          "label": "Balken- oder Säulendiagramm"
+        },
+        {
+          "id": "pie",
+          "label": "Kreisdiagramm"
+        },
+        {
+          "id": "map",
+          "label": "Karte (map)"
+        }
+      ],
+      "items": [
+        {
+          "id": "visuals-01",
+          "text": "Wie sich die Zahl der Fahrten pro Tag im Lauf des Monats verändert hat.",
+          "bucket": "line",
+          "why": "Veränderung über die Zeit ist ein Trend, und der passt zu einem Liniendiagramm."
+        },
+        {
+          "id": "visuals-02",
+          "text": "Die Zahl der Fahrten an jeder Station vergleichen, um zu sehen, welche am stärksten genutzt wird.",
+          "bucket": "bar",
+          "why": "Zahlen über getrennte Kategorien hinweg zu vergleichen passt zu Balken oder Säulen."
+        },
+        {
+          "id": "visuals-03",
+          "text": "Welchen Anteil am Gesamtumsatz jeder Mitgliedschaftstarif beiträgt.",
+          "bucket": "pie",
+          "why": "Kategorien als Anteile an einer Gesamtmenge passen zu einem Kreisdiagramm."
+        },
+        {
+          "id": "visuals-04",
+          "text": "Die Fahrten, die in jedem Bezirk gestartet sind, auf einem Stadtumriss zeigen.",
+          "bucket": "map",
+          "why": "Werte für Orte oder geografische Gebiete passen zu einer Karte (map)."
+        },
+        {
+          "id": "visuals-05",
+          "text": "Wie sich der Wochenumsatz über das ganze Jahr entwickelt hat.",
+          "bucket": "line",
+          "why": "Umsatz, der über die Zeit aufgetragen wird, ist ein Trend, und der passt zu einem Liniendiagramm."
+        },
+        {
+          "id": "visuals-06",
+          "text": "Die Zahl der Reparaturen für jede Art von Defekt vergleichen.",
+          "bucket": "bar",
+          "why": "Getrennte Kategorien, die über eine Zahl verglichen werden, passen zu Balken- oder Säulendiagrammen."
+        },
+        {
+          "id": "visuals-07",
+          "text": "Der Anteil aller Fahrten, der auf jeden Tarif entfällt, als Stücke eines Ganzen.",
+          "bucket": "pie",
+          "why": "Teile eines Ganzen werden als Stücke eines Kreises dargestellt."
+        },
+        {
+          "id": "visuals-08",
+          "text": "Wo die Stationen von Brightspoke liegen und wie viele Fahrten jeder Standort bekommt.",
+          "bucket": "map",
+          "why": "Die Frage betrifft den Ort, also nimmst du eine Karte (map)."
+        },
+        {
+          "id": "visuals-09",
+          "text": "Der Trend bei neuen Mitgliedschaften im Lauf des Sommers.",
+          "bucket": "line",
+          "why": "Veränderung über Datumswerte hinweg zeigt eine Linie."
+        },
+        {
+          "id": "visuals-10",
+          "text": "Die durchschnittliche Fahrtdauer zwischen den Bezirken vergleichen.",
+          "bucket": "bar",
+          "why": "Eine Zahl, die über Kategorien hinweg verglichen wird, passt zu Balken."
+        },
+        {
+          "id": "visuals-11",
+          "text": "Wie sich die gesamten Reparaturkosten auf die Arten von Defekten verteilen, als Prozentanteile des Ganzen.",
+          "bucket": "pie",
+          "why": "Anteile an einer Gesamtmenge passen zu einem Kreisdiagramm."
+        },
+        {
+          "id": "visuals-12",
+          "text": "Hervorheben, in welchen Gebieten der Stadt die meisten E-Bikes mit schwachem Akku stehen.",
+          "bucket": "map",
+          "why": "Geografische Gebiete mit einem Wert verlangen eine Karte (map)."
+        },
+        {
+          "id": "visuals-13",
+          "text": "Verfolgen, wie sich der durchschnittliche Akkustand im Lauf des Tages Stunde für Stunde verändert hat.",
+          "bucket": "line",
+          "why": "Veränderung Stunde für Stunde ist ein Trend, also nimmst du eine Linie."
+        },
+        {
+          "id": "visuals-14",
+          "text": "Die Stationen nach der Zahl der Fahrten ordnen, nebeneinander.",
+          "bucket": "bar",
+          "why": "Getrennte Kategorien nebeneinander zu vergleichen passt zu einem Säulen- oder Balkendiagramm."
+        },
+        {
+          "id": "visuals-15",
+          "text": "Der Anteil jedes Bezirks an allen Fahrten der Stadt.",
+          "bucket": "pie",
+          "why": "Ein Anteil an einer Gesamtmenge ist ein Verhältnis, und das passt zu einem Kreisdiagramm."
+        },
+        {
+          "id": "visuals-16",
+          "text": "Zeigen, wo in der Stadt die am stärksten genutzten Stationen liegen.",
+          "bucket": "map",
+          "why": "Eine Frage nach dem Ort verlangt eine Karte (map)."
+        }
+      ]
+    }
+  }
+]

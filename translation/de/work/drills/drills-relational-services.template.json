@@ -1,0 +1,65 @@
+[
+  {
+    "title": "Which relational database service?",
+    "description": "Match a Brightspoke database need to the Azure relational service that fits it, from Azure SQL to managed PostgreSQL and MySQL.",
+    "groups": [
+      "2.2"
+    ],
+    "cards": [
+      {
+        "prompt": "Host the rides and payments database for the brand-new rider app. It needs linked tables and T-SQL, and Priya Nair wants Microsoft to handle patching and backups.",
+        "why": "Azure SQL Database is the fully managed PaaS choice for a new cloud application, with automatic updates and backups."
+      },
+      {
+        "prompt": "The legacy depot management app was built over many years on advanced SQL Server features. Move it to Azure with minimal code changes, and still have Microsoft do the patching.",
+        "why": "Managed Instance is near-100% compatible with on-premises SQL Server and is PaaS. Azure SQL Database may lack features the old app relies on."
+      },
+      {
+        "prompt": "A small old depot tool needs direct access to the server's operating system. Brightspoke accepts that its own team will patch and back it up.",
+        "why": "Only SQL Server on an Azure virtual machine gives operating-system access, and the price is that you do the maintenance."
+      },
+      {
+        "prompt": "The developers built the route planner on PostgreSQL. They want to keep their code and tools, but have Microsoft handle backups and failover.",
+        "why": "Azure Database for PostgreSQL is a managed PostgreSQL, so an existing PostgreSQL app moves without significant changes."
+      },
+      {
+        "prompt": "Brightspoke's merchandise web shop already runs on MySQL, a common choice for web applications. Keep MySQL, but stop running the server.",
+        "why": "Azure Database for MySQL is the managed PaaS version of MySQL, so the shop keeps its engine without changes."
+      },
+      {
+        "prompt": "Brightspoke is moving existing databases to Azure SQL Managed Instance. Which service helps carry out the move with few code changes?",
+        "why": "The Azure Database Migration Service helps move most databases with few code changes. Data Factory builds data pipelines, which is a different job."
+      },
+      {
+        "prompt": "Several small city pilot databases are busy at different times of the month. Brightspoke wants them to share one pool of resources to cut cost.",
+        "why": "An elastic pool is an Azure SQL Database option in which databases with different busy periods share memory, storage and processing power."
+      },
+      {
+        "prompt": "A quiet SQL Server based staging copy of the rides database is used only during working hours. Brightspoke wants to pay for the compute it actually uses, with the database pausing when idle.",
+        "why": "The serverless compute tier of Azure SQL Database adjusts compute automatically and can pause when nobody is using it."
+      },
+      {
+        "prompt": "Move several existing SQL Server databases together. The team wants instance-level control similar to an on-premises server, without running a virtual machine.",
+        "why": "Managed Instance is a whole SQL Server instance run as PaaS, so you keep instance-level control while Microsoft automates maintenance."
+      },
+      {
+        "prompt": "A supplier's old program cannot be changed in any way and needs the exact SQL Server it was built for, with every feature. Brightspoke will do the patching and backups itself.",
+        "why": "A SQL Server virtual machine is fully compatible with on-premises SQL Server, which suits an application that cannot change at all."
+      },
+      {
+        "prompt": "The developers want a managed open-source database whose engine is object-relational and can store custom data types and geometric shapes such as polygons for station zones.",
+        "why": "PostgreSQL is an object-relational database that handles custom types and geometric data, and Azure runs it as a managed service."
+      },
+      {
+        "prompt": "The rides history database is becoming very large. Priya Nair wants a fully managed service tier that scales quickly and backs up fast whatever the size.",
+        "why": "The Hyperscale service tier of Azure SQL Database is made for very large databases that scale quickly and back up fast."
+      },
+      {
+        "prompt": "Rides and payments are tightly linked tables, and the new app needs joins and transactions across them. Which of these is built for that?",
+        "why": "Linked tables, joins and transactions are relational strengths. Cosmos DB, Table storage and Blob storage are nonrelational stores."
+      }
+    ],
+    "id": "relational-services",
+    "srcHash": "ba9c5bb5"
+  }
+]

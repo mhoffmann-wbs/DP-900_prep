@@ -1,0 +1,85 @@
+[
+  {
+    "title": "Batch oder Streaming?",
+    "description": "Ordne jeden Brightspoke-Auftrag danach ein, ob er Daten gruppenweise oder Ereignis für Ereignis verarbeitet.",
+    "groups": [
+      "4.2"
+    ],
+    "buckets": [
+      {
+        "label": "Batch"
+      },
+      {
+        "label": "Streaming"
+      }
+    ],
+    "items": [
+      {
+        "text": "Ein nächtlicher Auftrag, der die Fahrten des Vortags zusammenfasst.",
+        "why": "Die Daten werden zuerst gesammelt und dann nach Zeitplan gemeinsam verarbeitet."
+      },
+      {
+        "text": "Eine Live-Anzeige der freien Andockplätze an jeder Station.",
+        "why": "Eine einfache Aggregation über die neuesten Daten ist eine Streaming-Aufgabe."
+      },
+      {
+        "text": "Der Umsatz pro Tarif für September im Vergleich zu August.",
+        "why": "Dafür wird das ganze Dataset gebraucht, es ist aufwendig und kann warten."
+      },
+      {
+        "text": "Ein Alarm in dem Moment, in dem ein Andockplatz meldet, dass er voll ist.",
+        "why": "Zeitkritische Reaktionen pro Ereignis sind Streaming."
+      },
+      {
+        "text": "Die durchschnittliche Zahl der Fahrten pro Station über den ganzen Monat.",
+        "why": "Es liest das ganze Dataset, das ist Batch."
+      },
+      {
+        "text": "Der durchschnittliche Akkustand der E-Bikes in den letzten fünf Minuten.",
+        "why": "Ein gleitendes Fenster über die jüngsten Daten ist eine Stream-Berechnung."
+      },
+      {
+        "text": "Eine Monatsrechnung pro Kunde für alle Fahrten dieses Monats.",
+        "why": "Das ist wie eine monatliche Kreditkartenabrechnung: viele Käufe, gemeinsam verarbeitet."
+      },
+      {
+        "text": "Das Reparaturteam innerhalb von Sekunden benachrichtigen, wenn der Akkustand eines E-Bikes unter einen Schwellenwert fällt.",
+        "why": "Jedes Ereignis wird beim Eintreffen verarbeitet, mit Sekunden an Latenz."
+      },
+      {
+        "text": "Eine aufwendige Analyse über mehrere Jahre, die auch ein paar Stunden später fertig sein darf.",
+        "why": "Batch verarbeitet große Datasets und komplexe Analysen, typischerweise mit einer Latenz von Stunden."
+      },
+      {
+        "text": "Die Zahl der Sperrereignisse in den letzten 30 Sekunden.",
+        "why": "Ein gleitendes 30-Sekunden-Fenster ist eine Streaming-Berechnung."
+      },
+      {
+        "text": "Ein geplanter Ladevorgang, der das Sternschema des Warehouse aus der Buchungsdatenbank füllt.",
+        "why": "Ein geplanter Ladevorgang verarbeitet Daten, die schon gesammelt sind."
+      },
+      {
+        "text": "Telemetriedaten, die alle paar Sekunden von jedem E-Bike eintreffen und mit jeder Nachricht sofort verarbeitet werden.",
+        "why": "Ein ständiger Fluss kleiner Ereignisse, die beim Eintreffen verarbeitet werden, ist Streamverarbeitung."
+      },
+      {
+        "text": "Die Berichtstabellen des letzten Quartals in einem Durchlauf aus den Rohdateien neu aufbauen.",
+        "why": "Eine gespeicherte Datengruppe in einem Vorgang zu verarbeiten ist Batch."
+      },
+      {
+        "text": "Eine Live-Karte (map), die sich in dem Moment aktualisiert, in dem ein Andockplatz seinen Status ändert.",
+        "why": "Live-Aktualisierungen brauchen Daten, die fast sofort verarbeitet werden."
+      },
+      {
+        "text": "Jede Fahrt des vergangenen Jahres auf Duplikate prüfen, bevor sie ins Lakehouse geladen wird.",
+        "why": "Die Arbeit über ein großes gespeichertes Dataset ist Batch."
+      },
+      {
+        "text": "Ein laufender Durchschnitt der Verfügbarkeit von Andockplätzen, der sich alle paar Sekunden aktualisiert.",
+        "why": "Eine ständig aktualisierte Aggregation ist typisch für Streaming."
+      }
+    ],
+    "id": "batch-or-stream",
+    "srcHash": "3069148e"
+  }
+]

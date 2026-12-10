@@ -1,0 +1,127 @@
+[
+  {
+    "id": "data-stores",
+    "kind": "sort",
+    "title": "Which kind of data store?",
+    "description": "Sort Brightspoke data examples by the kind of database that suits them best.",
+    "groups": [
+      "1.2"
+    ],
+    "buckets": [
+      {
+        "id": "relational",
+        "label": "Relational"
+      },
+      {
+        "id": "document",
+        "label": "Document"
+      },
+      {
+        "id": "keyvalue",
+        "label": "Key-value"
+      },
+      {
+        "id": "graph",
+        "label": "Graph"
+      }
+    ],
+    "items": [
+      {
+        "id": "data-stores-01",
+        "text": "Rides and payments linked by keys, so a payment row points at its ride.",
+        "bucket": "relational",
+        "why": "Tables whose rows refer to each other through keys are what a relational database is for."
+      },
+      {
+        "id": "data-stores-02",
+        "text": "A rider's app profile with nested preferences and saved routes, searchable by fields inside it.",
+        "bucket": "document",
+        "why": "A document database stores JSON documents that it can parse and query."
+      },
+      {
+        "id": "data-stores-03",
+        "text": "Look up a bike's latest lock status by its bike ID, and nothing else.",
+        "bucket": "keyvalue",
+        "why": "A unique key gives you a value, and no query looks inside the value."
+      },
+      {
+        "id": "data-stores-04",
+        "text": "\"Which riders share the same favorite stations?\" asked of a network of riders, stations and routes.",
+        "bucket": "graph",
+        "why": "Entities as nodes and links between them as relationships are a graph."
+      },
+      {
+        "id": "data-stores-05",
+        "text": "Memberships, plans and riders where a foreign key must always match an existing primary key.",
+        "bucket": "relational",
+        "why": "Referential integrity between tables is a relational feature."
+      },
+      {
+        "id": "data-stores-06",
+        "text": "Helmet and lock catalog items, each with different properties, read as one self-contained JSON record.",
+        "bucket": "document",
+        "why": "Records that vary in shape and are stored as JSON suit a document database."
+      },
+      {
+        "id": "data-stores-07",
+        "text": "Dock status rows addressed by station as partition key and dock number as row key.",
+        "bucket": "keyvalue",
+        "why": "Rows retrieved by their key are key-value storage."
+      },
+      {
+        "id": "data-stores-08",
+        "text": "Find the riders connected to a rider through shared routes, by following the links from node to node.",
+        "bucket": "graph",
+        "why": "Following relationships between entities is the strength of a graph database."
+      },
+      {
+        "id": "data-stores-09",
+        "text": "A repairs table with columns for fault, date and cost, where cost may be empty (NULL) until known.",
+        "bucket": "relational",
+        "why": "Fixed columns with data types and NULL for missing values are relational."
+      },
+      {
+        "id": "data-stores-10",
+        "text": "Two profiles where one has favoriteStations and the other has helmetSize, in the same container.",
+        "bucket": "document",
+        "why": "Documents in one container can have different fields, which a document database allows."
+      },
+      {
+        "id": "data-stores-11",
+        "text": "A tiny lookup from station ID to a number, always fetched by the ID and never searched by anything else.",
+        "bucket": "keyvalue",
+        "why": "Fetching a value by its key alone is the key-value pattern."
+      },
+      {
+        "id": "data-stores-12",
+        "text": "A map of which stations connect to which, where the connections matter as much as the stations.",
+        "bucket": "graph",
+        "why": "When relationships are the point, store entities as nodes and links as edges."
+      },
+      {
+        "id": "data-stores-13",
+        "text": "Payments that must be saved together with their ride, or not at all, in joined tables.",
+        "bucket": "relational",
+        "why": "Transactions across linked tables are a relational strength."
+      },
+      {
+        "id": "data-stores-14",
+        "text": "A saved-routes list stored inside the profile instead of in a separate table.",
+        "bucket": "document",
+        "why": "Nesting related data inside one JSON document is the document model."
+      },
+      {
+        "id": "data-stores-15",
+        "text": "A bike's current battery level, read by bike ID, where the value can be stored in any format.",
+        "bucket": "keyvalue",
+        "why": "In a key-value store the value can be any format and is retrieved by its unique key."
+      },
+      {
+        "id": "data-stores-16",
+        "text": "Show a recommendation by following links from a rider to their favorite stations to other riders who share them.",
+        "bucket": "graph",
+        "why": "Recommendations that follow relationships are a classic graph use."
+      }
+    ]
+  }
+]

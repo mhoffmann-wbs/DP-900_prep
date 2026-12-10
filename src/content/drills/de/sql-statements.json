@@ -1,0 +1,94 @@
+{
+  "title": "DDL, DML oder DCL?",
+  "description": "Ordne jede SQL-Anweisung danach ein, worauf sie wirkt: Objekte, Zeilen oder Berechtigungen.",
+  "groups": [
+    "2.1"
+  ],
+  "buckets": [
+    {
+      "label": "DDL (Objekte)"
+    },
+    {
+      "label": "DML (Zeilen)"
+    },
+    {
+      "label": "DCL (Berechtigungen)"
+    }
+  ],
+  "items": [
+    {
+      "text": "CREATE TABLE helmets (helmet_id integer PRIMARY KEY, size varchar(2) NOT NULL);",
+      "why": "CREATE definiert ein Objekt, hier eine Tabelle, also ist es DDL."
+    },
+    {
+      "text": "SELECT name, capacity FROM stations WHERE district = 'Harbourside';",
+      "why": "SELECT liest Zeilen, und Lesen gehört trotzdem zu DML."
+    },
+    {
+      "text": "GRANT SELECT, INSERT ON stations TO ops_app;",
+      "why": "GRANT erteilt eine Berechtigung, das ist DCL."
+    },
+    {
+      "text": "ALTER TABLE helmets ADD COLUMN colour varchar(20);",
+      "why": "ALTER ändert die Struktur eines Objekts."
+    },
+    {
+      "text": "INSERT INTO stations (station_id, name, district, capacity) VALUES (9, 'Tram Depot', 'Millbrook', 10);",
+      "why": "INSERT fügt einer Tabelle eine Zeile hinzu."
+    },
+    {
+      "text": "REVOKE INSERT ON stations FROM ops_app;",
+      "why": "REVOKE nimmt eine erteilte Berechtigung wieder weg."
+    },
+    {
+      "text": "DROP TABLE helmets;",
+      "why": "DROP entfernt das Objekt selbst, samt seinen Zeilen und seiner Definition."
+    },
+    {
+      "text": "UPDATE stations SET name = 'Tram Depot East' WHERE station_id = 9;",
+      "why": "UPDATE ändert vorhandene Zeilen."
+    },
+    {
+      "text": "DENY DELETE ON rides TO ops_app;",
+      "why": "In T-SQL verbietet DENY eine Berechtigung ausdrücklich, das ist DCL."
+    },
+    {
+      "text": "CREATE VIEW long_rides AS SELECT ride_id, rider_id, distance_km FROM rides WHERE distance_km >= 9;",
+      "why": "Eine Ansicht ist ein Objekt, also ist ihr Erstellen DDL."
+    },
+    {
+      "text": "DELETE FROM helmets;",
+      "why": "DELETE löscht Zeilen und lässt die leere Tabelle zurück, also ist es DML."
+    },
+    {
+      "text": "GRANT SELECT ON active_members TO support_team;",
+      "why": "Eine Berechtigung auf eine Ansicht wird weiterhin mit DCL verwaltet."
+    },
+    {
+      "text": "SELECT r.ride_id, ri.first_name FROM rides AS r JOIN riders AS ri ON ri.rider_id = r.rider_id;",
+      "why": "Eine Verknüpfung (Join) gehört zum Lesen von Zeilen mit SELECT."
+    },
+    {
+      "text": "CREATE PROCEDURE RetireBike @BikeID INT AS UPDATE bikes SET status = 'retired' WHERE bike_id = @BikeID;",
+      "why": "CREATE PROCEDURE definiert eine gespeicherte Prozedur, und das ist ein Objekt."
+    },
+    {
+      "text": "Die Berechtigung zurücknehmen, die ein Benutzer zuvor auf der Tabelle rides erhalten hat.",
+      "why": "Eine erteilte Berechtigung zu entziehen ist, was REVOKE tut, und das ist DCL."
+    },
+    {
+      "text": "DELETE FROM rides WHERE ride_id = 61;",
+      "why": "DELETE mit einer WHERE-Klausel löscht die passenden Zeilen, das ist DML."
+    },
+    {
+      "text": "CREATE INDEX idx_rides_bike ON rides (bike_id);",
+      "why": "Ein Index ist ein Objekt, also ist sein Erstellen DDL."
+    },
+    {
+      "text": "Einem Benutzer ausdrücklich verbieten, die Tabelle payments zu lesen.",
+      "why": "Zu steuern, wer auf Daten zugreifen darf, ist DCL, in T-SQL mit DENY."
+    }
+  ],
+  "id": "sql-statements",
+  "srcHash": "c2fb840a"
+}
