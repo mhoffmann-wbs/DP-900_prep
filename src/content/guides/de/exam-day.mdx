@@ -1,0 +1,105 @@
+import { EXAM_FORMAT, MOCK, SOURCES } from '../../blueprint'
+
+export const meta = {
+  slug: 'exam-day',
+  title: 'Prüfungstag',
+  updated: '2026-11-29',
+  summary:
+    'Das Format der DP-900-Prüfung, wie du dir die Zeit einteilst, wie du Szenariofragen liest und was du vor dem Tag klären solltest. Die Fakten stammen von den Microsoft-Seiten, die unter „Quellen“ aufgeführt sind.',
+  links: [
+    { title: 'Studienleitfaden für Prüfung DP-900 (gemessene Fähigkeiten, Sprachhinweis)', url: 'https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900' },
+    { title: 'Prüfungsdauer und Prüfungsablauf', url: 'https://learn.microsoft.com/de-de/credentials/support/exam-duration-exam-experience' },
+    { title: 'Prüfungsbewertung und Ergebnisberichte', url: 'https://learn.microsoft.com/de-de/credentials/certifications/exam-scoring-reports' },
+    { title: 'Über Online-Prüfungen mit Pearson VUE', url: 'https://learn.microsoft.com/de-de/credentials/certifications/online-exams' },
+    { title: 'Microsoft Certified: Azure Data Fundamentals', url: 'https://learn.microsoft.com/de-de/credentials/certifications/azure-data-fundamentals/' },
+    { title: 'Richtlinie zur Wiederholung von Prüfungen', url: 'https://learn.microsoft.com/de-de/credentials/support/retake-policy' },
+    { title: 'Registrieren und Planen einer Prüfung', url: 'https://learn.microsoft.com/de-de/credentials/certifications/register-schedule-exam' },
+    { title: 'Hilfsmittel für Microsoft-Zertifizierungen', url: 'https://learn.microsoft.com/de-de/credentials/certifications/accommodations' },
+    { title: 'Erneuerung von Microsoft-Zertifizierungen', url: 'https://learn.microsoft.com/de-de/credentials/certifications/renew-your-microsoft-certification' },
+  ],
+}
+
+## Das Format
+
+| Fakt | DP-900 |
+|---|---|
+| Fragen | Microsoft sagt, die meisten Prüfungen enthalten in der Regel zwischen 40 und 60 Fragen, und nennt für DP-900 keine genaue Zahl. Rechne mit {EXAM_FORMAT.minItems} bis {EXAM_FORMAT.maxItems}. |
+| Zeit | {EXAM_FORMAT.minutes} Minuten Prüfungszeit. Plane {EXAM_FORMAT.seatMinutes} Minuten am Platz ein; darin sind die Anweisungen, die Vereinbarung für Prüfungsteilnehmende und optionale Kommentare enthalten. |
+| Ergebnis | eine skalierte Punktzahl von {EXAM_FORMAT.scaleMin} bis {EXAM_FORMAT.scaleMax}; bestanden hast du mit **{EXAM_FORMAT.passScore}**, was nicht unbedingt 70 % der Punkte entspricht |
+| Wo | online mit einem Proktor (proctor, Pearson VUE OnVUE) oder in einem Testcenter |
+| Sprachen | 13, darunter Englisch, Japanisch, Chinesisch (vereinfacht und traditionell), Koreanisch, Französisch, Deutsch, Spanisch, Portugiesisch (Brasilien), Russisch, Indonesisch, Arabisch und Italienisch |
+| Preis | richtet sich nach dem Land oder der Region, in dem bzw. der du die Prüfung ablegst; prüfe ihn bei der Terminbuchung |
+| Gültig für | Fundamentals-Zertifizierungen laufen nicht ab, du musst also nichts erneuern |
+
+- **Fragetypen.** Microsoft kündigt die Formate vor der Prüfung nicht an. Die Beispielvideos zeigen Multiple Choice, Drag & Drop, Heißer Bereich (hot area), Buildliste (build list), Aktiver Bildschirm (active screen) und Fallstudien. Probiere alle in der <a href={SOURCES.sandboxUrl}>Prüfungs-Sandbox</a> aus, die die Bildschirme, den Timer und die Markierungen zur Überprüfung der echten Prüfung hat.
+- **Teilpunkte.** Bei einer Frage mit mehreren Teilen bekommst du einen Punkt für jede richtige Komponente, du kannst also alle, einige oder keine der Punkte erreichen. Eine Frage, die mehr als einen Punkt wert ist, sagt das.
+- **Kein Abzug fürs Raten.** Eine falsche Antwort bringt einfach nichts. Lass nie eine Frage leer.
+- **Manche Fragen werden nicht gewertet.** Microsoft testet damit künftige Fragen. Du kannst nicht erkennen, welche das sind, also beantworte jede, als ob sie zählt.
+- **Du darfst nichts nachschlagen.** Der Zugriff auf Microsoft Learn während der Prüfung ist bei Fundamentals-Prüfungen nicht möglich.
+- Microsoft aktualisiert zuerst die englische Prüfung, die Übersetzungen folgen später. Sieh dir also vor dem Tag das Änderungsprotokoll des Studienleitfadens an.
+- **Deutsch oder Englisch?** DP-900 wird auch auf Deutsch angeboten. Die zusätzlichen 30 Minuten (siehe „Vor dem Tag“) gibt es nur, wenn die Prüfung nicht in deiner bevorzugten Sprache verfügbar ist, also nicht, wenn Deutsch deine bevorzugte Sprache ist. Legst du die Prüfung auf Englisch ab, findest du im [Glossar](/glossary) zu den wichtigen Prüfungsbegriffen auch den englischen Begriff.
+
+## Zeiteinteilung
+
+{EXAM_FORMAT.minutes} Minuten für {EXAM_FORMAT.minItems} bis {EXAM_FORMAT.maxItems} Fragen sind **45 bis 68 Sekunden pro Frage**. Bei 50 Fragen sind es 54 Sekunden je Frage. Halte ein gleichmäßiges Tempo und rechne damit, dass manche Fragen (Fallstudien, Fragensets mit mehreren Teilen) länger dauern.
+
+| Wenn du verbraucht hast | solltest du ungefähr gesehen haben |
+|---|---|
+| ein Drittel der Zeit (15 Min.) | ein Drittel der Fragen |
+| zwei Drittel (30 Min.) | zwei Drittel |
+| 40 Min. | alle, mit etwa 5 Minuten, um zurückzugehen |
+
+- **Nutze den Überprüfungsbildschirm (review screen).** Markiere jede Frage, bei der du unsicher bist, wähle deine beste Antwort und gehe weiter. Komm am Ende zurück, wenn die Zeit reicht.
+- **Pausen sind riskant.** Fünf Minuten für ungeplante Pausen sind in der Prüfungszeit eingebaut, aber die Uhr läuft weiter, während du weg bist. Sobald du eine Pause beginnst, **kannst du nicht zu den Fragen zurückkehren, die du davor gesehen hast**, auch wenn sie zur Überprüfung markiert waren. Beantworte und überprüfe also zuerst. Mitten in einem Fragenset vom Typ Problem und Lösung kannst du keine Pause machen.
+- Die [Probeprüfung](/mock) hat {MOCK.items} Fragen in {MOCK.minutes} Minuten, die Mitte des echten Bereichs. Mache mindestens zwei unter Prüfungsbedingungen: keine Lektionen, keine Notizen, das Handy weg.
+
+## Eine Szenariofrage lesen
+
+1. **Lies zuerst den letzten Satz.** Er sagt dir, was gefragt ist: ein Dienst, ein Konzept, eine Workload, eine zutreffende Aussage.
+2. **Unterstreiche die Anforderung.** Die meisten falschen Optionen sind gute Dienste, die eine Anforderung nicht erfüllen. Typische Hinweise aus den Lektionen:
+
+| Die Frage nennt | Weist meist auf |
+|---|---|
+| eine neue Cloud-App, möglichst wenig Verwaltung | Azure SQL-Datenbank (siehe [2.2](/learn/2.2)) |
+| einen bestehenden SQL Server, nahezu 100 % Kompatibilität, trotzdem verwaltet | Azure SQL Managed Instance |
+| volle Kontrolle über das Betriebssystem und SQL Server, du übernimmst die Wartung | SQL Server auf virtuellen Azure-Computern, das einzige IaaS-Mitglied der Familie |
+| mehrere Datenbanken, deren Spitzenzeiten sich unterscheiden, um Kosten zu senken | einen Pool für elastische Datenbanken |
+| Bilder oder Sicherungen, auf die über eine API zugegriffen wird | Blob Storage (siehe [3.1](/learn/3.1)) |
+| ein freigegebenes Laufwerk, das Computer über SMB oder NFS einbinden | Azure Files |
+| Schlüssel-Wert-Zeilen nach Partitionsschlüssel und Zeilenschlüssel | Table Storage |
+| echte Ordner und Zugriffssteuerungslisten für Blobdaten | den hierarchischen Namespace (Data Lake Storage Gen2) |
+| eine bestehende MongoDB- oder Cassandra-Workload | Cosmos DB for MongoDB oder for Apache Cassandra (siehe [3.2](/learn/3.2)) |
+| einen Graphen aus Knoten und Kanten | Cosmos DB for Gremlin |
+| eine neue App mit JSON-Dokumenten | Cosmos DB for NoSQL |
+| Ergebnisse innerhalb von Sekunden, einen gleitenden Durchschnitt oder einen Alarm | Streaming (siehe [4.2](/learn/4.2)) |
+| ein ganzes Dataset, geplant oder über Nacht, eine Verzögerung ist in Ordnung | Batch |
+| zuerst laden, im Speicher transformieren | ELT (ETL transformiert vor dem Laden) |
+| eine Datenbank für Zeitreihen-Ereignisdaten, abgefragt mit KQL | ein Fabric Eventhouse |
+| eine Summe nach Kategorie: welches ist die Zahl und wonach wird aufgeteilt | Measure und Dimension (siehe [4.3](/learn/4.3)) |
+
+3. **Schließe aus, bevor du wählst.** Streiche Optionen für die falsche Workload (einen Dokumentspeicher für eine Verknüpfung über mehrere Tabellen), die falsche Dienstebene (IaaS, wenn die Frage möglichst wenig Verwaltung will) oder die falsche Stufe der Pipeline.
+4. **Achte auf Absolutes** wie „immer“ und „nie“, das meist falsch ist.
+5. Der [Spickzettel](/guides/cheat-sheet) sammelt die Fakten, auf die sich diese Fragen stützen, Prüfungsbereich für Prüfungsbereich.
+
+## Wie diese App zur echten Prüfung passt
+
+- Die [Probeprüfung](/mock) wertet **jede** Aufgabe mit Teilpunkten und zeigt eine Schätzung der skalierten Punktzahl. Es ist nur eine Schätzung: Microsoft sagt, die Mindestpunktzahl spiegelt die Schwierigkeit der Fragen wider und entspricht nicht 70 %.
+- Die echte Prüfung hat nicht gewertete Aufgaben. Du kannst nicht erkennen, welche, also behandle jede Frage gleich.
+- Die erweiterten Fragetypen (Anordnen, Zuordnen und Fallstudien) kannst du auf der [Fortschrittsseite](/progress) abschalten. Microsofts Beispielvideos enthalten Buildliste, Drag & Drop und Fallstudien; lass sie also an, um der Prüfung am nächsten zu kommen, und schalte sie aus, wenn du nur Einzelauswahl-, Mehrfachauswahl-, Ja/Nein- und Dropdown-Fragen willst.
+- Microsofts eigene <a href={SOURCES.practiceAssessmentUrl}>Übungsbewertung</a> ist kostenlos und ebenfalls einen Versuch wert. Ihre Fragen stammen von Microsoft, und das ist das Einzige, was diese App dir nicht bieten kann.
+
+## Vor dem Tag
+
+- **Wähle deine Option.** In den meisten Fällen kannst du online oder in einem Testcenter testen. Ein Testcenter bietet dir einen ruhigen, fertig eingerichteten Raum. Online bietet dir Freiheit, aber dein Computer und dein Raum müssen die Vorgaben erfüllen. Onlineprüfungen werden außerdem aufgezeichnet, und zur Überprüfung deiner Identität kann ein Gesichtsvergleich verwendet werden.
+- **Gleiche deinen Namen mit deinem Ausweis ab.** Du brauchst einen gültigen amtlichen Lichtbildausweis, und der Name darauf muss **genau** mit dem Namen in deinem Microsoft-Zertifizierungsprofil übereinstimmen. Verwende zur Registrierung ein privates Microsoft-Konto, kein Geschäfts- oder Schulkonto.
+- **Terminbuchung.** Du kannst bis zu 90 Tage im Voraus buchen, mit höchstens zwei gleichzeitig geplanten Prüfungen. In deinem Learn-Profil kannst du eine Onlineprüfung verschieben, absagen oder starten. Prüfe bei der Buchung die Fristen und Gebühren auf der Terminseite von Pearson VUE.
+- **Onlineprüfungen.** Führe den Systemtest auf dem Computer und in dem Raum durch, die du verwenden wirst, vor der Buchung und noch einmal am Tag selbst. Verwende nach Möglichkeit einen privaten Computer und eine kabelgebundene Verbindung. Der Check-in beginnt 30 Minuten vor dem Termin und dauert etwa 15 Minuten, mit Handyfotos von deinem Ausweis und deinem Raum. Der Raum braucht eine geschlossene Tür, niemanden sonst darin und einen leeren Schreibtisch: keine Bücher, Notizen oder Stifte. Der Proktor kann keine Fragen zur Prüfung beantworten.
+- **Brauchst du mehr Zeit oder unterstützende Technik?** Beantrage Hilfsmittel (accommodations) **bevor** du einen Termin buchst. Wenn die Prüfung nicht in deiner bevorzugten Sprache verfügbar ist, kannst du laut Studienleitfaden **zusätzliche 30 Minuten** anfordern, über das Formular für Englisch als Zweitsprache. Die Genehmigung kann bis zu 10 Werktage dauern.
+- **Wenn du nicht bestehst.** Du kannst nach 24 Stunden wiederholen und musst danach zwischen weiteren Versuchen 14 Tage warten. Du kannst eine Prüfung höchstens 5-mal in 12 Monaten ablegen und zahlst jedes Mal. Dein Ergebnisbericht zeigt ein Balkendiagramm nach Fähigkeitsbereich, keine Punktzahl je Bereich und nicht, welche Fragen du verpasst hast.
+- **Ergebnisse.** Bei den meisten Prüfungen bekommst du sie innerhalb von Minuten, und der Bericht ist innerhalb von 24 Stunden in deinem Learn-Profil. Er zeigt deine Gesamtpunktzahl, bestanden oder nicht bestanden und das Diagramm nach Fähigkeitsbereich.
+
+## Der Tag davor
+
+- Lies den [Spickzettel](/guides/cheat-sheet) einmal. Fang keine neuen Themen an.
+- Sieh dir auf der [Fortschrittsseite](/progress) deine schwachen Ziele an und mache ein kurzes [Schwachstellen-Drill](/practice?weak=1)-Set, keine ganze Probeprüfung.
+- Schlafe. Ein ausgeruhtes Gehirn liest Szenarien sorgfältiger als ein vollgestopftes.

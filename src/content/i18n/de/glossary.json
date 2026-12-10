@@ -7790,5 +7790,105 @@
   "decision": null,
   "concerns": [],
   "updated": "2026-12-09"
+ },
+ {
+  "id": "proctor",
+  "en": "proctor",
+  "de": "Proktor",
+  "kind": "exam-term",
+  "rule": "both",
+  "article": "der",
+  "avoid": [],
+  "variants": [
+   "Prüfungsaufsicht"
+  ],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/online-exams",
+    "quote": "Der Proktor kann keine Fragen im Zusammenhang mit Prüfungsinhalten beantworten.",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "Microsoft's de-de online-exam page says \"Proktor\"; \"Prüfungsaufsicht\" is a plain-German variant.",
+  "decision": null,
+  "concerns": [
+   "guides-exam-day-3"
+  ],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "accommodations",
+  "en": "accommodations",
+  "de": "Hilfsmittel",
+  "kind": "exam-term",
+  "rule": "both",
+  "article": null,
+  "avoid": [
+   "Unterkünfte"
+  ],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/accommodations",
+    "quote": "H1 \"Hilfsmittel für Microsoft-Zertifizierungen\"; \"Die erforderlichen Hilfsmittel können sich je nachdem unterscheiden, ob die Prüfungsumgebung online oder vor Ort ist.\"",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "Exam accommodations (extra time, assistive tools). The page title says \"Hilfsmittel\"; \"Unterkünfte\" on the online-exam page is a mistranslation.",
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "test-center",
+  "en": "test center",
+  "de": "Testcenter",
+  "kind": "exam-term",
+  "rule": "official",
+  "article": "das",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/register-schedule-exam",
+    "quote": "Testcenter sind eine hervorragende Wahl, wenn Sie eine ruhige, vorkonfigurierte Umgebung bevorzugen …",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": null,
+  "decision": null,
+  "concerns": [],
+  "updated": "2026-12-09"
+ },
+ {
+  "id": "active-screen",
+  "en": "active screen",
+  "de": "Aktiver Bildschirm",
+  "kind": "exam-term",
+  "rule": "both",
+  "article": "der",
+  "avoid": [],
+  "variants": [],
+  "objectives": [],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/de-de/credentials/support/exam-duration-exam-experience",
+    "quote": "video heading \"Aktiver Bildschirm (0:44)\"",
+    "checked": "2026-12-09"
+   }
+  ],
+  "status": "verified",
+  "note": "A question type; the only German source is a video heading, so the English is shown alongside, like hot area and build list.",
+  "decision": null,
+  "concerns": [
+   "guides-exam-day-1"
+  ],
+  "updated": "2026-12-09"
  }
 ]

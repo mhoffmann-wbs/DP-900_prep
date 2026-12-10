@@ -1,0 +1,52 @@
+[
+ {
+  "en": "proctor",
+  "findings": [
+   {
+    "de": "Proktor",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/online-exams",
+    "quote": "Der Proktor kann keine Fragen im Zusammenhang mit Prüfungsinhalten beantworten.",
+    "sourceRank": 3
+   }
+  ]
+ },
+ {
+  "en": "accommodations (exam)",
+  "findings": [
+   {
+    "de": "Hilfsmittel",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/accommodations",
+    "quote": "H1 \"Hilfsmittel für Microsoft-Zertifizierungen\"; \"Die erforderlichen Hilfsmittel können sich je nachdem unterscheiden, ob die Prüfungsumgebung online oder vor Ort ist.\"",
+    "sourceRank": 3
+   },
+   {
+    "de": "Unterkünfte",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/online-exams",
+    "quote": "… zusätzliche Zeit oder andere Unterkünfte während einer Prüfung benötigen, fordern Sie diese Unterkünfte bitte vor der Planung an …",
+    "sourceRank": 3
+   }
+  ]
+ },
+ {
+  "en": "test center",
+  "findings": [
+   {
+    "de": "Testcenter",
+    "url": "https://learn.microsoft.com/de-de/credentials/certifications/register-schedule-exam",
+    "quote": "Testcenter sind eine hervorragende Wahl, wenn Sie eine ruhige, vorkonfigurierte Umgebung bevorzugen …",
+    "sourceRank": 3
+   }
+  ]
+ },
+ {
+  "en": "active screen",
+  "findings": [
+   {
+    "de": "Aktiver Bildschirm",
+    "url": "https://learn.microsoft.com/de-de/credentials/support/exam-duration-exam-experience",
+    "quote": "video heading \"Aktiver Bildschirm (0:44)\"",
+    "sourceRank": 3
+   }
+  ]
+ }
+]

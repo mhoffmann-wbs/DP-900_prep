@@ -1,0 +1,1378 @@
+[
+  {
+    "en": "Azure SQL Database",
+    "de": "Azure SQL-Datenbank",
+    "rule": "official",
+    "article": "die",
+    "avoid": [
+      "Azure SQL Datenbank",
+      "Azure-SQL-Datenbank"
+    ],
+    "note": "Microsoft translates this product name. Note the hyphen.",
+    "kind": "product"
+  },
+  {
+    "en": "Azure SQL Managed Instance",
+    "de": "Azure SQL Managed Instance",
+    "rule": "keep-en",
+    "article": "die",
+    "avoid": [],
+    "note": "Product name stays English; \"verwaltete Instanz\" is the generic term.",
+    "kind": "product"
+  },
+  {
+    "en": "SQL Server on Azure Virtual Machines",
+    "de": "SQL Server auf virtuellen Azure-Computern",
+    "rule": "official",
+    "article": "der",
+    "avoid": [
+      "SQL Server auf Azure virtuellen Computern"
+    ],
+    "note": "Wording from the German study guide; training modules also say \"SQL Server auf Azure-VMs\".",
+    "kind": "product"
+  },
+  {
+    "en": "Azure Database for PostgreSQL",
+    "de": "Azure Database for PostgreSQL",
+    "rule": "keep-en",
+    "article": "der",
+    "avoid": [
+      "Azure-Datenbank für PostgreSQL"
+    ],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Azure Database for MySQL",
+    "de": "Azure Database for MySQL",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [
+      "Azure-Datenbank für MySQL"
+    ],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Azure Storage",
+    "de": "Azure Storage",
+    "rule": "keep-en",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Azure Data Lake Storage Gen2",
+    "de": "Azure Data Lake Storage Gen2",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Azure Files",
+    "de": "Azure Files",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [
+      "Azure-Dateien",
+      "Azure Dateispeicher"
+    ],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Azure Table storage",
+    "de": "Azure Table Storage",
+    "rule": "keep-en",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Azure Cosmos DB",
+    "de": "Azure Cosmos DB",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Azure Data Factory",
+    "de": "Azure Data Factory",
+    "rule": "keep-en",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Azure Databricks",
+    "de": "Azure Databricks",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Azure Synapse Analytics",
+    "de": "Azure Synapse Analytics",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Microsoft Purview",
+    "de": "Microsoft Purview",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Microsoft Fabric",
+    "de": "Microsoft Fabric",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "OneLake",
+    "de": "OneLake",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Azure Stream Analytics",
+    "de": "Azure Stream Analytics",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Azure Event Hubs",
+    "de": "Azure Event Hubs",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Azure IoT Hub",
+    "de": "Azure IoT Hub",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Power BI",
+    "de": "Power BI",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Power BI Desktop",
+    "de": "Power BI Desktop",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Eventstream",
+    "de": "Eventstream",
+    "rule": "keep-en",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Eventhouse",
+    "de": "Eventhouse",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Azure Data Explorer",
+    "de": "Azure Data Explorer",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Lakehouse",
+    "de": "Lakehouse",
+    "rule": "keep-en",
+    "article": "das",
+    "avoid": [
+      "Seehaus",
+      "Seehäuser"
+    ],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Warehouse",
+    "de": "Warehouse",
+    "rule": "keep-en",
+    "article": "das",
+    "avoid": [
+      "Lagerhaus",
+      "Lagerhäuser"
+    ],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Mirroring",
+    "de": "Spiegelung",
+    "rule": "both",
+    "article": "die",
+    "avoid": [],
+    "note": "Microsoft uses both \"Spiegelung\" and \"Mirroring\".",
+    "kind": "feature"
+  },
+  {
+    "en": "Real-Time Intelligence",
+    "de": "Real-Time Intelligence",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": "Training module titles translate it as \"Echtzeitintelligenz\".",
+    "kind": "product"
+  },
+  {
+    "en": "Activator",
+    "de": "Activator",
+    "rule": "both",
+    "article": null,
+    "avoid": [
+      "Aktivierer"
+    ],
+    "note": "German pages also call it \"Aktivator\".",
+    "kind": "product"
+  },
+  {
+    "en": "Real-Time Dashboard",
+    "de": "Echtzeitdashboard",
+    "rule": "both",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "feature"
+  },
+  {
+    "en": "Power BI service",
+    "de": "Power BI-Dienst",
+    "rule": "official",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "structured data",
+    "de": "strukturierte Daten",
+    "rule": "official",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "semi-structured data",
+    "de": "halbstrukturierte Daten",
+    "rule": "official",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "unstructured data",
+    "de": "unstrukturierte Daten",
+    "rule": "official",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "database",
+    "de": "Datenbank",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "relational database",
+    "de": "relationale Datenbank",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "online transaction processing (OLTP)",
+    "de": "Onlinetransaktionsverarbeitung (OLTP)",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "online analytical processing (OLAP)",
+    "de": "analytische Onlineverarbeitung (OLAP)",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "ACID (atomicity, consistency, isolation, durability)",
+    "de": "ACID (Atomarität, Konsistenz, Isolation, Dauerhaftigkeit)",
+    "rule": "official",
+    "article": null,
+    "avoid": [
+      "Atomität"
+    ],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "database administrator",
+    "de": "Datenbankadministrator",
+    "rule": "official",
+    "article": "der",
+    "avoid": [],
+    "note": "In this app, Brightspoke staff are introduced with their English role title.",
+    "kind": "role"
+  },
+  {
+    "en": "data engineer",
+    "de": "Data Engineer",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [
+      "Dateningenieur",
+      "Datentechniker"
+    ],
+    "note": "The German study guide keeps the English title.",
+    "kind": "role"
+  },
+  {
+    "en": "data analyst",
+    "de": "Datenanalyst",
+    "rule": "official",
+    "article": "der",
+    "avoid": [],
+    "note": "In this app, Brightspoke staff are introduced with their English role title.",
+    "kind": "role"
+  },
+  {
+    "en": "normalization",
+    "de": "Normalisierung",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "table",
+    "de": "Tabelle",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "row",
+    "de": "Zeile",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "column",
+    "de": "Spalte",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "primary key",
+    "de": "Primärschlüssel",
+    "rule": "official",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "foreign key",
+    "de": "Fremdschlüssel",
+    "rule": "official",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "index",
+    "de": "Index",
+    "rule": "official",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "stored procedure",
+    "de": "gespeicherte Prozedur",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "query",
+    "de": "Abfrage",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "statement",
+    "de": "SQL-Anweisung",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "view",
+    "de": "Ansicht",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "Structured Query Language (SQL)",
+    "de": "SQL (Structured Query Language)",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "Data Definition Language (DDL)",
+    "de": "DDL (Data Definition Language, Datendefinitionssprache)",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "Data Manipulation Language (DML)",
+    "de": "DML (Data Manipulation Language, Datenbearbeitungssprache)",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "Data Control Language (DCL)",
+    "de": "DCL (Data Control Language, Datenkontrollsprache)",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "Infrastructure as a service (IaaS)",
+    "de": "IaaS (Infrastructure-as-a-Service)",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "Platform as a service (PaaS)",
+    "de": "PaaS (Platform-as-a-Service)",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "Software as a service (SaaS)",
+    "de": "SaaS (Software-as-a-Service)",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "managed instance",
+    "de": "verwaltete Instanz",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "elastic pool",
+    "de": "Pool für elastische Datenbanken",
+    "rule": "official",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "serverless",
+    "de": "serverlos",
+    "rule": "both",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "backup",
+    "de": "Sicherung",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "point-in-time restore",
+    "de": "Zeitpunktwiederherstellung",
+    "rule": "both",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "composite key",
+    "de": "zusammengesetzter Schlüssel",
+    "rule": "both",
+    "article": null,
+    "avoid": [],
+    "note": "Microsoft has only the compound \"zusammengesetzte Primärschlüsseleinschränkung\"; write \"zusammengesetzter Schlüssel (composite key)\".",
+    "kind": "concept"
+  },
+  {
+    "en": "referential integrity",
+    "de": "referenzielle Integrität",
+    "rule": "official",
+    "article": null,
+    "avoid": [
+      "relationale Integrität"
+    ],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "trigger",
+    "de": "Trigger",
+    "rule": "keep-en",
+    "article": "der",
+    "avoid": [
+      "Auslöser"
+    ],
+    "note": "The DP-900 module says \"gespeicherter Prozeduren und Trigger\".",
+    "kind": "concept"
+  },
+  {
+    "en": "join",
+    "de": "Verknüpfung",
+    "rule": "both",
+    "article": null,
+    "avoid": [],
+    "note": "The DP-900 module says \"Verknüpfungen\" and \"JOIN-Klausel\"; the keyword JOIN stays. First use \"Verknüpfung (Join)\".",
+    "kind": "concept"
+  },
+  {
+    "en": "key-value store",
+    "de": "Schlüssel-Wert-Speicher",
+    "rule": "both",
+    "article": "der",
+    "avoid": [],
+    "note": "No official German term found; the English term is shown alongside.",
+    "kind": "concept"
+  },
+  {
+    "en": "NoSQL",
+    "de": "NoSQL",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "blob",
+    "de": "Blob",
+    "rule": "keep-en",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "container",
+    "de": "Container",
+    "rule": "keep-en",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "hierarchical namespace",
+    "de": "hierarchischer Namespace",
+    "rule": "official",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "file share",
+    "de": "Dateifreigabe",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "Server Message Block (SMB) / Network File System (NFS)",
+    "de": "Server Message Block (SMB) / Network File System (NFS)",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "partition key",
+    "de": "Partitionsschlüssel",
+    "rule": "official",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "row key",
+    "de": "Zeilenschlüssel",
+    "rule": "official",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "entity",
+    "de": "Entität",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "request unit (RU)",
+    "de": "Anforderungseinheit (RU)",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "global distribution",
+    "de": "globale Verteilung",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "API",
+    "de": "API",
+    "rule": "keep-en",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "extract, transform, load (ETL)",
+    "de": "Extrahieren, Transformieren und Laden (ETL)",
+    "rule": "official",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "extract, load, transform (ELT)",
+    "de": "Extrahieren, Laden und Transformieren (ELT)",
+    "rule": "official",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "pipeline",
+    "de": "Pipeline",
+    "rule": "keep-en",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "data warehouse",
+    "de": "Data Warehouse",
+    "rule": "keep-en",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "data lake",
+    "de": "Data Lake",
+    "rule": "keep-en",
+    "article": "der",
+    "avoid": [
+      "Datensee",
+      "Datenseen"
+    ],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "data lakehouse",
+    "de": "Data Lakehouse",
+    "rule": "keep-en",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "star schema",
+    "de": "Sternschema",
+    "rule": "official",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "fact table",
+    "de": "Faktentabelle",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "dimension table",
+    "de": "Dimensionstabelle",
+    "rule": "official",
+    "article": "die",
+    "avoid": [
+      "Bemaßungstabelle"
+    ],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "Apache Spark",
+    "de": "Apache Spark",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "notebook",
+    "de": "Notebook",
+    "rule": "keep-en",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "streaming data",
+    "de": "Streamingdaten",
+    "rule": "official",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "real-time analytics",
+    "de": "Echtzeitanalysen",
+    "rule": "official",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "event",
+    "de": "Ereignis",
+    "rule": "official",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "data model",
+    "de": "Datenmodell",
+    "rule": "official",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "measure",
+    "de": "Measure",
+    "rule": "both",
+    "article": "das",
+    "avoid": [
+      "Maßnahme"
+    ],
+    "note": "Power BI shows \"Measure\"; some pages say \"Kennzahl\".",
+    "kind": "concept"
+  },
+  {
+    "en": "hierarchy",
+    "de": "Hierarchie",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "relationship",
+    "de": "Beziehung",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "report",
+    "de": "Bericht",
+    "rule": "official",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "dashboard",
+    "de": "Dashboard",
+    "rule": "keep-en",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "visualization",
+    "de": "Visualisierung",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "visual",
+    "de": "Visual",
+    "rule": "keep-en",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "map",
+    "de": "Karte",
+    "rule": "both",
+    "article": "die",
+    "avoid": [],
+    "note": "\"Karte\" means both the map and the card visual; the English name settles it.",
+    "kind": "concept"
+  },
+  {
+    "en": "card",
+    "de": "Karte",
+    "rule": "both",
+    "article": "die",
+    "avoid": [],
+    "note": "\"Karte\" means both the map and the card visual; the English name settles it.",
+    "kind": "concept"
+  },
+  {
+    "en": "semantic model",
+    "de": "Semantikmodell",
+    "rule": "both",
+    "article": "das",
+    "avoid": [
+      "semantic-Modell"
+    ],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "workspace",
+    "de": "Arbeitsbereich",
+    "rule": "official",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "tenant",
+    "de": "Mandant",
+    "rule": "official",
+    "article": "der",
+    "avoid": [
+      "Mieter"
+    ],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "capacity",
+    "de": "Kapazität",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "exam",
+    "de": "Prüfung",
+    "rule": "official",
+    "article": "die",
+    "avoid": [
+      "Examen"
+    ],
+    "note": null,
+    "kind": "exam-term"
+  },
+  {
+    "en": "study guide",
+    "de": "Studienleitfaden",
+    "rule": "official",
+    "article": "der",
+    "avoid": [
+      "Kursleitfaden"
+    ],
+    "note": null,
+    "kind": "exam-term"
+  },
+  {
+    "en": "skills measured",
+    "de": "gemessene Fähigkeiten",
+    "rule": "official",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "exam-term"
+  },
+  {
+    "en": "certification",
+    "de": "Zertifizierung",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "exam-term"
+  },
+  {
+    "en": "domain (functional group)",
+    "de": "funktionale Gruppe",
+    "rule": "official",
+    "article": "die",
+    "avoid": [
+      "Domäne"
+    ],
+    "note": "The study guide's top level (1 to 4), which the app calls a domain in English.",
+    "kind": "exam-term"
+  },
+  {
+    "en": "module",
+    "de": "Modul",
+    "rule": "official",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "exam-term"
+  },
+  {
+    "en": "question",
+    "de": "Frage",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "exam-term"
+  },
+  {
+    "en": "rider (Brightspoke customer)",
+    "de": "Kunde",
+    "rule": "official",
+    "article": "der",
+    "avoid": [
+      "Rider",
+      "Ridern",
+      "Riders",
+      "Ridernummer",
+      "Ridernummern",
+      "Fahrende",
+      "Fahrenden",
+      "Fahrender",
+      "Fahrer",
+      "Fahrern",
+      "Fahrers"
+    ],
+    "note": "Brightspoke riders are its customers: \"Kunde\", \"Kundinnen und Kunden\", \"Kundschaft\". The table name `riders` stays.",
+    "kind": "ui"
+  },
+  {
+    "en": "zero (the number 0)",
+    "de": "die Zahl 0",
+    "rule": "official",
+    "article": "die",
+    "avoid": [
+      "null",
+      "Null"
+    ],
+    "note": "German \"null\" reads as SQL NULL, so write \"0\", \"die Zahl 0\" or \"der Wert 0\". NULL (the missing value) stays uppercase NULL.",
+    "kind": "ui"
+  },
+  {
+    "en": "General Purpose (service tier)",
+    "de": "General Purpose",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": "Service tier of Azure SQL. The de-de pages use the English name and also „Universell“, „Allgemeiner Zweck“, „Allzweck“; the German exam may use any of them.",
+    "kind": "feature"
+  },
+  {
+    "en": "single database",
+    "de": "Einzeldatenbank",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "on-premises",
+    "de": "lokal",
+    "rule": "official",
+    "article": null,
+    "avoid": [],
+    "note": "\"lokal\", \"lokale SQL Server-Installationen\", \"in der lokalen Umgebung\". \"On-Premises\" also occurs; prefer \"lokal\".",
+    "kind": "concept"
+  },
+  {
+    "en": "access control list (ACL)",
+    "de": "Zugriffssteuerungsliste (ACL)",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "media tier (Azure Files)",
+    "de": "Medienebene",
+    "rule": "official",
+    "article": "die",
+    "avoid": [
+      "Medienstufe"
+    ],
+    "note": "\"Medienebene SSD\", \"Medienebene HDD\".",
+    "kind": "concept"
+  },
+  {
+    "en": "Strong (consistency level)",
+    "de": "starke Konsistenz",
+    "rule": "both",
+    "article": "die",
+    "avoid": [],
+    "note": "The de-de pages name the consistency levels several ways; write \"German (English level name)\" so the English exam name is always visible.",
+    "kind": "feature"
+  },
+  {
+    "en": "Bounded Staleness (consistency level)",
+    "de": "begrenzte Veraltung",
+    "rule": "both",
+    "article": "die",
+    "avoid": [],
+    "note": "The de-de pages name the consistency levels several ways; write \"German (English level name)\" so the English exam name is always visible.",
+    "kind": "feature"
+  },
+  {
+    "en": "Session (consistency level)",
+    "de": "Sitzungskonsistenz",
+    "rule": "both",
+    "article": "das",
+    "avoid": [],
+    "note": "The de-de pages name the consistency levels several ways; write \"German (English level name)\" so the English exam name is always visible.",
+    "kind": "feature"
+  },
+  {
+    "en": "Consistent Prefix (consistency level)",
+    "de": "konsistentes Präfix",
+    "rule": "both",
+    "article": "das",
+    "avoid": [
+      "Einheitliches Präfix"
+    ],
+    "note": "The de-de pages name the consistency levels several ways; write \"German (English level name)\" so the English exam name is always visible.",
+    "kind": "feature"
+  },
+  {
+    "en": "Eventual (consistency level)",
+    "de": "letztliche Konsistenz",
+    "rule": "both",
+    "article": "die",
+    "avoid": [
+      "eventuelle Konsistenz"
+    ],
+    "note": "The de-de pages name the consistency levels several ways; write \"German (English level name)\" so the English exam name is always visible.",
+    "kind": "feature"
+  },
+  {
+    "en": "throughput",
+    "de": "Durchsatz",
+    "rule": "official",
+    "article": "der",
+    "avoid": [],
+    "note": "RU/s = \"Anforderungseinheiten pro Sekunde (RU/s)\".",
+    "kind": "concept"
+  },
+  {
+    "en": "autoscale",
+    "de": "Autoskalierung",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": "\"automatisch skalierter Durchsatz\" for autoscale throughput.",
+    "kind": "concept"
+  },
+  {
+    "en": "item (Cosmos DB item, Fabric item)",
+    "de": "Element",
+    "rule": "official",
+    "article": "das",
+    "avoid": [],
+    "note": "Plural \"Elemente\". A Cosmos DB item and a Fabric item (lakehouse, warehouse …) are both \"Element\". Not \"Artikel\" or \"Gegenstand\".",
+    "kind": "concept"
+  },
+  {
+    "en": "replica",
+    "de": "Replikat",
+    "rule": "official",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "latency",
+    "de": "Latenz",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": "\"im einstelligen Millisekundenbereich\" for single-digit millisecond.",
+    "kind": "concept"
+  },
+  {
+    "en": "snowflake schema",
+    "de": "Schneeflockenschema",
+    "rule": "official",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "Kusto Query Language (KQL)",
+    "de": "Kusto Query Language (KQL)",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": "\"die KQL-Datenbank\", \"das KQL-Abfrageset\".",
+    "kind": "concept"
+  },
+  {
+    "en": "Spark Structured Streaming",
+    "de": "Spark Structured Streaming",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": "Doc bodies keep the English name; some titles translate it.",
+    "kind": "feature"
+  },
+  {
+    "en": "Copilot in Power BI",
+    "de": "Copilot in Power BI",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Q&A visual",
+    "de": "Q&A-Visual",
+    "rule": "keep-en",
+    "article": "das",
+    "avoid": [
+      "F&A"
+    ],
+    "note": "Retired in February 2027, with Copilot as the replacement (module and docs).",
+    "kind": "feature"
+  },
+  {
+    "en": "refresh (data refresh)",
+    "de": "Aktualisierung",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": "\"Aktualisierungen planen\", \"Aktualisierungszeitplan\".",
+    "kind": "concept"
+  },
+  {
+    "en": "publish",
+    "de": "veröffentlichen",
+    "rule": "official",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "app (Power BI app)",
+    "de": "App",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": "The docs now say \"Arbeitsbereichs-App\"; the DP-900 module says \"App\".",
+    "kind": "feature"
+  },
+  {
+    "en": "storage mode (Import, DirectQuery, Direct Lake)",
+    "de": "Speichermodus",
+    "rule": "official",
+    "article": "der",
+    "avoid": [
+      "Direkter See"
+    ],
+    "note": "\"Importmodus\", \"DirectQuery\", \"Direct Lake\" (Direct Lake-Modus).",
+    "kind": "concept"
+  },
+  {
+    "en": "sink (stream processing)",
+    "de": "Senke",
+    "rule": "both",
+    "article": "die",
+    "avoid": [],
+    "note": "Plural \"Senken\". Not \"Sink\" alone; first use \"Senke (Sink)\". The module also says \"Ausgabeziel\".",
+    "kind": "concept"
+  },
+  {
+    "en": "perpetual query",
+    "de": "unbefristete Abfrage",
+    "rule": "both",
+    "article": "die",
+    "avoid": [],
+    "note": "Write \"unbefristete Abfrage (Perpetual Query)\" on first use.",
+    "kind": "concept"
+  }
+]

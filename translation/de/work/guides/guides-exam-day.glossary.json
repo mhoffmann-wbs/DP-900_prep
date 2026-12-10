@@ -1,0 +1,503 @@
+[
+  {
+    "en": "Azure SQL Database",
+    "de": "Azure SQL-Datenbank",
+    "rule": "official",
+    "article": "die",
+    "avoid": [
+      "Azure SQL Datenbank",
+      "Azure-SQL-Datenbank"
+    ],
+    "note": "Microsoft translates this product name. Note the hyphen.",
+    "kind": "product"
+  },
+  {
+    "en": "Azure SQL Managed Instance",
+    "de": "Azure SQL Managed Instance",
+    "rule": "keep-en",
+    "article": "die",
+    "avoid": [],
+    "note": "Product name stays English; \"verwaltete Instanz\" is the generic term.",
+    "kind": "product"
+  },
+  {
+    "en": "SQL Server on Azure Virtual Machines",
+    "de": "SQL Server auf virtuellen Azure-Computern",
+    "rule": "official",
+    "article": "der",
+    "avoid": [
+      "SQL Server auf Azure virtuellen Computern"
+    ],
+    "note": "Wording from the German study guide; training modules also say \"SQL Server auf Azure-VMs\".",
+    "kind": "product"
+  },
+  {
+    "en": "Azure Files",
+    "de": "Azure Files",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [
+      "Azure-Dateien",
+      "Azure Dateispeicher"
+    ],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "Eventhouse",
+    "de": "Eventhouse",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "product"
+  },
+  {
+    "en": "database",
+    "de": "Datenbank",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "table",
+    "de": "Tabelle",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "row",
+    "de": "Zeile",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "statement",
+    "de": "SQL-Anweisung",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "Structured Query Language (SQL)",
+    "de": "SQL (Structured Query Language)",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "Infrastructure as a service (IaaS)",
+    "de": "IaaS (Infrastructure-as-a-Service)",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "managed instance",
+    "de": "verwaltete Instanz",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "elastic pool",
+    "de": "Pool für elastische Datenbanken",
+    "rule": "official",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "backup",
+    "de": "Sicherung",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "constraint",
+    "de": "Einschränkung",
+    "rule": "both",
+    "article": null,
+    "avoid": [
+      "Fremdschlüsselbeschränkung",
+      "Primärschlüsselbedingung"
+    ],
+    "note": "Compounds: Fremdschlüsseleinschränkung, CHECK-Einschränkung. First use \"Einschränkung (Constraint)\", because the plain German word is ambiguous.",
+    "kind": "concept"
+  },
+  {
+    "en": "join",
+    "de": "Verknüpfung",
+    "rule": "both",
+    "article": null,
+    "avoid": [],
+    "note": "The DP-900 module says \"Verknüpfungen\" and \"JOIN-Klausel\"; the keyword JOIN stays. First use \"Verknüpfung (Join)\".",
+    "kind": "concept"
+  },
+  {
+    "en": "NoSQL",
+    "de": "NoSQL",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "blob",
+    "de": "Blob",
+    "rule": "keep-en",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "hierarchical namespace",
+    "de": "hierarchischer Namespace",
+    "rule": "official",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "Server Message Block (SMB) / Network File System (NFS)",
+    "de": "Server Message Block (SMB) / Network File System (NFS)",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "partition key",
+    "de": "Partitionsschlüssel",
+    "rule": "official",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "row key",
+    "de": "Zeilenschlüssel",
+    "rule": "official",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "API",
+    "de": "API",
+    "rule": "keep-en",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "extract, transform, load (ETL)",
+    "de": "Extrahieren, Transformieren und Laden (ETL)",
+    "rule": "official",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "extract, load, transform (ELT)",
+    "de": "Extrahieren, Laden und Transformieren (ELT)",
+    "rule": "official",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "pipeline",
+    "de": "Pipeline",
+    "rule": "keep-en",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "data lake",
+    "de": "Data Lake",
+    "rule": "keep-en",
+    "article": "der",
+    "avoid": [
+      "Datensee",
+      "Datenseen"
+    ],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "event",
+    "de": "Ereignis",
+    "rule": "official",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "measure",
+    "de": "Measure",
+    "rule": "both",
+    "article": "das",
+    "avoid": [
+      "Maßnahme"
+    ],
+    "note": "Power BI shows \"Measure\"; some pages say \"Kennzahl\".",
+    "kind": "concept"
+  },
+  {
+    "en": "report",
+    "de": "Bericht",
+    "rule": "official",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "bar chart",
+    "de": "Balkendiagramm",
+    "rule": "official",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "exam",
+    "de": "Prüfung",
+    "rule": "official",
+    "article": "die",
+    "avoid": [
+      "Examen"
+    ],
+    "note": null,
+    "kind": "exam-term"
+  },
+  {
+    "en": "study guide",
+    "de": "Studienleitfaden",
+    "rule": "official",
+    "article": "der",
+    "avoid": [
+      "Kursleitfaden"
+    ],
+    "note": null,
+    "kind": "exam-term"
+  },
+  {
+    "en": "skills measured",
+    "de": "gemessene Fähigkeiten",
+    "rule": "official",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "exam-term"
+  },
+  {
+    "en": "practice assessment",
+    "de": "Übungsbewertung",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "exam-term"
+  },
+  {
+    "en": "passing score",
+    "de": "Mindestpunktzahl",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "exam-term"
+  },
+  {
+    "en": "certification",
+    "de": "Zertifizierung",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "exam-term"
+  },
+  {
+    "en": "drag and drop",
+    "de": "Drag & Drop",
+    "rule": "keep-en",
+    "article": "das",
+    "avoid": [],
+    "note": null,
+    "kind": "exam-term"
+  },
+  {
+    "en": "Microsoft Certified: Azure Data Fundamentals",
+    "de": "Microsoft Certified: Azure Data Fundamentals",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": "The credential keeps its English name; the German certification page translates it.",
+    "kind": "exam-term"
+  },
+  {
+    "en": "objective",
+    "de": "Ziel",
+    "rule": "official",
+    "article": "das",
+    "avoid": [],
+    "note": "The study guide's word for the items inside each group. The app's objectives 1.1 to 4.3 are these.",
+    "kind": "exam-term"
+  },
+  {
+    "en": "domain (functional group)",
+    "de": "funktionale Gruppe",
+    "rule": "official",
+    "article": "die",
+    "avoid": [
+      "Domäne"
+    ],
+    "note": "The study guide's top level (1 to 4), which the app calls a domain in English.",
+    "kind": "exam-term"
+  },
+  {
+    "en": "review screen",
+    "de": "Überprüfungsbildschirm",
+    "rule": "official",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "exam-term"
+  },
+  {
+    "en": "score report",
+    "de": "Ergebnisbericht",
+    "rule": "official",
+    "article": "der",
+    "avoid": [],
+    "note": null,
+    "kind": "exam-term"
+  },
+  {
+    "en": "question",
+    "de": "Frage",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "exam-term"
+  },
+  {
+    "en": "hot area",
+    "de": "Heißer Bereich",
+    "rule": "both",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "exam-term"
+  },
+  {
+    "en": "build list",
+    "de": "Buildliste",
+    "rule": "both",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "exam-term"
+  },
+  {
+    "en": "multiple choice",
+    "de": "Multiple Choice",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "exam-term"
+  },
+  {
+    "en": "access control list (ACL)",
+    "de": "Zugriffssteuerungsliste (ACL)",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "media tier (Azure Files)",
+    "de": "Medienebene",
+    "rule": "official",
+    "article": "die",
+    "avoid": [
+      "Medienstufe"
+    ],
+    "note": "\"Medienebene SSD\", \"Medienebene HDD\".",
+    "kind": "concept"
+  },
+  {
+    "en": "item (Cosmos DB item, Fabric item)",
+    "de": "Element",
+    "rule": "official",
+    "article": "das",
+    "avoid": [],
+    "note": "Plural \"Elemente\". A Cosmos DB item and a Fabric item (lakehouse, warehouse …) are both \"Element\". Not \"Artikel\" or \"Gegenstand\".",
+    "kind": "concept"
+  },
+  {
+    "en": "Kusto Query Language (KQL)",
+    "de": "Kusto Query Language (KQL)",
+    "rule": "keep-en",
+    "article": null,
+    "avoid": [],
+    "note": "\"die KQL-Datenbank\", \"das KQL-Abfrageset\".",
+    "kind": "concept"
+  },
+  {
+    "en": "publish",
+    "de": "veröffentlichen",
+    "rule": "official",
+    "article": null,
+    "avoid": [],
+    "note": null,
+    "kind": "concept"
+  },
+  {
+    "en": "app (Power BI app)",
+    "de": "App",
+    "rule": "official",
+    "article": "die",
+    "avoid": [],
+    "note": "The docs now say \"Arbeitsbereichs-App\"; the DP-900 module says \"App\".",
+    "kind": "feature"
+  }
+]

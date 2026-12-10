@@ -1,0 +1,275 @@
+export const meta = {
+  slug: 'cheat-sheet',
+  title: 'Spickzettel',
+  updated: '2026-11-29',
+  summary:
+    'Die Fakten, auf die sich DP-900-Fragen stützen, ein Teil pro Prüfungsbereich, gesammelt aus den 11 Lektionen. Lies ihn am Abend vor der Prüfung; zu jedem Thema gibt es eine vollständige Lektion mit ihren Quellen.',
+  links: [
+    { title: 'DP-900-Studienleitfaden (gemessene Fähigkeiten)', url: 'https://learn.microsoft.com/de-de/credentials/certifications/resources/study-guides/dp-900' },
+    { title: 'Kurs DP-900T00: Microsoft Azure Data Fundamentals', url: 'https://learn.microsoft.com/de-de/training/courses/dp-900t00' },
+    { title: 'Learn: Einführung (Grundlagen von Daten erkunden)', url: 'https://learn.microsoft.com/de-de/training/modules/explore-core-data-concepts/1-introduction' },
+    { title: 'Learn: Einführung (Rollen und Dienste für Daten erkunden)', url: 'https://learn.microsoft.com/de-de/training/modules/explore-roles-responsibilities-world-of-data/1-introduction' },
+    { title: 'Learn: Grundlagen relationaler Daten, Einführung', url: 'https://learn.microsoft.com/de-de/training/modules/explore-relational-data-offerings/1-introduction' },
+    { title: 'Learn: Relationale Datenbankdienste in Azure kennenlernen, Einführung', url: 'https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-relational-database-offerings-azure/1-introduction' },
+    { title: 'Learn: Azure Storage für nicht relationale Daten kennenlernen, Einführung', url: 'https://learn.microsoft.com/de-de/training/modules/explore-provision-deploy-non-relational-data-services-azure/1-introduction' },
+    { title: 'Learn: Grundlagen von Azure Cosmos DB kennenlernen (Einführung)', url: 'https://learn.microsoft.com/de-de/training/modules/explore-non-relational-data-stores-azure/1-introduction' },
+    { title: 'Learn: Grundlagen von Analysen in großem Umfang kennenlernen (Einführung)', url: 'https://learn.microsoft.com/de-de/training/modules/examine-components-of-modern-data-warehouse/1-introduction' },
+    { title: 'Learn: Einführung (Modul zu Echtzeitanalysen)', url: 'https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-stream-processing/1-introduction' },
+    { title: 'Learn: Einführung (Modul zur Datenvisualisierung)', url: 'https://learn.microsoft.com/de-de/training/modules/explore-fundamentals-data-visualization/1-introduction' },
+  ],
+}
+
+Diese Seite drückt die 11 Lektionen in Tabellen zusammen, die du ausdrucken kannst. Jede Zeile stammt aus einer Lektion, und jede Lektion verweist auf Microsoft Learn. Wenn dir eine Zeile zu knapp erscheint, öffne die Lektion. Für den Prüfungstag selbst findest du den Leitfaden [Prüfungstag](/guides/exam-day).
+
+## 1. Wichtige Datenkonzepte beschreiben (25–30 %)
+
+**Möglichkeiten, Daten darzustellen** ([Lektion 1.1](/learn/1.1))
+
+| Art | Faustregel | Beispiel |
+|---|---|---|
+| Strukturiert | In jedem Element dieselben festen Felder (Schema), Zeilen und Spalten | Fahrten in einer Buchungsdatenbank; eine CSV-Datei |
+| Halbstrukturiert | Selbstbeschreibende Elemente, die voneinander abweichen können; Felder können verschachtelt sein | JSON-Profile der Kundschaft |
+| Unstrukturiert | Kein vorgegebener Aufbau; als ganze Datei gespeichert | Fotos, Audio, Video, Binärdateien |
+
+- Vektordaten (vector data, Embeddings) sind eine Zahlendarstellung von Inhalten, mit der KI Inhalte mit ähnlicher Bedeutung findet. Eine Definition genügt.
+- Fallen: Eine CSV-Datei ist strukturiert (beurteile den Aufbau, nicht den Dateityp). Halbstrukturierte Daten haben noch Felder, in die du hineinschauen kannst; unstrukturierte Daten nicht. Die Art der Daten und die Art des Datenspeichers sind verschiedene Fragen.
+
+**Optionen für die Datenspeicherung** ([Lektion 1.2](/learn/1.2))
+
+| Format | Merke dir |
+|---|---|
+| CSV, TSV (durch Trennzeichen getrennter Text) | Lesbarer Text; strukturierte Daten, die viele Werkzeuge öffnen können |
+| JSON | Lesbar; Objekte mit benannten Attributen; strukturiert oder halbstrukturiert |
+| XML | Lesbare Tags; der ältere, wortreichere Verwandte von JSON |
+| Blob | Rohe Binärbytes: Bilder, Video, Audio |
+| Parquet | **Spaltenorientiert (columnar)**, Apache-Projekt, verbreitet in Data Lakes und Data Lakehouses |
+| Avro | **Zeilenorientiert (row-based)**, JSON-Header beschreibt den Aufbau, kompakt |
+| Delta Lake | Parquet plus Transaktionsprotokoll: ACID, Versionierung, verlässliche Aktualisierungen |
+
+| Speicher | Eine Zeile |
+|---|---|
+| Dateispeicher | Hält Dateien; versteht nicht, was darin steckt |
+| Relationale Datenbank | Tabellen, Primärschlüssel, abgefragt mit SQL |
+| Schlüssel-Wert-Speicher (key-value store) | Eindeutiger Schlüssel plus ein Wert in beliebigem Format |
+| Dokumentdatenbank (document database) | Ein Schlüssel-Wert-Speicher, dessen Wert ein JSON-Dokument ist, das das System abfragen kann |
+| Spaltenfamiliendatenbank (column-family database) | Tabellarische Zeilen, deren Spalten zu Spaltenfamilien gruppiert sind |
+| Graphdatenbank | Knoten plus Verbindungen, die Beziehungen beschreiben |
+| Data Lake | Große Mengen dateibasierter Daten |
+| Data Warehouse | Relationales Schema, auf Lesen optimiert, mit SQL-Engine |
+| Data Lakehouse | Lake-Speicher plus relationales Abfragen im Stil eines Warehouses |
+
+- Medallion-Schichten: **Bronze** (Rohdaten), **Silber** (bereinigt), **Gold** (aggregiert, bereit für Berichte).
+- Normalisiert für operative Datenbanken; analytische Tabellen dürfen denormalisieren (Duplikation hinzufügen), damit Abfragen schneller laufen.
+- Fallen: Spalten**familie** ist nicht spalten**orientiert**. Table Storage und Cosmos DB for Table teilen Konzepte; Table Storage bleibt verfügbar.
+
+| Wenn die Frage sagt ... | Denke an ... |
+|---|---|
+| Transaktionale Daten auf SQL Server | Azure SQL-Familie |
+| Transaktionale Daten auf einer Open-Source-Engine | Azure Database for PostgreSQL oder MySQL |
+| Nicht relational im globalen Maßstab, mehrere APIs | Azure Cosmos DB |
+| Binärdateien, Dateifreigaben, einfache Schlüssel-Wert-Tabellen | Azure Storage |
+| Data Lake | Azure Storage mit hierarchischem Namespace |
+| Daten verschieben und transformieren (ETL) | Azure Data Factory oder Fabric Data Factory |
+| Analyse aus einer Hand auf OneLake (SaaS) | Microsoft Fabric |
+| Spark-basiertes Data Engineering und Data Science | Azure Databricks |
+| Protokoll- und Telemetriedaten mit Zeitstempeln | Azure Data Explorer |
+| Live-Datenströme | Azure Stream Analytics |
+| Berichte und Dashboards | Power BI |
+
+**Gängige Datenworkloads** ([Lektion 1.3](/learn/1.3))
+
+| Aspekt | Transaktional (OLTP) | Analytisch (OLAP) |
+|---|---|---|
+| Hauptaufgabe | Ereignisse erfassen, während sie passieren | Historie auswerten, um Muster zu finden |
+| Typische Arbeit | Viele kleine Lese- und Schreibvorgänge | Weniger, größere Abfragen, die nur lesen |
+| Entwurf | Normalisiert | Oft denormalisiert |
+
+- **ACID:** Atomarität (alles oder nichts), Konsistenz (von einem gültigen Zustand in einen gültigen Zustand), Isolation (gleichzeitige Transaktionen stören sich nicht), Dauerhaftigkeit (Bestätigtes bleibt bestätigt).
+- **CRUD** entspricht `INSERT`, `SELECT`, `UPDATE`, `DELETE`.
+- **ETL** transformiert vor dem Laden; **ELT** lädt zuerst und transformiert danach.
+- Ablauf der Analyse: erfassen, als Tabellen speichern (Lakehouse oder Warehouse), modellieren (Semantikmodell, englisch semantic model, historisch Cube), nutzen (Berichte und Dashboards).
+- **Sternschema:** eine Faktentabelle mit messbaren Ereignissen, umgeben von Dimensionstabellen. Measures sind die Zahlen; Dimensionen sind das, wonach du aufteilst.
+- Fallen: OLTP beschreibt die Workload, nicht die Technik. Bei der Isolation geht es um Gleichzeitigkeit, nicht darum, Daten zu verbergen. OLTP und OLAP unterscheiden sich nur um einen Buchstaben.
+
+**Rollen** ([Lektion 1.4](/learn/1.4))
+
+| Wenn die Aufgabe lautet ... | Rolle | Typische Dienste |
+|---|---|---|
+| Nach einem Ausfall wiederherstellen; Zugriff erlauben oder verweigern; Datenbanken schnell und verfügbar halten | Datenbankadministrator (database administrator) | Azure SQL, Azure Database for MySQL und PostgreSQL |
+| Pipelines bauen und überwachen, analytische Speicher bereinigen und laden, Governance durchsetzen | Data Engineer | Data Factory, Storage, Fabric, Databricks, Stream Analytics, Microsoft Purview |
+| Daten erkunden, Modelle, Berichte und Visualisierungen bauen | Datenanalyst (data analyst) | Power BI, Databricks-Notebooks, Azure Data Explorer |
+
+- Rollen beschreiben Aufgaben, keine Personen; eine Person kann mehrere ausfüllen.
+- Azure Data Factory und Fabric Data Factory gehören zusammen: Microsoft nennt die Fabric-Version die nächste Generation.
+
+## 2. Überlegungen zu relationalen Daten in Azure identifizieren (20–25 %)
+
+**Relationale Konzepte** ([Lektion 2.1](/learn/2.1))
+
+- Eine Tabelle enthält eine Entität: Eine Zeile ist eine Instanz, eine Spalte ist ein Attribut, und jede Zeile hat dieselben Spalten. Spalten haben Datentypen. Ein leerer Wert heißt **NULL** (weder die Zahl 0 noch leerer Text).
+- Normalisierung: jede Entität in einer eigenen Tabelle, jedes Attribut in einer eigenen Spalte, ein **Primärschlüssel** pro Zeile, **Fremdschlüssel**, um Tabellen zu verknüpfen. Ein **zusammengesetzter Schlüssel (composite key)** nutzt mehrere Spalten. **Referenzielle Integrität** bedeutet, dass jeder Fremdschlüssel zu einem vorhandenen Primärschlüssel passt.
+
+| Gruppe | Wirkt auf | SQL-Anweisungen |
+|---|---|---|
+| DDL | Objekte (Tabellen, Ansichten) | `CREATE`, `ALTER`, `DROP`, `RENAME` |
+| DCL | Berechtigungen | `GRANT`, `DENY`, `REVOKE` |
+| DML | Zeilen | `SELECT`, `INSERT`, `UPDATE`, `DELETE` |
+
+| Dialekt | Verwendet von |
+|---|---|
+| T-SQL | SQL Server, Azure SQL-Datenbank, Managed Instance, SQL Server auf virtuellen Computern |
+| PL/pgSQL | PostgreSQL |
+| PL/SQL | Oracle |
+
+| Objekt | Eine Zeile |
+|---|---|
+| Ansicht | Eine virtuelle Tabelle, definiert durch ein `SELECT`; speichert die Abfrage, keine Daten |
+| Gespeicherte Prozedur | Benannte SQL-Anweisungen, die in der Datenbank liegen und mit Parametern ausgeführt werden |
+| Index | Beschleunigt das Lesen über seine Spalten, kostet Speicherplatz und verlangsamt das Schreiben |
+
+- Fallen: `DELETE` löscht Zeilen, `DROP` entfernt die Tabelle. Ohne `WHERE` sind alle Zeilen betroffen. `SELECT` liest nur, ist aber trotzdem DML. Die Normalisierung verringert Duplikation, nicht die Dauer von Berichten.
+
+**Relationale Dienste** ([Lektion 2.2](/learn/2.2))
+
+| Wenn das Szenario sagt ... | Wähle |
+|---|---|
+| Neue Cloud-Anwendung, geringster Verwaltungsaufwand, schwankende Last | Azure SQL-Datenbank (PaaS) |
+| Viele Datenbanken mit unterschiedlichen Spitzenzeiten, Kosten teilen | Pool für elastische Datenbanken der Azure SQL-Datenbank |
+| Bestehender SQL Server, erweiterte Funktionen, minimale Änderungen, trotzdem verwaltet | Azure SQL Managed Instance (PaaS, nahezu 100 % kompatibel) |
+| Zugriff auf das Betriebssystem, volle Kontrolle oder eine Anwendung, die sich nicht ändern lässt | SQL Server auf virtuellen Azure-Computern (IaaS) |
+| PostgreSQL oder MySQL, verwaltet | Azure Database for PostgreSQL oder MySQL (PaaS) |
+
+- Einzeldatenbank: eigene Ressourcen; die serverlose (serverless) Computeebene rechnet die tatsächlich genutzte Rechenleistung ab und kann in der Dienstebene General Purpose pausieren.
+- Azure Database for MySQL: Zeitpunktwiederherstellung (point-in-time restore) bis zu 35 Tage zurück (standardmäßig sieben).
+- Fallen: Nur die VM-Option ist IaaS. Azure SQL bedeutet SQL Server und T-SQL; PostgreSQL und MySQL sind eigene Dienste. „Minimale Änderungen“ bei einem bestehenden SQL Server deutet auf Azure SQL Managed Instance (oder eine VM), nicht auf Azure SQL-Datenbank.
+
+## 3. Überlegungen zur Arbeit mit nicht relationalen Daten in Azure beschreiben (15–20 %)
+
+**Azure Storage** ([Lektion 3.1](/learn/3.1))
+
+| Dienst | Wofür du ihn nutzt |
+|---|---|
+| Blob Storage | Unstrukturierte Dateien über eine API: Bilder, Dokumente, Sicherungen |
+| Azure Files | Ein Netzlaufwerk, eingebunden über SMB oder NFS |
+| Table Storage | Schlüssel-Wert-Zeilen mit Partitionsschlüssel plus Zeilenschlüssel |
+
+| Blobtyp | Verwendet für |
+|---|---|
+| Block | Große Dateien, die sich selten ändern |
+| Seite | Zufälliges Lesen und Schreiben; Datenträger virtueller Computer |
+| Anfügen | Nur am Ende anfügen; Protokolle |
+
+| Ebene | Am besten für | Mindestverweildauer | Leseverzögerung |
+|---|---|---|---|
+| Heiße Zugriffsebene (Hot) (Standard) | Häufige Nutzung | Keine angegeben | Millisekunden |
+| Kalte Zugriffsebene (Cool) | Seltene Nutzung | 30 Tage | Millisekunden |
+| Zugriffsebene „Cold“ | Selten genutzt, trotzdem schnell lesbar | 90 Tage | Millisekunden |
+| Archivzugriffsebene (Archive) | Aufbewahren, aber selten brauchen | 180 Tage | Bis zu 15 Stunden |
+
+- Der **hierarchische Namespace** schaltet Data Lake Storage Gen2 ein: echte Ordner und ACLs. Das Upgrade eines Kontos ist eine Einbahnstraße. Ohne ihn sind Ordner nur virtuell.
+- **OneLake** wird automatisch mit jedem Fabric-Mandanten erstellt und baut auf Azure Data Lake Storage Gen2 auf.
+- SMB funktioniert unter Windows, Linux und macOS. NFS ist für Linux-Clients gedacht, nicht für Windows.
+- Fallen: Eine Tabelle in Table Storage hat keine Fremdschlüssel, Verknüpfungen (Joins) oder Ansichten. Die Dokumentation nennt Data Lake Storage Gen2 inzwischen einfach Azure Data Lake Storage.
+
+**Azure Cosmos DB** ([Lektion 3.2](/learn/3.2))
+
+| API | Datenmodell | Wähle sie, wenn ... |
+|---|---|---|
+| NoSQL (früher SQL-API) | JSON-Dokumente, SQL-ähnliche Abfragen | Neue App oder die native API |
+| MongoDB | BSON-Dokumente, MQL | Vorhandene MongoDB-Kenntnisse oder -App |
+| Table | Schlüssel-Wert, PartitionKey plus RowKey | Eine Azure Table Storage-App mehr Skalierung oder globale Verteilung braucht |
+| Apache Cassandra | Spaltenfamilie, CQL | Eine Cassandra-Arbeitslast umzieht |
+| Apache Gremlin | Graph aus Knoten (vertices) und Kanten (edges) | Verbindungen so wichtig sind wie die Elemente |
+
+- Hierarchie: Konto, Datenbank, Container (die Einheit für Speicherung und Skalierung; hier wird der Partitionsschlüssel festgelegt), Elemente.
+- Konsistenz, von stark nach schwach: starke Konsistenz (Strong), begrenzte Veraltung (Bounded Staleness), **Sitzungskonsistenz (Session)** (am häufigsten verwendet), konsistentes Präfix (Consistent Prefix), letztliche Konsistenz (Eventual).
+- Durchsatz: dediziert, gemeinsam genutzt (bis zu 25 Container), serverlos (serverless) (du zahlst für die verbrauchten Anforderungseinheiten, eine Region), Autoskalierung (du legst ein Maximum fest).
+- Gute Einsatzbereiche: IoT und Telemetrie, Web- und Mobile-Apps, Einzelhandelskataloge. Nicht für komplexe Verknüpfungen (Azure SQL-Datenbank) oder Analysen in großem Umfang (Fabric; die Spiegelung (Mirroring) kopiert Cosmos DB-Daten dorthin).
+- Fallen: PostgreSQL ist keine Cosmos DB-API, und Cosmos DB for PostgreSQL ist ein Angebot auf dem Weg zur Einstellung, nicht mehr empfohlen für neue Projekte. Partitionsschlüssel, Anforderungseinheit und Container sind nicht dasselbe.
+
+## 4. Eine Analyseworkload beschreiben (25–30 %)
+
+**Analysen in großem Umfang** ([Lektion 4.1](/learn/4.1))
+
+| Vergleich | Data Warehouse | Data Lake |
+|---|---|---|
+| Gespeichert als | Relationale Tabellen | Dateien |
+| Schema | Wird beim Schreiben erzwungen | Wird beim Lesen angewendet |
+| Abgefragt mit | SQL | Engines wie Apache Spark |
+
+- Ein Lakehouse hält Dateien in einem Lake (Delta-Tabellen) und stellt sie über einen Endpunkt für SQL bereit.
+- Die Faktentabelle enthält die Zahlen; Dimensionstabellen enthalten das, wonach du gruppierst; ein Schneeflockenschema fügt Tabellen hinzu, die an den Dimensionen hängen.
+
+| Weg in Fabric | Was er tut |
+|---|---|
+| Data Factory-Pipeline | Erstellte, geplante Verschiebung und Transformation (Dataflows Gen2 für Low-Code) |
+| OneLake-Verknüpfung (shortcut) | Ein Live-Verweis auf externen Speicher, kein Kopieren |
+| Spiegelung (Mirroring) | Fortlaufende Replikation einer Datenbank nach OneLake, ohne eine Pipeline zu bauen |
+| Eventstream | Streamingereignisse aufnehmen |
+| Notebooks | Code auf Spark für eigene Logik |
+
+| Fabric-Element | Am besten, wenn |
+|---|---|
+| Lakehouse | Gemischte oder halbstrukturierte Daten, maschinelles Lernen |
+| Warehouse | Strukturierte Daten, ein T-SQL-Team, strenge Schemaerzwingung |
+
+- Fabric ist eine SaaS-Plattform auf OneLake; Azure Databricks ist eine Apache Spark-Plattform. Beide nutzen Delta Lake und lassen sich gemeinsam einsetzen.
+- Fallen: Cubes sind der alte Weg; heute gibt es das Semantikmodell (semantic model), dessen Summen zur Abfragezeit berechnet werden. Azure Data Factory ist der eigenständige Dienst (Ziele wie Azure SQL-Datenbank, lokale Quellen). Azure Synapse Analytics steht in den Dokumentationslinks des Studienleitfadens, aber die Module des Kurses DP-900T00 nennen es nicht.
+
+**Echtzeitanalysen** ([Lektion 4.2](/learn/4.2))
+
+| Aspekt | Batch | Stream |
+|---|---|---|
+| Datenumfang | Alle Daten | Neueste Daten oder ein fortlaufendes Zeitfenster |
+| Datengröße | Große Datasets | Einzelne Datensätze oder Mikro-Batches |
+| Latenz | Typischerweise Stunden | Sekunden oder Millisekunden |
+| Analyse | Komplex | Einfache Funktionen, Aggregate, gleitende Durchschnitte |
+
+- Aufbau einer Streaminglösung: **Quelle**, unbefristete Abfrage (Perpetual Query), **Senke (Sink)**.
+
+| Dienst | Aufgabe |
+|---|---|
+| Fabric Real-Time Intelligence | Integrierter Fabric-Werkzeugsatz von der Datenaufnahme bis zu Dashboard und Aktion |
+| Eventstream | Nimmt Streamingdaten auf, leitet sie weiter und wandelt sie um |
+| Eventhouse | Speichert Zeitreihen- und Ereignisdaten; abgefragt mit KQL |
+| Echtzeitdashboards (Real-Time Dashboards) | Live-Visuals |
+| Activator (Aktivator) | Löst Aktionen aus, wenn Bedingungen erfüllt sind |
+| Azure Stream Analytics | PaaS-Streamingaufträge: Quelle, Abfrage, Ausgabe |
+| Spark Structured Streaming | Streaming auf Spark (Databricks, Fabric) |
+| Azure Event Hubs | Aufnahme großer Ereignismengen (Quelle oder Senke) |
+| Azure IoT Hub | Wie Event Hubs, optimiert für IoT-Geräte |
+
+- Fallen: Event Hubs und IoT Hub sind Quellen, nicht die Verarbeitungs-Engine. Lambda verbindet einen Batchpfad und einen Streampfad; Kappa behandelt alles als Stream. Nur die Namen und der Grundgedanke in einem Satz werden gebraucht.
+
+**Power BI** ([Lektion 4.3](/learn/4.3))
+
+| Tool | Rolle |
+|---|---|
+| Power BI Desktop | Windows-Anwendung zum Erstellen: importieren, modellieren, Berichte gestalten |
+| Power BI-Dienst | Cloud: veröffentlichen, Aktualisierung planen, teilen, im Browser ansehen (eingeschränktes Bearbeiten) |
+| Smartphone-App | Nutzen |
+
+| Frage | Visual |
+|---|---|
+| Genaue Werte | Tabelle (table) |
+| Eine wichtige Zahl | Karte (card) |
+| Kategorien vergleichen | Balken oder Säulen |
+| Trend über die Zeit | Linie |
+| Anteil an einer Gesamtsumme | Kreis |
+| Zwei Measures gegeneinander | Punktdiagramm (scatter plot) |
+| Orte | Karte (map) |
+
+- Measure = die Zahl, die du summierst; Dimension = das, wonach du aufteilst. Eine Hierarchie (Tag, Monat, Jahr) ermöglicht den Drilldown. Beziehungen legst du in der Modellansicht (Model view) an.
+- Speichermodi: Der **Importmodus (Import)** kopiert Daten in das Modell im Arbeitsspeicher; **Direct Lake** lädt Delta-Tabellen aus OneLake ohne Kopieren, und das Framing verweist das Modell auf die neuesten Daten.
+- Copilot in Power BI braucht einen Arbeitsbereich mit kostenpflichtiger Fabric-Kapazität (F2 oder höher) oder Power BI Premium (P1 oder höher) oder eine Fabric Copilot-Kapazität. Das Q&A-Visual wird im Februar 2027 eingestellt.
+
+## Liste für die letzten Minuten
+
+- Feste Felder: strukturiert. Optionale und zusätzliche Felder: halbstrukturiert. Fotos und Audio: unstrukturiert.
+- Parquet spaltenorientiert, Avro zeilenorientiert, Delta Lake Parquet plus Protokoll.
+- In der Azure SQL-Familie ist nur SQL Server auf einem virtuellen Computer IaaS.
+- Archive bedeutet bis zu 15 Stunden zum Lesen; Cool, Cold und Hot brauchen Millisekunden.
+- Cosmos DB: Wähle die API passend zur vorhandenen App. Analysen gehören zu Fabric.
+- Streaming für Sekunden und Warnungen; Batch für das ganze Dataset und ohne Eile.
+
+Teste dich in der [Probeprüfung](/mock) und wiederhole die Lektionen für jeden Bereich, in dem du ins Rutschen kommst.

@@ -445,6 +445,14 @@ e('sink', 'sink (stream processing output)', 'sink (stream processing)', 'Senke'
 e('perpetual-query', 'perpetual query', 'perpetual query', 'unbefristete Abfrage', 'concept', 'both', 'verified', 'die', m='unbefristet',
   variants=['perpetual-Abfrage'], note='Write "unbefristete Abfrage (Perpetual Query)" on first use.')
 
+# ---------- wave guides: exam-day terms from the de-de credential pages (evidence/guides-exam-day-terms.json) ----------
+e('proctor', 'proctor', 'proctor', 'Proktor', 'exam-term', 'both', 'verified', 'der', note='Microsoft\'s de-de online-exam page says "Proktor"; "Prüfungsaufsicht" is a plain-German variant.', variants=['Prüfungsaufsicht'], concerns=['guides-exam-day-3'])
+e('accommodations', 'accommodations (exam)', 'accommodations', 'Hilfsmittel', 'exam-term', 'both', 'verified', None, avoid=['Unterkünfte'],
+  note='Exam accommodations (extra time, assistive tools). The page title says "Hilfsmittel"; "Unterkünfte" on the online-exam page is a mistranslation.')
+e('test-center', 'test center', 'test center', 'Testcenter', 'exam-term', 'official', 'verified', 'das', m='Testcenter')
+e('active-screen', 'active screen', 'active screen', 'Aktiver Bildschirm', 'exam-term', 'both', 'verified', 'der',
+  note='A question type; the only German source is a video heading, so the English is shown alongside, like hot area and build list.', concerns=['guides-exam-day-1'])
+
 # ---------- assemble ----------
 def sources(row):
     ev = evidence.get(row['c'], {})
