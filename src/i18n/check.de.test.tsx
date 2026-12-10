@@ -28,6 +28,12 @@ describe('check pages in German', () => {
     expect(screen.getByRole('option', { name: 'Alle Formate' })).toBeInTheDocument()
   })
 
+  it('lists the questions in German', async () => {
+    await renderAt('/questions?objective=1.1')
+    expect(await screen.findByText(/Mechanikerinnen und Mechaniker bei Brightspoke fotografieren/)).toBeInTheDocument()
+    expect(screen.queryByText(/Brightspoke mechanics take photos/)).not.toBeInTheDocument()
+  })
+
   it('shows the mock exam intro with the scaled range and starts it', async () => {
     const user = userEvent.setup()
     await renderAt('/mock')

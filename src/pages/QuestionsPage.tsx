@@ -50,6 +50,7 @@ function MasteryBadge({ mastery }: { mastery: Mastery }) {
 function ItemIndex() {
   const t = useT()
   const cat = useCatalog()
+  const loc = useLocalize('questions')
   const progress = useProgress()
   const [params, setParams] = useSearchParams()
   const pool = topicPool(params, progress)
@@ -152,7 +153,9 @@ function ItemIndex() {
                   <Link to={`/questions/${i.id}${search ? `?${search}` : ''}`} className="flex items-start justify-between gap-3 py-2 text-sm hover:text-brand-dark">
                     <span className="line-clamp-2">
                       <span className="text-slate-500">{t(KIND_KEYS[i.kind])} · </span>
-                      <Inline text={itemSummary(i)} />
+                      <span lang={loc.translated(i) ? undefined : 'en'}>
+                        <Inline text={itemSummary(loc(i))} />
+                      </span>
                     </span>
                     <MasteryBadge mastery={masteryOf(progress.items[i.id])} />
                   </Link>
