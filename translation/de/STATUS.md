@@ -50,9 +50,9 @@ The exam demo (https://aka.ms/examdemo) exists only in English (Markus, 2026-12-
 
 ## Next steps (as of 2026-12-10)
 
-0. Translation complete (2026-12-10). Before merging `german-foundation` into `main`: Markus's read-through in the browser (`npm run dev`, then EN | DE), especially the walkthroughs against a real German portal if he has one.
+0. Translation complete and merged into `main` (fast-forward, deployed to Pages) on 2026-12-10 at Markus's go-ahead. Open: a click-through of one walkthrough in a real German Azure or Fabric portal (labels were verified against de-de docs only).
 
-1. Branch: decided (Markus, 2026-12-09). All German work stays on `german-foundation` and is merged into `main` in one go once the translation is complete.
+1. Branch: `german-foundation` was merged into `main` on 2026-12-10. Further German maintenance can happen on `main` like any other change.
 2. Plumbing, before the pilot:
    - Done 2026-12-09: blueprint and service catalog in German. `src/i18n/catalog-items.ts` projects domains, groups, bullets, modules and services onto overlay items; `src/content/i18n/de/blueprint.json` (54) and `services.json` (43) hold the German; `useCatalog()` / `catalogFor(lang)` in `src/i18n/catalog.ts` is used wherever titles, bullets, module links or service text are shown, and Learn links go to de-de. Reviewed by a Sonnet reviewer (`concerns/review-catalog.jsonl`, 0 blockers), adjudicated (decisions catalog-1…3, review-catalog).
    - Done 2026-12-09: `src/i18n/mdx.de.test.ts` checks German lessons, guides and walkthroughs against English meta (objectives, link targets, groups, minutes, step count) and the walkthrough steps against the German `###` headings.
